@@ -198,9 +198,11 @@ Berikan laporan ringkas:
 Skill ini memakai template:
 - **02_SIT_REPORT.md** — untuk SIT Report
 - **05_TEST_EXECUTION_SUMMARY.md** — untuk Test Execution Summary
+- **09_QATM.md** — untuk standar QATM (struktur test case, execution status, bug lifecycle, metrik)
 
 📄 [02_SIT_REPORT.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/02_SIT_REPORT.md) (v2.0)
 📄 [05_TEST_EXECUTION_SUMMARY.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/05_TEST_EXECUTION_SUMMARY.md) (v2.0)
+📄 [09_QATM.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/09_QATM.md) (v2.1)
 
 Lihat juga [`docs/LINKS.md`](../../docs/LINKS.md) untuk registry link dinamis.
 

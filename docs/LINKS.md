@@ -6,7 +6,7 @@ File ini adalah **sumber kebenaran tunggal** untuk semua link template dokumen Q
 
 ## Template dari qa-document-templates
 
-Repo sumber: [Samuelpangestu/qa-document-templates](https://github.com/Samuelpangestu/qa-document-templates) (v2.0, MIT)
+Repo sumber: [Samuelpangestu/qa-document-templates](https://github.com/Samuelpangestu/qa-document-templates) (v2.1, MIT)
 
 | No | Nama Template | Tujuan | URL Raw GitHub | Versi |
 |----|--------------|--------|----------------|-------|
@@ -18,6 +18,7 @@ Repo sumber: [Samuelpangestu/qa-document-templates](https://github.com/Samuelpan
 | 06 | Test Closure Report | Laporan penutupan pengujian (DITUNDA — bukan bagian v1) | [06_TEST_CLOSURE_REPORT.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/06_TEST_CLOSURE_REPORT.md) | v2.0 |
 | 07 | Security Test Report | Laporan hasil security/VAPT test | [07_SECURITY_TEST_REPORT.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/07_SECURITY_TEST_REPORT.md) | v2.0 |
 | 08 | Regression Test Report | Laporan hasil regression test | [08_REGRESSION_TEST_REPORT.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/08_REGRESSION_TEST_REPORT.md) | v2.0 |
+| 09 | QATM | Standar QA Test Management: struktur test case, execution status, bug lifecycle, testing matrix, automation standard, evidence standard | [09_QATM.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/09_QATM.md) | v2.1 |
 
 ## Template yang Dipakai di v1
 
