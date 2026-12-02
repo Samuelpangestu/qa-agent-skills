@@ -2,10 +2,8 @@
 
 # Script untuk mengecek semua link di repo qa-agent-skills
 # Kompatibel dengan macOS dan Linux
-# Link yang dicek:
-# - docs/LINKS.md (registry link dinamis)
-# - Semua SKILL.md di skills/*/
-# - README.md
+
+set -e
 
 echo "=========================================="
 echo "Link Checker - QA Agent Skills"
@@ -24,10 +22,6 @@ SUCCESS_LINKS=0
 FAILED_LINKS=0
 SKIPPED_LINKS=0
 
-# Temp file untuk hasil
-TMPFILE=$(mktemp)
-trap "rm -f $TMPFILE" EXIT
-
 # Function untuk cek link
 check_link() {
     local url=$1
@@ -45,11 +39,11 @@ check_link() {
     HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 10 "$url" 2>/dev/null || echo "000")
     
     if [ "$HTTP_CODE" = "200" ] || [ "$HTTP_CODE" = "301" ] || [ "$HTTP_CODE" = "302" ]; then
-        echo "✓ $url (HTTP $HTTP_CODE)"
+        echo -e "${GREEN}✓${NC} $url (HTTP $HTTP_CODE)"
         echo "  Source: $source"
         SUCCESS_LINKS=$((SUCCESS_LINKS + 1))
     else
-        echo "✗ $url (HTTP $HTTP_CODE)"
+        echo -e "${RED}✗${NC} $url (HTTP $HTTP_CODE)"
         echo "  Source: $source"
         FAILED_LINKS=$((FAILED_LINKS + 1))
     fi
@@ -59,14 +53,13 @@ check_link() {
 extract_links() {
     local file=$1
     
-    # Extract URL dari markdown link [text](url) - kompatibel macOS dan Linux
-    # Gunakan sed + grep untuk kompatibilitas
-    grep -o '\[[^]]*\]([^)]*)' "$file" 2>/dev/null | sed 's/.*(\(.*\)).*/\1/' | while read -r url; do
+    # Extract URL dari markdown link [text](url) - gunakan grep -E untuk macOS compatibility
+    grep -Eo '\[[^]]*\]\([^)]+\)' "$file" 2>/dev/null | sed 's/.*(\([^)]*\)).*/\1/' | while read -r url; do
         check_link "$url" "$file"
     done
     
     # Extract URL dari plain text (https://...) yang tidak dalam markdown link
-    grep -o 'https\?://[^ )]*' "$file" 2>/dev/null | while read -r url; do
+    grep -Eo 'https?://[^ >)]+' "$file" 2>/dev/null | while read -r url; do
         # Cek apakah URL ini sudah dalam markdown link
         if ! grep -q "($url)" "$file" 2>/dev/null; then
             check_link "$url" "$file"
@@ -105,6 +98,7 @@ for skill_dir in skills/*/; do
     fi
 done
 
+echo ""
 echo "=========================================="
 echo "SUMMARY"
 echo "=========================================="
