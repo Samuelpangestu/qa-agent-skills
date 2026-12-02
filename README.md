@@ -27,7 +27,18 @@ Repo public berisi **skill AI agent untuk QA** yang bisa dipakai langsung oleh t
    cp -r qa-agent-skills/skills/test-manager /path/to/your-project/.agents/skills/
    ```
 
-3. Agent AI (Claude Code, Codex, dll) akan otomatis membaca SKILL.md saat bekerja di project tersebut.
+3. Verifikasi skill sudah ter-copy dengan benar:
+   ```bash
+   ls /path/to/your-project/.agents/skills/test-manager/
+   # Pastikan ada file SKILL.md
+   ```
+
+4. Agent AI (Claude Code, Codex, Cursor, dll) akan otomatis membaca SKILL.md saat bekerja di project tersebut.
+
+5. Gunakan skill dengan memberikan instruksi yang sesuai, misalnya:
+   - "Buatkan test plan untuk fitur login"
+   - "Generate UAT report dari hasil testing"
+   - "Buat test automation untuk halaman checkout"
 
 ### Format 2: Plugin
 
@@ -38,7 +49,30 @@ Repo public berisi **skill AI agent untuk QA** yang bisa dipakai langsung oleh t
    git clone https://github.com/Samuelpangestu/qa-agent-skills.git .qa-agent-skills
    ```
 
-2. Agent akan membaca manifest di `plugins/plugin.json` dan memuat skill yang sesuai.
+2. Konfigurasi plugin di file konfigurasi agent (jika diperlukan):
+   ```json
+   {
+     "plugins": [
+       {
+         "name": "qa-agent-skills",
+         "path": ".qa-agent-skills/plugins/plugin.json"
+       }
+     ]
+   }
+   ```
+
+3. Agent akan membaca manifest di `plugins/plugin.json` dan memuat skill yang sesuai.
+
+4. Verifikasi plugin sudah ter-load dengan mengecek daftar skill yang tersedia:
+   ```bash
+   # Cek apakah skill sudah terdaftar
+   cat .qa-agent-skills/plugins/plugin.json | grep -A 5 '"skills"'
+   ```
+
+5. Gunakan skill dengan memberikan instruksi yang sesuai, misalnya:
+   - "Buatkan SIT report dari hasil testing"
+   - "Generate execution summary"
+   - "Buat test plan untuk modul payment"
 
 ## Template Dokumen
 
