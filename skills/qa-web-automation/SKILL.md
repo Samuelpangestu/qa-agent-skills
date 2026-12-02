@@ -14,6 +14,176 @@ Buat, perbaiki, atau jalankan test web automation Playwright yang stabil, mudah 
 - Saat QA perlu menjalankan test automation dan melaporkan hasilnya
 - Saat QA perlu review kualitas test automation yang sudah ada
 
+## Quick Start Guide — Setup Proyek dari Nol
+
+**Untuk proyek yang belum punya Playwright:**
+
+```bash
+# 1. Inisialisasi proyek Node.js (jika belum ada package.json)
+npm init -y
+
+# 2. Install Playwright Test
+npm install --save-dev @playwright/test
+
+# 3. Install browser (Chromium untuk test web)
+npx playwright install chromium
+
+# 4. Buat struktur folder minimal
+mkdir -p tests
+
+# 5. Buat file konfigurasi playwright.config.ts
+```
+
+**Struktur folder minimal:**
+```
+project-root/
+├── package.json
+├── playwright.config.ts
+├── tests/
+│   └── example.spec.ts
+└── .env (optional, untuk data test)
+```
+
+**Template playwright.config.ts:**
+```typescript
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './tests',
+  timeout: 30000,
+  expect: {
+    timeout: 5000
+  },
+  use: {
+    baseURL: process.env.BASE_URL || 'http://localhost:3000',
+    trace: 'on-first-retry',
+  },
+  projects: [
+    {
+      name: 'chromium',
+      use: { browserName: 'chromium' },
+    },
+  ],
+});
+```
+
+## Setup Environment Variables
+
+**Untuk menyimpan data test (kredensial, URL, dll):**
+
+**1. Buat file `.env` di root proyek:**
+```bash
+# .env
+BASE_URL=http://localhost:3000
+USERNAME_TEST=admin
+PASSWORD_TEST=password123
+```
+
+**2. Install dotenv (optional, untuk load .env di Node.js):**
+```bash
+npm install --save-dev dotenv
+```
+
+**3. Load .env di playwright.config.ts:**
+```typescript
+import { defineConfig } from '@playwright/test';
+import dotenv from 'dotenv';
+
+dotenv.config(); // Load .env file
+
+export default defineConfig({
+  // ... config lainnya
+  use: {
+    baseURL: process.env.BASE_URL,
+  },
+});
+```
+
+**4. Akses di test file:**
+```typescript
+import { test, expect } from '@playwright/test';
+
+test('login test', async ({ page }) => {
+  const username = process.env.USERNAME_TEST;
+  const password = process.env.PASSWORD_TEST;
+  
+  await page.goto('/login');
+  await page.getByLabel('Username').fill(username);
+  await page.getByLabel('Password').fill(password);
+  await page.getByRole('button', { name: 'Login' }).click();
+});
+```
+
+**5. Buat `.env.example` untuk dokumentasi (tanpa nilai asli):**
+```bash
+# .env.example
+BASE_URL=http://localhost:3000
+USERNAME_TEST=
+PASSWORD_TEST=
+```
+
+**Catatan:** Jangan commit `.env` ke git! Tambahkan ke `.gitignore`:
+```
+.env
+```
+
+## Contoh Lengkap — Login Test (Copy-Paste Ready)
+
+**File: `tests/login.spec.ts`**
+```typescript
+import { test, expect } from '@playwright/test';
+
+test.describe('Login Functionality', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/login');
+  });
+
+  test('@positive @high @login TC-LOGIN-001 Login berhasil dengan kredensial valid', async ({ page }) => {
+    await test.step('Input username', async () => {
+      await page.getByLabel('Username').fill(process.env.USERNAME_TEST || 'admin');
+    });
+
+    await test.step('Input password', async () => {
+      await page.getByLabel('Password').fill(process.env.PASSWORD_TEST || 'password123');
+    });
+
+    await test.step('Click login button', async () => {
+      await page.getByRole('button', { name: 'Login' }).click();
+    });
+
+    await test.step('Verify success message', async () => {
+      const message = page.locator('#message');
+      await expect(message).toBeVisible();
+      await expect(message).toHaveClass(/success/);
+      await expect(message).toContainText('Login berhasil');
+    });
+  });
+
+  test('@negative @high @login TC-LOGIN-002 Login gagal dengan kredensial salah', async ({ page }) => {
+    await test.step('Input wrong credentials', async () => {
+      await page.getByLabel('Username').fill('wronguser');
+      await page.getByLabel('Password').fill('wrongpass');
+    });
+
+    await test.step('Click login button', async () => {
+      await page.getByRole('button', { name: 'Login' }).click();
+    });
+
+    await test.step('Verify error message', async () => {
+      const message = page.locator('#message');
+      await expect(message).toBeVisible();
+      await expect(message).toHaveClass(/error/);
+      await expect(message).toContainText('Login gagal');
+    });
+  });
+});
+```
+
+**Cara menjalankan:**
+```bash
+npx playwright test tests/login.spec.ts
+```
+
 ## Input yang Dibutuhkan
 
 - Skenario test atau test case yang akan diotomasi
@@ -110,6 +280,142 @@ Untuk contoh spec Playwright, lihat [`examples/qa-web-automation/login-success.s
 3. Pastikan semua assertion pass
 4. Jalankan quality check (jika ada): `npm run lint`, `npm run type-check`
 5. Pastikan tidak ada `test.only`, `waitForTimeout`, atau hardcode kredensial
+
+## Troubleshooting
+
+### Browser tidak terinstall
+**Masalah:** Error "Executable doesn't exist" atau "browser not found"
+
+**Solusi:**
+```bash
+# Install Chromium browser
+npx playwright install chromium
+
+# Install semua browser (Chromium, Firefox, WebKit)
+npx playwright install
+
+# Install dengan dependencies (Linux only)
+npx playwright install --with-deps chromium
+```
+
+### Server tidak running saat test
+**Masalah:** Error "net::ERR_CONNECTION_REFUSED" atau "Failed to fetch"
+
+**Solusi:**
+1. Pastikan server aplikasi berjalan sebelum test
+2. Atau gunakan `webServer` config di `playwright.config.ts`:
+```typescript
+export default defineConfig({
+  webServer: {
+    command: 'npm run dev',
+    port: 3000,
+    timeout: 120000,
+    reuseExistingServer: !process.env.CI,
+  },
+});
+```
+
+### Element tidak ditemukan
+**Masalah:** Error "locator.click: Error: strict mode violation" atau "waiting for locator"
+
+**Solusi:**
+1. Gunakan locator yang lebih spesifik:
+```typescript
+// ❌ Salah - terlalu generic
+await page.locator('button').click();
+
+// ✅ Benar - spesifik dengan role dan name
+await page.getByRole('button', { name: 'Submit' }).click();
+```
+
+2. Tunggu element visible sebelum interaksi:
+```typescript
+await expect(page.getByRole('button')).toBeVisible();
+await page.getByRole('button').click();
+```
+
+3. Check apakah element ada di DOM:
+```typescript
+const button = page.getByRole('button');
+await expect(button).toHaveCount(1);
+```
+
+### Timeout error
+**Masalah:** Error "Timeout 30000ms exceeded"
+
+**Solusi:**
+1. Tingkatkan timeout untuk specific test:
+```typescript
+test('slow test', async ({ page }) => {
+  test.setTimeout(60000); // 60 detik
+  // ... test code
+});
+```
+
+2. Atau tingkatkan timeout global di config:
+```typescript
+export default defineConfig({
+  timeout: 60000, // 60 detik per test
+  expect: {
+    timeout: 10000, // 10 detik per assertion
+  },
+});
+```
+
+3. Gunakan auto-waiting Playwright (jangan pakai `waitForTimeout`):
+```typescript
+// ❌ Salah
+await page.waitForTimeout(3000);
+await page.click('button');
+
+// ✅ Benar - Playwright auto-wait
+await page.click('button');
+```
+
+### Environment variables tidak terbaca
+**Masalah:** `process.env.VARIABLE` returns `undefined`
+
+**Solusi:**
+1. Pastikan `.env` file ada di root project
+2. Install dan load `dotenv` di `playwright.config.ts`:
+```typescript
+import dotenv from 'dotenv';
+dotenv.config();
+```
+
+3. Restart test runner setelah update `.env`
+4. Check nama variable (case-sensitive):
+```bash
+# .env
+BASE_URL=http://localhost:3000  # ✅ UPPERCASE
+
+# test file
+process.env.BASE_URL  # ✅ Match
+process.env.base_url  # ❌ Wrong case
+```
+
+### Test pass lokal tapi fail di CI
+**Masalah:** Test berjalan di lokal tapi timeout/fail di CI environment
+
+**Solusi:**
+1. Gunakan `webServer` config untuk auto-start server
+2. Tambahkan retry untuk flaky tests:
+```typescript
+export default defineConfig({
+  retries: process.env.CI ? 2 : 0,
+});
+```
+
+3. Jalankan browser di headless mode di CI:
+```typescript
+export default defineConfig({
+  use: {
+    headless: true,
+  },
+});
+```
+
+4. Check resource limits di CI (memory, CPU)
 
 ## Batasan
 

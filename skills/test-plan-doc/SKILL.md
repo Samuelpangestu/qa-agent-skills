@@ -14,6 +14,203 @@ Buat dokumen Test Plan yang lengkap dan sesuai standar ISTQB CTAL-TM menggunakan
 - Saat perlu memastikan Test Plan memuat semua komponen yang diperlukan
 - Saat perlu memverifikasi Test Plan sudah sesuai standar ISTQB CTAL-TM
 
+## Quick Start Guide — Minimum Viable Test Plan
+
+**Untuk proyek kecil (< 10 test case), gunakan template minimal ini (1-2 halaman):**
+
+```markdown
+# TEST PLAN — [Nama Proyek]
+
+## 1. Tujuan
+- Memverifikasi [fitur utama] berfungsi sesuai requirement
+- Memastikan tidak ada defect critical/major yang blocking
+
+## 2. Scope
+**In Scope:**
+- [Fitur 1]
+- [Fitur 2]
+
+**Out of Scope:**
+- [Fitur yang tidak diuji + alasan]
+
+## 3. Entry Criteria
+- Requirement finalized dan approved
+- Environment test ready
+- Test data available
+
+## 4. Exit Criteria
+- 0 open defect Critical
+- Maks 2 open defect Major
+- Pass rate ≥ 95%
+- Semua test case critical/high dieksekusi
+
+## 5. Test Cases
+| ID | Fitur | Skenario | Priority | Status |
+|----|-------|----------|----------|--------|
+| TC-001 | [Fitur 1] | [Skenario 1] | Critical | [ ] |
+| TC-002 | [Fitur 1] | [Skenario 2] | High | [ ] |
+| TC-003 | [Fitur 2] | [Skenario 3] | High | [ ] |
+
+## 6. Risiko
+| Risiko | Mitigasi |
+|--------|----------|
+| [Risiko 1] | [Mitigasi 1] |
+
+## 7. Timeline
+- Mulai: [DD-MM-YYYY]
+- Selesai: [DD-MM-YYYY]
+```
+
+**Kapan pakai template minimal vs template lengkap (01_TEST_PLAN.md):**
+- **Minimal (1-2 halaman):** Proyek kecil, < 10 test case, timeline pendek (< 2 minggu), tim kecil (1-2 QA)
+- **Lengkap (10+ halaman):** Proyek medium-besar, > 10 test case, timeline panjang, tim besar, banyak stakeholder
+
+## Field Mandatory vs Optional per Skala Proyek
+
+### Proyek Kecil (< 10 test case)
+**Mandatory (WAJIB diisi):**
+- Tujuan pengujian
+- Scope (in scope & out of scope)
+- Entry & exit criteria (terukur)
+- Daftar test case minimal (ID, fitur, skenario, priority)
+- Timeline
+
+**Optional (boleh di-skip):**
+- Pendekatan pengujian detail
+- Risk matrix lengkap
+- Defect management process detail
+- Peran & tanggung jawab formal
+
+### Proyek Medium (10-50 test case)
+**Mandatory:**
+- Semua field proyek kecil +
+- Pendekatan pengujian (level, jenis, teknik)
+- Risiko & mitigasi
+- Defect management process
+- Peran & tanggung jawab
+
+**Optional:**
+- Traceability matrix detail
+- Performance/security testing plan (jika tidak relevan)
+
+### Proyek Besar (> 50 test case)
+**Mandatory:**
+- Semua field di atas +
+- Traceability matrix lengkap (requirement → test case)
+- Environment detail
+- Test data management
+- Tool & automation strategy
+- Communication plan
+
+## Test Management — QATM atau Manual Tracking?
+
+**QATM (QA Test Management) TIDAK WAJIB untuk semua proyek.** Pilih sesuai kebutuhan:
+
+### Opsi 1: QATM (untuk proyek medium-besar)
+**Cocok untuk:**
+- Proyek dengan > 50 test case
+- Tim QA > 3 orang
+- Butuh tracking defect formal
+- Butuh reporting ke stakeholder
+- Butuh integrasi dengan automation
+
+**Tools:**
+- QATM Spreadsheet (Google Sheets)
+- QA Dashboard
+- Jira integration
+
+### Opsi 2: Manual Tracking (untuk proyek kecil)
+**Cocok untuk:**
+- Proyek < 50 test case
+- Tim QA 1-2 orang
+- Timeline pendek (< 1 bulan)
+- Tidak perlu reporting formal
+
+**Tools sederhana:**
+- **Spreadsheet sederhana** (Google Sheets / Excel):
+  - Tab "Test Cases": ID, Fitur, Skenario, Priority, Status
+  - Tab "Execution": Tanggal, Tester, Result, Notes
+  - Tab "Defects": ID, Deskripsi, Severity, Status, Assigned To
+
+**Template spreadsheet minimal:**
+```
+Sheet 1: Test Cases
+| ID | Fitur | Skenario | Priority | Status |
+|----|-------|----------|----------|--------|
+| TC-001 | Login | Login berhasil | Critical | TODO |
+
+Sheet 2: Execution Log
+| Tanggal | Tester | TC_ID | Result | Notes |
+|---------|--------|-------|--------|-------|
+| 02-12-2026 | [Nama] | TC-001 | PASS | - |
+
+Sheet 3: Defects
+| ID | Deskripsi | Severity | Status | Assigned To |
+|----|-----------|----------|--------|-------------|
+| BUG-001 | [Deskripsi] | High | Open | [Nama] |
+```
+
+### Opsi 3: No Tracking Tool (untuk proyek sangat kecil)
+**Cocok untuk:**
+- Proyek < 10 test case
+- Solo QA
+- One-time testing
+- Tidak perlu audit trail
+
+**Tools:**
+- Test Plan dokumen (Markdown/Word) + checklist manual
+- Screenshot sebagai evidence
+- Email/chat untuk komunikasi defect
+
+## Contoh Test Plan Minimal (Copy-Paste Ready)
+
+**File: `test-plan-minimal.md`**
+```markdown
+# TEST PLAN — Demo Login App
+
+## 1. Tujuan
+- Memverifikasi fitur login berfungsi sesuai requirement
+- Memastikan tidak ada defect critical/major yang blocking
+
+## 2. Scope
+**In Scope:**
+- Login dengan kredensial valid
+- Login dengan kredensial invalid
+- Validasi form (required fields)
+
+**Out of Scope:**
+- Registration (akan diuji di sprint berikutnya)
+- Forgot password (belum ada di requirement)
+
+## 3. Entry Criteria
+- Requirement finalized dan approved
+- Environment test ready (localhost:3000)
+- Test data available (admin/password123)
+
+## 4. Exit Criteria
+- 0 open defect Critical
+- Maks 2 open defect Major
+- Pass rate ≥ 95%
+- Semua 4 test case dieksekusi
+
+## 5. Test Cases
+| ID | Fitur | Skenario | Priority | Status |
+|----|-------|----------|----------|--------|
+| TC-001 | Login | Login berhasil dengan kredensial valid | Critical | [ ] |
+| TC-002 | Login | Login gagal dengan username salah | High | [ ] |
+| TC-003 | Login | Login gagal dengan password salah | High | [ ] |
+| TC-004 | Login | Login gagal dengan kredensial kosong | Medium | [ ] |
+
+## 6. Risiko
+| Risiko | Mitigasi |
+|--------|----------|
+| Server tidak running saat test | Gunakan webServer config di Playwright |
+
+## 7. Timeline
+- Mulai: 02-12-2026
+- Selesai: 03-12-2026
+```
+
 ## Input yang Dibutuhkan
 
 - Requirement dokumen atau user stories yang akan diuji
