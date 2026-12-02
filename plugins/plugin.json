@@ -1,0 +1,76 @@
+{
+  "name": "qa-agent-skills",
+  "version": "1.0.0",
+  "description": "Koleksi skill AI agent untuk QA: web automation, test management, test planning, UAT, dan reporting",
+  "author": {
+    "name": "Samuel Pangestu",
+    "email": "samuel@example.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Samuelpangestu/qa-agent-skills.git"
+  },
+  "keywords": [
+    "qa",
+    "testing",
+    "automation",
+    "playwright",
+    "test-management",
+    "istqb",
+    "ai-agent"
+  ],
+  "skills": [
+    {
+      "name": "qa-web-automation",
+      "description": "Buat, perbaiki, atau jalankan test web automation Playwright yang stabil dan mudah dirawat",
+      "path": "skills/qa-web-automation/SKILL.md",
+      "category": "automation"
+    },
+    {
+      "name": "qa-web-automation-peruri",
+      "description": "Buat, perbaiki, atau jalankan test Speed lane Playwright di repo INADigital",
+      "path": "skills/qa-web-automation-peruri/SKILL.md",
+      "category": "automation"
+    },
+    {
+      "name": "test-manager",
+      "description": "Merencanakan, memantau, dan mengendalikan pengujian sesuai ISTQB CTAL-TM",
+      "path": "skills/test-manager/SKILL.md",
+      "category": "management"
+    },
+    {
+      "name": "test-plan-doc",
+      "description": "Buat dokumen Test Plan lengkap dari template 01_TEST_PLAN.md",
+      "path": "skills/test-plan-doc/SKILL.md",
+      "category": "documentation"
+    },
+    {
+      "name": "uat-doc",
+      "description": "Buat dokumen dan laporan UAT dari template 03_UAT_REPORT.md",
+      "path": "skills/uat-doc/SKILL.md",
+      "category": "documentation"
+    },
+    {
+      "name": "test-reporting",
+      "description": "Buat laporan test v1 (SIT Report + Test Execution Summary) dari data eksekusi QATM",
+      "path": "skills/test-reporting/SKILL.md",
+      "category": "reporting"
+    }
+  ],
+  "templates": {
+    "test-plan": "https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/01_TEST_PLAN.md",
+    "sit-report": "https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/02_SIT_REPORT.md",
+    "uat-report": "https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/03_UAT_REPORT.md",
+    "execution-summary": "https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/05_TEST_EXECUTION_SUMMARY.md"
+  },
+  "compatibility": {
+    "claude-code": ">=0.1.0",
+    "cursor": ">=0.1.0",
+    "codex": ">=0.1.0"
+  },
+  "install": {
+    "instructions": "Lihat README.md bagian 'Format 2: Plugin/Agent Marketplace'",
+    "script": null
+  }
+}

@@ -1,0 +1,280 @@
+---
+name: qa-web-automation-peruri
+description: Buat, perbaiki, atau jalankan test Speed lane Playwright di repo INADigital yang lolos speed doctor + speed check + speed run, mengikuti standar penamaan, tagging, dan helper yang sudah ada.
+---
+
+# QA Web Automation — Peruri Speed Lane
+
+Buat, perbaiki, atau jalankan test Speed lane Playwright di repo INADigital yang lolos `speed doctor` + `speed check` + `speed run`, mengikuti standar penamaan, tagging, dan helper yang sudah ada.
+
+Skill ini **spesifik untuk repo Playwright INADigital** yang menggunakan Speed lane. Untuk Playwright umum (proyek lain), gunakan skill `qa-web-automation`.
+
+## Kapan Dipakai
+
+- Saat QA INADigital perlu membuat test Speed baru di repo Playwright
+- Saat QA perlu memperbaiki test Speed yang gagal `speed check` atau `speed run`
+- Saat QA perlu menjalankan test Speed dan melaporkan hasilnya
+- Saat QA perlu memahami standar penamaan, tagging, dan helper Speed lane
+
+## Input yang Dibutuhkan
+
+- Skenario test atau TC ID yang akan diotomasi
+- Project, module, submodule, feature (sesuai struktur Speed)
+- URL target atau base URL environment
+- Actor/role yang akan dipakai (username/password dari test data sheet)
+- Environment (staging, production, dll)
+
+## Langkah Kerja
+
+### 1. Bind Request ke Repository
+
+- Baca `docs/AI_SPEED_CONTEXT.md` di repo target (bila ada)
+- Baca `AGENTS.md` di repo target
+- Inspect package scripts, test configuration, dan test terdekat sebelum memilih path, tag, command, atau framework
+- Jangan asumsikan setiap repo memakai Speed — pastikan repo ini memang menggunakan Speed lane
+
+### 2. Konfirmasi Mode yang Diminta
+
+**Create, extend, atau repair:** implementasi dan verifikasi scope yang diminta tanpa konfirmasi rutin di setiap langkah. Untuk repair, reproduksi atau inspect failure evidence sebelum membuat koreksi terkecil yang didukung.
+
+**Run unchanged:** eksekusi source yang dipilih tanpa edit. Failure mengotorisasi diagnosis, bukan rewrite yang tidak diminta.
+
+**Add steps:** pertahankan steps, Examples, dan assertions existing sambil menambahkan coverage yang diminta.
+
+**Review/report:** berikan assessment yang diminta; jangan menjalankan atau publish hanya untuk mendapatkan pass.
+
+### 3. Struktur File Speed
+
+**Path:** `tests/speed/<project>/<module>/<submodule>/<feature>/<scenario-name>.spec.ts`
+
+Contoh: `tests/speed/inadigital/cots/pertamina/login/login-success.spec.ts`
+
+Aturan:
+- Gunakan lowercase kebab-case untuk nama
+- Hindari segmen generik seperti `module-1` atau `new-test`
+- Pertahankan path spec existing saat repair — saran penamaan bukan alasan memindahkan skenario yang sudah terverifikasi
+
+### 4. Tagging dan Title
+
+Gunakan bentuk lengkap ini untuk test Speed baru:
+
+```typescript
+test('@speed @<positive|negative> @<critical|high|medium|low> @<module>-<submodule>-<suite>-<env> @<feature> <TC-ID> <business scenario>', async ({ page }) => {
+  // ...
+});
+```
+
+| Bagian | Aturan |
+|--------|--------|
+| `@speed` | Wajib untuk spec Speed baru |
+| Polarity | `@positive` atau `@negative` sesuai skenario bisnis |
+| Severity | `@critical`, `@high`, `@medium`, atau `@low` — pilih sesuai risiko |
+| Run-suite | Tag gabungan terdaftar, misal `@cots-pertamina-smoke-staging`. Match module/submodule ke scope repo yang approved dan environment ke config aktual |
+| Feature | Tag fitur bisnis yang jelas, misal `@login`, `@kelola-notifikasi`. Bukan pengganti run-suite, TC ID, atau severity |
+| TC ID | Identifier terdaftar persis seperti `TC-LOGIN-001`, `HCDPN.013`. Jangan karang ID |
+| Scenario | Hasil bisnis yang jelas, bukan hanya "test" atau aksi tool |
+
+Contoh title (ilustratif, bukan identitas test terdaftar):
+
+```typescript
+test('@speed @positive @high @cots-pertamina-smoke-staging @login TC-LOGIN-001 Login berhasil', async ({ page }) => {
+  // ...
+});
+```
+
+### 5. ENV Variables
+
+**Pola Google Sheet (untuk CI/CD):** `ACCOUNT_<ENV>_<PROJECT>_USERNAME_[OPTIONAL]`
+- Contoh: `ACCOUNT_STG_COTS_USERNAME_1`, `ACCOUNT_STG_PERISAI_USERNAME_ADMIN`
+- Juga berlaku untuk: `BASE_URL_<ENV>_<PROJECT>`, `ACCOUNT_<ENV>_<PROJECT>_PASSWORD`
+
+**Pola test code (source files):** `{ACCOUNT_<PROJECT>_USERNAME_[OPTIONAL]}`
+- Contoh: `{ACCOUNT_COTS_USERNAME_1}`, `{ACCOUNT_PERISAI_USERNAME_ADMIN}`
+- Juga: `{BASE_URL_COTS}`, `{ACCOUNT_PERTAMINA_PASSWORD}`
+
+**Data source:**
+- CI/CD: Google Sheet dengan prefix ENV
+- Local: file `.env` dengan prefix ENV
+- Test code: tanpa prefix ENV (resolveUtils auto-add berdasarkan variabel ENV)
+
+❌ Deprecated: `GMAIL_*_USERNAME`, `<ROLE>_<PROJECT>_USERNAME`
+
+### 6. Helper dan Configuration
+
+- Reuse helper login/OTP yang sudah ada di repo — jangan duplikasi di spec
+- Gunakan resolver yang sudah di-inspect dan referensi key yang approved persis
+- Di resolver normal tim, source memakai `{BASE_URL_PRODUCT}`/`{ACCOUNT_PRODUCT_EMAIL}` dan runtime menambahkan prefix environment. Inspect kontrak helper aktual sebelum transformasi key
+- Reuse flow OTP/email repo. Bila didukung, ambil baseline mailbox sebelum trigger email dan exclude pesan lama
+- Gunakan locator semantik yang stabil: test ID, role/name, label, lalu scoped stable CSS; XPath adalah pilihan terakhir
+
+### 7. Code Quality
+
+- Setiap test harus punya minimal satu `expect(...)` yang bermakna
+- Jangan commit `test.only`
+- Jangan gunakan `waitForTimeout` — gunakan auto-waiting Playwright dan web-first assertion
+- Prefer `getByTestId`, `getByRole`, `getByLabel`, lalu stable CSS. XPath adalah pilihan terakhir
+
+### 8. Verifikasi
+
+Jalankan pemeriksaan berikut:
+
+```bash
+# 1. Cek prasyarat
+npm run speed -- doctor
+
+# 2. Cek standar
+npm run speed -- check
+
+# 3. Jalankan spec penuh
+npm run speed -- run <spec-path>
+```
+
+Aturan verifikasi:
+- Jalankan spec penuh, termasuk semua Example yang relevan
+- Untuk perubahan helper shared, sertakan coverage dependen yang relevan
+- Jangan menjalankan business suite secara membabi-buta terhadap shared accounts
+- Baca hasil aktual dan failure evidence
+- Perbaiki defect script yang terbukti, lalu ulangi verifikasi penuh setelah edit source terakhir
+- Pass sebelumnya tidak memverifikasi revisi later
+
+### 9. Laporkan Hasil
+
+Gunakan kontrak hasil ringkas ini:
+
+```text
+Outcome: draft | verified locally | blocked | failed
+Source: repo, branch, commit/revision, uncommitted changes
+Scope: spec paths, TC IDs, Examples, environment and actor reference (no secrets)
+Change: requested behavior and minimal correction
+Browser: command, counts passed/failed/skipped/expected-failed and duration
+Quality: command/version, blocking findings and advisory findings separately
+Evidence: same-run sanitized report/trace paths; CI/MR link only if actually created
+Remaining: unavailable checks, expected/actual blocker, next owner action
+```
+
+Jangan fabrikasi count, timing, hash source, link evidence, atau status CI.
+
+## Output yang Diharapkan
+
+- Test Speed yang lolos `speed doctor` + `speed check` + `speed run`
+- Test mengikuti standar penamaan, tagging, dan helper yang sudah ada
+- Test stabil dan mudah dirawat
+- Laporan hasil yang ringkas dan bisa di-review
+
+## Template yang Dipakai
+
+Skill ini tidak memakai template dokumen. Output adalah source code test automation (`.spec.ts`).
+
+Untuk contoh spec Speed, lihat [`examples/qa-web-automation-peruri/login-success.spec.ts`](../../examples/qa-web-automation-peruri/login-success.spec.ts).
+
+## Cara Verifikasi
+
+1. Jalankan `npm run speed -- doctor` — pastikan semua prasyarat terpenuhi
+2. Jalankan `npm run speed -- check` — pastikan tidak ada violation standar
+3. Jalankan `npm run speed -- run <spec-path>` — pastikan semua Example pass
+4. Baca hasil aktual dan failure evidence
+5. Ulangi verifikasi setelah edit source terakhir
+
+## Batasan
+
+- Skill ini adalah panduan agent, bukan worker QA Platform otomatis
+- Skill ini tidak menyediakan guard repair otomatis, browser hosted, atau reporting Platform
+- Skill ini tidak mengotorisasi merge atau deployment
+- Skill ini tidak menyediakan kredensial atau akses ke environment test — user harus menyediakannya melalui test data sheet
+- Skill ini tidak menjamin test pass — test pass bergantung pada kualitas aplikasi dan test data
+- Skill ini spesifik untuk repo Playwright INADigital yang menggunakan Speed lane — untuk proyek lain, gunakan `qa-web-automation`
+
+## Cara Memahami Konteks
+
+**Sumber konteks yang dibaca:**
+1. `docs/AI_SPEED_CONTEXT.md` di repo target
+2. `AGENTS.md` di repo target
+3. Konfigurasi Playwright (`playwright.speed.config.ts`)
+4. Helper/fixture yang sudah ada (login, OTP, dll)
+5. Test Speed yang sudah ada di scope yang sama
+6. Environment variables dan test data sheet
+
+**Urutan membaca:**
+1. Baca `AI_SPEED_CONTEXT.md` terlebih dahulu
+2. Baca `AGENTS.md`
+3. Baca konfigurasi Playwright Speed
+4. Baca helper/fixture yang relevan
+5. Baca test Speed yang sudah ada di scope yang sama
+6. Baca environment variables dan test data sheet
+
+**Bila konteks tidak cukup:**
+- Tanyakan ke user untuk requirement yang tidak jelas
+- Tanyakan ke user untuk data test yang tidak tersedia
+- Tandai field sebagai `[Perlu dikonfirmasi]` — jangan dikarang
+
+## Tujuan Tiap Field (dalam Test Speed)
+
+| Field | Tujuan | Contoh Isi yang Benar | Contoh Isi yang Salah |
+|-------|--------|----------------------|----------------------|
+| Test title | Mengidentifikasi test dengan lengkap | `@speed @positive @high @cots-pertamina-smoke-staging @login TC-LOGIN-001 Login berhasil` | `test login` |
+| File path | Mengorganisir test sesuai struktur Speed | `tests/speed/inadigital/cots/pertamina/login/login-success.spec.ts` | `tests/login.spec.ts` |
+| Run-suite tag | Mengelompokkan test untuk eksekusi gabungan | `@cots-pertamina-smoke-staging` | `@smoke` |
+| TC ID | Identifier terdaftar untuk traceability | `TC-LOGIN-001` | `TC001` |
+| Locator | Mengidentifikasi elemen UI dengan stabil | `page.getByRole('button', { name: 'Masuk' })` | `page.locator('div > button:nth-child(2)')` |
+| Assertion | Memverifikasi hasil yang diharapkan | `await expect(page).toHaveURL('/dashboard')` | `await page.waitForTimeout(3000)` |
+| ENV variable | Menyediakan data test secara aman | `{ACCOUNT_COTS_USERNAME_1}` | `'admin123'` |
+
+## Standar yang Ditegakkan Skill Ini
+
+### Standar Speed Lane INADigital
+
+**Standar apa:**
+- Path file HARUS mengikuti pola: `tests/speed/<project>/<module>/<submodule>/<feature>/<scenario>.spec.ts`
+- Tagging HARUS lengkap: `@speed`, `@positive`/`@negative`, severity (`@critical`/`@high`/`@medium`/`@low`), run-suite tag (`@<module>-<submodule>-<suite>-<env>`), feature tag, dan TC ID
+- Environment variables HARUS mengikuti pola: `{BASE_URL_[PROJECT]}`, `{ACCOUNT_[PROJECT]_USERNAME}`, `{ACCOUNT_[PROJECT]_PASSWORD}` — di-resolve dengan `resolveUtils.resolvedValue()`
+- Verifikasi WAJIB sebelum commit: `speed doctor` + `speed check` + `speed run <spec-path>`
+- DILARANG hardcode kredensial, DILARANG `waitForTimeout`, DILARANG `test.only`
+- Setiap test HARUS memiliki minimal satu `expect(...)` yang bermakna
+
+**Sumber:**
+- `docs/AI_SPEED_CONTEXT.md` di repo `inadigital-web-test-automation-playwright` (261 baris)
+- `.agents/skills/qa-web-automation/SKILL.md` di repo `inadigital-web-test-automation-playwright` (259 baris)
+- `skills/` di repo `qa-automation-agent` (11 skill)
+- `docs/AI_SPEED_AGENT_LATEST.md` di repo `qa-automation-agent`
+- `docs/AI_SPEED_AGENT_TECHNICAL_REFERENCE.md` di repo `qa-automation-agent`
+- `AGENTS.md` di repo `qa-automation-agent`
+
+**Langkah verifikasi:**
+1. Check path file mengikuti pola `tests/speed/<project>/<module>/<submodule>/<feature>/<scenario>.spec.ts`
+2. Check tagging lengkap: `@speed`, polarity, severity, run-suite, feature, TC ID
+3. Check environment variables mengikuti pola `{BASE_URL_[PROJECT]}`, `{ACCOUNT_[PROJECT]_*}`
+4. Check tidak ada hardcode kredensial
+5. Check tidak ada `waitForTimeout` atau `test.only`
+6. Jalankan `npm run speed -- doctor` — pastikan semua prasyarat terpenuhi
+7. Jalankan `npm run speed -- check` — pastikan tidak ada violation standar
+8. Jalankan `npm run speed -- run <spec-path>` — pastikan semua Example pass
+
+### Standar Playwright Best Practices (General)
+
+**Standar apa:**
+- Locator harus stabil dan semantik: `getByTestId`, `getByRole`, `getByLabel` (prioritas), lalu CSS stabil. XPath hanya pilihan terakhir.
+- Assertion harus web-first: `expect(locator).toBeVisible()`, `toHaveText()`, `toHaveValue()`, dll.
+- Auto-waiting Playwright — DILARANG `waitForTimeout`
+- Satu test = satu skenario bisnis yang jelas
+
+**Sumber:**
+- Playwright official documentation
+- [lackeyjb/playwright-skill](https://github.com/lackeyjb/playwright-skill) (MIT)
+
+**Langkah verifikasi:**
+1. Check semua locator menggunakan `getByRole`, `getByLabel`, `getByTestId`, atau CSS stabil
+2. Check semua assertion menggunakan web-first assertion
+3. Check tidak ada `waitForTimeout` dalam kode
+4. Check setiap test memiliki minimal satu `expect(...)` yang bermakna
+
+## References
+
+Skill ini diadaptasi dari sumber internal INADigital:
+- `docs/AI_SPEED_CONTEXT.md` di repo `inadigital-web-test-automation-playwright` (261 baris)
+- `.agents/skills/qa-web-automation/SKILL.md` di repo `inadigital-web-test-automation-playwright` (259 baris)
+- `skills/` di repo `qa-automation-agent` (11 skill: generate-script, repair-test-step, extend-existing, local-browser-assistance, author-fixture, explain-stuck, explain-setup-failure, ai-review-precheck, generate-uat, generate-ui-contract, senior-qa-manager)
+- `docs/AI_SPEED_AGENT_LATEST.md` di repo `qa-automation-agent`
+- `docs/AI_SPEED_AGENT_TECHNICAL_REFERENCE.md` di repo `qa-automation-agent`
+- `AGENTS.md` di repo `qa-automation-agent`
+
+Skill ini tidak memiliki padanan di repo trending GitHub — ini spesifik INADigital/QA Platform.
