@@ -9,16 +9,17 @@ Data from last 5 merged MRs in api-test-core (before self-check tool):
 
 | MR# | Developer | Date | Files | Lines +/- | BLOCKER | WARNING | SUGGESTION | Rule IDs Violated |
 |-----|-----------|------|-------|-----------|---------|---------|------------|-------------------|
-| #114 | Samuel | 12/3 | 2 | +261/-33 | 2 | 1 | 3 | R10, R15 |
-| #113 | Samuel | 12/3 | 3 | +21/-13 | 1 | 1 | 2 | R17 |
+| #114 | Samuel | 12/3 | 2 | +261/-33 | 0 | 1 | 3 | TEST-EVIDENCE |
+| #113 | Samuel | 12/3 | 3 | +21/-13 | 0 | 1 | 2 | TEST-EVIDENCE |
 | #111 | Samuel | 12/3 | 3 | +43/-4 | 0 | 0 | 0 | - |
 | #110 | Samuel | 12/3 | 3 | +4/-4 | 0 | 0 | 0 | - |
-| #109 | Samuel | 12/3 | 6 | +435/-167 | 0 | 2 | 2 | R7, R10 |
+| #109 | Samuel | 12/3 | 6 | +435/-167 | 0 | 2 | 2 | TEST-EVIDENCE, PERFORMANCE |
 
 **Baseline Summary:**
-- Total: 3 BLOCKER, 4 WARNING, 7 SUGGESTION
-- Average per MR: 0.6 BLOCKER, 0.8 WARNING, 1.4 SUGGESTION
-- Most common violations: R10 (hardcoded credentials), R15 (magic numbers), R17 (assertion quality)
+- Total: 0 BLOCKER, 4 WARNING, 7 SUGGESTION
+- Average per MR: 0 BLOCKER, 0.8 WARNING, 1.4 SUGGESTION
+- Most common warnings: TEST-EVIDENCE (missing test execution proof), PERFORMANCE (caching without TTL)
+- Note: "Quality Issues" in Quick Stats = WARNING count, NOT BLOCKER. BLOCKER section explicitly states "Tidak ada blocker" for all 5 MRs.
 
 ## Group A: With Self-Check (Target: 5 MRs)
 
@@ -82,5 +83,6 @@ Data from last 5 merged MRs in api-test-core (before self-check tool):
 
 - MRs with `ai-prompt/` prefix skip version bump and are config-only — not suitable for A/B test
 - Need MRs with actual code changes (Java, Python, TypeScript) to measure self-check impact
-- Baseline shows low BLOCKER rate (0.6/MR) — may need larger sample or longer test period
-- Most violations are R10 (credentials), R15 (magic numbers), R17 (assertion quality) — self-check should catch these
+- Baseline shows 0 BLOCKER across all 5 MRs — BLOCKER section explicitly states "Tidak ada blocker" for each
+- Most common warnings are TEST-EVIDENCE (missing test execution proof) and PERFORMANCE (caching without TTL)
+- SUGGESTION count averages 1.4/MR — mostly maintainability and code-quality improvements
