@@ -13,8 +13,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **QA-SEC-003** — Authorization Standards. Role-based access control (RBAC), resource ownership validation, principle of least privilege, protection against horizontal and vertical privilege escalation, and API endpoint authorization.
 - **QA-SEC-004** — Data Protection Standards. Data classification, encryption at rest and in transit, data masking in logs, data retention and deletion policies, and GDPR compliance (right to access, right to erasure).
 - **QA-SEC-005** — API Security Standards. Rate limiting, CORS configuration, JWT security, input validation, API versioning, security headers, error handling, and API documentation security.
+- **QA-FE-001** — Component Structure Standards. Props validation, default values, component composition, separation of concerns, and component naming conventions for React/Vue/Angular.
+- **QA-FE-002** — State Management Standards. Local vs global state decisions, state normalization, immutable state updates, derived state, and state colocation patterns.
+- **QA-FE-003** — Accessibility Standards. Semantic HTML, ARIA labels, keyboard navigation, color contrast (WCAG 2.1 AA), focus indicators, and form accessibility.
+- **QA-FE-004** — Performance Standards. Code splitting, memoization (React.memo/useMemo/useCallback), lazy loading images, virtualization for large lists, and bundle size optimization.
+- **QA-FE-005** — Frontend Security Standards. XSS prevention, secure token storage, Content Security Policy, CSRF protection, secure API communication, and dependency security.
+- **QA-PRD-001** — Business Logic Validation Standards. Workflow validation, state machine implementation, business rule enforcement, and edge case handling.
+- **QA-PRD-002** — Data Integrity Standards. Foreign key constraints, cascade rules, audit trails, data validation, and transaction management.
+- **QA-PRD-003** — User Experience Standards. Error handling, loading states, empty states, user feedback, and progressive disclosure.
+- **QA-PRD-004** — Integration Patterns Standards. Retry logic with exponential backoff, circuit breaker pattern, timeout handling, graceful degradation, idempotency keys, and rate limiting awareness.
 
-All security-privacy rules are BLOCKER severity and based on OWASP Top 10 guidelines. Public-safe — no internal content.
+All security-privacy rules are BLOCKER severity. Frontend-stack and product-rules are WARNING severity (except where noted as BLOCKER). All rules are based on industry standards (OWASP, WCAG 2.1, React best practices). Public-safe — no internal content.
 
 ## [0.3.0] - 2026-12-03
 
