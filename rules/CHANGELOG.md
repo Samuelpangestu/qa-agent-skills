@@ -7,7 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-No unreleased changes.
+### Added
+- **REVIEW-SCOPE** — new rule: AI review must only review the current diff (MR vs target branch). Never flag pre-existing code that is already in main. After rebase/push, resolve stale inline threads whose files or lines are no longer in the current diff. Based on MR !528 case where thread 85355 remained open after rebase made the file identical to main.
 
 ## [0.2.0] - 2026-12-03
 
