@@ -56,6 +56,12 @@
       "description": "Buat laporan test v1 (SIT Report + Test Execution Summary) dari data eksekusi QATM",
       "path": "skills/test-reporting/SKILL.md",
       "category": "reporting"
+    },
+    {
+      "name": "ai-review-compliance",
+      "description": "Memastikan code mematuhi rule AI review (R1-R21) sehingga minim feedback dari AI reviewer",
+      "path": "skills/ai-review-compliance/SKILL.md",
+      "category": "review"
     }
   ],
   "templates": {

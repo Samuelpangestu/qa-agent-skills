@@ -12,6 +12,7 @@ Repo public berisi **skill AI agent untuk QA** yang bisa dipakai langsung oleh t
 | `test-plan-doc` | Generator dokumen Test Plan dari template 01_TEST_PLAN.md — isi tiap section dengan data proyek dan traceability |
 | `uat-doc` | Generator dokumen UAT dari template 03_UAT_REPORT.md — acceptance criteria, skenario, bukti eksekusi, sign-off |
 | `test-reporting` | Generator laporan SIT Report (template 02) + Test Execution Summary (template 05) + pelacakan eksekusi QATM |
+| `ai-review-compliance` | Memastikan code mematuhi rule AI review (R1-R21) sehingga minim feedback dari AI reviewer |
 
 ## Cara Pakai
 
