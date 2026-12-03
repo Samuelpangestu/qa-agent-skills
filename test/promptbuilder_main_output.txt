@@ -1,0 +1,133 @@
+=== DUAL-RUN TEST: PromptBuilder ===
+Branch: unknown
+Commit: unknown
+
+Input Parameters:
+  Feature Name: Login
+  Collection Name: MBG Authentication API
+  Product Name: MBG
+  Number of Requests: 2
+
+=== GENERATED PROMPT ===
+Generate Cucumber/Gherkin scenarios for testing the 'Login' feature based on the following Postman collection requests.
+
+Context: This is for API testing automation using Java, RestAssured, and Cucumber framework. Generate GENERIC test scenarios that can be adapted for any application product.
+
+CRITICAL REQUIREMENTS - Follow these patterns EXACTLY:
+
+FRAMEWORK ALIGNMENT RULES:
+1. TAGS: Use @positive/@negative for each scenarios
+2. STEP DEFINITIONS: Use EXACT step patterns from existing framework
+3. BASE URL: Use {BASE_URL_{PRODUCT/SERVICE}} format
+4. CREDENTIALS: Use ACCOUNT_MBG_{ROLE} format (no STAGING prefix)
+5. SCHEMA: Use mbg/{feature}.json format
+6. VARIABLE PLACEHOLDERS: Use <Variable> format for Examples table data, {VARIABLE} format for scenario headers or base url
+
+SUCCESSFUL LOGIN SCENARIOS - Follow this EXACT pattern:
+@positive
+Scenario Outline: User Successfully Login
+  Given client login on "MBG" with credential "<Credential>" and sends a POST request to "{BASE_URL_{PRODUCT/SERVICE}}/v1/auth/login"
+  Then the response status code should be <StatusCode>
+  And the response body should match with json schema "<Schema>"
+  Examples:
+    | Credential                    | StatusCode | Schema                        |
+    | ACCOUNT_MBG_ADMIN           | 200        | mbg/login.json           |
+    | ACCOUNT_MBG_USER            | 200        | mbg/login.json           |
+    | ACCOUNT_MBG_MANAGER         | 200        | mbg/login.json           |
+```
+
+FAILED LOGIN SCENARIOS - Follow this EXACT pattern:
+```gherkin
+@negative
+Scenario Outline: User Failed Login due to Invalid Credential
+  When client send a "POST" request to "{BASE_URL_{PRODUCT/SERVICE}}/v1/auth/login" with body:
+  """
+  {
+    "email": "{User}",
+    "password": "{Password}"
+  }  """
+  Then the response status code should be <StatusCode>
+  Examples:
+    | No | Condition                              | User                                           | Password                                          | ResponCode | Message                        |
+    | 1  | Valid email, invalid password          | "{ACCOUNT_STAGING_MBG_ADMIN_EMAIL}"    | "wrongpassword"                          | 400        | "Username/Password Anda Salah" |
+    | 2  | Invalid email, valid password          | "invalid@dummy.com"                          | "{ACCOUNT_STAGING_MBG_ADMIN_PASSWORD}" | 400        | "Username/Password Anda Salah" |
+    | 3  | Both email and password are invalid    | "invalid@dummy.com"                          | "wrongpassword"                         | 400        | "Username/Password Anda Salah" |
+    | 4  | Email field is empty                   | ""                                           | "{ACCOUNT_STAGING_MBG_ADMIN_PASSWORD}" | 400        | "Email is Missing, Empty, or Null." |
+    | 5  | Password field is empty                | "{ACCOUNT_STAGING_MBG_ADMIN_EMAIL}"    | ""                                     | 400        | "Password is Missing, Empty, or Null." |
+    | 6  | Both email and password fields empty   | ""                                           | ""                                     | 400        | "Email is Missing, Empty, or Null." |
+    | 7  | Whitespace only in credentials         | " "                                          | " "                                    | 500        | "Login Failed"                |
+    | 8  | Not registered email                   | "unregistered.test@dummy.com"                | "password123"                          | 400        | "Username/Password Anda Salah" |
+    | 9  | SQL injection attempt                  | "' OR 1=1 --"                               | "' OR 1=1 --"                         | 500        | "Login Failed"                |
+    | 10 | XSS payload                           | "<script>alert(1)</script>"                 | "<script>alert(1)</script>"           | 500        | "Login Failed"                |
+    | 11 | Special characters in credentials      | "<()&*#$%!"                                 | "<()&*#$%!"                           | 500        | "Login Failed"                |
+```
+
+SCENARIO NAMING CONVENTIONS:
+- Positive scenarios: 'Scenario Outline: User Successfully [Action]'
+- Negative scenarios: 'Scenario Outline: User Failed to [Action] - [Reason]'
+- Examples:
+  ✓ User Successfully Generate QR Image
+  ✓ User Successfully Get Product List
+  ✓ User Successfully Update Profile
+  ✗ User Failed to Generate QR Image - Invalid Serial Number
+  ✗ User Failed to Get Product List - Unauthorized Access
+  ✗ User Failed to Update Profile - Missing Required Fields
+
+COMMON USER ROLES TO USE:
+- ADMIN (Administrator with full system access)
+- USER (Regular user with basic access)
+- MANAGER (Manager with elevated permissions)
+- CUSTOMER (Customer/client user)
+- MODERATOR (Content moderator)
+- GUEST (Limited access user)
+- OPERATOR (System operator)
+- SUPERVISOR (Supervisor role)
+
+VARIABLE NAMING CONVENTIONS:
+- Product: MBG
+- Environment: STAGING (default)
+- Credentials: ACCOUNT_STAGING_MBG_{ROLE}_EMAIL/PASSWORD
+- Base URL: BASE_URL_MBG
+- Schema Path: mbg/{feature}.json
+
+Collection: MBG Authentication API
+Feature: Login
+Product Context: MBG
+
+COLLECTION DETAILS:
+Collection: MBG Authentication API
+Feature: Login
+Product: MBG
+Endpoint: {BASE_URL_{PRODUCT/SERVICE}}/v1/auth/login
+
+Postman Requests to Convert:
+1. Login
+   Method: POST
+   URL: https://api.mbg.go.id/v1/auth/login
+   Headers: {Content-Type=application/json}
+   Body: {"email": "[EMAIL_REDACTED]@example.com", "password": "password123"}
+
+2. Get Profile
+   Method: GET
+   URL: https://api.mbg.go.id/v1/users/profile
+   Headers: {Authorization=Bearer {{token}}}
+
+FINAL REQUIREMENTS:
+1. Generate ONLY the complete .feature file content
+2. Use the EXACT endpoint from Postman: {BASE_URL_{PRODUCT/SERVICE}}/v1/auth/login
+3. Use MBG as product name consistently
+4. Follow the exact step definition patterns shown above
+5. Use {VARIABLE} format for placeholders, not <Variable>
+6. Include both positive and negative scenarios
+7. Use proper @positive and @negative tags above Scenario or Scenario Outline
+8. Ensure all Examples tables are properly formatted
+9. Match the exact credential naming: ACCOUNT_MBG_{ROLE}
+10. Use exact schema naming: mbg/{feature}.json
+
+11. USE THE EXACT ENDPOINTS FROM THE POSTMAN COLLECTION: {BASE_URL_{PRODUCT/SERVICE}}/v1/auth/login
+
+12. SCENARIO NAMING: Use 'User Successfully [Action]' for @positive and 'User Failed to [Action] - [Reason]' for @negative scenarios
+13. For all step: Then the response status code should be, it should be     Then the response status code should be <StatusCode>
+13. For {User}, {Password}, {Credential}, {TestData}, it should use <User>, <Password>, <Credential>, <TestData>
+Generate ONLY the complete .feature file content following the exact patterns shown above. Create multiple scenarios for different user roles (Admin, User, Manager, Customer, Moderator) following the same pattern structure.
+=== END OF PROMPT ===
