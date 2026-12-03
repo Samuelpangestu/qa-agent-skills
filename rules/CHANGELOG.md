@@ -20,7 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `automation-contract/execution-tags.md` - Execution tag format and placement
 - `automation-contract/environment-config.md` - Environment configuration standards
 
-## [1.0.0] - 2026-12-03
+## [0.1.0] - 2026-12-03
 
 ### Added
 - Initial release of QA Agent Skills rules
