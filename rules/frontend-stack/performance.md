@@ -1,158 +1,93 @@
 ---
 id: QA-FE-004
-title: "Performance Standards"
+title: "Performance Optimization Standards"
 category: frontend-stack
 severity: WARNING
 domains: web
 public: true
 last_updated: 2026-12-04
-source: React/Vue performance optimization, web-test-core review prompts
+source: Web performance best practices, Core Web Vitals
 ---
 
-# QA-FE-004: Performance Standards
+# QA-FE-004: Performance Optimization Standards
 
 ## Deskripsi
 
-Standar performance optimization untuk frontend aplikasi untuk memastikan fast load times, smooth interactions, dan efficient resource usage. Rule ini mencakup code splitting, lazy loading, memoization, dan bundle size optimization.
+Standar optimasi performance frontend untuk memastikan aplikasi cepat, responsive, dan efisien. Rule ini mencakup code splitting, lazy loading, memoization, dan asset optimization.
 
 ## Kapan Berlaku
 
-- Saat mengoptimasi performance aplikasi frontend
-- Saat mengimplementasi route-based code splitting
-- Saat menggunakan React.memo, useMemo, atau useCallback
-- Saat mengimplementasi lazy loading untuk images dan components
-- Saat analyzing bundle size
+- Saat membuat komponen React/Vue/Angular
+- Saat mengimplementasi routing dan navigation
+- Saat loading images dan media
+- Saat menggunakan heavy libraries
+- Saat optimize bundle size
 
 ## Cara Patuh
 
 ### 1. Code Splitting (RECOMMENDED)
 
-**RECOMMENDED:** Gunakan code splitting untuk mengurangi initial bundle size.
+**RECOMMENDED:** Gunakan code splitting untuk memecah bundle menjadi chunks yang lebih kecil.
 
 **❌ SALAH:**
 ```javascript
-// All components in one bundle
+// Semua komponen dalam satu bundle besar
 import HomePage from './pages/HomePage';
-import AboutPage from './pages/AboutPage';
 import DashboardPage from './pages/DashboardPage';
 import SettingsPage from './pages/SettingsPage';
 
 function App() {
   return (
-    <Router>
-      <Route path="/" component={HomePage} />
-      <Route path="/about" component={AboutPage} />
-      <Route path="/dashboard" component={DashboardPage} />
-      <Route path="/settings" component={SettingsPage} />
-    </Router>
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/dashboard" element={<DashboardPage />} />
+      <Route path="/settings" element={<SettingsPage />} />
+    </Routes>
   );
 }
 ```
 
 **✅ BENAR:**
 ```javascript
-// Route-based code splitting
+// Code splitting dengan React.lazy
 import { lazy, Suspense } from 'react';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
-const AboutPage = lazy(() => import('./pages/AboutPage'));
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 
 function App() {
   return (
-    <Router>
-      <Suspense fallback={<Loading />}>
-        <Route path="/" component={HomePage} />
-        <Route path="/about" component={AboutPage} />
-        <Route path="/dashboard" component={DashboardPage} />
-        <Route path="/settings" component={SettingsPage} />
-      </Suspense>
-    </Router>
+    <Suspense fallback={<Loading />}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/settings" element={<SettingsPage />} />
+      </Routes>
+    </Suspense>
   );
 }
 ```
 
 ### 2. Memoization (RECOMMENDED)
 
-**RECOMMENDED:** Gunakan React.memo, useMemo, dan useCallback untuk prevent unnecessary re-renders.
+**RECOMMENDED:** Gunakan useMemo dan useCallback untuk prevent unnecessary re-renders.
 
 **❌ SALAH:**
 ```javascript
-// Re-renders on every parent render
-function ExpensiveComponent({ data, onClick }) {
-  // Expensive computation
-  const processed = data.map(item => heavyComputation(item));
+function ProductList({ products, filter }) {
+  // Computed setiap render
+  const filteredProducts = products.filter(p => p.category === filter);
   
-  return (
-    <div onClick={onClick}>
-      {processed.map(item => <div key={item.id}>{item.value}</div>)}
-    </div>
-  );
-}
-```
-
-**✅ BENAR:**
-```javascript
-// Memoized component
-const ExpensiveComponent = React.memo(({ data, onClick }) => {
-  // Memoized computation
-  const processed = useMemo(
-    () => data.map(item => heavyComputation(item)),
-    [data]
-  );
+  // Function recreated setiap render
+  const handleClick = (id) => {
+    console.log('Clicked:', id);
+  };
   
-  return (
-    <div onClick={onClick}>
-      {processed.map(item => <div key={item.id}>{item.value}</div>)}
-    </div>
-  );
-});
-
-// Memoized callback
-function ParentComponent() {
-  const handleClick = useCallback(() => {
-    console.log('clicked');
-  }, []);
-  
-  return <ExpensiveComponent data={data} onClick={handleClick} />;
-}
-```
-
-### 3. Lazy Loading Images (RECOMMENDED)
-
-**RECOMMENDED:** Gunakan lazy loading untuk images di bawah the fold.
-
-**❌ SALAH:**
-```html
-<!-- All images load immediately -->
-<img src="hero.jpg" alt="Hero" />
-<img src="product1.jpg" alt="Product 1" />
-<img src="product2.jpg" alt="Product 2" />
-<img src="product3.jpg" alt="Product 3" />
-```
-
-**✅ BENAR:**
-```html
-<!-- Lazy loading for below-the-fold images -->
-<img src="hero.jpg" alt="Hero" /> <!-- Above the fold, load immediately -->
-<img src="product1.jpg" alt="Product 1" loading="lazy" />
-<img src="product2.jpg" alt="Product 2" loading="lazy" />
-<img src="product3.jpg" alt="Product 3" loading="lazy" />
-```
-
-### 4. Virtualization (RECOMMENDED untuk Large Lists)
-
-**RECOMMENDED:** Gunakan virtualization untuk large lists (100+ items).
-
-**❌ SALAH:**
-```javascript
-// Render all 1000 items
-function LargeList({ items }) {
   return (
     <div>
-      {items.map(item => (
-        <div key={item.id}>{item.name}</div>
+      {filteredProducts.map(p => (
+        <ProductItem key={p.id} product={p} onClick={handleClick} />
       ))}
     </div>
   );
@@ -161,20 +96,98 @@ function LargeList({ items }) {
 
 **✅ BENAR:**
 ```javascript
-// Virtualized list
+import { useMemo, useCallback } from 'react';
+
+function ProductList({ products, filter }) {
+  // Memoized computation
+  const filteredProducts = useMemo(
+    () => products.filter(p => p.category === filter),
+    [products, filter]
+  );
+  
+  // Memoized function
+  const handleClick = useCallback((id) => {
+    console.log('Clicked:', id);
+  }, []);
+  
+  return (
+    <div>
+      {filteredProducts.map(p => (
+        <ProductItem key={p.id} product={p} onClick={handleClick} />
+      ))}
+    </div>
+  );
+}
+```
+
+### 3. Image Optimization (BLOCKER)
+
+**BLOCKER:** Optimize images untuk web (format, size, lazy loading).
+
+**❌ SALAH:**
+```html
+<!-- Image besar tanpa optimization -->
+<img src="hero-banner.png" alt="Hero" />
+
+<!-- Tidak ada lazy loading -->
+<img src="product-1.jpg" alt="Product 1" />
+<img src="product-2.jpg" alt="Product 2" />
+<img src="product-3.jpg" alt="Product 3" />
+```
+
+**✅ BENAR:**
+```html
+<!-- Optimized images -->
+<img 
+  src="hero-banner.webp" 
+  srcset="hero-banner-400.webp 400w, hero-banner-800.webp 800w"
+  sizes="(max-width: 600px) 400px, 800px"
+  alt="Hero"
+  loading="eager"
+  width="800"
+  height="400"
+/>
+
+<!-- Lazy loading untuk below-the-fold images -->
+<img src="product-1.webp" alt="Product 1" loading="lazy" width="300" height="300" />
+<img src="product-2.webp" alt="Product 2" loading="lazy" width="300" height="300" />
+<img src="product-3.webp" alt="Product 3" loading="lazy" width="300" height="300" />
+```
+
+### 4. Virtual Scrolling (RECOMMENDED)
+
+**RECOMMENDED:** Gunakan virtual scrolling untuk long lists (100+ items).
+
+**❌ SALAH:**
+```javascript
+// Render semua 1000 items sekaligus
+function ProductList({ products }) {
+  return (
+    <div>
+      {products.map(p => (
+        <ProductItem key={p.id} product={p} />
+      ))}
+    </div>
+  );
+}
+```
+
+**✅ BENAR:**
+```javascript
+// Virtual scrolling dengan react-window
 import { FixedSizeList } from 'react-window';
 
-function LargeList({ items }) {
+function ProductList({ products }) {
   return (
     <FixedSizeList
       height={600}
-      itemCount={items.length}
-      itemSize={50}
+      itemCount={products.length}
+      itemSize={100}
       width="100%"
     >
       {({ index, style }) => (
         <div style={style}>
-          {items[index].name}
+          <ProductItem product={products[index]} />
         </div>
       )}
     </FixedSizeList>
@@ -182,30 +195,41 @@ function LargeList({ items }) {
 }
 ```
 
-### 5. Bundle Size Optimization (RECOMMENDED)
+### 5. Bundle Analysis (RECOMMENDED)
 
-**RECOMMENDED:** Monitor dan optimize bundle size.
+**RECOMMENDED:** Analyze bundle size secara berkala.
 
-**Tools:**
-- `webpack-bundle-analyzer` untuk visualisasi bundle
-- `source-map-explorer` untuk React apps
-- `lighthouse` untuk performance metrics
+**✅ BENAR:**
+```bash
+# Install bundle analyzer
+npm install --save-dev webpack-bundle-analyzer
 
-**Best Practices:**
-- Tree shaking: gunakan ES6 imports
-- Dynamic imports untuk large libraries
-- Avoid moment.js, use date-fns atau day.js
-- Use lodash-es instead of lodash
+# Add to webpack.config.js
+const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
+
+module.exports = {
+  plugins: [
+    new BundleAnalyzerPlugin({
+      analyzerMode: 'static',
+      reportFilename: 'bundle-report.html',
+      openAnalyzer: false
+    })
+  ]
+};
+
+# Run analysis
+npm run build
+```
 
 ## Severity
 
-- **BLOCKER:** No code splitting for large apps (>500KB bundle)
-- **WARNING:** Missing memoization, no lazy loading, rendering large lists without virtualization
-- **INFO:** Using bundle analysis tools, implementing advanced optimization
+- **BLOCKER:** Unoptimized images (>500KB), no lazy loading
+- **WARNING:** No code splitting, no memoization, no virtual scrolling
+- **INFO:** Bundle analysis, performance monitoring
 
 ## Referensi
 
 - [React Code Splitting](https://reactjs.org/docs/code-splitting.html)
-- [React Performance Optimization](https://reactjs.org/docs/optimizing-performance.html)
-- [Web Vitals](https://web.dev/vitals/)
-- [Lighthouse Performance Scoring](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring/)
+- [Web Performance Optimization](https://web.dev/performance/)
+- [Core Web Vitals](https://web.dev/vitals/)
+- [Image Optimization](https://web.dev/fast/#optimize-your-images)
