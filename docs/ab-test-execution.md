@@ -72,6 +72,48 @@ Data from last 5 merged MRs in api-test-core (before self-check tool):
 - [ ] Statistical analysis (if sample size sufficient)
 - [ ] Generate summary report
 
+## Baseline Implication Analysis
+
+**Problem:** Baseline BLOCKER = 0.0 across all 5 MRs. This makes the primary success metric "≥50% fewer BLOCKER findings" meaningless — we cannot reduce BLOCKER by 50% when baseline is already 0.
+
+**Root Cause:** The 5 MRs analyzed (#109-#114) were created AFTER qa-agent-skills v0.2.0 was integrated (MR #109). The AI review already uses centralized rules, so BLOCKER findings are already minimal.
+
+**Options for Samuel's Decision:**
+
+### Option A: Shift Primary Metrics to WARNING/SUGGESTION
+- **Primary metric:** "≥30% fewer WARNING findings" (baseline: 0.8/MR)
+- **Secondary metric:** "≥20% fewer SUGGESTION findings" (baseline: 1.4/MR)
+- **Rationale:** WARNING and SUGGESTION are more sensitive to self-check impact. If self-check catches issues early, WARNING should decrease.
+- **Pros:** Can measure impact with current baseline
+- **Cons:** WARNING/SUGGESTION are less critical than BLOCKER; impact may be less meaningful
+
+### Option B: Use Older MRs (Pre-Rules Integration) as Baseline
+- **Baseline MRs:** Use MRs from before qa-agent-skills integration (e.g., MR #100-#108)
+- **Expected:** Higher BLOCKER count (before rules were enforced)
+- **Rationale:** Compare "before rules" vs "after rules + self-check" to measure total impact
+- **Pros:** More meaningful BLOCKER comparison
+- **Cons:** Requires historical data collection; confounding variables (different code, different developers)
+
+### Option C: Redefine A/B Test Scope
+- **Change scope:** Instead of "self-check vs no self-check", measure "rules v0.3.0 vs v0.2.0"
+- **Group A:** MRs reviewed with qa-agent-skills v0.3.0 (new rules: QA-GEN-002, REVIEW-SCOPE)
+- **Group B:** MRs reviewed with qa-agent-skills v0.2.0 (old rules)
+- **Rationale:** Measure impact of new rules, not self-check tool
+- **Pros:** Can measure rule quality improvement
+- **Cons:** Different question than originally intended; requires parallel review with two rule versions
+
+### Option D: Keep Original Design, Accept 0 BLOCKER Baseline
+- **Keep design:** 5 MRs with self-check vs 5 MRs without
+- **Accept:** BLOCKER baseline = 0 for both groups
+- **Focus:** Measure WARNING/SUGGESTION reduction + developer experience
+- **Rationale:** Self-check may still reduce WARNING/SUGGESTION even if BLOCKER is already 0
+- **Pros:** Original design preserved; can still measure secondary metrics
+- **Cons:** Primary metric (BLOCKER reduction) cannot be validated
+
+**Recommendation:** Option A (shift to WARNING/SUGGESTION) is the most practical. It allows us to measure self-check impact with current baseline without requiring historical data or changing the test scope.
+
+**Decision Required:** Samuel, please choose Option A, B, C, or D. Or propose an alternative approach.
+
 ## Next Actions Required
 
 1. **Identify Group A MRs:** Need 5 upcoming MRs with actual code changes (not config bumps) where developer will run self-check before creating MR
