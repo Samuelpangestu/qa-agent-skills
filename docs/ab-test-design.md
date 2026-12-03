@@ -8,7 +8,7 @@ This document describes the methodology for measuring the impact of the `review 
 
 **Primary Question:** Does using `review --self` before opening an MR reduce the number of AI review findings?
 
-**Hypothesis:** MRs that pass self-check will have significantly fewer BLOCKER and WARNING findings from AI review compared to MRs without self-check.
+**Hypothesis:** MRs that pass self-check will have significantly fewer WARNING and SUGGESTION findings from AI review compared to MRs without self-check. BLOCKER findings serve as a guardrail (must remain at 0).
 
 ## Test Design
 
@@ -25,9 +25,9 @@ This document describes the methodology for measuring the impact of the `review 
 
 ### Success Metrics
 
-1. **BLOCKER Count**: Number of BLOCKER findings per MR
-2. **WARNING Count**: Number of WARNING findings per MR
-3. **SUGGESTION Count**: Number of SUGGESTION findings per MR (should be similar in both groups)
+1. **WARNING Count**: Number of WARNING findings per MR (primary metric)
+2. **SUGGESTION Count**: Number of SUGGESTION findings per MR (secondary metric)
+3. **BLOCKER Count**: Number of BLOCKER findings per MR (guardrail - must remain 0)
 4. **Total Findings**: Sum of all findings per MR
 5. **Fix Rate**: Percentage of findings that are fixed in subsequent commits
 
@@ -35,10 +35,9 @@ This document describes the methodology for measuring the impact of the `review 
 
 | Metric | Group A (With Self-Check) | Group B (Without Self-Check) | Expected Improvement |
 |--------|---------------------------|------------------------------|----------------------|
-| BLOCKER | 0-1 per MR | 2-4 per MR | 75-100% reduction |
-| WARNING | 1-3 per MR | 4-8 per MR | 50-75% reduction |
-| SUGGESTION | 3-5 per MR | 3-5 per MR | No significant change |
-| Total | 4-9 per MR | 9-17 per MR | 50-60% reduction |
+| WARNING | ≤0.56 per MR | 0.8 per MR (baseline) | ≥30% reduction |
+| SUGGESTION | ≤1.12 per MR | 1.4 per MR (baseline) | ≥20% reduction |
+| BLOCKER | 0 per MR | 0 per MR | Guardrail (no increase) |
 
 ## Data Collection
 
@@ -185,10 +184,12 @@ With n=5 per group, we can detect:
 
 The A/B test is considered successful if:
 
-1. **Primary Success:** Group A has ≥50% fewer BLOCKER findings than Group B
-2. **Secondary Success:** Group A has ≥30% fewer WARNING findings than Group B
-3. **Tertiary Success:** Group A has similar SUGGESTION counts (tool doesn't affect style suggestions)
+1. **Primary Success:** Group A has ≥30% fewer WARNING findings than Group B (baseline: 0.8 per MR → target: ≤0.56 per MR)
+2. **Secondary Success:** Group A has ≥20% fewer SUGGESTION findings than Group B (baseline: 1.4 per MR → target: ≤1.12 per MR)
+3. **Guardrail:** BLOCKER findings remain at 0 in both groups (no increase)
 4. **Adoption Success:** Developers report positive experience with self-check tool
+
+**Decision Basis:** Samuel chose Option A on 2026-12-03. Since baseline BLOCKER is already 0, the test shifts focus to WARNING/SUGGESTION reduction where self-check can demonstrate value.
 
 ## Next Steps After Test
 

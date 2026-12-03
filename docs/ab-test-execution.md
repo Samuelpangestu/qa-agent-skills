@@ -1,7 +1,8 @@
 # A/B Test Execution Tracking
 
 **Start Date:** 2026-12-04  
-**Status:** Phase 1 - Preparation Complete, Phase 2 - Execution Starting
+**Status:** Phase 2 - MR Identification in Progress  
+**Decision:** Option A (WARNING/SUGGESTION metrics, Samuel 2026-12-03)
 
 ## Baseline Measurement (Group B - Without Self-Check)
 
@@ -110,16 +111,55 @@ Data from last 5 merged MRs in api-test-core (before self-check tool):
 - **Pros:** Original design preserved; can still measure secondary metrics
 - **Cons:** Primary metric (BLOCKER reduction) cannot be validated
 
-**Recommendation:** Option A (shift to WARNING/SUGGESTION) is the most practical. It allows us to measure self-check impact with current baseline without requiring historical data or changing the test scope.
+**Decision:** ✅ **Samuel chose Option A** (2026-12-03)
 
-**Decision Required:** Samuel, please choose Option A, B, C, or D. Or propose an alternative approach.
+**Success Metrics (Updated):**
+- **Primary:** ≥30% fewer WARNING findings (baseline: 0.8/MR → target: ≤0.56/MR)
+- **Secondary:** ≥20% fewer SUGGESTION findings (baseline: 1.4/MR → target: ≤1.12/MR)
+- **Guardrail:** BLOCKER remains at 0 (must not increase)
 
-## Next Actions Required
+**Rationale:** WARNING and SUGGESTION are more sensitive to self-check impact. With BLOCKER already at 0 in the baseline, shifting focus to WARNING/SUGGESTION allows meaningful measurement of self-check effectiveness.
 
-1. **Identify Group A MRs:** Need 5 upcoming MRs with actual code changes (not config bumps) where developer will run self-check before creating MR
-2. **Identify Group B MRs:** Need 5 upcoming MRs with actual code changes where developer will NOT run self-check
-3. **Developer Briefing:** Brief developers on self-check tool usage for Group A
-4. **Data Collection:** Start recording metrics as MRs are created
+## Phase 2: MR Identification Status
+
+**Current Status:** ⏳ Waiting for new MRs to be created
+
+### MR Pool Analysis (as of 2026-12-03)
+
+**Recent Merged MRs in api-test-core:**
+- Total analyzed: 20 MRs (#95-#115)
+- Suitable for A/B test: 6 MRs (#100, #106, #108, #111, #113, #114)
+- Not suitable: 14 MRs (ci/ai-review changes, config bumps, or too small)
+
+**Unsuitable MR Categories:**
+- `ai-prompt/` prefix: Skip version bump, config-only changes
+- `ci(ai-review):` prefix: CI/CD changes, not application code
+- `chore:` prefix: Configuration updates
+- Single-file changes with <10 lines: Too small for meaningful analysis
+
+**Current Open MRs:** 0 (no MRs currently open for testing)
+
+### Next Steps for Phase 2
+
+1. **Monitor new MR creation** in both repositories:
+   - api-test-core: https://github.com/peruri-qa/api-test-core
+   - web-test-core: https://github.com/peruri-qa/web-test-core
+
+2. **Assign MRs to groups** as they are created:
+   - Group A (self-check): 5 MRs where developer runs `review.py --self` before creating MR
+   - Group B (no self-check): 5 MRs created through standard workflow
+
+3. **Criteria for suitable MRs:**
+   - Must contain actual code changes (not just config/CI)
+   - Should have meaningful diff size (>10 lines changed)
+   - Must trigger AI review (not skipped by branch prefix)
+   - Developer must be willing to run self-check (for Group A)
+
+4. **Data collection template ready:**
+   - See "MR Tracking" tables below
+   - Will record: MR#, Developer, Date, Files, Lines+/-, BLOCKER, WARNING, SUGGESTION, Rule IDs
+
+**Estimated Timeline:** 2-4 weeks to collect 10 suitable MRs (based on current MR creation rate of ~3-5 per week)
 
 ## Notes
 
