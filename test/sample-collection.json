@@ -1,0 +1,49 @@
+{
+  "info": {
+    "name": "Sample API - User Authentication",
+    "description": "Sample Postman collection for dual-run testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "https://api.example.com/v1/auth/login",
+          "protocol": "https",
+          "host": ["api", "example", "com"],
+          "path": ["v1", "auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "Get User Profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "https://api.example.com/v1/users/profile",
+          "protocol": "https",
+          "host": ["api", "example", "com"],
+          "path": ["v1", "users", "profile"]
+        }
+      }
+    }
+  ]
+}
