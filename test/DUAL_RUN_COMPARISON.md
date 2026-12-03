@@ -27,7 +27,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+          "raw": "{\n  \"email\": \"[EMAIL_REDACTED]@example.com\",\n  \"password\": \"password123\"\n}"
         },
         "url": {
           "raw": "https://api.example.com/v1/auth/login",
