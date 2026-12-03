@@ -7,43 +7,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+No unreleased changes.
+
+## [0.2.0] - 2026-12-03
+
+Reviewer behaviour changes: two rules were tightened so a false positive cannot
+recur. No existing rule was removed or redefined.
+
 ### Added
-- `knowledge/` link registry (`README.md` + `index.json`) fetched by the cores at
-  review time. Holds standards metadata only, never document bodies.
 - **CODE-QUAL-001 §4a/4b** — magic-string findings must count *literal* occurrences in
   the diff, not references to the variable holding them. A string declared once as
-  `const` and reused through its variable is compliant: do not flag it and do not
+  `const` and reused through its variable is compliant: do not flag it, and do not
   suggest "declare it as a const" when the const already exists.
 - **REVIEW-POLICY** — "Setiap Temuan Wajib Mengutip Bukti": every finding must cite
   file, line number, and the exact code snippet, and any stated count must be
   verifiable from that snippet. A finding without supporting evidence cannot be a
   BLOCKER or WARNING.
+
+### Changed
 - `prompts/mr-review/*` regenerated from the updated rules (magic-string clause plus
-  the evidence requirement).
+  the evidence requirement), with the review instruction list renumbered.
 
 ### Fixed
 - False positive on web consumer MR !528: the reviewer reported a string literal as
   hardcoded 10x when the literal appeared once and the remaining uses were references
   to the `const` holding it.
 
-### Added (initial rules structure)
-- Initial rules structure with 6 domains
-- `review-checklist/r01-r21-review-policy.md` - 21 review rules from AI review prompts
-- `commit-versioning/conventional-commit.md` - Conventional commit standards
-- `qa-generation/api-test-generation.md` - API test generation rules with 8 contradictions resolved
-- `scenario-generation/scenario-development-standards.md` - Scenario development guidelines
-- `scenario-generation/prd-review-guidelines.md` - PRD review checklist
-- `code-quality/centralized-config.md` - Centralized configuration rules
-- `code-quality/dry-principle.md` - DRY principle guidelines
-- `code-quality/assertion-quality.md` - Assertion quality standards
-- `automation-contract/execution-tags.md` - Execution tag format and placement
-- `automation-contract/environment-config.md` - Environment configuration standards
-
 ## [0.1.0] - 2026-12-03
 
 ### Added
 - Initial release of QA Agent Skills rules
-- 10 rule files across 6 domains
+- 10 rule files across 6 domains:
+  - `review-checklist/r01-r21-review-policy.md` — 21 review rules from AI review prompts
+  - `commit-versioning/conventional-commit.md` — Conventional commit standards
+  - `qa-generation/api-test-generation.md` — API test generation rules with 8 contradictions resolved
+  - `scenario-generation/scenario-development-standards.md` — Scenario development guidelines
+  - `scenario-generation/prd-review-guidelines.md` — PRD review checklist
+  - `code-quality/centralized-config.md` — Centralized configuration rules
+  - `code-quality/dry-principle.md` — DRY principle guidelines
+  - `code-quality/assertion-quality.md` — Assertion quality standards
+  - `automation-contract/execution-tags.md` — Execution tag format and placement
+  - `automation-contract/environment-config.md` — Environment configuration standards
+- `knowledge/` link registry (`README.md` + `index.json`) fetched by the cores at
+  review time. Holds standards metadata only, never document bodies.
+- `checks/no-internal-content.py` plus its CI workflow.
 - Resolved 8 contradictions in PromptBuilder.java (documented in QA-GEN-001)
 - Established baseline for AI review integration
 
