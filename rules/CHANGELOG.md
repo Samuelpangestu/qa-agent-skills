@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+No unreleased changes.
+
+## [0.3.0] - 2026-12-03
+
 ### Added
 - **QA-GEN-002** — new rule: Test Case Development Standards. Extracted from QA Platform guideline (standar-test-case.pdf). Covers test case components, best practices (Gherkin format, user-centric), universal input validation matrix (Priority 1-6), login credential validation, testing techniques (BVA, EP, State Transition, Decision Table, Exploratory, Error Guessing), security testing techniques (XSS, SQLi, Broken Access Control, Unauthenticated API), and mobile-specific testing. Public-safe — no internal content.
 - **REVIEW-SCOPE** — new rule: AI review must only review the current diff (MR vs target branch). Never flag pre-existing code that is already in main. After rebase/push, resolve stale inline threads whose files or lines are no longer in the current diff. Based on MR !528 case where thread 85355 remained open after rebase made the file identical to main.
