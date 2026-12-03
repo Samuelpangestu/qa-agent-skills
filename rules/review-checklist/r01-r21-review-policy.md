@@ -142,6 +142,18 @@ Tidak ada 10 baris literal yang dikutip, dan angka itu berasal dari pemakaian va
 > `PelaporanFlow.ts:136` — `const note = "Penjelasan otomatis QA.";` — literal muncul 1x.
 > Baris 140, 152, 161 memakai `note` (variabel), bukan literal. Tidak ada pelanggaran.
 
+### Magic-String Findings Wajib Menghitung LITERAL
+- Temuan soal "literal berulang" / magic-string **WAJIB** menghitung kemunculan
+  **literal string itu sendiri** di diff, **bukan** kemunculan variabel yang memegangnya.
+- String yang dideklarasikan **sekali** sebagai `const` (atau `final`, atau variabel
+  bernama) lalu dipakai ulang melalui variabelnya adalah **PATUH**, bukan pelanggaran.
+  Jangan flag, dan jangan sarankan "deklarasikan sebagai `const`" bila `const`-nya
+  **sudah ada**.
+- Bila literal muncul **1 kali** dan sisanya pemakaian variabel, **jangan laporkan**.
+  Bila literal benar-benar berulang **≥2 kali sebagai literal**, sebut jumlah persisnya
+  dan kutip tiap barisnya.
+- Rincian prosedur: [CODE-QUAL-001 §4a/4b](../code-quality/centralized-config.md#4a-magic-string-hanya-bila-literal-berulang).
+
 ### Centralized Config Violations
 - Pelanggaran centralized config (hardcoded URL, kredensial, konstanta) = WARNING bila menyebabkan masalah maintainability atau kegagalan spesifik environment. SUGGESTION untuk kasus minor tanpa dampak terbukti.
 
