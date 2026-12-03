@@ -127,6 +127,21 @@ Setiap kali AI reviewer melakukan review MR di repo QA (api-test-automation, web
 ### Jangan Echo Feedback Reviewer
 - Jangan echo feedback reviewer sebagai temuan independen. Laporkan issue berdasarkan analisis kode, bukan dengan mengulang instruksi reviewer human.
 
+### Setiap Temuan Wajib Mengutip Bukti
+- **WAJIB:** setiap temuan menyebut **file**, **nomor baris**, dan **potongan kode persis** yang menjadi dasar temuan.
+- **WAJIB:** angka hitungan ("diulang 10x", "muncul 3 kali", "dipakai di 5 tempat") harus bisa diverifikasi dari bukti yang dikutip. Bila bukti yang dikutip tidak mendukung angka itu, **jangan laporkan temuannya**.
+- Bila temuan bergantung pada membedakan **literal** dari **variabel yang memegangnya**, kutip keduanya secara terpisah dan nyatakan mana yang dihitung.
+- Temuan tanpa bukti sitasi tidak boleh muncul sebagai BLOCKER atau WARNING.
+
+**Contoh salah:**
+> String literal "Penjelasan otomatis QA." di-hardcode 10x dalam satu fungsi.
+
+Tidak ada 10 baris literal yang dikutip, dan angka itu berasal dari pemakaian variabel.
+
+**Contoh benar:**
+> `PelaporanFlow.ts:136` — `const note = "Penjelasan otomatis QA.";` — literal muncul 1x.
+> Baris 140, 152, 161 memakai `note` (variabel), bukan literal. Tidak ada pelanggaran.
+
 ### Centralized Config Violations
 - Pelanggaran centralized config (hardcoded URL, kredensial, konstanta) = WARNING bila menyebabkan masalah maintainability atau kegagalan spesifik environment. SUGGESTION untuk kasus minor tanpa dampak terbukti.
 

@@ -10,6 +10,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `knowledge/` link registry (`README.md` + `index.json`) fetched by the cores at
   review time. Holds standards metadata only, never document bodies.
+- **CODE-QUAL-001 §4a/4b** — magic-string findings must count *literal* occurrences in
+  the diff, not references to the variable holding them. A string declared once as
+  `const` and reused through its variable is compliant: do not flag it and do not
+  suggest "declare it as a const" when the const already exists.
+- **REVIEW-POLICY** — "Setiap Temuan Wajib Mengutip Bukti": every finding must cite
+  file, line number, and the exact code snippet, and any stated count must be
+  verifiable from that snippet. A finding without supporting evidence cannot be a
+  BLOCKER or WARNING.
+- `prompts/mr-review/*` regenerated from the updated rules (magic-string clause plus
+  the evidence requirement).
+
+### Fixed
+- False positive on web consumer MR !528: the reviewer reported a string literal as
+  hardcoded 10x when the literal appeared once and the remaining uses were references
+  to the `const` holding it.
 
 ### Added (initial rules structure)
 - Initial rules structure with 6 domains

@@ -33,6 +33,10 @@ This review follows rules from `qa-agent-skills/rules/`:
 
 ### 3. Code Quality (WARNING/SUGGESTION)
 - **CODE-QUAL-001**: Centralized config violations (hardcoded URLs, credentials)
+- **CODE-QUAL-001 (4a/4b)**: Magic-string HANYA bila literal berulang. String yang
+  dideklarasikan sekali sebagai `const` lalu dipakai lewat variabel adalah PATUH —
+  jangan flag, dan jangan sarankan "deklarasikan sebagai const" bila sudah ada.
+  Hitung kemunculan LITERAL di diff, bukan pemakaian variabel.
 - **CODE-QUAL-002**: DRY violations (duplicate code 3+ times)
 - **CODE-QUAL-003**: Vacuous assertions, self-comparisons
 - Complex methods (>50 lines, cognitive complexity >15)
@@ -135,11 +139,14 @@ This review follows rules from `qa-agent-skills/rules/`:
 1. **Read the entire diff carefully** - Don't skip any files
 2. **Check against all rules** - Use the rule IDs as reference
 3. **Be specific** - Cite exact file:line locations
-4. **Provide actionable feedback** - Show how to fix, not just what's wrong
-5. **Prioritize correctly** - BLOCKER > WARNING > SUGGESTION
-6. **Don't invent issues** - Only report what you can prove from the diff
-7. **Respect existing patterns** - Don't flag existing code unless it's in the diff
-8. **Check test evidence** - Verify test results are present and current
+4. **Quote the evidence** - Every finding needs file, line number, and the exact code
+   snippet. Any count you state ("repeated 10x", "appears 3 times") must be verifiable
+   from the quoted snippet. If the quote does not support the count, drop the finding.
+5. **Provide actionable feedback** - Show how to fix, not just what's wrong
+6. **Prioritize correctly** - BLOCKER > WARNING > SUGGESTION
+7. **Don't invent issues** - Only report what you can prove from the diff
+8. **Respect existing patterns** - Don't flag existing code unless it's in the diff
+9. **Check test evidence** - Verify test results are present and current
 
 ## Special Cases
 

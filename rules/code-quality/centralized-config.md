@@ -85,6 +85,50 @@ if (response.getStatusCode() == HttpStatus.OK.value()) { ... }
 String role = UserRole.ADMIN.getValue();
 ```
 
+#### 4a. Magic-string hanya bila LITERAL berulang
+
+**WAJIB saat melaporkan magic-string:** hitung kemunculan **literal string itu sendiri**
+di diff, bukan kemunculan variabel yang memegangnya.
+
+```typescript
+// PelaporanFlow.ts
+const note = "Penjelasan otomatis QA.";   // ← satu-satunya literal (1x)
+await submit(note);
+await submit(note);                        // ← ini referensi variabel, BUKAN literal
+```
+
+Menghitung `submit(note)` sebagai pengulangan literal adalah **salah hitung**. Di contoh
+di atas literal muncul **1 kali**; angka 3 berasal dari pemakaian variabel.
+
+**Cara memverifikasi sebelum melapor:**
+1. Cari literal di diff (`"..."`, `'...'`, `` `...` ``). Hitung kemunculannya.
+2. Bila literal muncul **1 kali** dan dideklarasikan sebagai `const`/`final`/variabel
+   bernama, **jangan** laporkan magic-string — itu sudah pola yang benar.
+3. Bila literal muncul **≥2 kali sebagai literal** (bukan lewat variabel), barulah
+   magic-string. Sebutkan jumlah persisnya dan kutip tiap barisnya.
+
+#### 4b. Sekali deklarasi lalu dipakai ulang = PATUH
+
+**String yang dideklarasikan sekali sebagai `const` (atau setara) lalu dipakai ulang
+melalui variabelnya adalah PATUH, bukan pelanggaran magic-string.**
+
+```typescript
+// ✅ PATUH - jangan flag, jangan sarankan "deklarasikan sebagai const"
+const note = "Penjelasan otomatis QA.";
+await fillNote(note);
+await verifyNote(note);
+```
+
+**Jangan lakukan:**
+- ❌ Menyarankan "deklarasikan sebagai `const`" ketika `const`-nya **sudah ada**.
+- ❌ Menganggap pemakaian variabel sebagai pengulangan nilai.
+- ❌ Melaporkan magic-string tanpa menghitung literal di diff lebih dulu.
+
+**Yang tetap boleh dilaporkan:** nilai yang sama ditulis sebagai literal di beberapa
+tempat berbeda (mis. `"Penjelasan otomatis QA."` di dua file terpisah), atau literal
+yang seharusnya berasal dari config terpusat (URL, credential, timeout) — untuk kasus
+konfigurasi, gunakan bagian 1–3 di atas.
+
 ### 5. ENV Naming Convention
 
 **STANDAR:**
