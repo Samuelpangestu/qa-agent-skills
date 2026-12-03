@@ -263,6 +263,18 @@ Blocker: [jika ada]
 4. Check defect dilaporkan by severity dan status
 5. Check progress aktual vs rencana dilaporkan
 
+## Rules Reference
+
+Skill ini mengikuti rules dari `qa-agent-skills/rules/`:
+
+| Rule ID | Category | Deskripsi |
+|---------|----------|-----------|
+| [SCENARIO-GEN-001](../../rules/scenario-generation/scenario-development-standards.md) | scenario-generation | Scenario development standards — coverage criteria, priority mapping |
+| [SCENARIO-GEN-002](../../rules/scenario-generation/prd-review-guidelines.md) | scenario-generation | PRD review guidelines — readiness assessment before test planning |
+| [COMMIT-001](../../rules/commit-versioning/conventional-commit.md) | commit-versioning | Conventional commit format — versioning and release management |
+
+**Cara pakai:** Saat merencanakan pengujian, pastikan test scenarios mengikuti SCENARIO-GEN-001 untuk coverage dan priority. Gunakan SCENARIO-GEN-002 untuk assess PRD readiness sebelum planning.
+
 ## References
 
 Skill ini diadaptasi dari:

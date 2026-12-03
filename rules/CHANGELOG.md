@@ -1,0 +1,34 @@
+# Changelog
+
+All notable changes to the QA Agent Skills rules will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+- Initial rules structure with 6 domains
+- `review-checklist/r01-r21-review-policy.md` - 21 review rules from AI review prompts
+- `commit-versioning/conventional-commit.md` - Conventional commit standards
+- `qa-generation/api-test-generation.md` - API test generation rules with 8 contradictions resolved
+- `scenario-generation/scenario-development-standards.md` - Scenario development guidelines
+- `scenario-generation/prd-review-guidelines.md` - PRD review checklist
+- `code-quality/centralized-config.md` - Centralized configuration rules
+- `code-quality/dry-principle.md` - DRY principle guidelines
+- `code-quality/assertion-quality.md` - Assertion quality standards
+- `automation-contract/execution-tags.md` - Execution tag format and placement
+- `automation-contract/environment-config.md` - Environment configuration standards
+
+## [1.0.0] - 2026-12-03
+
+### Added
+- Initial release of QA Agent Skills rules
+- 10 rule files across 6 domains
+- Resolved 8 contradictions in PromptBuilder.java (documented in QA-GEN-001)
+- Established baseline for AI review integration
+
+### Notes
+- All rules are public-safe (no internal product names, credentials, or sensitive data)
+- Rules extracted from existing AI review prompts and QA Platform standards
+- Severity mappings aligned with R1-R21 review policy

@@ -267,6 +267,21 @@ Untuk contoh spec Speed, lihat [`examples/qa-web-automation-peruri/login-success
 3. Check tidak ada `waitForTimeout` dalam kode
 4. Check setiap test memiliki minimal satu `expect(...)` yang bermakna
 
+## Rules Reference
+
+Skill ini mengikuti rules dari `qa-agent-skills/rules/`:
+
+| Rule ID | Category | Deskripsi |
+|---------|----------|-----------|
+| [AUTO-CONT-001](../../rules/automation-contract/execution-tags.md) | automation-contract | Execution tags — format `@speed @<polarity> @<severity> @<module>-<submodule>-<suite>-<env> @<feature> <TC-ID>` |
+| [AUTO-CONT-002](../../rules/automation-contract/environment-config.md) | automation-contract | Environment configuration — ENV variable patterns `{BASE_URL_<PROJECT>}`, `{ACCOUNT_<PROJECT>_<FIELD>}` |
+| [CODE-QUAL-001](../../rules/code-quality/centralized-config.md) | code-quality | Centralized configuration — gunakan ENV variables, bukan hardcoded values |
+| [CODE-QUAL-002](../../rules/code-quality/dry-principle.md) | code-quality | DRY principle — reuse helper login/OTP, jangan duplikasi di spec |
+| [CODE-QUAL-003](../../rules/code-quality/assertion-quality.md) | code-quality | Assertion quality — web-first assertions, no `waitForTimeout`, minimal 1 meaningful `expect()` |
+| [SCENARIO-GEN-001](../../rules/scenario-generation/scenario-development-standards.md) | scenario-generation | Scenario development — 1 Positive + 1 Negative + 1 Edge per AC |
+
+**Cara pakai:** Saat membuat atau repair test Speed, pastikan semua rules di atas dipenuhi. Khusus AUTO-CONT-001, tagging Speed lane lebih spesifik dari general web automation.
+
 ## References
 
 Skill ini diadaptasi dari sumber internal INADigital:

@@ -515,6 +515,21 @@ Jangan fabrikasi count, timing, hash source, link evidence, atau status CI.
 2. Check tag lengkap: polarity, severity, TC ID
 3. Check nama file deskriptif dan mengikuti konvensi kebab-case
 
+## Rules Reference
+
+Skill ini mengikuti rules dari `qa-agent-skills/rules/`:
+
+| Rule ID | Category | Deskripsi |
+|---------|----------|-----------|
+| [CODE-QUAL-001](../../rules/code-quality/centralized-config.md) | code-quality | Centralized configuration — gunakan environment variables untuk URL, credentials, timeouts |
+| [CODE-QUAL-002](../../rules/code-quality/dry-principle.md) | code-quality | DRY principle — reuse step definitions, helper methods, test data |
+| [CODE-QUAL-003](../../rules/code-quality/assertion-quality.md) | code-quality | Assertion quality — meaningful assertions, no self-comparison, use web-first assertions |
+| [AUTO-CONT-001](../../rules/automation-contract/execution-tags.md) | automation-contract | Execution tags — format `@<module>-<submodule>-<suite>-<env>` di setiap scenario |
+| [AUTO-CONT-002](../../rules/automation-contract/environment-config.md) | automation-contract | Environment configuration — environment switching, secret management |
+| [SCENARIO-GEN-001](../../rules/scenario-generation/scenario-development-standards.md) | scenario-generation | Scenario development — 1 Positive + 1 Negative + 1 Edge per AC, Given/When/Then format |
+
+**Cara pakai:** Saat membuat atau review test automation, pastikan semua rules di atas dipenuhi. Setiap violation akan di-flag oleh AI review sesuai severity yang tercantum di rule.
+
 ## References
 
 Skill ini diadaptasi dari referensi berikut (semua MIT):
