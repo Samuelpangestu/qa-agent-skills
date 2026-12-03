@@ -7,7 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-No unreleased changes.
+### Added
+- **QA-SEC-001** — Input Validation Standards. Comprehensive input validation to prevent injection attacks (SQL injection, XSS, command injection). Covers server-side validation, parameterized queries, input sanitization, whitelist validation, type validation, and length validation.
+- **QA-SEC-002** — Authentication Standards. Secure authentication implementation including password storage (bcrypt/Argon2), session management, brute force protection, multi-factor authentication, password reset flows, and JWT best practices.
+- **QA-SEC-003** — Authorization Standards. Role-based access control (RBAC), resource ownership validation, principle of least privilege, protection against horizontal and vertical privilege escalation, and API endpoint authorization.
+- **QA-SEC-004** — Data Protection Standards. Data classification, encryption at rest and in transit, data masking in logs, data retention and deletion policies, and GDPR compliance (right to access, right to erasure).
+- **QA-SEC-005** — API Security Standards. Rate limiting, CORS configuration, JWT security, input validation, API versioning, security headers, error handling, and API documentation security.
+
+All security-privacy rules are BLOCKER severity and based on OWASP Top 10 guidelines. Public-safe — no internal content.
 
 ## [0.3.0] - 2026-12-03
 
