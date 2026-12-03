@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `knowledge/` link registry (`README.md` + `index.json`) fetched by the cores at
+  review time. Holds standards metadata only, never document bodies.
+
+### Added (initial rules structure)
 - Initial rules structure with 6 domains
 - `review-checklist/r01-r21-review-policy.md` - 21 review rules from AI review prompts
 - `commit-versioning/conventional-commit.md` - Conventional commit standards

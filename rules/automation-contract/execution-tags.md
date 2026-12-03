@@ -33,12 +33,12 @@ Setiap scenario/feature file WAJIB memiliki execution tags yang sesuai dengan Au
 
 **Contoh:**
 ```gherkin
-@inagov-inagov2026-daily-dev
+@<module>-<submodule>-daily-dev
 Scenario: User successfully login
   ...
 
-@meterai-meterai-personal-daily-staging
-Scenario: User generate meterai
+@<module>-<submodule>-daily-staging
+Scenario: User successfully generate document
   ...
 ```
 
@@ -48,7 +48,7 @@ Scenario: User generate meterai
 
 ```gherkin
 # ❌ SALAH - Hanya feature-level tag
-@inagov-inagov2026-daily-dev
+@<module>-<submodule>-daily-dev
 Feature: User Authentication
 
   Scenario: User login
@@ -57,7 +57,7 @@ Feature: User Authentication
 # ✅ BENAR - Scenario-level tag
 Feature: User Authentication
 
-  @inagov-inagov2026-daily-dev
+  @<module>-<submodule>-daily-dev
   Scenario: User login
     ...
 ```
@@ -72,10 +72,10 @@ Feature: User Authentication
 
 **Contoh valid:**
 ```
-@inagov-inagov2026-daily-dev
-@meterai-meterai-personal-daily-staging
-@cots-digitalSignatureApi-daily-dev
-@hrisMonitoringProd-hrisMonitoringProd-daily-prod
+@<module>-<submodule>-daily-dev
+@<module>-<submodule>-daily-staging
+@<module>-<submodule>-daily-dev
+@<module>-<submodule>-daily-prod
 ```
 
 ### 4. camelCase vs kebab-case

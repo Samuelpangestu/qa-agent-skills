@@ -1,0 +1,33 @@
+{
+  "version": "0.1.0",
+  "updated": "2026-12-03",
+  "entries": [
+    {
+      "id": "QATM",
+      "title": "QA Test Management Standard",
+      "kind": "standard",
+      "scope": ["api", "web", "performance"],
+      "version": "v2.1",
+      "url": "https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/09_QATM.md",
+      "summary": "Standar QA Test Management: struktur test case, execution status, bug lifecycle, testing matrix, automation standard, evidence standard."
+    },
+    {
+      "id": "ISTQB",
+      "title": "ISTQB CTFL/CTAL-TM Notes",
+      "kind": "reference",
+      "scope": ["api", "web", "performance"],
+      "version": null,
+      "url": "https://github.com/Samuelpangestu/qa-agent-skills/blob/main/docs/ISTQB_NOTES.md",
+      "summary": "Catatan ringkas istilah dan prinsip ISTQB yang dipakai sebagai dasar penilaian risiko dan prioritas pengujian."
+    },
+    {
+      "id": "DOC-TEMPLATES",
+      "title": "QA Document Templates",
+      "kind": "template",
+      "scope": ["api", "web", "performance"],
+      "version": "v2.1",
+      "url": "https://github.com/Samuelpangestu/qa-document-templates",
+      "summary": "Kumpulan template dokumen QA (test plan, SIT/UAT report, performance, security, regression, execution summary). Daftar lengkap per template ada di docs/LINKS.md."
+    }
+  ]
+}
