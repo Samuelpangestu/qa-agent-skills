@@ -3,7 +3,7 @@
 **Target Start:** After Fase 2 completion (v0.3.0 merged)  
 **Duration:** 6-8 weeks  
 **Owner:** Samuel  
-**Status:** Draft - awaiting review
+**Status:** Approved by Samuel (2026-12-04)
 
 ---
 
@@ -19,19 +19,7 @@ Expand AI review coverage to frontend and security domains, activate AI review i
 
 Add 3 new rule domains to qa-agent-skills:
 
-#### Domain 1: frontend-stack
-**Target:** React/Vue/Angular best practices, component design, state management, accessibility (WCAG 2.1)
-
-**Example Rules:**
-- `QA-FE-001`: Component structure (props validation, default values, prop-types)
-- `QA-FE-002`: State management (avoid prop drilling, use context/redux appropriately)
-- `QA-FE-003`: Accessibility (ARIA labels, keyboard navigation, color contrast)
-- `QA-FE-004`: Performance (memoization, lazy loading, bundle size)
-- `QA-FE-005`: Security (XSS prevention in React, dangerouslySetInnerHTML warnings)
-
-**Source:** Extract from web-test-core review prompts, WCAG 2.1 guidelines
-
-#### Domain 2: security-privacy
+#### Domain 1: security-privacy (Priority: FIRST)
 **Target:** OWASP Top 10, data protection, authentication/authorization patterns
 
 **Example Rules:**
@@ -42,6 +30,20 @@ Add 3 new rule domains to qa-agent-skills:
 - `QA-SEC-005`: API security (rate limiting, JWT validation, CORS configuration)
 
 **Source:** OWASP Top 10, QA-GEN-002 security testing matrix, internal security guidelines (public-safe extraction)
+
+**Rationale:** Highest impact domain, addresses critical security concerns first.
+
+#### Domain 2: frontend-stack
+**Target:** React/Vue/Angular best practices, component design, state management, accessibility (WCAG 2.1)
+
+**Example Rules:**
+- `QA-FE-001`: Component structure (props validation, default values, prop-types)
+- `QA-FE-002`: State management (avoid prop drilling, use context/redux appropriately)
+- `QA-FE-003`: Accessibility (ARIA labels, keyboard navigation, color contrast)
+- `QA-FE-004`: Performance (memoization, lazy loading, bundle size)
+- `QA-FE-005`: Security (XSS prevention in React, dangerouslySetInnerHTML warnings)
+
+**Source:** Extract from web-test-core review prompts, WCAG 2.1 guidelines
 
 #### Domain 3: product-rules
 **Target:** Product-specific patterns, domain-driven design, business logic validation
@@ -114,12 +116,9 @@ ai-review:
    - Trend: should increase as rules are refined
    - Target: 70% of rules have 0 violations by month 3
 
-**Dashboard Tool:**
-- Option A: GitHub Actions + Google Sheets (simple, no infra)
-- Option B: Grafana + PostgreSQL (if infra available)
-- Option C: Static HTML report generated weekly (simplest)
-
-**Recommendation:** Start with Option C (static HTML), migrate to Option B if needed
+**Dashboard Tool:** Static HTML (chosen by Samuel)
+- Simplest approach, no infrastructure dependency
+- Can migrate to Grafana + PostgreSQL later if needed
 
 **Data Collection:**
 - Parse AI review comments from GitHub/GitLab API
@@ -174,8 +173,8 @@ ai-review:
 ## 3. Timeline
 
 ### Week 1-2: Rule Domain Expansion
+- [ ] Extract security-privacy rules from OWASP + QA-GEN-002 (PRIORITY)
 - [ ] Extract frontend-stack rules from web-test-core prompts
-- [ ] Extract security-privacy rules from OWASP + QA-GEN-002
 - [ ] Extract product-rules from PRD guidelines
 - [ ] Write 15 new rules (5 per domain)
 - [ ] Update qa-agent-skills to v0.4.0
@@ -245,29 +244,50 @@ ai-review:
 
 ---
 
-## 7. Open Questions
+## 7. Open Questions (Resolved 2026-12-04)
 
-1. **Which app repos to target first?**
-   - Recommendation: api-test-automation (most active, easiest to integrate)
+All questions answered by Samuel:
 
-2. **Dashboard tool preference?**
-   - Recommendation: Static HTML (simplest, no infra dependency)
-
-3. **Exit criteria timeline?**
-   - Recommendation: 3 months minimum, 6 months maximum
-
-4. **Rule priority?**
-   - Recommendation: security-privacy first (highest impact), then frontend-stack, then product-rules
+1. **Which app repos to target first?** ✅ DECIDED: api-test-automation
+   - Rationale: Most active repo, easiest to integrate first
+   
+2. **Dashboard tool preference?** ✅ DECIDED: Static HTML
+   - Rationale: Simplest approach, no infrastructure dependency
+   
+3. **Exit criteria timeline?** ✅ DECIDED: 3 months minimum, 6 months maximum
+   - Rationale: Sufficient time to measure trends without over-committing
+   
+4. **Rule priority?** ✅ DECIDED: security-privacy → frontend-stack → product-rules
+   - Rationale: Security has highest impact, addresses critical concerns first
 
 ---
 
 ## 8. Next Steps
 
-1. **Review this plan** (Samuel)
-2. **Approve scope and timeline** (Samuel)
-3. **Start Week 1: frontend-stack rules** (DeepSeek)
-4. **Collect A/B test data** (Samuel + developers)
-5. **Reconvene Week 4: review progress** (Samuel + DeepSeek)
+1. **Week 1: security-privacy rules** (DeepSeek)
+   - Extract from OWASP Top 10 + QA-GEN-002 security testing matrix
+   - Write 5 rules: QA-SEC-001 through QA-SEC-005
+   - Validate against existing codebase
+   
+2. **Week 2: frontend-stack + product-rules** (DeepSeek)
+   - Extract frontend-stack from web-test-core prompts
+   - Extract product-rules from PRD guidelines
+   - Write 10 rules total, update to v0.4.0
+   
+3. **Week 3: api-test-automation integration** (DeepSeek + Samuel)
+   - Add AI review job to GitLab CI
+   - Test advisory mode
+   - Collect developer feedback
+   
+4. **Week 4-6: KPI dashboard** (DeepSeek)
+   - Build static HTML report generator
+   - Parse GitHub/GitLab API for metrics
+   - Generate baseline dashboard
+   
+5. **Week 7-8: Measurement & reporting** (Samuel + DeepSeek)
+   - Analyze trends
+   - Generate progress report
+   - Decide: continue, refine, or exit
 
 ---
 
