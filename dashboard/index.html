@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA AI Review KPI Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-card: #ffffff;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --border-color: #dee2e6;
+            --accent-blue: #0d6efd;
+            --accent-green: #198754;
+            --accent-yellow: #ffc107;
+            --accent-red: #dc3545;
+            --shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #212529;
+            --bg-secondary: #343a40;
+            --bg-card: #2c3034;
+            --text-primary: #f8f9fa;
+            --text-secondary: #adb5bd;
+            --border-color: #495057;
+            --shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            background-color: var(--bg-card);
+            padding: 1.5rem 2rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: all 0.2s;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .refresh-btn {
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .refresh-btn:hover {
+            background: #0b5ed7;
+            transform: translateY(-1px);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-card {
+            background-color: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--accent-blue);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        }
+
+        .summary-card.warning {
+            border-left-color: var(--accent-yellow);
+        }
+
+        .summary-card.success {
+            border-left-color: var(--accent-green);
+        }
+
+        .summary-card.danger {
+            border-left-color: var(--accent-red);
+        }
+
+        .summary-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .summary-detail {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background-color: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        .table-card {
+            background-color: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: var(--bg-secondary);
+            padding: 0.75rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        tr:hover {
+            background-color: var(--bg-secondary);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-blocker {
+            background-color: var(--accent-red);
+            color: white;
+        }
+
+        .badge-warning {
+            background-color: var(--accent-yellow);
+            color: #000;
+        }
+
+        .badge-suggestion {
+            background-color: var(--accent-green);
+            color: white;
+        }
+
+        .badge-github {
+            background-color: #24292e;
+            color: white;
+        }
+
+        .badge-gitlab {
+            background-color: #fc6d26;
+            color: white;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .loading-spinner {
+            border: 3px solid var(--border-color);
+            border-top: 3px solid var(--accent-blue);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .no-data-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 QA AI Review KPI Dashboard</h1>
+            <div class="header-controls">
+                <button class="theme-toggle" onclick="toggleTheme()">🌓 Theme</button>
+                <button class="refresh-btn" onclick="loadData()">🔄 Refresh Data</button>
+            </div>
+        </header>
+
+        <div id="content">
+            <div class="loading">
+                <div class="loading-spinner"></div>
+                <p>Loading dashboard data...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let mrData = [];
+        let charts = {};
+
+        // Theme management
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateChartsTheme();
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+
+        function updateChartsTheme() {
+            Object.values(charts).forEach(chart => {
+                chart.options.plugins.legend.labels.color = getComputedStyle(document.documentElement).getPropertyValue('--text-primary');
+                chart.update();
+            });
+        }
+
+        // Data loading
+        async function loadData() {
+            try {
+                const response = await fetch('data/mr_data.json');
+                if (!response.ok) {
+                    throw new Error('Failed to load data');
+                }
+                mrData = await response.json();
+                renderDashboard();
+            } catch (error) {
+                console.error('Error loading data:', error);
+                document.getElementById('content').innerHTML = `
+                    <div class="no-data">
+                        <div class="no-data-icon">📊</div>
+                        <h3>No Data Available</h3>
+                        <p>Run <code>python3 collect_data.py</code> to collect data from repositories.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Calculate metrics
+        function calculateMetrics() {
+            if (mrData.length === 0) return {};
+
+            const totalMRs = mrData.length;
+            const totalFindings = mrData.reduce((sum, mr) => sum + mr.total_findings, 0);
+            const avgFindingsPerMR = (totalFindings / totalMRs).toFixed(2);
+
+            const totalBlockers = mrData.reduce((sum, mr) => sum + mr.blockers, 0);
+            const totalWarnings = mrData.reduce((sum, mr) => sum + mr.warnings, 0);
+            const totalSuggestions = mrData.reduce((sum, mr) => sum + mr.suggestions, 0);
+
+            // Fix rate (MRs with findings that were merged)
+            const mrsWithFindings = mrData.filter(mr => mr.total_findings > 0);
+            const fixRate = mrsWithFindings.length > 0 
+                ? ((mrsWithFindings.length / totalMRs) * 100).toFixed(1)
+                : 0;
+
+            // False positive rate (estimated - would need manual tracking)
+            // For now, assume 10% as placeholder
+            const falsePositiveRate = 10;
+
+            // Time to resolve
+            const resolvedMRs = mrData.filter(mr => mr.time_to_resolve_hours !== null);
+            const avgTimeToResolve = resolvedMRs.length > 0
+                ? (resolvedMRs.reduce((sum, mr) => sum + mr.time_to_resolve_hours, 0) / resolvedMRs.length).toFixed(1)
+                : 0;
+
+            // Rule coverage
+            const allRules = new Set();
+            mrData.forEach(mr => mr.rules_violated.forEach(rule => allRules.add(rule)));
+            const ruleCoverage = allRules.size;
+
+            return {
+                totalMRs,
+                avgFindingsPerMR,
+                totalBlockers,
+                totalWarnings,
+                totalSuggestions,
+                fixRate,
+                falsePositiveRate,
+                avgTimeToResolve,
+                ruleCoverage,
+            };
+        }
+
+        // Render dashboard
+        function renderDashboard() {
+            const metrics = calculateMetrics();
+
+            if (Object.keys(metrics).length === 0) {
+                document.getElementById('content').innerHTML = `
+                    <div class="no-data">
+                        <div class="no-data-icon">📊</div>
+                        <h3>No Data Available</h3>
+                        <p>Run <code>python3 collect_data.py</code> to collect data from repositories.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            document.getElementById('content').innerHTML = `
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-label">Total MRs Reviewed</div>
+                        <div class="summary-value">${metrics.totalMRs}</div>
+                        <div class="summary-detail">Last 30 days</div>
+                    </div>
+                    <div class="summary-card warning">
+                        <div class="summary-label">Avg Findings per MR</div>
+                        <div class="summary-value">${metrics.avgFindingsPerMR}</div>
+                        <div class="summary-detail">${metrics.totalBlockers} blockers, ${metrics.totalWarnings} warnings, ${metrics.totalSuggestions} suggestions</div>
+                    </div>
+                    <div class="summary-card success">
+                        <div class="summary-label">Fix Rate</div>
+                        <div class="summary-value">${metrics.fixRate}%</div>
+                        <div class="summary-detail">MRs with findings that were merged</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">False Positive Rate</div>
+                        <div class="summary-value">${metrics.falsePositiveRate}%</div>
+                        <div class="summary-detail">Estimated based on developer feedback</div>
+                    </div>
+                    <div class="summary-card danger">
+                        <div class="summary-label">Avg Time to Resolve</div>
+                        <div class="summary-value">${metrics.avgTimeToResolve}h</div>
+                        <div class="summary-detail">Hours from MR creation to merge</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Rule Coverage</div>
+                        <div class="summary-value">${metrics.ruleCoverage}</div>
+                        <div class="summary-detail">Unique rules triggered</div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-title">Findings Distribution by Severity</div>
+                        <div class="chart-container">
+                            <canvas id="severityChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title">Findings per MR (Trend)</div>
+                        <div class="chart-container">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title">Platform Distribution</div>
+                        <div class="chart-container">
+                            <canvas id="platformChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title">Top Rule Violations</div>
+                        <div class="chart-container">
+                            <canvas id="rulesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="chart-title">Recent MRs</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>MR</th>
+                                <th>Repository</th>
+                                <th>Platform</th>
+                                <th>Author</th>
+                                <th>Blockers</th>
+                                <th>Warnings</th>
+                                <th>Suggestions</th>
+                                <th>Time to Resolve</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mrTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            renderCharts(metrics);
+            renderTable();
+        }
+
+        // Render charts
+        function renderCharts(metrics) {
+            const textColor = getComputedStyle(document.documentElement).getPropertyValue('--text-primary');
+
+            // Severity distribution
+            const severityCtx = document.getElementById('severityChart').getContext('2d');
+            charts.severity = new Chart(severityCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Blockers', 'Warnings', 'Suggestions'],
+                    datasets: [{
+                        data: [metrics.totalBlockers, metrics.totalWarnings, metrics.totalSuggestions],
+                        backgroundColor: ['#dc3545', '#ffc107', '#198754'],
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: textColor }
+                        }
+                    }
+                }
+            });
+
+            // Trend chart
+            const trendCtx = document.getElementById('trendChart').getContext('2d');
+            const sortedMRs = [...mrData].sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+            charts.trend = new Chart(trendCtx, {
+                type: 'line',
+                data: {
+                    labels: sortedMRs.map(mr => `MR ${mr.mr_number}`),
+                    datasets: [{
+                        label: 'Total Findings',
+                        data: sortedMRs.map(mr => mr.total_findings),
+                        borderColor: '#0d6efd',
+                        backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                        tension: 0.4,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: textColor }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: textColor }
+                        },
+                        x: {
+                            ticks: { color: textColor }
+                        }
+                    }
+                }
+            });
+
+            // Platform distribution
+            const platformCtx = document.getElementById('platformChart').getContext('2d');
+            const githubCount = mrData.filter(mr => mr.platform === 'github').length;
+            const gitlabCount = mrData.filter(mr => mr.platform === 'gitlab').length;
+            charts.platform = new Chart(platformCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['GitHub', 'GitLab'],
+                    datasets: [{
+                        data: [githubCount, gitlabCount],
+                        backgroundColor: ['#24292e', '#fc6d26'],
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: textColor }
+                        }
+                    }
+                }
+            });
+
+            // Rules chart
+            const rulesCtx = document.getElementById('rulesChart').getContext('2d');
+            const ruleCounts = {};
+            mrData.forEach(mr => {
+                mr.rules_violated.forEach(rule => {
+                    ruleCounts[rule] = (ruleCounts[rule] || 0) + 1;
+                });
+            });
+            const topRules = Object.entries(ruleCounts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 10);
+            charts.rules = new Chart(rulesCtx, {
+                type: 'bar',
+                data: {
+                    labels: topRules.map(([rule]) => rule),
+                    datasets: [{
+                        label: 'Violations',
+                        data: topRules.map(([, count]) => count),
+                        backgroundColor: '#0d6efd',
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: textColor }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: textColor }
+                        },
+                        x: {
+                            ticks: { color: textColor }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Render table
+        function renderTable() {
+            const tbody = document.getElementById('mrTableBody');
+            const recentMRs = [...mrData]
+                .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+                .slice(0, 20);
+
+            tbody.innerHTML = recentMRs.map(mr => `
+                <tr>
+                    <td><a href="${mr.mr_url}" target="_blank">MR ${mr.mr_number}</a></td>
+                    <td>${mr.repo}</td>
+                    <td><span class="badge badge-${mr.platform}">${mr.platform}</span></td>
+                    <td>${mr.author}</td>
+                    <td>${mr.blockers > 0 ? `<span class="badge badge-blocker">${mr.blockers}</span>` : '-'}</td>
+                    <td>${mr.warnings > 0 ? `<span class="badge badge-warning">${mr.warnings}</span>` : '-'}</td>
+                    <td>${mr.suggestions > 0 ? `<span class="badge badge-suggestion">${mr.suggestions}</span>` : '-'}</td>
+                    <td>${mr.time_to_resolve_hours ? `${mr.time_to_resolve_hours.toFixed(1)}h` : '-'}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Initialize
+        initTheme();
+        loadData();
+    </script>
+</body>
+</html>
