@@ -87,3 +87,43 @@ QA rules: qa-agent-skills@v0.1.0 (9 rule card(s), 3 knowledge entrie(s))
 
 Dihasilkan langsung oleh `apply_qa_rules()` pada branch `feat/qa-rules-fetch-at-review`
 (api-test-core `422a95d`, web-test-core `248b5fa`).
+## Bukti dari pipeline nyata (bukan lokal)
+
+Kedua MR core menjalankan job review dengan prompt baru. Baris audit yang dicetak
+`apply_qa_rules()` muncul di komentar review, sehingga ref yang dipakai terbukti:
+
+**api-test-core PR #109** — https://github.com/peruri-qa/api-test-core/pull/109
+```
+**QA rules:** `QA rules: qa-agent-skills@v0.1.0 (8 rule card(s), 3 knowledge entrie(s))`
+### 🔴 BLOCKER - Harus Diperbaiki
+> **Status:** Tidak ada blocker
+**Status:** APPROVED WITH SUGGESTIONS
+```
+Job `ai-pr-review`: **pass**. Dua putaran (sebelum dan sesudah perbaikan temuan
+review) sama-sama **0 blocker**.
+
+**web-test-core PR #117** — https://github.com/peruri-qa/web-test-core/pull/117
+```
+**QA rules:** `QA rules: qa-agent-skills@v0.1.0 (9 rule card(s), 3 knowledge entrie(s))`
+**Status:** APPROVED WITH SUGGESTIONS
+```
+Job `ai-pr-review`: **pass**. Tidak ada seksi BLOCKER pada review.
+
+Ini melengkapi kekosongan yang diakui di awal: fetch rules terbukti bekerja
+**di dalam CI**, dengan kredensial CI, pada review sungguhan.
+
+## Temuan review yang diperbaiki pada putaran kedua
+
+AI review PR #109 menandai tiga hal yang benar dan sudah diperbaiki di komit
+`c8d128d` (api) dan `66d41cf` (web):
+
+1. `QA_RULES_DOMAIN` terkunci di kode → kini `os.getenv("QA_RULES_DOMAIN", …)`
+   dengan validasi; nilai tak dikenal kembali ke default.
+2. `inject_rules` bisa menduplikasi R1–R21 pada prompt yang belum dimigrasi →
+   kini mendeteksi kebijakan inline dan hanya menambahkan indeks rule.
+3. `ai_review_rules.py` tanpa newline di akhir file → ditambahkan.
+
+Satu WARNING dari review **tidak** diubah karena disengaja: `apply_qa_rules()`
+mengimpor `ai_review_rules` secara lokal di dalam fungsi. Itu melindungi core
+bila modul belum terbawa saat deploy (mis. consumer menarik script lama), dan
+sudah ditangani dengan `except ImportError` yang membuat review tetap jalan.
