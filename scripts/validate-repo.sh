@@ -63,10 +63,10 @@ echo "-----------------------------------"
 [ -f "docs/ISTQB_NOTES.md" ] && check "docs/ISTQB_NOTES.md exists" 0 || check "docs/ISTQB_NOTES.md exists" 1
 
 echo ""
-echo -e "${BLUE}[3/10]${NC} Checking 6 skills..."
+echo -e "${BLUE}[3/10]${NC} Checking 7 skills..."
 echo "-----------------------------------"
 
-# Check 6 skill wajib
+# Check 7 skill wajib
 SKILLS=(
     "qa-web-automation"
     "qa-web-automation-peruri"
@@ -74,6 +74,7 @@ SKILLS=(
     "test-plan-doc"
     "uat-doc"
     "test-reporting"
+    "ai-review-compliance"
 )
 
 for skill in "${SKILLS[@]}"; do
