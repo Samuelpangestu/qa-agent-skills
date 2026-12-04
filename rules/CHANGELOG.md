@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-04
+
 ### Added
 - **QA-SEC-001** — Input Validation Standards. Comprehensive input validation to prevent injection attacks (SQL injection, XSS, command injection). Covers server-side validation, parameterized queries, input sanitization, whitelist validation, type validation, and length validation.
 - **QA-SEC-002** — Authentication Standards. Secure authentication implementation including password storage (bcrypt/Argon2), session management, brute force protection, multi-factor authentication, password reset flows, and JWT best practices.
