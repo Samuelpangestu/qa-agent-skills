@@ -34,7 +34,7 @@ test.describe('[Nama Modul] - [Nama Fitur]', () => {
   test('@negative @high @login TC-LOGIN-002 Login gagal dengan password salah', async ({ page }) => {
     // Arrange
     const username = process.env.TEST_USERNAME || '[Username Test]';
-    const wrongPassword = '[Password Salah]';
+    const wrongPassword = process.env.TEST_WRONG_PASSWORD || '[Wrong Password Test]';
 
     // Act
     await page.getByLabel('Username').fill(username);
