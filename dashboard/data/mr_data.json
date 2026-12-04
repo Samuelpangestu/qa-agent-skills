@@ -158,5 +158,37 @@
     "time_to_resolve_hours": null,
     "total_findings": 3,
     "warnings": 1
+  },
+  {
+    "author": "radiansyah.amir",
+    "blockers": 0,
+    "created_at": "2026-12-04T14:54:55.587Z",
+    "merged_at": null,
+    "mr_number": 549,
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/549",
+    "platform": "gitlab",
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "rules_version": "v0.3.0",
+    "rules_violated": [],
+    "suggestions": 2,
+    "time_to_resolve_hours": null,
+    "total_findings": 3,
+    "warnings": 1
+  },
+  {
+    "author": "farhan.alkautsar",
+    "blockers": 1,
+    "created_at": "2026-12-04T11:01:26.187Z",
+    "merged_at": null,
+    "mr_number": 548,
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/548",
+    "platform": "gitlab",
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "rules_version": "v0.3.0",
+    "rules_violated": [],
+    "suggestions": 6,
+    "time_to_resolve_hours": null,
+    "total_findings": 11,
+    "warnings": 4
   }
 ]
