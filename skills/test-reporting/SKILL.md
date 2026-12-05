@@ -207,8 +207,8 @@ Skill ini memakai template:
 Lihat juga [`docs/LINKS.md`](../../docs/LINKS.md) untuk registry link dinamis.
 
 Untuk contoh laporan terisi, lihat:
-- [`examples/test-reporting/sit-report-contoh.md`](../../examples/test-reporting/sit-report-contoh.md)
-- [`examples/test-reporting/execution-summary-contoh.md`](../../examples/test-reporting/execution-summary-contoh.md)
+- [`examples/sit-report-contoh.md`](../../examples/sit-report-contoh.md)
+- [`examples/execution-summary-contoh.md`](../../examples/execution-summary-contoh.md)
 
 ## Cara Verifikasi
 

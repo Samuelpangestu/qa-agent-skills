@@ -1,0 +1,12 @@
+{
+  "name": "qa-web-automation-examples",
+  "version": "1.0.0",
+  "description": "Playwright test examples for qa-web-automation skill",
+  "scripts": {
+    "test": "npx playwright test demo-test.spec.ts",
+    "test:list": "npx playwright test --list"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0"
+  }
+}

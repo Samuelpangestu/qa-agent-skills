@@ -150,7 +150,7 @@ Skill ini memakai template **03_UAT_REPORT.md**:
 
 Lihat juga [`docs/LINKS.md`](../../docs/LINKS.md) untuk registry link dinamis.
 
-Untuk contoh UAT Report terisi, lihat [`examples/uat-doc/uat-report-contoh.md`](../../examples/uat-doc/uat-report-contoh.md).
+Untuk contoh UAT Report terisi, lihat [`examples/uat-contoh.md`](../../examples/uat-contoh.md).
 
 ## Cara Verifikasi
 

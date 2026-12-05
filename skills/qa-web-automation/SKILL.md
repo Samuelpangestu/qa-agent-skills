@@ -14,6 +14,36 @@ Buat, perbaiki, atau jalankan test web automation Playwright yang stabil, mudah 
 - Saat QA perlu menjalankan test automation dan melaporkan hasilnya
 - Saat QA perlu review kualitas test automation yang sudah ada
 
+## Aplikasi Demo untuk Testing
+
+Repo ini menyediakan aplikasi demo login sederhana di `examples/qa-web-automation/demo-app/` untuk keperluan testing end-to-end.
+
+### Cara Menjalankan Demo App
+
+```bash
+cd examples/qa-web-automation/demo-app
+npm install
+npm start
+```
+
+Aplikasi akan berjalan di `http://localhost:3000`.
+
+### Kredensial Test
+
+- **Valid:** username=`admin`, password=`password123`
+- **Invalid:** username/password selain di atas
+
+### Contoh Test dengan Demo App
+
+Lihat `examples/qa-web-automation/demo-test.spec.ts` untuk contoh test Playwright yang bisa langsung dijalankan terhadap demo app ini.
+
+```bash
+# Dari root repo
+cd examples/qa-web-automation
+npm install
+npx playwright test demo-test.spec.ts
+```
+
 ## Quick Start Guide — Setup Proyek dari Nol
 
 **Untuk proyek yang belum punya Playwright:**
@@ -140,11 +170,11 @@ test.describe('Login Functionality', () => {
 
   test('@positive @high @login TC-LOGIN-001 Login berhasil dengan kredensial valid', async ({ page }) => {
     await test.step('Input username', async () => {
-      await page.getByLabel('Username').fill(process.env.USERNAME_TEST || 'admin');
+      await page.getByLabel('Username').fill(process.env.USERNAME_TEST || '');
     });
 
     await test.step('Input password', async () => {
-      await page.getByLabel('Password').fill(process.env.PASSWORD_TEST || 'password123');
+      await page.getByLabel('Password').fill(process.env.PASSWORD_TEST || '');
     });
 
     await test.step('Click login button', async () => {

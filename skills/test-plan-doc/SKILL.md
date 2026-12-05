@@ -334,7 +334,7 @@ Skill ini memakai template **01_TEST_PLAN.md**:
 
 Lihat juga [`docs/LINKS.md`](../../docs/LINKS.md) untuk registry link dinamis.
 
-Untuk contoh Test Plan terisi, lihat [`examples/test-plan-doc/test-plan-contoh.md`](../../examples/test-plan-doc/test-plan-contoh.md).
+Untuk contoh Test Plan terisi, lihat [`examples/test-plan-contoh.md`](../../examples/test-plan-contoh.md).
 
 ## Cara Verifikasi
 
