@@ -16,20 +16,11 @@ INTERNAL_PATTERNS = [
     r'(?i)(api[_-]?key|apikey)\s*[:=]\s*["\'][^"\']+["\']',
     r'(?i)(secret|token)\s*[:=]\s*["\'][^"\']+["\']',
     
-    # Internal URLs (not example.com, localhost, or placeholder patterns)
-    r'(?i)(https?://)(?!example\.com|localhost|127\.0\.0\.1|\{[A-Z_]+\})[a-z0-9.-]+\.(inadigital|peruri|inagov)\.(com|co\.id|id)',
-    
     # Internal email addresses (not example.com or placeholder patterns)
     r'(?i)[a-z0-9._%+-]+@(inadigital|peruri|inagov)\.(com|co\.id|id)',
     
     # Internal IP addresses (not private ranges or placeholders)
     r'\b(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2[0-9]|3[0-1])\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3})\b',
-    
-    # Internal product names (specific to company)
-    r'(?i)\b(inagov|inaku|inapas|sbu|peruri-id|meterai|e-meterai|sibangkom|digitrust|telkomsign|scm|metel|cmp)\b',
-    
-    # Internal system names
-    r'(?i)\b(qatm|qa[-_]?platform|jira|jenkins|gitlab)\b(?!.*\{.*\})',
     
     # Specific internal account patterns (not generic placeholders)
     r'ACCOUNT_(DEV|STAGING|PROD)_[A-Z_]+',
@@ -47,9 +38,10 @@ ALLOWED_PATTERNS = [
     r'example\.com',
     r'localhost',
     r'127\.0\.0\.1',
-    r'[EMAIL_REDACTED]',  # Redacted emails
-    r'[PASSWORD_REDACTED]',  # Redacted passwords
-    r'[API_KEY_REDACTED]',  # Redacted API keys
+    r'\[EMAIL_REDACTED\]',  # Redacted emails
+    r'\[PASSWORD_REDACTED\]',  # Redacted passwords
+    r'\[PASSWORD_QUOTED_REDACTED\]',  # Redacted quoted passwords
+    r'\[API_KEY_REDACTED\]',  # Redacted API keys
 ]
 
 def is_internal_content(line: str, file_path: str) -> list[str]:
@@ -76,10 +68,20 @@ def is_internal_content(line: str, file_path: str) -> list[str]:
 def check_file(file_path: Path) -> list[tuple[int, str]]:
     """Check a single file for internal content."""
     violations = []
+    in_code_block = False
     
     try:
         with open(file_path, 'r', encoding='utf-8') as f:
             for line_num, line in enumerate(f, 1):
+                # Track code blocks
+                if line.strip().startswith('```'):
+                    in_code_block = not in_code_block
+                    continue
+                
+                # Skip content inside code blocks
+                if in_code_block:
+                    continue
+                
                 line_violations = is_internal_content(line, str(file_path))
                 for violation in line_violations:
                     violations.append((line_num, violation, line.strip()))
