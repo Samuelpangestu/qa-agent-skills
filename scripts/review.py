@@ -4,11 +4,20 @@ review.py — Self-check CLI for AI review compliance
 
 Usage:
     python3 review.py --self <file_or_dir>    # Check local files before MR
-    python3 review.py --diff <diff_file>      # Check a diff file
+    python3 review.py --diff <diff_file>      # Check files listed in a diff/patch
     python3 review.py --help
 
 This script runs the same checks as the MR reviewer, allowing developers
 to catch violations before opening a merge request.
+
+Exit codes:
+    0 — no BLOCKER found
+    1 — at least one BLOCKER found, or input error (path not found, etc.)
+    2 — argument parse error
+
+Note: this script performs pattern-based checks only. It does not cover all
+R1-R21 rules and does not validate the full Automation Contract. Severity
+of some pattern checks may differ from the review policy.
 """
 
 import argparse
@@ -49,6 +58,36 @@ class Finding:
 
     def __str__(self) -> str:
         return f"[{self.severity}] {self.rule_id}: {self.title}\n  Location: {self.location}\n  Evidence: {self.evidence}\n  Impact: {self.impact}\n  Suggestion: {self.suggestion}\n"
+
+
+def check_test_step_usage(content: str, filepath: str) -> List[Finding]:
+    """SUGGESTION: Check for tests with many steps that could use test.step()"""
+    findings = []
+    
+    test_pattern = re.compile(r'(test|it)\s*\([^,]+,\s*async\s*\([^)]*\)\s*=>\s*\{', re.IGNORECASE)
+    
+    for match in test_pattern.finditer(content):
+        start = match.end()
+        end = content.find('\n});', start)
+        if end == -1:
+            end = start + 2000
+        
+        test_body = content[start:end]
+        action_count = test_body.count('await page.') + test_body.count('await page\n')
+        
+        if action_count >= 3 and 'test.step(' not in test_body:
+            line_num = content[:match.start()].count('\n') + 1
+            findings.append(Finding(
+                rule_id="SUGGEST-001",
+                severity=SUGGESTION,
+                title="Consider using test.step() for better readability",
+                location=f"{filepath}:{line_num}",
+                evidence=f"Test has {action_count} page actions without test.step() grouping",
+                impact="Tests with many actions are harder to read and debug without step grouping",
+                suggestion="Group related actions with test.step('description', async () => { ... })"
+            ))
+    
+    return findings
 
 
 def check_hardcoded_urls(content: str, filepath: str) -> List[Finding]:
@@ -250,6 +289,7 @@ def review_file(filepath: str) -> List[Finding]:
     findings.extend(check_locator_uniqueness(content, filepath))
     findings.extend(check_boilerplate_duplication(content, filepath))
     findings.extend(check_execution_tag(content, filepath))
+    findings.extend(check_test_step_usage(content, filepath))
     
     return findings
 
@@ -258,6 +298,9 @@ def review_path(path: str) -> List[Finding]:
     """Review a file or all files in a directory"""
     path_obj = Path(path)
     findings = []
+    
+    if not path_obj.exists():
+        return [Finding("ERROR", BLOCKER, f"Path not found: {path}", path, "", "", "")]
     
     if path_obj.is_file():
         findings.extend(review_file(str(path_obj)))
@@ -311,20 +354,54 @@ def format_report(findings: List[Finding]) -> str:
     return "\n".join(report)
 
 
+def extract_paths_from_diff(diff_file: str) -> List[str]:
+    """Extract file paths from a unified diff or patch file"""
+    paths = []
+    try:
+        with open(diff_file, 'r', encoding='utf-8') as f:
+            for line in f:
+                if line.startswith('+++ b/') or line.startswith('+++ '):
+                    path = line.split('+++ ', 1)[1].strip()
+                    if path.startswith('b/'):
+                        path = path[2:]
+                    if path != '/dev/null':
+                        paths.append(path)
+                elif line.startswith('--- a/') or line.startswith('--- '):
+                    path = line.split('--- ', 1)[1].strip()
+                    if path.startswith('a/'):
+                        path = path[2:]
+                    if path != '/dev/null' and path not in paths:
+                        paths.append(path)
+    except Exception as e:
+        return [f"ERROR: Cannot read diff file: {e}"]
+    return paths
+
+
 def main():
     parser = argparse.ArgumentParser(description="AI Review Self-Check CLI")
     parser.add_argument("--self", dest="self_check", metavar="PATH", help="Check local files/directory before MR")
+    parser.add_argument("--diff", dest="diff_file", metavar="DIFF_FILE", help="Check files listed in a diff/patch file")
     parser.add_argument("--json", action="store_true", help="Output as JSON")
     parser.add_argument("--quiet", "-q", action="store_true", help="Only show summary")
     
     args = parser.parse_args()
     
-    if not args.self_check:
+    if not args.self_check and not args.diff_file:
         parser.print_help()
         sys.exit(1)
     
-    # Run checks
-    findings = review_path(args.self_check)
+    findings = []
+    
+    if args.self_check:
+        findings.extend(review_path(args.self_check))
+    
+    if args.diff_file:
+        diff_paths = extract_paths_from_diff(args.diff_file)
+        for p in diff_paths:
+            if p.startswith("ERROR:"):
+                findings.append(Finding("ERROR", BLOCKER, p, args.diff_file, "", "", ""))
+            else:
+                findings.extend(review_path(p))
     
     # Output
     if args.json:

@@ -16,6 +16,21 @@ Skill ini **spesifik untuk repo Playwright INADigital** yang menggunakan Speed l
 - Saat QA perlu menjalankan test Speed dan melaporkan hasilnya
 - Saat QA perlu memahami standar penamaan, tagging, dan helper Speed lane
 
+## Prasyarat
+
+**Skill ini MEMBUTUHKAN akses ke repository internal INADigital:**
+
+1. **Repository Playwright INADigital** yang menggunakan Speed lane (contoh: `inadigital-web-test-automation-playwright`)
+2. **Package `@peruri-qa/web-test-core`** — package internal yang menyediakan helper dan utilities Speed lane
+3. **Test data sheet** — berisi kredensial test dan data yang dibutuhkan (biasanya di Google Sheets internal)
+4. **Akses ke environment staging/production** — URL dan network access ke aplikasi yang akan di-test
+
+**Jika Anda tidak memiliki akses ke resources di atas:**
+- Gunakan skill `qa-web-automation` (general) sebagai gantinya
+- Atau minta akses ke tim QA Lead Anda
+
+Skill ini tidak dapat digunakan tanpa resources internal tersebut karena bergantung pada package dan konfigurasi spesifik INADigital.
+
 ## Input yang Dibutuhkan
 
 - Skenario test atau TC ID yang akan diotomasi
@@ -47,7 +62,27 @@ Skill ini **spesifik untuk repo Playwright INADigital** yang menggunakan Speed l
 
 **Path:** `tests/speed/<project>/<module>/<submodule>/<feature>/<scenario-name>.spec.ts`
 
-Contoh: `tests/speed/inadigital/cots/pertamina/login/login-success.spec.ts`
+**Contoh dengan label lengkap (5 segmen):**
+```
+tests/speed/inadigital/cots/pertamina/login/login-success.spec.ts
+             │          │       │          │        │
+             │          │       │          │        └─ scenario: login-success
+             │          │       │          └─ feature: login
+             │          │       └─ submodule: pertamina
+             │          └─ module: cots
+             └─ project: inadigital
+```
+
+**Contoh lain:**
+```
+tests/speed/inadigital/digidoc/digidoc2/auth/otp-verification.spec.ts
+             │          │        │         │        │
+             │          │        │         │        └─ scenario: otp-verification
+             │          │        │         └─ feature: auth
+             │          │        └─ submodule: digidoc2
+             │          └─ module: digidoc
+             └─ project: inadigital
+```
 
 Aturan:
 - Gunakan lowercase kebab-case untuk nama

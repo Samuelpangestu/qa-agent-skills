@@ -388,12 +388,55 @@ Skill ini juga menegakkan 6 Core Principles:
 5. Easy to Debug
 6. Standard Patterns
 
+## Self-Check CLI: review.py
+
+Skill ini menyediakan CLI `scripts/review.py` untuk memeriksa file test secara lokal sebelum MR.
+
+### Cara Pakai
+
+```bash
+# Periksa file atau direktori
+python3 scripts/review.py --self <path-ke-file-atau-direktori>
+
+# Periksa file-file yang ada di diff/patch
+python3 scripts/review.py --diff <file-diff>
+
+# Output JSON
+python3 scripts/review.py --self <path> --json
+
+# Ringkasan singkat
+python3 scripts/review.py --self <path> --quiet
+```
+
+### Exit Code
+
+- **0** — tidak ada BLOCKER
+- **1** — ada BLOCKER atau error input (path tidak ditemukan, dll)
+- **2** — error parsing argumen
+
+### Apa yang Diperiksa
+
+Skrip melakukan pemeriksaan berbasis pola:
+- Hardcoded URL dan kredensial (R10)
+- Test tanpa pemanggilan assertion yang dikenali (R17)
+- Locator kelas generik yang mungkin tidak unik (R15)
+- Pola `@daily` tertentu (R4)
+- Blok kode berulang (R7)
+- Test dengan banyak aksi tanpa `test.step()` (SUGGESTION)
+
+**Catatan:** Ini pemeriksaan pola, bukan validasi menyeluruh terhadap semua aturan R1-R21 atau Automation Contract.
+
+### Contoh Output (--quiet)
+
+```text
+BLOCKER: 0, WARNING: 1, SUGGESTION: 0
+```
+
 ## References
 
 - `rules/review-checklist/r01-r21-review-policy.md` — Single source of truth untuk R1-R21
 - `rules/review-checklist/review-scope.md` — Rule REVIEW SCOPE (hanya review diff saat ini)
-- `decisions.json` — Keputusan terstruktur R1-R21
-- `START-HERE.md` — Konteks proyek dan kebijakan efektif
+- `scripts/review.py` — CLI self-check untuk pemeriksaan lokal
 - Prompt files:
   - `api-test-core/ai-prompt/mr/ai_mr_api_automation_prompt.md`
   - `web-test-core/ai-prompt/mr/ai_mr_web_automation_prompt.md`
