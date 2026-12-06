@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **CODE-QUAL-004** — Trailing Newline. Every text file must end with a newline character (`\n`). This is a POSIX standard and ensures consistency across different tools and platforms. Applies to all text-based files (`.md`, `.ts`, `.js`, `.java`, `.py`, `.yml`, `.yaml`, `.json`, etc.). Excludes binary files, auto-generated files, and minified files. Severity: SUGGESTION (cosmetic/formatting).
+
 ## [0.4.0] - 2026-12-04
 
 ### Added
