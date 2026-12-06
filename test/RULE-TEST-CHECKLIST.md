@@ -56,7 +56,7 @@
 
 | Rule | Status | MR Test | Positif | Negatif | Catatan |
 |------|--------|---------|---------|---------|---------|
-| CODE-QUAL-001: Centralized Config | PENDING | - | - | - | No hardcoded URLs/credentials |
+| CODE-QUAL-001: Centralized Config | ✅ OK | !551 (closed) | ✅ Hardcoded URL detected | ✅ Clean spec passed | AI review correctly flagged hardcoded URL and credentials |
 | CODE-QUAL-002: DRY Principle | PENDING | - | - | - | No repeated boilerplate |
 | CODE-QUAL-003: Assertion Quality | PENDING | - | - | - | Meaningful assertions |
 | CODE-QUAL-004: Trailing Newline | PENDING | - | - | - | File ends with \n (POSIX standard) |
