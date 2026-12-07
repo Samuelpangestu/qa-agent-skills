@@ -1,7 +1,7 @@
 ---
 name: product-knowledge
 description: Panduan untuk menyusun, memelihara, dan menempatkan dokumentasi product knowledge produk-produk QA/Peruri di Confluence. Gunakan saat mengumpulkan informasi produk, membuat dokumen baru, memperbarui dokumen yang ada, atau mencari product knowledge yang sudah ada.
-version: 1.0.0
+version: 1.1.0
 author: QA Platform Team
 last_updated: 2026-12-07
 ---
@@ -25,6 +25,7 @@ Skill ini memandu agent untuk mengumpulkan, menyusun, memperbarui, dan menempatk
 3. **Fakta vs rencana** — bedakan dengan tegas, jangan mengarang
 4. **Keamanan** — jangan cantumkan credential, token, OTP, data pelanggan
 5. **Verifikasi struktur** — panduan dan folder dapat berubah, selalu periksa terbaru
+6. **Visual wajib** — setiap dokumen HARUS punya diagram/visual/matriks. Teks saja tidak cukup. Pembaca harus bisa memahami arsitektur, alur, dan hubungan antar komponen dari visual tanpa membaca semua teks. Dokumen tanpa diagram/visual dianggap BELUM SELESAI.
 
 ## Alur Wajib Sebelum Membuat Halaman
 
@@ -145,6 +146,38 @@ Saat menyusun product knowledge, kumpulkan informasi berikut:
 - [ ] Tautan test results
 - [ ] Tanggal dan versi informasi
 - [ ] Status informasi (Draft, In Review, Approved, Archived)
+
+## Diagram & Visual Wajib
+
+Setiap dokumen product knowledge **WAJIB** menyertakan diagram/visual/matriks yang relevan. Teks saja tidak cukup — pembaca harus bisa memahami arsitektur, alur, dan hubungan antar komponen dari visual.
+
+### Pemetaan Diagram per Jenis Dokumen
+
+| Jenis Dokumen | Diagram WAJIB (minimal) | Matriks WAJIB (tabel Confluence) |
+|---|---|---|
+| Product Overview | 1. Architecture diagram (komponen + integrasi + boundary) 2. User journey / flowchart alur utama | Capability matrix (fitur × status/pemilik) |
+| Feature Documentation | 1. Workflow flowchart ATAU sequence diagram alur fitur | Input/Output matrix + Error matrix |
+| Integration Documentation | 1. Dataflow diagram (sistem A → B, format, protokol) 2. Sequence diagram 1 alur representatif | Endpoint matrix (method, URL, auth, rate limit) |
+| Test Report / Review | 1. Test coverage visual (tabel + chart sederhana bila ada data) | Hasil test matrix (kasus × status) |
+| RCA / Incident | 1. Timeline kejadian 2. Cause-effect / fishbone sederhana | Dampak matrix |
+
+### Aturan Diagram
+
+- Setiap diagram **HARUS** punya judul + sumber data (dari mana faktanya: repo, Jira, observasi) + tanggal
+- **JANGAN** gambar diagram dari tebakan. Bila fakta arsitektur/alur belum terverifikasi, tulis "belum terverifikasi — diagram menyusul" dan JANGAN mengarang node/relasi
+- Bila satu halaman butuh >3 diagram, pisahkan diagram detail ke halaman anak dan tautkan
+
+### Alat Pembuat Diagram
+
+**Utama — Archify** (repo trending tt-a1i/archify, Apache-2.0). Menghasilkan diagram tervalidasi (architecture, workflow, sequence, dataflow, lifecycle, ERD, class, tree, timeline, waterfall) sebagai HTML standalone + export gambar (PNG/SVG/WebM).
+- Skill Archify tersedia di `~/.agents/skills/archify/SKILL.md`
+- Jalankan `node bin/archify.mjs finalize <type> <candidate.json> <output.html> --quality showcase --json`
+- **WAJIB** lolos validasi Archify (finalize) sebelum diagram dipakai
+- Export ke PNG/SVG, lalu lampirkan (attach) ke halaman Confluence sebagai gambar — Confluence TIDAK bisa menampilkan HTML standalone Archify secara langsung
+
+**Fallback — Mermaid.** Untuk diagram sederhana yang harus tetap bisa diedit di Confluence, tulis Mermaid (flowchart, sequenceDiagram, erDiagram, stateDiagram, classDiagram) dalam blok kode Mermaid di halaman (makro Mermaid Confluence merendernya). Pakai Mermaid bila diagramnya sederhana dan tim perlu mengeditnya langsung di Confluence.
+
+**Matriks:** pakai tabel Confluence biasa (bukan gambar), supaya bisa dicari dan diedit.
 
 ## Template Dokumen Product Knowledge
 
