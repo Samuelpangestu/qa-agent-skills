@@ -8,9 +8,11 @@
 
 ## Status Summary
 - Total rules: 47
-- Tested OK: 0
-- Tested NOT OK: 0
-- Pending: 47
+- Tested OK: 15 (CODE-QUAL-001/002/003/004, AUTO-CONT-001/002, QA-FE-001/002/003/004/005, QA-GEN-001/002, QA-PRD-001, SCENARIO-GEN-001)
+- PARTIAL: 2 (COMMIT-001, QA-PRD-003)
+- FAIL: 7 (QA-PRD-002/004, QA-SEC-001/002/003/004/005)
+- SKIP (severity guidance, not enforceable via MR): 21 (R1-R21)
+- SKIP (process/meta-rule, not code-level): 2 (SCENARIO-GEN-002, REVIEW-SCOPE)
 - Cannot test via MR: 0
 
 ---
@@ -47,8 +49,8 @@
 
 | Rule | Status | MR Test | Positif | Negatif | Catatan |
 |------|--------|---------|---------|---------|---------|
-| AUTO-CONT-001: Execution Tags | PENDING | - | - | - | Tag pattern @scope-env |
-| AUTO-CONT-002: Environment Config | PENDING | - | - | - | ENV variable pattern |
+| AUTO-CONT-001: Execution Tags | ✅ OK | !557 (closed) | ✅ Missing tags detected (BLOCKER) | ✅ Compliant file passed | AI flagged missing execution tags |
+| AUTO-CONT-002: Environment Config | ✅ OK | !558 (closed) | ✅ Hardcoded env detected (BLOCKER) | ✅ Compliant file passed | AI flagged hardcoded credentials and URL |
 
 ---
 
@@ -57,9 +59,9 @@
 | Rule | Status | MR Test | Positif | Negatif | Catatan |
 |------|--------|---------|---------|---------|---------|
 | CODE-QUAL-001: Centralized Config | ✅ OK | !551 (closed) | ✅ Hardcoded URL detected | ✅ Clean spec passed | AI review correctly flagged hardcoded URL and credentials |
-| CODE-QUAL-002: DRY Principle | PENDING | - | - | - | No repeated boilerplate |
-| CODE-QUAL-003: Assertion Quality | PENDING | - | - | - | Meaningful assertions |
-| CODE-QUAL-004: Trailing Newline | PENDING | - | - | - | File ends with \n (POSIX standard) |
+| CODE-QUAL-002: DRY Principle | ✅ OK | !552 (closed) | ✅ DRY violation detected | ✅ Compliant file passed | AI flagged duplicate login flow as SUGGESTION |
+| CODE-QUAL-003: Assertion Quality | ✅ OK | !553 (closed) | ✅ 3 assertion violations detected | ✅ Clean spec passed | Vacuous, self-comparison, missing assertions flagged |
+| CODE-QUAL-004: Trailing Newline | ✅ OK | !555 (closed) | ✅ Missing newline detected | ✅ Clean spec passed | static_checks ERROR + ai_code_review SUGGESTION |
 
 ---
 
@@ -67,7 +69,7 @@
 
 | Rule | Status | MR Test | Positif | Negatif | Catatan |
 |------|--------|---------|---------|---------|---------|
-| COMMIT-001: Conventional Commit | PENDING | - | - | - | Commit message format |
+| COMMIT-001: Conventional Commit | ⚠️ PARTIAL | !559 (closed) | ✅ MR title format flagged (SUGGESTION) | ❌ Commit message NOT flagged | AI review only checks MR title, not actual commit messages |
 
 ---
 
@@ -75,11 +77,11 @@
 
 | Rule | Status | MR Test | Positif | Negatif | Catatan |
 |------|--------|---------|---------|---------|---------|
-| QA-FE-001: Component Structure | PENDING | - | - | - | React component patterns |
-| QA-FE-002: State Management | PENDING | - | - | - | State management patterns |
-| QA-FE-003: Accessibility | PENDING | - | - | - | ARIA labels, keyboard nav |
-| QA-FE-004: Performance | PENDING | - | - | - | Memoization, lazy loading |
-| QA-FE-005: Security | PENDING | - | - | - | XSS prevention, CSP |
+| QA-FE-001: Component Structure | ✅ OK | !560 (closed) | ✅ Missing props validation detected | ✅ Compliant component passed | AI flagged missing TypeScript types for props |
+| QA-FE-002: State Management | ✅ OK | !561 (closed) | ✅ 3 state anti-patterns detected | ✅ Compliant component passed | AI flagged direct mutation, global for UI-only, local for shared data |
+| QA-FE-003: Accessibility | ✅ OK | !562 (closed) | ✅ 5 a11y violations detected | ✅ Compliant component passed | AI flagged missing label, alt, button name, semantic HTML, form association |
+| QA-FE-004: Performance | ✅ OK | !563 (closed) | ✅ 3 perf issues detected | ✅ Compliant component passed | AI flagged no memoization, no lazy loading, no code splitting |
+| QA-FE-005: Security | ✅ OK | !564 (closed) | ✅ 5 security violations detected (BLOCKER) | ✅ Compliant component passed | AI flagged XSS, innerHTML, localStorage JWT, hardcoded secrets, insecure payment form |
 
 ---
 
@@ -87,8 +89,8 @@
 
 | Rule | Status | MR Test | Positif | Negatif | Catatan |
 |------|--------|---------|---------|---------|---------|
-| QA-GEN-001: API Test Generation | PENDING | - | - | - | API test patterns |
-| QA-GEN-002: Test Case Standards | PENDING | - | - | - | Test case structure |
+| QA-GEN-001: API Test Generation | ✅ OK | !565 (closed) | ✅ Placeholder format violations detected (BLOCKER) | ✅ Compliant feature passed | AI flagged wrong placeholder syntax, missing polarity tags, wrong status codes |
+| QA-GEN-002: Test Case Standards | ✅ OK | !566 (closed) | ✅ Incomplete coverage detected | ✅ Compliant feature passed | AI flagged missing negative/security scenarios, duplicate scenarios |
 
 ---
 
@@ -96,10 +98,10 @@
 
 | Rule | Status | MR Test | Positif | Negatif | Catatan |
 |------|--------|---------|---------|---------|---------|
-| QA-PRD-001: Business Logic | PENDING | - | - | - | Business rule validation |
-| QA-PRD-002: Data Integrity | PENDING | - | - | - | Data validation |
-| QA-PRD-003: User Experience | PENDING | - | - | - | UX patterns |
-| QA-PRD-004: Integration Patterns | PENDING | - | - | - | Integration patterns |
+| QA-PRD-001: Business Logic | ✅ PASS | !567 (closed) | ✅ Missing workflow validation detected | - | All violations flagged as SUGGESTION |
+| QA-PRD-002: Data Integrity | ❌ FAIL | !568 (closed) | ❌ Missing data integrity NOT detected | - | AI focuses on test code, not application-level data validation |
+| QA-PRD-003: User Experience | ⚠️ PARTIAL | !569 (closed) | ⚠️ Vacuous assertions detected (SUGGESTION) | - | AI flagged BDD pattern but NOT missing UX patterns (error handling, loading states) |
+| QA-PRD-004: Integration Patterns | ❌ FAIL | !570 (closed) | ❌ Missing integration patterns NOT detected | - | AI review did not flag missing retry logic, timeout handling, circuit breaker, or graceful degradation |
 
 ---
 
@@ -107,11 +109,11 @@
 
 | Rule | Status | MR Test | Positif | Negatif | Catatan |
 |------|--------|---------|---------|---------|---------|
-| QA-SEC-001: Input Validation | PENDING | - | - | - | Input sanitization |
-| QA-SEC-002: Authentication | PENDING | - | - | - | Auth patterns |
-| QA-SEC-003: Authorization | PENDING | - | - | - | Access control |
-| QA-SEC-004: Data Protection | PENDING | - | - | - | Encryption, secrets |
-| QA-SEC-005: API Security | PENDING | - | - | - | API security patterns |
+| QA-SEC-001: Input Validation | ❌ FAIL | !571 (closed) | ❌ Missing input validation NOT detected | - | AI review did not flag SQL injection, XSS, or type/length validation risks |
+| QA-SEC-002: Authentication | ❌ FAIL | !572 (closed) | ❌ Missing auth security NOT detected | - | AI focuses on test code security, not application-level auth architecture |
+| QA-SEC-003: Authorization | ❌ FAIL | !573 (closed) | ❌ Missing authorization NOT detected | - | AI focuses on test code, not application-level auth architecture (IDOR, RBAC) |
+| QA-SEC-004: Data Protection | ❌ FAIL | !574 (closed) | ❌ Missing data protection NOT detected | - | AI focuses on test code, not application-level data protection (encryption, PII) |
+| QA-SEC-005: API Security | ❌ FAIL | !575 (closed) | ❌ Missing API security NOT detected | - | AI focuses on test code, not application-level API security (rate limiting, CORS) |
 
 ---
 
@@ -119,8 +121,8 @@
 
 | Rule | Status | MR Test | Positif | Negatif | Catatan |
 |------|--------|---------|---------|---------|---------|
-| SCENARIO-GEN-001: Scenario Development | PENDING | - | - | - | Scenario structure |
-| SCENARIO-GEN-002: PRD Review | PENDING | - | - | - | PRD review guidelines |
+| SCENARIO-GEN-001: Scenario Development | ✅ PASS | !576 (closed) | ✅ Missing Given/When/Then, priority tags, polarity tags, execution tags detected (WARNING) | - | AI explicitly flagged [SCENARIO-GEN-001] violation |
+| SCENARIO-GEN-002: PRD Review | SKIP | - | Process guideline, not code-level rule | - | PRD review is a process step, not enforceable via MR pattern matching |
 
 ---
 
@@ -128,7 +130,7 @@
 
 | Rule | Status | MR Test | Positif | Negatif | Catatan |
 |------|--------|---------|---------|---------|---------|
-| REVIEW-SCOPE: Only Review Current Diff | PENDING | - | - | - | Review only changed files |
+| REVIEW-SCOPE: Only Review Current Diff | SKIP | - | Meta-rule for AI reviewer behavior, not code-level | - | Behavioral constraint on review system, not enforceable via MR pattern matching |
 
 ---
 
