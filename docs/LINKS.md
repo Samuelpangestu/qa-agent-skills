@@ -29,7 +29,7 @@ Template yang disalin ke repo ini sebagai referensi yang dibaca skill. Salinan i
 | [`docs/templates/09_QATM.md`](./templates/09_QATM.md) | [09_QATM.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/09_QATM.md) (v2.1) | Standar QA Test Management — 10 tab, ~96 kolom |
 | [`docs/templates/QATM-COLUMNS.md`](./templates/QATM-COLUMNS.md) | Confluence page 1315733528 + 09_QATM.md | Detail per-kolom QATM: apa kolom, apa diisi, format, contoh |
 
-> **Catatan:** URL Google Sheets QATM masih placeholder `[Google Sheets URL]` di 09_QATM.md. Bila ada info kolom yang hanya ada di NOTE sheet Google Sheets, perlu mintakan link-nya ke Samuel.
+> **Catatan:** URL Google Sheets QATM sudah diisi di 09_QATM.md. Bila ada info kolom yang hanya ada di NOTE sheet Google Sheets, perlu mintakan link-nya ke Samuel.
 
 ## Template yang Dipakai di v1
 

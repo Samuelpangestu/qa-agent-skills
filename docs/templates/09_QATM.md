@@ -549,7 +549,7 @@ Evidence harus accessible ke reviewers dan harus prove actual result, bukan hany
 | Test Plan | [Link ke Test Plan dokumen] |
 | SIT Report | [Link ke SIT Report dokumen] |
 | UAT Report | [Link ke UAT Report dokumen] |
-| QATM Spreadsheet | [Google Sheets URL] |
+| QATM Spreadsheet | [QATM Template](https://docs.google.com/spreadsheets/d/1Ewn7SYhlhAq0lIRE11tlPzj-VeiZxQNTO8j-oFc8gQ0) |
 | QA Dashboard | [Dashboard URL] |
 
 ### 10.2 Standards & Guidelines
