@@ -7,12 +7,26 @@ description: Buat dokumen Test Plan lengkap dari template 01_TEST_PLAN.md dengan
 
 Buat dokumen Test Plan yang lengkap dan sesuai standar ISTQB CTAL-TM menggunakan template 01_TEST_PLAN.md. Skill ini mengisi template dengan data proyek nyata, bukan sekadar menyalin format.
 
+## Pengguna
+
+- QA Engineer (primary)
+- QA Lead (reviewer)
+- Agent lain yang perlu membuat Test Plan
+
 ## Kapan Dipakai
 
 - Saat perlu membuat Test Plan baru dari requirement yang sudah ada
 - Saat perlu mengisi template Test Plan dengan data proyek spesifik
 - Saat perlu memastikan Test Plan memuat semua komponen yang diperlukan
 - Saat perlu memverifikasi Test Plan sudah sesuai standar ISTQB CTAL-TM
+
+## Kapan TIDAK Dipakai
+
+- Saat perlu membuat skenario/test case di QATM — gunakan `qatm-scenario-generator`
+- Saat perlu membuat script automation Playwright — gunakan `qa-web-automation` atau `qa-web-automation-peruri`
+- Saat perlu membuat laporan dari data eksekusi QATM — gunakan `test-reporting`
+- Saat perlu membuat dokumen UAT — gunakan `uat-doc`
+- Saat perlu monitoring & control (bukan dokumen) — gunakan `test-manager`
 
 ## Quick Start Guide — Minimum Viable Test Plan
 
@@ -456,6 +470,7 @@ Berikut detail setiap field/section di template 01_TEST_PLAN.md — apa field it
 | Glossary | Daftar istilah | Term + definisi |
 
 Untuk contoh Test Plan terisi, lihat [`examples/test-plan-contoh.md`](../../examples/test-plan-contoh.md).
+> **Catatan:** `examples/test-plan-contoh.md` menggunakan struktur template v1 (lama) dan belum diperbarui ke v2.0. Untuk struktur yang benar, ikuti template `01_TEST_PLAN.md` (v2.0) dan Detail Per-Field di atas.
 
 ## Cara Verifikasi
 
