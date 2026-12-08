@@ -432,6 +432,88 @@ Skrip melakukan pemeriksaan berbasis pola:
 BLOCKER: 0, WARNING: 1, SUGGESTION: 0
 ```
 
+## Detail Skill
+
+### Siapa Pengguna
+
+| Pengguna | Fungsi skill ini untuk mereka |
+|----------|------------------------------|
+| QA Engineer (automation) | Menulis test code yang lolos AI review pertama kali — minim BLOCKER/WARNING |
+| QA Lead | Memastikan standard code quality diterapkan konsisten di seluruh tim |
+| Developer yang menulis test | Referensi cepat rule yang harus dipatuhi sebelum commit |
+| Agent lain | Skill ini dipanggil agent lain saat diminta "buat code yang compliant dengan AI review" |
+
+### Input — Apa yang Dibutuhkan
+
+| Input | Wajib/Opsional | Sumber |
+|-------|---------------|--------|
+| File test code (`.spec.ts`, `.test.ts`, `.js`) | Wajib | User atau agent lain |
+| Automation Contract (untuk R4/R5 execution tag) | Wajib untuk verifikasi tag | QA Dashboard Config tab |
+| Repo rules (lint config, tsconfig) | Opsional | Root repo |
+| Environment variables yang tersedia | Opsional — untuk verifikasi R10 | `.env`, Google Sheet |
+
+### Workflow — Langkah Detail
+
+1. **Baca rule policy**: `rules/review-checklist/r01-r21-review-policy.md` sebagai single source of truth
+2. **Baca code target**: file test yang akan di-review
+3. **Periksa per kategori rule**:
+   - Data & Test Isolation (R1, R2)
+   - Evidence & Documentation (R3/R14, R12)
+   - Execution & Tags (R4/R5, R10)
+   - Code Quality (R7, R9, R13)
+   - Assertions & Validation (R8, R11, R17, R19, R21)
+   - Locators & Selectors (R15)
+   - Helpers & Patterns (R6, R16, R18, R20)
+4. **Jalankan self-check** (opsional): `python3 scripts/review.py --self <path>`
+5. **Klasifikasi temuan**: BLOCKER → WARNING → SUGGESTION
+6. **Berikan rekomendasi perbaikan**: apa yang salah, mengapa, bagaimana memperbaikinya
+
+### Output — Apa yang Dihasilkan
+
+| Output | Format |
+|--------|--------|
+| Daftar temuan per rule | BLOCKER/WARNING/SUGGESTION + deskripsi + saran perbaikan |
+| Ringkasan severity | `BLOCKER: X, WARNING: Y, SUGGESTION: Z` |
+| Rekomendasi perbaikan | Kode sebelum vs sesudah (jika relevan) |
+
+### Contoh Hasil
+
+**Review positif (code compliant):**
+```text
+BLOCKER: 0, WARNING: 0, SUGGESTION: 2
+SUGGESTION: R7 — login helper diulang 2x, bisa diekstrak ke function (minor)
+SUGGESTION: R9 — gunakan test.step() untuk grouping langkah (kosmetik)
+```
+
+**Review negatif (code perlu perbaikan):**
+```text
+BLOCKER: 1, WARNING: 2, SUGGESTION: 0
+BLOCKER: R4 — execution tag @cots-automationPortal-daily-staging tidak sesuai Automation Contract (seharusnya @cots-telkomGroup-daily-staging)
+WARNING: R17 — assertion hanya cek status code, tidak membuktikan filter berfungsi
+WARNING: R15 — locator '.submit-button' mungkin tidak unik, gunakan getByRole('button', { name: 'Submit' })
+```
+
+### Batasan
+
+| Batasan | Keterangan |
+|---------|-----------|
+| Pattern matching, bukan semantic | `review.py` hanya cek pola — tidak bisa verifikasi semua R1-R21 secara semantic |
+| Tidak mengakses Automation Contract | Verifikasi R4/R5 bergantung pada kontrak yang diberikan user/agent |
+| Tidak menjalankan test | Skill ini review statis — tidak mengeksekusi test untuk verifikasi |
+| Bukan pengganti AI reviewer | Skill ini untuk pre-check sebelum MR, bukan pengganti AI reviewer di pipeline |
+
+### Pemetaan ke Template & Referensi
+
+| Komponen Skill | Template/Referensi | Lokasi |
+|---------------|-------------------|--------|
+| 21 Rule (R1-R21) | `r01-r21-review-policy.md` | `rules/review-checklist/` |
+| Review scope | `review-scope.md` | `rules/review-checklist/` |
+| Self-check CLI | `review.py` | `scripts/` |
+| API automation prompt | `ai_mr_api_automation_prompt.md` | `api-test-core/ai-prompt/mr/` |
+| Web automation prompt | `ai_mr_web_automation_prompt.md` | `web-test-core/ai-prompt/mr/` |
+| K6 performance prompt | `ai_mr_k6_performance_prompt.md` | `api-test-core/ai-prompt/mr/` |
+| Automation Contract (tags) | QATM Config tab | QA Dashboard |
+
 ## References
 
 - `rules/review-checklist/r01-r21-review-policy.md` — Single source of truth untuk R1-R21

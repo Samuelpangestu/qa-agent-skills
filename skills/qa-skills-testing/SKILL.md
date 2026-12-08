@@ -213,6 +213,107 @@ Testing dianggap sukses jika:
 4. **Mobile testing** - HELD (tidak ada perubahan scope)
 5. **Tag/release** - Keputusan owner, JANGAN tag sendiri
 
+## Detail Skill
+
+### Siapa Pengguna
+
+| Pengguna | Fungsi skill ini untuk mereka |
+|----------|------------------------------|
+| QA Engineer (skill author) | Memvalidasi bahwa skill yang dibuat berfungsi sesuai spesifikasi |
+| QA Lead | Memastikan semua skill dan rule teruji sebelum release |
+| Agent (self-test) | Agent menjalankan testing terhadap dirinya sendiri via loop MR test |
+| Reviewer | Mengaudit bukti testing (MR test closed, review notes tersimpan) |
+
+### Input — Apa yang Dibutuhkan
+
+| Input | Wajib/Opsional | Sumber |
+|-------|---------------|--------|
+| Skill yang akan diuji | Wajib | `skills/` di repo |
+| Rule yang akan diuji | Wajib (untuk loop testing) | `rules/` di repo |
+| Consumer repo (untuk MR test) | Wajib untuk loop testing | Git provider (contoh: `inadigital-web-test-automation-playwright`) |
+| Test plan | Opsional — sudah ada | `test/QA-SKILLS-TEST-PLAN.md` |
+| Checklist tracking | Opsional — sudah ada | `test/RULE-TEST-CHECKLIST.md` |
+
+### Workflow — Langkah Detail
+
+**Testing per Skill:**
+1. **Generate output**: gunakan skill untuk menghasilkan output (dokumen, spec, dll)
+2. **Verifikasi struktur**: cek kelengkapan dan kebenaran struktur output
+3. **Verifikasi compliance**: cek apakah output mematuhi rule yang relevan
+4. **Dokumentasi hasil**: catat hasil di checklist
+
+**Loop Testing per Rule (via MR):**
+1. **Buat branch test**: `test/<rule-id>-<description>`
+2. **MR positif**: tanam pelanggaran rule → push → buat MR "TEST: ... (DO NOT MERGE)" → tunggu AI review → verifikasi pelanggaran terdeteksi
+3. **MR negatif**: commit spec compliant → push ke branch sama → tunggu AI review → verifikasi TIDAK ada false positive
+4. **Close MR**: setelah kedua skenario OK, close MR tanpa merge
+5. **Update checklist**: tandai status di `RULE-TEST-CHECKLIST.md`
+
+**Testing alternatif (untuk rule yang tidak bisa MR):**
+- **qa-web-automation-peruri**: static analysis + mock/dry-run (butuh repo internal INADigital)
+- **QA-FE-001 s/d 005**: static analysis (tidak ada consumer frontend)
+- **QA-PRD-001 s/d 004**: generate dokumen + verifikasi compliance (pakai skill test-plan-doc/uat-doc)
+- **R1-R21**: skip — severity guidance untuk AI reviewer, bukan rule code-level
+
+### Output — Apa yang Dihasilkan
+
+| Output | Format |
+|--------|--------|
+| MR test (positif + negatif) | MR di consumer repo, closed unmerged |
+| Review notes (deteksi AI) | Tersimpan di MR discussion |
+| Checklist update | `RULE-TEST-CHECKLIST.md` terupdate |
+| Test results summary | `test/TEST-RESULTS.md` (akan dibuat) |
+
+### Contoh Hasil
+
+**Checklist entry setelah testing sukses:**
+```markdown
+| Rule | Status | MR Test | Positif | Negatif | Catatan |
+|------|--------|---------|---------|---------|---------|
+| CODE-QUAL-001 | ✅ OK | !551 (closed) | ✅ Hardcoded URL detected | ✅ Clean spec passed | AI review correctly flagged |
+| CODE-QUAL-002 | 🔄 Testing | !552 (running) | - | - | In progress |
+```
+
+**MR test positif — pelanggaran terdeteksi:**
+```text
+MR: !551 "TEST: CODE-QUAL-001 Centralized Configuration (DO NOT MERGE)"
+AI Review: BLOCKER — R10: Hardcoded URL 'https://api.staging.example.com/login'
+            ditemukan di test-violation.spec.ts:4
+Status: ✅ Detected as expected
+```
+
+**MR test negatif — tidak ada false positive:**
+```text
+MR: !551 (updated) — spec compliant di-push
+AI Review: No issues found
+Status: ✅ Clean — no false positive
+Action: Close MR unmerged
+```
+
+### Batasan
+
+| Batasan | Keterangan |
+|---------|-----------|
+| Butuh consumer repo | Loop testing via MR memerlukan repo consumer yang terhubung AI review |
+| Tidak bisa tes semua rule | R1-R21 (review policy) tidak bisa di-enforce via pattern matching |
+| qa-web-automation-peruri terbatas | Butuh repo internal INADigital + test data sheet + akses staging |
+| Frontend rules terbatas | QA-FE-001 s/d 005 tidak ada consumer frontend di GitLab |
+| JANGAN merge MR test | MR test selalu ditutup unmerged setelah validasi |
+| JANGAN sentuh MR developer | MR test adalah MR baru khusus testing |
+
+### Pemetaan ke Template & Referensi
+
+| Komponen Skill | Template/Referensi | Lokasi |
+|---------------|-------------------|--------|
+| Test plan | `QA-SKILLS-TEST-PLAN.md` | `test/` |
+| Rule checklist | `RULE-TEST-CHECKLIST.md` | `test/` |
+| Test results | `TEST-RESULTS.md` | `test/` (akan dibuat) |
+| Rules registry | `rules/README.md` | `rules/` |
+| Skills registry | `README.md` | Root repo |
+| Consumer repo (MR test) | `inadigital-web-test-automation-playwright` | Git provider |
+| Product knowledge test | `test/product-knowledge-test.md` | `test/` |
+| Product knowledge test report | `test/product-knowledge-test-report.md` | `test/` |
+
 ## Referensi
 
 - [QA-SKILLS-TEST-PLAN.md](../../test/QA-SKILLS-TEST-PLAN.md) - Planning testing per skill
