@@ -149,37 +149,46 @@ Scenario: Handle maximum request size
 
 ### 5. Step Format
 
-**WAJIB:** Gunakan format Given/When/And/Then
+**WAJIB:** Gunakan format Given/When/And di kolom Steps. **Then TIDAK BOLEH ada di kolom Steps.**
 
 ```gherkin
-# ✅ BENAR
+# ✅ BENAR - Steps di kolom L (TC_Master)
 Given user has valid account
 And user has verified email
 When user login with valid credentials
 And user select "Remember me"
-Then user should be redirected to dashboard
-And user should see welcome message
 
 # ❌ SALAH
-User login with valid credentials
-System redirect to dashboard
-User see welcome message
+Given user has valid account
+When user login with valid credentials
+Then user should be redirected to dashboard  # Then tidak boleh di Steps
+And user should see welcome message          # Then tidak boleh di Steps
 ```
+
+**Aturan:**
+- Tiap langkah newline sendiri, **JANGAN gabungkan dengan semicolon (;)**
+- Di tabel markdown, gunakan `<br>` untuk line break antar langkah
+- Then masuk kolom Expected Result (kolom M), bukan kolom Steps (kolom L)
 
 ### 6. Expected Results
 
-**WAJIB:** Expected result harus menggunakan Then
+**WAJIB:** Expected Result **WAJIB dimulai dengan Then**
 
 ```gherkin
-# ✅ BENAR
+# ✅ BENAR - Expected Result di kolom M (TC_Master)
 Then response status code should be 200
 And response body should contain user profile
 And user should be redirected to dashboard
 
 # ❌ SALAH
-When response status code is 200
-Given response body contains user profile
+When response status code is 200  # Tidak dimulai Then
+Given response body contains user profile  # Tidak dimulai Then
 ```
+
+**Aturan:**
+- **WAJIB dimulai dengan Then** — Expected Result adalah assertion
+- Tiap baris newline sendiri, **JANGAN gabungkan dengan semicolon (;)**
+- Di tabel markdown, gunakan `<br>` untuk line break antar baris
 
 ### 7. Grounding in PRD/Schema Facts
 
