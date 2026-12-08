@@ -560,6 +560,125 @@ Skill ini mengikuti rules dari `qa-agent-skills/rules/`:
 
 **Cara pakai:** Saat membuat atau review test automation, pastikan semua rules di atas dipenuhi. Setiap violation akan di-flag oleh AI review sesuai severity yang tercantum di rule.
 
+## Detail Skill
+
+### Siapa Pengguna
+
+| Pengguna | Fungsi skill ini untuk mereka |
+|----------|------------------------------|
+| QA Engineer (general) | Membuat test Playwright untuk proyek apa pun — tidak perlu tahu framework internal |
+| QA Engineer (non-Peruri) | Skill ini satu-satunya opsi untuk proyek di luar INADigital |
+| Developer | Menulis test automation untuk aplikasi sendiri |
+| Agent lain | Dipanggil saat agent diminta "buat test Playwright untuk proyek X" |
+
+### Input — Apa yang Dibutuhkan
+
+| Input | Wajib/Opsional | Sumber |
+|-------|---------------|--------|
+| Skenario test / test case | Wajib | User, QATM, atau dokumen requirement |
+| URL target aplikasi | Wajib | User |
+| Environment (dev/staging/prod) | Wajib | User |
+| Data test (kredensial, dll) | Wajib | User — skill TIDAK menyediakan |
+| Konfigurasi Playwright existing | Opsional | `playwright.config.ts` di project |
+| Helper/fixture existing | Opsional | Project (login, OTP, dll) |
+
+### Workflow — Langkah Detail
+
+1. **Pahami skenario**: baca requirement/acceptance criteria, identifikasi langkah utama, tentukan data test, identifikasi expected result
+2. **Setup konfigurasi**: pastikan Playwright terinstall, gunakan config existing, reuse helper/fixture, gunakan env vars
+3. **Tulis test**:
+   - Locator: `getByTestId` > `getByRole` > `getByLabel` > CSS stabil > XPath (terakhir)
+   - Assertion: web-first (`expect(locator).toBeVisible()`, dll) — bukan `isVisible()` atau `count()`
+   - Struktur: 1 test = 1 skenario bisnis, `test.step()` untuk grouping
+   - Tag: `@positive`/`@negative`, severity (`@critical`/`@high`/`@medium`/`@low`), TC ID
+   - Data: env vars, generate unik sekali per test, reuse untuk assertion dan cleanup
+   - Cleanup: hapus data test sendiri, jangan hapus shared data
+4. **Verifikasi**: jalankan `npx playwright test <spec-path>`, baca hasil, perbaiki defect, ulangi
+5. **Laporkan**: outcome, source, scope, change, browser result, quality, evidence, remaining
+
+### Output — Apa yang Diharapkan
+
+| Output | Format |
+|--------|--------|
+| File test Playwright | `.spec.ts` atau `.test.ts` |
+| Laporan hasil | Outcome + source + scope + change + browser + quality + evidence + remaining |
+| Test pass di environment target | `npx playwright test` — semua pass |
+
+### Rule/Standar yang Ditegakkan
+
+| Standar | Rule ID | Deskripsi |
+|---------|---------|-----------|
+| Centralized config | CODE-QUAL-001 | Env vars untuk URL, credentials, timeouts — NO hardcode |
+| DRY principle | CODE-QUAL-002 | Reuse helper, jangan duplikasi setup/login |
+| Assertion quality | CODE-QUAL-003 | Web-first assertions, meaningful, no self-comparison |
+| Execution tags | AUTO-CONT-001 | Format `@<module>-<submodule>-<suite>-<env>` |
+| Environment config | AUTO-CONT-002 | Environment switching, secret management |
+| Scenario standards | SCENARIO-GEN-001 | 1 Positive + 1 Negative + 1 Edge per AC, Given/When/Then |
+| Playwright best practices | (community) | Locator stabil, web-first assertion, no `waitForTimeout`, no `test.only` |
+| Naming & tagging | (community) | Title deskriptif, tag lengkap, file kebab-case |
+
+### Contoh Hasil
+
+**Test compliant — siap commit:**
+```typescript
+import { test, expect } from '@playwright/test';
+
+test.describe('Login Functionality', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/login');
+  });
+
+  test('@positive @high @login TC-LOGIN-001 Login berhasil dengan kredensial valid', async ({ page }) => {
+    await test.step('Input credentials', async () => {
+      await page.getByLabel('Username').fill(process.env.USERNAME_TEST || '');
+      await page.getByLabel('Password').fill(process.env.PASSWORD_TEST || '');
+    });
+
+    await test.step('Submit login', async () => {
+      await page.getByRole('button', { name: 'Login' }).click();
+    });
+
+    await test.step('Verify dashboard', async () => {
+      await expect(page).toHaveURL('/dashboard');
+      await expect(page.locator('h1')).toContainText('Welcome');
+    });
+  });
+});
+```
+
+**Laporan hasil verifikasi:**
+```text
+Outcome: verified locally
+Source: repo qa-agent-skills, branch docs/skill-detail, commit abc123
+Scope: tests/login.spec.ts, TC-LOGIN-001
+Browser: npx playwright test tests/login.spec.ts, 1 passed, 0 failed, 5.2s
+Quality: npx eslint tests/, 0 errors, 0 warnings
+Evidence: test-results/ (sanitized)
+Remaining: none
+```
+
+### Batasan
+
+| Batasan | Keterangan |
+|---------|-----------|
+| Panduan agent, bukan worker | Tidak menyediakan guard repair otomatis, browser hosted, atau reporting Platform |
+| Tidak menyediakan kredensial | User harus menyediakan data test sendiri |
+| Tidak menjamin test pass | Pass bergantung pada kualitas aplikasi dan test data |
+| Tidak mengotorisasi merge/deploy | Skill ini hanya untuk membuat dan memverifikasi test |
+| Tidak spesifik Peruri | Untuk Speed lane INADigital, gunakan `qa-web-automation-peruri` |
+
+### Pemetaan ke Template & Referensi
+
+| Komponen Skill | Template/Referensi | Lokasi |
+|---------------|-------------------|--------|
+| Demo app | `examples/qa-web-automation/demo-app/` | Repo ini |
+| Demo test | `examples/qa-web-automation/demo-test.spec.ts` | Repo ini |
+| Contoh login test | `examples/qa-web-automation/login-success.spec.ts` | Repo ini |
+| Playwright config template | `playwright.config.ts` (template di SKILL.md) | SKILL.md § Quick Start |
+| Rules | CODE-QUAL-001..003, AUTO-CONT-001..002, SCENARIO-GEN-001 | `rules/` |
+| lackeyjb/playwright-skill | MIT, v5.0.0 | GitHub |
+| Playwright docs | Official | playwright.dev |
+
 ## References
 
 Skill ini diadaptasi dari referensi berikut (semua MIT):

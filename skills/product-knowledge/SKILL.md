@@ -514,6 +514,119 @@ Setiap dokumen **WAJIB** mencantumkan:
 - ✅ Verifikasi manual struktur terbaru sebelum membuat dokumen
 - ✅ Otorisasi dari pemilik untuk perubahan besar
 
+## Detail Skill
+
+### Siapa Pengguna
+
+| Pengguna | Fungsi skill ini untuk mereka |
+|----------|------------------------------|
+| QA Engineer | Menyusun dan memperbarui dokumentasi produk yang menjadi tanggung jawabnya |
+| QA Lead / PIC | Memastikan semua produk punya dokumentasi lengkap dan terstandarisasi |
+| Onboarding QA baru | Mempelajari produk melalui dokumentasi yang terstruktur |
+| Agent lain | Dipanggil agent lain saat perlu mencari atau membuat product knowledge |
+
+### Input — Apa yang Dibutuhkan
+
+| Input | Wajib/Opsional | Sumber |
+|-------|---------------|--------|
+| Nama produk/fitur yang akan didokumentasikan | Wajib | User |
+| Akses ke Confluence QA space | Wajib | Environment agent |
+| Informasi produk (tujuan, fitur, arsitektur, dll) | Wajib | Jira, repo, PRD, wawancara |
+| Diagram/visual | Wajib (Prinsip 6) | Archify (`~/.agents/skills/archify/`) atau Mermaid |
+| Jira epic/story terkait | Opsional — sangat disarankan | Jira |
+| Repository URL | Opsional — sangat disarankan | Git provider |
+
+### Workflow — Langkah Detail
+
+1. **Cari existing**: cari judul, sinonim, nama produk, fitur, nomor Jira di Confluence — jangan buat duplikat
+2. **Verifikasi struktur folder**: baca panduan `MULAI DI SINI` dan struktur folder terbaru di Confluence
+3. **Pilih folder**: ikuti peta penempatan (Standards & Templates / Products & Projects / Test Results & Reviews / Releases, Incidents & Support / Team Knowledge & Improvement)
+4. **Kumpulkan informasi**: identitas produk, konteks bisnis, fitur, arsitektur, alur utama, data, risiko, cakupan QA, sumber
+5. **Buat diagram**: Archify untuk diagram kompleks (validasi `finalize`), Mermaid untuk diagram sederhana, tabel Confluence untuk matriks
+6. **Tulis dokumen**: ikuti template (Product Overview / Feature Documentation / Integration Documentation)
+7. **Verifikasi**: checklist akhir — parent, judul, cakupan, status, owner, tanggal, evidence, keamanan, fakta vs inferensi
+8. **Laporkan**: URL halaman, lokasi, perubahan, bagian belum terverifikasi, tautan evidence
+
+### Output — Apa yang Dihasilkan
+
+| Output | Format |
+|--------|--------|
+| Halaman Confluence baru atau terupdate | Markdown Confluence |
+| Diagram/visual (minimal 1 per dokumen) | PNG/SVG (Archify) atau Mermaid |
+| Matriks (tabel Confluence) | Tabel Confluence biasa |
+| Laporan perubahan | URL + lokasi + perubahan + bagian belum terverifikasi |
+
+### Rule/Standar yang Ditegakkan
+
+| Standar | Deskripsi | Sumber |
+|---------|-----------|--------|
+| 6 Prinsip Utama | Satu topik satu halaman, sumber jelas, fakta vs rencana, keamanan, verifikasi struktur, visual wajib | SKILL.md § Prinsip Utama |
+| Aturan Penamaan | `[Nama Produk] Judul Deskriptif` | SKILL.md § Penamaan Halaman |
+| Isi Minimum 7 Field | Tujuan, cakupan, audiens, owner, status, tanggal, tautan sumber | SKILL.md § Isi Minimum |
+| Keamanan | NO credential, token, OTP, service account key, data pelanggan | SKILL.md § Keamanan |
+| Fakta vs Inferensi | Bedakan tegas: fakta (dengan evidence), rencana (belum terjadi), inferensi (kesimpulan) | SKILL.md § Membedakan Fakta |
+| Diagram Wajib | Setiap dokumen HARUS punya diagram — teks saja = BELUM SELESAI | SKILL.md § Diagram & Visual Wajib |
+| Evidence untuk implementasi | Versi/commit, environment, langkah, waktu, hasil, batasan, tautan artefak | SKILL.md § Evidence |
+
+### Contoh Hasil
+
+**Dokumen Product Overview yang compliant:**
+```markdown
+# [QA Platform] Product Overview
+
+**Status:** Approved
+**Owner:** QA Platform Team
+**Last Updated:** 2026-12-07
+
+## Tujuan
+Platform automation testing untuk tim QA Peruri — menyediakan AI review, test generator, dan execution dashboard.
+
+## Audiens
+QA Engineer, QA Lead, Developer yang menulis test automation
+
+## Fitur Utama
+- AI Code Review (R1-R21)
+- Test Generator (API, Web, Performance)
+- Execution Dashboard & Reporting
+
+## Arsitektur
+[Archify diagram: komponen + integrasi]
+
+## Environment
+- Staging: https://qa-platform.staging.peruri.digital
+- Repository: https://github.com/Samuelpangestu/qa-agent-skills
+
+## Cakupan QA
+- Test Coverage: 78% (unit + integration)
+- Test Strategy: Unit test per rule, integration test per skill, MR test di consumer
+
+## Sumber Terkait
+- Epic Jira: TEST-3452
+- Repository: https://github.com/Samuelpangestu/qa-agent-skills
+```
+
+### Batasan
+
+| Batasan | Keterangan |
+|---------|-----------|
+| Tidak mengubah struktur folder | Skill ini hanya memandu penempatan, tidak otomatis membuat/memindahkan folder |
+| Tidak menghapus/memindahkan dokumen | Perlu otorisasi pemilik untuk perubahan besar |
+| Tidak mengakses dokumen terbatas | Dokumen dengan permission khusus tidak bisa diakses |
+| Panduan bisa berubah | Struktur folder dan aturan organisasi dapat berubah — selalu verifikasi langsung |
+| Tidak mengarang | Bila informasi tidak tersedia, tulis eksplisit "belum diverifikasi" atau "[Perlu dikonfirmasi]" |
+
+### Pemetaan ke Template & Referensi
+
+| Komponen Skill | Template/Referensi | Lokasi |
+|---------------|-------------------|--------|
+| Panduan Dokumentasi QA | `MULAI DI SINI` (1315209328) | Confluence QA space |
+| Epic QA Platform | TEST-3452 | Jira |
+| Diagram Archify | `~/.agents/skills/archify/SKILL.md` | Local agent skills |
+| Template Product Overview | § Template 1 | SKILL.md ini |
+| Template Feature Documentation | § Template 2 | SKILL.md ini |
+| Template Integration Documentation | § Template 3 | SKILL.md ini |
+| Struktur folder | Peta penempatan 5 folder | SKILL.md § Pilih Folder |
+
 ## Referensi
 
 - **Panduan Dokumentasi QA:** https://digitalperuri.atlassian.net/wiki/spaces/TEST/pages/1315209328/MULAI+DI+SINI+Panduan+Dokumentasi+QA
