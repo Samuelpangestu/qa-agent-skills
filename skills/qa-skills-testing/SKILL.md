@@ -2,7 +2,7 @@
 name: qa-skills-testing
 description: Framework dan prosedur testing untuk semua skill di qa-agent-skills, termasuk loop testing per rule dengan MR test di consumer
 category: testing
-version: 1.0.0
+version: 1.1.0
 author: Samuel Pangestu
 license: MIT
 ---
@@ -253,6 +253,8 @@ Testing dianggap sukses jika:
 - **qa-web-automation-peruri**: static analysis + mock/dry-run (butuh repo internal INADigital)
 - **QA-FE-001 s/d 005**: static analysis (tidak ada consumer frontend)
 - **QA-PRD-001 s/d 004**: generate dokumen + verifikasi compliance (pakai skill test-plan-doc/uat-doc)
+  - **QA-PRD-002 (Data Integrity) dan QA-PRD-004 (Integration Patterns)**: AI review tidak bisa deteksi dari test code karena rule ini berlaku di application layer. Workaround: static analysis + schema validation / pattern detection. Detail: [`WORKAROUND-ANALYSIS.md`](../../test/WORKAROUND-ANALYSIS.md)
+- **QA-SEC-001 s/d 005 (Security)**: AI review tidak bisa deteksi dari test code karena rule ini berlaku di application layer. Workaround: static analysis + SAST (Static Application Security Testing). Detail: [`WORKAROUND-ANALYSIS.md`](../../test/WORKAROUND-ANALYSIS.md)
 - **R1-R21**: skip — severity guidance untuk AI reviewer, bukan rule code-level
 
 ### Output — Apa yang Dihasilkan
@@ -323,6 +325,11 @@ Action: Close MR unmerged
 
 ## Changelog
 
+- **v1.1.0** (2026-12-08) - Added workaround methodology for application-level rules
+  - Documented workaround for QA-PRD-002, QA-PRD-004, QA-SEC-001..005
+  - Explained why AI review cannot detect these rules from test code
+  - Referenced [`WORKAROUND-ANALYSIS.md`](../../test/WORKAROUND-ANALYSIS.md) for detailed workaround per rule
+  - Clarified gap: SAST enforcement not yet installed
 - **v1.0.0** (2026-12-07) - Initial release
   - Framework testing per skill dan per rule
   - Prosedur loop testing via MR test

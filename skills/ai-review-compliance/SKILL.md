@@ -189,7 +189,24 @@ Contoh: type string pakai `minimum` untuk batasi panjang.
 ✅ Test bisa mulai, lalu ReferenceError ketika variabel tak terdefinisi dieksekusi
 ✅ Jelaskan tahap kegagalan secara tepat
 
-## Core Principles
+## Gap Disclosure
+
+**What this skill CAN enforce:**
+- Code-level rules (R1-R21, CODE-QUAL-*, AUTO-CONT-*) via MR AI review and `review.py` self-check
+- Pattern-based checks: hardcoded URLs, vacuous assertions, generic locators, boilerplate
+
+**What this skill CANNOT enforce:**
+- Application-level rules (QA-PRD-002, QA-PRD-004, QA-SEC-001..005) — these require access to application code, not test code
+- AI review focuses on test code quality, not application architecture
+
+**For application-level rules:**  
+Use the workaround methodology in [`test/WORKAROUND-ANALYSIS.md`](../../test/WORKAROUND-ANALYSIS.md):
+- QA-PRD-002: Static analysis + schema validation
+- QA-PRD-004: Static analysis + pattern detection
+- QA-SEC-001..005: Static analysis + SAST (not yet installed; requires approval)
+
+**SAST enforcement (SonarQube, CodeQL):**  
+NOT yet installed in the pipeline. The workaround is a manual/agent-based alternative. Full SAST integration requires approval and setup.
 
 Setiap review HARUS cek apakah perubahan mengikuti prinsip ini:
 
