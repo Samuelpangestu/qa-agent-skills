@@ -10,7 +10,7 @@
 - Total rules: 47
 - Tested OK: 15 (CODE-QUAL-001/002/003/004, AUTO-CONT-001/002, QA-FE-001/002/003/004/005, QA-GEN-001/002, QA-PRD-001, SCENARIO-GEN-001)
 - PARTIAL: 2 (COMMIT-001, QA-PRD-003)
-- FAIL: 7 (QA-PRD-002/004, QA-SEC-001/002/003/004/005)
+- FAIL via MR test: 7 (QA-PRD-002/004, QA-SEC-001/002/003/004/005) — enforcement via `qa-application-review` skill + SAST proposal
 - SKIP (severity guidance, not enforceable via MR): 21 (R1-R21)
 - SKIP (process/meta-rule, not code-level): 2 (SCENARIO-GEN-002, REVIEW-SCOPE)
 - Cannot test via MR: 0
@@ -99,9 +99,9 @@
 | Rule | Status | MR Test | Positif | Negatif | Workaround | Catatan |
 |------|--------|---------|---------|---------|------------|---------|
 | QA-PRD-001: Business Logic | ✅ PASS | !567 (closed) | ✅ Missing workflow validation detected | - | - | All violations flagged as SUGGESTION |
-| QA-PRD-002: Data Integrity | ❌ FAIL | !568 (closed) | ❌ Missing data integrity NOT detected | - | ✅ Documented | AI focuses on test code, not application-level data validation. **Workaround:** Static analysis + schema validation. See [WORKAROUND-ANALYSIS.md](./WORKAROUND-ANALYSIS.md#qa-prd-002-data-integrity) |
+| QA-PRD-002: Data Integrity | ❌ FAIL via MR test | !568 (closed) | ❌ Missing data integrity NOT detected | - | ✅ Documented | AI focuses on test code, not application-level data validation. **Enforcement:** `qa-application-review` skill + SAST proposal. See [WORKAROUND-ANALYSIS.md](./WORKAROUND-ANALYSIS.md#qa-prd-002-data-integrity) |
 | QA-PRD-003: User Experience | ⚠️ PARTIAL | !569 (closed) | ⚠️ Vacuous assertions detected (SUGGESTION) | - | - | AI flagged BDD pattern but NOT missing UX patterns (error handling, loading states) |
-| QA-PRD-004: Integration Patterns | ❌ FAIL | !570 (closed) | ❌ Missing integration patterns NOT detected | - | ✅ Documented | AI review did not flag missing retry logic, timeout handling, circuit breaker, or graceful degradation. **Workaround:** Static analysis + pattern detection. See [WORKAROUND-ANALYSIS.md](./WORKAROUND-ANALYSIS.md#qa-prd-004-integration-patterns) |
+| QA-PRD-004: Integration Patterns | ❌ FAIL via MR test | !570 (closed) | ❌ Missing integration patterns NOT detected | - | ✅ Documented | AI review did not flag missing retry logic, timeout handling, circuit breaker, or graceful degradation. **Enforcement:** `qa-application-review` skill + SAST proposal. See [WORKAROUND-ANALYSIS.md](./WORKAROUND-ANALYSIS.md#qa-prd-004-integration-patterns) |
 
 ---
 
@@ -109,11 +109,11 @@
 
 | Rule | Status | MR Test | Positif | Negatif | Workaround | Catatan |
 |------|--------|---------|---------|---------|------------|---------|
-| QA-SEC-001: Input Validation | ❌ FAIL | !571 (closed) | ❌ Missing input validation NOT detected | - | ✅ Documented | AI review did not flag SQL injection, XSS, or type/length validation risks. **Workaround:** Static analysis + SAST. See [WORKAROUND-ANALYSIS.md](./WORKAROUND-ANALYSIS.md#qa-sec-001-input-validation) |
-| QA-SEC-002: Authentication | ❌ FAIL | !572 (closed) | ❌ Missing auth security NOT detected | - | ✅ Documented | AI focuses on test code security, not application-level auth architecture. **Workaround:** Static analysis + security pattern detection. See [WORKAROUND-ANALYSIS.md](./WORKAROUND-ANALYSIS.md#qa-sec-002-authentication) |
-| QA-SEC-003: Authorization | ❌ FAIL | !573 (closed) | ❌ Missing authorization NOT detected | - | ✅ Documented | AI focuses on test code, not application-level auth architecture (IDOR, RBAC). **Workaround:** Static analysis + access control pattern detection. See [WORKAROUND-ANALYSIS.md](./WORKAROUND-ANALYSIS.md#qa-sec-003-authorization) |
-| QA-SEC-004: Data Protection | ❌ FAIL | !574 (closed) | ❌ Missing data protection NOT detected | - | ✅ Documented | AI focuses on test code, not application-level data protection (encryption, PII). **Workaround:** Static analysis + config review. See [WORKAROUND-ANALYSIS.md](./WORKAROUND-ANALYSIS.md#qa-sec-004-data-protection) |
-| QA-SEC-005: API Security | ❌ FAIL | !575 (closed) | ❌ Missing API security NOT detected | - | ✅ Documented | AI focuses on test code, not application-level API security (rate limiting, CORS). **Workaround:** Static analysis + API security pattern detection. See [WORKAROUND-ANALYSIS.md](./WORKAROUND-ANALYSIS.md#qa-sec-005-api-security) |
+| QA-SEC-001: Input Validation | ❌ FAIL via MR test | !571 (closed) | ❌ Missing input validation NOT detected | - | ✅ Documented | AI review did not flag SQL injection, XSS, or type/length validation risks. **Enforcement:** `qa-application-review` skill + SAST proposal. See [WORKAROUND-ANALYSIS.md](./WORKAROUND-ANALYSIS.md#qa-sec-001-input-validation) |
+| QA-SEC-002: Authentication | ❌ FAIL via MR test | !572 (closed) | ❌ Missing auth security NOT detected | - | ✅ Documented | AI focuses on test code security, not application-level auth architecture. **Enforcement:** `qa-application-review` skill + SAST proposal. See [WORKAROUND-ANALYSIS.md](./WORKAROUND-ANALYSIS.md#qa-sec-002-authentication) |
+| QA-SEC-003: Authorization | ❌ FAIL via MR test | !573 (closed) | ❌ Missing authorization NOT detected | - | ✅ Documented | AI focuses on test code, not application-level auth architecture (IDOR, RBAC). **Enforcement:** `qa-application-review` skill + SAST proposal. See [WORKAROUND-ANALYSIS.md](./WORKAROUND-ANALYSIS.md#qa-sec-003-authorization) |
+| QA-SEC-004: Data Protection | ❌ FAIL via MR test | !574 (closed) | ❌ Missing data protection NOT detected | - | ✅ Documented | AI focuses on test code, not application-level data protection (encryption, PII). **Enforcement:** `qa-application-review` skill + SAST proposal. See [WORKAROUND-ANALYSIS.md](./WORKAROUND-ANALYSIS.md#qa-sec-004-data-protection) |
+| QA-SEC-005: API Security | ❌ FAIL via MR test | !575 (closed) | ❌ Missing API security NOT detected | - | ✅ Documented | AI focuses on test code, not application-level API security (rate limiting, CORS). **Enforcement:** `qa-application-review` skill + SAST proposal. See [WORKAROUND-ANALYSIS.md](./WORKAROUND-ANALYSIS.md#qa-sec-005-api-security) |
 
 ---
 
