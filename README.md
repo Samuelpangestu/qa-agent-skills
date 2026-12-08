@@ -26,7 +26,7 @@ Apakah kamu perlu...
 │
 ├─ 🎯 SKENARIO / TEST CASE QATM
 │  └─ Generate skenario/test case siap QATM dari PRD/AC/requirement?
-│     └─ → pakai qatm-scenario-generator
+│     └─ → pakai qatm-content-generator
 │
 ├─ 📊 LAPORAN & DOKUMEN EKSEKUSI
 │  ├─ Buat SIT Report dari hasil testing?
@@ -48,9 +48,9 @@ Apakah kamu perlu...
 
 ## Perbedaan Skill yang Sering Membingungkan
 
-### qatm-scenario-generator vs test-manager
+### qatm-content-generator vs test-manager
 
-| Aspek | qatm-scenario-generator | test-manager |
+| Aspek | qatm-content-generator | test-manager |
 |-------|------------------------|--------------|
 | **Fokus** | Generate baris skenario QATM dari PRD/AC | Perencanaan + monitoring + GO/NO-GO |
 | **Output** | Tabel markdown siap copy-paste ke TC_Master/API_Master | Laporan monitoring & rekomendasi |
@@ -124,7 +124,7 @@ Skill yang dipakai: test-manager
 |-------|-----------|--------|
 | `qa-web-automation` | Playwright automation umum — buat/perbaiki/jalankan test web automation | Source code `.spec.ts` |
 | `qa-web-automation-peruri` | Playwright automation spesifik Peruri Speed lane | Source code `.spec.ts` |
-| `qatm-scenario-generator` | Generate skenario/test case siap QATM dari PRD/AC/API doc | Baris TC_Master & API_Master (tabel markdown) |
+| `qatm-content-generator` | Generate content untuk semua 12 tab QATM dari PRD/AC/API doc | Baris TC_Master, API_Master, BugReport, VAPT, dll (tabel markdown) |
 | `test-manager` | Perencanaan dan monitoring pengujian sesuai ISTQB CTAL-TM | Laporan monitoring + GO/NO-GO |
 | `test-plan-doc` | Generator dokumen Test Plan dari template | File Test Plan markdown |
 | `uat-doc` | Generator dokumen UAT dari template | File UAT Report markdown |

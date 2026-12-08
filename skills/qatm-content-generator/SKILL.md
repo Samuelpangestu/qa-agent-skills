@@ -1,13 +1,24 @@
 ---
-name: qatm-scenario-generator
-description: Generate skenario/test case siap QATM (TC_Master + API_Master) dari PRD, Acceptance Criteria, requirement, atau API documentation — lengkap dengan coverage Positive/Negative/Edge, priority mapping, scenario naming standard, Steps/Gherkin, Expected Result terukur, requirement traceability, dan validasi akhir.
+name: qatm-content-generator
+description: Generate content untuk semua 12 tab QATM (QA Test Management) — Summary, External Test Report, Appendix, TC_Master, TC_Execution, BugReport, VAPT - Helper, VAPT - Detail Finding, VAPT - Evidence, API_Execution, API_Master, PerfTest. Output mencakup skenario test case (TC_Master + API_Master) dengan coverage Positive/Negative/Edge, priority mapping, scenario naming standard, Steps/Gherkin, Expected Result terukur, requirement traceability, bug report, VAPT findings, performance test results, dan validasi akhir.
 ---
 
-# QATM Scenario Generator
+# QATM Content Generator
 
-Menghasilkan baris skenario test case yang siap dimasukkan ke QATM (Google Sheets `[Submodul] QA Test Management [Template]`). Output skill ini adalah baris TC_Master (kolom A-P) dan/atau API_Master (kolom A-Q) yang lengkap dan valid — bukan test plan, bukan laporan eksekusi, bukan script automation.
+Menghasilkan content siap pakai untuk **semua 12 tab QATM** (Google Sheets `[Submodul] QA Test Management [Template]`). Output skill ini mencakup:
 
-Skill ini **TIDAK** menggantikan `test-manager` (planning/monitoring/control) atau `test-reporting` (membaca QATM untuk laporan). Skill ini adalah **generator input** untuk QATM — menghasilkan baris skenario yang nantinya diisi ke sheet oleh QA.
+- **TC_Master** (kolom A-P) — master test case Web/Mobile
+- **API_Master** (kolom A-Q) — master test case API
+- **BugReport** (kolom A-V) — defect tracking
+- **VAPT - Detail Finding** (kolom A-Z) — security findings
+- **VAPT - Evidence** (kolom A-P) — VAPT evidence & PoC
+- **PerfTest** — performance test results
+- **External Test Report** — laporan test eksternal
+- **Summary, TC_Execution, API_Execution, VAPT - Helper, Appendix** — referensi format dan aturan
+
+Skill ini **TIDAK** menggantikan `test-manager` (planning/monitoring/control) atau `test-reporting` (membaca QATM untuk laporan). Skill ini adalah **generator content** untuk QATM — menghasilkan baris dan data yang nantinya diisi ke sheet oleh QA.
+
+> **Catatan migrasi:** Skill ini sebelumnya bernama `qatm-scenario-generator` (hanya TC_Master + API_Master). Scope diperluas 8 Des 2026 untuk mencakup semua 12 tab QATM.
 
 ## Kapan Dipakai
 
@@ -15,6 +26,11 @@ Skill ini **TIDAK** menggantikan `test-manager` (planning/monitoring/control) at
 - Saat perlu generate API test scenarios dari API documentation, Swagger/OpenAPI spec, atau Postman collection
 - Saat perlu generate skenario lengkap dengan coverage Positive/Negative/Edge untuk dimasukkan ke QATM
 - Saat perlu generate skenario yang sudah ter-cover priority mapping, scenario naming, Steps/Gherkin, dan Expected Result terukur
+- Saat perlu generate bug report dari defect input
+- Saat perlu generate VAPT finding/evidence dari laporan security testing
+- Saat perlu generate PerfTest result dari hasil performance testing
+- Saat perlu generate External Test Report dari evidence eksternal
+- Saat perlu generate content untuk tab Summary, Appendix, VAPT - Helper dari data yang diberikan
 - Saat ada requirement baru atau perubahan requirement yang perlu test case baru
 
 ## Siapa Pengguna
@@ -159,37 +175,58 @@ Examples:
 
 ### 6. Steps / Gherkin (SCENARIO-GEN-001)
 
-Gunakan format BDD Given-When-Then. **WAJIB** step format:
+Gunakan format BDD **Given/When/And SAJA** di kolom Steps. **Then TIDAK BOLEH ada di kolom Steps.**
 
 ```gherkin
 Given [initial context / precondition]
 And [additional context]
 When [action taken]
 And [additional action]
+```
+
+Rules:
+- WAJIB Given/When/And di kolom Steps
+- **JANGAN tulis Then di kolom Steps** — Then masuk kolom Expected Result
+- **JANGAN gabungkan langkah dengan semicolon (;)** — tiap langkah newline sendiri
+- Tulis dari perspektif user/business, bukan implementasi teknis
+- Di tabel markdown, gunakan `<br>` untuk line break antar langkah
+
+**Contoh BENAR di tabel markdown:**
+
+```
+| Steps / Gherkin |
+|-----------------|
+| Given user is on forgot password page<br>When user enters registered email address<br>And clicks "Send Reset Link" button |
+```
+
+**Contoh SALAH:**
+- ❌ `Given user is on login page; When user enters credentials; Then user is redirected` (Then di Steps, pakai semicolon)
+- ❌ `Given user is on login page When user enters credentials` (tanpa newline/<br>)
+
+### 7. Expected Result (Terukur)
+
+Expected Result harus **spesifik dan terukur**. **WAJIB** dimulai dengan `Then`:
+
+```
 Then [expected outcome]
 And [additional outcome]
 ```
 
 Rules:
-- JANGAN tulis langkah tanpa Given/When/Then
-- JANGAN pakai "When" untuk expected result
-- JANGAN pakai "Then" untuk action
-- Tulis dari perspektif user/business, bukan implementasi teknis
-
-### 7. Expected Result (Terukur)
-
-Expected Result harus **spesifik dan terukur**:
+- **WAJIB dimulai dengan Then** — Expected Result adalah assertion, bukan action
+- **Tiap baris newline sendiri** — jangan gabungkan dengan semicolon (;)
+- Di tabel markdown, gunakan `<br>` untuk line break antar baris
 
 ✅ Benar:
-- `User sees success message: "Account created successfully"`
-- `Page loads within 3 seconds`
-- `Response status code is 201; body contains { id, status: "active", created_at }`
-- `User is redirected to dashboard; welcome message displays "Welcome, Admin"`
+- `Then system displays generic success message<br>And password reset email containing a token is sent to the registered email address`
+- `Then response status code is 201<br>And body: { id, status: "active", created_at }`
+- `Then user is redirected to dashboard<br>And welcome message displays "Welcome, Admin"`
 
 ❌ Salah:
+- `User sees success message: "Account created successfully"` (tidak dimulai Then)
 - `It works`
 - `Success`
-- `System responds correctly`
+- `System responds correctly; user logged in` (pakai semicolon)
 
 ### 8. Requirement Traceability (RTM)
 
@@ -209,7 +246,11 @@ Bila PRD menyediakan Requirement ID, isi kolom O (TC_Master) atau P (API_Master)
 Sebelum output, periksa:
 - [ ] Setiap AC memiliki minimal 1 Positive + 1 Negative scenario
 - [ ] Scenario naming mengikuti standard (Role Successfully/Failed to Verb Object)
-- [ ] Steps dalam format Given-When-Then
+- [ ] Steps dalam format Given/When/And — **TIDAK BOLEH ada Then di Steps**
+- [ ] Steps **TIDAK BOLEH** pakai semicolon (;) — tiap langkah newline sendiri
+- [ ] Expected Result **WAJIB** dimulai dengan Then — tiap baris newline sendiri
+- [ ] Expected Result **TIDAK BOLEH** pakai semicolon (;)
+- [ ] Di tabel markdown, gunakan `<br>` untuk line break antar langkah
 - [ ] Expected Result spesifik dan terukur
 - [ ] Priority sesuai severity mapping
 - [ ] Semua scenario grounded di PRD/AC (tidak ada yang dikarang)
@@ -219,11 +260,11 @@ Sebelum output, periksa:
 
 ## Output
 
-### Output Utama: Baris Siap QATM
+### Output Utama: Content Siap QATM
 
-Skill ini menghasilkan **dua jenis output**:
+Skill ini menghasilkan content untuk **semua 12 tab QATM**. Setiap tab memiliki output yang sesuai dengan tujuan dan sumber datanya:
 
-#### A. Baris TC_Master (Web/Mobile) — Kolom A-P
+#### A. TC_Master (Web/Mobile) — Kolom A-P
 
 Disajikan dalam **tabel markdown** dengan header eksplisit:
 
@@ -233,7 +274,7 @@ Disajikan dalam **tabel markdown** dengan header eksplisit:
 
 Kolom `No` (A) dan `[AUTO] Test Level` (N) **tidak diisi** — auto-generated oleh sheet.
 
-#### B. Baris API_Master — Kolom A-Q
+#### B. API_Master — Kolom A-Q
 
 Disajikan dalam **tabel markdown** dengan header eksplisit. **⚠️ API_Master header dan note TIDAK selaras 1:1** (lihat bagian API_Master Misalignment di bawah). Output memakai header dari `09_QATM.md` sebagai acuan:
 
@@ -241,7 +282,90 @@ Disajikan dalam **tabel markdown** dengan header eksplisit. **⚠️ API_Master 
 | No | SubModul | TC_ID | Feature | Method | Endpoint URL | Priority | Auth | Test Type | Automated | Version | Role (RBAC) | Scenario | Expected Result | [AUTO] Test Level | Requirement ID | Requirement Desc |
 ```
 
-#### C. Ringkasan Coverage
+#### C. BugReport — Kolom A-V
+
+Disajikan dalam **tabel markdown** untuk defect tracking:
+
+```
+| Bug ID | Type | Priority | Status | Feature | SubModul | Title / Summary | Description | Environment | Steps to Reproduce | Expected Result | Actual Result | Related TC_ID | Reported By | Assigned To | Date Found | Date Fixed | Sprint | Jira / Link | Notes | Screenshot / Evidence | (Screenshot URL) |
+```
+
+**Sumber:** Hanya dari defect input nyata. **JANGAN fabrikasi bug.**
+
+#### D. VAPT - Detail Finding — Kolom A-Z
+
+Disajikan dalam **tabel markdown** untuk security findings:
+
+```
+| No | App | Ver | Scp | Status Fix | Status Re-VAPT | Risk | Adjusted Risk | Finding Name | Report Document | Description | Impact | Recommendation | Affected Target | Report Date | Finding Closed Date | Target Remediation Date | Time to Remediate | Security Tester | Perban BSSN | OWASP (All) | OWASP (Specific) | Tested By | Reporter | Envi | System PIC |
+```
+
+**Sumber:** Hanya dari laporan VAPT input. **JANGAN fabrikasi finding.**
+
+#### E. VAPT - Evidence — Kolom A-P
+
+Disajikan dalam **tabel markdown** untuk VAPT evidence & PoC:
+
+```
+| No | App | Scp | Finding Name | Proof of Concept (PoC) Description | ... | Re-VAPT Description |
+```
+
+**Sumber:** Hanya dari evidence input nyata. **JANGAN fabrikasi evidence.**
+
+#### F. PerfTest
+
+Disajikan dalam **tabel markdown** untuk performance test results:
+
+```
+| Scenario | Threshold | RPS | Error Rate | P90 | P95 | P99 | VU | CPU | Memory | Status |
+```
+
+**Sumber:** Hanya dari hasil performance testing input. **JANGAN fabrikasi metrics.**
+
+#### G. External Test Report
+
+Disajikan dalam **tabel markdown** atau format yang sesuai dengan evidence eksternal yang diberikan.
+
+**Sumber:** Hanya dari evidence eksternal input. **JANGAN fabrikasi laporan.**
+
+#### H. Summary
+
+Disajikan sebagai **ringkasan metrik** yang dihitung dari data tab lain:
+
+- Project info, Modul, Submodul
+- QA Lead, PIC QA
+- Base URL, API Version, Authentication, Environment
+- Pass rate, blocker count, open bug count (dihitung dari TC_Execution, API_Execution, BugReport)
+
+**⚠️ PENTING:** Summary metrics adalah **formula/data**, bukan fabrikasi. Hitung dari data yang sudah ada di tab lain.
+
+#### I. TC_Execution & API_Execution
+
+**TIDAK digenerate** — execution status hanya dari hasil eksekusi nyata. Referensi format:
+
+```
+| TC_ID | SubModul | Feature | Priority | Platform | Scenario | [AUTO] Test Level | [Tanggal 1] | [Tanggal 2] | ... | [AUTO] Latest Status |
+```
+
+Status values: `TODO`, `PASSED`, `FAILED`, `BLOCKED`, `IN PROGRESS`
+
+**JANGAN fabrikasi PASSED/FAILED** — hanya dari input user setelah eksekusi.
+
+#### J. VAPT - Helper
+
+Referensi format untuk VAPT helper data. **JANGAN fabrikasi counts/metrics.**
+
+#### K. Appendix
+
+Disajikan sebagai **dokumentasi tambahan**:
+
+- Workflow guide
+- Glossary
+- References
+
+**Sumber:** Dari konteks PRD/AC dan standar QATM.
+
+#### L. Ringkasan Coverage (TC_Master + API_Master)
 
 Tabel ringkasan yang menunjukkan:
 - Jumlah scenario per AC/Feature
@@ -249,16 +373,16 @@ Tabel ringkasan yang menunjukkan:
 - Breakdown per Priority
 - Coverage gap (AC yang tidak punya scenario karena PRD tidak lengkap)
 
-#### D. Asumsi & Gap
+#### M. Asumsi & Gap
 
 Daftar eksplisit:
 - Asumsi yang dipakai (dengan prefix `⚠️ ASUMSI:`)
 - Gap requirement yang perlu dikonfirmasi (dengan prefix `❓ KONFIRMASI:`)
 - Rekomendasi untuk melengkapi PRD
 
-#### E. Checklist Validasi
+#### N. Checklist Validasi
 
-Checklist 10 poin dari langkah validasi akhir di atas.
+Checklist poin dari langkah validasi akhir di atas.
 
 ### Format Output untuk Import
 
@@ -386,42 +510,49 @@ Setiap kolom wajib diisi (kecuali yang bertanda AUTO). Berikut aturan detail per
 - **Validasi:** Harus mengikuti format standard; tidak boleh pakai verb terlarang
 
 ### Kolom L — Steps / Gherkin
-- **Diisi:** Langkah test dalam format BDD
+- **Diisi:** Langkah test dalam format BDD — **HANYA Given/When/And**
 - **Format:**
   ```
   Given [initial context]
+  And [additional context]
   When [action taken]
   And [additional action]
+  ```
+- **Aturan:**
+  - WAJIB Given/When/And
+  - **Then TIDAK BOLEH ada di kolom ini** — Then masuk kolom M (Expected Result)
+  - **JANGAN gabungkan langkah dengan semicolon (;)** — tiap langkah newline sendiri
+  - Tulis dari perspektif user/business
+  - Di tabel markdown, gunakan `<br>` untuk line break antar langkah
+- **Contoh BENAR:**
+  ```
+  Given user is on forgot password page
+  When user enters registered email address
+  And clicks "Send Reset Link" button
+  ```
+- **Contoh SALAH:**
+  - ❌ `Given user is on login page; When user enters credentials; Then user is redirected` (Then di Steps, pakai semicolon)
+- **Validasi:** Format Given/When/And; **TOLAK jika ada Then**; **TOLAK jika ada semicolon**
+
+### Kolom M — Expected Result
+- **Diisi:** Apa yang harus terjadi bila test PASS — **WAJIB dimulai dengan Then**
+- **Format:**
+  ```
   Then [expected outcome]
   And [additional outcome]
   ```
 - **Aturan:**
-  - WAJIB Given-When-Then
-  - Tulis dari perspektif user/business
-  - JANGAN tulis "When response status code is 200" — itu Expected Result, pakai Then
-- **Contoh:**
-  ```
-  Given user is on login page
-  When user enters valid email and password
-  And clicks login button
-  Then user is redirected to dashboard
-  And welcome message is displayed
-  ```
-- **Validasi:** Format Given-When-Then; tidak boleh ada langkah tanpa keyword
-
-### Kolom M — Expected Result
-- **Diisi:** Apa yang harus terjadi bila test PASS
-- **Format:** Teks bebas, harus spesifik dan terukur
-- **Aturan:**
-  - ✅ "User sees success message: Account created"
-  - ✅ "Page loads within 3 seconds"
-  - ❌ "It works"
-  - ❌ "Success"
-- **Contoh:**
-  - `User sees success message: "Account created successfully"`
-  - `User is redirected to dashboard; welcome message displays "Welcome, Admin"`
-  - `Error message "Invalid credentials" is displayed; user remains on login page`
-- **Validasi:** Tidak boleh kosong; harus mengandung assertion konkret
+  - **WAJIB dimulai dengan Then** — Expected Result adalah assertion
+  - **JANGAN gabungkan dengan semicolon (;)** — tiap baris newline sendiri
+  - Di tabel markdown, gunakan `<br>` untuk line break antar baris
+- **Contoh BENAR:**
+  - `Then system displays generic success message<br>And password reset email containing a token is sent to the registered email address`
+  - `Then error message "Invalid credentials" is displayed<br>And user remains on login page`
+  - `Then user is redirected to dashboard<br>And welcome message displays "Welcome, Admin"`
+- **Contoh SALAH:**
+  - ❌ `User sees success message` (tidak dimulai Then)
+  - ❌ `It works; success` (tidak dimulai Then, pakai semicolon)
+- **Validasi:** Tidak boleh kosong; harus dimulai Then; harus mengandung assertion konkret; TOLAK jika pakai semicolon
 
 ### Kolom N — [AUTO] Test Level
 - **Diisi:** ❌ JANGAN diisi
@@ -580,30 +711,23 @@ Setiap kolom wajib diisi (kecuali yang bertanda AUTO). Berikut aturan detail per
   Rule: semua Examples = same type dan same status. Pisahkan Outline untuk 401 vs 403 — different scenarios.
 
 ### Kolom N — Expected Result
-- **Diisi:** Expected Result dalam Gherkin Then format
+- **Diisi:** Expected Result dalam Gherkin Then format — **WAJIB dimulai dengan Then**
 - **Format:**
   ```
   Then [HTTP status code] [status text]
-  body: { key_fields }
+  And body: { key_fields }
   ```
-- **Aturan:** WAJIB menyertakan HTTP status code + key response body fields
-- **Contoh:**
-  - Positive:
-    ```
-    Then 201 Created
-    body: { id, status: "active", created_at }
-    ```
-  - Negative:
-    ```
-    Then 400 Bad Request
-    body: { error: "field X is required" }
-    ```
-  - Auth:
-    ```
-    Then 401 Unauthorized
-    body: { message: "Token invalid or expired" }
-    ```
-- **Validasi:** Harus mengandung status code + response body assertion
+- **Aturan:**
+  - WAJIB menyertakan HTTP status code + key response body fields
+  - **JANGAN gabungkan dengan semicolon (;)** — tiap baris newline sendiri
+  - Di tabel markdown, gunakan `<br>` untuk line break antar baris
+- **Contoh BENAR:**
+  - Positive: `Then 201 Created<br>And body: { id, status: "active", created_at }`
+  - Negative: `Then 400 Bad Request<br>And body: { error: "field X is required" }`
+  - Auth: `Then 401 Unauthorized<br>And body: { message: "Token invalid or expired" }`
+- **Contoh SALAH:**
+  - ❌ `201 Created; body: { id, status: "active" }` (tidak dimulai Then, pakai semicolon)
+- **Validasi:** Harus dimulai Then; harus mengandung status code + response body assertion; TOLAK jika pakai semicolon
 
 ### Kolom O — [AUTO] Test Level
 - **Diisi:** ❌ JANGAN diisi
@@ -659,12 +783,12 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 
 | No | SubModul | TC_ID | Feature | Priority | Platform | Test Type | Automated | Version | Role (RBAC) | Scenario | Steps / Gherkin | Expected Result | [AUTO] Test Level | Requirement ID | Requirement Desc |
 |----|----------|-------|---------|----------|----------|-----------|-----------|---------|-------------|----------|-----------------|-----------------|-------------------|----------------|------------------|
-| | 1.1 | 1.1.001 | Login Page | Critical | Web & Mobile | Positive | To Do | v2.3.1 | User | User Successfully Logs In with Valid Credentials | Given user is on login page; When user enters valid email and password; And clicks login button; Then user is redirected to dashboard; And welcome message displays user name | User is redirected to dashboard; welcome message displays "Welcome, [User Name]" | | REQ-AUTH-001 | User can login with email & password |
-| | 1.1 | 1.1.002 | Login Page | High | Web & Mobile | Negative | To Do | v2.3.1 | User | User Failed to Log In with Invalid Password | Given user is on login page; When user enters valid email and invalid password; And clicks login button; Then error message "Invalid credentials" is displayed; And user remains on login page | Error message "Invalid credentials" is displayed; user remains on login page | | REQ-AUTH-002 | System rejects login with invalid credentials |
-| | 1.1 | 1.1.003 | Login Page | High | Web & Mobile | Negative | To Do | v2.3.1 | User | User Failed to Log In with Empty Password | Given user is on login page; When user enters valid email and leaves password field empty; And clicks login button; Then error message "Password is required" is displayed; And login button is disabled | Error message "Password is required" is displayed; login form does not submit | | REQ-AUTH-003 | System validates required fields |
-| | 1.1 | 1.1.004 | Login Page | Medium | Web & Mobile | Negative | To Do | v2.3.1 | User | User Failed to Log In with Invalid Email Format | Given user is on login page; When user enters email without "@" symbol and valid password; And clicks login button; Then error message "Invalid email format" is displayed | Error message "Invalid email format" is displayed; form does not submit | | REQ-AUTH-003 | System validates email format |
-| | 1.1 | 1.1.005 | Login Page | Critical | Web & Mobile | Negative | To Do | v2.3.1 | Guest | Guest Failed to Access Dashboard Without Login | Given guest user is not authenticated; When guest navigates to dashboard URL directly; Then guest is redirected to login page; And message "Please log in to continue" is displayed | Guest is redirected to login page; dashboard content is not accessible | | REQ-AUTH-004 | User cannot access without login |
-| | 1.1 | 1.1.006 | Login Page | Medium | Web & Mobile | Edge Case | To Do | v2.3.1 | User | User Successfully Logs In with Maximum Password Length | Given user has account with 128-character password; When user enters valid email and 128-character password; And clicks login button; Then user is redirected to dashboard | User is redirected to dashboard; login succeeds with maximum valid password length | | REQ-AUTH-001 | User can login with valid credentials |
+| | 1.1 | 1.1.001 | Login Page | Critical | Web & Mobile | Positive | To Do | v2.3.1 | User | User Successfully Logs In with Valid Credentials | Given user is on login page<br>When user enters valid email and password<br>And clicks login button | Then user is redirected to dashboard<br>And welcome message displays user name | | REQ-AUTH-001 | User can login with email & password |
+| | 1.1 | 1.1.002 | Login Page | High | Web & Mobile | Negative | To Do | v2.3.1 | User | User Failed to Log In with Invalid Password | Given user is on login page<br>When user enters valid email and invalid password<br>And clicks login button | Then error message "Invalid credentials" is displayed<br>And user remains on login page | | REQ-AUTH-002 | System rejects login with invalid credentials |
+| | 1.1 | 1.1.003 | Login Page | High | Web & Mobile | Negative | To Do | v2.3.1 | User | User Failed to Log In with Empty Password | Given user is on login page<br>When user enters valid email and leaves password field empty<br>And clicks login button | Then error message "Password is required" is displayed<br>And login button is disabled | | REQ-AUTH-003 | System validates required fields |
+| | 1.1 | 1.1.004 | Login Page | Medium | Web & Mobile | Negative | To Do | v2.3.1 | User | User Failed to Log In with Invalid Email Format | Given user is on login page<br>When user enters email without "@" symbol and valid password<br>And clicks login button | Then error message "Invalid email format" is displayed | | REQ-AUTH-003 | System validates email format |
+| | 1.1 | 1.1.005 | Login Page | Critical | Web & Mobile | Negative | To Do | v2.3.1 | Guest | Guest Failed to Access Dashboard Without Login | Given guest user is not authenticated<br>When guest navigates to dashboard URL directly | Then guest is redirected to login page<br>And message "Please log in to continue" is displayed | | REQ-AUTH-004 | User cannot access without login |
+| | 1.1 | 1.1.006 | Login Page | Medium | Web & Mobile | Edge Case | To Do | v2.3.1 | User | User Successfully Logs In with Maximum Password Length | Given user has account with 128-character password<br>When user enters valid email and 128-character password<br>And clicks login button | Then user is redirected to dashboard<br>And login succeeds with maximum valid password length | | REQ-AUTH-001 | User can login with valid credentials |
 
 #### Ringkasan Coverage:
 
@@ -707,14 +831,14 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 
 | No | SubModul | TC_ID | Feature | Method | Endpoint URL | Priority | Auth | Test Type | Automated | Version | Role (RBAC) | Scenario | Expected Result | [AUTO] Test Level | Requirement ID | Requirement Desc |
 |----|----------|-------|---------|--------|-------------|----------|------|-----------|-----------|---------|-------------|----------|-----------------|-------------------|----------------|------------------|
-| | 2.1 | API.USER.CRE.001 | User Management | POST | /api/v1/users | Critical | Bearer Token | Positive | To Do | v1.0 | Admin | Admin Successfully Creates User with Valid Data -- 201 | Then 201 Created; body: { id, name, email, role, status: "active", created_at } | | REQ-USER-001 | Admin can create new user |
-| | 2.1 | API.USER.CRE.002 | User Management | Critical | /api/v1/users | Bearer Token | Negative | To Do | v1.0 | Admin | Admin Failed to Create User with Missing Required Field -- 400 | Then 400 Bad Request; body: { error: "name is required" } | | REQ-USER-002 | System validates required fields |
-| | 2.1 | API.USER.CRE.003 | User Management | High | /api/v1/users | Bearer Token | Negative | To Do | v1.0 | Admin | Admin Failed to Create User with Invalid Email Format -- 400 | Then 400 Bad Request; body: { error: "email format is invalid" } | | REQ-USER-002 | System validates email format |
-| | 2.1 | API.USER.CRE.004 | User Management | High | /api/v1/users | Bearer Token | Negative | To Do | v1.0 | Admin | Admin Failed to Create User with Invalid Role Value -- 400 | Then 400 Bad Request; body: { error: "role must be one of: Admin, User, Viewer" } | | REQ-USER-002 | System validates role enum |
-| | 2.1 | API.USER.CRE.005 | User Management | Critical | /api/v1/users | Bearer Token | Negative | To Do | v1.0 | User | User Failed to Create User Without Admin Permission -- 403 | Then 403 Forbidden; body: { error: "Insufficient permissions" } | | REQ-USER-003 | Only Admin can create users |
-| | 2.1 | API.USER.CRE.006 | User Management | Critical | /api/v1/users | None | Negative | To Do | v1.0 | Guest | Guest Failed to Create User Without Authentication -- 401 | Then 401 Unauthorized; body: { message: "Token invalid or missing" } | | REQ-USER-004 | Authentication required |
-| | 2.1 | API.USER.CRE.007 | User Management | Medium | /api/v1/users | Bearer Token | Edge Case | To Do | v1.0 | Admin | Admin Successfully Creates User with Maximum Name Length -- 201 | Then 201 Created; body: { name: "<100 chars>" } | | REQ-USER-001 | Admin can create new user |
-| | 2.1 | API.USER.CRE.008 | User Management | Medium | /api/v1/users | Bearer Token | Negative | To Do | v1.0 | Admin | Admin Failed to Create User with Name Exceeding Maximum Length -- 400 | Then 400 Bad Request; body: { error: "name must be 1-100 characters" } | | REQ-USER-002 | System validates field length |
+| | 2.1 | API.USER.CRE.001 | User Management | POST | /api/v1/users | Critical | Bearer Token | Positive | To Do | v1.0 | Admin | Admin Successfully Creates User with Valid Data -- 201 | Then 201 Created<br>And body: { id, name, email, role, status: "active", created_at } | | REQ-USER-001 | Admin can create new user |
+| | 2.1 | API.USER.CRE.002 | User Management | POST | /api/v1/users | Critical | Bearer Token | Negative | To Do | v1.0 | Admin | Admin Failed to Create User with Missing Required Field -- 400 | Then 400 Bad Request<br>And body: { error: "name is required" } | | REQ-USER-002 | System validates required fields |
+| | 2.1 | API.USER.CRE.003 | User Management | POST | /api/v1/users | High | Bearer Token | Negative | To Do | v1.0 | Admin | Admin Failed to Create User with Invalid Email Format -- 400 | Then 400 Bad Request<br>And body: { error: "email format is invalid" } | | REQ-USER-002 | System validates email format |
+| | 2.1 | API.USER.CRE.004 | User Management | POST | /api/v1/users | High | Bearer Token | Negative | To Do | v1.0 | Admin | Admin Failed to Create User with Invalid Role Value -- 400 | Then 400 Bad Request<br>And body: { error: "role must be one of: Admin, User, Viewer" } | | REQ-USER-002 | System validates role enum |
+| | 2.1 | API.USER.CRE.005 | User Management | POST | /api/v1/users | Critical | Bearer Token | Negative | To Do | v1.0 | User | User Failed to Create User Without Admin Permission -- 403 | Then 403 Forbidden<br>And body: { error: "Insufficient permissions" } | | REQ-USER-003 | Only Admin can create users |
+| | 2.1 | API.USER.CRE.006 | User Management | POST | /api/v1/users | Critical | None | Negative | To Do | v1.0 | Guest | Guest Failed to Create User Without Authentication -- 401 | Then 401 Unauthorized<br>And body: { message: "Token invalid or missing" } | | REQ-USER-004 | Authentication required |
+| | 2.1 | API.USER.CRE.007 | User Management | POST | /api/v1/users | Medium | Bearer Token | Edge Case | To Do | v1.0 | Admin | Admin Successfully Creates User with Maximum Name Length -- 201 | Then 201 Created<br>And body: { name: "<100 chars>" } | | REQ-USER-001 | Admin can create new user |
+| | 2.1 | API.USER.CRE.008 | User Management | POST | /api/v1/users | Medium | Bearer Token | Negative | To Do | v1.0 | Admin | Admin Failed to Create User with Name Exceeding Maximum Length -- 400 | Then 400 Bad Request<br>And body: { error: "name must be 1-100 characters" } | | REQ-USER-002 | System validates field length |
 
 #### Ringkasan Coverage:
 
@@ -789,15 +913,16 @@ Skill ini mengikuti rules dari `qa-agent-skills/rules/`:
 1. **PRD Review:** Pastikan PRD review (SCENARIO-GEN-002) sudah dilakukan dan hasilnya terdokumentasi
 2. **Coverage:** Pastikan setiap AC memiliki minimal 1 Positive + 1 Negative scenario
 3. **Scenario Naming:** Pastikan semua scenario mengikuti `[Role] Successfully/Failed to [Verb] [Object]`
-4. **Steps:** Pastikan semua steps dalam format Given-When-Then
-5. **Expected Result:** Pastikan semua Expected Result spesifik dan terukur
-6. **Priority:** Pastikan priority sesuai severity mapping (SCENARIO-GEN-001)
-7. **Grounding:** Pastikan semua scenario grounded di PRD/AC — tidak ada yang dikarang
-8. **TC_ID:** Pastikan TC_ID unique, format konsisten, tidak ada duplikasi
-9. **Kolom AUTO:** Pastikan kolom [AUTO] Test Level tidak diisi manual
-10. **Asumsi:** Pastikan semua asumsi dan gap terdokumentasi eksplisit
-11. **API_Master:** Pastikan output API_Master memakai header 09_QATM.md; misalignment terdokumentasi
-12. **Self-check:** Baca ulang output terhadap SCENARIO-GEN-001 dan SCENARIO-GEN-002 untuk memastikan kepatuhan
+4. **Steps:** Pastikan semua steps dalam format Given/When/And — **TIDAK BOLEH ada Then di Steps**
+5. **Steps format:** Pastikan **TIDAK BOLEH** pakai semicolon (;) — tiap langkah newline sendiri, di tabel markdown pakai `<br>`
+6. **Expected Result:** Pastikan semua Expected Result **WAJIB dimulai dengan Then** — tiap baris newline sendiri, **TIDAK BOLEH** pakai semicolon
+7. **Priority:** Pastikan priority sesuai severity mapping (SCENARIO-GEN-001)
+8. **Grounding:** Pastikan semua scenario grounded di PRD/AC — tidak ada yang dikarang
+9. **TC_ID:** Pastikan TC_ID unique, format konsisten, tidak ada duplikasi
+10. **Kolom AUTO:** Pastikan kolom [AUTO] Test Level tidak diisi manual
+11. **Asumsi:** Pastikan semua asumsi dan gap terdokumentasi eksplisit
+12. **API_Master:** Pastikan output API_Master memakai header 09_QATM.md; misalignment terdokumentasi
+13. **Self-check:** Baca ulang output terhadap SCENARIO-GEN-001 dan SCENARIO-GEN-002 untuk memastikan kepatuhan
 
 ## Format Laporan Akhir
 

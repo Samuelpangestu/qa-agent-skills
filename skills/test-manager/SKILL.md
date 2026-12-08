@@ -19,7 +19,7 @@ Merencanakan, memantau, dan mengendalikan pengujian sesuai ISTQB CTAL-TM. Produk
 
 Skill ini **BUKAN** generator skenario QATM. Skill ini **membaca** data QATM untuk laporan monitoring, tetapi **tidak menghasilkan** (generate) baris TC_Master atau API_Master ke QATM. Jika Anda perlu:
 
-- **Generate skenario menjadi baris QATM** (isi TC_Master, API_Master): gunakan skill `qatm-scenario-generator` (skill ke-10, sedang dikerjakan terpisah)
+- **Generate skenario menjadi baris QATM** (isi TC_Master, API_Master): gunakan skill `qatm-content-generator` (skill ke-10, sedang dikerjakan terpisah)
 - **Generate script Playwright dari skenario**: gunakan `qa-web-automation` atau `qa-web-automation-peruri`
 - **Generate laporan dari data QATM yang sudah ada**: gunakan `test-reporting`
 
