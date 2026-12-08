@@ -5,10 +5,18 @@ All notable changes to the QA Agent Skills rules will be documented in this file
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.7.0] - 2026-12-08
 
 ### Added
 - **CODE-QUAL-004** — Trailing Newline. Every text file must end with a newline character (`\n`). This is a POSIX standard and ensures consistency across different tools and platforms. Applies to all text-based files (`.md`, `.ts`, `.js`, `.java`, `.py`, `.yml`, `.yaml`, `.json`, etc.). Excludes binary files, auto-generated files, and minified files. Severity: SUGGESTION (cosmetic/formatting).
+
+### Changed
+- **R1-R21 Review Policy** — 5 audit clarifications (PR #10):
+  - R15: `.first()` exception for deterministic locators
+  - R19: `speed-check-allow` marker for performance exceptions
+  - Truncated diff disclosure policy
+  - Stale rules re-review requirement
+  - R4/R7 severity alignment with R1-R21 framework
 
 ## [0.4.0] - 2026-12-04
 
