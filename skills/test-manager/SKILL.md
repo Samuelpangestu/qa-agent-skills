@@ -15,6 +15,14 @@ Merencanakan, memantau, dan mengendalikan pengujian sesuai ISTQB CTAL-TM. Produk
 - Saat perlu membuat laporan monitoring & control
 - Saat perlu mengarsipkan hasil pengujian (completion)
 
+## Kapan TIDAK Dipakai
+
+Skill ini **BUKAN** generator skenario QATM. Skill ini **membaca** data QATM untuk laporan monitoring, tetapi **tidak menghasilkan** (generate) baris TC_Master atau API_Master ke QATM. Jika Anda perlu:
+
+- **Generate skenario menjadi baris QATM** (isi TC_Master, API_Master): gunakan skill `qatm-scenario-generator` (skill ke-10, sedang dikerjakan terpisah)
+- **Generate script Playwright dari skenario**: gunakan `qa-web-automation` atau `qa-web-automation-peruri`
+- **Generate laporan dari data QATM yang sudah ada**: gunakan `test-reporting`
+
 ## Input yang Dibutuhkan
 
 - Requirement atau acceptance criteria yang akan diuji
@@ -141,10 +149,10 @@ Arsipkan hasil pengujian:
 
 ## Template yang Dipakai
 
-Skill ini memakai template **01_TEST_PLAN.md** untuk dokumen Test Plan, dan **09_QATM.md** untuk test management (monitoring & control).
+Skill ini memakai template **01_TEST_PLAN.md** untuk dokumen Test Plan, dan **membaca** **09_QATM.md** untuk data monitoring & control. Skill ini TIDAK menghasilkan (generate) baris baru ke QATM.
 
 📄 [01_TEST_PLAN.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/01_TEST_PLAN.md) (v2.0)
-📄 [09_QATM.md](../../docs/templates/09_QATM.md) (v2.1 — salinan in-repo)
+📄 [09_QATM.md](../../docs/templates/09_QATM.md) (v2.1 — salinan in-repo, dibaca untuk monitoring)
 📄 [QATM-COLUMNS.md](../../docs/templates/QATM-COLUMNS.md) — detail per-kolom QATM (96 kolom, 10 tab)
 
 Lihat juga [`docs/LINKS.md`](../../docs/LINKS.md) untuk registry link dinamis.
