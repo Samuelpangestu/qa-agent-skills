@@ -202,9 +202,206 @@ Skill ini memakai template:
 
 📄 [02_SIT_REPORT.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/02_SIT_REPORT.md) (v2.0)
 📄 [05_TEST_EXECUTION_SUMMARY.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/05_TEST_EXECUTION_SUMMARY.md) (v2.0)
-📄 [09_QATM.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/09_QATM.md) (v2.1)
+📄 [09_QATM.md](../../docs/templates/09_QATM.md) (v2.1 — salinan in-repo)
+📄 [QATM-COLUMNS.md](../../docs/templates/QATM-COLUMNS.md) — detail per-kolom QATM (96 kolom, 10 tab)
 
 Lihat juga [`docs/LINKS.md`](../../docs/LINKS.md) untuk registry link dinamis.
+
+## QATM — Kolom yang Dibaca Skill Ini (Input Data)
+
+Skill test-reporting MEMBACA data dari QATM sebagai sumber kebenaran. Berikut kolom-kolom yang wajib dipahami:
+
+### TC_Execution (Tab 3) — Sumber Data Metrik Eksekusi
+
+| Kolom | Keterangan | Cara Hitung Metrik |
+|-------|-----------|--------------------|
+| A-G | [AUTO] Sync dari TC_Master | — |
+| H-Z (kolom tanggal) | [INPUT] Status per run: `TODO`/`PASSED`/`FAILED`/`BLOCKED` | Pass rate = PASSED / Total × 100% |
+| Z | [AUTO] Latest Status; FAILED > BLOCKED > IN PROGRESS > PASSED > TODO | Pakai langsung |
+
+### API_Execution (Tab 5) — Sumber Data Metrik API
+
+| Kolom | Keterangan |
+|-------|-----------|
+| A-F | [AUTO] Sync dari API_Master |
+| G-Y (kolom tanggal) | [INPUT] Status per run |
+| Z | [AUTO] Latest Status |
+
+### BugReport (Tab 6) — Sumber Data Defect (22 kolom: A-V)
+
+| Kolom | Header | Arti untuk Reporting | Cara Hitung Metrik |
+|-------|--------|---------------------|--------------------|
+| A | Bug ID | Unique identifier | — |
+| C | Priority | `Critical`/`High`/`Medium`/`Low` | Defect by severity = count per Priority |
+| D | Status | `Open`/`In Progress`/`Fixed`/`Verified`/`Closed`/`Reopen`/`Won't Fix` | Defect by status = count per Status |
+| E | Feature | Fitur terdampak | Defect density = defect per Feature |
+| I | Environment | `Dev`/`Staging/UAT`/`Production` | Filter defect per env |
+| M | Related TC_ID | Link ke test case | Traceability defect → test case |
+
+**Open Blocker:** Status Open/In Progress/Reopen/Fixed/Verified/In Progress VAPT/Done VAPT + Priority Critical/High/Medium. Target: 0 sebelum production release.
+
+### Summary (Tab 1) — Sumber KPI Dashboard
+
+| Kolom | Arti untuk Reporting |
+|-------|---------------------|
+| Pass Rate | (PASSED / Total) × 100% — langsung pakai |
+| Open Blocker | Bug blocking release — target 0 |
+| Prod Bugs | Bug di Production |
+
+### TC_Master (Tab 2) — Sumber Coverage
+
+| Kolom | Header | Arti untuk Reporting |
+|-------|--------|---------------------|
+| B | SubModul | Coverage per submodul |
+| C | TC_ID | Total test case planned |
+| D | Feature | Coverage per fitur |
+| E | Priority | Filter by priority |
+| N | [AUTO] Test Level | Smoke vs Regression |
+
+> **Detail lengkap semua kolom (dengan note sheet):** [`docs/templates/QATM-COLUMNS.md`](../../docs/templates/QATM-COLUMNS.md)
+
+## Detail Per-Field Template 02_SIT_REPORT.md
+
+Berikut detail setiap field/section di template 02_SIT_REPORT.md — apa field itu, apa yang diisi, format/aturan, dan contoh isi yang benar vs salah.
+
+### Informasi Dokumen (Header)
+
+| Field | Apa Diisi | Format | Contoh Benar |
+|-------|-----------|--------|-------------|
+| Nomor Dokumen | Identitas dokumen | `SIT/[KodeProyek]/[Modul]/[Tahun]` | `SIT/QA-PLATFORM/AI-REVIEW/2026` |
+| Versi | Versi dokumen | `1.0`, `1.1` | `1.0` |
+| Periode Testing | Rentang testing | `DD-MM-YYYY s/d DD-MM-YYYY` | `01-12-2026 s/d 05-12-2026` |
+| Tanggal Report | Tanggal laporan | `DD-MM-YYYY` | `08-12-2026` |
+| Status | Status SIT | `PASS`, `CONDITIONAL`, `NOT PASS` | `PASS` |
+
+### Section 1: Ringkasan Eksekutif
+
+| Field | Apa Diisi | Format | Contoh Benar | Contoh Salah |
+|-------|-----------|--------|-------------|-------------|
+| Ringkasan | Konteks SIT | Periode, environment, komponen yang diintegrasi | `SIT untuk modul Login dilaksanakan 01-05 Des 2026 di Staging` | `SIT selesai` |
+| Hasil Utama | Tabel metric vs target | Total TC, Execution Rate, Pass Rate, Open Blocker, Prod Bugs | Pass Rate 97% (target >= 95%) → PASS | — |
+| Status Keseluruhan | PASS/CONDITIONAL/NOT PASS + alasan | Status + justifikasi berdasarkan metrik | `PASS: Pass rate 97%, zero blocker` | `OK` |
+| Highlight Utama | Ringkasan angka kunci | Total dieksekusi, pass rate, total bug, critical/high bugs | `45/45 executed, 97% pass, 3 bugs (0 critical)` | — |
+
+### Section 2: Tujuan SIT
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Objektif Testing | Tujuan integrasi | Validasi integrasi antar komponen, data flow, API contract, error handling |
+| Kriteria Keberhasilan | Kapan SIT PASS | Checklist terukur: Pass rate >= 95%, zero Critical/High blocker, all integration points working |
+
+### Section 3: Scope Testing
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Internal Component Integration | Komponen yang diintegrasi | Tabel: Komponen A, Komponen B, Jenis Integrasi, Test Coverage |
+| Data Flow Scenarios | Alur data | Create/Read/Update/Delete flow |
+| Error Handling | Error yang diuji | 400, 401, 403, 404, 500 |
+| Out of Scope | Yang TIDAK diuji | External integration, Performance, Security, UI/UX |
+| Test Environment | Environment detail | URL, database, services, test data |
+
+### Section 4: Ringkasan Eksekusi Test
+
+| Field | Apa Diisi | Format | Cara Hitung |
+|-------|-----------|--------|-------------|
+| Statistik Keseluruhan | Total, Dieksekusi, Passed, Failed, Blocked | Tabel: metric, count, persentase | Dari TC_Execution Latest Status |
+| Eksekusi per Komponen | Per komponen: total, passed, failed, blocked, pass rate | Tabel | Group by SubModul |
+| Eksekusi per Prioritas | Per priority: total, passed, failed, blocked, pass rate | Tabel | Group by Priority |
+| Timeline Eksekusi | Timeline harian | Hari 1: Setup & Smoke, Hari 2-3: Core, Hari 4: Error, Hari 5: Fix & Retest | — |
+
+### Section 5: Analisis Bug
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Ringkasan Bug | Total, Resolved, Open | Dari BugReport |
+| Per Severity | Ditemukan, Resolved, Open per Critical/High/Medium/Low | Group by Priority |
+| Status Blocker | Open Blocker, Prod Bugs | Target: 0 |
+| Distribusi per Komponen | Critical/High/Medium/Low per komponen | Group by SubModul + Priority |
+| Bug Critical & High | Detail per bug | Bug ID, Severity, Status, Komponen, Deskripsi, Impact, Workaround, Resolusi |
+
+### Section 6: Metric QATM
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| QATM Spreadsheet URL | Link sheet | Full URL |
+| Spreadsheet ID | ID sheet | 44-character ID |
+| Metric Utama | Pass Rate, Open Blocker, Prod Bugs, Execution Rate | Dari Summary tab |
+
+### Section 7: Kesimpulan & Rekomendasi
+
+| Field | Apa Diisi | Format | Contoh Benar | Contoh Salah |
+|-------|-----------|--------|-------------|-------------|
+| Kesimpulan | Ringkasan hasil SIT | 2-3 kalimat | `SIT PASS: semua integrasi berfungsi, pass rate 97%, zero blocker` | `Selesai` |
+| Rekomendasi | GO/NO-GO ke UAT | GO atau NO-GO + syarat | `GO: lanjut ke UAT sesuai jadwal` atau `NO-GO: perbaiki 2 bug critical dulu` | `Lanjut` |
+| Catatan Tambahan | Informasi tambahan | Known issues, workaround, lesson learned | `Bug MED-003 punya workaround: refresh halaman` | — |
+
+## Detail Per-Field Template 05_TEST_EXECUTION_SUMMARY.md
+
+Berikut detail setiap field/section di template 05_TEST_EXECUTION_SUMMARY.md.
+
+### Informasi Dokumen (Header)
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Nomor Dokumen | Identitas | `TES/[KodeProyek]/[Modul]/[Tahun]` |
+| Versi | Versi | `1.0` |
+| Periode Testing | Rentang | `DD-MM-YYYY s/d DD-MM-YYYY` |
+| Tanggal Laporan | Tanggal | `DD-MM-YYYY` |
+| Kesiapan UAT | Status | `READY` atau `NOT READY` |
+
+### Ringkasan Eksekutif
+
+| Field | Apa Diisi | Format | Contoh Benar | Contoh Salah |
+|-------|-----------|--------|-------------|-------------|
+| Status Keseluruhan | Penyelesaian, Pass Rate, Kesiapan UAT | 3 angka + status | `100% complete, 97% pass, READY FOR UAT` | `OK` |
+| Metric Utama | Total TC, Executed, Passed, Failed, Blocked, Bugs, Open Blocker, Prod Bugs | Tabel: metric, value, status | `Open Blocker: 0 → PASS` | — |
+| Keputusan Kesiapan UAT | READY atau NOT READY + kriteria | Checklist terukur | `READY: pass rate 97% >= 95%, Open Blocker 0` | `READY` (tanpa justifikasi) |
+
+### Status Eksekusi Test
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Eksekusi per Jenis Test | Functional (Web), Functional (Mobile), API, Integration | Tabel per jenis: total, executed, passed, failed, blocked, pass rate |
+| Eksekusi per Feature | Per fitur | Tabel: total, executed, passed, failed, pass rate, status |
+| Eksekusi per Priority | Critical, High, Medium, Low | Tabel: total, executed, passed, failed, pass rate |
+
+### Ringkasan Bug
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Statistik Bug | Total, Resolved, Open | Dari BugReport |
+| Distribusi per Severity | Per Critical/High/Medium/Low: Total, Open, In Progress, Fixed, Verified, Closed | Group by Priority + Status |
+| Distribusi per Feature | Per fitur: Critical/High/Medium/Low, Total, Open | Group by Feature + Priority |
+| Bug Critical & High | Detail per bug + dampak UAT | Bug ID, Severity, Status, Deskripsi, Dampak, Resolusi, Dampak UAT |
+| Bug Trend | Timeline bug | Tanggal, New Bugs, Resolved, Open Cumulative + analisis trend |
+
+### Status Environment
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Kesiapan Environment | Dev, Staging, UAT: URL, Status, Issues, Ready | Tabel per env |
+| Checklist UAT Environment | Deployed, test data, test accounts, integration, infrastructure | Checklist |
+
+### Outstanding Items
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Item Critical | Yang HARUS selesai sebelum UAT | Tabel: item, PIC, ETA, status |
+| Item Non-Critical | Bisa defer ke post-UAT | Tabel: item, PIC, target, notes |
+
+### QATM Metrics
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| QATM URL + ID | Link sheet | Full URL + 44-char ID |
+| Metric Utama | Web/API/Mobile Pass Rate, Open Blocker, Prod Bugs, Execution Rate | Tabel: metric, value, target, status |
+| Sumber Data | TC_Master, API_Master, BugReport count | Jumlah per tab |
+
+### Rekomendasi
+
+| Field | Apa Diisi | Format | Contoh Benar |
+|-------|-----------|--------|-------------|
+| Rekomendasi | GO/NO-GO + syarat | `READY FOR UAT` atau `NOT READY` + justifikasi metrik | `READY FOR UAT: pass rate 97%, 0 open blocker, environment stabil` |
 
 Untuk contoh laporan terisi, lihat:
 - [`examples/sit-report-contoh.md`](../../examples/sit-report-contoh.md)

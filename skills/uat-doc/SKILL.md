@@ -150,6 +150,110 @@ Skill ini memakai template **03_UAT_REPORT.md**:
 
 Lihat juga [`docs/LINKS.md`](../../docs/LINKS.md) untuk registry link dinamis.
 
+## Detail Per-Field Template 03_UAT_REPORT.md
+
+Berikut detail setiap field/section di template 03_UAT_REPORT.md — apa field itu, apa yang diisi, format/aturan, dan contoh isi yang benar vs salah.
+
+### Informasi Dokumen (Header)
+
+| Field | Apa Diisi | Format | Contoh Benar |
+|-------|-----------|--------|-------------|
+| Nomor Dokumen | Identitas dokumen | `UAT/[KodeProyek]/[Modul]/[Tahun]` | `UAT/QA-PLATFORM/AI-REVIEW/2026` |
+| Versi | Versi dokumen | `1.0`, `1.1` | `1.0` |
+| Periode UAT | Rentang UAT | `DD-MM-YYYY s/d DD-MM-YYYY` | `08-12-2026 s/d 12-12-2026` |
+| Tanggal Report | Tanggal laporan | `DD-MM-YYYY` | `15-12-2026` |
+| Status | Status UAT | `APPROVED`, `CONDITIONAL`, `REJECTED` | `APPROVED` |
+
+### Persetujuan UAT
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Business Owner | Nama + keputusan | `[x] Approved` atau `[x] Rejected` |
+| Product Manager | Nama + keputusan | `[x] Approved` atau `[x] Rejected` |
+| Stakeholder | Nama + keputusan | `[x] Approved` atau `[x] Rejected` |
+
+### Section 1: Pendahuluan
+
+| Field | Apa Ini | Apa Diisi | Format | Contoh Benar | Contoh Salah |
+|-------|---------|-----------|--------|-------------|-------------|
+| Tujuan Dokumen | Tujuan laporan UAT | Konteks: apa, di proyek apa, untuk apa | 2-3 kalimat | `Dokumen ini mencatat hasil UAT modul Login, memastikan fitur memenuhi PRD sebelum rilis Production` | `Laporan UAT` |
+| Tujuan UAT | Tujuan UAT itu sendiri | 3 tujuan: kesesuaian PRD, validasi business flow, kelayakan rilis | 3 poin dengan sub-bullet | `1. Memastikan kesesuaian fitur dengan PRD - Validasi semua requirement bisnis terpenuhi` | `Test UAT` |
+| Partisipan UAT | Siapa terlibat | Role, Nama, Tanggung Jawab | Tabel: Business Owner, Product Manager, End User Rep, QA Lead, QA Engineer | `Business Owner: [Nama], Final approval` | — |
+
+### Section 2: Scope UAT
+
+| Field | Apa Diisi | Format | Contoh Benar |
+|-------|-----------|--------|-------------|
+| In Scope | Fitur yang diuji UAT | Tabel: No, Feature, Sub-Feature, User Role, Prioritas | `Login, Login dengan email, Admin/User, Critical` |
+| Business Flow | Alur bisnis yang divalidasi | Per flow: step 1, step 2, expected outcome | `Flow Login: 1. Buka app, 2. Masukkan kredensial, 3. Klik Login → Masuk dashboard` |
+| User Roles | Role yang diuji | Checklist: Super Admin, Admin, User, Guest | `[x] Admin, [x] User` |
+| Out of Scope | Yang TIDAK termasuk UAT | Fitur + alasan | `Performance Testing - sudah covered di Perf Test Report` |
+
+### Section 3: Detail Pelaksanaan
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Periode Pelaksanaan | Tanggal mulai, selesai, total hari, jumlah sesi | Tabel |
+| Environment | URL, database, VPN required | Tabel |
+| Device & Browser | Hardware + software yang dipakai | Tabel: jenis, model, versi OS, resolusi; software: browser, versi |
+| Test Accounts | Akun test per role | Tabel: role, username, password, tujuan |
+
+### Section 4: Risiko UAT
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Risk Assessment | Risiko UAT | Tabel: No, Deskripsi Risiko, Probabilitas, Dampak, Mitigasi |
+| Contoh Risiko | — | Kegagalan UAT (defect kritis), Environment tidak stabil, Perubahan requirement, Participant tidak available, Misalignment PRD vs Implementation |
+
+### Section 5: Entry & Exit Criteria
+
+| Field | Apa Ini | Apa Diisi | Format | Contoh Benar | Contoh Salah |
+|-------|---------|-----------|--------|-------------|-------------|
+| Entry Criteria | Kapan UAT boleh dimulai | 6 syarat: development selesai, SIT PASS, no critical blocker, test scenarios approved, environment ready, participants ready | Checklist terukur | `[x] SIT Report status = PASS, [x] Open Blocker = 0` | `Siap UAT` |
+| Exit Criteria (Mandatory) | Kapan UAT APPROVED | 5 syarat: semua scenario dieksekusi, pass rate >= 95%, no critical blocker, medium/high bugs ada workaround, stakeholder approval | Checklist terukur | `[x] Pass rate >= 95%, [x] Zero critical bugs open` | `UAT selesai` |
+| Exit Criteria (Conditional) | Syarat opsional | Low bugs bisa defer, max N low bugs open dengan approval | — | — |
+
+### Section 6: Hasil Testing
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Ringkasan Keseluruhan | Total, Dieksekusi, Passed, Failed, Blocked, Pass Rate | Tabel: metric, count, persentase |
+| Hasil per Feature | Per fitur: total, passed, failed, blocked, pass rate, status | Tabel |
+| Hasil per Prioritas | Per priority: total, passed, failed, blocked, pass rate, status | Tabel |
+
+### Section 7: Ringkasan Bug
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Statistik Bug | Total, Resolved, Open | Tabel |
+| Distribusi per Severity | Per severity: ditemukan, resolved, open | Tabel |
+| Distribusi per Feature | Per fitur: critical/high/medium/low, total, open | Tabel |
+| Bug Critical & High | Detail per bug: ID, Severity, Status, Deskripsi, Dampak UAT, Resolusi | Per bug |
+
+### Section 8: Feedback & Issues
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Feedback Positif | Apa yang berjalan baik | Bullet list |
+| Issues & Concerns | Masalah yang ditemukan | Bullet list + severity + action |
+| Improvement Suggestions | Saran perbaikan | Bullet list + priority |
+
+### Section 9: Kesimpulan & Keputusan
+
+| Field | Apa Diisi | Format | Contoh Benar | Contoh Salah |
+|-------|-----------|--------|-------------|-------------|
+| Status UAT | APPROVED / CONDITIONAL / REJECTED | Status + alasan berdasarkan metrik | `APPROVED: semua acceptance criteria terpenuhi, pass rate 98%, zero critical blocker` | `Done` |
+| Kondisi (jika CONDITIONAL) | Syarat yang harus dipenuhi | Checklist dengan PIC + deadline | `Bug MED-003 harus difix sebelum production release (PIC: John, ETA: 20-12-2026)` | — |
+| Tindak Lanjut | Next steps | Action items dengan PIC + timeline | `Deploy ke Production: 22-12-2026` | — |
+
+### Section 10: Lampiran
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Evidence | Screenshot, video, log | Link ke drive/attachment |
+| Dokumen Terkait | PRD, Test Plan, SIT Report, QATM | Link |
+| Sign-off | Tanda tangan stakeholder | Scan/foto/digital sign |
+
 Untuk contoh UAT Report terisi, lihat [`examples/uat-contoh.md`](../../examples/uat-contoh.md).
 
 ## Cara Verifikasi

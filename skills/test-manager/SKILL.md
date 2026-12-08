@@ -141,11 +141,74 @@ Arsipkan hasil pengujian:
 
 ## Template yang Dipakai
 
-Skill ini memakai template **01_TEST_PLAN.md** untuk dokumen Test Plan.
+Skill ini memakai template **01_TEST_PLAN.md** untuk dokumen Test Plan, dan **09_QATM.md** untuk test management (monitoring & control).
 
 📄 [01_TEST_PLAN.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/01_TEST_PLAN.md) (v2.0)
+📄 [09_QATM.md](../../docs/templates/09_QATM.md) (v2.1 — salinan in-repo)
+📄 [QATM-COLUMNS.md](../../docs/templates/QATM-COLUMNS.md) — detail per-kolom QATM (96 kolom, 10 tab)
 
 Lihat juga [`docs/LINKS.md`](../../docs/LINKS.md) untuk registry link dinamis.
+
+## QATM — Kolom yang Dipakai Skill Ini
+
+Skill test-manager menggunakan QATM untuk monitoring & control. Kolom-kolom berikut wajib dipahami saat membaca/mengisi QATM:
+
+### TC_Master (Tab 2) — Definisi Test Case (16 kolom: A-P)
+
+| Kolom | Header | Diisi Apa | Format |
+|-------|--------|-----------|--------|
+| B | SubModul | Smallest standalone unit; 3rd level hierarchy | `1.1`, `Talenta` |
+| C | TC_ID | Unique identifier; jangan diubah | `TC001`, `TC-LOGIN-001` |
+| D | Feature | Nama fitur/halaman | Teks bebas, konsisten |
+| E | Priority | Urgensi + dampak release | `Critical`/`High`/`Medium`/`Low`/`Lowest` |
+| F | Platform | Target platform | `Web`/`Mobile`/`Web & Mobile` |
+| G | Test Type | Kategori skenario | `Positive`/`Negative`/`Edge Case` |
+| H | Automated | Status otomasi | `Automated`/`To Do`/`Manual`/`Cannot be Automated` |
+| I | Version | App version saat TC dibuat | `v1.0`, `v2.3` |
+| J | Role (RBAC) | User role | `Admin`/`Super Admin`/`User`/`Viewer`/`Operator`/`Supervisor`/`Guest` |
+| K | Scenario | Judul skenario | `[Role] Successfully [Verb] [Object]` atau `[Role] Failed to [Verb] [Object] with [Condition]` |
+| L | Steps / Gherkin | Langkah BDD | Given-When-Then |
+| M | Expected Result | Assertion spesifik & terukur | `User sees success message: Account created` |
+| N | [AUTO] Test Level | Auto dari Priority | `Smoke` (Critical/High/Medium), `Regression` (Low/Lowest) |
+| O | Requirement ID | Link RTM | `REQ-AUTH-001` |
+| P | Requirement Desc | Deskripsi requirement | Opsional |
+
+### TC_Execution (Tab 3) — Log Eksekusi
+
+| Kolom | Keterangan |
+|-------|------------|
+| A-G | [AUTO] Sync dari TC_Master; JANGAN edit |
+| H-Z | [INPUT] Status per tanggal: `TODO`/`PASSED`/`FAILED`/`BLOCKED` |
+| Z | [AUTO] Latest Status: `FAILED > BLOCKED > IN PROGRESS > PASSED > TODO` |
+
+### BugReport (Tab 6) — Defect Tracking (22 kolom: A-V)
+
+| Kolom Kunci | Diisi Apa | Format |
+|-------------|-----------|--------|
+| A (Bug ID) | Unique identifier | `BUG-WEB-001`, `SQA-2026` |
+| B (Type) | `Bug` atau `Improvement` | Dropdown |
+| C (Priority) | Business impact | `Critical`/`High`/`Medium`/`Low` |
+| D (Status) | Lifecycle | `Open → In Progress → Fixed → Verified → Closed` |
+| I (Environment) | Lokasi bug | `Dev`/`Staging/UAT`/`Production` |
+| J (Steps to Reproduce) | Langkah repro; WAJIB | Numbered list + test data |
+| K/L (Expected/Actual) | Ekspektasi vs realita | WAJIB; dua-duanya diisi |
+
+**Blocker definition:** Status Open/In Progress/Reopen/Fixed/Verified/In Progress VAPT/Done VAPT + Priority Critical/High/Medium. BUKAN blocker: Closed, Won't Fix.
+
+### Summary (Tab 1) — KPI Dashboard
+
+| Kolom | Arti |
+|-------|------|
+| Project | Nama proyek |
+| Modul | Nama modul |
+| Submodul | Pisahkan koma jika >1 |
+| QA Lead | QA Team Lead |
+| PIC QA | QA Engineer |
+| Pass Rate | Auto-calculated |
+| Open Blocker | Bug blocking release; target 0 |
+| Prod Bugs | Bug di Production |
+
+> **Detail lengkap semua kolom (dengan note sheet):** [`docs/templates/QATM-COLUMNS.md`](../../docs/templates/QATM-COLUMNS.md)
 
 Untuk contoh Test Plan terisi, lihat [`examples/test-plan-contoh.md`](../../examples/test-plan-contoh.md).
 
