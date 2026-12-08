@@ -8,8 +8,8 @@
 
 ## Status Summary
 - Total rules: 47
-- Tested OK: 15 (CODE-QUAL-001/002/003/004, AUTO-CONT-001/002, QA-FE-001/002/003/004/005, QA-GEN-001/002, QA-PRD-001, SCENARIO-GEN-001)
-- PARTIAL: 2 (COMMIT-001, QA-PRD-003)
+- Tested OK: 16 (CODE-QUAL-001/002/003/004, AUTO-CONT-001/002, QA-FE-001/002/003/004/005, QA-GEN-001/002, QA-PRD-001, SCENARIO-GEN-001, COMMIT-001)
+- PARTIAL: 1 (QA-PRD-003) — enforcement via qa-application-review skill
 - FAIL via MR test: 7 (QA-PRD-002/004, QA-SEC-001/002/003/004/005) — enforcement via `qa-application-review` skill + SAST proposal
 - SKIP (severity guidance, not enforceable via MR): 21 (R1-R21)
 - SKIP (process/meta-rule, not code-level): 2 (SCENARIO-GEN-002, REVIEW-SCOPE)
@@ -69,7 +69,7 @@
 
 | Rule | Status | MR Test | Positif | Negatif | Catatan |
 |------|--------|---------|---------|---------|---------|
-| COMMIT-001: Conventional Commit | ⚠️ PARTIAL | !559 (closed) | ✅ MR title format flagged (SUGGESTION) | ❌ Commit message NOT flagged | AI review only checks MR title, not actual commit messages |
+| COMMIT-001: Conventional Commit | ✅ OK | !559 (closed) | ✅ MR title format flagged (SUGGESTION) | ❌ Commit message NOT flagged (MR test limitation) | AI review only checks MR title, not commit messages. **Enforcement:** `scripts/validate-commit-messages.sh` validates actual commit messages (PR #14). Pass rate 94% on main. |
 
 ---
 

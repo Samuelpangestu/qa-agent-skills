@@ -3,8 +3,6 @@
 # Static analysis for QA-PRD-002 (Data Integrity) and QA-PRD-004 (Integration Patterns)
 # Usage: ./scripts/validate-qa-prd-rules.sh [source-directory]
 
-set -euo pipefail
-
 SOURCE_DIR="${1:-src}"
 REPORT_FILE="qa-prd-review-report.md"
 
@@ -25,13 +23,15 @@ echo "" >> "$REPORT_FILE"
 # Check for FK constraints in SQL files
 echo "### Foreign Key Constraints" >> "$REPORT_FILE"
 if [ -d "$SOURCE_DIR" ]; then
-    FK_COUNT=$(grep -r "FOREIGN KEY" --include="*.sql" "$SOURCE_DIR" 2>/dev/null | wc -l || echo "0")
-    CASCADE_COUNT=$(grep -r "ON DELETE" --include="*.sql" "$SOURCE_DIR" 2>/dev/null | wc -l || echo "0")
+    SQL_FILES=$(find "$SOURCE_DIR" -name "*.sql" 2>/dev/null | wc -l | tr -d '[:space:]')
+    FK_COUNT=$(find "$SOURCE_DIR" -name "*.sql" -exec grep -l "FOREIGN KEY" {} + 2>/dev/null | wc -l | tr -d '[:space:]')
+    CASCADE_COUNT=$(find "$SOURCE_DIR" -name "*.sql" -exec grep -l "ON DELETE" {} + 2>/dev/null | wc -l | tr -d '[:space:]')
     
+    echo "- SQL files found: $SQL_FILES" >> "$REPORT_FILE"
     echo "- Foreign key definitions found: $FK_COUNT" >> "$REPORT_FILE"
     echo "- CASCADE/RESTRICT rules found: $CASCADE_COUNT" >> "$REPORT_FILE"
     
-    if [ "$FK_COUNT" -eq 0 ] && [ -n "$(find "$SOURCE_DIR" -name "*.sql" 2>/dev/null)" ]; then
+    if [ "$SQL_FILES" != "0" ] && [ "$FK_COUNT" = "0" ]; then
         echo "" >> "$REPORT_FILE"
         echo "**VIOLATION:** No foreign key constraints found in SQL files" >> "$REPORT_FILE"
         QA_PRD_002_VIOLATIONS=$((QA_PRD_002_VIOLATIONS + 1))
@@ -42,11 +42,11 @@ echo "" >> "$REPORT_FILE"
 # Check for transactions in application code
 echo "### Transaction Management" >> "$REPORT_FILE"
 if [ -d "$SOURCE_DIR" ]; then
-    TX_COUNT=$(grep -rE "beginTransaction|BEGIN TRANSACTION|@Transactional|transaction\(\)" --include="*.ts" --include="*.js" --include="*.java" "$SOURCE_DIR" 2>/dev/null | wc -l || echo "0")
+    TX_COUNT=$(grep -rE "beginTransaction|BEGIN TRANSACTION|@Transactional|transaction\(" --include="*.ts" --include="*.js" --include="*.java" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
     
     echo "- Transaction usage found: $TX_COUNT" >> "$REPORT_FILE"
     
-    if [ "$TX_COUNT" -eq 0 ]; then
+    if [ "$TX_COUNT" = "0" ]; then
         echo "" >> "$REPORT_FILE"
         echo "**WARNING:** No transaction management detected. Multi-step operations may lack atomicity." >> "$REPORT_FILE"
         QA_PRD_002_VIOLATIONS=$((QA_PRD_002_VIOLATIONS + 1))
@@ -57,11 +57,11 @@ echo "" >> "$REPORT_FILE"
 # Check for data validation
 echo "### Data Validation" >> "$REPORT_FILE"
 if [ -d "$SOURCE_DIR" ]; then
-    VALIDATION_COUNT=$(grep -rE "validate|isValid|schema\.validate|Joi\.|Zod\.|class-validator" --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l || echo "0")
+    VALIDATION_COUNT=$(grep -rE "validate|isValid|schema\.validate|Joi\.|Zod\.|class-validator" --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
     
     echo "- Validation patterns found: $VALIDATION_COUNT" >> "$REPORT_FILE"
     
-    if [ "$VALIDATION_COUNT" -eq 0 ]; then
+    if [ "$VALIDATION_COUNT" = "0" ]; then
         echo "" >> "$REPORT_FILE"
         echo "**WARNING:** No data validation patterns detected" >> "$REPORT_FILE"
         QA_PRD_002_VIOLATIONS=$((QA_PRD_002_VIOLATIONS + 1))
@@ -75,11 +75,11 @@ echo "" >> "$REPORT_FILE"
 # Check for retry logic
 echo "### Retry Logic" >> "$REPORT_FILE"
 if [ -d "$SOURCE_DIR" ]; then
-    RETRY_COUNT=$(grep -rE "retry|Retry|exponential.*backoff|backoff.*exponential" --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l || echo "0")
+    RETRY_COUNT=$(grep -rE "retry|Retry|exponential.*backoff|backoff.*exponential" --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
     
     echo "- Retry patterns found: $RETRY_COUNT" >> "$REPORT_FILE"
     
-    if [ "$RETRY_COUNT" -eq 0 ]; then
+    if [ "$RETRY_COUNT" = "0" ]; then
         echo "" >> "$REPORT_FILE"
         echo "**WARNING:** No retry logic detected for external API calls" >> "$REPORT_FILE"
         QA_PRD_004_VIOLATIONS=$((QA_PRD_004_VIOLATIONS + 1))
@@ -90,11 +90,11 @@ echo "" >> "$REPORT_FILE"
 # Check for timeout configuration
 echo "### Timeout Configuration" >> "$REPORT_FILE"
 if [ -d "$SOURCE_DIR" ]; then
-    TIMEOUT_COUNT=$(grep -rE "timeout|AbortController|setTimeout.*fetch|fetch.*timeout" --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l || echo "0")
+    TIMEOUT_COUNT=$(grep -rE "timeout|AbortController|setTimeout.*fetch|fetch.*timeout" --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
     
     echo "- Timeout patterns found: $TIMEOUT_COUNT" >> "$REPORT_FILE"
     
-    if [ "$TIMEOUT_COUNT" -eq 0 ]; then
+    if [ "$TIMEOUT_COUNT" = "0" ]; then
         echo "" >> "$REPORT_FILE"
         echo "**WARNING:** No timeout configuration detected for HTTP requests" >> "$REPORT_FILE"
         QA_PRD_004_VIOLATIONS=$((QA_PRD_004_VIOLATIONS + 1))
@@ -105,11 +105,11 @@ echo "" >> "$REPORT_FILE"
 # Check for circuit breaker
 echo "### Circuit Breaker" >> "$REPORT_FILE"
 if [ -d "$SOURCE_DIR" ]; then
-    CB_COUNT=$(grep -rE "CircuitBreaker|circuit.*breaker|opossum|cockatiel" --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l || echo "0")
+    CB_COUNT=$(grep -rE "CircuitBreaker|circuit.*breaker|opossum|cockatiel" --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
     
     echo "- Circuit breaker patterns found: $CB_COUNT" >> "$REPORT_FILE"
     
-    if [ "$CB_COUNT" -eq 0 ]; then
+    if [ "$CB_COUNT" = "0" ]; then
         echo "" >> "$REPORT_FILE"
         echo "**INFO:** No circuit breaker detected (recommended for critical services)" >> "$REPORT_FILE"
     fi
@@ -119,11 +119,11 @@ echo "" >> "$REPORT_FILE"
 # Check for graceful degradation
 echo "### Graceful Degradation" >> "$REPORT_FILE"
 if [ -d "$SOURCE_DIR" ]; then
-    FALLBACK_COUNT=$(grep -rE "fallback|cache.*first|default.*value|catch.*return" --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l || echo "0")
+    FALLBACK_COUNT=$(grep -rE "fallback|cache.*first|default.*value|catch.*return" --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
     
     echo "- Fallback patterns found: $FALLBACK_COUNT" >> "$REPORT_FILE"
     
-    if [ "$FALLBACK_COUNT" -eq 0 ]; then
+    if [ "$FALLBACK_COUNT" = "0" ]; then
         echo "" >> "$REPORT_FILE"
         echo "**INFO:** No graceful degradation patterns detected (recommended for critical services)" >> "$REPORT_FILE"
     fi

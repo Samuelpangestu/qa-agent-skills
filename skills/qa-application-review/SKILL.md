@@ -22,6 +22,7 @@ Validate application-level QA rules that cannot be enforced via MR test. These r
 
 This skill covers:
 - QA-PRD-002: Data Integrity (FK constraints, cascade rules, transactions)
+- QA-PRD-003: User Experience (error handling, loading states, empty states, feedback)
 - QA-PRD-004: Integration Patterns (retry, timeout, circuit breaker)
 - QA-SEC-001: Input Validation (SQL injection, XSS, parameterized queries)
 - QA-SEC-002: Authentication (password hashing, session management, JWT)

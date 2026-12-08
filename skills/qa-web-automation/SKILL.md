@@ -35,13 +35,13 @@ Aplikasi akan berjalan di `http://localhost:3000`.
 
 ### Contoh Test dengan Demo App
 
-Lihat `examples/qa-web-automation/demo-test.spec.ts` untuk contoh test Playwright yang bisa langsung dijalankan terhadap demo app ini.
+Lihat `examples/qa-web-automation/demo-login.spec.ts` untuk contoh test Playwright yang bisa langsung dijalankan terhadap demo app ini.
 
 ```bash
 # Dari root repo
 cd examples/qa-web-automation
 npm install
-npx playwright test demo-test.spec.ts
+npx playwright test demo-login.spec.ts
 ```
 
 ## Quick Start Guide — Setup Proyek dari Nol
