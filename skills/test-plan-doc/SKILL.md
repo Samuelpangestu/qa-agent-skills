@@ -470,6 +470,7 @@ Berikut detail setiap field/section di template 01_TEST_PLAN.md — apa field it
 | Glossary | Daftar istilah | Term + definisi |
 
 Untuk contoh Test Plan terisi, lihat [`examples/test-plan-contoh.md`](../../examples/test-plan-contoh.md).
+> **Catatan:** `examples/test-plan-contoh.md` menggunakan struktur template v1 (lama) dan belum diperbarui ke v2.0. Untuk struktur yang benar, ikuti template `01_TEST_PLAN.md` (v2.0) dan Detail Per-Field di atas.
 
 ## Cara Verifikasi
 
