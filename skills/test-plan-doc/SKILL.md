@@ -334,6 +334,127 @@ Skill ini memakai template **01_TEST_PLAN.md**:
 
 Lihat juga [`docs/LINKS.md`](../../docs/LINKS.md) untuk registry link dinamis.
 
+## Detail Per-Field Template 01_TEST_PLAN.md
+
+Berikut detail setiap field/section di template 01_TEST_PLAN.md — apa field itu, apa yang diisi, format/aturan, dan contoh isi yang benar vs salah.
+
+### Informasi Dokumen (Header)
+
+| Field | Apa Ini | Apa Diisi | Format / Aturan | Contoh Benar | Contoh Salah |
+|-------|---------|-----------|-----------------|-------------|-------------|
+| Nomor Dokumen | ID dokumen | Identitas dokumen | `TP/[KodeProyek]/[Modul]/[Tahun]` | `TP/QA-PLATFORM/AI-REVIEW/2026` | `Test Plan 1` |
+| Versi | Versi dokumen | Nomor versi, naik tiap revisi besar | `1.0`, `1.1`, `2.0` | `1.0` | `final`, `latest` |
+| Tanggal | Tanggal pembuatan | Kapan dokumen dibuat | `DD-MM-YYYY` | `08-12-2026` | `Desember 2026` |
+| Status | Status approval | Posisi dalam alur review | `Draft`, `Review`, `Approved` | `Draft` | `OK`, `Done` |
+| Klasifikasi | Klasifikasi dokumen | Selalu `Internal` | `Internal` | `Internal` | `Public` |
+
+### History Perubahan
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Versi | Versi yang berubah | `1.0`, `1.1` |
+| Tanggal | Tanggal perubahan | `DD-MM-YYYY` |
+| Perubahan | Deskripsi singkat | `Dokumen awal`, `Tambah scope fitur X` |
+| Oleh | Nama pembuat perubahan | `Tim QA`, nama individu |
+
+### Persetujuan
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Role | Peran penanda tangan | `QA Lead`, `Project Manager`, `Technical Lead` |
+| Nama | Nama penanda tangan | Nama lengkap |
+| Tanggal | Tanggal tanda tangan | `DD-MM-YYYY` |
+| Tanda Tangan | Tanda tangan (bisa digital) | — |
+
+### Section 1: Pendahuluan
+
+| Field | Apa Ini | Apa Diisi | Format | Contoh Benar | Contoh Salah |
+|-------|---------|-----------|--------|-------------|-------------|
+| Tujuan | Tujuan dokumen Test Plan | Apa yang ingin dicapai + konteks proyek/modul | 2-3 kalimat: modul apa, di proyek apa | `Dokumen ini menjelaskan rencana testing untuk modul Login dalam proyek QA Platform` | `Dokumen Test Plan` |
+| Struktur Project | Hierarki proyek | Project → Modul → SubModul → Feature | Tree diagram | `Project: QA Platform → Modul: AI Review → SubModul: 1.1 - Code Review` | — |
+| Deskripsi Scope | Deskripsi fungsi submodul | Apa fungsi submodul ini | 2-3 kalimat | `Submodul ini menangani login dan autentikasi user...` | `Modul login` |
+| Nilai Bisnis | Business value | Manfaat bisnis dari submodul ini | 1-2 kalimat | `Memastikan hanya user terautentikasi yang bisa akses sistem` | `Penting` |
+| Fitur Utama | Daftar fitur | Fitur dalam submodul | Bullet list: nama + deskripsi singkat | `Login - Autentikasi user dengan email/password` | `Login, Register` (tanpa deskripsi) |
+
+### Section 2: Strategi Testing
+
+| Field | Apa Ini | Apa Diisi | Format | Contoh Benar | Contoh Salah |
+|-------|---------|-----------|--------|-------------|-------------|
+| Test Levels | Level pengujian | Unit, Integration, System, UAT | Per level: tanggung jawab, target coverage, tools | `Unit Testing: Developer, 80% min, Jest` | `Semua level` |
+| Jenis Testing | Jenis pengujian | Functional, Performance, Security, Regression | Per jenis: scope, tools, frekuensi | `Functional: Positive/Negative/Boundary` | `Functional testing` |
+| Automation | Strategi otomasi (opsional) | Tool, target coverage, scope | Per platform: tool, target, scope | `Web: Playwright, 60% coverage, critical path` | `Automated` |
+| Performance SLA | Target performa | P95 response time + error rate per kategori API | Tabel: kategori, P95, error rate, prioritas | `Critical API: P95 < 1500ms, Error < 0.1%` | `Cepat` |
+
+### Section 3: Scope Testing
+
+| Field | Apa Ini | Apa Diisi | Format | Contoh Benar | Contoh Salah |
+|-------|---------|-----------|--------|-------------|-------------|
+| In Scope | Fitur yang diuji | Daftar fitur + sub-fitur + prioritas + jenis test | Tabel: No, Feature, Sub-Feature, Prioritas, Jenis Test | `Login, Login dengan email, Critical, Functional` | `Semua fitur` |
+| RBAC Roles | Role yang diuji | Role user yang akan di-test | Checklist: Super Admin, Admin, User, Guest | `[x] Admin, [x] User` | — |
+| Environments | Environment yang dipakai | Dev, Staging, Production | Checklist | `[x] Staging` | — |
+| Out of Scope | Yang TIDAK diuji | Fitur + alasan | Tabel: Fitur, Alasan | `Payment, belum diimplementasikan` | `Tidak ada` |
+
+### Section 4: Test Environment
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Environment | Nama environment | `Development`, `Staging`, `Production` |
+| URL | URL environment | Full URL |
+| Database | Nama + versi database | `PostgreSQL 15` |
+| Services | Daftar service + versi | `Auth Service v2.1` |
+| Test Data | Lokasi/deskripsi data test | `Seed data dari folder /tests/fixtures` |
+
+### Section 5: Jadwal Testing
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Tanggal Mulai | Kapan testing dimulai | `DD-MM-YYYY` |
+| Tanggal Selesai | Kapan testing selesai | `DD-MM-YYYY` |
+| Milestone | Tahapan testing + tanggal | Per milestone: deskripsi, tanggal, deliverable |
+| Resource | Resource yang dibutuhkan | Jumlah QA, effort per modul |
+
+### Section 6: Integrasi QATM
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| QATM Spreadsheet URL | Link ke QATM sheet | Full URL Google Sheets |
+| Spreadsheet ID | ID spreadsheet | 44-character ID |
+| Dashboard URL | Link QA Dashboard | URL jika terdaftar |
+| Tab Sheet Name | Nama tab di QATM | `[MODULE]-[SUBMODULE]` |
+
+### Section 7: Entry & Exit Criteria
+
+| Field | Apa Ini | Apa Diisi | Format | Contoh Benar | Contoh Salah |
+|-------|---------|-----------|--------|-------------|-------------|
+| Entry Criteria | Kapan test boleh dimulai | Syarat yang harus dipenuhi SEBELUM testing | Checklist terukur | `[x] Requirement finalized, [x] Environment staging ready` | `Siap test` |
+| Exit Criteria | Kapan test dianggap selesai | Syarat yang harus dipenuhi AGAR testing selesai | Checklist terukur dengan angka | `[x] 0 open Critical, [x] Pass rate >= 95%` | `Test selesai` |
+
+### Section 8: Manajemen Defect
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Defect Workflow | Alur defect | `Open → In Progress → Fixed → Verified → Closed` |
+| Severity Classification | Klasifikasi severity | `Critical/High/Medium/Low` + definisi per level |
+| Defect Template | Field wajib defect | Bug ID, Type, Priority, Status, Steps, Expected/Actual |
+| SLA per Severity | Target waktu perbaikan | Critical: 1 hari, High: 3 hari, Medium: 7 hari |
+
+### Section 9: Manajemen Risiko
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Risiko | Deskripsi risiko | Kalimat spesifik |
+| Probabilitas | Kemungkinan terjadi | `High`, `Medium`, `Low` |
+| Dampak | Dampak jika terjadi | `High`, `Medium`, `Low` |
+| Mitigasi | Rencana penanganan | Kalimat actionable |
+
+### Section 10: Referensi
+
+| Field | Apa Diisi | Format |
+|-------|-----------|--------|
+| Dokumen Terkait | Dokumen yang dirujuk | Nama + link: PRD, SIT Report, UAT Report, QATM |
+| Standards | Standar yang dipakai | ISTQB, OWASP, WCAG + link |
+| Glossary | Daftar istilah | Term + definisi |
+
 Untuk contoh Test Plan terisi, lihat [`examples/test-plan-contoh.md`](../../examples/test-plan-contoh.md).
 
 ## Cara Verifikasi
