@@ -85,6 +85,10 @@ Setiap kali AI reviewer melakukan review MR di repo QA (api-test-automation, web
 - **Severity:** WARNING (bila keunikan belum terbukti)
 - **Aturan:** Locator yang belum terbukti unik = WARNING.
 - **Cara patuh:** Saran harus membuktikan keunikan atau mempersempit scope ke form/dialog yang benar. Jangan otomatis tambah `first()` sebagai solusi. Bedakan "belum verifikasi" dari "klaim strict-mode error".
+- **Exception — first-row visibility/snapshot:** `.first()` pada baris pertama tabel untuk cek visibility, snapshot text, atau verifikasi data yang ditampilkan **boleh** dan tidak perlu di-flag. Ini intentional — test memverifikasi baris teratas. Yang perlu di-flag adalah `.first()` pada **action locator** (click, fill, check) di mana target mungkin bukan baris pertama. Bedakan:
+  - ✅ `await expect(page.locator('table tr').first()).toBeVisible()` — OK, visibility check
+  - ✅ `const text = await page.locator('table tr').first().innerText()` — OK, snapshot
+  - ❌ `await page.locator('.submit-button').first().click()` — WARNING, action pada locator tidak unik
 
 ### R16: Helper Implementation Tidak Tersedia
 - **Severity:** SUGGESTION
@@ -105,6 +109,12 @@ Setiap kali AI reviewer melakukan review MR di repo QA (api-test-automation, web
 - **Severity:** SUGGESTION, WARNING (bila race condition/flakiness terbukti)
 - **Aturan:** Snapshot text/count vs web-first assertions = SUGGESTION.
 - **Cara patuh:** WARNING hanya bila race condition atau flakiness terbukti.
+- **Exception — payment/processing context:** Snapshot quota via `innerText`/`textContent` setelah proses payment atau operasi yang membutuhkan waktu lama **boleh** dipakai bila:
+  1. Ada marker eksplisit (mis. `// speed-check-allow` atau komentar serupa) yang menandakan ini intentional
+  2. Snapshot dilakukan setelah proses selesai (bukan saat loading)
+  3. Ada assertion web-final setelah snapshot yang membuktikan hasil akhir
+  - ✅ `await page.waitForTimeout(3000); const quota = await page.locator('.quota').innerText();` dengan marker `speed-check-allow` dan assertion akhir — OK
+  - ❌ `await page.waitForTimeout(5000); expect(await page.locator('.status').innerText()).toBe('success');` tanpa marker dan tanpa assertion web-final — SUGGESTION
 
 ### R20: Optional Popup Clicks
 - **Severity:** SUGGESTION, WARNING (bila optionalitas dan kegagalan click terbukti)
@@ -161,7 +171,52 @@ Tidak ada 10 baris literal yang dikutip, dan angka itu berasal dari pemakaian va
 - Pelanggaran DRY = WARNING bila boilerplate diulang 3+ kali atau menyebabkan 50+ baris duplikasi yang bisa dieliminasi dengan helper. SUGGESTION untuk kasus minor.
 
 ### Manual Retry Loops
-- Manual retry loop di sekitar side-effects (click) + assertions = WARNING untuk risiko flakiness.andalkan Playwright auto-waiting.
+- Manual retry loop di sekitar side-effects (click) + assertions = WARNING untuk risiko flakiness. Andalkan Playwright auto-waiting.
+
+### Thread.sleep / Polling dengan Deadline
+- `Thread.sleep()` di Java/API test **boleh** bila merupakan polling loop dengan deadline dan assertion (mis. `while (elapsed < timeout) { check(); if (ok) break; sleep(pollInterval); }` dengan `AssertionError` bila timeout). Ini bukan hardcoded delay — ini polling.
+- **Hardcoded `Thread.sleep()` tanpa polling loop** = SUGGESTION untuk diganti dengan wait condition atau assertion.
+
+### Diff Besar yang Dipotong (Truncated Diff)
+- Bila diff terlalu besar dan reviewer memotong beberapa file (low-signal atau terlalu besar), reviewer **WAJIB**:
+  1. Mencantumkan daftar file yang **tidak di-review** secara eksplisit di review output
+  2. Merekomendasikan split MR atau re-review terpisah untuk file yang dipotong
+  3. **TIDAK** mengklaim full coverage bila ada file yang tidak di-review
+- Contoh format: `> ℹ️ MR besar: diff direview dalam 2 bagian. Diff dipotong: file-a.json, file-b.json. File ini tidak di-review.`
+
+### Stale Rules / Re-review Setelah Pin Naik
+- Bila QA rules version di review **lebih lama** dari version yang di-pin di repo, review tersebut **STALE**.
+- Reviewer atau pipeline **HARUS** trigger re-review dengan rules version terbaru bila:
+  1. Pin version naik (mis. dari v0.3.0 ke v0.6.0)
+  2. MR masih open dan belum merged
+- Review stale tidak bisa dijadikan acuan compliance — temuan mungkin tidak mengikuti rule terbaru.
+
+### Exception Marker untuk Pattern yang Diizinkan
+- Beberapa pattern yang biasanya di-flag bisa di-izinkan dengan **marker eksplisit** di komentar:
+  - `// speed-check-allow` — untuk `waitForTimeout` di payment/processing context (R19)
+  - `// first-row-allow` — untuk `.first()` pada visibility/snapshot check (R15)
+- Marker harus di baris yang sama atau baris sebelumnya dari pattern yang di-izinkan.
+- Reviewer **TIDAK** perlu flag pattern yang punya marker, tapi tetap bisa SUGGESTION untuk verifikasi.
+
+### Severity R4/R7 Clarification
+**R4 (Execution Tag):**
+- **BLOCKER** bila:
+  - Tag `@e2e`/`@regression` hilang tapi test adalah kontrak utama
+  - Tag tidak match dengan scope yang di-test (mis. test API di-tag `@web`)
+  - Execution tag diperlukan untuk pipeline selection tapi tidak ada
+- **SUGGESTION** bila:
+  - Tag ada tapi naming tidak konsisten (mis. `@E2E` vs `@e2e`)
+  - Tag optional untuk test yang bukan kontrak utama
+
+**R7 (Naming/Formatting):**
+- **WARNING** bila:
+  - Naming convention violation menyebabkan ambiguity atau bug (mis. `baseUrl` vs `base_url` di file yang sama)
+  - Formatting error menyebabkan parse failure atau lint error
+  - Inconsistent naming di test suite yang sama (3+ file)
+- **SUGGESTION** bila:
+  - Minor naming inconsistency tanpa dampak functional
+  - Formatting cosmetic (spacing, indentation) yang tidak affect execution
+  - Single file dengan naming yang bisa di-improve
 
 ## Ground Facts
 

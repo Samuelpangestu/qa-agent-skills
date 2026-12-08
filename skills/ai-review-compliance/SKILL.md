@@ -42,8 +42,14 @@ Setiap MR wajib punya bagian evidence:
 ### R4/R5: Execution Tag
 - ✅ Istilah yang dipakai: "execution tag" (bukan "daily tag")
 - ✅ Source of truth: Automation Contract QA Platform
-- 🔴 BLOCKER jika tag hilang atau tidak sesuai kontrak (terbukti)
-- 🟢 SUGGESTION jika registry tidak tersedia
+- 🔴 BLOCKER jika:
+  - Tag `@e2e`/`@regression` hilang tapi test adalah kontrak utama
+  - Tag tidak match dengan scope yang di-test (mis. test API di-tag `@web`)
+  - Execution tag diperlukan untuk pipeline selection tapi tidak ada
+- 🟢 SUGGESTION jika:
+  - Tag ada tapi naming tidak konsisten (mis. `@E2E` vs `@e2e`)
+  - Tag optional untuk test yang bukan kontrak utama
+  - Registry tidak tersedia
 - ❌ Jangan menebak prefix dari folder
 - ❌ Jangan paksa literal "daily" pada semua scenario
 
@@ -60,9 +66,15 @@ Setiap MR wajib punya bagian evidence:
 ### R7: DRY dan Scenario Panjang
 - 🟢 SUGGESTION untuk setup/payload/helper berulang
 - 🟡 WARNING jika:
-  - Inkonsistensi terbukti
+  - Naming convention violation menyebabkan ambiguity atau bug (mis. `baseUrl` vs `base_url` di file yang sama)
+  - Formatting error menyebabkan parse failure atau lint error
+  - Inconsistent naming di test suite yang sama (3+ file)
   - Boilerplate diulang 3+ kali
   - 50+ lines duplikasi yang bisa di-eliminate dengan helper
+- 🟢 SUGGESTION jika:
+  - Minor naming inconsistency tanpa dampak functional
+  - Formatting cosmetic (spacing, indentation) yang tidak affect execution
+  - Single file dengan naming yang bisa di-improve
 
 ### R8: JSON Schema tanpa Required
 **SUGGESTION** sampai kontrak field wajib terbukti.
@@ -105,6 +117,10 @@ Saat rerun:
 - ✅ Suggestion harus membuktikan keunikan atau persempit scope
 - ❌ Jangan otomatis tambah `.first()` sebagai solusi
 - ✅ Bedakan "belum terverifikasi" dengan "strict-mode error sudah terjadi"
+- ✅ **Exception — first-row visibility/snapshot:** `.first()` **boleh** dipakai untuk cek visibility atau snapshot baris pertama tabel (bukan untuk action locator). Marker `// first-row-allow` bisa dipakai untuk menandakan ini intentional.
+  - ✅ `await expect(page.locator('.row').first()).toBeVisible()` — OK untuk visibility check
+  - ✅ `const firstRowText = await page.locator('.row').first().innerText()` — OK untuk snapshot
+  - ❌ `await page.locator('.row').first().click()` — WARNING, action locator harus unik
 
 ### R16: Helper Tidak Terlihat
 **SUGGESTION** untuk author verifikasi.
@@ -125,6 +141,12 @@ Saat rerun:
 ### R19: Snapshot Assertion
 **SUGGESTION** untuk count/text snapshot vs web-first assertion.
 **WARNING** jika race condition atau flakiness terbukti.
+- ✅ **Exception — payment/processing context:** Snapshot quota via `innerText`/`textContent` setelah proses payment atau operasi yang membutuhkan waktu lama **boleh** dipakai bila:
+  1. Ada marker eksplisit (mis. `// speed-check-allow`) yang menandakan ini intentional
+  2. Snapshot dilakukan setelah proses selesai (bukan saat loading)
+  3. Ada assertion web-final setelah snapshot yang membuktikan hasil akhir
+  - ✅ `await page.waitForTimeout(3000); const quota = await page.locator('.quota').innerText();` dengan marker `speed-check-allow` dan assertion akhir — OK
+  - ❌ `await page.waitForTimeout(5000); expect(await page.locator('.status').innerText()).toBe('success');` tanpa marker dan tanpa assertion web-final — SUGGESTION
 
 ### R20: Popup Opsional
 **SUGGESTION** untuk verifikasi sifat popup.
@@ -135,6 +157,31 @@ Saat rerun:
 Contoh: type string pakai `minimum` untuk batasi panjang.
 ✅ Nilai pengganti tetap ikuti kontrak
 ❌ Jangan menebak `minLength` hanya dari angka yang terlihat
+
+### Thread.sleep / Polling dengan Deadline
+- `Thread.sleep()` di Java/API test **boleh** bila merupakan polling loop dengan deadline dan assertion (mis. `while (elapsed < timeout) { check(); if (ok) break; sleep(pollInterval); }` dengan `AssertionError` bila timeout). Ini bukan hardcoded delay — ini polling.
+- **Hardcoded `Thread.sleep()` tanpa polling loop** = SUGGESTION untuk diganti dengan wait condition atau assertion.
+
+### Diff Besar yang Dipotong (Truncated Diff)
+- Bila diff terlalu besar dan reviewer memotong beberapa file (low-signal atau terlalu besar), reviewer **WAJIB**:
+  1. Mencantumkan daftar file yang **tidak di-review** secara eksplisit di review output
+  2. Merekomendasikan split MR atau re-review terpisah untuk file yang dipotong
+  3. **TIDAK** mengklaim full coverage bila ada file yang tidak di-review
+- Contoh format: `> ℹ️ MR besar: diff direview dalam 2 bagian. Diff dipotong: file-a.json, file-b.json. File ini tidak di-review.`
+
+### Stale Rules / Re-review Setelah Pin Naik
+- Bila QA rules version di review **lebih lama** dari version yang di-pin di repo, review tersebut **STALE**.
+- Reviewer atau pipeline **HARUS** trigger re-review dengan rules version terbaru bila:
+  1. Pin version naik (mis. dari v0.3.0 ke v0.6.0)
+  2. MR masih open dan belum merged
+- Review stale tidak bisa dijadikan acuan compliance — temuan mungkin tidak mengikuti rule terbaru.
+
+### Exception Marker untuk Pattern yang Diizinkan
+- Beberapa pattern yang biasanya di-flag bisa di-izinkan dengan **marker eksplisit** di komentar:
+  - `// speed-check-allow` — untuk `waitForTimeout` di payment/processing context (R19)
+  - `// first-row-allow` — untuk `.first()` pada visibility/snapshot check (R15)
+- Marker harus di baris yang sama atau baris sebelumnya dari pattern yang di-izinkan.
+- Reviewer **TIDAK** perlu flag pattern yang punya marker, tapi tetap bisa SUGGESTION untuk verifikasi.
 
 ### Error Scope yang Menghentikan Eksekusi
 🔴 BLOCKER untuk kesalahan scope terbukti yang menghentikan jalur eksekusi.
