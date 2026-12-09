@@ -309,7 +309,7 @@ Disajikan dalam **tabel markdown** untuk security findings:
 Disajikan dalam **tabel markdown** untuk VAPT evidence & PoC:
 
 ```
-| No | App | Scp | Finding Name | Proof of Concept (PoC) Description | ... | Re-VAPT Description |
+| No | App | Scp | Finding Name | Proof of Concept (PoC) Description | [Kolom F-O tidak terdokumentasi di sheet notes] | Re-VAPT Description |
 ```
 
 **Sumber:** Hanya dari evidence input nyata. **JANGAN fabrikasi evidence.**
@@ -328,25 +328,44 @@ Disajikan dalam **tabel markdown** untuk performance test results:
 
 Disajikan dalam **tabel markdown** atau format yang sesuai dengan evidence eksternal yang diberikan.
 
+**Catatan:** Tab ini tidak memiliki struktur kolom yang terdefinisi di dokumentasi QATM. Format mengikuti struktur evidence/report dari vendor eksternal.
+
 **Sumber:** Hanya dari evidence eksternal input. **JANGAN fabrikasi laporan.**
 
 #### H. Summary
 
 Disajikan sebagai **ringkasan metrik** yang dihitung dari data tab lain:
 
-- Project info, Modul, Submodul
-- QA Lead, PIC QA
-- Base URL, API Version, Authentication, Environment
+**Kolom A (baris 2-6):**
+- Baris 2: Project Name
+- Baris 3: Modul
+- Baris 4: Submodul (bisa lebih dari 1, pisahkan koma)
+- Baris 5: QA Lead
+- Baris 6: PIC QA
+
+**Kolom L (baris 2-5):**
+- Baris 2: Base URL (full URL tanpa endpoint)
+- Baris 3: API Version (contoh: v1, v2.0)
+- Baris 4: Authentication (Bearer Token, OAuth 2.0, API Key, Basic Auth, Session Cookie)
+- Baris 5: Environment (Dev, Staging/UAT, Production)
+
+**Metrics (auto-calculated):**
 - Pass rate, blocker count, open bug count (dihitung dari TC_Execution, API_Execution, BugReport)
 
-**⚠️ PENTING:** Summary metrics adalah **formula/data**, bukan fabrikasi. Hitung dari data yang sudah ada di tab lain.
+**⚠️ PENTING:** Summary metrics adalah **formula/data**, bukan fabrikasi. Hitung dari data yang sudah ada di tab lain. Skill ini hanya membantu mengisi field informasi project (kolom A dan L), bukan metrics.
 
 #### I. TC_Execution & API_Execution
 
 **TIDAK digenerate** — execution status hanya dari hasil eksekusi nyata. Referensi format:
 
+**TC_Execution** (sync dari TC_Master):
 ```
-| TC_ID | SubModul | Feature | Priority | Platform | Scenario | [AUTO] Test Level | [Tanggal 1] | [Tanggal 2] | ... | [AUTO] Latest Status |
+| [AUTO] No | TC_ID | SubModul | Feature | Priority | Platform | Scenario | [AUTO] Test Level | [Tanggal 1] | [Tanggal 2] | ... | [AUTO] Latest Status |
+```
+
+**API_Execution** (sync dari API_Master):
+```
+| [AUTO] No | TC_ID | SubModul | Feature | Priority | Endpoint (Method + URL) | [AUTO] Test Level | [Tanggal 1] | [Tanggal 2] | ... | [AUTO] Latest Status |
 ```
 
 Status values: `TODO`, `PASSED`, `FAILED`, `BLOCKED`, `IN PROGRESS`
@@ -356,6 +375,8 @@ Status values: `TODO`, `PASSED`, `FAILED`, `BLOCKED`, `IN PROGRESS`
 #### J. VAPT - Helper
 
 Referensi format untuk VAPT helper data. **JANGAN fabrikasi counts/metrics.**
+
+**Catatan:** Tab ini tidak memiliki struktur kolom yang terdefinisi di dokumentasi QATM.
 
 #### K. Appendix
 
@@ -757,13 +778,19 @@ Skill ini menghasilkan **master scenario** (TC_Master / API_Master). Kolom eksek
 
 Summary adalah KPI dashboard auto-calculated. Skill ini **tidak** menghasilkan isian Summary.
 
-### BugReport, PerfTest, VAPT — DI LUAR SCOPE
+### BugReport, PerfTest, VAPT, External Test Report — FORMAT + ANTI-FABRIKASI SAJA
 
-Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
-- BugReport (defect tracking)
-- PerfTest (performance testing)
-- VAPT (security testing)
-- External Test Report
+Skill ini **format reference** untuk tab-tab yang datanya harus dari input nyata. Skill **TIDAK** menghasilkan content dari ketiadaan, tetapi menyediakan struktur format yang benar dan aturan anti-fabrikasi:
+
+| Tab | Skill Menyediakan | Yang DIPERLUKAN dari User |
+|-----|------------------|---------------------------|
+| BugReport | Format 22 kolom (A-V), status lifecycle, blocker definition | Daftar defect aktual dari hasil test |
+| VAPT - Detail Finding | Format 26 kolom (A-Z), CVSS mapping, SLA rules | Laporan VAPT dari pentester/vendor |
+| VAPT - Evidence | Format A-P, PoC structure, re-test description | Evidence nyata (screenshot, payload, response) |
+| PerfTest | Format kolom metrics, threshold/PASS-FAIL rules | Hasil performance testing aktual |
+| External Test Report | Format pass-through | Evidence/report dari vendor eksternal |
+
+**Bila user meminta generate tab ini TANPA data input:** tolak dan minta data nyata. Format yang disediakan hanya sebagai referensi struktur.
 
 ## Contoh Hasil Lengkap
 
@@ -871,7 +898,7 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 3. **Tidak mengedit Google Sheet.** Skill ini menghasilkan baris QATM yang siap di-copy-paste. Kecuali pengguna secara eksplisit meminta dan akses Google Sheets API tersedia, jangan menyentuh sheet.
 4. **Tidak menggantikan test-manager.** test-manager = planning/monitoring/control/GO-NO-GO. Skill ini = generate skenario QATM.
 5. **Tidak menggantikan test-reporting.** test-reporting = membaca QATM untuk laporan. Skill ini = menulis input ke QATM.
-6. **Tidak mencakup BugReport, PerfTest, VAPT.** Scope terbatas pada TC_Master dan API_Master.
+6. **Tidak memfabrikasi BugReport, PerfTest, VAPT, External Test Report.** Skill ini menyediakan format referensi dan aturan anti-fabrikasi. Content hanya dihasilkan bila user memberikan data input nyata (defect list, VAPT report, perf test results, external evidence). Tanpa data input: tolak dan minta evidence.
 7. **Tidak membuat script automation.** Script Playwright/Cucumber adalah ranah `qa-web-automation` / `qa-web-automation-peruri`.
 8. **Tidak membuat Test Plan.** Test Plan adalah ranah `test-plan-doc`.
 9. **API_Master misalignment.** Output memakai header 09_QATM.md; QA yang mengisi sheet menyesuaikan posisi kolom.
