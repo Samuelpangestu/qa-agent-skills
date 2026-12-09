@@ -4,21 +4,41 @@
 **Target Start:** Setelah approval Samuel  
 **Duration:** 6-8 minggu  
 **Owner:** Samuel (approval & review), QA Platform Team (eksekusi)  
-**Version:** 2.0.0 (draft — revisi dari v1.0.0 "Adopsi & Enforcement")  
+**Version:** 2.0.0 (dokumen plan — revisi dari v1.0.0 "Adopsi & Enforcement". Ini versi DOKUMEN, BUKAN versi repo. Repo baseline v1.)  
 
 ---
 
 ## 1. Latar Belakang
 
-Fase 1 telah selesai dengan status **PHASE 1 CLEAR**:
+### 1.1 Baseline: v1 (Current State)
+
+Fase 1 telah selesai dengan status **PHASE 1 CLEAR** — ini adalah **v1**:
+- **Tag:** v1.0.0@7272423
+- **plugin.json:** version 1.0.0
+- **Consumer pin:** v1.0.0 (501/281)
 - 11 skill terdaftar (10 DONE, 1 PARTIAL: qa-web-automation-peruri)
-- Tag v1.0.0@7272423, consumer pin 501/281 executed
-- Repo cleanup PR #15 merged ke main (commit 36d0a04)
 - Dokumentasi terpusat (docs/README.md, docs/VERSIONING.md)
 - Confluence parent/child 1:1 dengan SKILL.md
 - Jira TEST-7409 Done
 
+### 1.2 Post-Tag Changes (Unreleased toward v1.x)
+
+- Repo cleanup PR #15 merged ke main (commit 36d0a04) — foldering, docs map, versioning policy
+- **Status:** Perubahan sudah di main, **belum dirilis** (belum ada tag baru)
+- Menuju v1.x berikutnya sesuai SemVer
+
+### 1.3 Koreksi Tema Fase 2
+
 **Koreksi Samuel (9 Des 17:26 WIB):** Tema Fase 2 BUKAN adopsi/enforcement. Fase 2 fokus ke **REVIEW, TEST, VALIDASI, dan FIXING dari feedback**. Item lama (Peruri PARTIAL, SAST, QATM API_Master, stale MR, metrik AI review) masuk sebagai area review/test/validasi — temuan difix bila terbukti, bukan tema utama adopsi.
+
+### 1.4 Koreksi Versioning
+
+**Koreksi Samuel (9 Des 17:26 WIB):** 
+- Baseline saat ini adalah **v1** (bukan v2)
+- Fase 2 menghasilkan rilis **v1.x berikutnya** (patch/minor sesuai SemVer)
+- **BUKAN v2**, kecuali ada breaking change yang disetujui Samuel
+- Repo cleanup PR #15 (merged setelah tag v1.0.0) dicatat sebagai perubahan belum rilis menuju v1.x berikutnya
+- **Jangan buat tag/pin tanpa approval Samuel**
 
 ---
 
@@ -224,32 +244,45 @@ Jika temuan tidak bisa difix karena blocker eksternal:
 
 Mengikuti [docs/VERSIONING.md](./VERSIONING.md):
 
-### 7.1 Rilis Berikutnya
+### 7.1 Current Version: v1
 
-**Target:** v1.1.0 (MINOR bump) — atau PATCH v1.0.x jika hanya doc fix
+**Baseline:** v1.0.0@7272423 (tagged, pinned by consumers 501/281)
+
+**Post-tag changes (unreleased):**
+- Repo cleanup PR #15 (merged 36d0a04) — foldering, docs map, versioning policy
+
+### 7.2 Next Release: v1.x
+
+**Target:** v1.x (patch or minor bump, determined by findings)
+
+**Decision rule:**
+- **v1.0.x (PATCH):** doc fixes, typo corrections, clarifications — no behavior change
+- **v1.1.0 (MINOR):** new capabilities, significant fixes, rule additions — backward compatible
+- **v2.0.0 (MAJOR):** breaking changes — **only with explicit Samuel approval**
 
 **Trigger:** Fase 2 selesai (semua DoD terpenuhi)
 
 **Konten rilis:**
 - Fix dari temuan Fase 2 (skill/rules/docs)
+- Repo cleanup changes (PR #15)
 - Updated test evidence
 - Updated Confluence
 - Updated changelog
 
 **Checklist release:**
 - [ ] All 11 skills listed in plugin.json (update version jika berubah)
-- [ ] plugin.json top-level version = v1.1.0 (atau v1.0.x)
+- [ ] plugin.json top-level version = v1.x (determined by findings)
 - [ ] CHANGELOG.md updated
 - [ ] scripts/validate-repo.sh passes
 - [ ] scripts/check-links.sh passes
 - [ ] CI workflow passes
 - [ ] Confluence synced
-- [ ] Samuel approval
+- [ ] **Samuel approval required**
 
-**Catatan:**
-- Tidak akan ada tag/pin tanpa approval Samuel
-- MAJOR bump (v2.0.0) hanya jika ada breaking change di consumer-facing paths
-- PATCH bump (v1.0.x) hanya untuk doc fix/typo tanpa perubahan skill behavior
+**Prinsip:**
+- **Jangan buat tag/pin tanpa approval Samuel**
+- Baseline adalah v1, next release tetap di v1.x series
+- MAJOR bump ke v2.0.0 hanya jika ada breaking change yang disetujui Samuel
 
 ---
 
