@@ -1,7 +1,7 @@
 ---
 name: qatm-content-generator
 description: Generate content untuk semua 12 tab QATM (QA Test Management) — Summary, External Test Report, Appendix, TC_Master, TC_Execution, BugReport, VAPT - Helper, VAPT - Detail Finding, VAPT - Evidence, API_Execution, API_Master, PerfTest. Output mencakup skenario test case (TC_Master + API_Master) dengan coverage Positive/Negative/Edge, priority mapping, scenario naming standard, Steps/Gherkin, Expected Result terukur, requirement traceability, bug report, VAPT findings, performance test results, dan validasi akhir.
-version: 1.3.1
+version: 1.3.2
 last_updated: 2026-12-09
 ---
 
