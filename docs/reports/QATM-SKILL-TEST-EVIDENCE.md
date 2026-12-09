@@ -331,10 +331,13 @@ Agents can now:
 
 ## References
 
-- **PR:** https://github.com/Samuelpangestu/qa-agent-skills/pull/18 (akan dibuat)
+- **PR:** https://github.com/Samuelpangestu/qa-agent-skills/pull/18
 - **Branch:** fix/qatm-skill-audit-clean
-- **Commit:** fix(qatm-skill): resolve scope contradiction, fix VAPT-Evidence columns, add test evidence
+- **Commits:**
+  - 0824129: fix(qatm-skill): update VAPT-Evidence to 26 columns A-Z
+  - c9d1d83: docs: sync test evidence and audit handoff to 26 columns A-Z
+  - d73f4cc: docs: fix remaining references to PR #17 and 6 kolom
 - **Authoritative Sources:**
-  - QATM_SHEET_NOTES.md (VAPT-Evidence: 6 kolom terdokumentasi)
+  - QATM_SHEET_NOTES.md (VAPT-Evidence: 26 kolom A-Z)
   - QATM-COLUMNS.md
   - Confluence page 1317404675
