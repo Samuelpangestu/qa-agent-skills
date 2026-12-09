@@ -69,7 +69,7 @@ Sebutkan juga scope/permission yang digunakan untuk testing jika relevant.
 ### Kolom L (Environment) — baris 5
 **Environment API yang ditest.**
 
-Pilihan: Dev, Staging/UAT, Production.
+Pilihan: Dev, Staging, UAT, Production, All.
 - Dev = Unstable, frequent changes
 - Staging = Stable, mirror production, for UAT
 - Production = Live, real users, extra careful
@@ -247,7 +247,7 @@ Pelacakan defect/bug. Setiap bug punya satu baris.
 | F | SubModul | Sub-modul specific location | Lokasi spesifik submodul | `1.1 (Login Page)`, `2.3 (Payment Gateway)` | `1.1`, `2.3` |
 | G | Title / Summary | Short bug description (1 sentence) | Ringkasan bug yang jelas | ✅ `"Login button not responsive on mobile"`; ❌ `"Button broken"` | `Error 500 when submitting form with empty email` |
 | H | Description | Detailed bug explanation | Detail: what user was doing, what went wrong, error messages, impact | Kalimat deskriptif, spesifik | `When user clicks Submit, browser shows TypeError...` |
-| I | Environment | Where bug found | Environment bug ditemukan | `Dev`, `Staging / UAT`, `Production`, `All`; Production bugs = HIGHEST PRIORITY | `Staging / UAT`, `Production` |
+| I | Environment | Where bug found | Environment bug ditemukan | `Dev`, `Staging`, `UAT`, `Production`, `All`; Production bugs = HIGHEST PRIORITY | `Staging`, `UAT`, `Production` |
 | J | Steps to Reproduce | Exact steps untuk reproduce bug | WAJIB; numbered steps + test data; must be reproducible by developer | `1. Login sebagai admin; 2. Navigate to /dashboard; 3. Click "Export"` | Numbered list |
 | K | Expected Result | Yang SEHARUSNYA terjadi | Expected behavior tanpa bug | Kalimat spesifik | `User should be redirected to dashboard, welcome message shown` |
 | L | Actual Result | Yang BENAR-BENAR terjadi | Actual behavior dengan bug | Kalimat spesifik | `Browser shows white screen, console error: 500 Internal Server Error` |
@@ -380,7 +380,7 @@ Agent harus validasi kelengkapan sebelum generate. Jika ada field kosong/placeho
 | V | OWASP (Specific Platform) | Kategori detail per platform | Web: `M1:2024`-`M10:2024`, API: `API1:2023`-`API10:2023`, LLM: `LLM01:2025`-`LLM10:2025`, ISR: `ISR1`-`ISR10` |
 | W | Tested By | Personil yang menguji dan menginput data | — |
 | X | Reporter | Personil reporting atau Lead Pentester | — |
-| Y | Envi | Lingkungan pengujian | `Dev`, `Staging / UAT`, `Production`, `All` |
+| Y | Envi | Lingkungan pengujian | `Dev`, `Staging`, `UAT`, `Production`, `All` |
 | Z | System PIC | Penanggung jawab teknis | Engineer, Head of Engineer, Principal |
 
 ---
