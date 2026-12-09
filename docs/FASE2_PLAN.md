@@ -1,168 +1,166 @@
-# Fase 2 Plan — Adopsi & Enforcement
+# Fase 2 Plan — Review, Test, Validasi & Fixing
 
-**Status:** Draft (menunggu approval Samuel)  
-**Target Start:** Setelah PR #15 merged ke main  
-**Duration:** 8-10 minggu  
-**Owner:** Samuel (approval & koordinasi), QA Platform Team (eksekusi)  
-**Version:** 1.0.0 (draft)  
+**Status:** Draft v2 (revisi per koreksi Samuel 9 Des 17:26 WIB)  
+**Target Start:** Setelah approval Samuel  
+**Duration:** 6-8 minggu  
+**Owner:** Samuel (approval & review), QA Platform Team (eksekusi)  
+**Version:** 2.0.0 (draft — revisi dari v1.0.0 "Adopsi & Enforcement")  
 
 ---
 
 ## 1. Latar Belakang
 
 Fase 1 telah selesai dengan status **PHASE 1 CLEAR**:
-- ✅ 11 skill terdaftar (10 DONE, 1 PARTIAL: qa-web-automation-peruri)
-- ✅ Tag v1.0.0@7272423, consumer pin 501/281 executed
-- ✅ Repo cleanup PR #15 merged ke main (commit 36d0a04)
-- ✅ Dokumentasi terpusat (docs/README.md, docs/VERSIONING.md)
-- ✅ Confluence parent/child 1:1 dengan SKILL.md
-- ✅ Jira TEST-7409 Done
+- 11 skill terdaftar (10 DONE, 1 PARTIAL: qa-web-automation-peruri)
+- Tag v1.0.0@7272423, consumer pin 501/281 executed
+- Repo cleanup PR #15 merged ke main (commit 36d0a04)
+- Dokumentasi terpusat (docs/README.md, docs/VERSIONING.md)
+- Confluence parent/child 1:1 dengan SKILL.md
+- Jira TEST-7409 Done
 
-**Blocker yang tersisa dari Fase 1:**
-- qa-web-automation-peruri PARTIAL (butuh akses repo internal + package + test data + staging)
-- SAST tool belum terinstall (QA-SEC-001..005 enforcement)
-- 5 stale MR belum di-re-review setelah pin naik ke v1.0.0
-- API_Master sheet belum diputuskan (Google Sheets vs publish generator)
-
-**Fase 2 fokus pada adopsi nyata dan enforcement**, bukan menambah skill baru.
+**Koreksi Samuel (9 Des 17:26 WIB):** Tema Fase 2 BUKAN adopsi/enforcement. Fase 2 fokus ke **REVIEW, TEST, VALIDASI, dan FIXING dari feedback**. Item lama (Peruri PARTIAL, SAST, QATM API_Master, stale MR, metrik AI review) masuk sebagai area review/test/validasi — temuan difix bila terbukti, bukan tema utama adopsi.
 
 ---
 
 ## 2. Objective
 
-1. **Pilot pemakaian nyata** — minimal 2 tim QA menggunakan skill dalam workflow harian, dengan metrik A/B AI review (before/after pin v1.0.0)
-2. **Tutup Peruri PARTIAL** — qa-web-automation-peruri live run di repo INADigital dengan akses penuh (repo + package + test data + staging)
-3. **SAST pilot** — install SAST tool di 1 repo consumer, integrasikan qa-application-review ke CI, perbaiki false positive/negative
-4. **QATM operasional** — keputusan final API_Master (Google Sheets vs publish generator), uji publish generator jika dipilih
-5. **Mekanisme re-review** — prosedur otomatis/manual untuk re-review stale MR saat pin naik
+1. **Review menyeluruh** — 11 skill, rules, prompts, templates, docs, dan Confluence 1:1
+2. **Test/validasi nyata** — per skill dan per rule: positive/negative, dummy/real evidence, false positive/negative, konsistensi output dan dokumentasi
+3. **Kumpulkan feedback/temuan** — triase severity/prioritas
+4. **Fixing** — di skill/rules/docs lewat branch + PR
+5. **Retest** — sesudah fixing, update evidence, Confluence, Jira, changelog/versioning
 
 ---
 
-## 3. Scope Prioritas
+## 3. Scope — 4 Fase Kerja
 
-### 3.1 Pilot Pemakaian Nyata + Metrik A/B AI Review
+### 3.1 Fase 2A: Review Menyeluruh
 
-**Tujuan:** Validasi bahwa skill v1.0.0 benar-benar meningkatkan kualitas MR review.
+**Tujuan:** Audit lengkap semua artefak repo.
 
-**Kegiatan:**
-- Pilih 2 tim QA (1 web, 1 API) untuk pilot 4 minggu
-- Kumpulkan baseline: MR review sebelum pin v1.0.0 (jumlah BLOCKER/WARNING/SUGGESTION, false positive rate)
-- Kumpulkan data pilot: MR review setelah pin v1.0.0
-- Hitung metrik A/B:
-  - Reduction rate BLOCKER/WARNING
-  - False positive rate (before vs after)
-  - Time-to-merge (before vs after)
-  - Developer satisfaction survey (opsional)
+**Cakupan review:**
 
-**Owner:** Samuel (koordinasi tim), QA Platform Team (kumpulkan data)  
-**Durasi:** 4 minggu pilot + 1 minggu analisis  
-**Dependensi:** Tim QA bersedia pilot, akses MR history
+| Area | Item yang Direview | Kriteria |
+|------|-------------------|----------|
+| Skills (11) | Tiap SKILL.md | Input/output jelas, workflow bisa diikuti agent, rule diterapkan, batasan tidak dilanggar, contoh konsisten |
+| Rules (47) | Tiap rule file | Severity tepat, contoh valid, tidak ada kontradiksi antar rule, public-safe |
+| Prompts | code-generation/ + mr-review/ | Konsisten dengan rules, tidak ada instruksi bertentangan |
+| Templates | docs/templates/ | Field docs lengkap, sinkron dengan template eksternal |
+| Docs | docs/README.md, VERSIONING.md, LINKS.md, dll | Link valid, tidak ada informasi stale |
+| Confluence (12 halaman) | Parent + 11 child | 1:1 dengan SKILL.md, versi terkini |
+| plugin.json | 11 skill terdaftar | Path valid, versi sesuai, JSON valid |
+| Scripts | validate-repo.sh, check-links.sh, review.py | Berfungsi, output benar |
+| Examples | specs, plans, reports | Bisa dijalankan/dipakai, konsisten dengan skill |
 
-**Risiko:**
-- Tim QA tidak punya waktu untuk pilot → mitigasi: pilih tim yang sudah familiar dengan skill
-- Data MR history tidak lengkap → mitigasi: gunakan data 3 bulan terakhir saja
+**Output:** Daftar temuan per area, dikategorikan severity (BLOCKER/WARNING/SUGGESTION).
 
----
-
-### 3.2 Tutup Peruri PARTIAL
-
-**Tujuan:** qa-web-automation-peruri bisa live run di repo INADigital.
-
-**Kegiatan:**
-- Koordinasi dengan INADigital DevOps untuk akses:
-  - Repo: `inadigital-web-test-automation-playwright`
-  - Package: `@peruri-qa/web-test-core`
-  - Test data: API_Master sheet asli (atau mock data yang representatif)
-  - Staging: akses environment staging
-- Jalankan live test: `speed doctor` + `speed check` + `speed run`
-- Update SKILL.md dengan hasil live run (evidence: screenshot, log, pass/fail)
-- Update Confluence child page 1315143769
-
-**Owner:** Samuel (koordinasi INADigital), QA Platform Team (eksekusi live run)  
-**Durasi:** 2 minggu  
-**Dependensi:** INADigital DevOps memberikan akses
-
-**Risiko:**
-- INADigital DevOps lambat memberikan akses → mitigasi: eskalasi ke Samuel setelah 1 minggu
-- Test data tidak representatif → mitigasi: gunakan mock data yang disetujui Samuel
+**Owner:** QA Platform Team  
+**Durasi:** 2 minggu
 
 ---
 
-### 3.3 SAST Pilot + Integrasi CI
+### 3.2 Fase 2B: Test & Validasi Nyata
 
-**Tujuan:** Enforce QA-SEC-001..005 via SAST tool, integrasikan qa-application-review ke CI.
+**Tujuan:** Validasi tiap skill dan rule dengan test positif/negatif.
 
-**Kegiatan:**
-- Pilih 1 repo consumer (rekomendasi: repo web yang sudah ada MR history)
-- Install SAST tool (SonarQube/Snyk/OWASP ZAP — keputusan Samuel)
-- Konfigurasi SAST untuk scan QA-SEC-001..005 rules
-- Integrasi qa-application-review ke CI pipeline (sebagai gate: BLOCKER = fail CI)
-- Jalankan SAST di repo pilot, kumpulkan hasil:
-  - True positive rate
-  - False positive rate
-  - False negative rate (bandingkan dengan manual review)
-- Perbaiki false positive/negative berdasarkan hasil
-- Update qa-application-review SKILL.md dengan hasil pilot
-- Update Confluence child page 1316683881
+**Metodologi per skill:**
 
-**Owner:** Samuel (pilih SAST tool), QA Platform Team (integrasi CI), DevOps (install SAST)  
-**Durasi:** 3 minggu  
-**Dependensi:** SAST tool approved, DevOps support
+| Test Type | Deskripsi | Evidence |
+|-----------|-----------|----------|
+| Positive test | Agent mengikuti workflow skill, output sesuai spesifikasi | Screenshot/log output |
+| Negative test | Agent diberi input invalid, output error sesuai batasan | Screenshot/log error |
+| Konsistensi dokumentasi | Output agent cocok dengan apa yang didokumentasi di SKILL.md | Side-by-side comparison |
+| Rule detection | Untuk skill yang enforce rules: positive (violation detected) + negative (no false positive) | review.py output |
 
-**Risiko:**
-- SAST tool terlalu banyak false positive → mitigasi: tuning rule, whitelist false positive
-- CI pipeline lambat → mitigasi: jalankan SAST async, bukan blocking
-- DevOps tidak support → mitigasi: eskalasi ke Samuel
+**Test per skill:**
 
----
+| # | Skill | Test Focus |
+|---|-------|------------|
+| 1 | test-plan-doc | Generate Test Plan dari requirement sample, verifikasi 10-section compliance |
+| 2 | test-manager | GO/NO-GO decision dari metrik sample, verifikasi framework ISTQB |
+| 3 | test-reporting | Generate SIT Report + Execution Summary dari data QATM sample |
+| 4 | uat-doc | Generate UAT Report, verifikasi sourceQuote verbatim enforcement |
+| 5 | qa-web-automation | Jalankan test di demo app, verifikasi 3/3 PASS |
+| 6 | qa-web-automation-peruri | Review spec structure, tagging, ENV pattern (live run jika akses tersedia) |
+| 7 | ai-review-compliance | review.py self-check di file violation + file clean, verifikasi detection |
+| 8 | qa-skills-testing | Validasi skill bisa menjalankan loop MR test (dry-run) |
+| 9 | product-knowledge | Generate product knowledge doc, verifikasi visual wajib (Prinsip 6) |
+| 10 | qatm-content-generator | Generate TC_Master dari PRD sample, verifikasi kolom QATM |
+| 11 | qa-application-review | Static analysis di sample code, verifikasi 8 rules coverage |
 
-### 3.4 QATM Operasional
+**Test per rule (47 rules):**
 
-**Tujuan:** Keputusan final API_Master dan uji publish generator.
+| Category | Test Method |
+|----------|-------------|
+| CODE-QUAL-001..004 | Positive: violation spec → detected. Negative: clean code → no flag |
+| AUTO-CONT-001..002 | Positive: wrong tag/env → detected. Negative: correct → no flag |
+| QA-SEC-001..005 | Positive: violation pattern → detected. Negative: clean → no flag |
+| QA-FE-001..005 | Positive: violation → detected. Negative: compliant → no flag |
+| QA-PRD-001..004 | Positive: violation → detected. Negative: compliant → no flag |
+| QA-GEN-001..002 | Positive: violation → detected. Negative: compliant → no flag |
+| R1-R21 | Severity guidance validation via review.py |
+| COMMIT-001 | Commit message validation |
+| SCENARIO-GEN-001..002 | Scenario generation validation |
+| REVIEW-SCOPE | Diff-only review validation |
 
-**Kegiatan:**
-- Samuel memutuskan: API_Master tetap di Google Sheets atau publish ke generator?
-- Jika Google Sheets:
-  - Dokumentasikan prosedur update API_Master
-  - Train tim QA cara update
-- Jika publish generator:
-  - Develop generator (qatm-content-generator skill sudah ada)
-  - Uji publish: generate API_Master dari PRD sample
-  - Validasi output dengan Samuel
-  - Dokumentasikan prosedur publish
+**Output:** Test report per skill + per rule, dengan status PASS/FAIL/PARTIAL dan evidence.
 
-**Owner:** Samuel (keputusan), QA Platform Team (eksekusi)  
-**Durasi:** 1 minggu  
-**Dependensi:** Keputusan Samuel
-
-**Risiko:**
-- Samuel belum memutuskan → mitigasi: follow up di weekly sync
-- Generator belum siap → mitigasi: gunakan Google Sheets sebagai fallback
+**Owner:** QA Platform Team  
+**Durasi:** 2 minggu
 
 ---
 
-### 3.5 Mekanisme Re-Review Stale MR
+### 3.3 Fase 2C: Triase & Fixing
 
-**Tujuan:** Saat pin naik (v1.0.0 → v1.1.0 dst), MR yang sudah di-review dengan versi lama perlu di-re-review.
+**Tujuan:** Kumpulkan semua temuan, triase, lalu fix via branch + PR.
+
+**Triase temuan:**
+
+| Severity | Kriteria | Tindak Lanjut |
+|----------|----------|---------------|
+| BLOCKER | Skill tidak bisa dipakai, rule salah, dokumentasi menyesatkan | Fix segera, PR terpisah |
+| WARNING | Skill bisa dipakai tapi ada inkonsistensi, rule ambigu | Fix dalam batch PR |
+| SUGGESTION | Perbaikan minor, clarifikasi dokumentasi | Fix jika waktu memungkinkan |
+
+**Fixing workflow:**
+
+```
+Temuan → Triase severity → Buat branch fix → Fix di skill/rules/docs → 
+Review internal → PR → Samuel approval → Merge → Retest
+```
+
+**Item lama dari Fase 1 (masuk sebagai area review/test):**
+
+| Item | Review/Test Focus | Fix Jika |
+|------|-------------------|----------|
+| qa-web-automation-peruri PARTIAL | Test structure + tagging + ENV pattern | Akses INADigital tersedia → live run → fix evidence |
+| SAST (QA-SEC-001..005) | Test qa-application-review patterns | False positive/negative ditemukan → fix patterns |
+| QATM API_Master | Test qatm-content-generator output | Output tidak sesuai → fix generator |
+| 5 stale MR | Review apakah perlu re-review | Pin naik → re-review jika temuan valid |
+| Metrik AI review | Kumpulkan data before/after v1.0.0 | Metrik menunjukkan masalah → fix rules |
+
+**Owner:** QA Platform Team (fix), Samuel (approval PR)  
+**Durasi:** 2 minggu
+
+---
+
+### 3.4 Fase 2D: Retest & Update
+
+**Tujuan:** Validasi semua fix, update semua artefak.
 
 **Kegiatan:**
-- Definisikan prosedur:
-  - Otomatis: CI detect pin change, trigger re-review MR open
-  - Manual: QA Lead notify developer untuk re-open MR
-- Implementasi (jika otomatis):
-  - Script untuk detect MR open dengan pin lama
-  - Trigger AI review ulang dengan pin baru
-  - Notify developer via Slack/email
-- Dokumentasikan prosedur di docs/STALE-MR-REVIEW.md
-- Uji prosedur dengan 1 MR sample
 
-**Owner:** QA Platform Team (implementasi), Samuel (approval prosedur)  
-**Durasi:** 1 minggu  
-**Dependensi:** Tidak ada
+| Kegiatan | Deskripsi |
+|----------|-----------|
+| Retest | Ulangi test positif/negatif untuk semua item yang difix |
+| Update evidence | Update test/SKILL-TESTING-EVIDENCE-v1.1.0.md |
+| Update Confluence | Sync 1:1 SKILL.md → Confluence child pages |
+| Update Jira | TEST-7409 comment dengan hasil Fase 2 |
+| Update changelog | CHANGELOG.md (root) + rules/CHANGELOG.md |
+| Update versioning | plugin.json version bump, per-skill version |
 
-**Risiko:**
-- Prosedur terlalu kompleks → mitigasi: mulai dengan manual, automate nanti
-- Developer resist re-review → mitigasi: komunikasikan benefit (catch issue lebih awal)
+**Owner:** QA Platform Team  
+**Durasi:** 1 minggu
 
 ---
 
@@ -176,53 +174,49 @@ Fase 1 telah selesai dengan status **PHASE 1 CLEAR**:
 
 ## 5. Milestone & Urutan Kerja
 
-| # | Milestone | Owner | Durasi | Start | End | Dependensi |
-|---|-----------|-------|--------|-------|-----|------------|
-| 1 | PR #15 merged ke main | Samuel | - | - | Week 0 | - |
-| 2 | Pilot kickoff (2 tim QA selected) | Samuel | 1 minggu | Week 1 | Week 1 | Milestone 1 |
-| 3 | Baseline data collected (MR before v1.0.0) | QA Platform | 1 minggu | Week 1 | Week 2 | Milestone 2 |
-| 4 | Peruri PARTIAL closed (live run success) | Samuel + QA Platform | 2 minggu | Week 1 | Week 3 | INADigital access |
-| 5 | SAST tool installed di 1 repo | DevOps + Samuel | 1 minggu | Week 2 | Week 3 | SAST approved |
-| 6 | qa-application-review integrated ke CI | QA Platform | 1 minggu | Week 3 | Week 4 | Milestone 5 |
-| 7 | SAST pilot completed (true/false positive analyzed) | QA Platform | 1 minggu | Week 4 | Week 5 | Milestone 6 |
-| 8 | API_Master decision made | Samuel | 1 minggu | Week 3 | Week 4 | - |
-| 9 | QATM generator tested (if chosen) | QA Platform | 1 minggu | Week 4 | Week 5 | Milestone 8 |
-| 10 | Re-review mechanism implemented | QA Platform | 1 minggu | Week 5 | Week 6 | - |
-| 11 | Pilot data collected (MR after v1.0.0) | QA Platform | 2 minggu | Week 3 | Week 5 | Milestone 3 |
-| 12 | A/B analysis completed | QA Platform | 1 minggu | Week 5 | Week 6 | Milestone 11 |
-| 13 | Fase 2 report published | QA Platform | 1 minggu | Week 6 | Week 7 | All milestones |
-| 14 | Samuel approval Fase 2 complete | Samuel | 1 minggu | Week 7 | Week 8 | Milestone 13 |
+| # | Milestone | Owner | Durasi | Start | End |
+|---|-----------|-------|--------|-------|-----|
+| 1 | Approval dokumen ini | Samuel | - | Week 0 | Week 0 |
+| 2 | Review 11 skill (2A) | QA Platform | 2 minggu | Week 1 | Week 2 |
+| 3 | Review rules + prompts + templates + docs (2A) | QA Platform | 1 minggu | Week 1 | Week 2 |
+| 4 | Review Confluence 1:1 (2A) | QA Platform | 1 minggu | Week 2 | Week 3 |
+| 5 | Test 11 skill positif/negatif (2B) | QA Platform | 2 minggu | Week 3 | Week 5 |
+| 6 | Test 47 rules positif/negatif (2B) | QA Platform | 1 minggu | Week 4 | Week 5 |
+| 7 | Triase temuan (2C) | QA Platform | 1 minggu | Week 5 | Week 6 |
+| 8 | Fix BLOCKER temuan (2C) | QA Platform | 1 minggu | Week 6 | Week 7 |
+| 9 | Fix WARNING temuan (2C) | QA Platform | 1 minggu | Week 7 | Week 8 |
+| 10 | Retest semua fix (2D) | QA Platform | 1 minggu | Week 8 | Week 9 |
+| 11 | Update evidence + Confluence + Jira + changelog (2D) | QA Platform | 1 minggu | Week 9 | Week 10 |
+| 12 | Samuel approval Fase 2 complete | Samuel | 1 minggu | Week 10 | Week 11 |
 
-**Total duration:** 8 minggu (jika semua milestone on-track)
+**Total duration:** ~8-10 minggu (bisa overlap antar fase)
 
 ---
 
-## 6. Metrik Sukses & DoD Fase 2
-
-### 6.1 Metrik Sukses
-
-| Metrik | Target | Cara Ukur |
-|--------|--------|-----------|
-| **Pilot adoption** | ≥2 tim QA menggunakan skill dalam workflow harian | Survey tim QA + log MR |
-| **BLOCKER/WARNING reduction** | ≥30% reduction setelah pin v1.0.0 | A/B analysis MR review |
-| **False positive rate** | <10% setelah tuning | SAST pilot result |
-| **Peruri PARTIAL → DONE** | qa-web-automation-peruri live run success | Evidence: screenshot + log |
-| **SAST integration** | 1 repo consumer dengan SAST + CI gate | CI pipeline config |
-| **QATM operational** | API_Master decision made + tested | Decision doc + test result |
-| **Re-review mechanism** | Prosedur documented + tested 1 MR | docs/STALE-MR-REVIEW.md + test log |
-
-### 6.2 Definition of Done (DoD) Fase 2
+## 6. Definition of Done (DoD) Fase 2
 
 Fase 2 dianggap **DONE** jika:
 
-- [ ] Minimal 2 tim QA menggunakan skill dalam workflow harian (bukti: log MR + survey)
-- [ ] qa-web-automation-peruri live run success di repo INADigital (bukti: screenshot + log)
-- [ ] SAST tool installed di 1 repo consumer, qa-application-review integrated ke CI (bukti: CI config + scan result)
-- [ ] API_Master decision made (Google Sheets atau publish generator) + tested (bukti: decision doc + test result)
-- [ ] Re-review mechanism documented + tested 1 MR (bukti: docs/STALE-MR-REVIEW.md + test log)
-- [ ] A/B analysis completed dengan metrik: BLOCKER/WARNING reduction ≥30%, false positive <10% (bukti: analysis report)
-- [ ] Fase 2 report published di Confluence (bukti: Confluence page)
-- [ ] Samuel approval Fase 2 complete (bukti: Jira comment atau email approval)
+- [ ] **Review selesai:** 11 skill + 47 rules + prompts + templates + docs + Confluence direview
+- [ ] **Test selesai:** Tiap skill dan tiap rule di-test positif/negatif dengan evidence
+- [ ] **Temuan terdokumentasi:** Semua temuan tercatat dengan severity, area, deskripsi
+- [ ] **Fix selesai:** Semua temuan valid (BLOCKER + WARNING) sudah difix via branch + PR
+- [ ] **Retest selesai:** Semua fix diretest, test report updated
+- [ ] **Evidence updated:** test/SKILL-TESTING-EVIDENCE-v1.1.0.md lengkap
+- [ ] **Confluence synced:** 12 halaman (parent + 11 child) 1:1 dengan SKILL.md terbaru
+- [ ] **Jira updated:** TEST-7409 comment dengan hasil Fase 2
+- [ ] **Changelog updated:** CHANGELOG.md + rules/CHANGELOG.md
+- [ ] **Tidak ada temuan valid yang hanya dicatat tanpa tindak lanjut** — semua BLOCKED eksplisit dengan owner + alasan
+
+### 6.1 Temuan BLOCKED
+
+Jika temuan tidak bisa difix karena blocker eksternal:
+
+| Temuan | Blocker | Owner | Alasan |
+|--------|---------|-------|--------|
+| (diisi saat triase) | (diisi saat triase) | (diisi saat triase) | (diisi saat triase) |
+
+**Prinsip:** Tidak ada temuan valid yang hanya dicatat tanpa tindak lanjut. Jika BLOCKED, harus eksplisit owner + alasan + rencana mitigasi.
 
 ---
 
@@ -232,45 +226,46 @@ Mengikuti [docs/VERSIONING.md](./VERSIONING.md):
 
 ### 7.1 Rilis Berikutnya
 
-**Target:** v1.1.0 (MINOR bump)
+**Target:** v1.1.0 (MINOR bump) — atau PATCH v1.0.x jika hanya doc fix
 
 **Trigger:** Fase 2 selesai (semua DoD terpenuhi)
 
 **Konten rilis:**
-- qa-web-automation-peruri v1.1.0 (PARTIAL → DONE)
-- qa-application-review v1.1.0 (SAST integration)
-- qatm-content-generator v1.1.0 (jika API_Master publish generator chosen)
-- docs/STALE-MR-REVIEW.md (new document)
-- Fase 2 report (Confluence + repo)
+- Fix dari temuan Fase 2 (skill/rules/docs)
+- Updated test evidence
+- Updated Confluence
+- Updated changelog
 
 **Checklist release:**
-- [ ] All 11 skills listed in plugin.json (update version)
-- [ ] plugin.json top-level version = v1.1.0
-- [ ] CHANGELOG.md updated dengan v1.1.0 section
+- [ ] All 11 skills listed in plugin.json (update version jika berubah)
+- [ ] plugin.json top-level version = v1.1.0 (atau v1.0.x)
+- [ ] CHANGELOG.md updated
 - [ ] scripts/validate-repo.sh passes
 - [ ] scripts/check-links.sh passes
 - [ ] CI workflow passes
-- [ ] Consumer 501/281 pins updated (jika breaking change)
-- [ ] Confluence parent page updated dengan v1.1.0
-- [ ] Git tag created: `git tag -a v1.1.0 -m "v1.1.0" && git push origin v1.1.0`
+- [ ] Confluence synced
 - [ ] Samuel approval
 
 **Catatan:**
 - Tidak akan ada tag/pin tanpa approval Samuel
 - MAJOR bump (v2.0.0) hanya jika ada breaking change di consumer-facing paths
-- PATCH bump (v1.0.1) hanya untuk doc fix/typo
+- PATCH bump (v1.0.x) hanya untuk doc fix/typo tanpa perubahan skill behavior
 
 ---
 
-## 8. Dependensi & Blocker Eksternal
+## 8. Deliverables
 
-| Blocker | Owner | Impact | Mitigasi |
-|---------|-------|--------|----------|
-| INADigital DevOps access (repo + package + test data + staging) | Samuel | Peruri PARTIAL tidak bisa closed | Eskalasi ke Samuel setelah 1 minggu |
-| SAST tool approval | Samuel | SAST pilot tidak bisa dimulai | Pilih 1 tool dari 3 opsi (SonarQube/Snyk/OWASP ZAP) |
-| Tim QA willingness untuk pilot | Samuel | Pilot adoption gagal | Pilih tim yang sudah familiar |
-| API_Master decision | Samuel | QATM operational tertunda | Follow up di weekly sync |
-| DevOps support untuk CI integration | DevOps | qa-application-review tidak bisa integrated ke CI | Eskalasi ke Samuel |
+| Deliverable | Format | Lokasi |
+|-------------|--------|--------|
+| Review report | Markdown | docs/reports/FASE2-REVIEW-REPORT.md |
+| Test report per skill | Markdown | test/FASE2-TEST-REPORT-SKILLS.md |
+| Test report per rule | Markdown | test/FASE2-TEST-REPORT-RULES.md |
+| Temuan list | Markdown | docs/reports/FASE2-FINDINGS.md |
+| Fix PRs | GitHub PRs | Branch per fix batch |
+| Updated evidence | Markdown | test/SKILL-TESTING-EVIDENCE-v1.1.0.md |
+| Confluence sync | Confluence pages | 12 halaman updated |
+| Jira update | Jira comment | TEST-7409 |
+| Changelog | Markdown | CHANGELOG.md + rules/CHANGELOG.md |
 
 ---
 
@@ -278,12 +273,11 @@ Mengikuti [docs/VERSIONING.md](./VERSIONING.md):
 
 | Risiko | Probabilitas | Impact | Mitigasi |
 |--------|--------------|--------|----------|
-| INADigital DevOps lambat memberikan akses | Medium | High | Eskalasi ke Samuel setelah 1 minggu |
-| SAST tool terlalu banyak false positive | Medium | Medium | Tuning rule, whitelist false positive |
-| Tim QA tidak punya waktu untuk pilot | Low | High | Pilih tim yang sudah familiar |
-| API_Master decision tertunda | Medium | Low | Gunakan Google Sheets sebagai fallback |
-| CI pipeline lambat setelah SAST integration | Low | Medium | Jalankan SAST async, bukan blocking |
-| Developer resist re-review | Low | Low | Komunikasikan benefit |
+| Temuan BLOCKER banyak | Medium | High | Prioritaskan fix BLOCKER, WARNING ditunda |
+| Akses INADigital untuk Peruri PARTIAL | Medium | Medium | Test structure saja jika akses tidak tersedia, BLOCKED eksplisit |
+| SAST tool tidak tersedia | Medium | Medium | Test qa-application-review patterns saja, BLOCKED eksplisit |
+| Samuel lambat review PR | Low | Medium | Follow up weekly, batch PR untuk efisiensi |
+| Confluence sync gagal | Low | Low | Manual sync sebagai fallback |
 
 ---
 
@@ -291,27 +285,24 @@ Mengikuti [docs/VERSIONING.md](./VERSIONING.md):
 
 Fase 2 dianggap **sukses** jika:
 
-1. **Adopsi nyata:** Minimal 2 tim QA menggunakan skill dalam workflow harian
-2. **Enforcement:** SAST tool + qa-application-review integrated ke CI di 1 repo
-3. **Peruri PARTIAL closed:** qa-web-automation-peruri live run success
-4. **QATM operational:** API_Master decision made + tested
-5. **Metrik terukur:** BLOCKER/WARNING reduction ≥30%, false positive <10%
-
-Jika semua success criteria terpenuhi, Fase 2 dianggap **DONE** dan siap untuk rilis v1.1.0.
+1. **Review lengkap:** 11 skill + 47 rules + semua artefak direview
+2. **Test komprehensif:** Tiap skill dan rule di-test positif/negatif
+3. **Fix terbukti:** Semua temuan valid difix dan diretest PASS
+4. **Evidence lengkap:** Test report + evidence updated
+5. **Tidak ada temuan menggantung:** Semua BLOCKED eksplisit dengan owner + alasan
 
 ---
 
 ## 11. Next Steps
 
-1. Samuel review dokumen ini
-2. Samuel approval (atau revisi)
-3. PR #15 merged ke main
-4. Kickoff Fase 2 (Milestone 2)
-5. Weekly sync untuk track progress
+1. Samuel review dokumen ini (revisi v2.0.0)
+2. Samuel approval (atau revisi lagi)
+3. Kickoff Fase 2A: Review menyeluruh
+4. Weekly sync untuk track progress
 
 ---
 
 **Dibuat:** 9 Desember 2026  
+**Revisi:** 9 Desember 2026 17:30 WIB (v2.0.0 — koreksi Samuel: tema REVIEW/TEST/VALIDASI/FIXING, bukan adopsi/enforcement)  
 **Author:** QA Platform Team (T3 Code)  
-**Status:** Draft (menunggu approval Samuel)  
-**Next review:** Setelah PR #15 merged
+**Status:** Draft v2 (menunggu approval Samuel)
