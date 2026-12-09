@@ -14,7 +14,7 @@
 | 1 | 11 skill terdaftar parent+child | ✅ | Confluence parent v:15, 11 child pages |
 | 2 | Test evidence tiap skill | ✅ | test/SKILL-TESTING-EVIDENCE-v1.0.0.md |
 | 3 | Report tanpa PENDING | ✅ | 0 PENDING, 22 EVIDENCE READY |
-| 4 | Aggregator sinkron main terbaru | ✅ | _AGGREGATOR.md @ v1.0.0 (7272423) |
+| 4 | Aggregator sinkron main terbaru | ✅ | docs/reports/_AGGREGATOR.md @ v1.0.0 (7272423) |
 | 5 | Jira TEST-7409 terverifikasi | ✅ | 11 skills, commentId 32565 |
 | 6 | PR terbuka nol | ✅ | 0 open PRs |
 | 7 | Verdict DONE/PARTIAL jujur | ✅ | 10 DONE, 1 PARTIAL |

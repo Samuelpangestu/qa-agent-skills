@@ -4,7 +4,7 @@
 **Date:** 2026-12-08  
 **Status:** Proposal for approval  
 **Priority:** HIGH (QA-SEC-001..005 enforcement)  
-**Related:** ANALISIS-7-RULE-FAIL.md, test/WORKAROUND-ANALYSIS.md
+**Related:** docs/reports/archive/ANALISIS-7-RULE-FAIL.md, test/WORKAROUND-ANALYSIS.md
 
 ---
 
@@ -492,7 +492,7 @@ sonarqube-check:
 
 ## 9. References
 
-- `ANALISIS-7-RULE-FAIL.md` — Root cause analysis
+- `docs/reports/archive/ANALISIS-7-RULE-FAIL.md` — Root cause analysis
 - `test/WORKAROUND-ANALYSIS.md` — Workaround methodology
 - `docs/SAST-IMPLEMENTATION.md` — This document
 - SonarQube documentation: https://docs.sonarqube.org/
