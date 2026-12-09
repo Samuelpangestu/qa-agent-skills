@@ -2,9 +2,9 @@
 
 **Version:** 1.0.0 (rekomendasi, menunggu approval)
 **Date:** 2026-12-09 02:20 WIB
-**Commit:** 85f8515 (main)
+**Commit:** 2efa052 (main)
 **PR Open:** 0
-**Confluence Parent:** 1315242094 v:12
+**Confluence Parent:** 1315242094 v:13
 **Jira:** TEST-7409
 
 ---
@@ -75,6 +75,7 @@
 | Blocker | Status | Owner |
 |---------|--------|-------|
 | SAST tool installation | BLOCKED | Infra/DevOps/Security |
+| API_Master sheet asli | BLOCKED | Needs explicit confirmation from Samuel/Pingu |
 | 5 stale developer MRs re-review | BLOCKED | AI reviewer bot trigger |
 | 501!546 BLOCKER fix | BLOCKED | @radiansyah.amir |
 | qa-web-automation-peruri live run | BLOCKED | Needs INADigital repo + package + data + staging |
@@ -85,7 +86,7 @@
 
 | Page | ID | Version | Status |
 |------|-----|---------|--------|
-| Parent aggregator | 1315242094 | v:12 | Published |
+| Parent aggregator | 1315242094 | v:13 | Published |
 | test-plan-doc | 1315569668 | v:2 | Published |
 | test-manager | 1315242180 | v:3 | Published |
 | test-reporting | 1315242198 | v:2 | Published |
@@ -130,6 +131,6 @@
 **Confluence:** https://digitalperuri.atlassian.net/wiki/spaces/TEST/pages/1315242094
 **Jira:** https://digitalperuri.atlassian.net/browse/TEST-7409
 
-*Update: 9 Desember 2026 02:20 WIB*
-*Commit: 85f8515*
+*Update: 9 Desember 2026 02:25 WIB*
+*Commit: 2efa052*
 *Status: Evidence ready, menunggu verdict Pingu*
