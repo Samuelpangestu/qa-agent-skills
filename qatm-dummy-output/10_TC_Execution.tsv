@@ -1,0 +1,11 @@
+TC_ID	SubModul	Feature	Priority	Platform	Scenario	[AUTO] Test Level	[2026-12-10]	[2026-11]	[2026-12-12]	[AUTO] Latest Status
+1.1.001	1.1	Login Page	Critical	Web & Mobile	User Successfully Logs In with Valid Credentials		[Menunggu eksekusi]	[Menunggu eksekusi]	[Menunggu eksekusi]	
+1.1.002	1.1	Login Page	High	Web & Mobile	User Failed to Log In with Invalid Password		[Menunggu eksekusi]	[Menunggu eksekusi]	[Menunggu eksekusi]	
+1.1.003	1.1	Login Page	High	Web & Mobile	User Failed to Log In with Empty Password		[Menunggu eksekusi]	[Menunggu eksekusi]	[Menunggu eksekusi]	
+1.1.004	1.1	Login Page	Medium	Web & Mobile	User Failed to Log In with Invalid Email Format		[Menunggu eksekusi]	[Menunggu eksekusi]	[Menunggu eksekusi]	
+1.1.005	1.1	Login Page	Critical	Web & Mobile	Guest Failed to Access Dashboard Without Login		[Menunggu eksekusi]	[Menunggu eksekusi]	[Menunggu eksekusi]	
+1.1.006	1.1	Login Page	Medium	Web & Mobile	User Failed to Log In After 5 Failed Attempts		[Menunggu eksekusi]	[Menunggu eksekusi]	[Menunggu eksekusi]	
+1.1.007	1.1	Dashboard	Critical	Web & Mobile	User Successfully Logs Out		[Menunggu eksekusi]	[Menunggu eksekusi]	[Menunggu eksekusi]	
+1.1.008	1.1	Forgot Password	High	Web & Mobile	User Successfully Requests Password Reset		[Menunggu eksekusi]	[Menunggu eksekusi]	[Menunggu eksekusi]	
+1.1.009	1.1	Forgot Password	High	Web & Mobile	User Failed to Request Password Reset with Unregistered Email		[Menunggu eksekusi]	[Menunggu eksekusi]	[Menunggu eksekusi]	
+1.1.010	1.1	Login Page	Medium	Web & Mobile	User Successfully Logs In with Maximum Password Length		[Menunggu eksekusi]	[Menunggu eksekusi]	[Menunggu eksekusi]	
