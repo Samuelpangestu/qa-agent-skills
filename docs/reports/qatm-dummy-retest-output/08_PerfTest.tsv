@@ -1,0 +1,3 @@
+Scenario	Threshold	RPS	Error Rate	P50	P90	P95	P99	VU	CPU	Memory	Status
+Login API - Normal Load	P95 < 500ms	100	0.50	120	280	450	680	50	45.20	62.30	PASS
+Login API - Peak Load	P99 < 1000ms	500	2.10	250	650	920	1250	200	82.50	88.70	⚠️ PARTIAL: P99 threshold tidak bisa divalidasi

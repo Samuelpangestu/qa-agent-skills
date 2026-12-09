@@ -1,0 +1,2 @@
+Report ID	Test Type	Tester	Environment	Status	Start Date	End Date	Findings	Passed	Failed	Blocked	Total TC	Coverage	Notes	Report URL
+EXT-001	Functional	External QA Team	Staging / UAT	Completed	2026-12-01	2026-12-05	2	45	3	2	50	90%	Minor UI issues found	https://drive.google.com/file/d/ext-report-001

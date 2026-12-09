@@ -1,7 +1,7 @@
 ---
 name: qatm-content-generator
-description: Generate content untuk semua 12 tab QATM (QA Test Management) — Summary, External Test Report, Appendix, TC_Master, TC_Execution, BugReport, VAPT - Helper, VAPT - Detail Finding, VAPT - Evidence, API_Execution, API_Master, PerfTest. Output mencakup skenario test case (TC_Master + API_Master) dengan coverage Positive/Negative/Edge, priority mapping, scenario naming standard, Steps/Gherkin, Expected Result terukur, requirement traceability, bug report, VAPT findings, performance test results, dan validasi akhir.
-version: 1.3.2
+description: Generate content untuk semua 12 tab QATM (QA Test Management) — Summary, External Test Report, Appendix, TC_Master, TC_Execution, BugReport, VAPT Helper, VAPT Detail Finding, VAPT Evidence, API_Execution, API_Master, PerfTest. Output mencakup skenario test case (TC_Master + API_Master) dengan coverage Positive/Negative/Edge, priority mapping, scenario naming standard, Steps/Gherkin, Expected Result terukur, requirement traceability, bug report, VAPT findings, performance test results, dan validasi akhir.
+version: 1.3.3
 last_updated: 2026-12-09
 ---
 
@@ -284,13 +284,15 @@ Disajikan dalam **tabel markdown** dengan header eksplisit. **⚠️ API_Master 
 | No | SubModul | TC_ID | Feature | Method | Endpoint URL | Priority | Auth | Test Type | Automated | Version | Role (RBAC) | Scenario | Expected Result | [AUTO] Test Level | Requirement ID | Requirement Desc |
 ```
 
-#### C. BugReport — Kolom A-V
+#### C. BugReport — Kolom A-U (21 kolom)
 
 Disajikan dalam **tabel markdown** untuk defect tracking:
 
 ```
-| Bug ID | Type | Priority | Status | Feature | SubModul | Title / Summary | Description | Environment | Steps to Reproduce | Expected Result | Actual Result | Related TC_ID | Reported By | Assigned To | Date Found | Date Fixed | Sprint | Jira / Link | Notes | Screenshot / Evidence | (Screenshot URL) |
+| Bug ID | Type | Priority | Status | Feature | SubModul | Title / Summary | Description | Environment | Steps to Reproduce | Expected Result | Actual Result | Related TC_ID | Reported By | Assigned To | Date Found | Date Fixed | Sprint | Jira / Link | Notes | Screenshot / Evidence |
 ```
+
+**PENTING:** BugReport hanya 21 kolom (A-U), BUKAN 22-23 kolom. Kolom `(Screenshot URL)` TIDAK ada di sheet.
 
 **Sumber:** Hanya dari defect input nyata. **JANGAN fabrikasi bug.**
 
@@ -312,15 +314,17 @@ Disajikan dalam **tabel markdown** untuk VAPT evidence & PoC. Struktur lengkap 2
 | No | App | Scp | Finding Name | Proof of Concept (PoC) Description | PoC Evidence 1 | PoC Evidence 2 | PoC Evidence 3 | PoC Evidence 4 | PoC Evidence 5 | PoC Evidence 6 | PoC Evidence 7 | PoC Evidence 8 | PoC Evidence 9 | PoC Evidence 10 | Re-VAPT Description | Re-VAPT Evidence 1 | Re-VAPT Evidence 2 | Re-VAPT Evidence 3 | Re-VAPT Evidence 4 | Re-VAPT Evidence 5 | Re-VAPT Evidence 6 | Re-VAPT Evidence 7 | Re-VAPT Evidence 8 | Re-VAPT Evidence 9 | Re-VAPT Evidence 10 |
 ```
 
+**PENTING:** VAPT Evidence harus tepat 26 kolom (A-Z). Re-VAPT Description WAJIB di kolom P (kolom ke-16). Jika PoC Evidence kurang dari 10, sisanya kosongkan dengan tab kosong.
+
 **Struktur Kolom:**
 - **A (No):** Kode nomor temuan (contoh: vapt-bgn-ds-001)
 - **B (App):** Nama aplikasi/platform
 - **C (Scp):** Versi aplikasi/build number
 - **D (Finding Name):** Platform/scope fitur VAPT
 - **E (Proof of Concept Description):** Langkah sistematis reproduksi temuan, parameter, payload, alur eksploitasi
-- **F-O (PoC Evidence 1-10):** 10 kolom untuk screenshot/evidence PoC (URL gambar, video, atau link bukti)
+- **F-O (PoC Evidence 1-10):** 10 kolom untuk screenshot/evidence PoC (URL gambar, video, atau link bukti). Jika evidence < 10, kolom sisanya KOSONG (tab kosong).
 - **P (Re-VAPT Description):** Hasil analisis setelah perbaikan Developer - apakah celah sudah tertutup, muncul celah baru, atau accepted
-- **Q-Z (Re-VAPT Evidence 1-10):** 10 kolom untuk screenshot/evidence re-test (URL gambar, video, atau link bukti)
+- **Q-Z (Re-VAPT Evidence 1-10):** 10 kolom untuk screenshot/evidence re-test (URL gambar, video, atau link bukti). Jika evidence < 10, kolom sisanya KOSONG (tab kosong).
 
 **Sumber:** Hanya dari evidence input nyata. **JANGAN fabrikasi evidence.**
 
@@ -963,13 +967,16 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 
 | Field | Valid Values |
 |-------|--------------|
-| **Status** | `TODO`, `PASSED`, `FAILED`, `BLOCKED`, `IN PROGRESS` |
+| **Status** | `TODO`, `PASSED`, `FAILED`, `BLOCKED` |
+
+**Note:** Status kolom tanggal harus diisi dengan nilai valid di atas. Jangan pakai placeholder seperti `[Menunggu eksekusi]`. Untuk baris yang belum dieksekusi, gunakan `TODO` atau kosongkan.
 
 ### External Test Report
 
 | Field | Valid Values |
 |-------|--------------|
-| **Status** | `In Review`, `Approved`, `Rejected`, `Completed` |
+| **Status** | `Not Started`, `In Review`, `Approved`, `Rejected`, `Not Applicable` |
+| **Overall** | `+Ready for Closure` |
 | **Test Type** | `Functional`, `Performance`, `Security`, `Compatibility`, `Usability` |
 | **Environment** | `Dev`, `Staging / UAT`, `Production`, `All` |
 
@@ -988,32 +995,41 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 | **VU** | Integer > 0 | Virtual Users (target vs aktual harus dibandingkan) |
 | **CPU** | 0.00 - 100.00 | Percentage |
 | **Memory** | 0.00 - 100.00 | Percentage |
-| **Status** | `PASS`, `FAIL` | Auto-determine atau manual |
+| **Status** | `PASS`, `FAIL`, `INCONCLUSIVE` | Auto-determine atau manual |
+| **Decision** | `PENDING`, `APPROVED`, `REJECTED`, `FIXED IN RETEST`, `NOT YET` | Wajib diisi |
+| **Run ID** | Teks | Unique identifier untuk test run |
+| **Duration** | Format waktu | Contoh: `5m`, `1h 30m` |
+| **Total Requests** | Number > 0 | Total HTTP requests during test |
 
 **Status Determination:**
-- **PASS** jika: P95/P99 < Threshold, Error Rate ≤ 1%, CPU ≤ 80%, Memory ≤ 85%
+- **PASS** jika: P95/P99 < Threshold, Error Rate ≤ 1%, CPU ≤ 80%, Memory ≤ 85%, dan semua field completeness terpenuhi
 - **FAIL** jika: salah satu kondisi di atas tidak terpenuhi
+- **INCONCLUSIVE** jika: data aktual tidak lengkap (missing actual data)
 
 **⚠️ Completeness Validation:**
 
-Untuk menandai Status = **PASS** (bukan PARTIAL), wajib lengkapi:
+Untuk menandai Status = **PASS** (bukan INCONCLUSIVE), wajib lengkapi:
 - ✅ Threshold untuk P90, P95, P99 (jika ada data)
 - ✅ P50 sebagai baseline latency
 - ✅ VU target vs VU aktual (bandingkan)
 - ✅ Threshold success criteria (RPS, Error Rate, CPU, Memory)
 - ✅ Scenario description, prerequisites, monitoring evidence
-- ✅ Decision/Recommendation (GO/NO-GO)
+- ✅ Decision (PENDING/APPROVED/REJECTED/FIXED IN RETEST/NOT YET)
 - ✅ Report URL (valid URL, bukan placeholder)
+- ✅ Run ID (unique identifier)
+- ✅ Duration (test duration)
+- ✅ Total Requests (jumlah request)
 
-**Tandai PARTIAL jika:**
+**Tandai INCONCLUSIVE jika:**
+- Data aktual tidak lengkap (missing actual data)
 - P50 kosong (tidak ada baseline latency)
-- P99 tidak menentukan PASS/FAIL (threshold P99 tidak ada)
 - VU aktual tidak dibandingkan dengan target
 - Scenario/prerequisites/monitoring evidence kosong
 - Notes hanya placeholder
 - Report URL dummy/placeholder
+- Run ID/Duration/Total Requests kosong
 
-Agent harus validasi kelengkapan sebelum generate. Jika ada field kosong/placeholder, tandai output sebagai `⚠️ PARTIAL: PerfTest incompletely filled` dan list field yang missing.
+Agent harus validasi kelengkapan sebelum generate. Jika ada field kosong/placeholder, tandai output sebagai `⚠️ INCONCLUSIVE: Missing actual data` dan list field yang missing.
 
 **Anti-fabrikasi:** Skill hanya format hasil, bukan generate metrics. Metrics harus dari hasil test aktual (K6, JMeter, dll).
 
@@ -1025,13 +1041,13 @@ Agent harus validasi kelengkapan sebelum generate. Jika ada field kosong/placeho
 | **Status Re-VAPT (Pentester)** | `Open`, `Closed` |
 | **Security Tester** | `Peruri`, `BSSN`, `MII`, `Telkomsigma` |
 | **Risk** | `Critical`, `High`, `Medium`, `Low`, `Info` |
-| **Perban BSSN** | `Web`, `Mobile`, `N/A` |
-| **Environment** | `Dev`, `Staging / UAT`, `Production`, `All` |
-| **OWASP All Platform** | `A01:2025`, `A02:2025`, `A03:2025`, `A04:2025`, `A05:2025`, `A06:2025`, `A07:2025`, `A08:2025`, `A09:2025`, `A10:2025` |
-| **OWASP API** | `API1:2023`, `API2:2023`, `API3:2023`, `API4:2023`, `API5:2023`, `API6:2023`, `API7:2023`, `API8:2023`, `API9:2023`, `API10:2023` |
-| **OWASP Mobile** | `M1:2024`, `M2:2024`, `M3:2024`, `M4:2024`, `M5:2024`, `M6:2024`, `M7:2024`, `M8:2024`, `M9:2024`, `M10:2024` |
-| **OWASP LLM** | `LLM01:2025`, `LLM02:2025`, `LLM03:2025`, `LLM04:2025`, `LLM05:2025`, `LLM06:2025`, `LLM07:2025`, `LLM08:2025`, `LLM09:2025`, `LLM10:2025` |
-| **OWASP ISR** | `ISR1`, `ISR2`, `ISR3`, `ISR4`, `ISR5`, `ISR6`, `ISR7`, `ISR8`, `ISR9`, `ISR10` |
+| **Perban BSSN** | `Web - Validasi Input`, `Web - Autentikasi`, `Web - Penanganan Eror dan Pencatatan log`, `Mobile`, `N/A` |
+| **Environment** | `Local`, `Development`, `Staging`, `Production` |
+| **OWASP All Platform** | `A01:2025 - Broken Access Control`, `A02:2025 - Cryptographic Failures`, `A03:2025 - Injection`, `A04:2025 - Insecure Design`, `A05:2025 - Security Misconfiguration`, `A06:2025 - Vulnerable and Outdated Components`, `A07:2025 - Identification and Authentication Failures`, `A08:2025 - Software and Data Integrity Failures`, `A09:2025 - Security Logging and Monitoring Failures`, `A10:2025 - Server-Side Request Forgery` |
+| **OWASP API** | `API1:2023 - Broken Object Level Authorization`, `API2:2023 - Broken Authentication`, `API3:2023 - Broken Object Property Level Authorization`, `API4:2023 - Unrestricted Resource Consumption`, `API5:2023 - Broken Function Level Authorization`, `API6:2023 - Unrestricted Access to Sensitive Business Flows`, `API7:2023 - Server Side Request Forgery`, `API8:2023 - Security Misconfiguration`, `API9:2023 - Improper Inventory Management`, `API10:2023 - Unsafe Consumption of APIs` |
+| **OWASP Mobile** | `M1:2024 - Improper Credential Usage`, `M2:2024 - Inadequate Supply Chain Security`, `M3:2024 - Insecure Authentication/Authorization`, `M4:2024 - Insufficient Input/Output Validation`, `M5:2024 - Insecure Communication`, `M6:2024 - Inadequate Privacy Controls`, `M7:2024 - Insufficient Binary Protections`, `M8:2024 - Security Misconfiguration`, `M9:2024 - Insecure Data Storage`, `M10:2024 - Insufficient Cryptography` |
+| **OWASP LLM** | `LLM01:2025 - Prompt Injection`, `LLM02:2025 - Insecure Output Handling`, `LLM03:2025 - Training Data Poisoning`, `LLM04:2025 - Model Denial of Service`, `LLM05:2025 - Supply Chain Vulnerabilities`, `LLM06:2025 - Sensitive Information Disclosure`, `LLM07:2025 - Insecure Plugin Design`, `LLM08:2025 - Excessive Agency`, `LLM09:2025 - Overreliance`, `LLM10:2025 - Model Theft` |
+| **OWASP ISR** | `ISR1 - Input Validation`, `ISR2 - Authentication`, `ISR3 - Session Management`, `ISR4 - Access Control`, `ISR5 - Cryptographic Practices`, `ISR6 - Error Handling`, `ISR7 - Data Protection`, `ISR8 - Communication Security`, `ISR9 - System Configuration`, `ISR10 - Database Security` |
 
 ### Summary
 

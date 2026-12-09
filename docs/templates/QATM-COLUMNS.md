@@ -233,9 +233,9 @@ Log eksekusi test case API. Kolom di-sync otomatis dari API_Master.
 
 ---
 
-## Tab 6: BugReport — Defect Tracking (22 kolom: A-V)
+## Tab 6: BugReport — Defect Tracking (21 kolom: A-U)
 
-Pelacakan defect/bug. Setiap bug punya satu baris.
+Pelacakan defect/bug. Setiap bug punya satu baris. **PENTING: Hanya 21 kolom (A-U), BUKAN 22-23.**
 
 | # | Kolom (Header) | Apa Kolom Ini (dari Note Sheet) | Apa yang Diisi | Format / Aturan | Contoh Isi |
 |---|---------------|-------------------------------|----------------|-----------------|------------|
@@ -260,7 +260,6 @@ Pelacakan defect/bug. Setiap bug punya satu baris.
 | S | Jira / Link | Link ke Jira ticket atau documentation | Full URL clickable | URL | `https://digitalperuri.atlassian.net/browse/TEST-1234` |
 | T | Notes | JIRA KEY untuk auto-sync | Jira ticket key; jika diisi, bug auto-sync dari Jira | `SQA-2026`, `PROJ-123` | `SQA-2026` |
 | U | Screenshot / Evidence | LAST SYNCED timestamp | Timestamp terakhir sync dari Jira; auto-updated, read only | Timestamp | `2026-12-08 10:30:00` |
-| V | (tanpa header) | SCREENSHOT link | Link ke screenshot atau attachment; gunakan image hosting atau Google Drive link | URL | `https://drive.google.com/...` |
 
 ### Bug Status Lifecycle
 
@@ -295,7 +294,11 @@ Performance test results dengan 12 kolom. Setiap baris = 1 skenario test.
 | I | VU | Virtual Users (concurrent users) | Number (integer) | > 0 | `50`, `100`, `200` |
 | J | CPU | CPU utilization | Percentage (0-100) | 0.00 - 100.00 | `45.5`, `78.2` |
 | K | Memory | Memory utilization | Percentage (0-100) | 0.00 - 100.00 | `62.3`, `85.7` |
-| L | Status | Overall test result | Dropdown | `PASS`, `FAIL` | `PASS` |
+| L | Status | Overall test result | Dropdown | `PASS`, `FAIL`, `INCONCLUSIVE` | `PASS` |
+| M | Decision | Release decision | Dropdown | `PENDING`, `APPROVED`, `REJECTED`, `FIXED IN RETEST`, `NOT YET` | `PENDING` |
+| N | Run ID | Unique test run identifier | Teks bebas | Unique ID | `RUN-001`, `RUN-2026-12-09-001` |
+| O | Duration | Test duration | Format waktu | `5m`, `1h 30m`, `30s` | `5m` |
+| P | Total Requests | Total HTTP requests | Number | > 0 | `15000`, `50000` |
 
 ### Status Determination Logic
 
