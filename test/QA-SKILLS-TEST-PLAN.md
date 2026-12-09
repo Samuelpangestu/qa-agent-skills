@@ -1,13 +1,15 @@
 # QA Skills Testing Plan
 
-**Version:** 1.0
-**Date:** 2026-12-06
+**Version:** 1.1
+**Date:** 2026-12-09
 **Tester:** Pingu (QA Agent)
-**Baseline:** Newbie test output (TEST-REPORT.md + EXECUTION-REPORT.md)
+**Status:** Evidence ready, menunggu Pingu execute
+**Repo:** qa-agent-skills @ 6692ca2 (main)
+**Baseline:** test/SKILL-TESTING-EVIDENCE-v1.0.0.md
 
 ## Overview
 
-Testing plan untuk 7 skill di qa-agent-skills repository. Tujuan: memverifikasi setiap skill berfungsi sesuai spesifikasi dan menghasilkan output yang compliant.
+Testing plan untuk **11 skill** di qa-agent-skills repository. Tujuan: memverifikasi setiap skill berfungsi sesuai spesifikasi dan menghasilkan output yang compliant. Skill team (Claude) sudah menyediakan evidence/build. Pingu executes tests.
 
 ## Test Strategy
 
@@ -36,17 +38,17 @@ Testing plan untuk 7 skill di qa-agent-skills repository. Tujuan: memverifikasi 
 - **Input:** requirements-login.md (dari newbie test)
 - **Expected Output:** Test Plan dengan struktur lengkap (sections 1-7)
 - **Compliance:** Semua mandatory fields terisi, traceability requirement → test case
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 #### TC-TPD-002: Verify Template Fetch
 - **Input:** Template URL dari docs/LINKS.md
 - **Expected Output:** Template berhasil di-fetch, struktur sesuai
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 #### TC-TPD-003: Verify Minimum Viable Test Plan
 - **Input:** Small project (< 10 test cases)
 - **Expected Output:** Test Plan 1-2 halaman dengan mandatory fields saja
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 ### Acceptance Criteria
 - [ ] Test Plan memiliki sections: Tujuan, Scope, Entry/Exit Criteria, Test Cases, Risk, Timeline
@@ -64,12 +66,12 @@ Testing plan untuk 7 skill di qa-agent-skills repository. Tujuan: memverifikasi 
 - **Input:** requirements-login.md
 - **Expected Output:** UAT Report dengan acceptance criteria per journey
 - **Compliance:** sourceQuote verbatim dari requirement, tidak ada fabrikasi
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 #### TC-UAT-002: Verify Sign-off Section
 - **Input:** UAT Report dengan stakeholder
 - **Expected Output:** Sign-off section dengan placeholder `[Perlu dikonfirmasi]`
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 ### Acceptance Criteria
 - [ ] Acceptance criteria spesifik dan terukur
@@ -87,13 +89,13 @@ Testing plan untuk 7 skill di qa-agent-skills repository. Tujuan: memverifikasi 
 - **Input:** qatm-execution.md (dari newbie test)
 - **Expected Output:** Monitoring report dengan metrik terhitung benar
 - **Compliance:** Pass rate, coverage, defect by severity akurat
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 #### TC-TM-002: Generate GO/NO-GO Recommendation
 - **Input:** Monitoring report + exit criteria
 - **Expected Output:** Rekomendasi GO/NO-GO berbasis bukti
 - **Compliance:** Fakta terpisah dari rekomendasi, keputusan traceable
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 ### Acceptance Criteria
 - [ ] Metrik dihitung benar (pass rate, coverage, defect by severity)
@@ -111,13 +113,13 @@ Testing plan untuk 7 skill di qa-agent-skills repository. Tujuan: memverifikasi 
 - **Input:** qatm-execution.md
 - **Expected Output:** SIT Report dengan metrik dan progress
 - **Compliance:** Metrik traceable ke data eksekusi
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 #### TC-TR-002: Generate Test Execution Summary
 - **Input:** qatm-execution.md
 - **Expected Output:** Executive summary dengan rekomendasi GO/NO-GO
 - **Compliance:** Angka sesuai data, rekomendasi traceable
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 ### Acceptance Criteria
 - [ ] Metrik (coverage, pass rate, defect) traceable ke data eksekusi
@@ -135,18 +137,18 @@ Testing plan untuk 7 skill di qa-agent-skills repository. Tujuan: memverifikasi 
 - **Input:** requirements-login.md
 - **Expected Output:** login.spec.ts dengan locator stabil, web-first assertion
 - **Compliance:** R1-R21 (no hardcoded credentials, proper tags, test.step usage)
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 #### TC-QWA-002: Run Spec Against Demo App
 - **Input:** login.spec.ts + demo app (localhost:3000)
 - **Expected Output:** Semua test HIJAU (pass)
 - **Compliance:** Playwright best practices
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 #### TC-QWA-003: Verify Example Spec
 - **Input:** examples/qa-web-automation/login-success.spec.ts
 - **Expected Output:** Example compliant dengan skill guidelines
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 ### Acceptance Criteria
 - [ ] Spec menggunakan locator stabil (getByRole, getByLabel)
@@ -167,17 +169,17 @@ Testing plan untuk 7 skill di qa-agent-skills repository. Tujuan: memverifikasi 
 - **Input:** requirements-login.md
 - **Expected Output:** speed-login-success.spec.ts dengan pola Speed
 - **Compliance:** Path sesuai pola, tagging Speed, ENV pattern
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 #### TC-QWAP-002: Verify Example Spec
 - **Input:** examples/qa-web-automation-peruri/login-success.spec.ts
 - **Expected Output:** Example compliant dengan Speed lane guidelines
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 #### TC-QWAP-003: Dry-Run Spec (Mock)
 - **Input:** speed-login-success.spec.ts
 - **Expected Output:** Spec bisa di-parse oleh Playwright (meski tidak bisa run tanpa repo internal)
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 ### Acceptance Criteria
 - [ ] Path mengikuti pola: tests/speed/<project>/<module>/<submodule>/<feature>/<scenario>.spec.ts
@@ -201,37 +203,37 @@ Testing plan untuk 7 skill di qa-agent-skills repository. Tujuan: memverifikasi 
 - **Input:** spec-bad.spec.ts (dari newbie test)
 - **Expected Output:** BLOCKER 1, WARNING 4, SUGGESTION 0, exit code 1
 - **Compliance:** review.py mendeteksi hardcoded credentials, URLs, vacuous assertion, locator issues
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 #### TC-ARC-002: Run review.py Against Good Spec
 - **Input:** spec-good.spec.ts (dari newbie test)
 - **Expected Output:** No issues found, exit code 0
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 #### TC-ARC-003: Run review.py Against Feature File
 - **Input:** login-daily.feature (dari newbie test)
 - **Expected Output:** WARNING 1 (execution tag), exit code 0
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 #### TC-ARC-004: Verify Path Not Found Handling
 - **Input:** TIDAK-ADA.spec.ts (file tidak ada)
 - **Expected Output:** Error message "Path not found", exit code 1
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 #### TC-ARC-005: Verify --diff Flag
 - **Input:** diff file dengan path
 - **Expected Output:** review.py memeriksa file yang listed di diff
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 #### TC-ARC-006: Verify --self Flag
 - **Input:** Directory path
 - **Expected Output:** review.py memeriksa semua .ts/.js/.feature files di directory
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 #### TC-ARC-007: Verify SKILL.md Documentation
 - **Input:** SKILL.md
 - **Expected Output:** SKILL.md menyebutkan review.py, cara pakai, exit codes
-- **Status:** PENDING
+- **Status:** EVIDENCE READY — Pingu to execute
 
 ### Acceptance Criteria
 - [ ] review.py mendeteksi hardcoded credentials (BLOCKER)
