@@ -1,8 +1,8 @@
 ---
 name: qatm-content-generator
 description: Generate content untuk semua 12 tab QATM (QA Test Management) — Summary, External Test Report, Appendix, TC_Master, TC_Execution, BugReport, VAPT - Helper, VAPT - Detail Finding, VAPT - Evidence, API_Execution, API_Master, PerfTest. Output mencakup skenario test case (TC_Master + API_Master) dengan coverage Positive/Negative/Edge, priority mapping, scenario naming standard, Steps/Gherkin, Expected Result terukur, requirement traceability, bug report, VAPT findings, performance test results, dan validasi akhir.
-version: 1.0.0
-last_updated: 2026-12-08
+version: 1.1.0
+last_updated: 2026-12-09
 ---
 
 # QATM Content Generator
@@ -334,6 +334,12 @@ Disajikan dalam **tabel markdown** untuk performance test results:
 
 **Sumber:** Hanya dari hasil performance testing input. **JANGAN fabrikasi metrics.**
 
+**⚠️ Limitasi P99:** Template ini mencakup kolom P99, tetapi **tidak semua tools performance testing** menghasilkan P99. Bila data P99 tidak tersedia:
+- Tandai kolom P99 sebagai `[N/A - tool tidak menyediakan]`
+- **JANGAN** mengarang nilai P99 dari P95
+- Status PASS/FAIL harus berdasarkan threshold yang **benar-benar diukur** — bila threshold P99 ada tetapi data P99 tidak ada, tandai sebagai `⚠️ PARTIAL: P99 threshold tidak bisa divalidasi`
+- QA wajib validasi manual apakah Peak P99 melebihi threshold sebelum menandai Status = PASS
+
 #### G. External Test Report
 
 Disajikan dalam **tabel markdown** atau format yang sesuai dengan evidence eksternal yang diberikan.
@@ -351,6 +357,36 @@ Disajikan sebagai **ringkasan metrik** yang dihitung dari data tab lain:
 
 **⚠️ PENTING:** Summary metrics adalah **formula/data**, bukan fabrikasi. Hitung dari data yang sudah ada di tab lain.
 
+**Rules Summary Auto-Calculation:**
+- **Pass/Fail/Blocked count** = hitung langsung dari TC_Execution + API_Execution (kolom Latest Status)
+- **Open Blocker/Bug count** = hitung dari BugReport (Status = Open + Priority = Critical/High)
+- **JANGAN klaim manual** — bila tidak ada data execution, tulis `[Menunggu data eksekusi]`
+- **Cross-check wajib:** Total Passed + Failed + Blocked harus = total test case yang dieksekusi
+- Bila angka di Summary tidak match dengan data execution, **tolak dan minta koreksi**
+
+#### Cross-Tab Reference Validation
+
+**Sebelum generate output, wajib validasi konsistensi antar-tab:**
+
+1. **Bug ID references:** API_Execution dan TC_Execution hanya boleh merujuk Bug ID yang ada di BugReport
+   - Contoh: Bila BugReport hanya punya BUG-001, BUG-002 → execution tabs tidak boleh merujuk BUG-003
+   
+2. **TC_ID references:** TC_Execution dan API_Execution hanya boleh merujuk TC_ID yang ada di TC_Master dan API_Master
+   - Contoh: Bila TC_Master hanya punya 1.1.001 s/d 1.1.006 → execution tidak boleh merujuk 1.1.007
+   
+3. **VAPT Finding references:** VAPT - Helper hanya boleh menghitung finding yang ada di VAPT - Detail Finding
+   - Contoh: Bila Detail Finding hanya punya 3 finding → Helper tidak boleh klaim 5 finding
+   
+4. **Status consistency:** Status values harus konsisten antar-tab
+   - VAPT - Detail Finding dan VAPT - Evidence harus punya Status Re-VAPT yang sama untuk finding yang sama
+   - BugReport Status dan execution tabs Latest Status harus sinkron untuk bug yang sama
+
+**Validasi sebelum generate:**
+- Baca semua data dari tab sumber (TC_Master, API_Master, BugReport, VAPT - Detail Finding)
+- Build reference list: Bug IDs, TC IDs, VAPT Finding IDs
+- Saat generate execution/helper tabs, **tolak** bila ada referensi ke ID yang tidak ada di reference list
+- Laporkan mismatch: "BugReport hanya punya BUG-001, BUG-002 — tidak bisa generate referensi BUG-003 di API_Execution"
+
 #### I. TC_Execution & API_Execution
 
 **TIDAK digenerate** — execution status hanya dari hasil eksekusi nyata. Referensi format:
@@ -366,6 +402,13 @@ Status values: `TODO`, `PASSED`, `FAILED`, `BLOCKED`, `IN PROGRESS`
 #### J. VAPT - Helper
 
 Referensi format untuk VAPT helper data. **JANGAN fabrikasi counts/metrics.**
+
+**Status Re-VAPT yang valid untuk Helper:** `Open` atau `Closed`
+- `Open` = celah belum tertutup, masih aktif
+- `Closed` = celah sudah diperbaiki dan diverifikasi
+- ❌ **JANGAN** pakai `Pending`, `In Progress`, `TBD` — formula Helper hanya menghitung Open/Closed
+
+**Validasi sebelum generate:** Pastikan semua Status Re-VAPT di VAPT - Detail Finding bernilai `Open` atau `Closed`. Bila ada nilai lain, minta user konfirmasi sebelum generate Helper.
 
 #### K. Appendix
 
