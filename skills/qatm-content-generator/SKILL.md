@@ -1,7 +1,7 @@
 ---
 name: qatm-content-generator
 description: Generate content untuk semua 12 tab QATM (QA Test Management) — Summary, External Test Report, Appendix, TC_Master, TC_Execution, BugReport, VAPT - Helper, VAPT - Detail Finding, VAPT - Evidence, API_Execution, API_Master, PerfTest. Output mencakup skenario test case (TC_Master + API_Master) dengan coverage Positive/Negative/Edge, priority mapping, scenario naming standard, Steps/Gherkin, Expected Result terukur, requirement traceability, bug report, VAPT findings, performance test results, dan validasi akhir.
-version: 1.3.0
+version: 1.3.1
 last_updated: 2026-12-09
 ---
 
@@ -948,7 +948,7 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 | **Type** | `Web`, `Mobile`, `API` (BUKAN `Bug`/`Improvement`/`Functional`) |
 | **Priority** | `Critical`, `High`, `Medium`, `Low` |
 | **Status** | `Open`, `In Progress`, `Fixed`, `Verified`, `In Progress VAPT`, `Done VAPT`, `Closed`, `Won't Fix`, `Reopen` |
-| **Environment** | `Dev`, `Staging`, `UAT`, `Production`, `All` |
+| **Environment** | `Dev`, `Staging / UAT`, `Production`, `All` |
 
 ### TC_Master & API_Master
 
@@ -971,7 +971,7 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 |-------|--------------|
 | **Status** | `In Review`, `Approved`, `Rejected`, `Completed` |
 | **Test Type** | `Functional`, `Performance`, `Security`, `Compatibility`, `Usability` |
-| **Environment** | `Dev`, `Staging`, `UAT`, `Production`, `All` |
+| **Environment** | `Dev`, `Staging / UAT`, `Production`, `All` |
 
 ### PerfTest
 
@@ -1026,7 +1026,7 @@ Agent harus validasi kelengkapan sebelum generate. Jika ada field kosong/placeho
 | **Security Tester** | `Peruri`, `BSSN`, `MII`, `Telkomsigma` |
 | **Risk** | `Critical`, `High`, `Medium`, `Low`, `Info` |
 | **Perban BSSN** | `Web`, `Mobile`, `N/A` |
-| **Environment** | `Dev`, `Staging`, `UAT`, `Production`, `All` |
+| **Environment** | `Dev`, `Staging / UAT`, `Production`, `All` |
 | **OWASP All Platform** | `A01:2025`, `A02:2025`, `A03:2025`, `A04:2025`, `A05:2025`, `A06:2025`, `A07:2025`, `A08:2025`, `A09:2025`, `A10:2025` |
 | **OWASP API** | `API1:2023`, `API2:2023`, `API3:2023`, `API4:2023`, `API5:2023`, `API6:2023`, `API7:2023`, `API8:2023`, `API9:2023`, `API10:2023` |
 | **OWASP Mobile** | `M1:2024`, `M2:2024`, `M3:2024`, `M4:2024`, `M5:2024`, `M6:2024`, `M7:2024`, `M8:2024`, `M9:2024`, `M10:2024` |
@@ -1037,7 +1037,7 @@ Agent harus validasi kelengkapan sebelum generate. Jika ada field kosong/placeho
 
 | Field | Valid Values |
 |-------|--------------|
-| **Environment** | `Dev`, `Staging`, `UAT`, `Production`, `All` |
+| **Environment** | `Dev`, `Staging / UAT`, `Production`, `All` |
 
 ### Validation Rules
 
