@@ -61,6 +61,7 @@ qa-agent-skills/
 | Template Links | [docs/LINKS.md](./LINKS.md) | Single source of truth for template URLs |
 | Aggregator | [docs/reports/_AGGREGATOR.md](./reports/_AGGREGATOR.md) | 11-skill status summary |
 | SAST Proposal | [docs/SAST-IMPLEMENTATION.md](./SAST-IMPLEMENTATION.md) | Security rules enforcement plan |
+| Fase 2 Plan | [docs/FASE2_PLAN.md](./FASE2_PLAN.md) | Adopsi & enforcement roadmap |
 | Fase 3 Plan | [docs/FASE3_PLAN.md](./FASE3_PLAN.md) | Expansion & measurement roadmap |
 | Developer Items | [docs/DEVELOPER-ACTION-ITEMS.md](./DEVELOPER-ACTION-ITEMS.md) | MR audit action items |
 | Stale Rules Guide | [docs/STALE-RULES-REVIEW-GUIDE.md](./STALE-RULES-REVIEW-GUIDE.md) | Stale MR review process |
