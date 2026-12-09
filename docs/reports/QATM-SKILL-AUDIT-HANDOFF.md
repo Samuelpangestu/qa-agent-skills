@@ -120,7 +120,7 @@ Samuel requested a comprehensive audit of the `qatm-content-generator` skill to 
 | 6 | BugReport | ✅ OK | Scope contradiction resolved |
 | 7 | VAPT - Helper | ✅ OK | Added note about undefined structure |
 | 8 | VAPT - Detail Finding | ✅ OK | No changes needed (already comprehensive) |
-| 9 | VAPT - Evidence | ✅ OK | Updated to 6 documented columns (A, B, C, D, E, P) per QATM_SHEET_NOTES.md |
+| 9 | VAPT - Evidence | ✅ OK | Updated to 26 kolom A-Z (F-O: PoC Evidence 1-10, Q-Z: Re-VAPT Evidence 1-10) |
 | 10 | API_Execution | ✅ OK | Corrected sync columns (Endpoint instead of Platform/Scenario) |
 | 11 | API_Master | ✅ OK | No changes needed (already comprehensive) |
 | 12 | PerfTest | ✅ OK | Scope contradiction resolved |

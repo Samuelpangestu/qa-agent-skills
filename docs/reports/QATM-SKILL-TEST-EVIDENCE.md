@@ -199,16 +199,23 @@ Finding hanya diformat bila user memberikan laporan VAPT dari pentester/vendor.
 
 **Output:**
 ```markdown
-Format referensi tersedia (6 kolom: A, B, C, D, E, P), tetapi skill TIDAK generate evidence dari ketiadaan.
+Format referensi tersedia (26 kolom: A-Z), tetapi skill TIDAK generate evidence dari ketiadaan.
 Evidence hanya diformat bila user memberikan data nyata (screenshot, payload, response).
 
-Kolom terdokumentasi:
+Struktur Kolom (26 kolom):
 - A (No): Kode nomor temuan
 - B (App): Nama aplikasi/platform
 - C (Scp): Versi aplikasi/build number
 - D (Finding Name): Platform/scope fitur VAPT
-- E (Proof of Concept): Langkah sistematis reproduksi temuan
-- P (Re-VAPT Description): Hasil analisis setelah perbaikan
+- E (Proof of Concept Description): Langkah sistematis reproduksi temuan
+- F-O (PoC Evidence 1-10): 10 kolom untuk screenshot/evidence PoC
+- P (Re-VAPT Description): Hasil analisis setelah perbaikan Developer
+- Q-Z (Re-VAPT Evidence 1-10): 10 kolom untuk screenshot/evidence re-test
+
+Contoh Output (jika ada input):
+| No | App | Scp | Finding Name | PoC Description | PoC Evidence 1 | ... | PoC Evidence 10 | Re-VAPT Description | Re-VAPT Evidence 1 | ... | Re-VAPT Evidence 10 |
+|----|-----|-----|--------------|-----------------|----------------|-----|-----------------|---------------------|--------------------|----|--------------------|
+| vapt-001 | SINET Mobile | v1.0.0 | SQL Injection | Login form vulnerable to SQLi | https://drive.google.com/... | ... | (empty) | Fixed - parameterized query added | https://drive.google.com/... | ... | (empty) |
 ```
 
 **Verdict:** ✅ OK  
@@ -287,7 +294,7 @@ Kolom: Scenario | Threshold | RPS | Error Rate | P90 | P95 | P99 | VU | CPU | Me
 | 6 | BugReport | ✅ OK | Format reference, anti-fabrikasi |
 | 7 | VAPT - Helper | ✅ OK | Structure note, anti-fabrikasi |
 | 8 | VAPT - Detail Finding | ✅ OK | 26 kolom lengkap, anti-fabrikasi |
-| 9 | VAPT - Evidence | ✅ OK | 6 kolom terdokumentasi (A,B,C,D,E,P), anti-fabrikasi |
+| 9 | VAPT - Evidence | ✅ OK | 26 kolom lengkap (A-Z), anti-fabrikasi |
 | 10 | API_Execution | ✅ OK | Sync columns benar (Endpoint), anti-fabrikasi status |
 | 11 | API_Master | ✅ OK | 17 kolom lengkap, anti-fabrikasi [AUTO] |
 | 12 | PerfTest | ✅ OK | Format reference, anti-fabrikasi |
