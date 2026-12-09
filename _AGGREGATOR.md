@@ -5,7 +5,7 @@
 **Commit:** 7272423 (main)
 **Tag:** v1.0.0 (approved Samuel 10:19 WIB)
 **PR Open:** 0
-**Confluence Parent:** 1315242094 v:13
+**Confluence Parent:** 1315242094 v:14
 **Jira:** TEST-7409
 
 ---
@@ -88,7 +88,7 @@
 
 | Page | ID | Version | Status |
 |------|-----|---------|--------|
-| Parent aggregator | 1315242094 | v:13 | Published |
+| Parent aggregator | 1315242094 | v:14 | Published |
 | test-plan-doc | 1315569668 | v:2 | Published |
 | test-manager | 1315242180 | v:3 | Published |
 | test-reporting | 1315242198 | v:2 | Published |
