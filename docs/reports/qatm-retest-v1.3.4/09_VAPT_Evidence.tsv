@@ -1,0 +1,4 @@
+No	App	Scp	Finding Name	PoC Description	PoC Evidence 1	PoC Evidence 2	PoC Evidence 3	PoC Evidence 4	PoC Evidence 5	PoC Evidence 6	PoC Evidence 7	PoC Evidence 8	PoC Evidence 9	PoC Evidence 10	Re-VAPT Description	Re-VAPT Evidence 1	Re-VAPT Evidence 2	Re-VAPT Evidence 3	Re-VAPT Evidence 4	Re-VAPT Evidence 5	Re-VAPT Evidence 6	Re-VAPT Evidence 7	Re-VAPT Evidence 8	Re-VAPT Evidence 9	Re-VAPT Evidence 10
+vapt-login-001	SINET Mobile	build-1234	SQL Injection	Inject via username	https://evidence.com/poc1										Vulnerability closed, parameterized queries applied	https://evidence.com/revapt1									
+vapt-login-002	SINET Mobile	build-1234	No brute force	100 attempts no block	https://evidence.com/poc2										Still open, rate limiting not implemented	https://evidence.com/revapt2									
+vapt-login-003	SINET Mobile	build-1234	Password in URL	URL shows password	https://evidence.com/poc3										Fixed, using POST body now	https://evidence.com/revapt3									

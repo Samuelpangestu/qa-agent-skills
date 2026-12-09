@@ -1,0 +1,4 @@
+Scenario	Threshold	RPS	Error Rate	P50	P90	P95	P99	VU	CPU	Memory	Status	Decision	Run ID	Duration	Total Requests	Notes
+Baseline Login	P95 < 500ms	100	0.50	45	120	200	350	50	25.00	40.00	PASS	APPROVED	RUN-20261205-001	30m	180000	Baseline test passed
+Stress Login	P99 < 2000ms	500	2.00	150	800	1200	1800	200	75.00	70.00	FAIL	REJECTED	RUN-20261205-002	45m	900000	Error rate exceeded threshold
+Spike Login	P95 < 1000ms	200									INCONCLUSIVE	PENDING	RUN-20261205-003	15m	45000	Missing actual data - incomplete test

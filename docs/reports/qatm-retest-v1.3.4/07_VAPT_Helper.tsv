@@ -1,0 +1,4 @@
+No	Finding Name	Status Re-VAPT	Risk	Notes
+vapt-login-001	SQL Injection in login	Closed	Critical	Fixed in v2.3.1
+vapt-login-002	Brute force no lockout	Open	High	Needs rate limiting
+vapt-login-003	Password in URL params	Closed	Medium	Fixed in v2.3.1

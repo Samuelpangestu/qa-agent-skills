@@ -1,0 +1,13 @@
+No	SubModul	TC_ID	Feature	Priority	Platform	Test Type	Automated	Version	Precondition	Steps / Gherkin	Test Data	Expected Result	[AUTO] Test Level	Requirement ID	Requirement Desc
+	1.1	1.1.001	Login - Valid Credentials	Critical	Web & Mobile	Positive	To Do	v2.3.1	User registered	"Given user on login page
+When enter valid credentials"	[EMAIL_REDACTED]@test.com / Pass123!	Then redirected to dashboard	Integration	REQ-AUTH-001	User can login with valid credentials
+	1.1	1.1.002	Login - Invalid Password	High	Web & Mobile	Negative	To Do	v2.3.1	User registered	"Given user on login page
+When enter wrong password"	[EMAIL_REDACTED]@test.com / wrong	Then error message displayed	Integration	REQ-AUTH-002	System rejects invalid password
+	1.1	1.1.003	Login - Empty Fields	Medium	Web & Mobile	Negative	To Do	v2.3.1	User on login page	"Given user on login page
+When submit empty form"	empty	Then validation error shown	Integration	REQ-AUTH-003	System validates required fields
+	1.1	1.1.004	Login - Remember Me	Medium	Web & Mobile	Positive	To Do	v2.3.1	User registered	"Given user on login page
+When check remember me"	[EMAIL_REDACTED]@test.com / Pass123!	Then session lasts 7 days	Integration	REQ-AUTH-004	Remember me extends session
+	1.1	1.1.005	Login - Max Length Password	Low	Web & Mobile	Edge Case	To Do	v2.3.1	User registered	"Given user on login page
+When enter 128 char password"	[EMAIL_REDACTED]@test.com / <128 chars>	Then login processed	Integration	REQ-AUTH-005	System handles max password length
+	1.1	1.1.006	Login - SQL Injection	Critical	Web & Mobile	Edge Case	To Do	v2.3.1	User on login page	"Given user on login page
+When enter SQL injection payload"	' OR 1=1 --	Then input sanitized	Security	REQ-SEC-001	System prevents SQL injection

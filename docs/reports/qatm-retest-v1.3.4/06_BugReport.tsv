@@ -1,0 +1,4 @@
+Bug ID	Type	Priority	Status	Feature	SubModul	Title / Summary	Description	Environment	Steps to Reproduce	Expected Result	Actual Result	Related TC_ID	Reported By	Assigned To	Date Found	Date Fixed	Sprint	Jira / Link	Notes	Screenshot / Evidence
+BUG-001	Web	High	Open	Login	1.1	Remember me fails after 3 days	Session expires too early	Staging / UAT	"1. Login with remember me
+2. Wait 3 days
+3. Check session"	Session lasts 7 days	Session expired at day 3	1.1.004	QA Team	Dev Team	2026-12-02		Sprint 24	JIRA-123	Needs investigation	https://evidence.com/bug001

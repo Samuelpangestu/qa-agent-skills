@@ -1,0 +1,4 @@
+Item	Description
+Glossary	QA = Quality Assurance, TC = Test Case
+References	09_QATM.md v2.1, QATM-COLUMNS.md
+Tools	Playwright, K6, OWASP ZAP

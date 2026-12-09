@@ -1,0 +1,7 @@
+TC_ID	2026-12-01	2026-12-02	2026-12-03	[AUTO] Latest Status	Notes
+1.1.001	PASSED			PASSED	Login success
+1.1.002	PASSED			PASSED	Error shown correctly
+1.1.003	PASSED			PASSED	Validation works
+1.1.004	FAILED	PASSED		PASSED	Fixed in retest
+1.1.005	BLOCKED			BLOCKED	Env issue
+1.1.006	PASSED			PASSED	Injection blocked

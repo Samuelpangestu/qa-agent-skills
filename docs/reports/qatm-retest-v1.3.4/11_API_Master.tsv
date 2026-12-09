@@ -1,0 +1,6 @@
+No	SubModul	TC_ID	Feature	Method	Endpoint URL	Priority	Auth	Test Type	Automated	Version	Role (RBAC)	Scenario	Expected Result	[AUTO] Test Level	Requirement ID	Requirement Desc
+	2.1	API.AUTH.LOG.001	Login API	POST	/api/v1/auth/login	Critical	Bearer Token	Positive	To Do	v2.3.1	User	Valid login returns 200 -- 200	Then 200 with token	Integration	REQ-API-001	User can login via API
+	2.1	API.AUTH.LOG.002	Login API	POST	/api/v1/auth/login	Critical	None	Negative	To Do	v2.3.1	User	Invalid password returns 401 -- 401	Then 401 Unauthorized	Integration	REQ-API-002	API rejects invalid credentials
+	2.1	API.AUTH.LOG.003	Login API	POST	/api/v1/auth/login	High	None	Negative	To Do	v2.3.1	User	Missing fields returns 400 -- 400	Then 400 Bad Request	Integration	REQ-API-003	API validates required fields
+	2.1	API.AUTH.LOG.004	Login API	POST	/api/v1/auth/login	High	Bearer Token	Negative	To Do	v2.3.1	Guest	Unauthorized role returns 403 -- 403	Then 403 Forbidden	Integration	REQ-API-004	API enforces RBAC
+	2.1	API.AUTH.LOG.005	Login API	POST	/api/v1/auth/login	Medium	Bearer Token	Edge Case	To Do	v2.3.1	User	Max length password returns 200 -- 200	Then 200 OK	Integration	REQ-API-005	API handles max password length
