@@ -123,3 +123,18 @@
 *Update: 9 Desember 2026 02:25 WIB*  
 *Commit: 2efa052*  
 *Status: Autonomous execution complete, awaiting Pingu verdict*
+
+## Tag v1.0.0 & Consumer Pin — EXECUTED
+
+| Action | Status | Detail |
+|--------|--------|--------|
+| Tag v1.0.0 created | ✅ | 7272423, pushed to GitHub |
+| Consumer 501 pin | ✅ | MR !582, commit bf1c766a, pipeline #16863 success |
+| Consumer 281 pin | ✅ | MR !464, commit 85da67de, pipeline #16864 success |
+
+### MR Evidence
+- **Consumer 501:** https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/582
+- **Consumer 281:** https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/464
+
+### Approval
+- **Samuel:** 10:19 WIB — tag v1.0.0 + pin consumer 501/281 DISETUJUI

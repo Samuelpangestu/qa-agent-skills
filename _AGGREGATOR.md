@@ -1,8 +1,9 @@
 # QA Agent Skills — Aggregator Status
 
-**Version:** 1.0.0 (rekomendasi, menunggu approval)
-**Date:** 2026-12-09 02:20 WIB
-**Commit:** 2efa052 (main)
+**Version:** 1.0.0 (approved and tagged)
+**Date:** 2026-12-09 10:19 WIB
+**Commit:** 7272423 (main)
+**Tag:** v1.0.0 (approved Samuel 10:19 WIB)
 **PR Open:** 0
 **Confluence Parent:** 1315242094 v:13
 **Jira:** TEST-7409
@@ -57,16 +58,17 @@
 
 ---
 
-## Rekomendasi Tag/Pin
+## Tag/Pin — EXECUTED ✅
 
-| Item | Current | Proposed |
-|------|---------|----------|
-| Git tag | v0.7.0 | v1.0.0 |
-| plugin.json | 1.0.0 | 1.0.0 |
-| Consumer 501 pin | v0.7.0 | v1.0.0 |
-| Consumer 281 pin | v0.7.0 | v1.0.0 |
+| Item | Status | Detail |
+|------|--------|--------|
+| Git tag v1.0.0 | ✅ Created | 7272423, pushed to GitHub |
+| Consumer 501 pin | ✅ Merged | MR !582, commit bf1c766a, pipeline #16863 success |
+| Consumer 281 pin | ✅ Merged | MR !464, commit 85da67de, pipeline #16864 success |
 
-**Action:** JANGAN eksekusi tag/pin tanpa approval Samuel/Pingu.
+**MR evidence:**
+- Consumer 501: https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/582
+- Consumer 281: https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/464
 
 ---
 
@@ -107,7 +109,7 @@
 
 | Issue | Status | Description |
 |-------|--------|-------------|
-| TEST-7409 | Done | 11 skills, commentId 32538, handoff final |
+| TEST-7409 | Done | 11 skills, commentId 32558 (sweep #53), handoff final |
 
 ---
 
@@ -131,6 +133,6 @@
 **Confluence:** https://digitalperuri.atlassian.net/wiki/spaces/TEST/pages/1315242094
 **Jira:** https://digitalperuri.atlassian.net/browse/TEST-7409
 
-*Update: 9 Desember 2026 02:25 WIB*
-*Commit: 2efa052*
-*Status: Evidence ready, menunggu verdict Pingu*
+*Update: 9 Desember 2026 10:19 WIB*
+*Commit: 7272423*
+*Status: Tag v1.0.0 created, consumers 501/281 pinned*
