@@ -947,9 +947,25 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 
 ### PerfTest
 
-| Field | Valid Values |
-|-------|--------------|
-| **Status** | `PASS`, `FAIL` |
+| Field | Valid Values / Format | Validation Rules |
+|-------|----------------------|------------------|
+| **Scenario** | Teks deskriptif | Harus jelas dan spesifik |
+| **Threshold** | `P95 < [X]ms` atau `P99 < [X]ms` | Harus specify percentile + latency |
+| **RPS** | Number > 0 | Integer atau decimal |
+| **Error Rate** | 0.00 - 100.00 | Percentage |
+| **P90** | Number > 0 | Must be < P95 |
+| **P95** | Number > 0 | Must be < P99, harus < Threshold |
+| **P99** | Number > 0 | Must be > P95 |
+| **VU** | Integer > 0 | Virtual Users |
+| **CPU** | 0.00 - 100.00 | Percentage |
+| **Memory** | 0.00 - 100.00 | Percentage |
+| **Status** | `PASS`, `FAIL` | Auto-determine atau manual |
+
+**Status Determination:**
+- **PASS** jika: P95/P99 < Threshold, Error Rate ≤ 1%, CPU ≤ 80%, Memory ≤ 85%
+- **FAIL** jika: salah satu kondisi di atas tidak terpenuhi
+
+**Anti-fabrikasi:** Skill hanya format hasil, bukan generate metrics. Metrics harus dari hasil test aktual (K6, JMeter, dll).
 
 ### VAPT - Detail Finding
 

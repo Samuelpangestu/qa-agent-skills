@@ -280,16 +280,54 @@ Shortcut:    Verified → Closed (no VAPT needed)
 
 ## Tab 7: PerfTest — Performance Test Results
 
-| Kolom | Keterangan |
-|-------|------------|
-| Scenario | Skenario performance test |
-| Threshold | Target SLA (P95 < Xms) |
-| RPS | Requests Per Second (throughput aktual) |
-| Error Rate | Persentase request gagal |
-| P90/P95/P99 | Percentile latency (ms) |
-| VU | Virtual Users (concurrent) |
-| CPU/Memory | Utilisasi resource |
-| Status | PASS/FAIL |
+Performance test results dengan 11 kolom. Setiap baris = 1 skenario test.
+
+| # | Kolom (Header) | Apa yang Diisi | Format / Aturan | Valid Values / Range | Contoh Isi |
+|---|----------------|----------------|-----------------|---------------------|------------|
+| A | Scenario | Nama skenario performance test | Teks bebas, deskriptif | — | `Login API - Normal Load`, `Checkout - Peak Load` |
+| B | Threshold | Target SLA untuk skenario | Format: `P95 < [X]ms` atau `P99 < [X]ms` | Must specify percentile + latency | `P95 < 500ms`, `P99 < 1000ms` |
+| C | RPS | Requests Per Second (throughput aktual) | Number (integer/decimal) | > 0 | `150`, `250.5` |
+| D | Error Rate | Persentase request gagal | Percentage (0-100) | 0.00 - 100.00 | `0.5`, `2.3` |
+| E | P90 | 90th percentile latency (ms) | Number (integer) | > 0 | `350`, `420` |
+| F | P95 | 95th percentile latency (ms) | Number (integer) | > 0, harus < Threshold | `450`, `480` |
+| G | P99 | 99th percentile latency (ms) | Number (integer) | > 0, harus > P95 | `680`, `950` |
+| H | VU | Virtual Users (concurrent users) | Number (integer) | > 0 | `50`, `100`, `200` |
+| I | CPU | CPU utilization | Percentage (0-100) | 0.00 - 100.00 | `45.5`, `78.2` |
+| J | Memory | Memory utilization | Percentage (0-100) | 0.00 - 100.00 | `62.3`, `85.7` |
+| K | Status | Overall test result | Dropdown | `PASS`, `FAIL` | `PASS` |
+
+### Status Determination Logic
+
+**PASS** jika SEMUA kondisi terpenuhi:
+1. P95 < Threshold (jika threshold = P95)
+2. P99 < Threshold (jika threshold = P99)
+3. Error Rate ≤ 1% (atau threshold yang disepakati)
+4. CPU ≤ 80% (recommended)
+5. Memory ≤ 85% (recommended)
+
+**FAIL** jika SALAH SATU kondisi tidak terpenuhi.
+
+### Data Validation Rules
+
+| Field | Type | Validation |
+|-------|------|------------|
+| Threshold | Text | Must contain `P95` or `P99` + `<` + number + `ms` |
+| RPS | Number | > 0 |
+| Error Rate | Number | 0.00 - 100.00 |
+| P90, P95, P99 | Number | > 0, P90 < P95 < P99 |
+| VU | Number | > 0 (integer) |
+| CPU, Memory | Number | 0.00 - 100.00 |
+| Status | Dropdown | `PASS` atau `FAIL` |
+
+### Common Performance Test Scenarios
+
+| Scenario Type | Typical VU | Typical Duration | Focus |
+|---------------|-----------|------------------|-------|
+| Load Test | 50-200 | 15-30 min | Normal expected load |
+| Stress Test | 200-500 | 15-30 min | Beyond normal load |
+| Spike Test | 100→500→100 | 10-15 min | Sudden load changes |
+| Soak Test | 100-200 | 1-4 hours | Sustained load over time |
+| Peak Load | 300-500 | 30-60 min | Maximum expected load |
 
 ---
 
