@@ -1,7 +1,7 @@
 # HANDOFF FINAL — Phase 1 CLEAR
 
 **Date:** 2026-12-09 10:32 WIB  
-**Commit:** 3676329 (main)  
+**Tag:** v1.0.0@7272423 (main)  
 **Status:** ✅ COMPLETE — All 10 checklist items verified, tag v1.0.0 created, consumers 501/281 pinned  
 **Next:** None
 
@@ -14,7 +14,7 @@
 | 1 | 11 skill terdaftar parent+child | ✅ | Confluence parent v:15, 11 child pages |
 | 2 | Test evidence tiap skill | ✅ | test/SKILL-TESTING-EVIDENCE-v1.0.0.md |
 | 3 | Report tanpa PENDING | ✅ | 0 PENDING, 22 EVIDENCE READY |
-| 4 | Aggregator sinkron main terbaru | ✅ | _AGGREGATOR.md @ 0012f4d |
+| 4 | Aggregator sinkron main terbaru | ✅ | _AGGREGATOR.md @ v1.0.0 (7272423) |
 | 5 | Jira TEST-7409 terverifikasi | ✅ | 11 skills, commentId 32565 |
 | 6 | PR terbuka nol | ✅ | 0 open PRs |
 | 7 | Verdict DONE/PARTIAL jujur | ✅ | 10 DONE, 1 PARTIAL |
@@ -121,7 +121,7 @@
 **Jira:** https://digitalperuri.atlassian.net/browse/TEST-7409
 
 *Update: 9 Desember 2026 10:40 WIB*
-*Commit: 3676329*
+*Tag: v1.0.0@7272423*
 *Status: Phase 1 CLEAR ✅*
 
 ## Tag v1.0.0 & Consumer Pin — EXECUTED
@@ -142,8 +142,7 @@
 ## PHASE 1 CLEAR — FINAL (9 Des 10:30 WIB)
 
 **Status:** ✅ PHASE 1 CLEAR
-**Commit:** 3676329
-**Tag:** v1.0.0
+**Tag:** v1.0.0@7272423
 **Consumers:** 501/281 pinned to v1.0.0
 
 ### Orchestrator Verification
@@ -153,7 +152,7 @@
 | 1 | 11 skill parent+child 1:1 | ✅ | Confluence v:15 |
 | 2 | Test evidence tiap skill | ✅ | SKILL-TESTING-EVIDENCE-v1.0.0.md |
 | 3 | Report tanpa PENDING | ✅ | 0 real PENDING |
-| 4 | Aggregator sinkron main | ✅ | 0012f4d |
+| 4 | Aggregator sinkron main | ✅ | v1.0.0 (7272423) |
 | 5 | Jira TEST-7409 terverifikasi | ✅ | commentId 32565 |
 | 6 | PR terbuka nol | ✅ | 0 open |
 | 7 | Verdict DONE/PARTIAL jujur | ✅ | 10 DONE, 1 PARTIAL |
@@ -167,5 +166,35 @@
 
 ---
 *Update: 9 Desember 2026 10:40 WIB*
-*Commit: 3676329*
+*Tag: v1.0.0@7272423*
 *PHASE 1 CLEAR ✅*
+
+---
+
+## Mac Handoff Final (9 Des 10:50 WIB)
+
+**Agent:** T3 Code home thread
+**Action:** Single-commit fix — replace all stale exact-commit refs with stable tag v1.0.0@7272423
+
+### Changes
+- `_AGGREGATOR.md`: footer `Commit: 3676329` → `Tag: v1.0.0@7272423`
+- `HANDOFF-FINAL.md`: header `Commit: 3676329 (main)` → `Tag: v1.0.0@7272423 (main)`
+- `HANDOFF-FINAL.md`: item 4 `_AGGREGATOR.md @ 0012f4d` → `_AGGREGATOR.md @ v1.0.0 (7272423)`
+- `HANDOFF-FINAL.md`: item 4 verification table `0012f4d` → `v1.0.0 (7272423)`
+- `HANDOFF-FINAL.md`: footer `Commit: 3676329` → `Tag: v1.0.0@7272423`
+
+### Verification
+- ✅ `git ls-remote origin HEAD` = main HEAD
+- ✅ 0 open PRs
+- ✅ 0 stale exact-commit refs in all three docs
+- ✅ Marker `~/QA_AGENT_SKILLS_PHASE1_CLEAR.done` created
+- ✅ Tag v1.0.0@7272423 stable, no new HEAD ref exposed
+
+### Evidence
+- `git ls-remote origin HEAD`: 3681696 matches main
+- `git tag -l v1.0.0`: 7272423
+- `gh pr list`: 0 open
+
+*Update: 9 Desember 2026 10:50 WIB*
+*Tag: v1.0.0@7272423*
+*PHASE 1 CLEAR — MAC HANDOFF FINAL ✅*
