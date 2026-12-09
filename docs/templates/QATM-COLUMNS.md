@@ -69,7 +69,7 @@ Sebutkan juga scope/permission yang digunakan untuk testing jika relevant.
 ### Kolom L (Environment) — baris 5
 **Environment API yang ditest.**
 
-Pilihan: Dev, Staging/UAT, Production.
+Pilihan: Dev, Staging / UAT, Production, All.
 - Dev = Unstable, frequent changes
 - Staging = Stable, mirror production, for UAT
 - Production = Live, real users, extra careful
@@ -247,7 +247,7 @@ Pelacakan defect/bug. Setiap bug punya satu baris.
 | F | SubModul | Sub-modul specific location | Lokasi spesifik submodul | `1.1 (Login Page)`, `2.3 (Payment Gateway)` | `1.1`, `2.3` |
 | G | Title / Summary | Short bug description (1 sentence) | Ringkasan bug yang jelas | ✅ `"Login button not responsive on mobile"`; ❌ `"Button broken"` | `Error 500 when submitting form with empty email` |
 | H | Description | Detailed bug explanation | Detail: what user was doing, what went wrong, error messages, impact | Kalimat deskriptif, spesifik | `When user clicks Submit, browser shows TypeError...` |
-| I | Environment | Where bug found | Environment bug ditemukan | `Dev`, `Staging/UAT`, `Production`; Production bugs = HIGHEST PRIORITY | `Staging`, `Production` |
+| I | Environment | Where bug found | Environment bug ditemukan | `Dev`, `Staging / UAT`, `Production`, `All`; Production bugs = HIGHEST PRIORITY | `Staging / UAT`, `Production` |
 | J | Steps to Reproduce | Exact steps untuk reproduce bug | WAJIB; numbered steps + test data; must be reproducible by developer | `1. Login sebagai admin; 2. Navigate to /dashboard; 3. Click "Export"` | Numbered list |
 | K | Expected Result | Yang SEHARUSNYA terjadi | Expected behavior tanpa bug | Kalimat spesifik | `User should be redirected to dashboard, welcome message shown` |
 | L | Actual Result | Yang BENAR-BENAR terjadi | Actual behavior dengan bug | Kalimat spesifik | `Browser shows white screen, console error: 500 Internal Server Error` |
@@ -280,16 +280,75 @@ Shortcut:    Verified → Closed (no VAPT needed)
 
 ## Tab 7: PerfTest — Performance Test Results
 
-| Kolom | Keterangan |
-|-------|------------|
-| Scenario | Skenario performance test |
-| Threshold | Target SLA (P95 < Xms) |
-| RPS | Requests Per Second (throughput aktual) |
-| Error Rate | Persentase request gagal |
-| P90/P95/P99 | Percentile latency (ms) |
-| VU | Virtual Users (concurrent) |
-| CPU/Memory | Utilisasi resource |
-| Status | PASS/FAIL |
+Performance test results dengan 12 kolom. Setiap baris = 1 skenario test.
+
+| # | Kolom (Header) | Apa yang Diisi | Format / Aturan | Valid Values / Range | Contoh Isi |
+|---|----------------|----------------|-----------------|---------------------|------------|
+| A | Scenario | Nama skenario performance test | Teks bebas, deskriptif | — | `Login API - Normal Load`, `Checkout - Peak Load` |
+| B | Threshold | Target SLA untuk skenario | Format: `P95 < [X]ms` atau `P99 < [X]ms` | Must specify percentile + latency | `P95 < 500ms`, `P99 < 1000ms` |
+| C | RPS | Requests Per Second (throughput aktual) | Number (integer/decimal) | > 0 | `150`, `250.5` |
+| D | Error Rate | Persentase request gagal | Percentage (0-100) | 0.00 - 100.00 | `0.5`, `2.3` |
+| E | P50 | 50th percentile latency (ms) - median | Number (integer) | > 0 | `200`, `280` |
+| F | P90 | 90th percentile latency (ms) | Number (integer) | > 0, P50 < P90 < P95 | `350`, `420` |
+| G | P95 | 95th percentile latency (ms) | Number (integer) | > 0, harus < Threshold | `450`, `480` |
+| H | P99 | 99th percentile latency (ms) | Number (integer) | > 0, harus > P95 | `680`, `950` |
+| I | VU | Virtual Users (concurrent users) | Number (integer) | > 0 | `50`, `100`, `200` |
+| J | CPU | CPU utilization | Percentage (0-100) | 0.00 - 100.00 | `45.5`, `78.2` |
+| K | Memory | Memory utilization | Percentage (0-100) | 0.00 - 100.00 | `62.3`, `85.7` |
+| L | Status | Overall test result | Dropdown | `PASS`, `FAIL` | `PASS` |
+
+### Status Determination Logic
+
+**PASS** jika SEMUA kondisi terpenuhi:
+1. P95 < Threshold (jika threshold = P95)
+2. P99 < Threshold (jika threshold = P99)
+3. Error Rate ≤ 1% (atau threshold yang disepakati)
+4. CPU ≤ 80% (recommended)
+5. Memory ≤ 85% (recommended)
+
+**FAIL** jika SALAH SATU kondisi tidak terpenuhi.
+
+### Data Validation Rules
+
+| Field | Type | Validation |
+|-------|------|------------|
+| Threshold | Text | Must contain `P95` or `P99` + `<` + number + `ms` |
+| RPS | Number | > 0 |
+| Error Rate | Number | 0.00 - 100.00 |
+| P90, P95, P99 | Number | > 0, P90 < P95 < P99 |
+| VU | Number | > 0 (integer) |
+| CPU, Memory | Number | 0.00 - 100.00 |
+| Status | Dropdown | `PASS` atau `FAIL` |
+
+### Common Performance Test Scenarios
+
+| Scenario Type | Typical VU | Typical Duration | Focus |
+|---------------|-----------|------------------|-------|
+| Load Test | 50-200 | 15-30 min | Normal expected load |
+| Stress Test | 200-500 | 15-30 min | Beyond normal load |
+| Spike Test | 100→500→100 | 10-15 min | Sudden load changes |
+| Soak Test | 100-200 | 1-4 hours | Sustained load over time |
+| Peak Load | 300-500 | 30-60 min | Maximum expected load |
+
+### PerfTest Completeness Validation
+
+Untuk menandai Status = **PASS** (bukan PARTIAL), wajib lengkapi:
+- ✅ Threshold untuk P90, P95, P99 (jika ada data)
+- ✅ VU target vs VU aktual (bandingkan)
+- ✅ Threshold success criteria (RPS, Error Rate, CPU, Memory)
+- ✅ Scenario description, prerequisites, monitoring evidence
+- ✅ Decision/Recommendation (GO/NO-GO)
+- ✅ Report URL (valid URL, bukan placeholder)
+
+**Tandai PARTIAL jika:**
+- P50 kosong (tidak ada baseline latency)
+- P99 tidak menentukan PASS/FAIL (threshold P99 tidak ada)
+- VU aktual tidak dibandingkan dengan target
+- Scenario/prerequisites/monitoring evidence kosong
+- Notes hanya placeholder
+- Report URL dummy/placeholder
+
+Agent harus validasi kelengkapan sebelum generate. Jika ada field kosong/placeholder, tandai output sebagai `⚠️ PARTIAL: PerfTest incompletely filled` dan list field yang missing.
 
 ---
 
@@ -301,7 +360,7 @@ Shortcut:    Verified → Closed (no VAPT needed)
 | B | App | Nama aplikasi/platform VAPT | — |
 | C | Ver | Versi aplikasi/build number | — |
 | D | Scp | Platform/scope fitur VAPT | — |
-| E | Status Fix (Dev/Pentester) | Status remediation | `Todo`, `On Progress Remediation`, `Ready to Retest`, `On Progress`, `Retest`, `Done`, `Accepted`, `False Positive`, `Duplicate` |
+| E | Status Fix (Dev/Pentester) | Status remediation | `Todo`, `On Progress Remediation`, `Ready to Retest`, `On Progress Retest`, `Done`, `Accepted`, `False Positive`, `Duplicated`, `Out of Scope` |
 | F | Status Re-VAPT (Pentester) | Status re-test | `Open` atau `Closed`; Partially closed = masih Open |
 | G | Risk | Tingkat risiko awal (CVSS 4.0) | `Critical`, `High`, `Medium`, `Low`, `Info` |
 | H | Adjusted Risk | Risiko final setelah mitigasi | Justifikasi dengan mempertimbangkan mitigasi, proses bisnis, attack vector |
@@ -315,13 +374,13 @@ Shortcut:    Verified → Closed (no VAPT needed)
 | P | Finding Closed Date | Tanggal selesai diperbaiki | Bisa juga Quarter (Q1 2026) |
 | Q | Target Remediation Date | [AUTO] Deadline berdasarkan SLA | Critical: 1 hari, High: 3, Medium: 7, Low: 10 |
 | R | Time to Remediate | [AUTO] Total hari perbaikan | (+): sisa hari; (-): terlambat |
-| S | Security Tester | Nama perusahaan/organisasi pentester | — |
-| T | Perban BSSN | Klasifikasi Peraturan BSSN No. 4/2021 | Web/Mobile |
-| U | OWASP (All Platform) | Kategorisasi OWASP Top 10 2025 | — |
-| V | OWASP (Specific Platform) | Kategori detail per platform | Web (2025), Mobile (2024), API (2023), LLM (2025), Infrastructure (2024) |
+| S | Security Tester | Nama perusahaan/organisasi pentester | `Peruri`, `BSSN`, `MII`, `Telkomsigma` |
+| T | Perban BSSN | Klasifikasi Peraturan BSSN No. 4/2021 | `Web`, `Mobile`, `N/A` |
+| U | OWASP (All Platform) | Kategorisasi OWASP Top 10 2025 | `A01:2025`, `A02:2025`, `A03:2025`, `A04:2025`, `A05:2025`, `A06:2025`, `A07:2025`, `A08:2025`, `A09:2025`, `A10:2025` |
+| V | OWASP (Specific Platform) | Kategori detail per platform | Web: `M1:2024`-`M10:2024`, API: `API1:2023`-`API10:2023`, LLM: `LLM01:2025`-`LLM10:2025`, ISR: `ISR1`-`ISR10` |
 | W | Tested By | Personil yang menguji dan menginput data | — |
 | X | Reporter | Personil reporting atau Lead Pentester | — |
-| Y | Envi | Lingkungan pengujian | `Dev`, `Staging`, `UAT`, `Production` |
+| Y | Envi | Lingkungan pengujian | `Dev`, `Staging / UAT`, `Production`, `All` |
 | Z | System PIC | Penanggung jawab teknis | Engineer, Head of Engineer, Principal |
 
 ---

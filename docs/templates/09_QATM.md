@@ -257,7 +257,7 @@ Verified -> In Progress VAPT -> Done VAPT -> Closed
 | SubModul | Yes | Harus match QATM submodule naming |
 | Title / Summary | Yes | Short clear bug summary |
 | Description | Recommended | Tambahkan context, affected role, data, frequency |
-| Environment | Yes | Dev/Staging/UAT/Production/All |
+| Environment | Yes | Dev/Staging \/ UAT/Production/All |
 | Steps to Reproduce | Yes | Clear reproducible steps |
 | Expected Result | Yes | Apa yang seharusnya terjadi |
 | Actual Result | Yes | Apa yang sebenarnya terjadi |

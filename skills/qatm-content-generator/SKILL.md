@@ -1,8 +1,8 @@
 ---
 name: qatm-content-generator
 description: Generate content untuk semua 12 tab QATM (QA Test Management) — Summary, External Test Report, Appendix, TC_Master, TC_Execution, BugReport, VAPT - Helper, VAPT - Detail Finding, VAPT - Evidence, API_Execution, API_Master, PerfTest. Output mencakup skenario test case (TC_Master + API_Master) dengan coverage Positive/Negative/Edge, priority mapping, scenario naming standard, Steps/Gherkin, Expected Result terukur, requirement traceability, bug report, VAPT findings, performance test results, dan validasi akhir.
-version: 1.0.0
-last_updated: 2026-12-08
+version: 1.3.2
+last_updated: 2026-12-09
 ---
 
 # QATM Content Generator
@@ -334,6 +334,32 @@ Disajikan dalam **tabel markdown** untuk performance test results:
 
 **Sumber:** Hanya dari hasil performance testing input. **JANGAN fabrikasi metrics.**
 
+**⚠️ Limitasi P99:** Template ini mencakup kolom P99, tetapi **tidak semua tools performance testing** menghasilkan P99. Bila data P99 tidak tersedia:
+- Tandai kolom P99 sebagai `[N/A - tool tidak menyediakan]`
+- **JANGAN** mengarang nilai P99 dari P95
+- Status PASS/FAIL harus berdasarkan threshold yang **benar-benar diukur** — bila threshold P99 ada tetapi data P99 tidak ada, tandai sebagai `⚠️ PARTIAL: P99 threshold tidak bisa divalidasi`
+- QA wajib validasi manual apakah Peak P99 melebihi threshold sebelum menandai Status = PASS
+
+**⚠️ PerfTest Completeness Validation:**
+
+Untuk menandai Status = **PASS** (bukan PARTIAL), wajib lengkapi:
+- ✅ Threshold untuk P90, P95, P99 (jika ada data)
+- ✅ VU target vs VU aktual (bandingkan)
+- ✅ Threshold success criteria (RPS, Error Rate, CPU, Memory)
+- ✅ Scenario description, prerequisites, monitoring evidence
+- ✅ Decision/Recommendation (GO/NO-GO)
+- ✅ Report URL (valid URL, bukan placeholder)
+
+**Tandai PARTIAL jika:**
+- P50 kosong (tidak ada baseline latency)
+- P99 tidak menentukan PASS/FAIL (threshold P99 tidak ada)
+- VU aktual tidak dibandingkan dengan target
+- Scenario/prerequisites/monitoring evidence kosong
+- Notes hanya placeholder
+- Report URL dummy/placeholder
+
+**Agent harus:** Validasi kelengkapan sebelum generate. Jika ada field kosong/placeholder, tandai output sebagai `⚠️ PARTIAL: PerfTest incompletely filled` dan list field yang missing.
+
 #### G. External Test Report
 
 Disajikan dalam **tabel markdown** atau format yang sesuai dengan evidence eksternal yang diberikan.
@@ -351,6 +377,36 @@ Disajikan sebagai **ringkasan metrik** yang dihitung dari data tab lain:
 
 **⚠️ PENTING:** Summary metrics adalah **formula/data**, bukan fabrikasi. Hitung dari data yang sudah ada di tab lain.
 
+**Rules Summary Auto-Calculation:**
+- **Pass/Fail/Blocked count** = hitung langsung dari TC_Execution + API_Execution (kolom Latest Status)
+- **Open Blocker/Bug count** = hitung dari BugReport (Status = Open + Priority = Critical/High)
+- **JANGAN klaim manual** — bila tidak ada data execution, tulis `[Menunggu data eksekusi]`
+- **Cross-check wajib:** Total Passed + Failed + Blocked harus = total test case yang dieksekusi
+- Bila angka di Summary tidak match dengan data execution, **tolak dan minta koreksi**
+
+#### Cross-Tab Reference Validation
+
+**Sebelum generate output, wajib validasi konsistensi antar-tab:**
+
+1. **Bug ID references:** API_Execution dan TC_Execution hanya boleh merujuk Bug ID yang ada di BugReport
+   - Contoh: Bila BugReport hanya punya BUG-001, BUG-002 → execution tabs tidak boleh merujuk BUG-003
+   
+2. **TC_ID references:** TC_Execution dan API_Execution hanya boleh merujuk TC_ID yang ada di TC_Master dan API_Master
+   - Contoh: Bila TC_Master hanya punya 1.1.001 s/d 1.1.006 → execution tidak boleh merujuk 1.1.007
+   
+3. **VAPT Finding references:** VAPT - Helper hanya boleh menghitung finding yang ada di VAPT - Detail Finding
+   - Contoh: Bila Detail Finding hanya punya 3 finding → Helper tidak boleh klaim 5 finding
+   
+4. **Status consistency:** Status values harus konsisten antar-tab
+   - VAPT - Detail Finding dan VAPT - Evidence harus punya Status Re-VAPT yang sama untuk finding yang sama
+   - BugReport Status dan execution tabs Latest Status harus sinkron untuk bug yang sama
+
+**Validasi sebelum generate:**
+- Baca semua data dari tab sumber (TC_Master, API_Master, BugReport, VAPT - Detail Finding)
+- Build reference list: Bug IDs, TC IDs, VAPT Finding IDs
+- Saat generate execution/helper tabs, **tolak** bila ada referensi ke ID yang tidak ada di reference list
+- Laporkan mismatch: "BugReport hanya punya BUG-001, BUG-002 — tidak bisa generate referensi BUG-003 di API_Execution"
+
 #### I. TC_Execution & API_Execution
 
 **TIDAK digenerate** — execution status hanya dari hasil eksekusi nyata. Referensi format:
@@ -366,6 +422,13 @@ Status values: `TODO`, `PASSED`, `FAILED`, `BLOCKED`, `IN PROGRESS`
 #### J. VAPT - Helper
 
 Referensi format untuk VAPT helper data. **JANGAN fabrikasi counts/metrics.**
+
+**Status Re-VAPT yang valid untuk Helper:** `Open` atau `Closed`
+- `Open` = celah belum tertutup, masih aktif
+- `Closed` = celah sudah diperbaiki dan diverifikasi
+- ❌ **JANGAN** pakai `Pending`, `In Progress`, `TBD` — formula Helper hanya menghitung Open/Closed
+
+**Validasi sebelum generate:** Pastikan semua Status Re-VAPT di VAPT - Detail Finding bernilai `Open` atau `Closed`. Bila ada nilai lain, minta user konfirmasi sebelum generate Helper.
 
 #### K. Appendix
 
@@ -873,6 +936,115 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 - ⚠️ ASUMSI: Response body field names (id, name, email, role, status, created_at) — berdasarkan common REST API convention
 - ⚠️ ASUMSI: Name field batas 1-100 karakter — tidak eksplisit di PRD
 - ❓ KONFIRMASI: Apakah email uniqueness divalidasi? Response untuk duplicate email? (409 Conflict?)
+
+## Data Validation & Dropdown Values
+
+**WAJIB** menggunakan nilai dropdown yang tepat sesuai tab/field. Jangan pakai nilai di luar list ini — sheet akan reject atau agent akan generate data invalid.
+
+### BugReport
+
+| Field | Valid Values |
+|-------|--------------|
+| **Type** | `Web`, `Mobile`, `API` (BUKAN `Bug`/`Improvement`/`Functional`) |
+| **Priority** | `Critical`, `High`, `Medium`, `Low` |
+| **Status** | `Open`, `In Progress`, `Fixed`, `Verified`, `In Progress VAPT`, `Done VAPT`, `Closed`, `Won't Fix`, `Reopen` |
+| **Environment** | `Dev`, `Staging / UAT`, `Production`, `All` |
+
+### TC_Master & API_Master
+
+| Field | Valid Values |
+|-------|--------------|
+| **Priority** | `Critical`, `High`, `Medium`, `Low`, `Lowest` |
+| **Platform** | `Web`, `Mobile`, `Web & Mobile` |
+| **Test Type** | `Positive`, `Negative`, `Edge Case` |
+| **Automated** | `Automated`, `To Do`, `Manual`, `Cannot be Automated` |
+
+### TC_Execution & API_Execution
+
+| Field | Valid Values |
+|-------|--------------|
+| **Status** | `TODO`, `PASSED`, `FAILED`, `BLOCKED`, `IN PROGRESS` |
+
+### External Test Report
+
+| Field | Valid Values |
+|-------|--------------|
+| **Status** | `In Review`, `Approved`, `Rejected`, `Completed` |
+| **Test Type** | `Functional`, `Performance`, `Security`, `Compatibility`, `Usability` |
+| **Environment** | `Dev`, `Staging / UAT`, `Production`, `All` |
+
+### PerfTest
+
+| Field | Valid Values / Format | Validation Rules |
+|-------|----------------------|------------------|
+| **Scenario** | Teks deskriptif | Harus jelas dan spesifik |
+| **Threshold** | `P95 < [X]ms` atau `P99 < [X]ms` | Harus specify percentile + latency |
+| **RPS** | Number > 0 | Integer atau decimal |
+| **Error Rate** | 0.00 - 100.00 | Percentage |
+| **P50** | Number > 0 | Baseline latency (wajib untuk completeness) |
+| **P90** | Number > 0 | Must be < P95 |
+| **P95** | Number > 0 | Must be < P99, harus < Threshold |
+| **P99** | Number > 0 | Must be > P95 |
+| **VU** | Integer > 0 | Virtual Users (target vs aktual harus dibandingkan) |
+| **CPU** | 0.00 - 100.00 | Percentage |
+| **Memory** | 0.00 - 100.00 | Percentage |
+| **Status** | `PASS`, `FAIL` | Auto-determine atau manual |
+
+**Status Determination:**
+- **PASS** jika: P95/P99 < Threshold, Error Rate ≤ 1%, CPU ≤ 80%, Memory ≤ 85%
+- **FAIL** jika: salah satu kondisi di atas tidak terpenuhi
+
+**⚠️ Completeness Validation:**
+
+Untuk menandai Status = **PASS** (bukan PARTIAL), wajib lengkapi:
+- ✅ Threshold untuk P90, P95, P99 (jika ada data)
+- ✅ P50 sebagai baseline latency
+- ✅ VU target vs VU aktual (bandingkan)
+- ✅ Threshold success criteria (RPS, Error Rate, CPU, Memory)
+- ✅ Scenario description, prerequisites, monitoring evidence
+- ✅ Decision/Recommendation (GO/NO-GO)
+- ✅ Report URL (valid URL, bukan placeholder)
+
+**Tandai PARTIAL jika:**
+- P50 kosong (tidak ada baseline latency)
+- P99 tidak menentukan PASS/FAIL (threshold P99 tidak ada)
+- VU aktual tidak dibandingkan dengan target
+- Scenario/prerequisites/monitoring evidence kosong
+- Notes hanya placeholder
+- Report URL dummy/placeholder
+
+Agent harus validasi kelengkapan sebelum generate. Jika ada field kosong/placeholder, tandai output sebagai `⚠️ PARTIAL: PerfTest incompletely filled` dan list field yang missing.
+
+**Anti-fabrikasi:** Skill hanya format hasil, bukan generate metrics. Metrics harus dari hasil test aktual (K6, JMeter, dll).
+
+### VAPT - Detail Finding
+
+| Field | Valid Values |
+|-------|--------------|
+| **Status Fix (Dev/Pentester)** | `Todo`, `On Progress Remediation`, `Ready to Retest`, `On Progress Retest`, `Done`, `Accepted`, `False Positive`, `Duplicated`, `Out of Scope` |
+| **Status Re-VAPT (Pentester)** | `Open`, `Closed` |
+| **Security Tester** | `Peruri`, `BSSN`, `MII`, `Telkomsigma` |
+| **Risk** | `Critical`, `High`, `Medium`, `Low`, `Info` |
+| **Perban BSSN** | `Web`, `Mobile`, `N/A` |
+| **Environment** | `Dev`, `Staging / UAT`, `Production`, `All` |
+| **OWASP All Platform** | `A01:2025`, `A02:2025`, `A03:2025`, `A04:2025`, `A05:2025`, `A06:2025`, `A07:2025`, `A08:2025`, `A09:2025`, `A10:2025` |
+| **OWASP API** | `API1:2023`, `API2:2023`, `API3:2023`, `API4:2023`, `API5:2023`, `API6:2023`, `API7:2023`, `API8:2023`, `API9:2023`, `API10:2023` |
+| **OWASP Mobile** | `M1:2024`, `M2:2024`, `M3:2024`, `M4:2024`, `M5:2024`, `M6:2024`, `M7:2024`, `M8:2024`, `M9:2024`, `M10:2024` |
+| **OWASP LLM** | `LLM01:2025`, `LLM02:2025`, `LLM03:2025`, `LLM04:2025`, `LLM05:2025`, `LLM06:2025`, `LLM07:2025`, `LLM08:2025`, `LLM09:2025`, `LLM10:2025` |
+| **OWASP ISR** | `ISR1`, `ISR2`, `ISR3`, `ISR4`, `ISR5`, `ISR6`, `ISR7`, `ISR8`, `ISR9`, `ISR10` |
+
+### Summary
+
+| Field | Valid Values |
+|-------|--------------|
+| **Environment** | `Dev`, `Staging / UAT`, `Production`, `All` |
+
+### Validation Rules
+
+1. **Case-sensitive** — gunakan exact case (e.g., `Critical` bukan `critical`)
+2. **No custom values** — jangan invent nilai baru (e.g., `Functional` bukan valid untuk BugReport Type)
+3. **Cross-tab consistency** — Status values harus konsisten antar-tab (e.g., VAPT Status Re-VAPT di Detail Finding dan Evidence harus sama)
+4. **Priority alignment** — TC_Master/API_Master pakai 5 nilai (`Critical/High/Medium/Low/Lowest`), BugReport pakai 4 nilai (`Critical/High/Medium/Low`) — jangan tertukar
 
 ## Batasan
 
