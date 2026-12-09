@@ -280,7 +280,7 @@ Shortcut:    Verified → Closed (no VAPT needed)
 
 ## Tab 7: PerfTest — Performance Test Results
 
-Performance test results dengan 11 kolom. Setiap baris = 1 skenario test.
+Performance test results dengan 12 kolom. Setiap baris = 1 skenario test.
 
 | # | Kolom (Header) | Apa yang Diisi | Format / Aturan | Valid Values / Range | Contoh Isi |
 |---|----------------|----------------|-----------------|---------------------|------------|
@@ -288,13 +288,14 @@ Performance test results dengan 11 kolom. Setiap baris = 1 skenario test.
 | B | Threshold | Target SLA untuk skenario | Format: `P95 < [X]ms` atau `P99 < [X]ms` | Must specify percentile + latency | `P95 < 500ms`, `P99 < 1000ms` |
 | C | RPS | Requests Per Second (throughput aktual) | Number (integer/decimal) | > 0 | `150`, `250.5` |
 | D | Error Rate | Persentase request gagal | Percentage (0-100) | 0.00 - 100.00 | `0.5`, `2.3` |
-| E | P90 | 90th percentile latency (ms) | Number (integer) | > 0 | `350`, `420` |
-| F | P95 | 95th percentile latency (ms) | Number (integer) | > 0, harus < Threshold | `450`, `480` |
-| G | P99 | 99th percentile latency (ms) | Number (integer) | > 0, harus > P95 | `680`, `950` |
-| H | VU | Virtual Users (concurrent users) | Number (integer) | > 0 | `50`, `100`, `200` |
-| I | CPU | CPU utilization | Percentage (0-100) | 0.00 - 100.00 | `45.5`, `78.2` |
-| J | Memory | Memory utilization | Percentage (0-100) | 0.00 - 100.00 | `62.3`, `85.7` |
-| K | Status | Overall test result | Dropdown | `PASS`, `FAIL` | `PASS` |
+| E | P50 | 50th percentile latency (ms) - median | Number (integer) | > 0 | `200`, `280` |
+| F | P90 | 90th percentile latency (ms) | Number (integer) | > 0, P50 < P90 < P95 | `350`, `420` |
+| G | P95 | 95th percentile latency (ms) | Number (integer) | > 0, harus < Threshold | `450`, `480` |
+| H | P99 | 99th percentile latency (ms) | Number (integer) | > 0, harus > P95 | `680`, `950` |
+| I | VU | Virtual Users (concurrent users) | Number (integer) | > 0 | `50`, `100`, `200` |
+| J | CPU | CPU utilization | Percentage (0-100) | 0.00 - 100.00 | `45.5`, `78.2` |
+| K | Memory | Memory utilization | Percentage (0-100) | 0.00 - 100.00 | `62.3`, `85.7` |
+| L | Status | Overall test result | Dropdown | `PASS`, `FAIL` | `PASS` |
 
 ### Status Determination Logic
 
@@ -328,6 +329,26 @@ Performance test results dengan 11 kolom. Setiap baris = 1 skenario test.
 | Spike Test | 100→500→100 | 10-15 min | Sudden load changes |
 | Soak Test | 100-200 | 1-4 hours | Sustained load over time |
 | Peak Load | 300-500 | 30-60 min | Maximum expected load |
+
+### PerfTest Completeness Validation
+
+Untuk menandai Status = **PASS** (bukan PARTIAL), wajib lengkapi:
+- ✅ Threshold untuk P90, P95, P99 (jika ada data)
+- ✅ VU target vs VU aktual (bandingkan)
+- ✅ Threshold success criteria (RPS, Error Rate, CPU, Memory)
+- ✅ Scenario description, prerequisites, monitoring evidence
+- ✅ Decision/Recommendation (GO/NO-GO)
+- ✅ Report URL (valid URL, bukan placeholder)
+
+**Tandai PARTIAL jika:**
+- P50 kosong (tidak ada baseline latency)
+- P99 tidak menentukan PASS/FAIL (threshold P99 tidak ada)
+- VU aktual tidak dibandingkan dengan target
+- Scenario/prerequisites/monitoring evidence kosong
+- Notes hanya placeholder
+- Report URL dummy/placeholder
+
+Agent harus validasi kelengkapan sebelum generate. Jika ada field kosong/placeholder, tandai output sebagai `⚠️ PARTIAL: PerfTest incompletely filled` dan list field yang missing.
 
 ---
 

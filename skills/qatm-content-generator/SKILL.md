@@ -1,7 +1,7 @@
 ---
 name: qatm-content-generator
 description: Generate content untuk semua 12 tab QATM (QA Test Management) — Summary, External Test Report, Appendix, TC_Master, TC_Execution, BugReport, VAPT - Helper, VAPT - Detail Finding, VAPT - Evidence, API_Execution, API_Master, PerfTest. Output mencakup skenario test case (TC_Master + API_Master) dengan coverage Positive/Negative/Edge, priority mapping, scenario naming standard, Steps/Gherkin, Expected Result terukur, requirement traceability, bug report, VAPT findings, performance test results, dan validasi akhir.
-version: 1.2.1
+version: 1.3.0
 last_updated: 2026-12-09
 ---
 
@@ -339,6 +339,26 @@ Disajikan dalam **tabel markdown** untuk performance test results:
 - **JANGAN** mengarang nilai P99 dari P95
 - Status PASS/FAIL harus berdasarkan threshold yang **benar-benar diukur** — bila threshold P99 ada tetapi data P99 tidak ada, tandai sebagai `⚠️ PARTIAL: P99 threshold tidak bisa divalidasi`
 - QA wajib validasi manual apakah Peak P99 melebihi threshold sebelum menandai Status = PASS
+
+**⚠️ PerfTest Completeness Validation:**
+
+Untuk menandai Status = **PASS** (bukan PARTIAL), wajib lengkapi:
+- ✅ Threshold untuk P90, P95, P99 (jika ada data)
+- ✅ VU target vs VU aktual (bandingkan)
+- ✅ Threshold success criteria (RPS, Error Rate, CPU, Memory)
+- ✅ Scenario description, prerequisites, monitoring evidence
+- ✅ Decision/Recommendation (GO/NO-GO)
+- ✅ Report URL (valid URL, bukan placeholder)
+
+**Tandai PARTIAL jika:**
+- P50 kosong (tidak ada baseline latency)
+- P99 tidak menentukan PASS/FAIL (threshold P99 tidak ada)
+- VU aktual tidak dibandingkan dengan target
+- Scenario/prerequisites/monitoring evidence kosong
+- Notes hanya placeholder
+- Report URL dummy/placeholder
+
+**Agent harus:** Validasi kelengkapan sebelum generate. Jika ada field kosong/placeholder, tandai output sebagai `⚠️ PARTIAL: PerfTest incompletely filled` dan list field yang missing.
 
 #### G. External Test Report
 
@@ -945,6 +965,14 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 |-------|--------------|
 | **Status** | `TODO`, `PASSED`, `FAILED`, `BLOCKED`, `IN PROGRESS` |
 
+### External Test Report
+
+| Field | Valid Values |
+|-------|--------------|
+| **Status** | `In Review`, `Approved`, `Rejected`, `Completed` |
+| **Test Type** | `Functional`, `Performance`, `Security`, `Compatibility`, `Usability` |
+| **Environment** | `Dev`, `Staging / UAT`, `Production`, `All` |
+
 ### PerfTest
 
 | Field | Valid Values / Format | Validation Rules |
@@ -953,10 +981,11 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 | **Threshold** | `P95 < [X]ms` atau `P99 < [X]ms` | Harus specify percentile + latency |
 | **RPS** | Number > 0 | Integer atau decimal |
 | **Error Rate** | 0.00 - 100.00 | Percentage |
+| **P50** | Number > 0 | Baseline latency (wajib untuk completeness) |
 | **P90** | Number > 0 | Must be < P95 |
 | **P95** | Number > 0 | Must be < P99, harus < Threshold |
 | **P99** | Number > 0 | Must be > P95 |
-| **VU** | Integer > 0 | Virtual Users |
+| **VU** | Integer > 0 | Virtual Users (target vs aktual harus dibandingkan) |
 | **CPU** | 0.00 - 100.00 | Percentage |
 | **Memory** | 0.00 - 100.00 | Percentage |
 | **Status** | `PASS`, `FAIL` | Auto-determine atau manual |
@@ -964,6 +993,27 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 **Status Determination:**
 - **PASS** jika: P95/P99 < Threshold, Error Rate ≤ 1%, CPU ≤ 80%, Memory ≤ 85%
 - **FAIL** jika: salah satu kondisi di atas tidak terpenuhi
+
+**⚠️ Completeness Validation:**
+
+Untuk menandai Status = **PASS** (bukan PARTIAL), wajib lengkapi:
+- ✅ Threshold untuk P90, P95, P99 (jika ada data)
+- ✅ P50 sebagai baseline latency
+- ✅ VU target vs VU aktual (bandingkan)
+- ✅ Threshold success criteria (RPS, Error Rate, CPU, Memory)
+- ✅ Scenario description, prerequisites, monitoring evidence
+- ✅ Decision/Recommendation (GO/NO-GO)
+- ✅ Report URL (valid URL, bukan placeholder)
+
+**Tandai PARTIAL jika:**
+- P50 kosong (tidak ada baseline latency)
+- P99 tidak menentukan PASS/FAIL (threshold P99 tidak ada)
+- VU aktual tidak dibandingkan dengan target
+- Scenario/prerequisites/monitoring evidence kosong
+- Notes hanya placeholder
+- Report URL dummy/placeholder
+
+Agent harus validasi kelengkapan sebelum generate. Jika ada field kosong/placeholder, tandai output sebagai `⚠️ PARTIAL: PerfTest incompletely filled` dan list field yang missing.
 
 **Anti-fabrikasi:** Skill hanya format hasil, bukan generate metrics. Metrics harus dari hasil test aktual (K6, JMeter, dll).
 
