@@ -1,7 +1,7 @@
 ---
 name: qatm-content-generator
 description: Generate content untuk semua 12 tab QATM (QA Test Management) — Summary, External Test Report, Appendix, TC_Master, TC_Execution, BugReport, VAPT - Helper, VAPT - Detail Finding, VAPT - Evidence, API_Execution, API_Master, PerfTest. Output mencakup skenario test case (TC_Master + API_Master) dengan coverage Positive/Negative/Edge, priority mapping, scenario naming standard, Steps/Gherkin, Expected Result terukur, requirement traceability, bug report, VAPT findings, performance test results, dan validasi akhir.
-version: 1.1.0
+version: 1.2.0
 last_updated: 2026-12-09
 ---
 
@@ -916,6 +916,63 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 - ⚠️ ASUMSI: Response body field names (id, name, email, role, status, created_at) — berdasarkan common REST API convention
 - ⚠️ ASUMSI: Name field batas 1-100 karakter — tidak eksplisit di PRD
 - ❓ KONFIRMASI: Apakah email uniqueness divalidasi? Response untuk duplicate email? (409 Conflict?)
+
+## Data Validation & Dropdown Values
+
+**WAJIB** menggunakan nilai dropdown yang tepat sesuai tab/field. Jangan pakai nilai di luar list ini — sheet akan reject atau agent akan generate data invalid.
+
+### BugReport
+
+| Field | Valid Values |
+|-------|--------------|
+| **Type** | `Web`, `Mobile`, `API` (BUKAN `Bug`/`Improvement`/`Functional`) |
+| **Priority** | `Critical`, `High`, `Medium`, `Low` |
+| **Status** | `Open`, `In Progress`, `Fixed`, `Verified`, `In Progress VAPT`, `Done VAPT`, `Closed`, `Won't Fix`, `Reopen` |
+| **Environment** | `Dev`, `Staging/UAT`, `Production` |
+
+### TC_Master & API_Master
+
+| Field | Valid Values |
+|-------|--------------|
+| **Priority** | `Critical`, `High`, `Medium`, `Low`, `Lowest` |
+| **Platform** | `Web`, `Mobile`, `Web & Mobile` |
+| **Test Type** | `Positive`, `Negative`, `Edge Case` |
+| **Automated** | `Automated`, `To Do`, `Manual`, `Cannot be Automated` |
+
+### TC_Execution & API_Execution
+
+| Field | Valid Values |
+|-------|--------------|
+| **Status** | `TODO`, `PASSED`, `FAILED`, `BLOCKED`, `IN PROGRESS` |
+
+### PerfTest
+
+| Field | Valid Values |
+|-------|--------------|
+| **Status** | `PASS`, `FAIL` |
+
+### VAPT - Detail Finding
+
+| Field | Valid Values |
+|-------|--------------|
+| **Status Fix (Dev/Pentester)** | `Todo`, `On Progress Remediation`, `Ready to Retest`, `On Progress`, `Retest`, `Done`, `Accepted`, `False Positive`, `Duplicate` |
+| **Status Re-VAPT (Pentester)** | `Open`, `Closed` |
+| **Risk** | `Critical`, `High`, `Medium`, `Low`, `Info` |
+| **Perban BSSN** | `Web`, `Mobile` |
+| **Environment** | `Dev`, `Staging`, `UAT`, `Production` |
+
+### Summary
+
+| Field | Valid Values |
+|-------|--------------|
+| **Environment** | `Dev`, `Staging/UAT`, `Production` |
+
+### Validation Rules
+
+1. **Case-sensitive** — gunakan exact case (e.g., `Critical` bukan `critical`)
+2. **No custom values** — jangan invent nilai baru (e.g., `Functional` bukan valid untuk BugReport Type)
+3. **Cross-tab consistency** — Status values harus konsisten antar-tab (e.g., VAPT Status Re-VAPT di Detail Finding dan Evidence harus sama)
+4. **Priority alignment** — TC_Master/API_Master pakai 5 nilai (`Critical/High/Medium/Low/Lowest`), BugReport pakai 4 nilai (`Critical/High/Medium/Low`) — jangan tertukar
 
 ## Batasan
 
