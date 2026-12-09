@@ -109,7 +109,7 @@
 
 | Issue | Status | Description |
 |-------|--------|-------------|
-| TEST-7409 | Done | 11 skills, commentId 32558 (sweep #53), handoff final |
+| TEST-7409 | Done | 11 skills, commentId 32565, handoff final |
 
 ---
 
