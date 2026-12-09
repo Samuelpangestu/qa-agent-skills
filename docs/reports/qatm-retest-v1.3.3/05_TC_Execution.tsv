@@ -1,0 +1,7 @@
+TC_ID	SubModul	Feature	Priority	Platform	Scenario	[AUTO] Test Level	2026-12-01	2026-12-02	2026-12-03	2026-12-04	2026-12-05	[AUTO] Latest Status
+1.1.001	1.1	Login Page	Critical	Web & Mobile	User Successfully Logs In with Valid Credentials		PASSED	PASSED	PASSED	PASSED	PASSED	PASSED
+1.1.002	1.1	Login Page	High	Web & Mobile	User Failed to Log In with Invalid Password		PASSED	PASSED	PASSED	PASSED	PASSED	PASSED
+1.1.003	1.1	Login Page	High	Web & Mobile	User Failed to Log In with Empty Password		PASSED	PASSED	PASSED	PASSED	PASSED	PASSED
+1.1.004	1.1	Login Page	Medium	Web & Mobile	User Failed to Log In with Invalid Email Format		PASSED	PASSED	PASSED	PASSED	PASSED	PASSED
+1.1.005	1.1	Login Page	Critical	Web & Mobile	Guest Failed to Access Dashboard Without Login		PASSED	PASSED	PASSED	PASSED	PASSED	PASSED
+1.1.006	1.1	Login Page	Medium	Web & Mobile	User Successfully Logs In with Maximum Password Length		FAILED	FAILED	FAILED	BLOCKED	BLOCKED	BLOCKED

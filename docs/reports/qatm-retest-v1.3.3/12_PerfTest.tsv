@@ -1,0 +1,4 @@
+Scenario	Threshold	RPS	Error Rate	P50	P90	P95	P99	VU	CPU	Memory	Status	Decision	Run ID	Duration	Total Requests	Notes
+Login API Load Test	P95 < 500ms	100	0.50	120	350	450	480	50	45.2	62.3	PASS	APPROVED	RUN-20261205-001	30m	180000	All metrics within threshold
+Login API Stress Test	P95 < 1000ms	500	2.50	250	750	920	1200	200	78.5	81.2	FAIL	REJECTED	RUN-20261205-002	45m	900000	P99 exceeds threshold, high error rate
+Login API Baseline	P95 < 300ms	50	0.10	80	200	280		100	30.0	40.0	INCONCLUSIVE	PENDING	RUN-20261205-003	15m	45000	Missing P99 data from tool

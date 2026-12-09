@@ -1,0 +1,17 @@
+Field	Value
+Project	SINET Mobile App
+Module	1 (Authentication)
+SubModul	1.1 (Login)
+QA Lead	Samuel Pangestu
+PIC QA	Pingu
+Base URL	https://sinet.peruri.co.id
+API Version	v1
+Authentication	Bearer Token
+Environment	Staging / UAT
+Total TC	6
+Passed	4
+Failed	1
+Blocked	1
+Open Blocker	0
+Open Bug	1
+Pass Rate	66.67%

@@ -1,0 +1,4 @@
+Finding ID	Finding Name	Status Re-VAPT	Risk Level	Adjusted Risk	Remediation Status
+vapt-login-001	SQL Injection in Login Form	Closed	High	Medium	Verified fixed
+vapt-login-002	XSS in Error Message	Open	Medium	Low	Pending retest
+vapt-login-003	Session Fixation	Closed	Critical	High	Verified fixed

@@ -1,0 +1,4 @@
+TC_ID	SubModul	Feature	Priority	Platform	Scenario	[AUTO] Test Level	2026-12-01	2026-12-02	2026-12-03	2026-12-04	2026-12-05	[AUTO] Latest Status
+API.AUTH.LOG.001	1.1	Login API	Critical	API	User Successfully Authenticates via API -- 200		PASSED	PASSED	PASSED	PASSED	PASSED	PASSED
+API.AUTH.LOG.002	1.1	Login API	Critical	API	User Failed to Authenticate with Invalid Token -- 401		PASSED	PASSED	PASSED	PASSED	PASSED	PASSED
+API.AUTH.LOG.003	1.1	Login API	High	API	User Failed to Authenticate with Expired Token -- 401		FAILED	FAILED	FAILED	FAILED	FAILED	FAILED

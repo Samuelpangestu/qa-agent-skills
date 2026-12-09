@@ -1,0 +1,4 @@
+Section	Content
+Workflow	1. PRD Review → 2. TC Generation → 3. Execution → 4. Bug Report → 5. VAPT → 6. PerfTest → 7. Summary
+Glossary	QATM: QA Test Management | TC: Test Case | VAPT: Vulnerability Assessment & Penetration Testing | PerfTest: Performance Test
+References	QATM Sheet: 1Ewn7SYhlhAq0lIRE11tlPzj-VeiZxQNTO8j-oFc8gQ0 | Skill: qatm-content-generator v1.3.3 | Template: 09_QATM.md v2.1
