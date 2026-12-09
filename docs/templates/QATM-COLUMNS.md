@@ -301,7 +301,7 @@ Shortcut:    Verified → Closed (no VAPT needed)
 | B | App | Nama aplikasi/platform VAPT | — |
 | C | Ver | Versi aplikasi/build number | — |
 | D | Scp | Platform/scope fitur VAPT | — |
-| E | Status Fix (Dev/Pentester) | Status remediation | `Todo`, `On Progress Remediation`, `Ready to Retest`, `On Progress`, `Retest`, `Done`, `Accepted`, `False Positive`, `Duplicate` |
+| E | Status Fix (Dev/Pentester) | Status remediation | `Todo`, `On Progress Remediation`, `Ready to Retest`, `On Progress Retest`, `Done`, `Accepted`, `False Positive`, `Duplicated`, `Out of Scope` |
 | F | Status Re-VAPT (Pentester) | Status re-test | `Open` atau `Closed`; Partially closed = masih Open |
 | G | Risk | Tingkat risiko awal (CVSS 4.0) | `Critical`, `High`, `Medium`, `Low`, `Info` |
 | H | Adjusted Risk | Risiko final setelah mitigasi | Justifikasi dengan mempertimbangkan mitigasi, proses bisnis, attack vector |
@@ -315,13 +315,13 @@ Shortcut:    Verified → Closed (no VAPT needed)
 | P | Finding Closed Date | Tanggal selesai diperbaiki | Bisa juga Quarter (Q1 2026) |
 | Q | Target Remediation Date | [AUTO] Deadline berdasarkan SLA | Critical: 1 hari, High: 3, Medium: 7, Low: 10 |
 | R | Time to Remediate | [AUTO] Total hari perbaikan | (+): sisa hari; (-): terlambat |
-| S | Security Tester | Nama perusahaan/organisasi pentester | — |
-| T | Perban BSSN | Klasifikasi Peraturan BSSN No. 4/2021 | Web/Mobile |
-| U | OWASP (All Platform) | Kategorisasi OWASP Top 10 2025 | — |
-| V | OWASP (Specific Platform) | Kategori detail per platform | Web (2025), Mobile (2024), API (2023), LLM (2025), Infrastructure (2024) |
+| S | Security Tester | Nama perusahaan/organisasi pentester | `Peruri`, `BSSN`, `MII`, `Telkomsigma` |
+| T | Perban BSSN | Klasifikasi Peraturan BSSN No. 4/2021 | `Web`, `Mobile`, `N/A` |
+| U | OWASP (All Platform) | Kategorisasi OWASP Top 10 2025 | `A01:2025`, `A02:2025`, `A03:2025`, `A04:2025`, `A05:2025`, `A06:2025`, `A07:2025`, `A08:2025`, `A09:2025`, `A10:2025` |
+| V | OWASP (Specific Platform) | Kategori detail per platform | Web: `M1:2024`-`M10:2024`, API: `API1:2023`-`API10:2023`, LLM: `LLM01:2025`-`LLM10:2025`, ISR: `ISR1`-`ISR10` |
 | W | Tested By | Personil yang menguji dan menginput data | — |
 | X | Reporter | Personil reporting atau Lead Pentester | — |
-| Y | Envi | Lingkungan pengujian | `Dev`, `Staging`, `UAT`, `Production` |
+| Y | Envi | Lingkungan pengujian | `Dev`, `Staging / UAT`, `Production`, `All` |
 | Z | System PIC | Penanggung jawab teknis | Engineer, Head of Engineer, Principal |
 
 ---
