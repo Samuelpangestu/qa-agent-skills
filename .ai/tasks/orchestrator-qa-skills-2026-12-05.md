@@ -1,6 +1,6 @@
 # Koordinasi QA Agent Skills
 
-Pembaruan: 9 Des 2026 11:20 WIB (sweep #58 — via scheduled-task:940c2948). Status: **PHASE 1 CLEAR FINAL** — marker ~/QA_AGENT_SKILLS_PHASE1_CLEAR.done created, semua stale-commit ref diganti tag v1.0.0@7272423. Tidak ada pekerjaan otonom tersisa. HEAD ad4901a. Tag v1.0.0 dieksekusi oleh Samuel/Pingu, Mac handoff final appended di HANDOFF-FINAL.md.
+Pembaruan: 9 Des 2026 11:20 WIB (sweep #58 — via scheduled-task:940c2948). Status: **PHASE 1 CLEAR FINAL** — marker ~/QA_AGENT_SKILLS_PHASE1_CLEAR.done created, semua stale-commit ref diganti tag v1.0.0@7272423. Tidak ada pekerjaan otonom tersisa. HEAD v1.0.0@7272423. Tag v1.0.0 dieksekusi oleh Samuel/Pingu, Mac handoff final appended di HANDOFF-FINAL.md.
 
 ## Tujuan dan batas
 
@@ -8,7 +8,7 @@ Phase 1 complete. Jangan merge, tag, rilis, deploy, atau putuskan scope. Eskalas
 
 ## Keadaan dan bukti (verified sweep #56)
 
-- Branch: `main`. HEAD `3681696`. Clean working tree.
+- Branch: `main`. HEAD `v1.0.0@7272423`. Clean working tree.
 - Tag: v1.0.0 live di GitHub (dieksekusi oleh Samuel/Pingu via commit 5d90ccf).
 - 11 skills: 10 DONE, 1 PARTIAL (qa-web-automation-peruri).
 - plugin.json: **ADA** di `plugins/plugin.json` (117 lines, 11 skills, v1.0.0).
@@ -17,7 +17,7 @@ Phase 1 complete. Jangan merge, tag, rilis, deploy, atau putuskan scope. Eskalas
 - PR open: 0.
 - Evidence: test/SKILL-TESTING-EVIDENCE-v1.0.0.md (0 PENDING, 22 EVIDENCE READY).
 - HANDOFF-FINAL.md: 10/10 checklist verified.
-- _AGGREGATOR.md @ 59ee368.
+- _AGGREGATOR.md @ v1.0.0@7272423.
 
 ## 11 Skills — Final Status
 

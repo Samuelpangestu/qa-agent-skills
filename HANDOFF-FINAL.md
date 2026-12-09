@@ -191,7 +191,7 @@
 - ✅ Tag v1.0.0@7272423 stable, no new HEAD ref exposed
 
 ### Evidence
-- `git ls-remote origin HEAD`: 3681696 matches main
+- `git ls-remote origin HEAD`: matches main (verified at sweep #58, 26c21b3)
 - `git tag -l v1.0.0`: 7272423
 - `gh pr list`: 0 open
 
