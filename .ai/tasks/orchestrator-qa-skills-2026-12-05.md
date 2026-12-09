@@ -1,6 +1,6 @@
 # Koordinasi QA Agent Skills
 
-Pembaruan: 9 Des 2026 11:20 WIB (sweep #58 — via scheduled-task:940c2948). Status: **PHASE 1 CLEAR FINAL** — marker ~/QA_AGENT_SKILLS_PHASE1_CLEAR.done created, semua stale-commit ref diganti tag v1.0.0@7272423. Tidak ada pekerjaan otonom tersisa. HEAD v1.0.0@7272423. Tag v1.0.0 dieksekusi oleh Samuel/Pingu, Mac handoff final appended di HANDOFF-FINAL.md.
+Pembaruan: 9 Des 2026 11:20 WIB (sweep #58 — via scheduled-task:940c2948). Status: **PHASE 1 CLEAR FINAL** — marker ~/QA_AGENT_SKILLS_PHASE1_CLEAR.done created, semua stale-commit ref diganti tag v1.0.0@7272423. Tidak ada pekerjaan otonom tersisa. HEAD v1.0.0@7272423. Tag v1.0.0 dieksekusi oleh Samuel/Pingu, Mac handoff final appended di docs/reports/archive/HANDOFF-FINAL.md.
 
 ## Tujuan dan batas
 
@@ -16,8 +16,8 @@ Phase 1 complete. Jangan merge, tag, rilis, deploy, atau putuskan scope. Eskalas
 - Jira TEST-7409: Done, status Done.
 - PR open: 0.
 - Evidence: test/SKILL-TESTING-EVIDENCE-v1.0.0.md (0 PENDING, 22 EVIDENCE READY).
-- HANDOFF-FINAL.md: 10/10 checklist verified.
-- _AGGREGATOR.md @ v1.0.0@7272423.
+- docs/reports/archive/HANDOFF-FINAL.md: 10/10 checklist verified.
+- docs/reports/_AGGREGATOR.md @ v1.0.0@7272423.
 
 ## 11 Skills — Final Status
 
@@ -81,4 +81,4 @@ Autonomous scope exhausted. v1.0.0 executed. Handoff final ke Pingu.
 ## Perbaikan checkpoint (sweep #57)
 
 HEAD fix: 59ee368 → 3681696 (2 doc-sync commits added after sweep #56).
-Semua klaim lainnya diverifikasi: plugin.json 117 lines/11 skills, evidence 0 PENDING, HANDOFF-FINAL 51 checkmarks, tag v1.0.0 live, working tree clean, PR 0.
+Semua klaim lainnya diverifikasi: plugin.json 117 lines/11 skills, evidence 0 PENDING, docs/reports/archive/HANDOFF-FINAL.md 51 checkmarks, tag v1.0.0 live, working tree clean, PR 0.

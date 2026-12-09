@@ -141,7 +141,7 @@ echo "-----------------------------------"
 [ -f "examples/execution-summary-contoh.md" ] && check "Execution Summary example exists" 0 || check "Execution Summary example exists" 1
 
 # Check examples untuk automation
-[ -f "examples/qa-web-automation/login-success.spec.ts" ] && check "Playwright general example exists" 0 || check "Playwright general example exists" 1
+[ -f "examples/qa-web-automation/login-example.spec.ts" ] && check "Playwright general example exists" 0 || check "Playwright general example exists" 1
 [ -f "examples/qa-web-automation-peruri/login-success.spec.ts" ] && check "Playwright Peruri example exists" 0 || check "Playwright Peruri example exists" 1
 
 echo ""

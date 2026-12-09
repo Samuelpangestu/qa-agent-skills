@@ -239,9 +239,24 @@ Contoh dokumen terisi ada di folder `examples/`:
 - Istilah teknis tetap dalam **Bahasa English** (misal: test plan, test case, defect, severity)
 - Keputusan PASS/FAIL dan GO/NO-GO tetap dalam English
 
-## Kontribusi
+## Dokumentasi Lengkap
 
-Lihat [CONTRIBUTING.md](CONTRIBUTING.md) untuk panduan kontribusi.
+Peta dokumentasi lengkap ada di [`docs/README.md`](docs/README.md) — mulai dari arsitektur, skills, rules, templates, testing evidence, reports/archive, measurement, sampai kontribusi. Baca peta itu dulu untuk navigasi penuh.
+
+## Versioning
+
+Repo ini mengikuti [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html). Kebijakan versioning lengkap (kapan bump MAJOR/MINOR/PATCH, hubungan tag vs plugin.json vs versi per skill, checklist release + consumer pin) ada di [`docs/VERSIONING.md`](docs/VERSIONING.md).
+
+**Current:** v1.0.0 (tag v1.0.0@7272423) | Plugin: v1.0.0 | Rules: v0.7.0 | Skills: 8x v1.0.0, 2x v1.1.0
+
+## Changelog
+
+- [CHANGELOG.md](CHANGELOG.md) — Repo-level changelog
+- [rules/CHANGELOG.md](rules/CHANGELOG.md) — Rule-level changelog
+
+## Status
+
+11 skills: 10 DONE, 1 PARTIAL (qa-web-automation-peruri). Detail lengkap di [`docs/reports/_AGGREGATOR.md`](docs/reports/_AGGREGATOR.md).
 
 ## Lisensi
 

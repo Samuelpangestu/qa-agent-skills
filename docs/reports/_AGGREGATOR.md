@@ -122,7 +122,7 @@
 | SAST-IMPLEMENTATION | docs/SAST-IMPLEMENTATION.md | SAST proposal |
 | QA-SKILLS-TEST-PLAN | test/QA-SKILLS-TEST-PLAN.md | Test plan for Pingu |
 | qa-application-review | test/qa-application-review.md | Per-skill report |
-| AGGREGATOR | _AGGREGATOR.md | This file |
+| AGGREGATOR | docs/reports/_AGGREGATOR.md | This file |
 
 ---
 

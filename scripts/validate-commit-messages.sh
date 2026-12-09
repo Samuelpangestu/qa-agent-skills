@@ -6,7 +6,7 @@
 set -euo pipefail
 
 COMMIT_RANGE="${1:-HEAD~10..HEAD}"
-REPORT_FILE="commit-validation-report.md"
+REPORT_FILE="docs/reports/archive/commit-validation-report.md"
 
 echo "# Commit Message Validation Report" > "$REPORT_FILE"
 echo "" >> "$REPORT_FILE"
