@@ -13,7 +13,7 @@ Menghasilkan content siap pakai untuk **semua 12 tab QATM** (Google Sheets `[Sub
 - **API_Master** (kolom A-Q) — master test case API
 - **BugReport** (kolom A-V) — defect tracking
 - **VAPT - Detail Finding** (kolom A-Z) — security findings
-- **VAPT - Evidence** (kolom A-P) — VAPT evidence & PoC
+- **VAPT - Evidence** (kolom A-Z) — VAPT evidence & PoC
 - **PerfTest** — performance test results
 - **External Test Report** — laporan test eksternal
 - **Summary, TC_Execution, API_Execution, VAPT - Helper, Appendix** — referensi format dan aturan

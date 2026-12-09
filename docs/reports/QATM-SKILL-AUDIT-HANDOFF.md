@@ -68,8 +68,11 @@ Samuel requested a comprehensive audit of the `qatm-content-generator` skill to 
 - Agents wouldn't know if these columns exist or what they're for
 
 **Fix Applied**:
-- Changed to explicit note: `[Kolom F-O tidak terdokumentasi di sheet notes]`
-- Confirmed A-P range is correct per QATM-COLUMNS.md
+- Updated to complete 26 kolom A-Z structure:
+  - A-E: Core fields (No, App, Scp, Finding Name, PoC Description)
+  - F-O: PoC Evidence 1-10 (10 kolom untuk screenshot/evidence PoC)
+  - P: Re-VAPT Description
+  - Q-Z: Re-VAPT Evidence 1-10 (10 kolom untuk screenshot/evidence re-test)
 
 #### 4. Summary Tab Missing Field Reference
 **Location**: Lines 335-344
@@ -141,14 +144,14 @@ Agents can now:
 ## Changes Made
 
 **File**: `skills/qatm-content-generator/SKILL.md`
-- **+40 lines added**
-- **-13 lines removed**
-- **Net change**: +27 lines
+- **+13 lines added**
+- **-3 lines removed**
+- **Net change**: +10 lines
 
 **Key Changes**:
 1. Resolved scope contradiction (lines 760, 874, 288-325)
 2. Fixed TC_Execution & API_Execution reference formats
-3. Clarified VAPT - Evidence column range
+3. Updated VAPT - Evidence to 26 kolom A-Z (F-O: PoC Evidence 1-10, Q-Z: Re-VAPT Evidence 1-10)
 4. Added Summary field reference
 5. Documented undefined tabs (External Test Report, VAPT - Helper)
 
