@@ -28,6 +28,10 @@ Apakah kamu perlu...
 │  └─ Generate skenario/test case siap QATM dari PRD/AC/requirement?
 │     └─ → pakai qatm-content-generator
 │
+├─ 📚 PRODUCT KNOWLEDGE
+│  └─ Dokumentasi product knowledge (architecture, user journey, capability matrix)?
+│     └─ → pakai product-knowledge
+│
 ├─ 📊 LAPORAN & DOKUMEN EKSEKUSI
 │  ├─ Buat SIT Report dari hasil testing?
 │  ├─ Buat Execution Summary?
@@ -41,9 +45,15 @@ Apakah kamu perlu...
 │  └─ Repo INADigital dengan Speed lane?
 │     └─ → pakai qa-web-automation-peruri
 │
-└─ ✅ REVIEW & COMPLIANCE
-   └─ Cek code sebelum MR agar minim feedback AI reviewer?
-      └─ → pakai ai-review-compliance
+├─ ✅ REVIEW & COMPLIANCE
+│  ├─ Cek code sebelum MR agar minim feedback AI reviewer?
+│  │  └─ → pakai ai-review-compliance
+│  └─ Review application code untuk security & data integrity?
+│     └─ → pakai qa-application-review
+│
+└─ 🧪 TESTING SKILL
+   └─ Validasi & testing skill QA agent (loop MR, verifikasi)?
+      └─ → pakai qa-skills-testing
 ```
 
 ## Perbedaan Skill yang Sering Membingungkan
@@ -130,6 +140,9 @@ Skill yang dipakai: test-manager
 | `uat-doc` | Generator dokumen UAT dari template | File UAT Report markdown |
 | `test-reporting` | Generator SIT Report + Execution Summary | File laporan markdown |
 | `ai-review-compliance` | Rule AI review (R1-R21) + CLI self-check (review.py) | Code compliant + laporan review |
+| `qa-application-review` | Static analysis application-level QA rules (QA-PRD-002/004, QA-SEC-001..005) | Compliance report markdown |
+| `product-knowledge` | Dokumentasi product knowledge dengan visual wajib (architecture, user journey, capability matrix) | File dokumentasi markdown + diagram |
+| `qa-skills-testing` | Validasi & testing skill QA agent — loop MR test per rule | Test report + checklist |
 
 ## Cara Pakai
 

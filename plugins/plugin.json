@@ -25,43 +25,78 @@
       "name": "qa-web-automation",
       "description": "Buat, perbaiki, atau jalankan test web automation Playwright yang stabil dan mudah dirawat",
       "path": "skills/qa-web-automation/SKILL.md",
-      "category": "automation"
+      "category": "automation",
+      "version": "1.0.0"
     },
     {
       "name": "qa-web-automation-peruri",
       "description": "Buat, perbaiki, atau jalankan test Speed lane Playwright di repo INADigital",
       "path": "skills/qa-web-automation-peruri/SKILL.md",
-      "category": "automation"
+      "category": "automation",
+      "version": "1.0.0"
     },
     {
       "name": "test-manager",
       "description": "Merencanakan, memantau, dan mengendalikan pengujian sesuai ISTQB CTAL-TM",
       "path": "skills/test-manager/SKILL.md",
-      "category": "management"
+      "category": "management",
+      "version": "1.0.0"
     },
     {
       "name": "test-plan-doc",
       "description": "Buat dokumen Test Plan lengkap dari template 01_TEST_PLAN.md",
       "path": "skills/test-plan-doc/SKILL.md",
-      "category": "documentation"
+      "category": "documentation",
+      "version": "1.0.0"
     },
     {
       "name": "uat-doc",
       "description": "Buat dokumen dan laporan UAT dari template 03_UAT_REPORT.md",
       "path": "skills/uat-doc/SKILL.md",
-      "category": "documentation"
+      "category": "documentation",
+      "version": "1.0.0"
     },
     {
       "name": "test-reporting",
       "description": "Buat laporan test v1 (SIT Report + Test Execution Summary) dari data eksekusi QATM",
       "path": "skills/test-reporting/SKILL.md",
-      "category": "reporting"
+      "category": "reporting",
+      "version": "1.0.0"
     },
     {
       "name": "ai-review-compliance",
       "description": "Memastikan code mematuhi rule AI review (R1-R21) sehingga minim feedback dari AI reviewer",
       "path": "skills/ai-review-compliance/SKILL.md",
-      "category": "review"
+      "category": "compliance",
+      "version": "1.0.0"
+    },
+    {
+      "name": "qa-skills-testing",
+      "description": "Validasi dan testing skill QA agent — loop MR test per rule, positif/negatif/edge, verifikasi compliance, dan generate test report",
+      "path": "skills/qa-skills-testing/SKILL.md",
+      "category": "testing",
+      "version": "1.1.0"
+    },
+    {
+      "name": "product-knowledge",
+      "description": "Dokumentasi product knowledge lengkap dengan visual wajib (architecture diagram, user journey, capability matrix)",
+      "path": "skills/product-knowledge/SKILL.md",
+      "category": "knowledge",
+      "version": "1.1.0"
+    },
+    {
+      "name": "qatm-content-generator",
+      "description": "Generate TC_Master dan API_Master dari PRD lengkap — output QATM-compliant spreadsheet-ready content",
+      "path": "skills/qatm-content-generator/SKILL.md",
+      "category": "generator",
+      "version": "1.0.0"
+    },
+    {
+      "name": "qa-application-review",
+      "description": "Validate application-level QA rules (QA-PRD-002/004, QA-SEC-001..005) via static analysis patterns",
+      "path": "skills/qa-application-review/SKILL.md",
+      "category": "review",
+      "version": "1.0.0"
     }
   ],
   "templates": {
