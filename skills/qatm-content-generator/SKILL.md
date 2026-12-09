@@ -304,13 +304,20 @@ Disajikan dalam **tabel markdown** untuk security findings:
 
 **Sumber:** Hanya dari laporan VAPT input. **JANGAN fabrikasi finding.**
 
-#### E. VAPT - Evidence — Kolom A-P
+#### E. VAPT - Evidence — Kolom A, B, C, D, E, P
 
-Disajikan dalam **tabel markdown** untuk VAPT evidence & PoC:
+Disajikan dalam **tabel markdown** untuk VAPT evidence & PoC. Berdasarkan QATM_SHEET_NOTES.md, hanya 6 kolom yang terdokumentasi:
 
 ```
-| No | App | Scp | Finding Name | Proof of Concept (PoC) Description | ... | Re-VAPT Description |
+| No | App | Scp | Finding Name | Proof of Concept (PoC) Description | Re-VAPT Description |
 ```
+
+- **A (No):** Kode nomor temuan (contoh: vapt-bgn-ds-001)
+- **B (App):** Nama aplikasi/platform
+- **C (Scp):** Versi aplikasi/build number
+- **D (Finding Name):** Platform/scope fitur VAPT
+- **E (Proof of Concept):** Langkah sistematis reproduksi temuan, parameter, payload, alur eksploitasi
+- **P (Re-VAPT Description):** Hasil analisis setelah perbaikan Developer
 
 **Sumber:** Hanya dari evidence input nyata. **JANGAN fabrikasi evidence.**
 
