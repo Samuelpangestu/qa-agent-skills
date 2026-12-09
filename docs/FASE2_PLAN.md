@@ -173,7 +173,7 @@ Review internal → PR → Samuel approval → Merge → Retest
 | Kegiatan | Deskripsi |
 |----------|-----------|
 | Retest | Ulangi test positif/negatif untuk semua item yang difix |
-| Update evidence | Update test/SKILL-TESTING-EVIDENCE-v1.1.0.md |
+| Update evidence | Update test/SKILL-TESTING-EVIDENCE-v1.x.md |
 | Update Confluence | Sync 1:1 SKILL.md → Confluence child pages |
 | Update Jira | TEST-7409 comment dengan hasil Fase 2 |
 | Update changelog | CHANGELOG.md (root) + rules/CHANGELOG.md |
@@ -222,7 +222,7 @@ Fase 2 dianggap **DONE** jika:
 - [ ] **Temuan terdokumentasi:** Semua temuan tercatat dengan severity, area, deskripsi
 - [ ] **Fix selesai:** Semua temuan valid (BLOCKER + WARNING) sudah difix via branch + PR
 - [ ] **Retest selesai:** Semua fix diretest, test report updated
-- [ ] **Evidence updated:** test/SKILL-TESTING-EVIDENCE-v1.1.0.md lengkap
+- [ ] **Evidence updated:** test/SKILL-TESTING-EVIDENCE-v1.x.md lengkap
 - [ ] **Confluence synced:** 12 halaman (parent + 11 child) 1:1 dengan SKILL.md terbaru
 - [ ] **Jira updated:** TEST-7409 comment dengan hasil Fase 2
 - [ ] **Changelog updated:** CHANGELOG.md + rules/CHANGELOG.md
@@ -295,7 +295,7 @@ Mengikuti [docs/VERSIONING.md](./VERSIONING.md):
 | Test report per rule | Markdown | test/FASE2-TEST-REPORT-RULES.md |
 | Temuan list | Markdown | docs/reports/FASE2-FINDINGS.md |
 | Fix PRs | GitHub PRs | Branch per fix batch |
-| Updated evidence | Markdown | test/SKILL-TESTING-EVIDENCE-v1.1.0.md |
+| Updated evidence | Markdown | test/SKILL-TESTING-EVIDENCE-v1.x.md |
 | Confluence sync | Confluence pages | 12 halaman updated |
 | Jira update | Jira comment | TEST-7409 |
 | Changelog | Markdown | CHANGELOG.md + rules/CHANGELOG.md |
