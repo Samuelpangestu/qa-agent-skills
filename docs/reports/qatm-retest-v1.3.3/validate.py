@@ -38,7 +38,7 @@ validate('Summary', [
 # === Tab 02: External Test Report ===
 h, rows = check_file('/tmp/qatm-retest-v1.3.3/02_External_Test_Report.tsv', 'ExtReport')
 ext_status = {'Not Started', 'In Review', 'Approved', 'Rejected', 'Not Applicable'}
-ext_overall = {'+Ready for Closure', ''}
+ext_overall = {'Ready for Closure', ''}
 ext_type = {'Functional', 'Performance', 'Security', 'Compatibility', 'Usability'}
 ext_env = {'Dev', 'Staging / UAT', 'Production', 'All'}
 col_count = len(h)
