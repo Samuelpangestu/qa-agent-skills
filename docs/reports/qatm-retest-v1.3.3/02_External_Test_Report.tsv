@@ -1,3 +1,3 @@
 Report ID	Test Type	Test Name	Vendor	Environment	Status	Overall	Start Date	End Date	Scope	Findings	Recommendations	Report URL	Notes
-ETR-001	Functional	UAT Login Test	Internal QA	Staging / UAT	Approved	+Ready for Closure	2026-12-01	2026-12-05	Login flow	2 minor UI issues	All critical paths pass	https://docs.peruri.co.id/etr-001	UAT completed successfully
+ETR-001	Functional	UAT Login Test	Internal QA	Staging / UAT	Approved	Ready for Closure	2026-12-01	2026-12-05	Login flow	2 minor UI issues	All critical paths pass	https://docs.peruri.co.id/etr-001	UAT completed successfully
 ETR-002	Security	Pentest Login	Peruri	Staging / UAT	In Review		2026-12-06	2026-12-08	Authentication	3 findings	Remediation in progress	https://docs.peruri.co.id/etr-002	Pending retest
