@@ -13,7 +13,7 @@ Menghasilkan content siap pakai untuk **semua 12 tab QATM** (Google Sheets `[Sub
 - **API_Master** (kolom A-Q) — master test case API
 - **BugReport** (kolom A-V) — defect tracking
 - **VAPT - Detail Finding** (kolom A-Z) — security findings
-- **VAPT - Evidence** (kolom A-P) — VAPT evidence & PoC
+- **VAPT - Evidence** (kolom A-Z) — VAPT evidence & PoC
 - **PerfTest** — performance test results
 - **External Test Report** — laporan test eksternal
 - **Summary, TC_Execution, API_Execution, VAPT - Helper, Appendix** — referensi format dan aturan
@@ -304,13 +304,23 @@ Disajikan dalam **tabel markdown** untuk security findings:
 
 **Sumber:** Hanya dari laporan VAPT input. **JANGAN fabrikasi finding.**
 
-#### E. VAPT - Evidence — Kolom A-P
+#### E. VAPT - Evidence — Kolom A-Z (26 kolom)
 
-Disajikan dalam **tabel markdown** untuk VAPT evidence & PoC:
+Disajikan dalam **tabel markdown** untuk VAPT evidence & PoC. Struktur lengkap 26 kolom:
 
 ```
-| No | App | Scp | Finding Name | Proof of Concept (PoC) Description | ... | Re-VAPT Description |
+| No | App | Scp | Finding Name | Proof of Concept (PoC) Description | PoC Evidence 1 | PoC Evidence 2 | PoC Evidence 3 | PoC Evidence 4 | PoC Evidence 5 | PoC Evidence 6 | PoC Evidence 7 | PoC Evidence 8 | PoC Evidence 9 | PoC Evidence 10 | Re-VAPT Description | Re-VAPT Evidence 1 | Re-VAPT Evidence 2 | Re-VAPT Evidence 3 | Re-VAPT Evidence 4 | Re-VAPT Evidence 5 | Re-VAPT Evidence 6 | Re-VAPT Evidence 7 | Re-VAPT Evidence 8 | Re-VAPT Evidence 9 | Re-VAPT Evidence 10 |
 ```
+
+**Struktur Kolom:**
+- **A (No):** Kode nomor temuan (contoh: vapt-bgn-ds-001)
+- **B (App):** Nama aplikasi/platform
+- **C (Scp):** Versi aplikasi/build number
+- **D (Finding Name):** Platform/scope fitur VAPT
+- **E (Proof of Concept Description):** Langkah sistematis reproduksi temuan, parameter, payload, alur eksploitasi
+- **F-O (PoC Evidence 1-10):** 10 kolom untuk screenshot/evidence PoC (URL gambar, video, atau link bukti)
+- **P (Re-VAPT Description):** Hasil analisis setelah perbaikan Developer - apakah celah sudah tertutup, muncul celah baru, atau accepted
+- **Q-Z (Re-VAPT Evidence 1-10):** 10 kolom untuk screenshot/evidence re-test (URL gambar, video, atau link bukti)
 
 **Sumber:** Hanya dari evidence input nyata. **JANGAN fabrikasi evidence.**
 
