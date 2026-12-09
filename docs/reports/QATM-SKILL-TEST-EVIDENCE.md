@@ -193,7 +193,7 @@ Finding hanya diformat bila user memberikan laporan VAPT dari pentester/vendor.
 
 ## Tab 9: VAPT - Evidence
 
-**Purpose:** VAPT evidence & PoC (6 kolom terdokumentasi: A, B, C, D, E, P)
+**Purpose:** VAPT evidence & PoC (26 kolom: A-Z)
 
 **Input:** Tidak ada (evidence hanya dari hasil VAPT nyata)
 

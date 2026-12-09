@@ -174,7 +174,7 @@ Agents can now:
 
 ## Next Steps
 
-1. **Review PR #17**: Samuel to review the changes
+1. **Review PR #18**: Samuel to review the changes
 2. **Merge**: If approved, merge to main
 3. **Retest**: Run skill with test scenarios to verify all 12 tabs work correctly
 4. **Monitor**: Track any edge cases or additional gaps discovered during use
@@ -183,9 +183,11 @@ Agents can now:
 
 ## References
 
-- **PR**: https://github.com/Samuelpangestu/qa-agent-skills/pull/17
-- **Branch**: fix/qatm-skill-audit-remediation
-- **Commit**: fix(qatm-skill): resolve scope contradiction and add missing tab guidance
+- **PR**: https://github.com/Samuelpangestu/qa-agent-skills/pull/18
+- **Branch**: fix/qatm-skill-audit-clean
+- **Commits**:
+  - 0824129: fix(qatm-skill): update VAPT-Evidence to 26 columns A-Z
+  - c9d1d83: docs: sync test evidence and audit handoff to 26 columns A-Z
 - **Authoritative Sources**:
   - QATM-COLUMNS.md
   - QATM_SHEET_NOTES.md
