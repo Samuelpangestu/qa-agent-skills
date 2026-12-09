@@ -928,7 +928,7 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 | **Type** | `Web`, `Mobile`, `API` (BUKAN `Bug`/`Improvement`/`Functional`) |
 | **Priority** | `Critical`, `High`, `Medium`, `Low` |
 | **Status** | `Open`, `In Progress`, `Fixed`, `Verified`, `In Progress VAPT`, `Done VAPT`, `Closed`, `Won't Fix`, `Reopen` |
-| **Environment** | `Dev`, `Staging/UAT`, `Production` |
+| **Environment** | `Dev`, `Staging / UAT`, `Production`, `All` |
 
 ### TC_Master & API_Master
 
@@ -959,13 +959,13 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 | **Status Re-VAPT (Pentester)** | `Open`, `Closed` |
 | **Risk** | `Critical`, `High`, `Medium`, `Low`, `Info` |
 | **Perban BSSN** | `Web`, `Mobile` |
-| **Environment** | `Dev`, `Staging`, `UAT`, `Production` |
+| **Environment** | `Dev`, `Staging / UAT`, `Production`, `All` |
 
 ### Summary
 
 | Field | Valid Values |
 |-------|--------------|
-| **Environment** | `Dev`, `Staging/UAT`, `Production` |
+| **Environment** | `Dev`, `Staging / UAT`, `Production`, `All` |
 
 ### Validation Rules
 

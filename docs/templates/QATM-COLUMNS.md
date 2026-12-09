@@ -247,7 +247,7 @@ Pelacakan defect/bug. Setiap bug punya satu baris.
 | F | SubModul | Sub-modul specific location | Lokasi spesifik submodul | `1.1 (Login Page)`, `2.3 (Payment Gateway)` | `1.1`, `2.3` |
 | G | Title / Summary | Short bug description (1 sentence) | Ringkasan bug yang jelas | ✅ `"Login button not responsive on mobile"`; ❌ `"Button broken"` | `Error 500 when submitting form with empty email` |
 | H | Description | Detailed bug explanation | Detail: what user was doing, what went wrong, error messages, impact | Kalimat deskriptif, spesifik | `When user clicks Submit, browser shows TypeError...` |
-| I | Environment | Where bug found | Environment bug ditemukan | `Dev`, `Staging/UAT`, `Production`; Production bugs = HIGHEST PRIORITY | `Staging`, `Production` |
+| I | Environment | Where bug found | Environment bug ditemukan | `Dev`, `Staging / UAT`, `Production`, `All`; Production bugs = HIGHEST PRIORITY | `Staging / UAT`, `Production` |
 | J | Steps to Reproduce | Exact steps untuk reproduce bug | WAJIB; numbered steps + test data; must be reproducible by developer | `1. Login sebagai admin; 2. Navigate to /dashboard; 3. Click "Export"` | Numbered list |
 | K | Expected Result | Yang SEHARUSNYA terjadi | Expected behavior tanpa bug | Kalimat spesifik | `User should be redirected to dashboard, welcome message shown` |
 | L | Actual Result | Yang BENAR-BENAR terjadi | Actual behavior dengan bug | Kalimat spesifik | `Browser shows white screen, console error: 500 Internal Server Error` |
