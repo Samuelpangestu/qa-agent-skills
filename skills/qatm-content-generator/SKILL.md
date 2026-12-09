@@ -1,7 +1,7 @@
 ---
 name: qatm-content-generator
 description: Generate content untuk semua 12 tab QATM (QA Test Management) — Summary, External Test Report, Appendix, TC_Master, TC_Execution, BugReport, VAPT Helper, VAPT Detail Finding, VAPT Evidence, API_Execution, API_Master, PerfTest. Output mencakup skenario test case (TC_Master + API_Master) dengan coverage Positive/Negative/Edge, priority mapping, scenario naming standard, Steps/Gherkin, Expected Result terukur, requirement traceability, bug report, VAPT findings, performance test results, dan validasi akhir.
-version: 1.3.4
+version: 1.3.5
 last_updated: 2026-12-09
 ---
 
@@ -1043,7 +1043,7 @@ Agent harus validasi kelengkapan sebelum generate. Jika ada field kosong/placeho
 | **Risk** | `Critical`, `High`, `Medium`, `Low`, `Info` |
 | **Perban BSSN** | `Web - Validasi Input`, `Web - Autentikasi`, `Web - Penanganan Eror dan Pencatatan log`, `Mobile`, `N/A` |
 | **Environment** | `Local`, `Development`, `Staging`, `Production` |
-| **OWASP All Platform** | `A01:2025 - Broken Access Control`, `A02:2025 - Cryptographic Failures`, `A03:2025 - Injection`, `A04:2025 - Insecure Design`, `A05:2025 - Security Misconfiguration`, `A06:2025 - Vulnerable and Outdated Components`, `A07:2025 - Identification and Authentication Failures`, `A08:2025 - Software and Data Integrity Failures`, `A09:2025 - Security Logging and Monitoring Failures`, `A10:2025 - Server-Side Request Forgery` |
+| **OWASP All Platform** | `A01:2025 - Broken Access Control`, `A02:2025 - Security Misconfiguration`, `A03:2025 - Software Supply Chain Failures`, `A04:2025 - Cryptographic Failures`, `A05:2025 - Injection`, `A06:2025 - Insecure Design`, `A07:2025 - Authentication Failures`, `A08:2025 - Software or Data Integrity Failures`, `A09:2025 - Security Logging & Alerting Failures`, `A10:2025 - Mishandling of Exceptional Conditions` |
 | **OWASP API** | `API1: 2023 - Broken Object Level Authorization`, `API2: 2023 - Broken Authentication`, `API3: 2023 - Broken Object Property Level Authorization`, `API4: 2023 - Unrestricted Resource Consumption`, `API5: 2023 - Broken Function Level Authorization`, `API6: 2023 - Unrestricted Access to Sensitive Business Flows`, `API7: 2023 - Server Side Request Forgery`, `API8: 2023 - Security Misconfiguration`, `API9: 2023 - Improper Inventory Management`, `API10: 2023 - Unsafe Consumption of APIs` |
 | **OWASP Mobile** | `M1: 2024 - Improper Credential Usage`, `M2: 2024 - Inadequate Supply Chain Security`, `M3: 2024 - Insecure Authentication/Authorization`, `M4: 2024 - Insufficient Input/Output Validation`, `M5: 2024 - Insecure Communication`, `M6: 2024 - Inadequate Privacy Controls`, `M7: 2024 - Insufficient Binary Protections`, `M8: 2024 - Security Misconfiguration`, `M9: 2024 - Insecure Data Storage`, `M10: 2024 - Insufficient Cryptography` |
 | **OWASP LLM** | `LLM01: 2025 - Prompt Injection`, `LLM02: 2025 - Insecure Output Handling`, `LLM03: 2025 - Training Data Poisoning`, `LLM04: 2025 - Model Denial of Service`, `LLM05: 2025 - Supply Chain Vulnerabilities`, `LLM06: 2025 - Sensitive Information Disclosure`, `LLM07: 2025 - Insecure Plugin Design`, `LLM08: 2025 - Excessive Agency`, `LLM09: 2025 - Overreliance`, `LLM10: 2025 - Model Theft` |
