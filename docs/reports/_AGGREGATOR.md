@@ -231,7 +231,7 @@ Rules validated: R4, R9, R11, R15, R22
 
 | Page | ID | Version | Status |
 |------|-----|---------|--------|
-| Parent aggregator | 1315242094 | v:15 | Published |
+| Parent aggregator | 1315242094 | v:27 | Published |
 | test-plan-doc | 1315569668 | v:2 | Published |
 | test-manager | 1315242180 | v:3 | Published |
 | test-reporting | 1315242198 | v:2 | Published |
