@@ -193,8 +193,8 @@ Commits since v1.0.0: 6 (audit-related)
 4. ✅ **COMPLETED:** Test suite coverage
 5. ✅ **COMPLETED:** Final audit report
 6. ✅ **COMPLETED:** Aggregator update
-7. ⏳ **PENDING:** Confluence parent page sync (Phase 2 summary)
-8. ⏳ **PENDING:** PR #16 review/merge decision
+7. ✅ **COMPLETED:** Confluence parent page sync (Phase 2 summary) - fixed stale version reference v:15 → v:27
+8. ⏳ **PENDING:** PR #16 review/merge decision (blocked: awaiting Samuel's approval)
 
 ---
 
