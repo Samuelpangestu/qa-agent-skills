@@ -10,8 +10,8 @@
 Successfully implemented and validated pattern detection for 5 review rules (R4, R9, R11, R15, R22) in `scripts/review.py`. All positive tests detected violations as expected, and all negative tests passed without false positives.
 
 **Test Results**:
-- Positive tests: 8/8 violations detected (100%)
-- Negative tests: 0/5 false positives (0%)
+- Positive tests: 10/10 violations detected (100%)
+- Negative tests: 0/6 false positives (0%)
 - Overall accuracy: 100%
 
 ## Implementation Details
@@ -179,8 +179,8 @@ python3 scripts/review.py --self test/phase2/negative/ --json
 
 | Test Type | Files | Findings | Expected | Status |
 |-----------|-------|----------|----------|--------|
-| Positive | 5 | 8 | 8 | ✅ PASS |
-| Negative | 5 | 0 | 0 | ✅ PASS |
+| Positive | 6 | 10 | 10 | ✅ PASS |
+| Negative | 6 | 0 | 0 | ✅ PASS |
 
 ### Findings by Rule
 
@@ -191,7 +191,8 @@ python3 scripts/review.py --self test/phase2/negative/ --json
 | R9 (Return type) | 2 | 0 | 100% |
 | R11 (Empty catch) | 1 | 0 | 100% |
 | R15 (.first() action) | 2 | 0 | 100% |
-| **Total** | **8** | **0** | **100%** |
+| R22 (English content) | 2 | 0 | 100% |
+| **Total** | **10** | **0** | **100%** |
 
 ## Files Changed
 
