@@ -1,360 +1,360 @@
 ---
 name: test-manager
-description: Merencanakan, memantau, dan mengendalikan pengujian (scope, jadwal, risiko, defect, GO/NO-GO) sesuai ISTQB CTAL-TM, dengan keputusan yang bisa dipercaya berdasarkan bukti.
+description: Plan, monitor, and control testing (scope, schedule, risks, defects, GO/NO-GO) according to ISTQB CTAL-TM, with evidence-based trustworthy decisions.
 version: 1.0.0
-last_updated: 2026-12-08
-status: Belum divalidasi Samuel
-priority: Belum ditentukan
+last_updated: 2026-12-24
+status: Not validated by Samuel
+priority: Not determined
 validated_by: Samuel
 ---
 
 # Test Manager
 
-Merencanakan, memantau, dan mengendalikan pengujian sesuai ISTQB CTAL-TM. Produk nyata seorang test manager bukan test plan itu sendiri, melainkan **keputusan yang bisa dipercaya** berdasarkan bukti.
+Plan, monitor, and control testing according to ISTQB CTAL-TM. The real product of a test manager is not the test plan itself, but **trustworthy decisions** based on evidence.
 
-## Kapan Dipakai
+## When to Use
 
-- Saat perlu merencanakan pengujian dari awal (Test Plan)
-- Saat perlu memantau progres pengujian dan membandingkan aktual vs rencana
-- Saat perlu mengendalikan pengujian: re-prioritisasi saat risiko jadi issue, manajemen defect, keputusan GO/NO-GO
-- Saat perlu membuat laporan monitoring & control
-- Saat perlu mengarsipkan hasil pengujian (completion)
+- When you need to plan testing from scratch (Test Plan)
+- When you need to monitor testing progress and compare actual vs planned
+- When you need to control testing: re-prioritize when risks become issues, defect management, GO/NO-GO decisions
+- When you need to create monitoring & control reports
+- When you need to archive testing results (completion)
 
-## Kapan TIDAK Dipakai
+## When NOT to Use
 
-Skill ini **BUKAN** generator skenario QATM. Skill ini **membaca** data QATM untuk laporan monitoring, tetapi **tidak menghasilkan** (generate) baris TC_Master atau API_Master ke QATM. Jika Anda perlu:
+This skill is **NOT** a QATM scenario generator. This skill **reads** QATM data for monitoring reports, but **does not generate** TC_Master or API_Master rows to QATM. If you need to:
 
-- **Generate skenario menjadi baris QATM** (isi TC_Master, API_Master): gunakan skill `qatm-content-generator` (skill ke-10, sedang dikerjakan terpisah)
-- **Generate script Playwright dari skenario**: gunakan `qa-web-automation` atau `qa-web-automation-peruri`
-- **Generate laporan dari data QATM yang sudah ada**: gunakan `test-reporting`
+- **Generate scenarios into QATM rows** (fill TC_Master, API_Master): use skill `qatm-content-generator` (10th skill, being developed separately)
+- **Generate Playwright scripts from scenarios**: use `qa-web-automation` or `qa-web-automation-peruri`
+- **Generate reports from existing QATM data**: use `test-reporting`
 
-## Input yang Dibutuhkan
+## Required Input
 
-- Requirement atau acceptance criteria yang akan diuji
-- Scope pengujian: modul, fitur, requirement yang akan diuji (dan yang TIDAK diuji)
-- Jadwal dan timeline pengujian
-- Resource yang tersedia (QA, environment, tools)
-- Risiko yang diketahui dan mitigasi
-- Data eksekusi test (untuk monitoring & control)
-- Daftar defect (untuk monitoring & control)
+- Requirements or acceptance criteria to be tested
+- Testing scope: modules, features, requirements to be tested (and NOT tested)
+- Testing schedule and timeline
+- Available resources (QA, environment, tools)
+- Known risks and mitigations
+- Test execution data (for monitoring & control)
+- Defect list (for monitoring & control)
 
-## Langkah Kerja
+## Workflow
 
-### 1. Pahami Konteks Proyek
+### 1. Understand Project Context
 
-- Baca requirement atau acceptance criteria
-- Identifikasi stakeholder dan peran (QA Lead, PM, developer, business user)
-- Pahami lingkungan pengujian (environment, data test, tools)
-- Identifikasi kendala dan asumsi
+- Read requirements or acceptance criteria
+- Identify stakeholders and roles (QA Lead, PM, developer, business user)
+- Understand testing environment (environment, test data, tools)
+- Identify constraints and assumptions
 
-### 2. Perencanaan Pengujian (Test Planning)
+### 2. Test Planning
 
-Buat Test Plan yang memuat:
+Create a Test Plan containing:
 
-**Tujuan Pengujian:**
-- Apa yang ingin dicapai (misal: memverifikasi requirement fungsional, memastikan tidak ada defect critical)
+**Testing Objectives:**
+- What to achieve (e.g., verify functional requirements, ensure no critical defects)
 
 **Scope:**
-- Apa yang diuji (modul, fitur, requirement)
-- Apa yang TIDAK diuji (dan alasannya)
+- What is tested (modules, features, requirements)
+- What is NOT tested (and why)
 
-**Pendekatan Pengujian:**
-- Level: unit, integration, system, acceptance
-- Jenis: fungsional, non-fungsional, regression
-- Teknik: black-box, white-box, experience-based
+**Testing Approach:**
+- Levels: unit, integration, system, acceptance
+- Types: functional, non-functional, regression
+- Techniques: black-box, white-box, experience-based
 
-**Jadwal dan Estimasi:**
-- Kapan mulai, kapan selesai
-- Resource yang dibutuhkan (jumlah QA, effort per modul)
-- Milestone dan deliverables
+**Schedule and Estimates:**
+- When to start, when to finish
+- Required resources (number of QA, effort per module)
+- Milestones and deliverables
 
-**Lingkungan Pengujian:**
+**Testing Environment:**
 - Environment: development, staging, production
-- Data test: sumber, volume, karakteristik
+- Test data: source, volume, characteristics
 - Tools: test management, automation, defect tracking
 
-**Entry dan Exit Criteria:**
-- Entry: kapan test boleh dimulai (requirement finalized, environment ready, test data available, test case approved)
-- Exit: kapan test dianggap selesai (0 open critical, pass rate ≥ 95%, coverage ≥ 90%)
+**Entry and Exit Criteria:**
+- Entry: when testing can start (requirements finalized, environment ready, test data available, test cases approved)
+- Exit: when testing is considered complete (0 open critical, pass rate ≥ 95%, coverage ≥ 90%)
 
-**Risiko dan Mitigasi:**
-- Identifikasi risiko (likelihood × impact)
-- Prioritaskan risiko tinggi
-- Rencana mitigasi untuk setiap risiko
-- Risk-based testing: risiko tinggi = test lebih awal dan lebih mendalam
+**Risks and Mitigations:**
+- Identify risks (likelihood × impact)
+- Prioritize high risks
+- Mitigation plan for each risk
+- Risk-based testing: high risk = test earlier and more thoroughly
 
 **Defect Management:**
-- Bagaimana defect dicatat (template, field wajib)
-- Bagaimana defect diprioritaskan (severity, priority)
-- Bagaimana defect ditindaklanjuti (assign, fix, verify, close)
-- SLA untuk setiap severity
+- How defects are recorded (template, mandatory fields)
+- How defects are prioritized (severity, priority)
+- How defects are followed up (assign, fix, verify, close)
+- SLA for each severity
 
-**Peran dan Tanggung Jawab:**
-- Siapa melakukan apa (QA Lead, QA Engineer, PM, developer, business user)
+**Roles and Responsibilities:**
+- Who does what (QA Lead, QA Engineer, PM, developer, business user)
 
-### 3. Monitoring dan Control
+### 3. Monitoring and Control
 
-Pantau progres pengujian secara berkala:
+Monitor testing progress periodically:
 
-**Progress Eksekusi:**
-- Total test case sudah dieksekusi
+**Execution Progress:**
+- Total test cases executed
 - Pass/fail/blocked/skipped
-- Progress aktual vs rencana (timeline)
+- Actual progress vs planned (timeline)
 
-**Defect:**
-- Jumlah defect by severity dan status
-- Trend defect (apakah meningkat atau menurun)
-- Defect density per modul/fitur
+**Defects:**
+- Number of defects by severity and status
+- Defect trend (increasing or decreasing)
+- Defect density per module/feature
 
-**Risiko:**
-- Risiko yang sudah jadi issue
-- Dampak issue terhadap pengujian
-- Re-prioritisasi pengujian
+**Risks:**
+- Risks that have become issues
+- Impact of issues on testing
+- Re-prioritization of testing
 
-**Metrik yang Dilaporkan:**
-- Coverage requirement (% requirement yang sudah punya test case)
-- Pass rate (% test case yang pass dari total yang dieksekusi)
-- Defect density (defect per modul/fitur)
-- Defect by severity dan status
-- Progress aktual vs rencana (timeline)
+**Reported Metrics:**
+- Requirement coverage (% of requirements that have test cases)
+- Pass rate (% of test cases that pass from total executed)
+- Defect density (defects per module/feature)
+- Defects by severity and status
+- Actual progress vs planned (timeline)
 
-### 4. Keputusan GO/NO-GO
+### 4. GO/NO-GO Decision
 
-Buat keputusan berdasarkan bukti:
+Make decisions based on evidence:
 
-**GO (lanjut ke fase berikutnya):**
-- Exit criteria terpenuhi
-- 0 open defect critical
+**GO (proceed to next phase):**
+- Exit criteria met
+- 0 open critical defects
 - Pass rate ≥ 95%
-- Coverage requirement ≥ 90%
-- Stakeholder approve
+- Requirement coverage ≥ 90%
+- Stakeholder approval
 
-**NO-GO (tunda atau batalkan):**
-- Exit criteria tidak terpenuhi
-- Ada open defect critical
+**NO-GO (delay or cancel):**
+- Exit criteria not met
+- Open critical defects exist
 - Pass rate < 95%
-- Coverage requirement < 90%
-- Risiko tinggi belum term mitigasi
+- Requirement coverage < 90%
+- High risks not yet mitigated
 
 ### 5. Completion
 
-Arsipkan hasil pengujian:
-- Test Plan final
-- Test case dan hasil eksekusi
+Archive testing results:
+- Final Test Plan
+- Test cases and execution results
 - Defect report
 - Monitoring & control report
-- Lesson learned (untuk Fase 2)
+- Lessons learned (for Phase 2)
 
-## Output yang Diharapkan
+## Expected Output
 
-- Test Plan yang lengkap dan sesuai ISTQB CTAL-TM
-- Laporan monitoring & control yang membandingkan aktual vs rencana
-- Keputusan GO/NO-GO yang bisa dipercaya berdasarkan bukti
-- Arsip hasil pengujian yang lengkap
+- Complete Test Plan following ISTQB CTAL-TM
+- Monitoring & control report comparing actual vs planned
+- Evidence-based trustworthy GO/NO-GO decisions
+- Complete archive of testing results
 
-## Template yang Dipakai
+## Templates Used
 
-Skill ini memakai template **01_TEST_PLAN.md** untuk dokumen Test Plan, dan **membaca** **09_QATM.md** untuk data monitoring & control. Skill ini TIDAK menghasilkan (generate) baris baru ke QATM.
+This skill uses template **01_TEST_PLAN.md** for Test Plan documents, and **reads** **09_QATM.md** for monitoring & control data. This skill does NOT generate new rows to QATM.
 
 📄 [01_TEST_PLAN.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/01_TEST_PLAN.md) (v2.0)
-📄 [09_QATM.md](../../docs/templates/09_QATM.md) (v2.1 — salinan in-repo, dibaca untuk monitoring)
-📄 [QATM-COLUMNS.md](../../docs/templates/QATM-COLUMNS.md) — detail per-kolom QATM (96 kolom, 10 tab)
+📄 [09_QATM.md](../../docs/templates/09_QATM.md) (v2.1 — in-repo copy, read for monitoring)
+📄 [QATM-COLUMNS.md](../../docs/templates/QATM-COLUMNS.md) — QATM per-column details (96 columns, 10 tabs)
 
-Lihat juga [`docs/LINKS.md`](../../docs/LINKS.md) untuk registry link dinamis.
+See also [`docs/LINKS.md`](../../docs/LINKS.md) for dynamic link registry.
 
-## QATM — Kolom yang Dipakai Skill Ini
+## QATM — Columns Used by This Skill
 
-Skill test-manager menggunakan QATM untuk monitoring & control. Kolom-kolom berikut wajib dipahami saat membaca/mengisi QATM:
+The test-manager skill uses QATM for monitoring & control. The following columns must be understood when reading/filling QATM:
 
-### TC_Master (Tab 2) — Definisi Test Case (16 kolom: A-P)
+### TC_Master (Tab 2) — Test Case Definition (16 columns: A-P)
 
-| Kolom | Header | Diisi Apa | Format |
-|-------|--------|-----------|--------|
-| B | SubModul | Smallest standalone unit; 3rd level hierarchy | `1.1`, `Talenta` |
-| C | TC_ID | Unique identifier; jangan diubah | `TC001`, `TC-LOGIN-001` |
-| D | Feature | Nama fitur/halaman | Teks bebas, konsisten |
-| E | Priority | Urgensi + dampak release | `Critical`/`High`/`Medium`/`Low`/`Lowest` |
+| Column | Header | What to Fill | Format |
+|--------|--------|--------------|--------|
+| B | SubModule | Smallest standalone unit; 3rd level hierarchy | `1.1`, `Talenta` |
+| C | TC_ID | Unique identifier; do not change | `TC001`, `TC-LOGIN-001` |
+| D | Feature | Feature/page name | Free text, consistent |
+| E | Priority | Urgency + release impact | `Critical`/`High`/`Medium`/`Low`/`Lowest` |
 | F | Platform | Target platform | `Web`/`Mobile`/`Web & Mobile` |
-| G | Test Type | Kategori skenario | `Positive`/`Negative`/`Edge Case` |
-| H | Automated | Status otomasi | `Automated`/`To Do`/`Manual`/`Cannot be Automated` |
-| I | Version | App version saat TC dibuat | `v1.0`, `v2.3` |
+| G | Test Type | Scenario category | `Positive`/`Negative`/`Edge Case` |
+| H | Automated | Automation status | `Automated`/`To Do`/`Manual`/`Cannot be Automated` |
+| I | Version | App version when TC created | `v1.0`, `v2.3` |
 | J | Role (RBAC) | User role | `Admin`/`Super Admin`/`User`/`Viewer`/`Operator`/`Supervisor`/`Guest` |
-| K | Scenario | Judul skenario | `[Role] Successfully [Verb] [Object]` atau `[Role] Failed to [Verb] [Object] with [Condition]` |
-| L | Steps / Gherkin | Langkah BDD | Given-When-Then |
-| M | Expected Result | Assertion spesifik & terukur | `User sees success message: Account created` |
-| N | [AUTO] Test Level | Auto dari Priority | `Smoke` (Critical/High/Medium), `Regression` (Low/Lowest) |
-| O | Requirement ID | Link RTM | `REQ-AUTH-001` |
-| P | Requirement Desc | Deskripsi requirement | Opsional |
+| K | Scenario | Scenario title | `[Role] Successfully [Verb] [Object]` or `[Role] Failed to [Verb] [Object] with [Condition]` |
+| L | Steps / Gherkin | BDD steps | Given-When-Then |
+| M | Expected Result | Specific & measurable assertion | `User sees success message: Account created` |
+| N | [AUTO] Test Level | Auto from Priority | `Smoke` (Critical/High/Medium), `Regression` (Low/Lowest) |
+| O | Requirement ID | RTM link | `REQ-AUTH-001` |
+| P | Requirement Desc | Requirement description | Optional |
 
-### TC_Execution (Tab 3) — Log Eksekusi
+### TC_Execution (Tab 3) — Execution Log
 
-| Kolom | Keterangan |
-|-------|------------|
-| A-G | [AUTO] Sync dari TC_Master; JANGAN edit |
-| H-Z | [INPUT] Status per tanggal: `TODO`/`PASSED`/`FAILED`/`BLOCKED` |
+| Column | Description |
+|--------|-------------|
+| A-G | [AUTO] Sync from TC_Master; DO NOT edit |
+| H-Z | [INPUT] Status per date: `TODO`/`PASSED`/`FAILED`/`BLOCKED` |
 | Z | [AUTO] Latest Status: `FAILED > BLOCKED > IN PROGRESS > PASSED > TODO` |
 
-### BugReport (Tab 6) — Defect Tracking (22 kolom: A-V)
+### BugReport (Tab 6) — Defect Tracking (22 columns: A-V)
 
-| Kolom Kunci | Diisi Apa | Format |
-|-------------|-----------|--------|
+| Key Column | What to Fill | Format |
+|------------|--------------|--------|
 | A (Bug ID) | Unique identifier | `BUG-WEB-001`, `SQA-2026` |
-| B (Type) | `Bug` atau `Improvement` | Dropdown |
+| B (Type) | `Bug` or `Improvement` | Dropdown |
 | C (Priority) | Business impact | `Critical`/`High`/`Medium`/`Low` |
 | D (Status) | Lifecycle | `Open → In Progress → Fixed → Verified → Closed` |
-| I (Environment) | Lokasi bug | `Dev`/`Staging/UAT`/`Production` |
-| J (Steps to Reproduce) | Langkah repro; WAJIB | Numbered list + test data |
-| K/L (Expected/Actual) | Ekspektasi vs realita | WAJIB; dua-duanya diisi |
+| I (Environment) | Bug location | `Dev`/`Staging/UAT`/`Production` |
+| J (Steps to Reproduce) | Repro steps; REQUIRED | Numbered list + test data |
+| K/L (Expected/Actual) | Expectation vs reality | REQUIRED; both must be filled |
 
-**Blocker definition:** Status Open/In Progress/Reopen/Fixed/Verified/In Progress VAPT/Done VAPT + Priority Critical/High/Medium. BUKAN blocker: Closed, Won't Fix.
+**Blocker definition:** Status Open/In Progress/Reopen/Fixed/Verified/In Progress VAPT/Done VAPT + Priority Critical/High/Medium. NOT blockers: Closed, Won't Fix.
 
 ### Summary (Tab 1) — KPI Dashboard
 
-| Kolom | Arti |
-|-------|------|
-| Project | Nama proyek |
-| Modul | Nama modul |
-| Submodul | Pisahkan koma jika >1 |
+| Column | Meaning |
+|--------|---------|
+| Project | Project name |
+| Module | Module name |
+| Submodule | Comma-separated if >1 |
 | QA Lead | QA Team Lead |
 | PIC QA | QA Engineer |
 | Pass Rate | Auto-calculated |
-| Open Blocker | Bug blocking release; target 0 |
-| Prod Bugs | Bug di Production |
+| Open Blocker | Bugs blocking release; target 0 |
+| Prod Bugs | Bugs in Production |
 
-> **Detail lengkap semua kolom (dengan note sheet):** [`docs/templates/QATM-COLUMNS.md`](../../docs/templates/QATM-COLUMNS.md)
+> **Complete details of all columns (with sheet notes):** [`docs/templates/QATM-COLUMNS.md`](../../docs/templates/QATM-COLUMNS.md)
 
-Untuk contoh Test Plan terisi, lihat [`examples/test-plan-contoh.md`](../../examples/test-plan-contoh.md).
+For filled Test Plan examples, see [`examples/test-plan-example.md`](../../examples/test-plan-example.md).
 
-## Cara Verifikasi
+## Verification Steps
 
-1. Pastikan Test Plan memuat semua komponen: tujuan, scope, pendekatan, jadwal, lingkungan, entry/exit criteria, risiko, defect management, peran
-2. Pastikan entry dan exit criteria terukur (misal: "0 open Critical", "pass rate ≥ 95%")
-3. Pastikan keputusan GO/NO-GO didasarkan pada metrik dan bukti (bukan asumsi)
-4. Pastikan laporan monitoring & control memisahkan fakta (angka) dari rekomendasi (GO/NO-GO)
+1. Ensure Test Plan contains all components: objectives, scope, approach, schedule, environment, entry/exit criteria, risks, defect management, roles
+2. Ensure entry and exit criteria are measurable (e.g., "0 open Critical", "pass rate ≥ 95%")
+3. Ensure GO/NO-GO decisions are based on metrics and evidence (not assumptions)
+4. Ensure monitoring & control reports separate facts (numbers) from recommendations (GO/NO-GO)
 
-## Batasan
+## Limitations
 
-- Skill ini adalah panduan agent, bukan worker QA Platform otomatis
-- Skill ini tidak menyediakan Risk Matrix detail (likelihood × impact, matriks 3×3) — itu fitur Fase 2 QA Platform
-- Skill ini tidak menyediakan Lesson Learned detail — itu fitur Fase 2
-- Skill ini tidak menyediakan QATM dinamis — itu fitur Fase 2
-- Skill ini tidak menyediakan closure report — itu DITUNDA (bukan bagian v1)
-- Skill ini tidak mengotorisasi keputusan GO/NO-GO — keputusan akhir ada di stakeholder
+- This skill is an agent guide, not an automatic QA Platform worker
+- This skill does not provide detailed Risk Matrix (likelihood × impact, 3×3 matrix) — that's a Phase 2 QA Platform feature
+- This skill does not provide detailed Lesson Learned — that's a Phase 2 feature
+- This skill does not provide dynamic QATM — that's a Phase 2 feature
+- This skill does not provide closure report — that's DEFERRED (not part of v1)
+- This skill does not authorize GO/NO-GO decisions — final decision is with stakeholders
 
-## Format Laporan Akhir
+## Final Report Format
 
 ```text
-Test Plan: [lengkap | perlu revisi]
-Scope: [modul/fitur yang diuji]
-Entry Criteria: [terpenuhi | belum terpenuhi]
-Exit Criteria: [terpenuhi | belum terpenuhi]
-Progress: [X% test case dieksekusi, Y% pass rate]
-Defect: [Z open defect, by severity]
-Risiko: [risiko tinggi yang jadi issue]
-Rekomendasi: [GO | NO-GO] + syarat
-Blocker: [jika ada]
+Test Plan: [complete | needs revision]
+Scope: [modules/features tested]
+Entry Criteria: [met | not met]
+Exit Criteria: [met | not met]
+Progress: [X% test cases executed, Y% pass rate]
+Defects: [Z open defects, by severity]
+Risks: [high risks that became issues]
+Recommendation: [GO | NO-GO] + conditions
+Blockers: [if any]
 ```
 
-## Cara Memahami Konteks
+## How to Understand Context
 
-**Sumber konteks yang dibaca:**
-1. Requirement atau acceptance criteria
-2. Scope pengujian (modul, fitur, requirement)
-3. Jadwal dan timeline
-4. Resource yang tersedia
-5. Risiko yang diketahui
-6. Data eksekusi test (untuk monitoring)
-7. Daftar defect (untuk monitoring)
+**Context sources to read:**
+1. Requirements or acceptance criteria
+2. Testing scope (modules, features, requirements)
+3. Schedule and timeline
+4. Available resources
+5. Known risks
+6. Test execution data (for monitoring)
+7. Defect list (for monitoring)
 
-**Urutan membaca:**
-1. Baca requirement/acceptance criteria terlebih dahulu
-2. Baca scope pengujian
-3. Baca jadwal dan timeline
-4. Baca resource yang tersedia
-5. Baca risiko yang diketahui
-6. Baca data eksekusi test (untuk monitoring)
-7. Baca daftar defect (untuk monitoring)
+**Reading order:**
+1. Read requirements/acceptance criteria first
+2. Read testing scope
+3. Read schedule and timeline
+4. Read available resources
+5. Read known risks
+6. Read test execution data (for monitoring)
+7. Read defect list (for monitoring)
 
-**Bila konteks tidak cukup:**
-- Tanyakan ke user untuk requirement yang tidak jelas
-- Tanyakan ke user untuk scope yang tidak jelas
-- Tandai field sebagai `[Perlu dikonfirmasi]` — jangan dikarang
+**If context is insufficient:**
+- Ask user for unclear requirements
+- Ask user for unclear scope
+- Mark fields as `[Needs confirmation]` — do not fabricate
 
-## Tujuan Tiap Field (dalam Test Plan)
+## Purpose of Each Field (in Test Plan)
 
-| Field | Tujuan | Contoh Isi yang Benar | Contoh Isi yang Salah |
-|-------|--------|----------------------|----------------------|
-| Tujuan | Menjelaskan apa yang ingin dicapai | "Memverifikasi requirement fungsional modul login dan memastikan tidak ada defect critical" | "Test modul login" |
-| Scope | Menjelaskan apa yang diuji dan tidak diuji | "Modul login, register, dan forgot password. Modul profile TIDAK diuji karena belum stabil" | "Semua modul" |
-| Entry criteria | Menjelaskan kapan test boleh dimulai | "Requirement finalized, environment staging ready, test data available" | "Siap test" |
-| Exit criteria | Menjelaskan kapan test dianggap selesai | "0 open critical, maks 3 open major, pass rate ≥ 95%" | "Test selesai" |
-| Risiko | Menjelaskan risiko dan mitigasi | "Risiko: environment tidak stabil. Mitigasi: prepare backup environment" | "Ada risiko" |
-| GO/NO-GO | Keputusan berdasarkan bukti | "GO: exit criteria terpenuhi, 0 open critical, pass rate 97%" | "Lanjut" |
+| Field | Purpose | Correct Example | Incorrect Example |
+|-------|---------|-----------------|-------------------|
+| Objectives | Explain what to achieve | "Verify functional requirements of login module and ensure no critical defects" | "Test login module" |
+| Scope | Explain what is and is not tested | "Login, register, and forgot password modules. Profile module NOT tested because not yet stable" | "All modules" |
+| Entry criteria | Explain when testing can start | "Requirements finalized, staging environment ready, test data available" | "Ready to test" |
+| Exit criteria | Explain when testing is considered complete | "0 open critical, max 3 open major, pass rate ≥ 95%" | "Testing done" |
+| Risks | Explain risks and mitigations | "Risk: unstable environment. Mitigation: prepare backup environment" | "There are risks" |
+| GO/NO-GO | Evidence-based decision | "GO: exit criteria met, 0 open critical, pass rate 97%" | "Proceed" |
 
-## Standar yang Ditegakkan Skill Ini
+## Standards Enforced by This Skill
 
-### Standar ISTQB CTAL-TM (Test Manager)
+### ISTQB CTAL-TM Standards (Test Manager)
 
-**Standar apa:**
-- Test Plan harus memuat semua komponen ISTQB CTAL-TM: tujuan, scope, pendekatan, jadwal, lingkungan, entry/exit criteria, risiko, defect management, peran
-- Entry dan exit criteria harus terukur (bukan sekadar "siap test" atau "test selesai")
-- Traceability requirement → modul → skenario harus jelas
-- Risiko harus diidentifikasi dan dim mitigasi (risk-based testing)
-- Monitoring & control harus membandingkan aktual vs rencana
-- Keputusan GO/NO-GO harus didasarkan pada metrik + bukti (bukan asumsi)
-- Laporan harus memisahkan fakta (angka) dari rekomendasi (GO/NO-GO)
+**What standards:**
+- Test Plan must contain all ISTQB CTAL-TM components: objectives, scope, approach, schedule, environment, entry/exit criteria, risks, defect management, roles
+- Entry and exit criteria must be measurable (not just "ready to test" or "testing done")
+- Traceability requirement → module → scenario must be clear
+- Risks must be identified and mitigated (risk-based testing)
+- Monitoring & control must compare actual vs planned
+- GO/NO-GO decisions must be based on metrics + evidence (not assumptions)
+- Reports must separate facts (numbers) from recommendations (GO/NO-GO)
 
-**Sumber:**
+**Sources:**
 - ISTQB CTAL-TM Syllabus (2019) — Certified Tester Advanced Level: Test Manager
 - ISTQB CTFL Syllabus (2018) — Certified Tester Foundation Level
-- Materi Confluence CTAL-TM: digitalperuri, space TEST, folder "Team Knowledge & Improvement", parent "Ringkasan ISTQB CTAL-TM" (5.214 baris)
-- `skills/senior-qa-manager/SKILL.md` di repo `qa-automation-agent`
+- Confluence CTAL-TM materials: digitalperuri, space TEST, folder "Team Knowledge & Improvement", parent "ISTQB CTAL-TM Summary" (5,214 lines)
+- `skills/senior-qa-manager/SKILL.md` in `qa-automation-agent` repo
 
-**Langkah verifikasi:**
-1. Check Test Plan memuat semua komponen ISTQB CTAL-TM (tujuan, scope, pendekatan, jadwal, lingkungan, entry/exit criteria, risiko, defect management, peran)
-2. Check entry dan exit criteria terukur (misal: "0 open Critical", "pass rate ≥ 95%", "coverage ≥ 90%")
-3. Check traceability requirement → modul → skenario jelas
-4. Check risiko dan mitigasi teridentifikasi
-5. Check keputusan GO/NO-GO didasarkan pada metrik + bukti
-6. Check laporan memisahkan fakta (angka) dari rekomendasi
+**Verification steps:**
+1. Check Test Plan contains all ISTQB CTAL-TM components (objectives, scope, approach, schedule, environment, entry/exit criteria, risks, defect management, roles)
+2. Check entry and exit criteria are measurable (e.g., "0 open Critical", "pass rate ≥ 95%", "coverage ≥ 90%")
+3. Check traceability requirement → module → scenario is clear
+4. Check risks and mitigations are identified
+5. Check GO/NO-GO decisions are based on metrics + evidence
+6. Check reports separate facts (numbers) from recommendations
 
-### Standar Metrik Test Management
+### Test Management Metrics Standards
 
-**Standar apa:**
-- Coverage requirement: (requirement diuji / total requirement) × 100%
-- Pass rate: (PASS / dieksekusi) × 100%
-- Defect density: defect per modul/fitur
-- Defect by severity: Critical, Major, Minor, Cosmetic
-- Defect by status: Open, In Progress, Resolved, Closed, Rejected
-- Progress aktual vs rencana: deviasi dari timeline
+**What standards:**
+- Requirement coverage: (requirements tested / total requirements) × 100%
+- Pass rate: (PASS / executed) × 100%
+- Defect density: defects per module/feature
+- Defects by severity: Critical, Major, Minor, Cosmetic
+- Defects by status: Open, In Progress, Resolved, Closed, Rejected
+- Actual progress vs planned: deviation from timeline
 
-**Sumber:**
-- ISTQB CTAL-TM Syllabus (2019) — bab Monitoring & Control
-- ISTQB CTFL Syllabus (2018) — bab Test Measurement
+**Sources:**
+- ISTQB CTAL-TM Syllabus (2019) — chapter Monitoring & Control
+- ISTQB CTFL Syllabus (2018) — chapter Test Measurement
 
-**Langkah verifikasi:**
-1. Check coverage requirement dihitung dengan benar
-2. Check pass rate dihitung dengan benar
-3. Check defect density dihitung per modul/fitur
-4. Check defect dilaporkan by severity dan status
-5. Check progress aktual vs rencana dilaporkan
+**Verification steps:**
+1. Check requirement coverage is calculated correctly
+2. Check pass rate is calculated correctly
+3. Check defect density is calculated per module/feature
+4. Check defects are reported by severity and status
+5. Check actual progress vs planned is reported
 
 ## Rules Reference
 
-Skill ini mengikuti rules dari `qa-agent-skills/rules/`:
+This skill follows rules from `qa-agent-skills/rules/`:
 
-| Rule ID | Category | Deskripsi |
-|---------|----------|-----------|
+| Rule ID | Category | Description |
+|---------|----------|-------------|
 | [SCENARIO-GEN-001](../../rules/scenario-generation/scenario-development-standards.md) | scenario-generation | Scenario development standards — coverage criteria, priority mapping |
 | [SCENARIO-GEN-002](../../rules/scenario-generation/prd-review-guidelines.md) | scenario-generation | PRD review guidelines — readiness assessment before test planning |
 | [COMMIT-001](../../rules/commit-versioning/conventional-commit.md) | commit-versioning | Conventional commit format — versioning and release management |
 
-**Cara pakai:** Saat merencanakan pengujian, pastikan test scenarios mengikuti SCENARIO-GEN-001 untuk coverage dan priority. Gunakan SCENARIO-GEN-002 untuk assess PRD readiness sebelum planning.
+**How to use:** When planning testing, ensure test scenarios follow SCENARIO-GEN-001 for coverage and priority. Use SCENARIO-GEN-002 to assess PRD readiness before planning.
 
 ## References
 
-Skill ini diadaptasi dari:
+This skill is adapted from:
 - ISTQB CTAL-TM Syllabus (2019) — Certified Tester Advanced Level: Test Manager
 - ISTQB CTFL Syllabus (2018) — Certified Tester Foundation Level
-- Materi Confluence CTAL-TM: digitalperuri, space TEST, folder "Team Knowledge & Improvement", parent "Ringkasan ISTQB CTAL-TM" (5.214 baris)
-- `skills/senior-qa-manager/SKILL.md` di repo `qa-automation-agent`
+- Confluence CTAL-TM materials: digitalperuri, space TEST, folder "Team Knowledge & Improvement", parent "ISTQB CTAL-TM Summary" (5,214 lines)
+- `skills/senior-qa-manager/SKILL.md` in `qa-automation-agent` repo

@@ -1,8 +1,8 @@
 ---
 name: qatm-content-generator
-description: Generate content untuk semua 12 tab QATM (QA Test Management) — Summary, External Test Report, Appendix, TC_Master, TC_Execution, BugReport, VAPT Helper, VAPT Detail Finding, VAPT Evidence, API_Execution, API_Master, PerfTest. Output mencakup skenario test case (TC_Master + API_Master) dengan coverage Positive/Negative/Edge, priority mapping, scenario naming standard, Steps/Gherkin, Expected Result terukur, requirement traceability, bug report, VAPT findings, performance test results, dan validasi akhir.
+description: Generate content for all 12 QATM tabs (QA Test Management) — Summary, External Test Report, Appendix, TC_Master, TC_Execution, BugReport, VAPT Helper, VAPT Detail Finding, VAPT Evidence, API_Execution, API_Master, PerfTest. Output covers test case scenarios (TC_Master + API_Master) with Positive/Negative/Edge coverage, priority mapping, scenario naming standard, Steps/Gherkin, measurable Expected Results, requirement traceability, bug reports, VAPT findings, performance test results, and final validation.
 version: 1.3.7
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: PASS
 priority: P0
 validated_by: Samuel
@@ -10,130 +10,130 @@ validated_by: Samuel
 
 # QATM Content Generator
 
-Menghasilkan content siap pakai untuk **semua 12 tab QATM** (Google Sheets `[Submodul] QA Test Management [Template]`). Output skill ini mencakup:
+Generates ready-to-use content for **all 12 QATM tabs** (Google Sheets `[Submodul] QA Test Management [Template]`). This skill's output covers:
 
-- **TC_Master** (kolom A-P) — master test case Web/Mobile
-- **API_Master** (kolom A-Q) — master test case API
-- **BugReport** (kolom A-V) — defect tracking
-- **VAPT - Detail Finding** (kolom A-Z) — security findings
-- **VAPT - Evidence** (kolom A-Z) — VAPT evidence & PoC
+- **TC_Master** (columns A-P) — Web/Mobile master test cases
+- **API_Master** (columns A-Q) — API master test cases
+- **BugReport** (columns A-V) — defect tracking
+- **VAPT - Detail Finding** (columns A-Z) — security findings
+- **VAPT - Evidence** (columns A-Z) — VAPT evidence & PoC
 - **PerfTest** — performance test results
-- **External Test Report** — laporan test eksternal
-- **Summary, TC_Execution, API_Execution, VAPT - Helper, Appendix** — referensi format dan aturan
+- **External Test Report** — external test reports
+- **Summary, TC_Execution, API_Execution, VAPT - Helper, Appendix** — format references and rules
 
-Skill ini **TIDAK** menggantikan `test-manager` (planning/monitoring/control) atau `test-reporting` (membaca QATM untuk laporan). Skill ini adalah **generator content** untuk QATM — menghasilkan baris dan data yang nantinya diisi ke sheet oleh QA.
+This skill does **NOT** replace `test-manager` (planning/monitoring/control) or `test-reporting` (reading QATM for reports). This skill is a **content generator** for QATM — producing rows and data that QA will later populate into the sheet.
 
-> **Catatan migrasi:** Skill ini sebelumnya bernama `qatm-scenario-generator` (hanya TC_Master + API_Master). Scope diperluas 8 Des 2026 untuk mencakup semua 12 tab QATM.
+> **Migration note:** This skill was previously named `qatm-scenario-generator` (TC_Master + API_Master only). Scope expanded on Dec 8, 2026 to cover all 12 QATM tabs.
 
-## Kapan Dipakai
+## When to Use
 
-- Saat perlu generate test scenarios dari PRD (Product Requirements Document), Acceptance Criteria (AC), User Stories, atau Use Cases
-- Saat perlu generate API test scenarios dari API documentation, Swagger/OpenAPI spec, atau Postman collection
-- Saat perlu generate skenario lengkap dengan coverage Positive/Negative/Edge untuk dimasukkan ke QATM
-- Saat perlu generate skenario yang sudah ter-cover priority mapping, scenario naming, Steps/Gherkin, dan Expected Result terukur
-- Saat perlu generate bug report dari defect input
-- Saat perlu generate VAPT finding/evidence dari laporan security testing
-- Saat perlu generate PerfTest result dari hasil performance testing
-- Saat perlu generate External Test Report dari evidence eksternal
-- Saat perlu generate content untuk tab Summary, Appendix, VAPT - Helper dari data yang diberikan
-- Saat ada requirement baru atau perubahan requirement yang perlu test case baru
+- When you need to generate test scenarios from PRD (Product Requirements Document), Acceptance Criteria (AC), User Stories, or Use Cases
+- When you need to generate API test scenarios from API documentation, Swagger/OpenAPI spec, or Postman collection
+- When you need to generate complete scenarios with Positive/Negative/Edge coverage for QATM input
+- When you need to generate scenarios with priority mapping, scenario naming, Steps/Gherkin, and measurable Expected Results already covered
+- When you need to generate bug reports from defect input
+- When you need to generate VAPT findings/evidence from security testing reports
+- When you need to generate PerfTest results from performance testing output
+- When you need to generate External Test Reports from external evidence
+- When you need to generate content for Summary, Appendix, VAPT - Helper tabs from given data
+- When there are new or changed requirements that need new test cases
 
-## Kapan TIDAK Dipakai
+## When NOT to Use
 
-- Saat perlu membuat Test Plan — gunakan `test-plan-doc`
-- Saat perlu membuat laporan test (SIT Report, Execution Summary) — gunakan `test-reporting`
-- Saat perlu monitoring & control — gunakan `test-manager`
-- Saat perlu generate test code — gunakan `qa-web-automation` atau `qa-web-automation-peruri`
-- Saat perlu review test code compliance — gunakan `ai-review-compliance`
+- When you need to create a Test Plan — use `test-plan-doc`
+- When you need to create test reports (SIT Report, Execution Summary) — use `test-reporting`
+- When you need monitoring & control — use `test-manager`
+- When you need to generate test code — use `qa-web-automation` or `qa-web-automation-peruri`
+- When you need to review test code compliance — use `ai-review-compliance`
 
-## Siapa Pengguna
+## Who Are the Users
 
-- QA Engineer / PIC QA yang akan mengisi QATM
-- QA Lead yang mereview test scenario sebelum dimasukkan ke sheet
-- Siapa pun yang perlu menghasilkan baris QATM dari requirement
+- QA Engineer / QA PIC who will populate QATM
+- QA Lead who reviews test scenarios before entering them into the sheet
+- Anyone who needs to produce QATM rows from requirements
 
 ## Input
 
-### Wajib
-- **PRD / AC / User Story / Use Case** — sumber requirement. Bisa berupa:
-  - Dokumen PRD lengkap (file markdown, Confluence page, PDF)
-  - Daftar Acceptance Criteria (teks, tabel, checklist)
-  - User Stories dengan format "As a [role], I want [goal], so that [benefit]"
+### Required
+- **PRD / AC / User Story / Use Case** — requirement source. Can be:
+  - Full PRD document (markdown file, Confluence page, PDF)
+  - List of Acceptance Criteria (text, table, checklist)
+  - User Stories in "As a [role], I want [goal], so that [benefit]" format
   - API documentation / Swagger / OpenAPI spec
-- **Project** — nama project (contoh: `SINET Mobile App`, `Customer Portal`)
-- **Module** — nama atau kode modul utama (contoh: `1 (Login & Authentication)`, `2 (Transaction)`)
-- **SubModule** — kode atau nama SubModule (contoh: `1.1`, `Talenta`)
+- **Project** — project name (e.g., `SINET Mobile App`, `Customer Portal`)
+- **Module** — main module name or code (e.g., `1 (Login & Authentication)`, `2 (Transaction)`)
+- **SubModule** — SubModule code or name (e.g., `1.1`, `Talenta`)
 
-### Opsional (akan di-assume atau ditandai bila tidak ada)
-- **Version** — versi aplikasi (default: `v1.0`)
-- **Platform** — target platform (default: ditentukan dari konteks PRD; Web, Mobile, Web & Mobile, atau API)
-- **Role list** — daftar role yang relevan (default: dari PRD/AC, minimal `User`)
-- **Base URL** — untuk API testing (default: `[Base URL belum ditentukan]`)
-- **API Version** — versi API (default: `v1`)
-- **Auth method** — metode autentikasi API (default: `Bearer Token`)
-- **RTM requirement IDs** — bila menggunakan Requirements Traceability Matrix
+### Optional (will be assumed or marked if missing)
+- **Version** — application version (default: `v1.0`)
+- **Platform** — target platform (default: determined from PRD context; Web, Mobile, Web & Mobile, or API)
+- **Role list** — list of relevant roles (default: from PRD/AC, minimum `User`)
+- **Base URL** — for API testing (default: `[Base URL not specified]`)
+- **API Version** — API version (default: `v1`)
+- **Auth method** — API authentication method (default: `Bearer Token`)
+- **RTM requirement IDs** — if using Requirements Traceability Matrix
 
-### Bila Input Kurang
+### If Input Is Insufficient
 
-**JANGAN mengarang requirement.** Bila PRD tidak lengkap:
-1. Jalankan PRD review sesuai SCENARIO-GEN-002
-2. Laporkan gap: apa yang kurang, dampaknya ke coverage, rekomendasi
-3. Tandai field yang tidak bisa diisi sebagai `[Perlu dikonfirmasi]`
-4. Tandai asumsi yang dipakai secara eksplisit dengan prefix `⚠️ ASUMSI:`
-5. Generate hanya skenario yang requirement-nya cukup; jangan isi celah dengan tebakan
+**DO NOT fabricate requirements.** If the PRD is incomplete:
+1. Run PRD review per SCENARIO-GEN-002
+2. Report gaps: what is missing, impact on coverage, recommendations
+3. Mark fields that cannot be filled as `[Needs confirmation]`
+4. Mark assumptions explicitly with prefix `⚠️ ASSUMPTION:`
+5. Generate only scenarios with sufficient requirements; do not fill gaps with guesses
 
-## Langkah Kerja
+## Workflow Steps
 
 ### 1. PRD Readiness Review (SCENARIO-GEN-002)
 
-Sebelum generate skenario, **wajib** review kesiapan PRD:
+Before generating scenarios, **mandatory** PRD readiness review:
 
-- Apakah PRD READY / NOT_READY / CONDITIONAL?
-- Identifikasi blockers: AC ambigu, missing validation rules, missing error handling
-- Identifikasi rule gaps: business rules tidak jelas, missing edge cases
-- Identifikasi missing: user roles, data format, API contract, UI flow
-- Identifikasi risks: high-risk areas yang perlu extra coverage
+- Is the PRD READY / NOT_READY / CONDITIONAL?
+- Identify blockers: ambiguous AC, missing validation rules, missing error handling
+- Identify rule gaps: unclear business rules, missing edge cases
+- Identify missing: user roles, data format, API contract, UI flow
+- Identify risks: high-risk areas that need extra coverage
 
-**Bila NOT_READY:** laporkan blockers, jangan generate. **Bila CONDITIONAL:** generate dengan catatan gap.
+**If NOT_READY:** report blockers, do not generate. **If CONDITIONAL:** generate with gap notes.
 
-### 2. Identifikasi Hierarchy
+### 2. Identify Hierarchy
 
-Tentukan Project > Module > SubModule > Feature dari PRD:
+Determine Project > Module > SubModule > Feature from PRD:
 
-| Level | Contoh Layered (SIPGN) | Contoh Flat (INAGOV) |
+| Level | Layered Example (SIPGN) | Flat Example (INAGOV) |
 |-------|------------------------|----------------------|
 | Project | SIPGN | INAGOV |
 | Module | 1 (Nutrition Management) | — |
 | SubModule | 1.1 (Nutritionist App) | Talenta |
 | Feature | Meal Plan, Patient Record | Login, Dashboard |
 
-**Platform** ditentukan dari konteks PRD: `Web`, `Mobile`, `Web & Mobile`, atau `API` (untuk API_Master).
+**Platform** is determined from PRD context: `Web`, `Mobile`, `Web & Mobile`, or `API` (for API_Master).
 
-**Role (RBAC)** diidentifikasi dari PRD. Role standar: `Admin`, `Super Admin`, `User`, `Viewer`, `Operator`, `Supervisor`, `Guest`.
+**Role (RBAC)** is identified from PRD. Standard roles: `Admin`, `Super Admin`, `User`, `Viewer`, `Operator`, `Supervisor`, `Guest`.
 
 ### 3. Coverage Planning per AC/UC
 
-Untuk **setiap** Acceptance Criteria / Use Case / User Story, buat:
+For **every** Acceptance Criteria / Use Case / User Story, create:
 
-1. **Minimal 1 Positive path** — happy path scenario (WAJIB)
-2. **Minimal 1 Negative path** — untuk setiap validation rule yang didefinisikan PRD (WAJIB)
-3. **Minimal 1 Edge case** — bila PRD/API context mendukung (kondisional)
+1. **Minimum 1 Positive path** — happy path scenario (MANDATORY)
+2. **Minimum 1 Negative path** — for every validation rule defined in PRD (MANDATORY)
+3. **Minimum 1 Edge case** — if PRD/API context supports it (conditional)
 
-**JANGAN** membuat negative/edge scenario yang tidak grounded di PRD. Setiap scenario harus bisa ditelusuri kembali ke AC/requirement.
+**DO NOT** create negative/edge scenarios not grounded in the PRD. Every scenario must be traceable back to an AC/requirement.
 
 ### 4. Priority Mapping (SCENARIO-GEN-001)
 
-Tentukan Priority berdasarkan dampak:
+Determine Priority based on impact:
 
-| Priority | Release Impact | Auto Test Level | Kapan Dipakai |
+| Priority | Release Impact | Auto Test Level | When to Use |
 |----------|---------------|-----------------|---------------|
 | Critical | FAIL = release BLOCKED | Smoke | Auth token, RBAC, data loss, payment failure, security bypass |
-| High | FAIL = perlu PM approval | Smoke | Major flow broken, validation failure, permission error |
+| High | FAIL = needs PM approval | Smoke | Major flow broken, validation failure, permission error |
 | Medium | Potential blocker, fix before UAT | Smoke | Negative/edge cases, boundary, error handling |
 | Low | Non-blocker, next sprint | Regression | Minor usability, cosmetic, rare condition |
 | Lowest | Optional, nice to have | Regression | Improvement suggestion, cosmetic polish |
 
-**Mapping Priority ke severity testing matrix:**
+**Mapping Priority to testing severity matrix:**
 
 | P-Level | Priority | Area |
 |---------|----------|------|
@@ -149,9 +149,9 @@ Tentukan Priority berdasarkan dampak:
 ```
 - Role, Object → Title Case
 - Verb → active (Create, Pick Up, Confirm, Submit, Delete, Update, View, Download)
-- JANGAN pakai: success/succeed, do, perform, process
+- DO NOT use: success/succeed, do, perform, process
 
-Contoh:
+Examples:
 - `Nutritionist Successfully Creates Meal Plan`
 - `Admin Successfully Deletes User`
 - `User Successfully Views Dashboard`
@@ -160,15 +160,15 @@ Contoh:
 ```
 [Role] Failed to [Verb] [Object] with [Condition]
 ```
-Contoh:
+Examples:
 - `Admin Failed to Delete User with Invalid ID`
 - `User Failed to Log In with Expired Session`
 - `User Failed to Submit Form with Empty Required Field`
 
-**Scenario Outline:** Gunakan ketika steps sama, outcome type sama, data berbeda.
-Semua Examples harus Positive-only atau Negative-only.
+**Scenario Outline:** Use when steps are the same, outcome type is the same, but data differs.
+All Examples must be Positive-only or Negative-only.
 
-Contoh Negative Outline:
+Negative Outline Example:
 ```
 User Failed to Log In with <invalid_credential>
 Examples:
@@ -177,7 +177,7 @@ Examples:
 - Expired session
 ```
 
-Contoh Positive Outline:
+Positive Outline Example:
 ```
 Admin Successfully Creates User with Role <role>
 Examples:
@@ -188,7 +188,7 @@ Examples:
 
 ### 6. Steps / Gherkin (SCENARIO-GEN-001)
 
-Gunakan format BDD **Given/When/And SAJA** di kolom Steps. **Then TIDAK BOLEH ada di kolom Steps.**
+Use BDD format **Given/When/And ONLY** in the Steps column. **Then MUST NOT appear in the Steps column.**
 
 ```gherkin
 Given [initial context / precondition]
@@ -198,13 +198,13 @@ And [additional action]
 ```
 
 Rules:
-- WAJIB Given/When/And di kolom Steps
-- **JANGAN tulis Then di kolom Steps** — Then masuk kolom Expected Result
-- **JANGAN gabungkan langkah dengan semicolon (;)** — tiap langkah newline sendiri
-- Tulis dari perspektif user/business, bukan implementasi teknis
-- Di tabel markdown, gunakan `<br>` untuk line break antar langkah
+- MANDATORY Given/When/And in Steps column
+- **DO NOT write Then in the Steps column** — Then goes in the Expected Result column
+- **DO NOT combine steps with semicolons (;)** — each step on its own newline
+- Write from user/business perspective, not technical implementation
+- In markdown tables, use `<br>` for line breaks between steps
 
-**Contoh BENAR di tabel markdown:**
+**CORRECT example in markdown table:**
 
 ```
 | Steps / Gherkin |
@@ -212,13 +212,13 @@ Rules:
 | Given user is on forgot password page<br>When user enters registered email address<br>And clicks "Send Reset Link" button |
 ```
 
-**Contoh SALAH:**
-- ❌ `Given user is on login page; When user enters credentials; Then user is redirected` (Then di Steps, pakai semicolon)
-- ❌ `Given user is on login page When user enters credentials` (tanpa newline/<br>)
+**INCORRECT examples:**
+- ❌ `Given user is on login page; When user enters credentials; Then user is redirected` (Then in Steps, uses semicolons)
+- ❌ `Given user is on login page When user enters credentials` (no newline/<br>)
 
-### 7. Expected Result (Terukur)
+### 7. Expected Result (Measurable)
 
-Expected Result harus **spesifik dan terukur**. **WAJIB** dimulai dengan `Then`:
+Expected Results must be **specific and measurable**. **MANDATORY** to start with `Then`:
 
 ```
 Then [expected outcome]
@@ -226,381 +226,381 @@ And [additional outcome]
 ```
 
 Rules:
-- **WAJIB dimulai dengan Then** — Expected Result adalah assertion, bukan action
-- **Tiap baris newline sendiri** — jangan gabungkan dengan semicolon (;)
-- Di tabel markdown, gunakan `<br>` untuk line break antar baris
+- **MANDATORY to start with Then** — Expected Result is an assertion, not an action
+- **Each line on its own newline** — do not combine with semicolons (;)
+- In markdown tables, use `<br>` for line breaks between lines
 
-✅ Benar:
+✅ Correct:
 - `Then system displays generic success message<br>And password reset email containing a token is sent to the registered email address`
 - `Then response status code is 201<br>And body: { id, status: "active", created_at }`
 - `Then user is redirected to dashboard<br>And welcome message displays "Welcome, Admin"`
 
-❌ Salah:
-- `User sees success message: "Account created successfully"` (tidak dimulai Then)
+❌ Incorrect:
+- `User sees success message: "Account created successfully"` (does not start with Then)
 - `It works`
 - `Success`
-- `System responds correctly; user logged in` (pakai semicolon)
+- `System responds correctly; user logged in` (uses semicolons)
 
 ### 8. Requirement Traceability (RTM)
 
-Bila PRD menyediakan Requirement ID, isi kolom O (TC_Master) atau P (API_Master):
-- Format: `REQ-[MODULE]-[NUMBER]`, contoh: `REQ-AUTH-001`, `REQ-DASH-002`
-- Kolom Requirement Desc (P/Q) opsional — kosongkan bila Feature sudah cukup
+If the PRD provides Requirement IDs, fill column O (TC_Master) or P (API_Master):
+- Format: `REQ-[MODULE]-[NUMBER]`, e.g., `REQ-AUTH-001`, `REQ-DASH-002`
+- Requirement Desc column (P/Q) is optional — leave blank if Feature is sufficient
 
 ### 9. Automated / Test Type / Version
 
-- **Test Type:** `Positive`, `Negative`, atau `Edge Case`
+- **Test Type:** `Positive`, `Negative`, or `Edge Case`
 - **Automated:** `Automated` (script exists), `To Do` (planned), `Manual` (stay manual), `Cannot be Automated`
-  - Default: `To Do` — QA yang memutuskan setelah review
-- **Version:** versi aplikasi saat TC dibuat, contoh: `v1.0`, `v2.3.1`
+  - Default: `To Do` — QA decides after review
+- **Version:** application version when TC was created, e.g., `v1.0`, `v2.3.1`
 
-### 10. Validasi Akhir
+### 10. Final Validation
 
-Sebelum output, periksa:
-- [ ] Setiap AC memiliki minimal 1 Positive + 1 Negative scenario
-- [ ] Scenario naming mengikuti standard (Role Successfully/Failed to Verb Object)
-- [ ] Steps dalam format Given/When/And — **TIDAK BOLEH ada Then di Steps**
-- [ ] Steps **TIDAK BOLEH** pakai semicolon (;) — tiap langkah newline sendiri
-- [ ] Expected Result **WAJIB** dimulai dengan Then — tiap baris newline sendiri
-- [ ] Expected Result **TIDAK BOLEH** pakai semicolon (;)
-- [ ] Di tabel markdown, gunakan `<br>` untuk line break antar langkah
-- [ ] Expected Result spesifik dan terukur
-- [ ] Priority sesuai severity mapping
-- [ ] Semua scenario grounded di PRD/AC (tidak ada yang dikarang)
-- [ ] TC_ID unique dan format konsisten
-- [ ] Kolom [AUTO] tidak diisi manual
-- [ ] Asumsi dan gap terdokumentasi
+Before output, check:
+- [ ] Every AC has at least 1 Positive + 1 Negative scenario
+- [ ] Scenario naming follows standard (Role Successfully/Failed to Verb Object)
+- [ ] Steps in Given/When/And format — **Then MUST NOT appear in Steps**
+- [ ] Steps **MUST NOT** use semicolons (;) — each step on its own newline
+- [ ] Expected Result **MANDATORY** to start with Then — each line on its own newline
+- [ ] Expected Result **MUST NOT** use semicolons (;)
+- [ ] In markdown tables, use `<br>` for line breaks between steps
+- [ ] Expected Result is specific and measurable
+- [ ] Priority matches severity mapping
+- [ ] All scenarios grounded in PRD/AC (none fabricated)
+- [ ] TC_ID is unique and format is consistent
+- [ ] [AUTO] columns are not filled manually
+- [ ] Assumptions and gaps are documented
 
 ## Output
 
-### Output Utama: Content Siap QATM
+### Main Output: QATM-Ready Content
 
-Skill ini menghasilkan content untuk **semua 12 tab QATM**. Setiap tab memiliki output yang sesuai dengan tujuan dan sumber datanya:
+This skill produces content for **all 12 QATM tabs**. Each tab has output appropriate to its purpose and data source:
 
-#### A. TC_Master (Web/Mobile) — Kolom A-P
+#### A. TC_Master (Web/Mobile) — Columns A-P
 
-Disajikan dalam **tabel markdown** dengan header eksplisit:
+Presented in a **markdown table** with explicit headers:
 
 ```
 | No | SubModul | TC_ID | Feature | Priority | Platform | Test Type | Automated | Version | Role (RBAC) | Scenario | Steps / Gherkin | Expected Result | [AUTO] Test Level | Requirement ID | Requirement Desc |
 ```
 
-Kolom `No` (A) dan `[AUTO] Test Level` (N) **tidak diisi** — auto-generated oleh sheet.
+Column `No` (A) and `[AUTO] Test Level` (N) **are not filled** — auto-generated by the sheet.
 
-#### B. API_Master — Kolom A-Q
+#### B. API_Master — Columns A-Q
 
-Disajikan dalam **tabel markdown** dengan header eksplisit. **⚠️ API_Master header dan note TIDAK selaras 1:1** (lihat bagian API_Master Misalignment di bawah). Output memakai header dari `09_QATM.md` sebagai acuan:
+Presented in a **markdown table** with explicit headers. **⚠️ API_Master header and note are NOT aligned 1:1** (see API_Master Misalignment section below). Output uses headers from `09_QATM.md` as reference:
 
 ```
 | No | SubModul | TC_ID | Feature | Method | Endpoint URL | Priority | Auth | Test Type | Automated | Version | Role (RBAC) | Scenario | Expected Result | [AUTO] Test Level | Requirement ID | Requirement Desc |
 ```
 
-#### C. BugReport — Kolom A-U (21 kolom)
+#### C. BugReport — Columns A-U (21 columns)
 
-Disajikan dalam **tabel markdown** untuk defect tracking:
+Presented in a **markdown table** for defect tracking:
 
 ```
 | Bug ID | Type | Priority | Status | Feature | SubModul | Title / Summary | Description | Environment | Steps to Reproduce | Expected Result | Actual Result | Related TC_ID | Reported By | Assigned To | Date Found | Date Fixed | Sprint | Jira / Link | Notes | Screenshot / Evidence |
 ```
 
-**PENTING:** BugReport hanya 21 kolom (A-U), BUKAN 22-23 kolom. Kolom `(Screenshot URL)` TIDAK ada di sheet.
+**IMPORTANT:** BugReport is only 21 columns (A-U), NOT 22-23 columns. The `(Screenshot URL)` column does NOT exist in the sheet.
 
-**Sumber:** Hanya dari defect input nyata. **JANGAN fabrikasi bug.**
+**Source:** Only from actual defect input. **DO NOT fabricate bugs.**
 
-#### D. VAPT - Detail Finding — Kolom A-Z
+#### D. VAPT - Detail Finding — Columns A-Z
 
-Disajikan dalam **tabel markdown** untuk security findings:
+Presented in a **markdown table** for security findings:
 
 ```
 | No | App | Ver | Scp | Status Fix | Status Re-VAPT | Risk | Adjusted Risk | Finding Name | Report Document | Description | Impact | Recommendation | Affected Target | Report Date | Finding Closed Date | Target Remediation Date | Time to Remediate | Security Tester | Perban BSSN | OWASP (All) | OWASP (Specific) | Tested By | Reporter | Envi | System PIC |
 ```
 
-**Sumber:** Hanya dari laporan VAPT input. **JANGAN fabrikasi finding.**
+**Source:** Only from VAPT input reports. **DO NOT fabricate findings.**
 
-#### E. VAPT - Evidence — Kolom A-Z (26 kolom)
+#### E. VAPT - Evidence — Columns A-Z (26 columns)
 
-Disajikan dalam **tabel markdown** untuk VAPT evidence & PoC. Struktur lengkap 26 kolom:
+Presented in a **markdown table** for VAPT evidence & PoC. Complete 26-column structure:
 
 ```
 | No | App | Scp | Finding Name | Proof of Concept (PoC) Description | PoC Evidence 1 | PoC Evidence 2 | PoC Evidence 3 | PoC Evidence 4 | PoC Evidence 5 | PoC Evidence 6 | PoC Evidence 7 | PoC Evidence 8 | PoC Evidence 9 | PoC Evidence 10 | Re-VAPT Description | Re-VAPT Evidence 1 | Re-VAPT Evidence 2 | Re-VAPT Evidence 3 | Re-VAPT Evidence 4 | Re-VAPT Evidence 5 | Re-VAPT Evidence 6 | Re-VAPT Evidence 7 | Re-VAPT Evidence 8 | Re-VAPT Evidence 9 | Re-VAPT Evidence 10 |
 ```
 
-**PENTING:** VAPT Evidence harus tepat 26 kolom (A-Z). Re-VAPT Description WAJIB di kolom P (kolom ke-16). Jika PoC Evidence kurang dari 10, sisanya kosongkan dengan tab kosong.
+**IMPORTANT:** VAPT Evidence must be exactly 26 columns (A-Z). Re-VAPT Description is MANDATORY in column P (16th column). If PoC Evidence is less than 10, leave the rest empty with blank tabs.
 
-**Struktur Kolom:**
-- **A (No):** Kode nomor temuan (contoh: vapt-bgn-ds-001)
-- **B (App):** Nama aplikasi/platform
-- **C (Scp):** Versi aplikasi/build number
-- **D (Finding Name):** Platform/scope fitur VAPT
-- **E (Proof of Concept Description):** Langkah sistematis reproduksi temuan, parameter, payload, alur eksploitasi
-- **F-O (PoC Evidence 1-10):** 10 kolom untuk screenshot/evidence PoC (URL gambar, video, atau link bukti). Jika evidence < 10, kolom sisanya KOSONG (tab kosong).
-- **P (Re-VAPT Description):** Hasil analisis setelah perbaikan Developer - apakah celah sudah tertutup, muncul celah baru, atau accepted
-- **Q-Z (Re-VAPT Evidence 1-10):** 10 kolom untuk screenshot/evidence re-test (URL gambar, video, atau link bukti). Jika evidence < 10, kolom sisanya KOSONG (tab kosong).
+**Column Structure:**
+- **A (No):** Finding code (e.g., vapt-bgn-ds-001)
+- **B (App):** Application/platform name
+- **C (Scp):** Application version/build number
+- **D (Finding Name):** Platform/scope of VAPT feature
+- **E (Proof of Concept Description):** Systematic reproduction steps, parameters, payloads, exploitation flow
+- **F-O (PoC Evidence 1-10):** 10 columns for PoC screenshot/evidence (image URLs, video, or evidence links). If evidence < 10, leave remaining columns EMPTY (blank tabs).
+- **P (Re-VAPT Description):** Analysis results after Developer fix — whether the vulnerability is closed, new vulnerabilities appeared, or accepted
+- **Q-Z (Re-VAPT Evidence 1-10):** 10 columns for re-test screenshot/evidence (image URLs, video, or evidence links). If evidence < 10, leave remaining columns EMPTY (blank tabs).
 
-**Sumber:** Hanya dari evidence input nyata. **JANGAN fabrikasi evidence.**
+**Source:** Only from actual evidence input. **DO NOT fabricate evidence.**
 
 #### F. PerfTest
 
-Disajikan dalam **tabel markdown** untuk performance test results:
+Presented in a **markdown table** for performance test results:
 
 ```
 | Scenario | Threshold | RPS | Error Rate | P90 | P95 | P99 | VU | CPU | Memory | Status |
 ```
 
-**Sumber:** Hanya dari hasil performance testing input. **JANGAN fabrikasi metrics.**
+**Source:** Only from input performance testing results. **DO NOT fabricate metrics.**
 
-**⚠️ Limitasi P99:** Template ini mencakup kolom P99, tetapi **tidak semua tools performance testing** menghasilkan P99. Bila data P99 tidak tersedia:
-- Tandai kolom P99 sebagai `[N/A - tool tidak menyediakan]`
-- **JANGAN** mengarang nilai P99 dari P95
-- Status PASS/FAIL harus berdasarkan threshold yang **benar-benar diukur** — bila threshold P99 ada tetapi data P99 tidak ada, tandai sebagai `⚠️ PARTIAL: P99 threshold tidak bisa divalidasi`
-- QA wajib validasi manual apakah Peak P99 melebihi threshold sebelum menandai Status = PASS
+**⚠️ P99 Limitation:** This template includes a P99 column, but **not all performance testing tools** produce P99. If P99 data is unavailable:
+- Mark P99 column as `[N/A - tool does not provide]`
+- **DO NOT** fabricate P99 values from P95
+- PASS/FAIL status must be based on thresholds that are **actually measured** — if P99 threshold exists but P99 data is missing, mark as `⚠️ PARTIAL: P99 threshold cannot be validated`
+- QA must manually validate whether Peak P99 exceeds threshold before marking Status = PASS
 
 **⚠️ PerfTest Completeness Validation:**
 
-Untuk menandai Status = **PASS** (bukan PARTIAL), wajib lengkapi:
-- ✅ Threshold untuk P90, P95, P99 (jika ada data)
-- ✅ VU target vs VU aktual (bandingkan)
-- ✅ Threshold success criteria (RPS, Error Rate, CPU, Memory)
+To mark Status = **PASS** (not PARTIAL), the following must be complete:
+- ✅ Thresholds for P90, P95, P99 (if data available)
+- ✅ VU target vs actual VU (compare)
+- ✅ Success criteria thresholds (RPS, Error Rate, CPU, Memory)
 - ✅ Scenario description, prerequisites, monitoring evidence
 - ✅ Decision/Recommendation (GO/NO-GO)
-- ✅ Report URL (valid URL, bukan placeholder)
+- ✅ Report URL (valid URL, not placeholder)
 
-**Tandai PARTIAL jika:**
-- P50 kosong (tidak ada baseline latency)
-- P99 tidak menentukan PASS/FAIL (threshold P99 tidak ada)
-- VU aktual tidak dibandingkan dengan target
-- Scenario/prerequisites/monitoring evidence kosong
-- Notes hanya placeholder
-- Report URL dummy/placeholder
+**Mark as PARTIAL if:**
+- P50 is empty (no baseline latency)
+- P99 does not determine PASS/FAIL (P99 threshold missing)
+- Actual VU not compared with target
+- Scenario/prerequisites/monitoring evidence empty
+- Notes are only placeholders
+- Report URL is dummy/placeholder
 
-**Agent harus:** Validasi kelengkapan sebelum generate. Jika ada field kosong/placeholder, tandai output sebagai `⚠️ PARTIAL: PerfTest incompletely filled` dan list field yang missing.
+**Agent must:** Validate completeness before generating. If any field is empty/placeholder, mark output as `⚠️ PARTIAL: PerfTest incompletely filled` and list missing fields.
 
 #### G. External Test Report
 
-Disajikan dalam **tabel markdown** atau format yang sesuai dengan evidence eksternal yang diberikan.
+Presented in a **markdown table** or format matching the given external evidence.
 
-**Sumber:** Hanya dari evidence eksternal input. **JANGAN fabrikasi laporan.**
+**Source:** Only from input external evidence. **DO NOT fabricate reports.**
 
 #### H. Summary
 
-Disajikan sebagai **ringkasan metrik** yang dihitung dari data tab lain:
+Presented as **summary metrics** calculated from other tab data:
 
-- Project info, Modul, Submodul
-- QA Lead, PIC QA
+- Project info, Module, Submodule
+- QA Lead, QA PIC
 - Base URL, API Version, Authentication, Environment
-- Pass rate, blocker count, open bug count (dihitung dari TC_Execution, API_Execution, BugReport)
+- Pass rate, blocker count, open bug count (calculated from TC_Execution, API_Execution, BugReport)
 
-**⚠️ PENTING:** Summary metrics adalah **formula/data**, bukan fabrikasi. Hitung dari data yang sudah ada di tab lain.
+**⚠️ IMPORTANT:** Summary metrics are **formulas/data**, not fabrication. Calculate from existing data in other tabs.
 
-**Rules Summary Auto-Calculation:**
-- **Pass/Fail/Blocked count** = hitung langsung dari TC_Execution + API_Execution (kolom Latest Status)
-- **Open Blocker/Bug count** = hitung dari BugReport (Status = Open + Priority = Critical/High)
-- **JANGAN klaim manual** — bila tidak ada data execution, tulis `[Menunggu data eksekusi]`
-- **Cross-check wajib:** Total Passed + Failed + Blocked harus = total test case yang dieksekusi
-- Bila angka di Summary tidak match dengan data execution, **tolak dan minta koreksi**
+**Summary Auto-Calculation Rules:**
+- **Pass/Fail/Blocked count** = direct count from TC_Execution + API_Execution (Latest Status column)
+- **Open Blocker/Bug count** = count from BugReport (Status = Open + Priority = Critical/High)
+- **DO NOT claim manually** — if no execution data exists, write `[Awaiting execution data]`
+- **Cross-check mandatory:** Total Passed + Failed + Blocked must = total executed test cases
+- If Summary numbers do not match execution data, **reject and request correction**
 
 #### Cross-Tab Reference Validation
 
-**Sebelum generate output, wajib validasi konsistensi antar-tab:**
+**Before generating output, mandatory cross-tab consistency validation:**
 
-1. **Bug ID references:** API_Execution dan TC_Execution hanya boleh merujuk Bug ID yang ada di BugReport
-   - Contoh: Bila BugReport hanya punya BUG-001, BUG-002 → execution tabs tidak boleh merujuk BUG-003
+1. **Bug ID references:** API_Execution and TC_Execution may only reference Bug IDs that exist in BugReport
+   - Example: If BugReport only has BUG-001, BUG-002 → execution tabs must not reference BUG-003
    
-2. **TC_ID references:** TC_Execution dan API_Execution hanya boleh merujuk TC_ID yang ada di TC_Master dan API_Master
-   - Contoh: Bila TC_Master hanya punya 1.1.001 s/d 1.1.006 → execution tidak boleh merujuk 1.1.007
+2. **TC_ID references:** TC_Execution and API_Execution may only reference TC_IDs that exist in TC_Master and API_Master
+   - Example: If TC_Master only has 1.1.001 through 1.1.006 → execution must not reference 1.1.007
    
-3. **VAPT Finding references:** VAPT - Helper hanya boleh menghitung finding yang ada di VAPT - Detail Finding
-   - Contoh: Bila Detail Finding hanya punya 3 finding → Helper tidak boleh klaim 5 finding
+3. **VAPT Finding references:** VAPT - Helper may only count findings that exist in VAPT - Detail Finding
+   - Example: If Detail Finding only has 3 findings → Helper must not claim 5 findings
    
-4. **Status consistency:** Status values harus konsisten antar-tab
-   - VAPT - Detail Finding dan VAPT - Evidence harus punya Status Re-VAPT yang sama untuk finding yang sama
-   - BugReport Status dan execution tabs Latest Status harus sinkron untuk bug yang sama
+4. **Status consistency:** Status values must be consistent across tabs
+   - VAPT - Detail Finding and VAPT - Evidence must have the same Status Re-VAPT for the same finding
+   - BugReport Status and execution tabs Latest Status must be synchronized for the same bug
 
-**Validasi sebelum generate:**
-- Baca semua data dari tab sumber (TC_Master, API_Master, BugReport, VAPT - Detail Finding)
-- Build reference list: Bug IDs, TC IDs, VAPT Finding IDs
-- Saat generate execution/helper tabs, **tolak** bila ada referensi ke ID yang tidak ada di reference list
-- Laporkan mismatch: "BugReport hanya punya BUG-001, BUG-002 — tidak bisa generate referensi BUG-003 di API_Execution"
+**Validate before generating:**
+- Read all data from source tabs (TC_Master, API_Master, BugReport, VAPT - Detail Finding)
+- Build reference lists: Bug IDs, TC IDs, VAPT Finding IDs
+- When generating execution/helper tabs, **reject** if any reference points to an ID not in the reference list
+- Report mismatches: "BugReport only has BUG-001, BUG-002 — cannot generate BUG-003 reference in API_Execution"
 
 #### I. TC_Execution & API_Execution
 
-**TIDAK digenerate** — execution status hanya dari hasil eksekusi nyata. Referensi format:
+**NOT generated** — execution status comes only from actual execution results. Format reference:
 
 ```
-| TC_ID | SubModul | Feature | Priority | Platform | Scenario | [AUTO] Test Level | [Tanggal 1] | [Tanggal 2] | ... | [AUTO] Latest Status |
+| TC_ID | SubModul | Feature | Priority | Platform | Scenario | [AUTO] Test Level | [Date 1] | [Date 2] | ... | [AUTO] Latest Status |
 ```
 
 Status values: `TODO`, `PASSED`, `FAILED`, `BLOCKED`, `IN PROGRESS`
 
-**JANGAN fabrikasi PASSED/FAILED** — hanya dari input user setelah eksekusi.
+**DO NOT fabricate PASSED/FAILED** — only from user input after execution.
 
 #### J. VAPT - Helper
 
-Referensi format untuk VAPT helper data. **JANGAN fabrikasi counts/metrics.**
+Format reference for VAPT helper data. **DO NOT fabricate counts/metrics.**
 
-**Status Re-VAPT yang valid untuk Helper:** `Open` atau `Closed`
-- `Open` = celah belum tertutup, masih aktif
-- `Closed` = celah sudah diperbaiki dan diverifikasi
-- ❌ **JANGAN** pakai `Pending`, `In Progress`, `TBD` — formula Helper hanya menghitung Open/Closed
+**Valid Status Re-VAPT values for Helper:** `Open` or `Closed`
+- `Open` = vulnerability not yet closed, still active
+- `Closed` = vulnerability has been fixed and verified
+- ❌ **DO NOT** use `Pending`, `In Progress`, `TBD` — Helper formulas only count Open/Closed
 
-**Validasi sebelum generate:** Pastikan semua Status Re-VAPT di VAPT - Detail Finding bernilai `Open` atau `Closed`. Bila ada nilai lain, minta user konfirmasi sebelum generate Helper.
+**Validate before generating:** Ensure all Status Re-VAPT values in VAPT - Detail Finding are `Open` or `Closed`. If other values exist, ask user to confirm before generating Helper.
 
 #### K. Appendix
 
-Disajikan sebagai **dokumentasi tambahan**:
+Presented as **supplementary documentation**:
 
 - Workflow guide
 - Glossary
 - References
 
-**Sumber:** Dari konteks PRD/AC dan standar QATM.
+**Source:** From PRD/AC context and QATM standards.
 
-#### L. Ringkasan Coverage (TC_Master + API_Master)
+#### L. Coverage Summary (TC_Master + API_Master)
 
-Tabel ringkasan yang menunjukkan:
-- Jumlah scenario per AC/Feature
-- Breakdown Positive / Negative / Edge
-- Breakdown per Priority
-- Coverage gap (AC yang tidak punya scenario karena PRD tidak lengkap)
+Summary table showing:
+- Number of scenarios per AC/Feature
+- Positive / Negative / Edge breakdown
+- Priority breakdown
+- Coverage gaps (ACs without scenarios due to incomplete PRD)
 
-#### M. Asumsi & Gap
+#### M. Assumptions & Gaps
 
-Daftar eksplisit:
-- Asumsi yang dipakai (dengan prefix `⚠️ ASUMSI:`)
-- Gap requirement yang perlu dikonfirmasi (dengan prefix `❓ KONFIRMASI:`)
-- Rekomendasi untuk melengkapi PRD
+Explicit list:
+- Assumptions used (with prefix `⚠️ ASSUMPTION:`)
+- Requirement gaps needing confirmation (with prefix `❓ CONFIRMATION:`)
+- Recommendations for completing the PRD
 
-#### N. Checklist Validasi
+#### N. Validation Checklist
 
-Checklist poin dari langkah validasi akhir di atas.
+Checklist items from the final validation step above.
 
-### Format Output untuk Import
+### Output Format for Import
 
-Untuk copy-paste ke Google Sheets, output disajikan dalam **tabel markdown** yang bisa langsung di-copy ke sheet. Header kolom ditulis eksplisit (nama header, bukan huruf kolom) agar tidak ambigu.
+For copy-paste to Google Sheets, output is presented in **markdown tables** that can be directly copied to the sheet. Column headers are written explicitly (header names, not column letters) to avoid ambiguity.
 
-Bila diminta, bisa juga dalam format **TSV (tab-separated values)** untuk import langsung.
+If requested, can also be in **TSV (tab-separated values)** format for direct import.
 
-## Detail Per Kolom — TC_Master (A-P)
+## Column Details — TC_Master (A-P)
 
-Setiap kolom wajib diisi (kecuali yang bertanda AUTO). Berikut aturan detail per kolom:
+Every column must be filled (except those marked AUTO). Detailed rules per column:
 
-### Kolom A — No
-- **Diisi:** ❌ JANGAN diisi
-- **Keterangan:** Row number, auto-filled oleh Google Sheets saat data dimasukkan
-- **Sumber:** Auto
+### Column A — No
+- **Filled:** ❌ DO NOT fill
+- **Description:** Row number, auto-filled by Google Sheets when data is entered
+- **Source:** Auto
 
-### Kolom B — SubModul
-- **Diisi:** Kode atau nama SubModule
+### Column B — SubModul
+- **Filled:** SubModule code or name
 - **Format:** 
   - Layered project: `1.1`, `1.2`, `2.1`
   - Flat project: `Talenta`, `e-Office`, `SIMPEG`
-- **Aturan:** 
-  - Harus IDENTICAL dengan SubModul di Summary dan API_Master
-  - Smallest standalone unit dalam hierarchy Project > Module > SubModule > Feature
-- **Contoh:** `1.1`, `1.2`, `Talenta`
-- **Validasi:** Tidak boleh kosong; harus konsisten di semua baris dalam satu SubModule
+- **Rules:** 
+  - Must be IDENTICAL with SubModul in Summary and API_Master
+  - Smallest standalone unit in hierarchy Project > Module > SubModule > Feature
+- **Examples:** `1.1`, `1.2`, `Talenta`
+- **Validation:** Cannot be empty; must be consistent across all rows in one SubModule
 
-### Kolom C — TC_ID
-- **Diisi:** Test Case ID — unique identifier
-- **Format (dari 09_QATM.md v2.1):** `[SubModul].[3-digit]`
+### Column C — TC_ID
+- **Filled:** Test Case ID — unique identifier
+- **Format (from 09_QATM.md v2.1):** `[SubModul].[3-digit]`
   - Web/Mobile: `1.1.001`, `1.1.002`, `1.2.001`
   - Flat project: `Talenta.001`, `e-Office.001`
-- **Format alternatif (dari sheet notes):** `TC001`, `TC-LOGIN-001` — dipakai bila konvensi tim berbeda
-- **Aturan:**
-  - Harus unique dalam 1 modul
-  - JANGAN diubah setelah dibuat (traceability)
-  - Gunakan format konsisten di seluruh SubModule
-  - Penomoran 3-digit mulai dari 001, increment per scenario
-  - Prefix API untuk API_Master (lihat bagian API_Master)
-- **Cara menghindari duplikasi:**
-  - Bila generate untuk SubModule yang sudah ada TC di sheet: cek ID terakhir, lanjutkan penomoran
-  - Bila generate baru: mulai dari 001
-  - Bila tidak tahu ID terakhir: gunakan `[SubModul].XXX` dan tandai `⚠️ ASUMSI: ID lanjutan, perlu dicek terhadap sheet existing`
-- **Contoh:** `1.1.001`, `1.1.002`, `Talenta.005`
-- **Validasi:** Format `[SubModul].[3-digit]`; tidak boleh duplikat dalam satu set output
+- **Alternative format (from sheet notes):** `TC001`, `TC-LOGIN-001` — used when team convention differs
+- **Rules:**
+  - Must be unique within 1 module
+  - DO NOT change after creation (traceability)
+  - Use consistent format across entire SubModule
+  - 3-digit numbering starts from 001, increment per scenario
+  - API prefix for API_Master (see API_Master section)
+- **How to avoid duplicates:**
+  - If generating for a SubModule that already has TCs in sheet: check last ID, continue numbering
+  - If generating new: start from 001
+  - If last ID unknown: use `[SubModul].XXX` and mark `⚠️ ASSUMPTION: Continuing ID, needs check against existing sheet`
+- **Examples:** `1.1.001`, `1.1.002`, `Talenta.005`
+- **Validation:** Format `[SubModul].[3-digit]`; must not be duplicated in one output set
 
-### Kolom D — Feature
-- **Diisi:** Nama fitur atau halaman spesifik
-- **Format:** Teks bebas, konsisten
-- **Aturan:** Digunakan untuk grouping Coverage per Feature di Summary
-- **Contoh:** `Login Page`, `Checkout Flow`, `User Management`, `Meal Plan`
-- **Validasi:** Tidak boleh kosong; harus konsisten penamaan (satu fitur = satu nama)
+### Column D — Feature
+- **Filled:** Feature name or specific page
+- **Format:** Free text, consistent
+- **Rules:** Used for Coverage grouping per Feature in Summary
+- **Examples:** `Login Page`, `Checkout Flow`, `User Management`, `Meal Plan`
+- **Validation:** Cannot be empty; naming must be consistent (one feature = one name)
 
-### Kolom E — Priority
-- **Diisi:** Priority & Impact
-- **Nilai yang diizinkan:** `Critical`, `High`, `Medium`, `Low`, `Lowest`
-- **Aturan (dari sheet notes):**
+### Column E — Priority
+- **Filled:** Priority & Impact
+- **Allowed values:** `Critical`, `High`, `Medium`, `Low`, `Lowest`
+- **Rules (from sheet notes):**
   - Critical → Must PASS before release. FAIL = release BLOCKED
   - High → Must PASS in same sprint. FAIL = needs PM approval
   - Medium → Potential blocker. Fix before UAT
   - Low → Non-blocker. Fix in next sprint
   - Lowest → Nice to have. Optional
 - **Auto Test Level:** Critical/High/Medium → Smoke; Low/Lowest → Regression
-- **Sumber derivasi:** SCENARIO-GEN-001 priority definitions + severity mapping
-- **Contoh:** `Critical`, `High`, `Medium`
-- **Validasi:** Harus salah satu dari 5 nilai yang diizinkan; case-sensitive
+- **Derivation source:** SCENARIO-GEN-001 priority definitions + severity mapping
+- **Examples:** `Critical`, `High`, `Medium`
+- **Validation:** Must be one of 5 allowed values; case-sensitive
 
-### Kolom F — Platform
-- **Diisi:** Target platform
-- **Nilai yang diizinkan:** `Web`, `Mobile`, `Web & Mobile`
-- **Aturan:** Ditentukan dari konteks PRD
-- **Contoh:** `Web`, `Mobile`
-- **Validasi:** Harus salah satu dari 3 nilai; tidak boleh kosong
+### Column F — Platform
+- **Filled:** Target platform
+- **Allowed values:** `Web`, `Mobile`, `Web & Mobile`
+- **Rules:** Determined from PRD context
+- **Examples:** `Web`, `Mobile`
+- **Validation:** Must be one of 3 values; cannot be empty
 
-### Kolom G — Test Type
-- **Diisi:** Kategori skenario — BUKAN Functional/Regression (itu di Test Level)
-- **Nilai yang diizinkan:** `Positive`, `Negative`, `Edge Case`
-- **Aturan:**
+### Column G — Test Type
+- **Filled:** Scenario category — NOT Functional/Regression (that is Test Level)
+- **Allowed values:** `Positive`, `Negative`, `Edge Case`
+- **Rules:**
   - Positive = happy path (valid data, expected flow)
   - Negative = error case (invalid input, rejected action)
   - Edge Case = boundary condition
-- **Contoh:** `Positive`, `Negative`, `Edge Case`
-- **Validasi:** Harus salah satu dari 3 nilai; case-sensitive
+- **Examples:** `Positive`, `Negative`, `Edge Case`
+- **Validation:** Must be one of 3 values; case-sensitive
 
-### Kolom H — Automated
-- **Diisi:** Status otomasi
-- **Nilai yang diizinkan:** `Automated`, `To Do`, `Manual`, `Cannot be Automated`
-- **Aturan:**
+### Column H — Automated
+- **Filled:** Automation status
+- **Allowed values:** `Automated`, `To Do`, `Manual`, `Cannot be Automated`
+- **Rules:**
   - Automated = script exists and runs
   - To Do = planned, not yet done
   - Manual = decided to stay manual
   - Cannot be Automated = technically not possible
-- **Default:** `To Do` — QA yang memutuskan setelah review
-- **Contoh:** `To Do`, `Automated`, `Manual`
-- **Validasi:** Harus salah satu dari 4 nilai
+- **Default:** `To Do` — QA decides after review
+- **Examples:** `To Do`, `Automated`, `Manual`
+- **Validation:** Must be one of 4 values
 
-### Kolom I — Version
-- **Diisi:** App version saat TC dibuat
-- **Format:** `v[major].[minor]` atau `v[major].[minor].[patch]`
-- **Contoh:** `v1.0`, `v2.3`, `v1.0.0`
-- **Validasi:** Format v + angka; tidak boleh kosong
+### Column I — Version
+- **Filled:** App version when TC was created
+- **Format:** `v[major].[minor]` or `v[major].[minor].[patch]`
+- **Examples:** `v1.0`, `v2.3`, `v1.0.0`
+- **Validation:** Format v + numbers; cannot be empty
 
-### Kolom J — Role (RBAC)
-- **Diisi:** User role yang menjalankan scenario
-- **Nilai yang diizinkan:** `Admin`, `Super Admin`, `User`, `Viewer`, `Operator`, `Supervisor`, `Guest` (dan role spesifik dari PRD)
-- **Aturan:**
-  - Digunakan untuk verify test coverage per role
-  - Untuk confirm access control (RBAC) benar
-  - Untuk ensure 403 Forbidden untuk unauthorized roles
-- **Contoh:** `Admin`, `User`, `Nutritionist`
-- **Validasi:** Tidak boleh kosong; role harus ada di PRD
+### Column J — Role (RBAC)
+- **Filled:** User role executing the scenario
+- **Allowed values:** `Admin`, `Super Admin`, `User`, `Viewer`, `Operator`, `Supervisor`, `Guest` (and PRD-specific roles)
+- **Rules:**
+  - Used to verify test coverage per role
+  - To confirm access control (RBAC) is correct
+  - To ensure 403 Forbidden for unauthorized roles
+- **Examples:** `Admin`, `User`, `Nutritionist`
+- **Validation:** Cannot be empty; role must exist in PRD
 
-### Kolom K — Scenario
-- **Diisi:** Judul skenario mengikuti Scenario Naming Standard
+### Column K — Scenario
+- **Filled:** Scenario title following Scenario Naming Standard
 - **Format:**
   - Happy Path: `[Role] Successfully [Verb] [Object]`
   - Negative: `[Role] Failed to [Verb] [Object] with [Condition]`
-  - Scenario Outline: gunakan `<variable>` untuk data yang bervariasi + Examples list
-- **Aturan:**
+  - Scenario Outline: use `<variable>` for varying data + Examples list
+- **Rules:**
   - Role, Object → Title Case
   - Verb → active (Create, Pick Up, Confirm, Submit)
-  - JANGAN: success/succeed, do, perform, process
-  - Untuk Outline: semua Examples harus Positive-only atau Negative-only
-- **Contoh:** `Nutritionist Successfully Creates Meal Plan`, `Admin Failed to Delete User with Invalid ID`
-- **Validasi:** Harus mengikuti format standard; tidak boleh pakai verb terlarang
+  - DO NOT: success/succeed, do, perform, process
+  - For Outline: all Examples must be Positive-only or Negative-only
+- **Examples:** `Nutritionist Successfully Creates Meal Plan`, `Admin Failed to Delete User with Invalid ID`
+- **Validation:** Must follow standard format; must not use forbidden verbs
 
-### Kolom L — Steps / Gherkin
-- **Diisi:** Langkah test dalam format BDD — **HANYA Given/When/And**
+### Column L — Steps / Gherkin
+- **Filled:** Test steps in BDD format — **ONLY Given/When/And**
 - **Format:**
   ```
   Given [initial context]
@@ -608,71 +608,71 @@ Setiap kolom wajib diisi (kecuali yang bertanda AUTO). Berikut aturan detail per
   When [action taken]
   And [additional action]
   ```
-- **Aturan:**
-  - WAJIB Given/When/And
-  - **Then TIDAK BOLEH ada di kolom ini** — Then masuk kolom M (Expected Result)
-  - **JANGAN gabungkan langkah dengan semicolon (;)** — tiap langkah newline sendiri
-  - Tulis dari perspektif user/business
-  - Di tabel markdown, gunakan `<br>` untuk line break antar langkah
-- **Contoh BENAR:**
+- **Rules:**
+  - MANDATORY Given/When/And
+  - **Then MUST NOT appear in this column** — Then goes in column M (Expected Result)
+  - **DO NOT combine steps with semicolons (;)** — each step on its own newline
+  - Write from user/business perspective
+  - In markdown tables, use `<br>` for line breaks between steps
+- **CORRECT example:**
   ```
   Given user is on forgot password page
   When user enters registered email address
   And clicks "Send Reset Link" button
   ```
-- **Contoh SALAH:**
-  - ❌ `Given user is on login page; When user enters credentials; Then user is redirected` (Then di Steps, pakai semicolon)
-- **Validasi:** Format Given/When/And; **TOLAK jika ada Then**; **TOLAK jika ada semicolon**
+- **INCORRECT example:**
+  - ❌ `Given user is on login page; When user enters credentials; Then user is redirected` (Then in Steps, uses semicolons)
+- **Validation:** Given/When/And format; **REJECT if Then present**; **REJECT if semicolons present**
 
-### Kolom M — Expected Result
-- **Diisi:** Apa yang harus terjadi bila test PASS — **WAJIB dimulai dengan Then**
+### Column M — Expected Result
+- **Filled:** What should happen if test PASSES — **MANDATORY to start with Then**
 - **Format:**
   ```
   Then [expected outcome]
   And [additional outcome]
   ```
-- **Aturan:**
-  - **WAJIB dimulai dengan Then** — Expected Result adalah assertion
-  - **JANGAN gabungkan dengan semicolon (;)** — tiap baris newline sendiri
-  - Di tabel markdown, gunakan `<br>` untuk line break antar baris
-- **Contoh BENAR:**
+- **Rules:**
+  - **MANDATORY to start with Then** — Expected Result is an assertion
+  - **DO NOT combine with semicolons (;)** — each line on its own newline
+  - In markdown tables, use `<br>` for line breaks between lines
+- **CORRECT examples:**
   - `Then system displays generic success message<br>And password reset email containing a token is sent to the registered email address`
   - `Then error message "Invalid credentials" is displayed<br>And user remains on login page`
   - `Then user is redirected to dashboard<br>And welcome message displays "Welcome, Admin"`
-- **Contoh SALAH:**
-  - ❌ `User sees success message` (tidak dimulai Then)
-  - ❌ `It works; success` (tidak dimulai Then, pakai semicolon)
-- **Validasi:** Tidak boleh kosong; harus dimulai Then; harus mengandung assertion konkret; TOLAK jika pakai semicolon
+- **INCORRECT examples:**
+  - ❌ `User sees success message` (does not start with Then)
+  - ❌ `It works; success` (does not start with Then, uses semicolons)
+- **Validation:** Cannot be empty; must start with Then; must contain concrete assertion; REJECT if semicolons used
 
-### Kolom N — [AUTO] Test Level
-- **Diisi:** ❌ JANGAN diisi
-- **Keterangan:** Auto-calculated oleh sheet berdasarkan Priority:
+### Column N — [AUTO] Test Level
+- **Filled:** ❌ DO NOT fill
+- **Description:** Auto-calculated by sheet based on Priority:
   - Critical/High/Medium → `Smoke`
   - Low/Lowest → `Regression`
-- **Validasi:** Harus kosong di output
+- **Validation:** Must be empty in output
 
-### Kolom O — Requirement ID
-- **Diisi:** Link test case ke requirement (RTM)
+### Column O — Requirement ID
+- **Filled:** Link test case to requirement (RTM)
 - **Format:** `REQ-[MODULE]-[NUMBER]`
-- **Aturan:** Kosongkan bila tidak menggunakan RTM atau PRD tidak menyediakan
-- **Contoh:** `REQ-AUTH-001`, `REQ-DASH-002`
-- **Validasi:** Format REQ-[MODULE]-[NUMBER] bila diisi
+- **Rules:** Leave blank if not using RTM or PRD does not provide
+- **Examples:** `REQ-AUTH-001`, `REQ-DASH-002`
+- **Validation:** Format REQ-[MODULE]-[NUMBER] if filled
 
-### Kolom P — Requirement Desc
-- **Diisi:** Deskripsi singkat requirement
-- **Format:** Teks bebas, 1 kalimat
-- **Aturan:** Opsional — kosongkan bila kolom Feature sudah cukup
-- **Contoh:** `User can login with email & password`, `System validates email format`
-- **Validasi:** Boleh kosong
+### Column P — Requirement Desc
+- **Filled:** Brief requirement description
+- **Format:** Free text, 1 sentence
+- **Rules:** Optional — leave blank if Feature column is sufficient
+- **Examples:** `User can login with email & password`, `System validates email format`
+- **Validation:** May be empty
 
-## Detail Per Kolom — API_Master (A-Q)
+## Column Details — API_Master (A-Q)
 
-### ⚠️ API_Master Misalignment (WAJIB DIBACA)
+### ⚠️ API_Master Misalignment (MUST READ)
 
-**Header dan note di Google Sheet API_Master TIDAK selaras 1:1.** Berdasarkan analisis QATM-COLUMNS.md dan QATM_SHEET_NOTES.md, note per cell tampak bergeser 1 posisi ke kanan dari header untuk kolom C-L, lalu M-Q selaras kembali.
+**Headers and notes in the API_Master Google Sheet are NOT aligned 1:1.** Based on analysis of QATM-COLUMNS.md and QATM_SHEET_NOTES.md, per-cell notes appear shifted 1 position to the right from headers for columns C-L, then M-Q realign.
 
-| Kolom | Header di Sheet | Note di Sheet (mungkin bergeser) |
-|-------|-----------------|----------------------------------|
+| Column | Header in Sheet | Note in Sheet (possibly shifted) |
+|--------|-----------------|----------------------------------|
 | A | No | API TEST ID |
 | B | SubModul | MODUL |
 | C | TC_ID | ENDPOINT |
@@ -691,102 +691,102 @@ Setiap kolom wajib diisi (kecuali yang bertanda AUTO). Berikut aturan detail per
 | P | Requirement ID | Requirement ID ✅ |
 | Q | Requirement Desc | Requirement Desc ✅ |
 
-**Keputusan untuk skill ini:** Output memakai **header dari `09_QATM.md` v2.1** (kolom A-Q yang sudah established di template) sebagai acuan, BUKAN header sheet mentah dan BUKAN note sheet mentah. QA yang mengisi sheet harus menyesuaikan kolom sesuai header sheet aktual saat input.
+**Decision for this skill:** Output uses **headers from `09_QATM.md` v2.1** (columns A-Q established in the template) as reference, NOT raw sheet headers and NOT raw sheet notes. QA filling the sheet must adjust columns according to actual sheet headers during input.
 
-**JANGAN diam-diam menganggap sheet sudah diperbaiki.** Bila header sheet berbeda dari output ini, QA yang menyesuaikan posisi kolom saat input.
+**DO NOT silently assume the sheet has been fixed.** If sheet headers differ from this output, QA adjusts column positions during input.
 
-### Kolom A — No (API Test ID)
-- **Diisi:** ❌ JANGAN diisi (auto row number) ATAU isi API Test ID bila sheet memakai kolom ini
-- **Format (bila diisi manual):** `API001`, `API002`, `API003`
-- **Aturan:** Unique identifier; format tergantung konvensi sheet aktual
-- **Keterangan:** Karena misalignment, kolom ini mungkin berfungsi sebagai API Test ID di sheet
+### Column A — No (API Test ID)
+- **Filled:** ❌ DO NOT fill (auto row number) OR fill API Test ID if sheet uses this column
+- **Format (if filled manually):** `API001`, `API002`, `API003`
+- **Rules:** Unique identifier; format depends on actual sheet convention
+- **Description:** Due to misalignment, this column may function as API Test ID in the sheet
 
-### Kolom B — SubModul
-- **Diisi:** Kode SubModule — HARUS IDENTICAL dengan TC_Master
-- **Format:** Sama dengan TC_Master (layered: `1.1`, flat: `Talenta`)
-- **Aturan:** Match Summary > Modul; digunakan Dashboard untuk merge coverage
-- **Contoh:** `1.1`, `API`
-- **Validasi:** Tidak boleh kosong; harus match dengan TC_Master
+### Column B — SubModul
+- **Filled:** SubModule code — MUST BE IDENTICAL with TC_Master
+- **Format:** Same as TC_Master (layered: `1.1`, flat: `Talenta`)
+- **Rules:** Match Summary > Module; used by Dashboard to merge coverage
+- **Examples:** `1.1`, `API`
+- **Validation:** Cannot be empty; must match TC_Master
 
-### Kolom C — TC_ID
-- **Diisi:** API Test Case ID
-- **Format (dari 09_QATM.md v2.1):** `API.[SVC].[FEAT].[3-digit]`
+### Column C — TC_ID
+- **Filled:** API Test Case ID
+- **Format (from 09_QATM.md v2.1):** `API.[SVC].[FEAT].[3-digit]`
   - `API.AUTH.LOG.001` — Auth service, Login feature, scenario 001
   - `API.USER.CRUD.001` — User service, CRUD feature, scenario 001
   - `API.PAYMENT.TRX.005` — Payment service, Transaction feature, scenario 005
-- **Format alternatif (dari sheet notes):** `API001`, `API002`
-- **Aturan:**
-  - Unique dalam 1 modul
-  - JANGAN diubah setelah dibuat
-  - Prefix `API` membedakan dari TC_Master
-  - [SVC] = service/microservice (3-4 huruf), [FEAT] = feature (3-4 huruf)
-- **Contoh:** `API.AUTH.LOG.001`, `API.USER.PROF.003`
-- **Validasi:** Format API.[SVC].[FEAT].[3-digit]
+- **Alternative format (from sheet notes):** `API001`, `API002`
+- **Rules:**
+  - Unique within 1 module
+  - DO NOT change after creation
+  - `API` prefix distinguishes from TC_Master
+  - [SVC] = service/microservice (3-4 letters), [FEAT] = feature (3-4 letters)
+- **Examples:** `API.AUTH.LOG.001`, `API.USER.PROF.003`
+- **Validation:** Format API.[SVC].[FEAT].[3-digit]
 
-### Kolom D — Feature
-- **Diisi:** Nama fitur API
-- **Format:** Teks bebas, konsisten
-- **Contoh:** `Login`, `User Management`, `Payment Gateway`
-- **Validasi:** Tidak boleh kosong
+### Column D — Feature
+- **Filled:** API feature name
+- **Format:** Free text, consistent
+- **Examples:** `Login`, `User Management`, `Payment Gateway`
+- **Validation:** Cannot be empty
 
-### Kolom E — Method
-- **Diisi:** HTTP Method
-- **Nilai yang diizinkan:** `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`
-- **Contoh:** `POST`, `GET`, `PUT`
-- **Validasi:** Harus HTTP method yang valid, UPPERCASE
+### Column E — Method
+- **Filled:** HTTP Method
+- **Allowed values:** `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`
+- **Examples:** `POST`, `GET`, `PUT`
+- **Validation:** Must be valid HTTP method, UPPERCASE
 
-### Kolom F — Endpoint URL
-- **Diisi:** API endpoint path (RELATIVE dari Base URL)
+### Column F — Endpoint URL
+- **Filled:** API endpoint path (RELATIVE from Base URL)
 - **Format:** `/api/v1/[resource]`, `/api/v1/[resource]/{id}`
-- **Aturan:**
-  - Relative path, tanpa Base URL
-  - Base URL diambil dari Summary tab
-  - Gunakan path parameter `{id}` untuk resource spesifik
-- **Contoh:** `/api/v1/auth/login`, `/api/v1/users/{id}`, `/api/v1/products`
-- **Validasi:** Harus dimulai dengan `/`; tidak boleh mengandung Base URL
+- **Rules:**
+  - Relative path, without Base URL
+  - Base URL taken from Summary tab
+  - Use path parameter `{id}` for specific resources
+- **Examples:** `/api/v1/auth/login`, `/api/v1/users/{id}`, `/api/v1/products`
+- **Validation:** Must start with `/`; must not contain Base URL
 
-### Kolom G — Priority
-- **Diisi:** Priority — sama dengan aturan TC_Master
-- **Nilai yang diizinkan:** `Critical`, `High`, `Medium`, `Low`, `Lowest`
-- **Aturan:** Berdasarkan endpoint importance
-- **Contoh:** `Critical`, `High`
-- **Validasi:** Harus salah satu dari 5 nilai
+### Column G — Priority
+- **Filled:** Priority — same rules as TC_Master
+- **Allowed values:** `Critical`, `High`, `Medium`, `Low`, `Lowest`
+- **Rules:** Based on endpoint importance
+- **Examples:** `Critical`, `High`
+- **Validation:** Must be one of 5 values
 
-### Kolom H — Auth
-- **Diisi:** Authentication yang dibutuhkan endpoint
-- **Nilai yang diizinkan:** `Bearer Token`, `Basic Auth`, `API Key`, `OAuth 2.0`, `Session Cookie`, `None`
-- **Contoh:** `Bearer Token`, `None`
-- **Validasi:** Harus menyebutkan tipe auth; `None` untuk public endpoint
+### Column H — Auth
+- **Filled:** Authentication required by endpoint
+- **Allowed values:** `Bearer Token`, `Basic Auth`, `API Key`, `OAuth 2.0`, `Session Cookie`, `None`
+- **Examples:** `Bearer Token`, `None`
+- **Validation:** Must specify auth type; `None` for public endpoints
 
-### Kolom I — Test Type
-- **Diisi:** Kategori skenario — sama dengan aturan TC_Master
-- **Nilai yang diizinkan:** `Positive`, `Negative`, `Edge Case`
-- **Contoh:** `Positive`, `Negative`
+### Column I — Test Type
+- **Filled:** Scenario category — same rules as TC_Master
+- **Allowed values:** `Positive`, `Negative`, `Edge Case`
+- **Examples:** `Positive`, `Negative`
 
-### Kolom J — Automated
-- **Diisi:** Status otomasi — sama dengan aturan TC_Master
-- **Nilai yang diizinkan:** `Automated`, `To Do`, `Manual`, `Cannot be Automated`
+### Column J — Automated
+- **Filled:** Automation status — same rules as TC_Master
+- **Allowed values:** `Automated`, `To Do`, `Manual`, `Cannot be Automated`
 - **Default:** `To Do`
-- **Catatan:** API test lebih mudah diotomasi; rekomendasi: `Automated` untuk positive cases
+- **Note:** API tests are easier to automate; recommendation: `Automated` for positive cases
 
-### Kolom K — Version
-- **Diisi:** API version saat TC dibuat
+### Column K — Version
+- **Filled:** API version when TC was created
 - **Format:** `v[major].[minor]`
-- **Contoh:** `v1.0`, `v2.0`
-- **Validasi:** Format v + angka
+- **Examples:** `v1.0`, `v2.0`
+- **Validation:** Format v + numbers
 
-### Kolom L — Role (RBAC)
-- **Diisi:** User role — sama dengan aturan TC_Master
-- **Contoh:** `Admin`, `User`, `Guest`
+### Column L — Role (RBAC)
+- **Filled:** User role — same rules as TC_Master
+- **Examples:** `Admin`, `User`, `Guest`
 
-### Kolom M — Scenario
-- **Diisi:** Judul skenario dengan status code suffix
+### Column M — Scenario
+- **Filled:** Scenario title with status code suffix
 - **Format:**
   - Happy Path: `[Role] Successfully [Verb] [Object] -- [status]`
   - Negative: `[Role] Failed to [Verb] [Object] with [Condition] -- [status]`
-  - Scenario Outline: sama dengan aturan TC_Master, dengan status code
-- **Aturan:** Sertakan HTTP status code di akhir setelah `--`
-- **Contoh:**
+  - Scenario Outline: same rules as TC_Master, with status code
+- **Rules:** Include HTTP status code at end after `--`
+- **Examples:**
   - `User Successfully Creates Meal Plan -- 201`
   - `User Failed to Authenticate with Invalid Token -- 401`
   - `Admin Failed to Delete User with Invalid ID -- 404`
@@ -798,78 +798,78 @@ Setiap kolom wajib diisi (kecuali yang bertanda AUTO). Berikut aturan detail per
   - Empty token
   - Expired token
   ```
-  Rule: semua Examples = same type dan same status. Pisahkan Outline untuk 401 vs 403 — different scenarios.
+  Rule: all Examples = same type and same status. Separate Outline for 401 vs 403 — different scenarios.
 
-### Kolom N — Expected Result
-- **Diisi:** Expected Result dalam Gherkin Then format — **WAJIB dimulai dengan Then**
+### Column N — Expected Result
+- **Filled:** Expected Result in Gherkin Then format — **MANDATORY to start with Then**
 - **Format:**
   ```
   Then [HTTP status code] [status text]
   And body: { key_fields }
   ```
-- **Aturan:**
-  - WAJIB menyertakan HTTP status code + key response body fields
-  - **JANGAN gabungkan dengan semicolon (;)** — tiap baris newline sendiri
-  - Di tabel markdown, gunakan `<br>` untuk line break antar baris
-- **Contoh BENAR:**
+- **Rules:**
+  - MANDATORY to include HTTP status code + key response body fields
+  - **DO NOT combine with semicolons (;)** — each line on its own newline
+  - In markdown tables, use `<br>` for line breaks between lines
+- **CORRECT examples:**
   - Positive: `Then 201 Created<br>And body: { id, status: "active", created_at }`
   - Negative: `Then 400 Bad Request<br>And body: { error: "field X is required" }`
   - Auth: `Then 401 Unauthorized<br>And body: { message: "Token invalid or expired" }`
-- **Contoh SALAH:**
-  - ❌ `201 Created; body: { id, status: "active" }` (tidak dimulai Then, pakai semicolon)
-- **Validasi:** Harus dimulai Then; harus mengandung status code + response body assertion; TOLAK jika pakai semicolon
+- **INCORRECT example:**
+  - ❌ `201 Created; body: { id, status: "active" }` (does not start with Then, uses semicolons)
+- **Validation:** Must start with Then; must contain status code + response body assertion; REJECT if semicolons used
 
-### Kolom O — [AUTO] Test Level
-- **Diisi:** ❌ JANGAN diisi
-- **Keterangan:** Auto-calculated, sama dengan TC_Master kolom N
+### Column O — [AUTO] Test Level
+- **Filled:** ❌ DO NOT fill
+- **Description:** Auto-calculated, same as TC_Master column N
 
-### Kolom P — Requirement ID
-- **Diisi:** Sama dengan TC_Master kolom O
+### Column P — Requirement ID
+- **Filled:** Same as TC_Master column O
 - **Format:** `REQ-[MODULE]-[NUMBER]`
 
-### Kolom Q — Requirement Desc
-- **Diisi:** Sama dengan TC_Master kolom P
-- **Aturan:** Opsional
+### Column Q — Requirement Desc
+- **Filled:** Same as TC_Master column P
+- **Rules:** Optional
 
-## Hubungan dengan Tab Eksekusi (BATAS PENTING)
+## Relationship with Execution Tabs (IMPORTANT BOUNDARY)
 
-### TC_Execution / API_Execution — JANGAN DIFABRIKASI
+### TC_Execution / API_Execution — DO NOT FABRICATE
 
-Skill ini menghasilkan **master scenario** (TC_Master / API_Master). Kolom eksekusi (TC_Execution / API_Execution) adalah ranah terpisah:
+This skill produces **master scenarios** (TC_Master / API_Master). Execution columns (TC_Execution / API_Execution) are a separate domain:
 
-- **Kolom sync [AUTO]:** TC_ID, SubModul, Feature, Priority, Platform, Scenario, Test Level — di-sync otomatis oleh sheet dari master; **JANGAN diisi manual**
-- **Kolom status eksekusi (tanggal):** TODO/PASSED/FAILED/BLOCKED — diisi setelah eksekusi; **JANGAN difabrikasi oleh skill ini**
-- **Latest Status:** Auto-calculated; **JANGAN diisi**
+- **[AUTO] sync columns:** TC_ID, SubModul, Feature, Priority, Platform, Scenario, Test Level — auto-synced by sheet from master; **DO NOT fill manually**
+- **Execution status columns (dates):** TODO/PASSED/FAILED/BLOCKED — filled after execution; **DO NOT fabricate by this skill**
+- **Latest Status:** Auto-calculated; **DO NOT fill**
 
-### Summary — JANGAN DIFABRIKASI
+### Summary — DO NOT FABRICATE
 
-Summary adalah KPI dashboard auto-calculated. Skill ini **tidak** menghasilkan isian Summary.
+Summary is an auto-calculated KPI dashboard. This skill does **not** produce Summary content.
 
-### BugReport, PerfTest, VAPT — DI LUAR SCOPE
+### BugReport, PerfTest, VAPT — OUT OF SCOPE
 
-Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
+This skill specifically generates scenarios in TC_Master and API_Master. Does not cover:
 - BugReport (defect tracking)
 - PerfTest (performance testing)
 - VAPT (security testing)
 - External Test Report
 
-## Contoh Hasil Lengkap
+## Complete Output Examples
 
-### Contoh 1: Web/Mobile — Fitur Login
+### Example 1: Web/Mobile — Login Feature
 
 **PRD Context:**
 - Project: SINET Mobile App
 - Module: 1 (Authentication)
 - SubModule: 1.1 (Login)
-- AC-001: User dapat login dengan email dan password valid
-- AC-002: Sistem menolak login dengan kredensial invalid
-- AC-003: Sistem memvalidasi format email
-- AC-004: User tidak bisa akses tanpa login
+- AC-001: User can login with valid email and password
+- AC-002: System rejects login with invalid credentials
+- AC-003: System validates email format
+- AC-004: User cannot access without login
 - Roles: User, Admin
 - Platform: Web & Mobile
 - Version: v2.3.1
 
-#### Baris TC_Master:
+#### TC_Master Rows:
 
 | No | SubModul | TC_ID | Feature | Priority | Platform | Test Type | Automated | Version | Role (RBAC) | Scenario | Steps / Gherkin | Expected Result | [AUTO] Test Level | Requirement ID | Requirement Desc |
 |----|----------|-------|---------|----------|----------|-----------|-----------|---------|-------------|----------|-----------------|-----------------|-------------------|----------------|------------------|
@@ -880,7 +880,7 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 | | 1.1 | 1.1.005 | Login Page | Critical | Web & Mobile | Negative | To Do | v2.3.1 | Guest | Guest Failed to Access Dashboard Without Login | Given guest user is not authenticated<br>When guest navigates to dashboard URL directly | Then guest is redirected to login page<br>And message "Please log in to continue" is displayed | | REQ-AUTH-004 | User cannot access without login |
 | | 1.1 | 1.1.006 | Login Page | Medium | Web & Mobile | Edge Case | To Do | v2.3.1 | User | User Successfully Logs In with Maximum Password Length | Given user has account with 128-character password<br>When user enters valid email and 128-character password<br>And clicks login button | Then user is redirected to dashboard<br>And login succeeds with maximum valid password length | | REQ-AUTH-001 | User can login with valid credentials |
 
-#### Ringkasan Coverage:
+#### Coverage Summary:
 
 | AC | Positive | Negative | Edge | Total |
 |----|----------|----------|------|-------|
@@ -896,13 +896,13 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 | High | 2 |
 | Medium | 2 |
 
-#### Asumsi & Gap:
-- ⚠️ ASUMSI: Maksimum password length 128 karakter (tidak disebutkan di PRD, memakai default reasonable)
-- ⚠️ ASUMSI: Login button disabled state untuk empty password (tidak eksplisit di PRD)
-- ❓ KONFIRMASI: Apakah ada rate limiting untuk failed login attempts? (tidak disebutkan di PRD)
-- ❓ KONFIRMASI: Apakah ada session timeout? (tidak disebutkan di PRD)
+#### Assumptions & Gaps:
+- ⚠️ ASSUMPTION: Maximum password length is 128 characters (not mentioned in PRD, using reasonable default)
+- ⚠️ ASSUMPTION: Login button disabled state for empty password (not explicit in PRD)
+- ❓ CONFIRMATION: Is there rate limiting for failed login attempts? (not mentioned in PRD)
+- ❓ CONFIRMATION: Is there a session timeout? (not mentioned in PRD)
 
-### Contoh 2: API — Endpoint Create User
+### Example 2: API — Create User Endpoint
 
 **PRD Context:**
 - Project: Customer Portal
@@ -912,12 +912,12 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 - Auth: Bearer Token
 - Roles: Admin (create), User (no access)
 - Request body: `{ "name": string, "email": string, "role": "Admin" | "User" | "Viewer" }`
-- Validasi: name required (1-100 chars), email required (valid format), role required (enum)
+- Validation: name required (1-100 chars), email required (valid format), role required (enum)
 - Success: 201 Created
 - Errors: 400 Bad Request, 401 Unauthorized, 403 Forbidden
 - Version: v1.0
 
-#### Baris API_Master:
+#### API_Master Rows:
 
 | No | SubModul | TC_ID | Feature | Method | Endpoint URL | Priority | Auth | Test Type | Automated | Version | Role (RBAC) | Scenario | Expected Result | [AUTO] Test Level | Requirement ID | Requirement Desc |
 |----|----------|-------|---------|--------|-------------|----------|------|-----------|-----------|---------|-------------|----------|-----------------|-------------------|----------------|------------------|
@@ -930,7 +930,7 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 | | 2.1 | API.USER.CRE.007 | User Management | POST | /api/v1/users | Medium | Bearer Token | Edge Case | To Do | v1.0 | Admin | Admin Successfully Creates User with Maximum Name Length -- 201 | Then 201 Created<br>And body: { name: "<100 chars>" } | | REQ-USER-001 | Admin can create new user |
 | | 2.1 | API.USER.CRE.008 | User Management | POST | /api/v1/users | Medium | Bearer Token | Negative | To Do | v1.0 | Admin | Admin Failed to Create User with Name Exceeding Maximum Length -- 400 | Then 400 Bad Request<br>And body: { error: "name must be 1-100 characters" } | | REQ-USER-002 | System validates field length |
 
-#### Ringkasan Coverage:
+#### Coverage Summary:
 
 | AC | Positive | Negative | Edge | Total |
 |----|----------|----------|------|-------|
@@ -947,20 +947,20 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 | High | 2 |
 | Medium | 2 |
 
-#### Asumsi & Gap:
-- ⚠️ ASUMSI: Response body field names (id, name, email, role, status, created_at) — berdasarkan common REST API convention
-- ⚠️ ASUMSI: Name field batas 1-100 karakter — tidak eksplisit di PRD
-- ❓ KONFIRMASI: Apakah email uniqueness divalidasi? Response untuk duplicate email? (409 Conflict?)
+#### Assumptions & Gaps:
+- ⚠️ ASSUMPTION: Response body field names (id, name, email, role, status, created_at) — based on common REST API convention
+- ⚠️ ASSUMPTION: Name field limit is 1-100 characters — not explicit in PRD
+- ❓ CONFIRMATION: Is email uniqueness validated? Response for duplicate email? (409 Conflict?)
 
 ## Data Validation & Dropdown Values
 
-**WAJIB** menggunakan nilai dropdown yang tepat sesuai tab/field. Jangan pakai nilai di luar list ini — sheet akan reject atau agent akan generate data invalid.
+**MANDATORY** to use correct dropdown values per tab/field. Do not use values outside this list — the sheet will reject or the agent will generate invalid data.
 
 ### BugReport
 
 | Field | Valid Values |
 |-------|--------------|
-| **Type** | `Web`, `Mobile`, `API` (BUKAN `Bug`/`Improvement`/`Functional`) |
+| **Type** | `Web`, `Mobile`, `API` (NOT `Bug`/`Improvement`/`Functional`) |
 | **Priority** | `Critical`, `High`, `Medium`, `Low` |
 | **Status** | `Open`, `In Progress`, `Fixed`, `Verified`, `In Progress VAPT`, `Done VAPT`, `Closed`, `Won't Fix`, `Reopen` |
 | **Environment** | `Dev`, `Staging / UAT`, `Production`, `All` |
@@ -980,7 +980,7 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 |-------|--------------|
 | **Status** | `TODO`, `PASSED`, `FAILED`, `BLOCKED` |
 
-**Note:** Status kolom tanggal harus diisi dengan nilai valid di atas. Jangan pakai placeholder seperti `[Menunggu eksekusi]`. Untuk baris yang belum dieksekusi, gunakan `TODO` atau kosongkan.
+**Note:** Date column status must be filled with valid values above. Do not use placeholders like `[Awaiting execution]`. For rows not yet executed, use `TODO` or leave blank.
 
 ### External Test Report
 
@@ -995,54 +995,54 @@ Skill ini khusus generate skenario di TC_Master dan API_Master. Tidak mencakup:
 
 | Field | Valid Values / Format | Validation Rules |
 |-------|----------------------|------------------|
-| **Scenario** | Teks deskriptif | Harus jelas dan spesifik |
-| **Threshold** | `P95 < [X]ms` atau `P99 < [X]ms` | Harus specify percentile + latency |
-| **RPS** | Number > 0 | Integer atau decimal |
+| **Scenario** | Descriptive text | Must be clear and specific |
+| **Threshold** | `P95 < [X]ms` or `P99 < [X]ms` | Must specify percentile + latency |
+| **RPS** | Number > 0 | Integer or decimal |
 | **Error Rate** | 0.00 - 100.00 | Percentage |
-| **P50** | Number > 0 | Baseline latency (wajib untuk completeness) |
+| **P50** | Number > 0 | Baseline latency (required for completeness) |
 | **P90** | Number > 0 | Must be < P95 |
-| **P95** | Number > 0 | Must be < P99, harus < Threshold |
+| **P95** | Number > 0 | Must be < P99, must be < Threshold |
 | **P99** | Number > 0 | Must be > P95 |
-| **VU** | Integer > 0 | Virtual Users (target vs aktual harus dibandingkan) |
+| **VU** | Integer > 0 | Virtual Users (target vs actual must be compared) |
 | **CPU** | 0.00 - 100.00 | Percentage |
 | **Memory** | 0.00 - 100.00 | Percentage |
-| **Status** | `PASS`, `FAIL`, `INCONCLUSIVE` | Auto-determine atau manual |
-| **Decision** | `PENDING`, `APPROVED`, `REJECTED`, `FIXED IN RETEST`, `NOT YET` | Wajib diisi |
-| **Run ID** | Teks | Unique identifier untuk test run |
-| **Duration** | Format waktu | Contoh: `5m`, `1h 30m` |
+| **Status** | `PASS`, `FAIL`, `INCONCLUSIVE` | Auto-determine or manual |
+| **Decision** | `PENDING`, `APPROVED`, `REJECTED`, `FIXED IN RETEST`, `NOT YET` | Mandatory |
+| **Run ID** | Text | Unique identifier for test run |
+| **Duration** | Time format | Examples: `5m`, `1h 30m` |
 | **Total Requests** | Number > 0 | Total HTTP requests during test |
 
 **Status Determination:**
-- **PASS** jika: P95/P99 < Threshold, Error Rate ≤ 1%, CPU ≤ 80%, Memory ≤ 85%, dan semua field completeness terpenuhi
-- **FAIL** jika: salah satu kondisi di atas tidak terpenuhi
-- **INCONCLUSIVE** jika: data aktual tidak lengkap (missing actual data)
+- **PASS** if: P95/P99 < Threshold, Error Rate ≤ 1%, CPU ≤ 80%, Memory ≤ 85%, and all completeness fields are met
+- **FAIL** if: any of the above conditions are not met
+- **INCONCLUSIVE** if: actual data is incomplete (missing actual data)
 
 **⚠️ Completeness Validation:**
 
-Untuk menandai Status = **PASS** (bukan INCONCLUSIVE), wajib lengkapi:
-- ✅ Threshold untuk P90, P95, P99 (jika ada data)
-- ✅ P50 sebagai baseline latency
-- ✅ VU target vs VU aktual (bandingkan)
-- ✅ Threshold success criteria (RPS, Error Rate, CPU, Memory)
+To mark Status = **PASS** (not INCONCLUSIVE), the following must be complete:
+- ✅ Thresholds for P90, P95, P99 (if data available)
+- ✅ P50 as baseline latency
+- ✅ VU target vs actual VU (compare)
+- ✅ Success criteria thresholds (RPS, Error Rate, CPU, Memory)
 - ✅ Scenario description, prerequisites, monitoring evidence
 - ✅ Decision (PENDING/APPROVED/REJECTED/FIXED IN RETEST/NOT YET)
-- ✅ Report URL (valid URL, bukan placeholder)
+- ✅ Report URL (valid URL, not placeholder)
 - ✅ Run ID (unique identifier)
 - ✅ Duration (test duration)
-- ✅ Total Requests (jumlah request)
+- ✅ Total Requests (request count)
 
-**Tandai INCONCLUSIVE jika:**
-- Data aktual tidak lengkap (missing actual data)
-- P50 kosong (tidak ada baseline latency)
-- VU aktual tidak dibandingkan dengan target
-- Scenario/prerequisites/monitoring evidence kosong
-- Notes hanya placeholder
-- Report URL dummy/placeholder
-- Run ID/Duration/Total Requests kosong
+**Mark as INCONCLUSIVE if:**
+- Actual data is incomplete (missing actual data)
+- P50 is empty (no baseline latency)
+- Actual VU not compared with target
+- Scenario/prerequisites/monitoring evidence empty
+- Notes are only placeholders
+- Report URL is dummy/placeholder
+- Run ID/Duration/Total Requests empty
 
-Agent harus validasi kelengkapan sebelum generate. Jika ada field kosong/placeholder, tandai output sebagai `⚠️ INCONCLUSIVE: Missing actual data` dan list field yang missing.
+Agent must validate completeness before generating. If any field is empty/placeholder, mark output as `⚠️ INCONCLUSIVE: Missing actual data` and list missing fields.
 
-**Anti-fabrikasi:** Skill hanya format hasil, bukan generate metrics. Metrics harus dari hasil test aktual (K6, JMeter, dll).
+**Anti-fabrication:** Skill only formats results, does not generate metrics. Metrics must come from actual test results (K6, JMeter, etc.).
 
 ### VAPT - Detail Finding
 
@@ -1052,7 +1052,7 @@ Agent harus validasi kelengkapan sebelum generate. Jika ada field kosong/placeho
 | **Status Re-VAPT (Pentester)** | `Open`, `Closed` |
 | **Security Tester** | `Peruri`, `BSSN`, `MII`, `Telkomsigma` |
 | **Risk** | `Critical`, `High`, `Medium`, `Low`, `Info` |
-| **Perban BSSN** | `Web - Validasi Input`, `Web - Autentikasi`, `Web - Penanganan Eror dan Pencatatan log`, `Mobile`, `N/A` |
+| **Perban BSSN** | `Web - Input Validation`, `Web - Authentication`, `Web - Error Handling and Logging`, `Mobile`, `N/A` |
 | **Environment** | `Local`, `Development`, `Staging`, `Production` |
 | **OWASP All Platform** | `A01:2025 - Broken Access Control`, `A02:2025 - Security Misconfiguration`, `A03:2025 - Software Supply Chain Failures`, `A04:2025 - Cryptographic Failures`, `A05:2025 - Injection`, `A06:2025 - Insecure Design`, `A07:2025 - Authentication Failures`, `A08:2025 - Software or Data Integrity Failures`, `A09:2025 - Security Logging & Alerting Failures`, `A10:2025 - Mishandling of Exceptional Conditions` |
 | **OWASP API** | `API1: 2023 - Broken Object Level Authorization`, `API2: 2023 - Broken Authentication`, `API3: 2023 - Broken Object Property Level Authorization`, `API4: 2023 - Unrestricted Resource Consumption`, `API5: 2023 - Broken Function Level Authorization`, `API6: 2023 - Unrestricted Access to Sensitive Business Flows`, `API7: 2023 - Server Side Request Forgery`, `API8: 2023 - Security Misconfiguration`, `API9: 2023 - Improper Inventory Management`, `API10: 2023 - Unsafe Consumption of APIs` |
@@ -1104,89 +1104,89 @@ All rows in API_Master MUST have corresponding execution rows in API_Execution. 
 
 ### Validation Rules
 
-1. **Case-sensitive** — gunakan exact case (e.g., `Critical` bukan `critical`)
-2. **No custom values** — jangan invent nilai baru (e.g., `Functional` bukan valid untuk BugReport Type)
-3. **Cross-tab consistency** — Status values harus konsisten antar-tab (e.g., VAPT Status Re-VAPT di Detail Finding dan Evidence harus sama)
-4. **Priority alignment** — TC_Master/API_Master pakai 5 nilai (`Critical/High/Medium/Low/Lowest`), BugReport pakai 4 nilai (`Critical/High/Medium/Low`) — jangan tertukar
+1. **Case-sensitive** — use exact case (e.g., `Critical` not `critical`)
+2. **No custom values** — do not invent new values (e.g., `Functional` is not valid for BugReport Type)
+3. **Cross-tab consistency** — Status values must be consistent across tabs (e.g., VAPT Status Re-VAPT in Detail Finding and Evidence must match)
+4. **Priority alignment** — TC_Master/API_Master uses 5 values (`Critical/High/Medium/Low/Lowest`), BugReport uses 4 values (`Critical/High/Medium/Low`) — do not mix up
 
-## Batasan
+## Limitations
 
-1. **Tidak mengarang requirement.** Semua scenario harus grounded di PRD/AC. Gap dan asumsi ditandai eksplisit.
-2. **Tidak menandai hasil eksekusi.** Skill ini menghasilkan master scenario, bukan hasil test. Kolom eksekusi (TODO/PASSED/FAILED/BLOCKED) dan [AUTO] tidak boleh difabrikasi.
-3. **Tidak mengedit Google Sheet.** Skill ini menghasilkan baris QATM yang siap di-copy-paste. Kecuali pengguna secara eksplisit meminta dan akses Google Sheets API tersedia, jangan menyentuh sheet.
-4. **Tidak menggantikan test-manager.** test-manager = planning/monitoring/control/GO-NO-GO. Skill ini = generate skenario QATM.
-5. **Tidak menggantikan test-reporting.** test-reporting = membaca QATM untuk laporan. Skill ini = menulis input ke QATM.
-6. **Tidak mencakup BugReport, PerfTest, VAPT.** Scope terbatas pada TC_Master dan API_Master.
-7. **Tidak membuat script automation.** Script Playwright/Cucumber adalah ranah `qa-web-automation` / `qa-web-automation-peruri`.
-8. **Tidak membuat Test Plan.** Test Plan adalah ranah `test-plan-doc`.
-9. **API_Master misalignment.** Output memakai header 09_QATM.md; QA yang mengisi sheet menyesuaikan posisi kolom.
-10. **Keputusan akhir di QA.** Skill ini adalah asisten generate; QA Lead/PIC QA yang memutuskan final scenario, priority, dan coverage.
+1. **Do not fabricate requirements.** All scenarios must be grounded in PRD/AC. Gaps and assumptions are marked explicitly.
+2. **Do not mark execution results.** This skill produces master scenarios, not test results. Execution columns (TODO/PASSED/FAILED/BLOCKED) and [AUTO] must not be fabricated.
+3. **Do not edit Google Sheets.** This skill produces QATM rows ready for copy-paste. Unless the user explicitly requests it and Google Sheets API access is available, do not touch the sheet.
+4. **Do not replace test-manager.** test-manager = planning/monitoring/control/GO-NO-GO. This skill = generate QATM scenarios.
+5. **Do not replace test-reporting.** test-reporting = reading QATM for reports. This skill = writing input to QATM.
+6. **Does not cover BugReport, PerfTest, VAPT.** Scope is limited to TC_Master and API_Master.
+7. **Does not create automation scripts.** Playwright/Cucumber scripts are the domain of `qa-web-automation` / `qa-web-automation-peruri`.
+8. **Does not create Test Plans.** Test Plans are the domain of `test-plan-doc`.
+9. **API_Master misalignment.** Output uses 09_QATM.md headers; QA filling the sheet adjusts column positions.
+10. **Final decision rests with QA.** This skill is a generation assistant; QA Lead/QA PIC makes the final decision on scenarios, priority, and coverage.
 
 ## Template Defects & Validation Rules
 
-**⚠️ PENTING:** Agent WAJIB memvalidasi dan flag defect template berikut saat generate content untuk QATM. Jangan abaikan defect ini.
+**⚠️ IMPORTANT:** Agent MUST validate and flag the following template defects when generating content for QATM. Do not ignore these defects.
 
 ### 1. Summary Smoke API Formula — Column Reference Defect
 
-**Defect:** Summary tab formula untuk menghitung "Smoke API" count merujuk ke kolom yang salah di API_Execution.
+**Defect:** Summary tab formula for counting "Smoke API" refers to the wrong column in API_Execution.
 
 **Current (WRONG):**
-- Summary formula menghitung Smoke API dari `API_Execution` kolom **E (Endpoint)**
-- Hasil: Smoke API count = 0 (karena kolom E berisi endpoint URL, bukan priority)
+- Summary formula counts Smoke API from `API_Execution` column **E (Endpoint)**
+- Result: Smoke API count = 0 (because column E contains endpoint URLs, not priority)
 
 **Should Be (CORRECT):**
-- Summary formula HARUS menghitung Smoke API dari `API_Execution` kolom **D (Priority)**
-- Kolom D berisi Priority values (Critical/High/Medium/Low/Lowest)
+- Summary formula MUST count Smoke API from `API_Execution` column **D (Priority)**
+- Column D contains Priority values (Critical/High/Medium/Low/Lowest)
 - Smoke = Critical/High/Medium, Regression = Low/Lowest
 
 **Validation Rule:**
 ```
-Saat agent generate Summary atau melihat Summary metrics:
-1. Cek formula Smoke API count
-2. Pastikan merujuk ke kolom D (Priority), BUKAN kolom E (Endpoint)
-3. Bila Smoke API = 0 padahal ada API test cases → FLAG DEFECT
-4. Laporkan: "Summary Smoke API formula salah kolom referensi (E→D)"
+When agent generates Summary or sees Summary metrics:
+1. Check Smoke API count formula
+2. Ensure it refers to column D (Priority), NOT column E (Endpoint)
+3. If Smoke API = 0 despite having API test cases → FLAG DEFECT
+4. Report: "Summary Smoke API formula references wrong column (E→D)"
 ```
 
-**Impact:** Smoke API count di Summary akan selalu 0 jika formula salah. Agent WAJIB flag ini.
+**Impact:** Smoke API count in Summary will always be 0 if formula is wrong. Agent MUST flag this.
 
 ---
 
 ### 2. Coverage SubModul — Date Format Issue
 
-**Defect:** Coverage SubModul di Summary menampilkan tanggal aneh seperti `1899-12-31` karena format tanggal salah.
+**Defect:** Coverage SubModul in Summary displays strange dates like `1899-12-31` due to incorrect date format.
 
 **Root Cause:**
-- Coverage field di Summary menggunakan format tanggal Excel/Google Sheets
-- Bila cell kosong atau format salah, Google Sheets menampilkan default date `1899-12-31`
-- Ini terjadi karena cell dikosongkan atau diisi dengan format yang tidak sesuai
+- Coverage field in Summary uses Excel/Google Sheets date format
+- If cell is empty or format is wrong, Google Sheets displays default date `1899-12-31`
+- This happens because cells are left empty or filled with incorrect format
 
 **Validation Rule:**
 ```
-Saat agent generate Coverage SubModul:
-1. Pastikan format tanggal DD-MM-YYYY (contoh: 10-12-2026)
-2. JANGAN biarkan cell kosong bila Coverage ada
-3. Bila melihat tanggal 1899-12-31 atau tahun aneh → FLAG DEFECT
-4. Laporkan: "Coverage SubModul format tanggal salah (1899-12-31 → DD-MM-YYYY)"
+When agent generates Coverage SubModul:
+1. Ensure date format is DD-MM-YYYY (e.g., 10-12-2026)
+2. DO NOT leave cells empty when Coverage data exists
+3. If seeing date 1899-12-31 or strange year → FLAG DEFECT
+4. Report: "Coverage SubModul date format wrong (1899-12-31 → DD-MM-YYYY)"
 ```
 
-**Impact:** Coverage SubModul akan menampilkan tanggal tidak valid. Agent WAJIB flag ini.
+**Impact:** Coverage SubModul will display invalid dates. Agent MUST flag this.
 
 ---
 
 ### 3. HPA (High Priority Alert) — String Format Required
 
-**Defect:** HPA field harus diisi dengan string "true" atau "false" dalam format RAW, bukan boolean TRUE/FALSE.
+**Defect:** HPA field must be filled with string "true" or "false" in RAW format, not boolean TRUE/FALSE.
 
 **Validation Rule:**
 ```
-Saat agent generate content yang melibatkan HPA field:
-1. HPA WAJIB diisi dengan string: "true" atau "false" (lowercase, quoted)
-2. JANGAN pakai boolean TRUE/FALSE (uppercase, unquoted)
-3. JANGAN pakai angka 1/0
-4. Format RAW: cell harus berisi text "true" atau "false", bukan formula
-5. Bila HPA kosong atau format salah → FLAG DEFECT
-6. Laporkan: "HPA format salah (harus string 'true'/'false' RAW)"
+When agent generates content involving HPA field:
+1. HPA MUST be filled with string: "true" or "false" (lowercase, quoted)
+2. DO NOT use boolean TRUE/FALSE (uppercase, unquoted)
+3. DO NOT use numbers 1/0
+4. RAW format: cell must contain text "true" or "false", not formula
+5. If HPA is empty or wrong format → FLAG DEFECT
+6. Report: "HPA wrong format (must be string 'true'/'false' RAW)"
 ```
 
 **Example:**
@@ -1197,40 +1197,40 @@ Saat agent generate content yang melibatkan HPA field:
 ❌ WRONG: =TRUE() (formula)
 ```
 
-**Impact:** HPA yang tidak dalam format string RAW tidak akan terdeteksi oleh automation/validation script. Agent WAJIB flag ini.
+**Impact:** HPA not in RAW string format will not be detected by automation/validation scripts. Agent MUST flag this.
 
 ---
 
-### Validation Checklist (Wajib Sebelum Generate)
+### Validation Checklist (Mandatory Before Generating)
 
-**Status Template (10 Des 2026):** ✅ Template fixes verified by Pingu
+**Template Status (Dec 10, 2026):** ✅ Template fixes verified by Pingu
 
-**Fix yang sudah diterapkan dan diverifikasi:**
-1. ✅ **Summary Smoke API M19:T19** — Formula merujuk API_Execution kolom D (Priority)
+**Fixes applied and verified:**
+1. ✅ **Summary Smoke API M19:T19** — Formula refers to API_Execution column D (Priority)
    - **Verified:** Web smoke 6 total, 5 passed, 1 blocked, 83%
    - **Verified:** API smoke 5 total, 4 passed, 1 failed, 80%
-2. ✅ **Auto Rate API S19** — Pakai API_Master J (Automated) + G (Priority)
-3. ✅ **Auto Rate Web H19** — Pakai TC_Master H (Automated) + E (Priority)
-4. ✅ **Coverage A51:A62, L51:L62** — Format TO_TEXT + TEXT
-   - **Verified:** SubModul 1.1 tampil sebagai text "1.1" (bukan 1899-12-31)
+2. ✅ **Auto Rate API S19** — Uses API_Master J (Automated) + G (Priority)
+3. ✅ **Auto Rate Web H19** — Uses TC_Master H (Automated) + E (Priority)
+4. ✅ **Coverage A51:A62, L51:L62** — TO_TEXT + TEXT format
+   - **Verified:** SubModul 1.1 displays as text "1.1" (not 1899-12-31)
    - **Verified:** Web 6/83%, API 5/80%
-5. ✅ **API_Master Notes A2:L2** — Selaras dengan header tanpa memindah kolom
+5. ✅ **API_Master Notes A2:L2** — Aligned with headers without shifting columns
 
-**Dummy untuk testing:** `1ObLo2CkIMCcAZkIrElLf2izaigm9mTEsv829nLvyz-g`
+**Dummy for testing:** `1ObLo2CkIMCcAZkIrElLf2izaigm9mTEsv829nLvyz-g`
 
-**Agent tetap WAJIB validasi saat generate:**
+**Agent MUST still validate when generating:**
 
-- [ ] **Summary Smoke API:** Verifikasi formula merujuk kolom D (Priority), bukan E (Endpoint)
-- [ ] **Auto Rate Web/API:** Verifikasi formula pakai Automated + Priority
-- [ ] **Coverage SubModul:** Verifikasi format DD-MM-YYYY, tidak ada 1899-12-31
-- [ ] **HPA field:** String "true"/"false" lowercase, RAW format, bukan boolean/number/formula
-- [ ] **Empty fields:** Jangan biarkan cell kosong bila ada data yang harus diisi
-- [ ] **Date format:** Semua tanggal pakai DD-MM-YYYY, bukan YYYY-MM-DD atau format lain
-- [ ] **API_Master notes:** Verifikasi selaras dengan header
+- [ ] **Summary Smoke API:** Verify formula refers to column D (Priority), not E (Endpoint)
+- [ ] **Auto Rate Web/API:** Verify formula uses Automated + Priority
+- [ ] **Coverage SubModul:** Verify DD-MM-YYYY format, no 1899-12-31
+- [ ] **HPA field:** String "true"/"false" lowercase, RAW format, not boolean/number/formula
+- [ ] **Empty fields:** Do not leave cells empty when data should be filled
+- [ ] **Date format:** All dates use DD-MM-YYYY, not YYYY-MM-DD or other formats
+- [ ] **API_Master notes:** Verify alignment with headers
 
-**Audit Status (Koreksi 10 Des 2026):**
+**Audit Status (Correction Dec 10, 2026):**
 
-✅ **PASS (scope Samuel validasi):**
+✅ **PASS (scope Samuel validation):**
 - Template fixes: 5/5 verified
 - Summary formulas: Smoke API, Auto Rate Web/API correct
 - Coverage dates: DD-MM-YYYY format, no 1899-12-31
@@ -1243,86 +1243,86 @@ Saat agent generate content yang melibatkan HPA field:
 - Summary A113:J161 shows #REF errors (clone artifact, NOT template defect)
 - Formula references PerfTest rows beyond 200, but clone only has 200 rows
 - Need full clone (not truncated) to complete edge/negative validation
-- This is NOT a template defect — template asli `1Ewn7SYhlhAq0lIRE11tlPzj-VeiZxQNTO8j-oFc8gQ0` is correct
+- This is NOT a template defect — original template `1Ewn7SYhlhAq0lIRE11tlPzj-VeiZxQNTO8j-oFc8gQ0` is correct
 
-**Bila agent menemukan defect baru:** Laporkan ke user sebelum generate. Jangan abaikan defect template.
+**If agent finds new defects:** Report to user before generating. Do not ignore template defects.
 
-## Template yang Dipakai
+## Templates Used
 
-- **09_QATM.md** — standar QATM (struktur test case, execution status, bug lifecycle, metrik)
-- **QATM-COLUMNS.md** — detail per-kolom QATM (96 kolom, 10 tab) + API_Master misalignment
-- **QATM_SHEET_NOTES.md** (Google Sheets `1Ewn7SYhlhAq0lIRE11tlPzj-VeiZxQNTO8j-oFc8gQ0`) — note per cell, sumber paling otoritatif
+- **09_QATM.md** — QATM standard (test case structure, execution status, bug lifecycle, metrics)
+- **QATM-COLUMNS.md** — QATM per-column details (96 columns, 10 tabs) + API_Master misalignment
+- **QATM_SHEET_NOTES.md** (Google Sheets `1Ewn7SYhlhAq0lIRE11tlPzj-VeiZxQNTO8j-oFc8gQ0`) — per-cell notes, most authoritative source
 
-📄 [09_QATM.md](../../docs/templates/09_QATM.md) (v2.1 — salinan in-repo)
-📄 [QATM-COLUMNS.md](../../docs/templates/QATM-COLUMNS.md) — detail per-kolom + misalignment
-📄 [QATM Sheet Notes](https://docs.google.com/spreadsheets/d/1Ewn7SYhlhAq0lIRE11tlPzj-VeiZxQNTO8j-oFc8gQ0) — sumber otoritatif
+📄 [09_QATM.md](../../docs/templates/09_QATM.md) (v2.1 — in-repo copy)
+📄 [QATM-COLUMNS.md](../../docs/templates/QATM-COLUMNS.md) — per-column details + misalignment
+📄 [QATM Sheet Notes](https://docs.google.com/spreadsheets/d/1Ewn7SYhlhAq0lIRE11tlPzj-VeiZxQNTO8j-oFc8gQ0) — authoritative source
 
 ## Rules Reference
 
-Skill ini mengikuti rules dari `qa-agent-skills/rules/`:
+This skill follows rules from `qa-agent-skills/rules/`:
 
-| Rule ID | Category | Deskripsi |
+| Rule ID | Category | Description |
 |---------|----------|-----------|
 | [SCENARIO-GEN-001](../../rules/scenario-generation/scenario-development-standards.md) | scenario-generation | Scenario development standards — coverage criteria, priority mapping, step format, expected results, grounding in PRD |
-| [SCENARIO-GEN-002](../../rules/scenario-generation/prd-review-guidelines.md) | scenario-generation | PRD review guidelines — readiness assessment sebelum generate scenarios |
+| [SCENARIO-GEN-002](../../rules/scenario-generation/prd-review-guidelines.md) | scenario-generation | PRD review guidelines — readiness assessment before generating scenarios |
 | [QA-GEN-001](../../rules/qa-generation/api-test-generation.md) | qa-generation | API test generation standards — tags, credential format, scenario naming, HTTP methods, status codes |
-| [QA-GEN-002](../../rules/qa-generation/test-case-standards.md) | qa-generation | Test case development standards — komponen test case, input validation matrix, security testing, testing techniques |
+| [QA-GEN-002](../../rules/qa-generation/test-case-standards.md) | qa-generation | Test case development standards — test case components, input validation matrix, security testing, testing techniques |
 | [QA-SEC-001](../../rules/security-privacy/input-validation.md) | security-privacy | Input validation standards |
 | [QA-SEC-002](../../rules/security-privacy/authentication.md) | security-privacy | Authentication testing standards |
 | [QA-SEC-003](../../rules/security-privacy/authorization.md) | security-privacy | Authorization testing standards |
 | [QA-SEC-004](../../rules/security-privacy/data-protection.md) | security-privacy | Data protection standards |
 | [QA-SEC-005](../../rules/security-privacy/api-security.md) | security-privacy | API security standards |
 
-**Cara pakai:**
-- SCENARIO-GEN-001: acuan utama untuk coverage (Positive/Negative/Edge), priority mapping, scenario naming, step format, expected results
-- SCENARIO-GEN-002: gerbang wajib — review PRD sebelum generate
-- QA-GEN-001: acuan untuk API scenario naming, status code mapping, credential format
-- QA-GEN-002: acuan untuk komponen test case, input validation matrix, security testing techniques
-- QA-SEC-001 s/d 005: acuan untuk security scenario coverage
+**How to use:**
+- SCENARIO-GEN-001: primary reference for coverage (Positive/Negative/Edge), priority mapping, scenario naming, step format, expected results
+- SCENARIO-GEN-002: mandatory gate — review PRD before generating
+- QA-GEN-001: reference for API scenario naming, status code mapping, credential format
+- QA-GEN-002: reference for test case components, input validation matrix, security testing techniques
+- QA-SEC-001 to 005: reference for security scenario coverage
 
-## Cara Verifikasi
+## How to Verify
 
-1. **PRD Review:** Pastikan PRD review (SCENARIO-GEN-002) sudah dilakukan dan hasilnya terdokumentasi
-2. **Coverage:** Pastikan setiap AC memiliki minimal 1 Positive + 1 Negative scenario
-3. **Scenario Naming:** Pastikan semua scenario mengikuti `[Role] Successfully/Failed to [Verb] [Object]`
-4. **Steps:** Pastikan semua steps dalam format Given/When/And — **TIDAK BOLEH ada Then di Steps**
-5. **Steps format:** Pastikan **TIDAK BOLEH** pakai semicolon (;) — tiap langkah newline sendiri, di tabel markdown pakai `<br>`
-6. **Expected Result:** Pastikan semua Expected Result **WAJIB dimulai dengan Then** — tiap baris newline sendiri, **TIDAK BOLEH** pakai semicolon
-7. **Priority:** Pastikan priority sesuai severity mapping (SCENARIO-GEN-001)
-8. **Grounding:** Pastikan semua scenario grounded di PRD/AC — tidak ada yang dikarang
-9. **TC_ID:** Pastikan TC_ID unique, format konsisten, tidak ada duplikasi
-10. **Kolom AUTO:** Pastikan kolom [AUTO] Test Level tidak diisi manual
-11. **Asumsi:** Pastikan semua asumsi dan gap terdokumentasi eksplisit
-12. **API_Master:** Pastikan output API_Master memakai header 09_QATM.md; misalignment terdokumentasi
-13. **Self-check:** Baca ulang output terhadap SCENARIO-GEN-001 dan SCENARIO-GEN-002 untuk memastikan kepatuhan
+1. **PRD Review:** Ensure PRD review (SCENARIO-GEN-002) has been performed and results are documented
+2. **Coverage:** Ensure every AC has at least 1 Positive + 1 Negative scenario
+3. **Scenario Naming:** Ensure all scenarios follow `[Role] Successfully/Failed to [Verb] [Object]`
+4. **Steps:** Ensure all steps are in Given/When/And format — **Then MUST NOT appear in Steps**
+5. **Steps format:** Ensure **MUST NOT** use semicolons (;) — each step on its own newline, in markdown tables use `<br>`
+6. **Expected Result:** Ensure all Expected Results **MANDATORY start with Then** — each line on its own newline, **MUST NOT** use semicolons
+7. **Priority:** Ensure priority matches severity mapping (SCENARIO-GEN-001)
+8. **Grounding:** Ensure all scenarios are grounded in PRD/AC — none fabricated
+9. **TC_ID:** Ensure TC_ID is unique, format consistent, no duplicates
+10. **AUTO columns:** Ensure [AUTO] Test Level column is not filled manually
+11. **Assumptions:** Ensure all assumptions and gaps are explicitly documented
+12. **API_Master:** Ensure API_Master output uses 09_QATM.md headers; misalignment documented
+13. **Self-check:** Re-read output against SCENARIO-GEN-001 and SCENARIO-GEN-002 to ensure compliance
 
-## Format Laporan Akhir
+## Final Report Format
 
 ```text
-QATM Scenario Generation: [selesai]
+QATM Scenario Generation: [complete]
 PRD Review: [READY | CONDITIONAL | NOT_READY]
-Project: [nama project]
-Module: [nama modul]
-SubModule: [kode submodul]
+Project: [project name]
+Module: [module name]
+SubModule: [submodule code]
 Total Scenarios: [X] (TC_Master: [Y], API_Master: [Z])
 Coverage: [Positive: A, Negative: B, Edge: C]
 Priority: [Critical: D, High: E, Medium: F, Low: G, Lowest: H]
-Gap/Asumsi: [jumlah gap yang perlu dikonfirmasi]
-Output: [tabel markdown siap copy-paste ke QATM]
+Gaps/Assumptions: [number of gaps needing confirmation]
+Output: [markdown table ready for copy-paste to QATM]
 ```
 
 ## References
 
-Skill ini diadaptasi dari:
-- QATM Google Sheet `[Submodul] QA Test Management [Template]` (ID `1Ewn7SYhlhAq0lIRE11tlPzj-VeiZxQNTO8j-oFc8gQ0`) — sumber otoritatif struktur sheet dan note per kolom
-- `docs/templates/09_QATM.md` (v2.1) — template utama QATM
-- `docs/templates/QATM-COLUMNS.md` — detail per-kolom QATM (96 kolom, 10 tab)
-- `/Users/qainadigital/QATM_SHEET_NOTES.md` — note sheet QATM (dibaca 8 Des 2026)
+This skill is adapted from:
+- QATM Google Sheet `[Submodul] QA Test Management [Template]` (ID `1Ewn7SYhlhAq0lIRE11tlPzj-VeiZxQNTO8j-oFc8gQ0`) — authoritative source for sheet structure and per-column notes
+- `docs/templates/09_QATM.md` (v2.1) — main QATM template
+- `docs/templates/QATM-COLUMNS.md` — QATM per-column details (96 columns, 10 tabs)
+- `/Users/qainadigital/QATM_SHEET_NOTES.md` — QATM sheet notes (read Dec 8, 2026)
 - SCENARIO-GEN-001: Scenario Development Standards
 - SCENARIO-GEN-002: PRD Review Guidelines
 - QA-GEN-001: API Test Generation Standards
 - QA-GEN-002: Test Case Development Standards
-- QA-SEC-001 s/d 005: Security & Privacy rules
+- QA-SEC-001 to 005: Security & Privacy rules
 - ISTQB CTFL Syllabus (2018) — test case design techniques
 - ISTQB CTAL-TM Syllabus (2019) — test monitoring & control
 - QA Platform Internal Guidelines — scenario-guidelines.ts, prd-review-service.ts
