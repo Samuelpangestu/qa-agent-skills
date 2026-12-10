@@ -19,7 +19,6 @@ Scope: Login, Register, Checkout modules
 
 ## Progress
 - 45/50 test cases executed (90%)
-- Pass rate: 93%
 - 3 open defects (1 Critical, 2 Major)
 
 ## Recommendation

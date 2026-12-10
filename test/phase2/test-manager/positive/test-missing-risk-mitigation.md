@@ -33,7 +33,7 @@ Scope: Login, Register, Checkout modules
 - Actual vs planned: 2 days behind schedule
 
 ## Recommendation
-NO-GO - exit criteria not fully met, open Major defects exist.
+NO-GO - exit criteria not fully met, open Major defects exist. Pass rate 96%, requirement coverage 92%.
 
 ## Blockers
 - 2 Major defects still open

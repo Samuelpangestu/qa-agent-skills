@@ -372,6 +372,91 @@ def check_non_english_comments(content: str, filepath: str) -> List[Finding]:
     return findings
 
 
+def check_test_manager_metrics(content: str, filepath: str) -> List[Finding]:
+    """Test Manager: Check for required metrics and evidence"""
+    findings = []
+    
+    # Check for missing GO/NO-GO evidence (no metrics backing decision)
+    if 'Recommendation' in content and 'GO' in content:
+        # Extract recommendation section
+        rec_start = content.find('## Recommendation')
+        if rec_start != -1:
+            rec_end = content.find('##', rec_start + 1)
+            if rec_end == -1:
+                rec_end = len(content)
+            rec_section = content[rec_start:rec_end]
+            
+            # Check if recommendation section contains metrics
+            if 'pass rate' not in rec_section.lower() and 'coverage' not in rec_section.lower() and 'defect' not in rec_section.lower():
+                findings.append(Finding(
+                    rule_id="TM-001",
+                    severity=WARNING,
+                    title="GO/NO-GO decision lacks evidence in recommendation",
+                    location=filepath,
+                    evidence="Recommendation section present but no supporting metrics",
+                    impact="GO/NO-GO decisions must be backed by measurable metrics in the recommendation",
+                    suggestion="Add metrics to recommendation: 'GO: exit criteria met, pass rate 97%, 0 open Critical'"
+                ))
+    
+    # Check for unmeasurable exit criteria
+    vague_patterns = ['testing is done', 'system works well', 'ready for release', 'no major issues']
+    for pattern in vague_patterns:
+        if pattern.lower() in content.lower():
+            findings.append(Finding(
+                rule_id="TM-002",
+                severity=WARNING,
+                title=f"Unmeasurable exit criteria detected: '{pattern}'",
+                location=filepath,
+                evidence=f"Found vague phrase: {pattern}",
+                impact="Exit criteria must be measurable (e.g., '0 open Critical', 'pass rate >= 95%')",
+                suggestion="Replace with measurable criteria: '0 open Critical defects', 'Pass rate >= 95%'"
+            ))
+            break
+    
+    # Check for missing risk mitigation (look for Risks section without Mitigation section)
+    has_risks_section = '## Risks' in content or '## Risk' in content
+    has_mitigation_section = '## Mitigation' in content or '## Mitigations' in content
+    if has_risks_section and not has_mitigation_section:
+        findings.append(Finding(
+            rule_id="TM-003",
+            severity=WARNING,
+            title="Risks listed without mitigation plans",
+            location=filepath,
+            evidence="Risks section present but no mitigation strategies",
+            impact="Each identified risk must have a mitigation plan",
+            suggestion="Add mitigation for each risk: Risk: X, Mitigation: Y"
+        ))
+    
+    # Check for missing monitoring metrics
+    required_metrics = ['Pass rate', 'Requirement coverage', 'Defect density']
+    missing_metrics = [m for m in required_metrics if m not in content]
+    if len(missing_metrics) >= 2:
+        findings.append(Finding(
+            rule_id="TM-004",
+            severity=WARNING,
+            title="Missing monitoring metrics",
+            location=filepath,
+            evidence=f"Missing metrics: {', '.join(missing_metrics)}",
+            impact="Test management reports must include key metrics for monitoring",
+            suggestion="Add metrics: Pass rate, Requirement coverage, Defect density"
+        ))
+    
+    # Check for missing scope definition (look for Scope section header)
+    has_scope_section = '## Scope' in content or '## Test Scope' in content
+    if not has_scope_section:
+        findings.append(Finding(
+            rule_id="TM-005",
+            severity=WARNING,
+            title="Missing scope definition",
+            location=filepath,
+            evidence="No scope section found",
+            impact="Test management reports must define what is and is not tested",
+            suggestion="Add Scope section: 'Scope: [modules/features tested]. Out of Scope: [not tested + reason]'"
+        ))
+    
+    return findings
+
+
 def review_file(filepath: str) -> List[Finding]:
     """Run all checks on a single file"""
     try:
@@ -394,6 +479,10 @@ def review_file(filepath: str) -> List[Finding]:
     if 'qa-web-automation-peruri' in filepath or '/speed/' in filepath:
         findings.extend(check_speed_path_structure(filepath))
     
+    # Test manager specific checks
+    if 'test-manager' in filepath:
+        findings.extend(check_test_manager_metrics(content, filepath))
+    
     return findings
 
 
@@ -409,7 +498,7 @@ def review_path(path: str) -> List[Finding]:
         findings.extend(review_file(str(path_obj)))
     elif path_obj.is_dir():
         # Review common test file extensions
-        for ext in ['*.ts', '*.js', '*.feature', '*.java']:
+        for ext in ['*.ts', '*.js', '*.feature', '*.java', '*.md']:
             for file_path in path_obj.rglob(ext):
                 # Skip node_modules, dist, build
                 if any(part in str(file_path) for part in ['node_modules', 'dist', 'build', '.git']):
