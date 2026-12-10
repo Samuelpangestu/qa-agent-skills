@@ -3,6 +3,8 @@ name: qa-web-automation-peruri
 description: Buat, perbaiki, atau jalankan test Speed lane Playwright di repo INADigital yang lolos speed doctor + speed check + speed run, mengikuti standar penamaan, tagging, dan helper yang sudah ada.
 version: 1.0.0
 last_updated: 2026-12-08
+status: Belum divalidasi Samuel
+priority: [Menunggu jawaban Samuel]
 ---
 
 # QA Web Automation — Peruri Speed Lane

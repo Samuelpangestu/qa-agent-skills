@@ -5,6 +5,8 @@ category: security
 version: 1.0.0
 author: Samuel Pangestu
 license: MIT
+status: Belum divalidasi Samuel
+priority: [Menunggu jawaban Samuel]
 ---
 
 # QA Application Review

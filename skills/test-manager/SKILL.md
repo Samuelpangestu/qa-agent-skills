@@ -3,6 +3,8 @@ name: test-manager
 description: Merencanakan, memantau, dan mengendalikan pengujian (scope, jadwal, risiko, defect, GO/NO-GO) sesuai ISTQB CTAL-TM, dengan keputusan yang bisa dipercaya berdasarkan bukti.
 version: 1.0.0
 last_updated: 2026-12-08
+status: Belum divalidasi Samuel
+priority: [Menunggu jawaban Samuel]
 ---
 
 # Test Manager

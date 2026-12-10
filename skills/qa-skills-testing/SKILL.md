@@ -5,6 +5,8 @@ category: testing
 version: 1.1.0
 author: Samuel Pangestu
 license: MIT
+status: Belum divalidasi Samuel
+priority: [Menunggu jawaban Samuel]
 ---
 
 # QA Skills Testing

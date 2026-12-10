@@ -3,6 +3,8 @@ name: test-reporting
 description: Buat laporan test v1 (SIT Report + Test Execution Summary) dari data eksekusi QATM dengan metrik coverage, pass/fail, defect, dan rekomendasi GO/NO-GO yang traceable.
 version: 1.0.0
 last_updated: 2026-12-08
+status: Belum divalidasi Samuel
+priority: [Menunggu jawaban Samuel]
 ---
 
 # Test Reporting Generator
