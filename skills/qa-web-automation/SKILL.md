@@ -1,36 +1,36 @@
 ---
 name: qa-web-automation
-description: Generate Playwright test code untuk web automation dengan best practices dan struktur yang standar.
+description: Generate Playwright test code for web automation with best practices and standard structure.
 version: 1.0.0
-last_updated: 2026-12-08
-status: Belum divalidasi Samuel
-priority: Belum ditentukan
+last_updated: 2026-12-24
+status: Not validated by Samuel
+priority: Not determined
 validated_by: Samuel
 ---
 
 # QA Web Automation (General)
 
-Buat, perbaiki, atau jalankan test web automation Playwright yang stabil, mudah dirawat, dan mengikuti best practices. Skill ini untuk proyek apa pun — tidak spesifik ke framework internal Peruri.
+Create, fix, or run stable, maintainable Playwright web automation tests that follow best practices. This skill is for any project — not specific to Peruri's internal framework.
 
-## Kapan Dipakai
+## When to Use
 
-- Saat QA perlu membuat test automation baru dari skenario yang sudah ada
-- Saat QA perlu memperbaiki test automation yang gagal atau tidak stabil
-- Saat QA perlu menjalankan test automation dan melaporkan hasilnya
-- Saat QA perlu review kualitas test automation yang sudah ada
+- When QA needs to create new automation tests from existing scenarios
+- When QA needs to fix failing or unstable automation tests
+- When QA needs to run automation tests and report results
+- When QA needs to review quality of existing automation tests
 
-## Kapan TIDAK Dipakai
+## When NOT to Use
 
-- Saat perlu generate test untuk repo INADigital Speed lane — gunakan `qa-web-automation-peruri`
-- Saat perlu generate skenario QATM — gunakan `qatm-content-generator`
-- Saat perlu review test code compliance — gunakan `ai-review-compliance`
-- Saat perlu membuat dokumen (Test Plan, SIT Report, UAT) — gunakan `test-plan-doc`, `test-reporting`, atau `uat-doc`
+- When you need to generate tests for INADigital Speed lane repositories — use `qa-web-automation-peruri`
+- When you need to generate QATM scenarios — use `qatm-content-generator`
+- When you need to review test code compliance — use `ai-review-compliance`
+- When you need to create documents (Test Plan, SIT Report, UAT) — use `test-plan-doc`, `test-reporting`, or `uat-doc`
 
-## Aplikasi Demo untuk Testing
+## Demo Application for Testing
 
-Repo ini menyediakan aplikasi demo login sederhana di `examples/qa-web-automation/demo-app/` untuk keperluan testing end-to-end.
+This repo provides a simple login demo application at `examples/qa-web-automation/demo-app/` for end-to-end testing purposes.
 
-### Cara Menjalankan Demo App
+### How to Run Demo App
 
 ```bash
 cd examples/qa-web-automation/demo-app
@@ -38,55 +38,55 @@ npm install
 npm start
 ```
 
-Aplikasi akan berjalan di `http://localhost:3000`.
+The application will run at `http://localhost:3000`.
 
-### Kredensial Test
+### Test Credentials
 
 - **Valid:** username=`admin`, password=`password123`
-- **Invalid:** username/password selain di atas
+- **Invalid:** any username/password other than above
 
-### Contoh Test dengan Demo App
+### Example Test with Demo App
 
-Lihat `examples/qa-web-automation/demo-login.spec.ts` untuk contoh test Playwright yang bisa langsung dijalankan terhadap demo app ini.
+See `examples/qa-web-automation/demo-login.spec.ts` for an example Playwright test that can be run directly against this demo app.
 
 ```bash
-# Dari root repo
+# From repo root
 cd examples/qa-web-automation
 npm install
 npx playwright test demo-login.spec.ts
 ```
 
-## Quick Start Guide — Setup Proyek dari Nol
+## Quick Start Guide — Setup Project from Scratch
 
-**Untuk proyek yang belum punya Playwright:**
+**For projects that don't have Playwright yet:**
 
 ```bash
-# 1. Inisialisasi proyek Node.js (jika belum ada package.json)
+# 1. Initialize Node.js project (if package.json doesn't exist)
 npm init -y
 
 # 2. Install Playwright Test
 npm install --save-dev @playwright/test
 
-# 3. Install browser (Chromium untuk test web)
+# 3. Install browser (Chromium for web testing)
 npx playwright install chromium
 
-# 4. Buat struktur folder minimal
+# 4. Create minimal folder structure
 mkdir -p tests
 
-# 5. Buat file konfigurasi playwright.config.ts
+# 5. Create playwright.config.ts configuration file
 ```
 
-**Struktur folder minimal:**
+**Minimal folder structure:**
 ```
 project-root/
 ├── package.json
 ├── playwright.config.ts
 ├── tests/
 │   └── example.spec.ts
-└── .env (optional, untuk data test)
+└── .env (optional, for test data)
 ```
 
-**Template playwright.config.ts:**
+**playwright.config.ts template:**
 ```typescript
 import { defineConfig } from '@playwright/test';
 
@@ -111,9 +111,9 @@ export default defineConfig({
 
 ## Setup Environment Variables
 
-**Untuk menyimpan data test (kredensial, URL, dll):**
+**To store test data (credentials, URLs, etc.):**
 
-**1. Buat file `.env` di root proyek:**
+**1. Create `.env` file at project root:**
 ```bash
 # .env
 BASE_URL=http://localhost:3000
@@ -121,12 +121,12 @@ USERNAME_TEST=admin
 PASSWORD_TEST=password123
 ```
 
-**2. Install dotenv (optional, untuk load .env di Node.js):**
+**2. Install dotenv (optional, to load .env in Node.js):**
 ```bash
 npm install --save-dev dotenv
 ```
 
-**3. Load .env di playwright.config.ts:**
+**3. Load .env in playwright.config.ts:**
 ```typescript
 import { defineConfig } from '@playwright/test';
 import dotenv from 'dotenv';
@@ -134,14 +134,14 @@ import dotenv from 'dotenv';
 dotenv.config(); // Load .env file
 
 export default defineConfig({
-  // ... config lainnya
+  // ... other config
   use: {
     baseURL: process.env.BASE_URL,
   },
 });
 ```
 
-**4. Akses di test file:**
+**4. Access in test files:**
 ```typescript
 import { test, expect } from '@playwright/test';
 
@@ -156,7 +156,7 @@ test('login test', async ({ page }) => {
 });
 ```
 
-**5. Buat `.env.example` untuk dokumentasi (tanpa nilai asli):**
+**5. Create `.env.example` for documentation (without actual values):**
 ```bash
 # .env.example
 BASE_URL=http://localhost:3000
@@ -164,12 +164,12 @@ USERNAME_TEST=
 PASSWORD_TEST=
 ```
 
-**Catatan:** Jangan commit `.env` ke git! Tambahkan ke `.gitignore`:
+**Note:** Don't commit `.env` to git! Add it to `.gitignore`:
 ```
 .env
 ```
 
-## Contoh Lengkap — Login Test (Copy-Paste Ready)
+## Complete Example — Login Test (Copy-Paste Ready)
 
 **File: `tests/login.spec.ts`**
 ```typescript
@@ -180,7 +180,7 @@ test.describe('Login Functionality', () => {
     await page.goto('/login');
   });
 
-  test('@positive @high @login TC-LOGIN-001 Login berhasil dengan kredensial valid', async ({ page }) => {
+  test('@positive @high @login TC-LOGIN-001 Login successful with valid credentials', async ({ page }) => {
     await test.step('Input username', async () => {
       await page.getByLabel('Username').fill(process.env.USERNAME_TEST || '');
     });
@@ -197,11 +197,11 @@ test.describe('Login Functionality', () => {
       const message = page.locator('#message');
       await expect(message).toBeVisible();
       await expect(message).toHaveClass(/success/);
-      await expect(message).toContainText('Login berhasil');
+      await expect(message).toContainText('Login successful');
     });
   });
 
-  test('@negative @high @login TC-LOGIN-002 Login gagal dengan kredensial salah', async ({ page }) => {
+  test('@negative @high @login TC-LOGIN-002 Login failed with wrong credentials', async ({ page }) => {
     await test.step('Input wrong credentials', async () => {
       await page.getByLabel('Username').fill('wronguser');
       await page.getByLabel('Password').fill('wrongpass');
@@ -215,137 +215,137 @@ test.describe('Login Functionality', () => {
       const message = page.locator('#message');
       await expect(message).toBeVisible();
       await expect(message).toHaveClass(/error/);
-      await expect(message).toContainText('Login gagal');
+      await expect(message).toContainText('Login failed');
     });
   });
 });
 ```
 
-**Cara menjalankan:**
+**How to run:**
 ```bash
 npx playwright test tests/login.spec.ts
 ```
 
-## Input yang Dibutuhkan
+## Required Input
 
-- Skenario test atau test case yang akan diotomasi
-- URL target aplikasi yang akan diuji
-- Environment test (development, staging, production)
-- Data test yang diperlukan (username, password, dll) — disediakan oleh user atau dari test data sheet
-- Requirement atau acceptance criteria yang akan diverifikasi
+- Test scenarios or test cases to be automated
+- Target application URL to be tested
+- Test environment (development, staging, production)
+- Required test data (username, password, etc.) — provided by user or from test data sheet
+- Requirements or acceptance criteria to be verified
 
-## Langkah Kerja
+## Workflow
 
-### 1. Pahami Skenario dan Konteks
+### 1. Understand Scenario and Context
 
-- Baca requirement atau acceptance criteria yang akan diverifikasi
-- Identifikasi langkah-langkah utama dalam skenario
-- Tentukan data test yang diperlukan
-- Identifikasi expected result untuk setiap langkah
+- Read requirements or acceptance criteria to be verified
+- Identify main steps in the scenario
+- Determine required test data
+- Identify expected results for each step
 
-### 2. Setup dan Konfigurasi
+### 2. Setup and Configuration
 
-- Pastikan Playwright sudah terinstall di project
-- Gunakan konfigurasi Playwright yang sudah ada di project (jika ada)
-- Gunakan helper/fixture yang sudah ada untuk login, OTP, dll — jangan duplikasi
-- Gunakan environment variables untuk URL dan kredensial — jangan hardcode
+- Ensure Playwright is installed in the project
+- Use existing Playwright configuration in the project (if any)
+- Use existing helpers/fixtures for login, OTP, etc. — don't duplicate
+- Use environment variables for URLs and credentials — don't hardcode
 
-### 3. Tulis Test Automation
+### 3. Write Test Automation
 
-Ikuti prinsip berikut:
+Follow these principles:
 
-**Locator yang Stabil:**
-- Prefer `getByTestId`, `getByRole`, `getByLabel`, lalu CSS yang stabil
-- XPath adalah pilihan terakhir
-- Hindari locator yang bergantung pada teks yang bisa berubah
-- Scope locator ke container yang tepat bila ada label duplikat
+**Stable Locators:**
+- Prefer `getByTestId`, `getByRole`, `getByLabel`, then stable CSS
+- XPath is last resort
+- Avoid locators that depend on changeable text
+- Scope locator to appropriate container if there are duplicate labels
 
-**Web-First Assertion:**
-- Gunakan `expect(locator).toBeVisible()`, `toHaveText()`, `toHaveValue()`, dll
-- Hindari `isVisible()` atau `count()` sebagai assertion — mereka tidak menunggu
-- Gunakan auto-waiting Playwright — jangan tambahkan `waitForTimeout`
+**Web-First Assertions:**
+- Use `expect(locator).toBeVisible()`, `toHaveText()`, `toHaveValue()`, etc.
+- Avoid `isVisible()` or `count()` as assertions — they don't wait
+- Use Playwright auto-waiting — don't add `waitForTimeout`
 
-**Struktur Test yang Jelas:**
-- Satu test = satu skenario bisnis
-- Gunakan `test.step()` untuk mengelompokkan langkah-langkah
-- Berikan nama test yang jelas dan deskriptif
-- Sertakan tag yang sesuai: `@positive` atau `@negative`, severity (`@critical`, `@high`, `@medium`, `@low`)
+**Clear Test Structure:**
+- One test = one business scenario
+- Use `test.step()` to group steps
+- Give clear and descriptive test names
+- Include appropriate tags: `@positive` or `@negative`, severity (`@critical`, `@high`, `@medium`, `@low`)
 
-**Data Test:**
-- Gunakan environment variables untuk kredensial dan URL
-- Generate data unik sekali per test bila diperlukan (misal: nama record baru)
-- Reuse nilai yang sudah di-generate untuk assertion dan cleanup
-- Jangan hardcode data test di dalam test
+**Test Data:**
+- Use environment variables for credentials and URLs
+- Generate unique data once per test if needed (e.g., new record name)
+- Reuse generated values for assertions and cleanup
+- Don't hardcode test data inside tests
 
 **Cleanup:**
-- Hapus data test yang dibuat oleh test (jika diperlukan)
-- Scope cleanup hanya ke data yang dibuat oleh test itu sendiri
-- Jangan hapus data shared atau data milik test lain
+- Delete test data created by the test (if needed)
+- Scope cleanup only to data created by that test itself
+- Don't delete shared data or data belonging to other tests
 
-### 4. Verifikasi Test
+### 4. Verify Test
 
-- Jalankan test di environment yang diminta
-- Baca hasil aktual dan failure evidence (jika ada)
-- Perbaiki defect script yang terbukti — jangan melemahkan assertion
-- Ulangi verifikasi setelah edit source terakhir
-- Pastikan semua Example/data row sudah diuji
+- Run test in requested environment
+- Read actual results and failure evidence (if any)
+- Fix proven script defects — don't weaken assertions
+- Repeat verification after last source edit
+- Ensure all Examples/data rows have been tested
 
-### 5. Laporkan Hasil
+### 5. Report Results
 
-Berikan laporan ringkas:
-- Path spec yang diubah/dibuat
+Provide concise report:
+- Spec paths changed/created
 - Branch/revision source
-- Environment dan actor yang dipakai
-- Perintah verifikasi yang dijalankan
-- Hasil browser (pass/fail/blocked)
-- Hasil quality check (jika ada)
-- Evidence path (sanitized)
-- Blocker yang tersisa (jika ada)
+- Environment and actor used
+- Verification commands run
+- Browser results (pass/fail/blocked)
+- Quality check results (if any)
+- Evidence paths (sanitized)
+- Remaining blockers (if any)
 
-## Output yang Diharapkan
+## Expected Output
 
-- Test automation Playwright yang stabil dan mudah dirawat
-- Test lolos di environment yang diminta
-- Test mengikuti best practices (locator stabil, web-first assertion, tanpa `waitForTimeout`)
-- Laporan hasil yang ringkas dan bisa di-review
+- Stable and maintainable Playwright automation tests
+- Tests pass in requested environment
+- Tests follow best practices (stable locators, web-first assertions, no `waitForTimeout`)
+- Concise and reviewable result reports
 
-## Template yang Dipakai
+## Templates Used
 
-Skill ini tidak memakai template dokumen. Output adalah source code test automation (`.spec.ts` atau `.test.ts`).
+This skill doesn't use document templates. Output is automation test source code (`.spec.ts` or `.test.ts`).
 
-Untuk contoh spec Playwright, lihat [`examples/qa-web-automation/login-example.spec.ts`](../../examples/qa-web-automation/login-example.spec.ts).
+For Playwright spec examples, see [`examples/qa-web-automation/login-example.spec.ts`](../../examples/qa-web-automation/login-example.spec.ts).
 
-## Cara Verifikasi
+## Verification Steps
 
-1. Jalankan test di environment yang diminta: `npx playwright test <spec-path>`
-2. Baca hasil aktual dan failure evidence
-3. Pastikan semua assertion pass
-4. Jalankan quality check (jika ada): `npm run lint`, `npm run type-check`
-5. Pastikan tidak ada `test.only`, `waitForTimeout`, atau hardcode kredensial
+1. Run test in requested environment: `npx playwright test <spec-path>`
+2. Read actual results and failure evidence
+3. Ensure all assertions pass
+4. Run quality check (if any): `npm run lint`, `npm run type-check`
+5. Ensure no `test.only`, `waitForTimeout`, or hardcoded credentials
 
 ## Troubleshooting
 
-### Browser tidak terinstall
-**Masalah:** Error "Executable doesn't exist" atau "browser not found"
+### Browser not installed
+**Problem:** Error "Executable doesn't exist" or "browser not found"
 
-**Solusi:**
+**Solution:**
 ```bash
 # Install Chromium browser
 npx playwright install chromium
 
-# Install semua browser (Chromium, Firefox, WebKit)
+# Install all browsers (Chromium, Firefox, WebKit)
 npx playwright install
 
-# Install dengan dependencies (Linux only)
+# Install with dependencies (Linux only)
 npx playwright install --with-deps chromium
 ```
 
-### Server tidak running saat test
-**Masalah:** Error "net::ERR_CONNECTION_REFUSED" atau "Failed to fetch"
+### Server not running during test
+**Problem:** Error "net::ERR_CONNECTION_REFUSED" or "Failed to fetch"
 
-**Solusi:**
-1. Pastikan server aplikasi berjalan sebelum test
-2. Atau gunakan `webServer` config di `playwright.config.ts`:
+**Solution:**
+1. Ensure application server is running before tests
+2. Or use `webServer` config in `playwright.config.ts`:
 ```typescript
 export default defineConfig({
   webServer: {
@@ -357,76 +357,76 @@ export default defineConfig({
 });
 ```
 
-### Element tidak ditemukan
-**Masalah:** Error "locator.click: Error: strict mode violation" atau "waiting for locator"
+### Element not found
+**Problem:** Error "locator.click: Error: strict mode violation" or "waiting for locator"
 
-**Solusi:**
-1. Gunakan locator yang lebih spesifik:
+**Solution:**
+1. Use more specific locator:
 ```typescript
-// ❌ Salah - terlalu generic
+// ❌ Wrong - too generic
 await page.locator('button').click();
 
-// ✅ Benar - spesifik dengan role dan name
+// ✅ Correct - specific with role and name
 await page.getByRole('button', { name: 'Submit' }).click();
 ```
 
-2. Tunggu element visible sebelum interaksi:
+2. Wait for element to be visible before interaction:
 ```typescript
 await expect(page.getByRole('button')).toBeVisible();
 await page.getByRole('button').click();
 ```
 
-3. Check apakah element ada di DOM:
+3. Check if element exists in DOM:
 ```typescript
 const button = page.getByRole('button');
 await expect(button).toHaveCount(1);
 ```
 
 ### Timeout error
-**Masalah:** Error "Timeout 30000ms exceeded"
+**Problem:** Error "Timeout 30000ms exceeded"
 
-**Solusi:**
-1. Tingkatkan timeout untuk specific test:
+**Solution:**
+1. Increase timeout for specific test:
 ```typescript
 test('slow test', async ({ page }) => {
-  test.setTimeout(60000); // 60 detik
+  test.setTimeout(60000); // 60 seconds
   // ... test code
 });
 ```
 
-2. Atau tingkatkan timeout global di config:
+2. Or increase global timeout in config:
 ```typescript
 export default defineConfig({
-  timeout: 60000, // 60 detik per test
+  timeout: 60000, // 60 seconds per test
   expect: {
-    timeout: 10000, // 10 detik per assertion
+    timeout: 10000, // 10 seconds per assertion
   },
 });
 ```
 
-3. Gunakan auto-waiting Playwright (jangan pakai `waitForTimeout`):
+3. Use Playwright auto-waiting (don't use `waitForTimeout`):
 ```typescript
-// ❌ Salah
+// ❌ Wrong
 await page.waitForTimeout(3000);
 await page.click('button');
 
-// ✅ Benar - Playwright auto-wait
+// ✅ Correct - Playwright auto-wait
 await page.click('button');
 ```
 
-### Environment variables tidak terbaca
-**Masalah:** `process.env.VARIABLE` returns `undefined`
+### Environment variables not readable
+**Problem:** `process.env.VARIABLE` returns `undefined`
 
-**Solusi:**
-1. Pastikan `.env` file ada di root project
-2. Install dan load `dotenv` di `playwright.config.ts`:
+**Solution:**
+1. Ensure `.env` file exists at project root
+2. Install and load `dotenv` in `playwright.config.ts`:
 ```typescript
 import dotenv from 'dotenv';
 dotenv.config();
 ```
 
-3. Restart test runner setelah update `.env`
-4. Check nama variable (case-sensitive):
+3. Restart test runner after updating `.env`
+4. Check variable name (case-sensitive):
 ```bash
 # .env
 BASE_URL=http://localhost:3000  # ✅ UPPERCASE
@@ -436,19 +436,19 @@ process.env.BASE_URL  # ✅ Match
 process.env.base_url  # ❌ Wrong case
 ```
 
-### Test pass lokal tapi fail di CI
-**Masalah:** Test berjalan di lokal tapi timeout/fail di CI environment
+### Test passes locally but fails in CI
+**Problem:** Test runs locally but times out/fails in CI environment
 
-**Solusi:**
-1. Gunakan `webServer` config untuk auto-start server
-2. Tambahkan retry untuk flaky tests:
+**Solution:**
+1. Use `webServer` config to auto-start server
+2. Add retry for flaky tests:
 ```typescript
 export default defineConfig({
   retries: process.env.CI ? 2 : 0,
 });
 ```
 
-3. Jalankan browser di headless mode di CI:
+3. Run browser in headless mode in CI:
 ```typescript
 export default defineConfig({
   use: {
@@ -457,17 +457,17 @@ export default defineConfig({
 });
 ```
 
-4. Check resource limits di CI (memory, CPU)
+4. Check resource limits in CI (memory, CPU)
 
-## Batasan
+## Limitations
 
-- Skill ini adalah panduan agent, bukan worker QA Platform otomatis
-- Skill ini tidak menyediakan guard repair otomatis, browser hosted, atau reporting Platform
-- Skill ini tidak mengotorisasi merge atau deployment
-- Skill ini tidak menyediakan kredensial atau akses ke environment test — user harus menyediakannya
-- Skill ini tidak menjamin test pass — test pass bergantung pada kualitas aplikasi dan test data
+- This skill is an agent guide, not an automatic QA Platform worker
+- This skill doesn't provide automatic repair guards, hosted browsers, or Platform reporting
+- This skill doesn't authorize merges or deployments
+- This skill doesn't provide credentials or access to test environments — users must provide them
+- This skill doesn't guarantee test passes — test passes depend on application quality and test data
 
-## Format Laporan Akhir
+## Final Report Format
 
 ```text
 Outcome: draft | verified locally | blocked | failed
@@ -480,158 +480,158 @@ Evidence: same-run sanitized report/trace paths; CI/MR link only if actually cre
 Remaining: unavailable checks, expected/actual blocker, next owner action
 ```
 
-Jangan fabrikasi count, timing, hash source, link evidence, atau status CI.
+Don't fabricate counts, timing, source hashes, evidence links, or CI status.
 
-## Cara Memahami Konteks
+## How to Understand Context
 
-**Sumber konteks yang dibaca:**
-1. Requirement atau acceptance criteria yang akan diverifikasi
-2. Konfigurasi Playwright yang sudah ada di project
-3. Helper/fixture yang sudah ada (login, OTP, dll)
-4. Test yang sudah ada di project (untuk referensi pola)
-5. Environment variables yang tersedia
+**Context sources to read:**
+1. Requirements or acceptance criteria to be verified
+2. Existing Playwright configuration in project
+3. Existing helpers/fixtures (login, OTP, etc.)
+4. Existing tests in project (for pattern reference)
+5. Available environment variables
 
-**Urutan membaca:**
-1. Baca requirement/acceptance criteria terlebih dahulu
-2. Baca konfigurasi Playwright (playwright.config.ts)
-3. Baca helper/fixture yang relevan
-4. Baca test yang sudah ada di scope yang sama
-5. Baca environment variables yang tersedia
+**Reading order:**
+1. Read requirements/acceptance criteria first
+2. Read Playwright configuration (playwright.config.ts)
+3. Read relevant helpers/fixtures
+4. Read existing tests in same scope
+5. Read available environment variables
 
-**Bila konteks tidak cukup:**
-- Tanyakan ke user untuk requirement yang tidak jelas
-- Tanyakan ke user untuk data test yang tidak tersedia
-- Tandai field sebagai `[Perlu dikonfirmasi]` — jangan dikarang
+**If context is insufficient:**
+- Ask user for unclear requirements
+- Ask user for unavailable test data
+- Mark fields as `[Needs confirmation]` — don't fabricate
 
-## Tujuan Tiap Field (dalam Test)
+## Purpose of Each Field (in Tests)
 
-| Field | Tujuan | Contoh Isi yang Benar | Contoh Isi yang Salah |
-|-------|--------|----------------------|----------------------|
-| Test title | Menjelaskan skenario yang diuji | `@positive @high @login TC-LOGIN-001 Login berhasil` | `test 1` |
-| Locator | Mengidentifikasi elemen UI dengan stabil | `page.getByRole('button', { name: 'Masuk' })` | `page.locator('div > button:nth-child(2)')` |
-| Assertion | Memverifikasi hasil yang diharapkan | `await expect(page).toHaveURL('/dashboard')` | `await page.waitForTimeout(3000)` |
-| Data test | Menyediakan data untuk test | `process.env.ACCOUNT_STAGING_USERNAME` | `'admin123'` |
+| Field | Purpose | Correct Example | Incorrect Example |
+|-------|---------|-----------------|-------------------|
+| Test title | Describe tested scenario | `@positive @high @login TC-LOGIN-001 Login successful` | `test 1` |
+| Locator | Identify UI elements stably | `page.getByRole('button', { name: 'Login' })` | `page.locator('div > button:nth-child(2)')` |
+| Assertion | Verify expected results | `await expect(page).toHaveURL('/dashboard')` | `await page.waitForTimeout(3000)` |
+| Test data | Provide data for tests | `process.env.ACCOUNT_STAGING_USERNAME` | `'admin123'` |
 
-## Standar yang Ditegakkan Skill Ini
+## Standards Enforced by This Skill
 
-### Standar Playwright Best Practices
+### Playwright Best Practices Standards
 
-**Standar apa:**
-- Locator harus stabil dan semantik: `getByTestId`, `getByRole`, `getByLabel` (prioritas), lalu CSS stabil. XPath hanya pilihan terakhir.
-- Assertion harus web-first: `expect(locator).toBeVisible()`, `toHaveText()`, `toHaveValue()`, dll. Bukan `isVisible()` atau `count()` yang tidak menunggu.
-- DILARANG menggunakan `waitForTimeout` — gunakan auto-waiting Playwright.
-- DILARANG commit `test.only` — ini akan membuat test lain tidak dijalankan di CI.
-- Satu test = satu skenario bisnis yang jelas.
-- Data test harus melalui environment variables — DILARANG hardcode kredensial.
-- Cleanup data test yang dibuat oleh test (jika diperlukan).
+**What standards:**
+- Locators must be stable and semantic: `getByTestId`, `getByRole`, `getByLabel` (priority), then stable CSS. XPath only as last resort.
+- Assertions must be web-first: `expect(locator).toBeVisible()`, `toHaveText()`, `toHaveValue()`, etc. Not `isVisible()` or `count()` which don't wait.
+- FORBIDDEN to use `waitForTimeout` — use Playwright auto-waiting.
+- FORBIDDEN to commit `test.only` — this will cause other tests not to run in CI.
+- One test = one clear business scenario.
+- Test data must go through environment variables — FORBIDDEN to hardcode credentials.
+- Cleanup test data created by tests (if needed).
 
-**Sumber:**
+**Sources:**
 - [lackeyjb/playwright-skill](https://github.com/lackeyjb/playwright-skill) (MIT, v5.0.0)
 - [testdino-hq/playwright-skill](https://github.com/testdino-hq/playwright-skill) (MIT)
 - [currents-dev/playwright-best-practices-skill](https://github.com/currents-dev/playwright-best-practices-skill) (MIT)
 - [LambdaTest/agent-skills](https://github.com/LambdaTest/agent-skills) (MIT)
 - Playwright official documentation
 
-**Langkah verifikasi:**
-1. Check semua locator menggunakan `getByRole`, `getByLabel`, `getByTestId`, atau CSS stabil (bukan XPath kecuali terpaksa)
-2. Check semua assertion menggunakan web-first assertion (`expect(locator).toBeVisible()`, dll)
-3. Check tidak ada `waitForTimeout` dalam kode
-4. Check tidak ada `test.only` dalam kode
-5. Check tidak ada hardcode kredensial (username, password, token) — semua via environment variables
-6. Check setiap test memiliki minimal satu `expect(...)` yang bermakna
-7. Jalankan `npx playwright test <spec-path>` dan pastikan semua test pass
+**Verification steps:**
+1. Check all locators use `getByRole`, `getByLabel`, `getByTestId`, or stable CSS (not XPath unless forced)
+2. Check all assertions use web-first assertions (`expect(locator).toBeVisible()`, etc.)
+3. Check no `waitForTimeout` in code
+4. Check no `test.only` in code
+5. Check no hardcoded credentials (username, password, token) — all via environment variables
+6. Check every test has at least one meaningful `expect(...)`
+7. Run `npx playwright test <spec-path>` and ensure all tests pass
 
-### Standar Penamaan dan Tagging Test
+### Test Naming and Tagging Standards
 
-**Standar apa:**
-- Test title harus jelas dan deskriptif: menjelaskan skenario bisnis yang diuji
-- Tag harus lengkap: `@positive` atau `@negative`, severity (`@critical`, `@high`, `@medium`, `@low`), dan TC ID
-- Nama file spec harus deskriptif: `<feature>-<scenario>.spec.ts`
+**What standards:**
+- Test title must be clear and descriptive: describe business scenario being tested
+- Tags must be complete: `@positive` or `@negative`, severity (`@critical`, `@high`, `@medium`, `@low`), and TC ID
+- Spec file names must be descriptive: `<feature>-<scenario>.spec.ts`
 
-**Sumber:**
-- Konvensi Playwright community
+**Sources:**
+- Playwright community conventions
 - ISTQB CTFL — test case naming conventions
 
-**Langkah verifikasi:**
-1. Check test title menjelaskan skenario bisnis (bukan "test 1" atau "test login")
-2. Check tag lengkap: polarity, severity, TC ID
-3. Check nama file deskriptif dan mengikuti konvensi kebab-case
+**Verification steps:**
+1. Check test title describes business scenario (not "test 1" or "test login")
+2. Check complete tags: polarity, severity, TC ID
+3. Check descriptive file names following kebab-case convention
 
 ## Rules Reference
 
-Skill ini mengikuti rules dari `qa-agent-skills/rules/`:
+This skill follows rules from `qa-agent-skills/rules/`:
 
-| Rule ID | Category | Deskripsi |
-|---------|----------|-----------|
-| [CODE-QUAL-001](../../rules/code-quality/centralized-config.md) | code-quality | Centralized configuration — gunakan environment variables untuk URL, credentials, timeouts |
+| Rule ID | Category | Description |
+|---------|----------|-------------|
+| [CODE-QUAL-001](../../rules/code-quality/centralized-config.md) | code-quality | Centralized configuration — use environment variables for URLs, credentials, timeouts |
 | [CODE-QUAL-002](../../rules/code-quality/dry-principle.md) | code-quality | DRY principle — reuse step definitions, helper methods, test data |
 | [CODE-QUAL-003](../../rules/code-quality/assertion-quality.md) | code-quality | Assertion quality — meaningful assertions, no self-comparison, use web-first assertions |
-| [AUTO-CONT-001](../../rules/automation-contract/execution-tags.md) | automation-contract | Execution tags — format `@<module>-<submodule>-<suite>-<env>` di setiap scenario |
+| [AUTO-CONT-001](../../rules/automation-contract/execution-tags.md) | automation-contract | Execution tags — format `@<module>-<submodule>-<suite>-<env>` in every scenario |
 | [AUTO-CONT-002](../../rules/automation-contract/environment-config.md) | automation-contract | Environment configuration — environment switching, secret management |
 | [SCENARIO-GEN-001](../../rules/scenario-generation/scenario-development-standards.md) | scenario-generation | Scenario development — 1 Positive + 1 Negative + 1 Edge per AC, Given/When/Then format |
 
-**Cara pakai:** Saat membuat atau review test automation, pastikan semua rules di atas dipenuhi. Setiap violation akan di-flag oleh AI review sesuai severity yang tercantum di rule.
+**How to use:** When creating or reviewing automation tests, ensure all above rules are met. Every violation will be flagged by AI review according to severity listed in the rule.
 
-## Detail Skill
+## Skill Details
 
-### Siapa Pengguna
+### Who Are the Users
 
-| Pengguna | Fungsi skill ini untuk mereka |
-|----------|------------------------------|
-| QA Engineer (general) | Membuat test Playwright untuk proyek apa pun — tidak perlu tahu framework internal |
-| QA Engineer (non-Peruri) | Skill ini satu-satunya opsi untuk proyek di luar INADigital |
-| Developer | Menulis test automation untuk aplikasi sendiri |
-| Agent lain | Dipanggil saat agent diminta "buat test Playwright untuk proyek X" |
+| User | How this skill helps them |
+|------|---------------------------|
+| QA Engineer (general) | Create Playwright tests for any project — no need to know internal framework |
+| QA Engineer (non-Peruri) | This skill is the only option for projects outside INADigital |
+| Developers | Write automation tests for their own applications |
+| Other agents | Called when agent is asked to "create Playwright tests for project X" |
 
-### Input — Apa yang Dibutuhkan
+### Input — What's Needed
 
-| Input | Wajib/Opsional | Sumber |
-|-------|---------------|--------|
-| Skenario test / test case | Wajib | User, QATM, atau dokumen requirement |
-| URL target aplikasi | Wajib | User |
-| Environment (dev/staging/prod) | Wajib | User |
-| Data test (kredensial, dll) | Wajib | User — skill TIDAK menyediakan |
-| Konfigurasi Playwright existing | Opsional | `playwright.config.ts` di project |
-| Helper/fixture existing | Opsional | Project (login, OTP, dll) |
+| Input | Required/Optional | Source |
+|-------|-------------------|--------|
+| Test scenarios / test cases | Required | User, QATM, or requirements document |
+| Target application URL | Required | User |
+| Environment (dev/staging/prod) | Required | User |
+| Test data (credentials, etc.) | Required | User — skill does NOT provide |
+| Existing Playwright configuration | Optional | `playwright.config.ts` in project |
+| Existing helpers/fixtures | Optional | Project (login, OTP, etc.) |
 
-### Workflow — Langkah Detail
+### Workflow — Detailed Steps
 
-1. **Pahami skenario**: baca requirement/acceptance criteria, identifikasi langkah utama, tentukan data test, identifikasi expected result
-2. **Setup konfigurasi**: pastikan Playwright terinstall, gunakan config existing, reuse helper/fixture, gunakan env vars
-3. **Tulis test**:
-   - Locator: `getByTestId` > `getByRole` > `getByLabel` > CSS stabil > XPath (terakhir)
-   - Assertion: web-first (`expect(locator).toBeVisible()`, dll) — bukan `isVisible()` atau `count()`
-   - Struktur: 1 test = 1 skenario bisnis, `test.step()` untuk grouping
-   - Tag: `@positive`/`@negative`, severity (`@critical`/`@high`/`@medium`/`@low`), TC ID
-   - Data: env vars, generate unik sekali per test, reuse untuk assertion dan cleanup
-   - Cleanup: hapus data test sendiri, jangan hapus shared data
-4. **Verifikasi**: jalankan `npx playwright test <spec-path>`, baca hasil, perbaiki defect, ulangi
-5. **Laporkan**: outcome, source, scope, change, browser result, quality, evidence, remaining
+1. **Understand scenario**: read requirements/acceptance criteria, identify main steps, determine test data, identify expected results
+2. **Setup configuration**: ensure Playwright is installed, use existing config, reuse helpers/fixtures, use env vars
+3. **Write tests**:
+   - Locators: `getByTestId` > `getByRole` > `getByLabel` > stable CSS > XPath (last)
+   - Assertions: web-first (`expect(locator).toBeVisible()`, etc.) — not `isVisible()` or `count()`
+   - Structure: 1 test = 1 business scenario, `test.step()` for grouping
+   - Tags: `@positive`/`@negative`, severity (`@critical`/`@high`/`@medium`/`@low`), TC ID
+   - Data: env vars, generate unique once per test, reuse for assertions and cleanup
+   - Cleanup: delete own test data, don't delete shared data
+4. **Verify**: run `npx playwright test <spec-path>`, read results, fix defects, repeat
+5. **Report**: outcome, source, scope, change, browser result, quality, evidence, remaining
 
-### Output — Apa yang Diharapkan
+### Output — What's Expected
 
 | Output | Format |
 |--------|--------|
-| File test Playwright | `.spec.ts` atau `.test.ts` |
-| Laporan hasil | Outcome + source + scope + change + browser + quality + evidence + remaining |
-| Test pass di environment target | `npx playwright test` — semua pass |
+| Playwright test file | `.spec.ts` or `.test.ts` |
+| Result report | Outcome + source + scope + change + browser + quality + evidence + remaining |
+| Tests pass in target environment | `npx playwright test` — all pass |
 
-### Rule/Standar yang Ditegakkan
+### Rules/Standards Enforced
 
-| Standar | Rule ID | Deskripsi |
-|---------|---------|-----------|
-| Centralized config | CODE-QUAL-001 | Env vars untuk URL, credentials, timeouts — NO hardcode |
-| DRY principle | CODE-QUAL-002 | Reuse helper, jangan duplikasi setup/login |
+| Standard | Rule ID | Description |
+|----------|---------|-------------|
+| Centralized config | CODE-QUAL-001 | Env vars for URLs, credentials, timeouts — NO hardcode |
+| DRY principle | CODE-QUAL-002 | Reuse helpers, don't duplicate setup/login |
 | Assertion quality | CODE-QUAL-003 | Web-first assertions, meaningful, no self-comparison |
 | Execution tags | AUTO-CONT-001 | Format `@<module>-<submodule>-<suite>-<env>` |
 | Environment config | AUTO-CONT-002 | Environment switching, secret management |
 | Scenario standards | SCENARIO-GEN-001 | 1 Positive + 1 Negative + 1 Edge per AC, Given/When/Then |
-| Playwright best practices | (community) | Locator stabil, web-first assertion, no `waitForTimeout`, no `test.only` |
-| Naming & tagging | (community) | Title deskriptif, tag lengkap, file kebab-case |
+| Playwright best practices | (community) | Stable locators, web-first assertions, no `waitForTimeout`, no `test.only` |
+| Naming & tagging | (community) | Descriptive title, complete tags, kebab-case files |
 
-### Contoh Hasil
+### Example Results
 
-**Test compliant — siap commit:**
+**Compliant test — ready to commit:**
 ```typescript
 import { test, expect } from '@playwright/test';
 
@@ -640,7 +640,7 @@ test.describe('Login Functionality', () => {
     await page.goto('/login');
   });
 
-  test('@positive @high @login TC-LOGIN-001 Login berhasil dengan kredensial valid', async ({ page }) => {
+  test('@positive @high @login TC-LOGIN-001 Login successful with valid credentials', async ({ page }) => {
     await test.step('Input credentials', async () => {
       await page.getByLabel('Username').fill(process.env.USERNAME_TEST || '');
       await page.getByLabel('Password').fill(process.env.PASSWORD_TEST || '');
@@ -658,7 +658,7 @@ test.describe('Login Functionality', () => {
 });
 ```
 
-**Laporan hasil verifikasi:**
+**Verification result report:**
 ```text
 Outcome: verified locally
 Source: repo qa-agent-skills, branch docs/skill-detail, commit abc123
@@ -669,33 +669,33 @@ Evidence: test-results/ (sanitized)
 Remaining: none
 ```
 
-### Batasan
+### Limitations
 
-| Batasan | Keterangan |
-|---------|-----------|
-| Panduan agent, bukan worker | Tidak menyediakan guard repair otomatis, browser hosted, atau reporting Platform |
-| Tidak menyediakan kredensial | User harus menyediakan data test sendiri |
-| Tidak menjamin test pass | Pass bergantung pada kualitas aplikasi dan test data |
-| Tidak mengotorisasi merge/deploy | Skill ini hanya untuk membuat dan memverifikasi test |
-| Tidak spesifik Peruri | Untuk Speed lane INADigital, gunakan `qa-web-automation-peruri` |
+| Limitation | Description |
+|------------|-------------|
+| Agent guide, not worker | Doesn't provide automatic repair guards, hosted browsers, or Platform reporting |
+| Doesn't provide credentials | Users must provide their own test data |
+| Doesn't guarantee test passes | Passes depend on application quality and test data |
+| Doesn't authorize merge/deploy | This skill is only for creating and verifying tests |
+| Not Peruri-specific | For INADigital Speed lane, use `qa-web-automation-peruri` |
 
-### Pemetaan ke Template & Referensi
+### Mapping to Templates & References
 
-| Komponen Skill | Template/Referensi | Lokasi |
-|---------------|-------------------|--------|
-| Demo app | `examples/qa-web-automation/demo-app/` | Repo ini |
-| Demo test | `examples/qa-web-automation/demo-test.spec.ts` | Repo ini |
-| Contoh login test | `examples/qa-web-automation/login-example.spec.ts` | Repo ini |
-| Playwright config template | `playwright.config.ts` (template di SKILL.md) | SKILL.md § Quick Start |
+| Skill Component | Template/Reference | Location |
+|-----------------|-------------------|----------|
+| Demo app | `examples/qa-web-automation/demo-app/` | This repo |
+| Demo test | `examples/qa-web-automation/demo-test.spec.ts` | This repo |
+| Login test example | `examples/qa-web-automation/login-example.spec.ts` | This repo |
+| Playwright config template | `playwright.config.ts` (template in SKILL.md) | SKILL.md § Quick Start |
 | Rules | CODE-QUAL-001..003, AUTO-CONT-001..002, SCENARIO-GEN-001 | `rules/` |
 | lackeyjb/playwright-skill | MIT, v5.0.0 | GitHub |
 | Playwright docs | Official | playwright.dev |
 
 ## References
 
-Skill ini diadaptasi dari referensi berikut (semua MIT):
-- [lackeyjb/playwright-skill](https://github.com/lackeyjb/playwright-skill) (3.337★, v5.0.0) — Playwright automation umum
+This skill is adapted from the following references (all MIT):
+- [lackeyjb/playwright-skill](https://github.com/lackeyjb/playwright-skill) (3,337★, v5.0.0) — General Playwright automation
 - [testdino-hq/playwright-skill](https://github.com/testdino-hq/playwright-skill) (429★) — Playwright best practices
 - [currents-dev/playwright-best-practices-skill](https://github.com/currents-dev/playwright-best-practices-skill) (448★) — Playwright best practices
-- [LambdaTest/agent-skills](https://github.com/LambdaTest/agent-skills) (399★, 46 skill) — Test automation skill registry
+- [LambdaTest/agent-skills](https://github.com/LambdaTest/agent-skills) (399★, 46 skills) — Test automation skill registry
 - [a-saven/agent-skills](https://github.com/a-saven/agent-skills) — Playwright MCP QA
