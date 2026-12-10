@@ -284,7 +284,7 @@ def check_execution_tag(content: str, filepath: str) -> List[Finding]:
         test_title = content[start:title_end]
         
         # Check if test title contains execution tags
-        has_execution_tag = any(tag in test_title for tag in ['@e2e', '@regression', '@smoke', '@sanity', '@api', '@web', '@mobile'])
+        has_execution_tag = any(tag in test_title for tag in ['@e2e', '@regression', '@smoke', '@sanity', '@api', '@web', '@mobile', '@speed'])
         
         if not has_execution_tag:
             line_num = content[:match.start()].count('\n') + 1
