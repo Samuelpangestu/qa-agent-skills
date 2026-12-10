@@ -1,291 +1,291 @@
 ---
 name: product-knowledge
-description: Panduan untuk menyusun, memelihara, dan menempatkan dokumentasi product knowledge produk-produk QA/Peruri di Confluence. Gunakan saat mengumpulkan informasi produk, membuat dokumen baru, memperbarui dokumen yang ada, atau mencari product knowledge yang sudah ada.
+description: Guide for creating, maintaining, and organizing product knowledge documentation for QA/Peruri products in Confluence. Use when gathering product information, creating new documents, updating existing documents, or searching for existing product knowledge.
 version: 1.1.0
 author: QA Platform Team
-last_updated: 2026-12-07
-status: Belum divalidasi Samuel
-priority: Belum ditentukan
+last_updated: 2026-12-24
+status: Not validated by Samuel
+priority: Not determined
 validated_by: Samuel
 ---
 
 # Product Knowledge Documentation
 
-Skill ini memandu agent untuk mengumpulkan, menyusun, memperbarui, dan menempatkan product knowledge agar mudah ditemukan, memiliki sumber yang jelas, serta sesuai struktur Confluence Quality Assurance.
+This skill guides agents to gather, organize, update, and place product knowledge so it's easily discoverable, has clear sources, and follows the Confluence Quality Assurance structure.
 
-## Kapan Dipakai / Kapan Gunakan Skill Ini
+## When to Use / When to Use This Skill
 
-- Mengumpulkan informasi tentang produk/proyek QA
-- Membuat dokumen product knowledge baru
-- Memperbarui dokumen product knowledge yang sudah ada
-- Mencari product knowledge yang sudah ada sebelum membuat dokumen baru
-- Memastikan dokumentasi mengikuti struktur dan standar Confluence QA
+- Gathering information about QA products/projects
+- Creating new product knowledge documents
+- Updating existing product knowledge documents
+- Searching for existing product knowledge before creating new documents
+- Ensuring documentation follows QA Confluence structure and standards
 
-## Kapan TIDAK Dipakai
+## When NOT to Use
 
-- Saat perlu generate test code — gunakan `qa-web-automation` atau `qa-web-automation-peruri`
-- Saat perlu generate skenario QATM — gunakan `qatm-content-generator`
-- Saat perlu membuat Test Plan atau laporan test — gunakan `test-plan-doc` atau `test-reporting`
-- Saat perlu review code compliance — gunakan `ai-review-compliance`
+- When you need to generate test code — use `qa-web-automation` or `qa-web-automation-peruri`
+- When you need to generate QATM scenarios — use `qatm-content-generator`
+- When you need to create Test Plans or test reports — use `test-plan-doc` or `test-reporting`
+- When you need to review code compliance — use `ai-review-compliance`
 
-## Prinsip Utama
+## Core Principles
 
-1. **Satu topik, satu halaman utama** — mudah ditemukan, tidak ada duplikasi
-2. **Sumber jelas** — tautkan Jira, PRD, commit, dan evidence
-3. **Fakta vs rencana** — bedakan dengan tegas, jangan mengarang
-4. **Keamanan** — jangan cantumkan credential, token, OTP, data pelanggan
-5. **Verifikasi struktur** — panduan dan folder dapat berubah, selalu periksa terbaru
-6. **Visual wajib** — setiap dokumen HARUS punya diagram/visual/matriks. Teks saja tidak cukup. Pembaca harus bisa memahami arsitektur, alur, dan hubungan antar komponen dari visual tanpa membaca semua teks. Dokumen tanpa diagram/visual dianggap BELUM SELESAI.
+1. **One topic, one main page** — easy to find, no duplication
+2. **Clear sources** — link to Jira, PRD, commits, and evidence
+3. **Facts vs plans** — distinguish clearly, don't fabricate
+4. **Security** — don't include credentials, tokens, OTP, customer data
+5. **Verify structure** — guides and folders can change, always check latest
+6. **Visuals required** — every document MUST have diagrams/visuals/matrices. Text alone is not enough. Readers must be able to understand architecture, flows, and component relationships from visuals without reading all text. Documents without diagrams/visuals are considered INCOMPLETE.
 
-## Langkah Kerja
+## Workflow
 
-1. **Cari Dokumen Existing** — Cek Confluence untuk duplikasi atau halaman terkait
-2. **Pilih Folder** — Tentukan lokasi berdasarkan jenis konten (Standards, Products, Test Results, dll)
-3. **Kumpulkan Informasi** — PRD, Jira, commit history, diagram arsitektur
-4. **Buat Diagram/Visual** — Wajib ada minimal 1 diagram (archify, mermaid, atau gambar)
-5. **Tulis Dokumen** — Ikuti template yang sesuai (Product Overview, Feature, Integration)
-6. **Verifikasi Struktur** — Pastikan 7 field minimum terpenuhi
-7. **Tambahkan Referensi** — Link ke Jira, PRD, commit, dan evidence
-8. **Laporkan** — Beritahu tim bahwa dokumentasi sudah siap
+1. **Search Existing Documents** — Check Confluence for duplicates or related pages
+2. **Choose Folder** — Determine location based on content type (Standards, Products, Test Results, etc.)
+3. **Gather Information** — PRD, Jira, commit history, architecture diagrams
+4. **Create Diagrams/Visuals** — Must have at least 1 diagram (archify, mermaid, or images)
+5. **Write Document** — Follow appropriate template (Product Overview, Feature, Integration)
+6. **Verify Structure** — Ensure 7 minimum fields are met
+7. **Add References** — Links to Jira, PRD, commits, and evidence
+8. **Report** — Notify team that documentation is ready
 
-## Alur Wajib Sebelum Membuat Halaman
+## Mandatory Flow Before Creating Pages
 
-### 1. Cari Dokumen yang Sudah Ada
+### 1. Search for Existing Documents
 
-**Sebelum membuat dokumen baru, WAJIB mencari:**
+**Before creating new documents, MUST search:**
 
 ```
-Langkah pencarian:
-1. Cari judul, sinonim, nama produk, fitur, dan nomor Jira di space Confluence
-2. Periksa isi dan parent halaman kandidat, termasuk arsip bila relevan
-3. Jika halaman yang sama sudah ada:
-   - Perbarui halaman itu, atau
-   - Tambahkan bagian dan tautan, atau
-   - Buat halaman anak bila topik memerlukan dokumen mandiri
-4. Hindari duplikasi lintas folder
+Search steps:
+1. Search for titles, synonyms, product names, features, and Jira numbers in Confluence space
+2. Check content and parent pages of candidates, including archives if relevant
+3. If same page already exists:
+   - Update that page, or
+   - Add sections and links, or
+   - Create child page if topic requires standalone document
+4. Avoid cross-folder duplication
 ```
 
-**Contoh pencarian:**
-- Nama produk: "QA Platform", "Speed Agent", "Automation Portal"
-- Fitur: "AI Review", "Test Generator", "Execution Dashboard"
-- Nomor Jira: "TEST-3452", "TEST-7409"
-- Sinonim: "dokumentasi produk", "panduan agent", "product knowledge"
+**Search examples:**
+- Product names: "QA Platform", "Speed Agent", "Automation Portal"
+- Features: "AI Review", "Test Generator", "Execution Dashboard"
+- Jira numbers: "TEST-3452", "TEST-7409"
+- Synonyms: "product documentation", "agent guide", "product knowledge"
 
-### 2. Pilih Folder Berdasarkan Jenis Konten
+### 2. Choose Folder Based on Content Type
 
-**Peta penempatan (VERIFIKASI TERBARU sebelum memilih):**
+**Placement map (VERIFY LATEST before choosing):**
 
-| Folder | Jenis Konten | Contoh |
-|--------|--------------|--------|
-| **Standards & Templates** | Standar lintas produk, guideline, template, referensi reusable | Guidelines, Template, Skills |
-| **Products & Projects** | Informasi produk/proyek, dokumentasi aplikasi, timeline | App Information, cabang produk |
-| **Test Results & Reviews** | Hasil pelaksanaan, laporan, analisis, review pengujian | Test Result, Test Result Review |
-| **Releases, Incidents & Support** | Deployment, release, RCA insiden, troubleshooting | Deployment, RCA |
-| **Team Knowledge & Improvement** | Lesson learned, retrospective, sharing session, meeting notes, research | Lesson Learned, Meeting Notes |
+| Folder | Content Type | Examples |
+|--------|--------------|----------|
+| **Standards & Templates** | Cross-product standards, guidelines, templates, reusable references | Guidelines, Templates, Skills |
+| **Products & Projects** | Product/project information, application documentation, timelines | App Information, product branches |
+| **Test Results & Reviews** | Execution results, reports, analysis, test reviews | Test Result, Test Result Review |
+| **Releases, Incidents & Support** | Deployments, releases, incident RCA, troubleshooting | Deployment, RCA |
+| **Team Knowledge & Improvement** | Lessons learned, retrospectives, sharing sessions, meeting notes, research | Lesson Learned, Meeting Notes |
 
-**Aturan klasifikasi:**
-- Dokumen spesifik produk → cabang produk yang tepat
-- SOP dan standar lintas tim → Standards & Templates terlebih dahulu
-- Lesson learned → Team Knowledge & Improvement
-- Hasil tes dan report → Test Results & Reviews
-- Rilis dan insiden → Releases, Incidents & Support
-- Dokumen QA Platform → telusuri Products & Projects, tautkan epic TEST-3452
+**Classification rules:**
+- Product-specific documents → appropriate product branch
+- Cross-team SOPs and standards → Standards & Templates first
+- Lessons learned → Team Knowledge & Improvement
+- Test results and reports → Test Results & Reviews
+- Releases and incidents → Releases, Incidents & Support
+- QA Platform documents → trace Products & Projects, link epic TEST-3452
 
-### 3. Periksa Parent dan Subfolder
+### 3. Check Parent and Subfolders
 
-**Sebelum memilih parent:**
-- Periksa subfolder yang paling spesifik
-- Jangan menaruh dokumen biasa di root space
-- Baca isi dan batas akses parent
-- Ikuti instruksi space dan aturan organisasi
-- Jangan memperluas akses atau memindahkan konten massal tanpa instruksi
+**Before choosing parent:**
+- Check most specific subfolder
+- Don't put regular documents in space root
+- Read parent content and access boundaries
+- Follow space instructions and organization rules
+- Don't expand access or mass-move content without instructions
 
-### 4. Jika Ambigu, Minta Arahan
+### 4. If Ambiguous, Request Guidance
 
-Jika pilihan masih ambigu:
-- Periksa index/halaman terkait dan owner
-- Jika tidak dapat dipastikan, **minta arahan pemilik**
-- **Jangan menebak atau membuat folder paralel**
+If choice is still ambiguous:
+- Check index/related pages and owner
+- If cannot determine, **request guidance from owner**
+- **Don't guess or create parallel folders**
 
-## Informasi yang Harus Dikumpulkan
+## Information to Collect
 
-Saat menyusun product knowledge, kumpulkan informasi berikut:
+When creating product knowledge, collect the following information:
 
-### Identitas dan Tujuan
-- [ ] Nama produk/proyek
-- [ ] Tujuan produk (mengapa produk ini ada)
-- [ ] Audiens target (siapa yang menggunakan)
-- [ ] Owner/PIC (jika diketahui)
+### Identity and Purpose
+- [ ] Product/project name
+- [ ] Product purpose (why this product exists)
+- [ ] Target audience (who uses it)
+- [ ] Owner/PIC (if known)
 
-### Konteks Bisnis
-- [ ] Masalah yang diselesaikan
+### Business Context
+- [ ] Problem being solved
 - [ ] Value proposition
-- [ ] Stakeholder terkait
-- [ ] Prioritas dan timeline
+- [ ] Related stakeholders
+- [ ] Priority and timeline
 
-### Fitur dan Kapabilitas
-- [ ] Daftar fitur utama
-- [ ] Fungsionalitas inti
-- [ ] Integrasi dengan sistem lain
-- [ ] Limitasi dan constraint
+### Features and Capabilities
+- [ ] List of main features
+- [ ] Core functionality
+- [ ] Integrations with other systems
+- [ ] Limitations and constraints
 
-### Arsitektur dan Teknis
-- [ ] Stack teknologi
-- [ ] Environment (staging, production)
-- [ ] Dependency eksternal
-- [ ] Konfigurasi penting
+### Architecture and Technical
+- [ ] Technology stack
+- [ ] Environments (staging, production)
+- [ ] External dependencies
+- [ ] Important configurations
 
-### Alur Utama
-- [ ] User journey / workflow utama
-- [ ] Aktor/role yang terlibat
+### Main Flows
+- [ ] Main user journey / workflow
+- [ ] Actors/roles involved
 - [ ] Decision points
 - [ ] Error handling
 
-### Data dan State
-- [ ] Model data utama
+### Data and State
+- [ ] Main data models
 - [ ] State transitions
-- [ ] Data flow
-- [ ] Storage dan persistence
+- [ ] Data flows
+- [ ] Storage and persistence
 
-### Risiko dan Mitigasi
-- [ ] Risiko teknis
-- [ ] Risiko bisnis
-- [ ] Mitigasi yang sudah ada
+### Risks and Mitigations
+- [ ] Technical risks
+- [ ] Business risks
+- [ ] Existing mitigations
 - [ ] Known issues
 
-### Cakupan QA
-- [ ] Test coverage saat ini
+### QA Scope
+- [ ] Current test coverage
 - [ ] Test strategy
-- [ ] Environment testing
+- [ ] Testing environment
 - [ ] Test data requirements
 
-### Sumber dan Evidence
-- [ ] Tautan Jira (epic, story, task)
-- [ ] Tautan PRD/dokumen requirements
-- [ ] Tautan repository/code
-- [ ] Tautan deployment
-- [ ] Tautan test results
-- [ ] Tanggal dan versi informasi
-- [ ] Status informasi (Draft, In Review, Approved, Archived)
+### Sources and Evidence
+- [ ] Jira links (epic, story, task)
+- [ ] PRD/requirements document links
+- [ ] Repository/code links
+- [ ] Deployment links
+- [ ] Test result links
+- [ ] Date and version of information
+- [ ] Information status (Draft, In Review, Approved, Archived)
 
-## Diagram & Visual Wajib
+## Required Diagrams & Visuals
 
-Setiap dokumen product knowledge **WAJIB** menyertakan diagram/visual/matriks yang relevan. Teks saja tidak cukup — pembaca harus bisa memahami arsitektur, alur, dan hubungan antar komponen dari visual.
+Every product knowledge document **MUST** include relevant diagrams/visuals/matrices. Text alone is not enough — readers must be able to understand architecture, flows, and component relationships from visuals.
 
-### Pemetaan Diagram per Jenis Dokumen
+### Diagram Mapping per Document Type
 
-| Jenis Dokumen | Diagram WAJIB (minimal) | Matriks WAJIB (tabel Confluence) |
+| Document Type | REQUIRED Diagrams (minimum) | REQUIRED Matrices (Confluence tables) |
 |---|---|---|
-| Product Overview | 1. Architecture diagram (komponen + integrasi + boundary) 2. User journey / flowchart alur utama | Capability matrix (fitur × status/pemilik) |
-| Feature Documentation | 1. Workflow flowchart ATAU sequence diagram alur fitur | Input/Output matrix + Error matrix |
-| Integration Documentation | 1. Dataflow diagram (sistem A → B, format, protokol) 2. Sequence diagram 1 alur representatif | Endpoint matrix (method, URL, auth, rate limit) |
-| Test Report / Review | 1. Test coverage visual (tabel + chart sederhana bila ada data) | Hasil test matrix (kasus × status) |
-| RCA / Incident | 1. Timeline kejadian 2. Cause-effect / fishbone sederhana | Dampak matrix |
+| Product Overview | 1. Architecture diagram (components + integrations + boundaries) 2. User journey / main flow flowchart | Capability matrix (features × status/owner) |
+| Feature Documentation | 1. Workflow flowchart OR sequence diagram of feature flow | Input/Output matrix + Error matrix |
+| Integration Documentation | 1. Dataflow diagram (system A → B, format, protocol) 2. Sequence diagram of 1 representative flow | Endpoint matrix (method, URL, auth, rate limit) |
+| Test Report / Review | 1. Test coverage visual (table + simple chart if data available) | Test results matrix (cases × status) |
+| RCA / Incident | 1. Event timeline 2. Simple cause-effect / fishbone | Impact matrix |
 
-### Aturan Diagram
+### Diagram Rules
 
-- Setiap diagram **HARUS** punya judul + sumber data (dari mana faktanya: repo, Jira, observasi) + tanggal
-- **JANGAN** gambar diagram dari tebakan. Bila fakta arsitektur/alur belum terverifikasi, tulis "belum terverifikasi — diagram menyusul" dan JANGAN mengarang node/relasi
-- Bila satu halaman butuh >3 diagram, pisahkan diagram detail ke halaman anak dan tautkan
+- Every diagram **MUST** have title + data source (where facts come from: repo, Jira, observation) + date
+- **DO NOT** draw diagrams from guesses. If architecture/flow facts are not verified, write "not verified — diagram to follow" and DO NOT fabricate nodes/relationships
+- If one page needs >3 diagrams, separate detailed diagrams to child pages and link them
 
-### Alat Pembuat Diagram
+### Diagram Creation Tools
 
-**Utama — Archify** (repo trending tt-a1i/archify, Apache-2.0). Menghasilkan diagram tervalidasi (architecture, workflow, sequence, dataflow, lifecycle, ERD, class, tree, timeline, waterfall) sebagai HTML standalone + export gambar (PNG/SVG/WebM).
-- Skill Archify tersedia di `~/.agents/skills/archify/SKILL.md`
-- Jalankan `node bin/archify.mjs finalize <type> <candidate.json> <output.html> --quality showcase --json`
-- **WAJIB** lolos validasi Archify (finalize) sebelum diagram dipakai
-- Export ke PNG/SVG, lalu lampirkan (attach) ke halaman Confluence sebagai gambar — Confluence TIDAK bisa menampilkan HTML standalone Archify secara langsung
+**Primary — Archify** (trending repo tt-a1i/archify, Apache-2.0). Produces validated diagrams (architecture, workflow, sequence, dataflow, lifecycle, ERD, class, tree, timeline, waterfall) as standalone HTML + image export (PNG/SVG/WebM).
+- Archify skill available at `~/.agents/skills/archify/SKILL.md`
+- Run `node bin/archify.mjs finalize <type> <candidate.json> <output.html> --quality showcase --json`
+- **MUST** pass Archify validation (finalize) before using diagram
+- Export to PNG/SVG, then attach to Confluence page as image — Confluence CANNOT display Archify standalone HTML directly
 
-**Fallback — Mermaid.** Untuk diagram sederhana yang harus tetap bisa diedit di Confluence, tulis Mermaid (flowchart, sequenceDiagram, erDiagram, stateDiagram, classDiagram) dalam blok kode Mermaid di halaman (makro Mermaid Confluence merendernya). Pakai Mermaid bila diagramnya sederhana dan tim perlu mengeditnya langsung di Confluence.
+**Fallback — Mermaid.** For simple diagrams that must remain editable in Confluence, write Mermaid (flowchart, sequenceDiagram, erDiagram, stateDiagram, classDiagram) in Mermaid code blocks on the page (Confluence Mermaid macro renders it). Use Mermaid when diagram is simple and team needs to edit it directly in Confluence.
 
-**Matriks:** pakai tabel Confluence biasa (bukan gambar), supaya bisa dicari dan diedit.
+**Matrices:** use regular Confluence tables (not images), so they're searchable and editable.
 
-## Template Dokumen Product Knowledge
+## Product Knowledge Document Templates
 
 ### Template 1: Product Overview
 
 ```markdown
-# [Nama Produk] — Overview
+# [Product Name] — Overview
 
 **Status:** Draft | In Review | Approved | Archived  
-**Owner:** [Nama PIC/Team]  
+**Owner:** [PIC/Team Name]  
 **Last Updated:** YYYY-MM-DD  
-**Version:** [versi jika ada]
+**Version:** [version if any]
 
-## Tujuan
+## Purpose
 
-[Deskripsi singkat mengapa produk ini ada dan masalah apa yang diselesaikan]
+[Brief description of why this product exists and what problem it solves]
 
-## Audiens
+## Audience
 
-[Siapa yang menggunakan produk ini]
+[Who uses this product]
 
-## Fitur Utama
+## Main Features
 
-- Fitur 1
-- Fitur 2
-- Fitur 3
+- Feature 1
+- Feature 2
+- Feature 3
 
-## Arsitektur
+## Architecture
 
-[Stack teknologi, integrasi, dependency]
+[Technology stack, integrations, dependencies]
 
-## Alur Utama
+## Main Flow
 
-[User journey atau workflow utama]
+[Main user journey or workflow]
 
-## Environment
+## Environments
 
-- **Staging:** [URL atau akses]
-- **Production:** [URL atau akses]
-- **Repository:** [link repo]
+- **Staging:** [URL or access]
+- **Production:** [URL or access]
+- **Repository:** [repo link]
 
-## Cakupan QA
+## QA Scope
 
-- **Test Coverage:** [persentase atau deskripsi]
-- **Test Strategy:** [jenis test yang dilakukan]
-- **Test Environment:** [environment yang digunakan]
+- **Test Coverage:** [percentage or description]
+- **Test Strategy:** [types of tests performed]
+- **Test Environment:** [environment used]
 
-## Risiko dan Known Issues
+## Risks and Known Issues
 
-- Risiko 1
+- Risk 1
 - Known issue 1
 
-## Sumber Terkait
+## Related Sources
 
-- **Epic Jira:** [TEST-XXXX]
-- **PRD:** [link dokumen]
-- **Repository:** [link repo]
-- **Deployment:** [link deployment]
+- **Jira Epic:** [TEST-XXXX]
+- **PRD:** [document link]
+- **Repository:** [repo link]
+- **Deployment:** [deployment link]
 
-## Catatan
+## Notes
 
-[Informasi tambahan, disclaimer, atau catatan penting]
+[Additional information, disclaimers, or important notes]
 ```
 
 ### Template 2: Feature Documentation
 
 ```markdown
-# [Nama Fitur] — [Nama Produk]
+# [Feature Name] — [Product Name]
 
 **Status:** Draft | In Review | Approved  
-**Owner:** [Nama PIC/Team]  
+**Owner:** [PIC/Team Name]  
 **Last Updated:** YYYY-MM-DD  
 **Jira:** [TEST-XXXX]
 
-## Deskripsi
+## Description
 
-[Apa fungsi fitur ini dan mengapa diperlukan]
+[What this feature does and why it's needed]
 
 ## User Stories
 
-- Sebagai [role], saya ingin [aksi], sehingga [tujuan]
+- As a [role], I want [action], so that [goal]
 
-## Alur Kerja
+## Workflow
 
-1. Langkah 1
-2. Langkah 2
-3. Langkah 3
+1. Step 1
+2. Step 2
+3. Step 3
 
 ## Input/Output
 
@@ -294,15 +294,15 @@ Setiap dokumen product knowledge **WAJIB** menyertakan diagram/visual/matriks ya
 - [Parameter 2]
 
 **Output:**
-- [Hasil 1]
-- [Hasil 2]
+- [Result 1]
+- [Result 2]
 
-## Validasi dan Error Handling
+## Validation and Error Handling
 
-- **Validasi:** [aturan validasi]
-- **Error:** [jenis error dan pesan]
+- **Validation:** [validation rules]
+- **Errors:** [error types and messages]
 
-## Dependency
+## Dependencies
 
 - [Dependency 1]
 - [Dependency 2]
@@ -315,44 +315,44 @@ Setiap dokumen product knowledge **WAJIB** menyertakan diagram/visual/matriks ya
 
 ## Screenshots/Demo
 
-[Screenshot atau link demo jika ada]
+[Screenshots or demo link if available]
 
-## Catatan
+## Notes
 
-[Informasi tambahan atau limitasi]
+[Additional information or limitations]
 ```
 
 ### Template 3: Integration Documentation
 
 ```markdown
-# Integrasi [Nama Sistem] — [Nama Produk]
+# [System Name] Integration — [Product Name]
 
 **Status:** Draft | Approved  
-**Owner:** [Nama PIC/Team]  
+**Owner:** [PIC/Team Name]  
 **Last Updated:** YYYY-MM-DD
 
 ## Overview
 
-[Deskripsi integrasi dan tujuannya]
+[Integration description and purpose]
 
-## Sistem Terkait
+## Related Systems
 
-- **Sistem A:** [deskripsi]
-- **Sistem B:** [deskripsi]
+- **System A:** [description]
+- **System B:** [description]
 
-## Protokol dan Format
+## Protocol and Format
 
-- **Protokol:** REST API | GraphQL | gRPC | dll
-- **Format Data:** JSON | XML | dll
-- **Authentication:** [metode auth]
+- **Protocol:** REST API | GraphQL | gRPC | etc
+- **Data Format:** JSON | XML | etc
+- **Authentication:** [auth method]
 
-## Endpoint
+## Endpoints
 
 ### Endpoint 1
 
 **Method:** POST  
 **URL:** `/api/v1/endpoint`  
-**Deskripsi:** [fungsi endpoint]
+**Description:** [endpoint function]
 
 **Request:**
 ```json
@@ -374,224 +374,224 @@ Setiap dokumen product knowledge **WAJIB** menyertakan diagram/visual/matriks ya
 
 | Code | Message | Description |
 |------|---------|-------------|
-| 400 | Bad Request | [deskripsi] |
-| 401 | Unauthorized | [deskripsi] |
-| 500 | Internal Error | [deskripsi] |
+| 400 | Bad Request | [description] |
+| 401 | Unauthorized | [description] |
+| 500 | Internal Error | [description] |
 
 ## Rate Limiting
 
-- [Limit per menit/jam]
+- [Limit per minute/hour]
 - [Quota per user]
 
 ## Testing
 
 - **Test Environment:** [environment]
-- **Test Data:** [cara mendapatkan test data]
-- **Test Cases:** [link test cases]
+- **Test Data:** [how to get test data]
+- **Test Cases:** [test cases link]
 
 ## Troubleshooting
 
-[Common issues dan solusinya]
+[Common issues and solutions]
 
-## Catatan
+## Notes
 
-[Informasi tambahan atau limitasi]
+[Additional information or limitations]
 ```
 
-## Aturan Penulisan
+## Writing Rules
 
-### Penamaan Halaman
+### Page Naming
 
-**Pola yang benar:**
-- ✅ `[QA Platform] Panduan AI Speed Agent`
-- ✅ `[Nama Produk] Laporan Performance Test — 2026-12-07`
+**Correct patterns:**
+- ✅ `[QA Platform] AI Speed Agent Guide`
+- ✅ `[Product Name] Performance Test Report — 2026-12-07`
 - ✅ `[Automation Portal] API Integration Guide`
 
-**Hindari:**
-- ❌ Judul generik seperti "Dokumentasi" atau "Info"
-- ❌ Nomor acak seperti "Doc 123"
-- ❌ Salinan bertanda "final" berulang
+**Avoid:**
+- ❌ Generic titles like "Documentation" or "Info"
+- ❌ Random numbers like "Doc 123"
+- ❌ Repeated copies marked "final"
 
-### Isi Minimum Setiap Dokumen
+### Minimum Content for Every Document
 
-Setiap dokumen **WAJIB** mencantumkan:
+Every document **MUST** include:
 
-1. **Tujuan** — mengapa dokumen ini ada
-2. **Cakupan** — apa yang dibahas dan tidak dibahas
-3. **Audiens** — siapa yang seharusnya membaca
-4. **Owner/PIC** — jika diketahui
+1. **Purpose** — why this document exists
+2. **Scope** — what is and is not covered
+3. **Audience** — who should read it
+4. **Owner/PIC** — if known
 5. **Status** — Draft, In Review, Approved, Archived
-6. **Tanggal pembaruan** — kapan terakhir diupdate
-7. **Tautan sumber/Jira** — referensi dan evidence
+6. **Update date** — when last updated
+7. **Source/Jira links** — references and evidence
 
-### Evidence dan Verifikasi
+### Evidence and Verification
 
-**Untuk implementasi dan pengujian:**
-- ✅ Sertakan versi/commit
-- ✅ Sertakan environment
-- ✅ Sertakan langkah atau cakupan
-- ✅ Sertakan waktu eksekusi
-- ✅ Sertakan hasil pass/fail/blocked
-- ✅ Sertakan keterbatasan
-- ✅ Tautkan ke artefak/evidence
-- ❌ Jika tidak tersedia, tulis "belum diverifikasi"
+**For implementations and testing:**
+- ✅ Include version/commit
+- ✅ Include environment
+- ✅ Include steps or scope
+- ✅ Include execution time
+- ✅ Include pass/fail/blocked results
+- ✅ Include limitations
+- ✅ Link to artifacts/evidence
+- ❌ If not available, write "not verified"
 
-**Untuk rencana/keputusan:**
-- ✅ Pisahkan rencana dari keputusan yang telah disetujui
-- ✅ Sertakan tindakan dan penanggung jawab
-- ✅ Sertakan tindak lanjut
-- ❌ Jangan mengubah inferensi menjadi keputusan
+**For plans/decisions:**
+- ✅ Separate plans from approved decisions
+- ✅ Include actions and responsible parties
+- ✅ Include follow-ups
+- ❌ Don't turn inferences into decisions
 
-**Untuk meeting/laporan berkala:**
-- ✅ Sertakan tanggal dan konteks
-- ✅ Perbarui indeks induk bila tersedia
-- ✅ Ikuti label dan template yang sudah berlaku
+**For meetings/periodic reports:**
+- ✅ Include date and context
+- ✅ Update parent index if available
+- ✅ Follow existing labels and templates
 
-### Keamanan dan Privasi
+### Security and Privacy
 
-**JANGAN cantumkan:**
-- ❌ Password
-- ❌ Token
+**DO NOT include:**
+- ❌ Passwords
+- ❌ Tokens
 - ❌ OTP
-- ❌ Service account key
-- ❌ Data pelanggan
-- ❌ Informasi sensitif lainnya
+- ❌ Service account keys
+- ❌ Customer data
+- ❌ Other sensitive information
 
-**Gunakan:**
-- ✅ Referensi aman (link ke vault/secret manager)
-- ✅ Ringkasan yang disanitasi
-- ✅ Contoh data dummy
-- ✅ Patuhi klasifikasi dan akses organisasi
+**Use:**
+- ✅ Secure references (links to vault/secret manager)
+- ✅ Sanitized summaries
+- ✅ Dummy data examples
+- ✅ Follow organization classification and access
 
-### Membedakan Fakta dan Inferensi
+### Distinguishing Facts from Inferences
 
-**Fakta (dengan evidence):**
-- ✅ "Commit abc123 di-deploy ke staging pada 2026-12-07 10:00 WIB"
-- ✅ "Test suite X memiliki 95% coverage"
-- ✅ "API endpoint /users mengembalikan 200 OK"
+**Facts (with evidence):**
+- ✅ "Commit abc123 deployed to staging on 2026-12-07 10:00 WIB"
+- ✅ "Test suite X has 95% coverage"
+- ✅ "API endpoint /users returns 200 OK"
 
-**Rencana (belum terjadi):**
-- ✅ "Rencananya fitur X akan dirilis minggu depan"
-- ✅ "Akan ada migrasi database bulan depan"
+**Plans (not yet happened):**
+- ✅ "Feature X is planned for release next week"
+- ✅ "Database migration will happen next month"
 
-**Inferensi (kesimpulan dari data):**
-- ✅ "Berdasarkan log, kemungkinan ada memory leak"
-- ⚠️ Tandai dengan jelas bahwa ini inferensi, bukan fakta
+**Inferences (conclusions from data):**
+- ✅ "Based on logs, there's likely a memory leak"
+- ⚠️ Clearly mark as inference, not fact
 
-**Dilarang:**
-- ❌ Mengarang status, tanggal, PIC, angka KPI
-- ❌ Menyatakan pass/rilis tanpa evidence
-- ❌ Mengubah inferensi menjadi keputusan
+**Prohibited:**
+- ❌ Fabricating status, dates, PIC, KPI numbers
+- ❌ Stating pass/release without evidence
+- ❌ Turning inferences into decisions
 
-## Memperbarui Dokumen yang Ada
+## Updating Existing Documents
 
-### Sebelum Mengubah
+### Before Changing
 
-1. **Baca versi terbaru** — jangan menimpa pekerjaan orang lain
-2. **Pertahankan informasi yang masih relevan** — jangan hapus tanpa alasan
-3. **Jelaskan perubahan** — gunakan version control atau changelog
-4. **Hormati kontributor lain** — jangan hapus lampiran/komentar tanpa diminta
+1. **Read latest version** — don't overwrite others' work
+2. **Preserve relevant information** — don't delete without reason
+3. **Explain changes** — use version control or changelog
+4. **Respect other contributors** — don't delete attachments/comments without being asked
 
-### Saat Mengubah
+### While Changing
 
-1. **Satu sumber utama** — jangan buat salinan yang harus disinkronkan
-2. **Riwayat perubahan** — catat apa yang berubah dan mengapa
-3. **Kontribusi orang lain** — pertahankan dan hormati
-4. **Verifikasi setelah mengubah** — buka kembali halaman dan pastikan isi serta tautan terbaca
+1. **One main source** — don't create copies that need syncing
+2. **Change history** — record what changed and why
+3. **Others' contributions** — preserve and respect
+4. **Verify after changing** — reopen page and ensure content and links are readable
 
-### Setelah Mengubah
+### After Changing
 
-1. **Laporkan:**
-   - URL halaman
-   - Lokasi (parent folder)
-   - Perubahan yang dibuat
-   - Bagian yang belum terverifikasi
-   - Tautan ke evidence jika ada
+1. **Report:**
+   - Page URL
+   - Location (parent folder)
+   - Changes made
+   - Parts not yet verified
+   - Evidence links if available
 
-## Pemeriksaan Sebelum Selesai
+## Pre-Completion Checklist
 
-**Checklist akhir:**
+**Final checklist:**
 
-- [ ] Parent dan tautan sesuai
-- [ ] Judul unik dan deskripsi mudah ditemukan
-- [ ] Cakupan, status, owner, tanggal sudah diisi
-- [ ] Environment serta bukti dan batasan sudah dicantumkan
-- [ ] Halaman sudah dibuka kembali dan isi serta tautan terbaca
-- [ ] Tidak ada credential atau informasi sensitif
-- [ ] Fakta dan inferensi sudah dibedakan dengan jelas
-- [ ] Sumber dan evidence sudah ditautkan
+- [ ] Parent and links are correct
+- [ ] Title is unique and description is easy to find
+- [ ] Scope, status, owner, date are filled
+- [ ] Environments, evidence, and limitations are included
+- [ ] Page has been reopened and content/links are readable
+- [ ] No credentials or sensitive information
+- [ ] Facts and inferences are clearly distinguished
+- [ ] Sources and evidence are linked
 
-## Keterbatasan Skill Ini
+## This Skill's Limitations
 
-**Skill ini TIDAK:**
-- ❌ Mengubah struktur folder Confluence secara otomatis
-- ❌ Memindahkan atau menghapus dokumen lama tanpa otorisasi
-- ❌ Mengakses dokumen yang memerlukan permission khusus
-- ❌ Menjamin panduan selalu terbaru (selalu verifikasi langsung)
+**This skill does NOT:**
+- ❌ Automatically change Confluence folder structure
+- ❌ Move or delete old documents without authorization
+- ❌ Access documents requiring special permissions
+- ❌ Guarantee guides are always up-to-date (always verify directly)
 
-**Skill ini MEMBUTUHKAN:**
-- ✅ Akses ke Confluence Quality Assurance space
-- ✅ Permission untuk membaca dan menulis di folder yang sesuai
-- ✅ Verifikasi manual struktur terbaru sebelum membuat dokumen
-- ✅ Otorisasi dari pemilik untuk perubahan besar
+**This skill REQUIRES:**
+- ✅ Access to Confluence Quality Assurance space
+- ✅ Permission to read and write in appropriate folders
+- ✅ Manual verification of latest structure before creating documents
+- ✅ Authorization from owner for major changes
 
-## Detail Skill
+## Skill Details
 
-### Siapa Pengguna
+### Who Are the Users
 
-| Pengguna | Fungsi skill ini untuk mereka |
-|----------|------------------------------|
-| QA Engineer | Menyusun dan memperbarui dokumentasi produk yang menjadi tanggung jawabnya |
-| QA Lead / PIC | Memastikan semua produk punya dokumentasi lengkap dan terstandarisasi |
-| Onboarding QA baru | Mempelajari produk melalui dokumentasi yang terstruktur |
-| Agent lain | Dipanggil agent lain saat perlu mencari atau membuat product knowledge |
+| User | How this skill helps them |
+|------|---------------------------|
+| QA Engineer | Create and update product documentation they're responsible for |
+| QA Lead / PIC | Ensure all products have complete, standardized documentation |
+| New QA onboarding | Learn products through structured documentation |
+| Other agents | Called by other agents when they need to find or create product knowledge |
 
-### Input — Apa yang Dibutuhkan
+### Input — What's Needed
 
-| Input | Wajib/Opsional | Sumber |
-|-------|---------------|--------|
-| Nama produk/fitur yang akan didokumentasikan | Wajib | User |
-| Akses ke Confluence QA space | Wajib | Environment agent |
-| Informasi produk (tujuan, fitur, arsitektur, dll) | Wajib | Jira, repo, PRD, wawancara |
-| Diagram/visual | Wajib (Prinsip 6) | Archify (`~/.agents/skills/archify/`) atau Mermaid |
-| Jira epic/story terkait | Opsional — sangat disarankan | Jira |
-| Repository URL | Opsional — sangat disarankan | Git provider |
+| Input | Required/Optional | Source |
+|-------|-------------------|--------|
+| Product/feature name to document | Required | User |
+| Access to Confluence QA space | Required | Agent environment |
+| Product information (purpose, features, architecture, etc.) | Required | Jira, repo, PRD, interviews |
+| Diagrams/visuals | Required (Principle 6) | Archify (`~/.agents/skills/archify/`) or Mermaid |
+| Related Jira epic/story | Optional — highly recommended | Jira |
+| Repository URL | Optional — highly recommended | Git provider |
 
-### Workflow — Langkah Detail
+### Workflow — Detailed Steps
 
-1. **Cari existing**: cari judul, sinonim, nama produk, fitur, nomor Jira di Confluence — jangan buat duplikat
-2. **Verifikasi struktur folder**: baca panduan `MULAI DI SINI` dan struktur folder terbaru di Confluence
-3. **Pilih folder**: ikuti peta penempatan (Standards & Templates / Products & Projects / Test Results & Reviews / Releases, Incidents & Support / Team Knowledge & Improvement)
-4. **Kumpulkan informasi**: identitas produk, konteks bisnis, fitur, arsitektur, alur utama, data, risiko, cakupan QA, sumber
-5. **Buat diagram**: Archify untuk diagram kompleks (validasi `finalize`), Mermaid untuk diagram sederhana, tabel Confluence untuk matriks
-6. **Tulis dokumen**: ikuti template (Product Overview / Feature Documentation / Integration Documentation)
-7. **Verifikasi**: checklist akhir — parent, judul, cakupan, status, owner, tanggal, evidence, keamanan, fakta vs inferensi
-8. **Laporkan**: URL halaman, lokasi, perubahan, bagian belum terverifikasi, tautan evidence
+1. **Search existing**: search titles, synonyms, product names, features, Jira numbers in Confluence — don't create duplicates
+2. **Verify folder structure**: read `START HERE` guide and latest folder structure in Confluence
+3. **Choose folder**: follow placement map (Standards & Templates / Products & Projects / Test Results & Reviews / Releases, Incidents & Support / Team Knowledge & Improvement)
+4. **Gather information**: product identity, business context, features, architecture, main flows, data, risks, QA scope, sources
+5. **Create diagrams**: Archify for complex diagrams (validate with `finalize`), Mermaid for simple diagrams, Confluence tables for matrices
+6. **Write document**: follow template (Product Overview / Feature Documentation / Integration Documentation)
+7. **Verify**: final checklist — parent, title, scope, status, owner, date, evidence, security, facts vs inferences
+8. **Report**: page URL, location, changes, unverified parts, evidence links
 
-### Output — Apa yang Dihasilkan
+### Output — What's Produced
 
 | Output | Format |
 |--------|--------|
-| Halaman Confluence baru atau terupdate | Markdown Confluence |
-| Diagram/visual (minimal 1 per dokumen) | PNG/SVG (Archify) atau Mermaid |
-| Matriks (tabel Confluence) | Tabel Confluence biasa |
-| Laporan perubahan | URL + lokasi + perubahan + bagian belum terverifikasi |
+| New or updated Confluence page | Confluence Markdown |
+| Diagrams/visuals (minimum 1 per document) | PNG/SVG (Archify) or Mermaid |
+| Matrices (Confluence tables) | Regular Confluence tables |
+| Change report | URL + location + changes + unverified parts |
 
-### Rule/Standar yang Ditegakkan
+### Rules/Standards Enforced
 
-| Standar | Deskripsi | Sumber |
-|---------|-----------|--------|
-| 6 Prinsip Utama | Satu topik satu halaman, sumber jelas, fakta vs rencana, keamanan, verifikasi struktur, visual wajib | SKILL.md § Prinsip Utama |
-| Aturan Penamaan | `[Nama Produk] Judul Deskriptif` | SKILL.md § Penamaan Halaman |
-| Isi Minimum 7 Field | Tujuan, cakupan, audiens, owner, status, tanggal, tautan sumber | SKILL.md § Isi Minimum |
-| Keamanan | NO credential, token, OTP, service account key, data pelanggan | SKILL.md § Keamanan |
-| Fakta vs Inferensi | Bedakan tegas: fakta (dengan evidence), rencana (belum terjadi), inferensi (kesimpulan) | SKILL.md § Membedakan Fakta |
-| Diagram Wajib | Setiap dokumen HARUS punya diagram — teks saja = BELUM SELESAI | SKILL.md § Diagram & Visual Wajib |
-| Evidence untuk implementasi | Versi/commit, environment, langkah, waktu, hasil, batasan, tautan artefak | SKILL.md § Evidence |
+| Standard | Description | Source |
+|----------|-------------|--------|
+| 6 Core Principles | One topic one page, clear sources, facts vs plans, security, verify structure, visuals required | SKILL.md § Core Principles |
+| Naming Rules | `[Product Name] Descriptive Title` | SKILL.md § Page Naming |
+| Minimum 7 Fields | Purpose, scope, audience, owner, status, date, source links | SKILL.md § Minimum Content |
+| Security | NO credentials, tokens, OTP, service account keys, customer data | SKILL.md § Security |
+| Facts vs Inferences | Distinguish clearly: facts (with evidence), plans (not yet happened), inferences (conclusions) | SKILL.md § Distinguishing Facts |
+| Required Diagrams | Every document MUST have diagrams — text alone = INCOMPLETE | SKILL.md § Required Diagrams & Visuals |
+| Evidence for implementation | Version/commit, environment, steps, time, results, limitations, artifact links | SKILL.md § Evidence |
 
-### Contoh Hasil
+### Example Results
 
-**Dokumen Product Overview yang compliant:**
+**Compliant Product Overview document:**
 ```markdown
 # [QA Platform] Product Overview
 
@@ -599,130 +599,130 @@ Setiap dokumen **WAJIB** mencantumkan:
 **Owner:** QA Platform Team
 **Last Updated:** 2026-12-07
 
-## Tujuan
-Platform automation testing untuk tim QA Peruri — menyediakan AI review, test generator, dan execution dashboard.
+## Purpose
+Testing automation platform for Peruri QA teams — providing AI review, test generator, and execution dashboard.
 
-## Audiens
-QA Engineer, QA Lead, Developer yang menulis test automation
+## Audience
+QA Engineer, QA Lead, Developers writing test automation
 
-## Fitur Utama
+## Main Features
 - AI Code Review (R1-R21)
 - Test Generator (API, Web, Performance)
 - Execution Dashboard & Reporting
 
-## Arsitektur
-[Archify diagram: komponen + integrasi]
+## Architecture
+[Archify diagram: components + integrations]
 
-## Environment
+## Environments
 - Staging: https://qa-platform.staging.peruri.digital
 - Repository: https://github.com/Samuelpangestu/qa-agent-skills
 
-## Cakupan QA
+## QA Scope
 - Test Coverage: 78% (unit + integration)
-- Test Strategy: Unit test per rule, integration test per skill, MR test di consumer
+- Test Strategy: Unit test per rule, integration test per skill, MR test in consumer
 
-## Sumber Terkait
-- Epic Jira: TEST-3452
+## Related Sources
+- Jira Epic: TEST-3452
 - Repository: https://github.com/Samuelpangestu/qa-agent-skills
 ```
 
-### Batasan
+### Limitations
 
-| Batasan | Keterangan |
-|---------|-----------|
-| Tidak mengubah struktur folder | Skill ini hanya memandu penempatan, tidak otomatis membuat/memindahkan folder |
-| Tidak menghapus/memindahkan dokumen | Perlu otorisasi pemilik untuk perubahan besar |
-| Tidak mengakses dokumen terbatas | Dokumen dengan permission khusus tidak bisa diakses |
-| Panduan bisa berubah | Struktur folder dan aturan organisasi dapat berubah — selalu verifikasi langsung |
-| Tidak mengarang | Bila informasi tidak tersedia, tulis eksplisit "belum diverifikasi" atau "[Perlu dikonfirmasi]" |
+| Limitation | Description |
+|------------|-------------|
+| Doesn't change folder structure | This skill only guides placement, doesn't automatically create/move folders |
+| Doesn't delete/move documents | Needs owner authorization for major changes |
+| Doesn't access restricted documents | Documents with special permissions cannot be accessed |
+| Guides can change | Folder structure and organization rules can change — always verify directly |
+| Doesn't fabricate | If information is not available, write explicitly "not verified" or "[Needs confirmation]" |
 
-### Pemetaan ke Template & Referensi
+### Mapping to Templates & References
 
-| Komponen Skill | Template/Referensi | Lokasi |
-|---------------|-------------------|--------|
-| Panduan Dokumentasi QA | `MULAI DI SINI` (1315209328) | Confluence QA space |
-| Epic QA Platform | TEST-3452 | Jira |
-| Diagram Archify | `~/.agents/skills/archify/SKILL.md` | Local agent skills |
-| Template Product Overview | § Template 1 | SKILL.md ini |
-| Template Feature Documentation | § Template 2 | SKILL.md ini |
-| Template Integration Documentation | § Template 3 | SKILL.md ini |
-| Struktur folder | Peta penempatan 5 folder | SKILL.md § Pilih Folder |
+| Skill Component | Template/Reference | Location |
+|-----------------|-------------------|----------|
+| QA Documentation Guide | `START HERE` (1315209328) | Confluence QA space |
+| QA Platform Epic | TEST-3452 | Jira |
+| Archify diagrams | `~/.agents/skills/archify/SKILL.md` | Local agent skills |
+| Product Overview template | § Template 1 | This SKILL.md |
+| Feature Documentation template | § Template 2 | This SKILL.md |
+| Integration Documentation template | § Template 3 | This SKILL.md |
+| Folder structure | 5-folder placement map | SKILL.md § Choose Folder |
 
-## Referensi
+## References
 
-- **Panduan Dokumentasi QA:** https://digitalperuri.atlassian.net/wiki/spaces/TEST/pages/1315209328/MULAI+DI+SINI+Panduan+Dokumentasi+QA
-- **Epic QA Platform:** https://digitalperuri.atlassian.net/browse/TEST-3452
-- **Struktur folder dapat berubah** — selalu verifikasi langsung di Confluence
+- **QA Documentation Guide:** https://digitalperuri.atlassian.net/wiki/spaces/TEST/pages/1315209328/START+HERE+QA+Documentation+Guide
+- **QA Platform Epic:** https://digitalperuri.atlassian.net/browse/TEST-3452
+- **Folder structure can change** — always verify directly in Confluence
 
-## Contoh Penggunaan
+## Usage Examples
 
-### Skenario 1: Membuat Dokumen Produk Baru
+### Scenario 1: Creating New Product Documentation
 
 ```
-User: "Buat dokumentasi untuk produk QA Platform"
+User: "Create documentation for QA Platform product"
 
 Agent:
-1. Cari "QA Platform" di Confluence → tidak menemukan dokumen overview
-2. Periksa Products & Projects → ada folder App Information
-3. Kumpulkan informasi:
-   - Tujuan: Platform automation testing
-   - Fitur: AI review, test generator, execution dashboard
+1. Search "QA Platform" in Confluence → no overview document found
+2. Check Products & Projects → App Information folder exists
+3. Gather information:
+   - Purpose: Testing automation platform
+   - Features: AI review, test generator, execution dashboard
    - Owner: QA Platform Team
    - Jira: TEST-3452
-4. Buat halaman "[QA Platform] Product Overview" di Products & Projects/App Information
-5. Isi template Product Overview dengan informasi yang dikumpulkan
-6. Tambahkan tautan ke Jira, repository, deployment
-7. Laporkan URL dan lokasi ke user
+4. Create page "[QA Platform] Product Overview" in Products & Projects/App Information
+5. Fill Product Overview template with gathered information
+6. Add links to Jira, repository, deployment
+7. Report URL and location to user
 ```
 
-### Skenario 2: Memperbarui Dokumen yang Ada
+### Scenario 2: Updating Existing Documentation
 
 ```
-User: "Update dokumentasi Speed Agent dengan fitur baru"
+User: "Update Speed Agent documentation with new features"
 
 Agent:
-1. Cari "Speed Agent" di Confluence → menemukan halaman existing
-2. Baca versi terbaru → dokumentasi last updated 2026-11-15
-3. Kumpulkan informasi fitur baru dari Jira dan repository
-4. Update halaman existing:
-   - Tambahkan bagian "Fitur Baru"
-   - Update tanggal pembaruan
-   - Tambahkan tautan ke Jira tiket fitur baru
-5. Verifikasi halaman setelah update
-6. Laporkan perubahan ke user
+1. Search "Speed Agent" in Confluence → finds existing page
+2. Read latest version → documentation last updated 2026-11-15
+3. Gather new feature information from Jira and repository
+4. Update existing page:
+   - Add "New Features" section
+   - Update date
+   - Add links to new feature Jira tickets
+5. Verify page after update
+6. Report changes to user
 ```
 
-### Skenario 3: Mencari Product Knowledge
+### Scenario 3: Searching Product Knowledge
 
 ```
-User: "Cari dokumentasi tentang AI Review"
+User: "Find documentation about AI Review"
 
 Agent:
-1. Cari "AI Review" di Confluence → menemukan 3 halaman
-2. Daftar hasil:
-   - "[QA Platform] AI Review Agent Guide" di Products & Projects
-   - "AI Review Test Results — 2026-12-01" di Test Results & Reviews
-   - "AI Review Integration Pattern" di Standards & Templates
-3. Berikan daftar ke user dengan URL dan deskripsi singkat
-4. Tanyakan apakah perlu membuat dokumen baru atau update yang existing
+1. Search "AI Review" in Confluence → finds 3 pages
+2. List results:
+   - "[QA Platform] AI Review Agent Guide" in Products & Projects
+   - "AI Review Test Results — 2026-12-01" in Test Results & Reviews
+   - "AI Review Integration Pattern" in Standards & Templates
+3. Provide list to user with URLs and brief descriptions
+4. Ask if they need to create new document or update existing one
 ```
 
-### Skenario 4: Panduan Tidak Dapat Diakses
+### Scenario 4: Guide Cannot Be Accessed
 
 ```
-User: "Buat dokumentasi produk X"
+User: "Create documentation for product X"
 
 Agent:
-1. Coba akses panduan dokumentasi QA → GAGAL (network error / permission denied)
-2. Jelaskan keterbatasan:
-   "Maaf, saya tidak dapat mengakses panduan dokumentasi QA saat ini.
-    Saya tidak dapat memastikan struktur folder dan aturan terbaru.
+1. Try to access QA documentation guide → FAILED (network error / permission denied)
+2. Explain limitations:
+   "Sorry, I cannot access the QA documentation guide at this time.
+    I cannot confirm the latest folder structure and rules.
     
-    Opsi:
-    1. Coba lagi nanti
-    2. Berikan akses ke panduan
-    3. Saya buat dokumen di lokasi yang saya ketahui, tapi perlu verifikasi manual
+    Options:
+    1. Try again later
+    2. Provide access to the guide
+    3. I create document at location I know, but needs manual verification
     
-    Saya TIDAK akan mengarang lokasi atau aturan."
-3. Tunggu arahan dari user
+    I will NOT fabricate locations or rules."
+3. Wait for user guidance
 ```
