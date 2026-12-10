@@ -5,8 +5,10 @@
 **PIC QA:** Jane Smith
 
 ## Test Plan Status
-Test Plan: complete  
-Scope: Login, Register, Checkout modules  
+Test Plan: complete
+
+## Scope
+Login, Register, Checkout modules  
 Out of Scope: Profile module (not yet stable per PM decision)
 
 ## Entry Criteria
@@ -37,10 +39,14 @@ Out of Scope: Profile module (not yet stable per PM decision)
 - Trend: decreasing (3 found last week, 0 this week)
 
 ## Risks
-| Risk | Likelihood | Impact | Mitigation | Status |
-|------|-----------|--------|------------|--------|
-| Environment instability | Medium | High | Backup environment prepared | Mitigated |
-| Payment gateway timeout | Low | High | Mock service available | Monitored |
+| Risk | Likelihood | Impact | Status |
+|------|-----------|--------|--------|
+| Environment instability | Medium | High | Mitigated |
+| Payment gateway timeout | Low | High | Monitored |
+
+## Mitigation
+- Environment instability: Backup environment prepared
+- Payment gateway timeout: Mock service available
 
 ## Metrics
 - Requirement coverage: 95% (19/20 requirements tested)
