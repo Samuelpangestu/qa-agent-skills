@@ -105,6 +105,14 @@ def check_hardcoded_urls(content: str, filepath: str) -> List[Finding]:
         if line.strip().startswith('//') or line.strip().startswith('#') or 'example.com' in url:
             continue
         
+        # Skip if URL is inside resolveUtils.resolvedValue() or similar env resolver
+        if 'resolveUtils.resolvedValue' in line or 'resolveUtils.resolveUrlParts' in line:
+            continue
+        
+        # Skip if URL is inside template literal with env variable
+        if '${' in line and ('process.env' in line or 'BASE_URL' in line):
+            continue
+        
         line_num = content[:match.start()].count('\n') + 1
         findings.append(Finding(
             rule_id="R10",
@@ -650,6 +658,129 @@ def check_unused_imports_typescript(content: str, filepath: str) -> List[Finding
     return findings
 
 
+def check_type_only_reexport(content: str, filepath: str) -> List[Finding]:
+    """CODE-QUAL-002: Check for type-only re-exports flagged as runtime exports"""
+    findings = []
+    
+    if not (filepath.endswith('.ts') or filepath.endswith('.tsx')):
+        return findings
+    
+    lines = content.split('\n')
+    
+    for i, line in enumerate(lines, 1):
+        stripped = line.strip()
+        
+        # Check for export * from './types' or similar
+        if re.search(r'export\s+\*\s+from\s+[\'"]\./types[\'"]', line):
+            # This is a type-only re-export, should not be flagged as runtime export
+            # No finding needed - this is correct behavior
+            pass
+    
+    return findings
+
+
+def check_assertion_scope(content: str, filepath: str) -> List[Finding]:
+    """CODE-QUAL-003: Check for assertions that span multiple code blocks"""
+    findings = []
+    
+    if not (filepath.endswith('.ts') or filepath.endswith('.tsx')):
+        return findings
+    
+    # Look for test functions
+    test_pattern = re.compile(r'(test|it)\s*\([^,]+,\s*async\s*\([^)]*\)\s*=>\s*\{', re.IGNORECASE)
+    
+    for match in test_pattern.finditer(content):
+        # Find the end of this test function
+        start = match.end()
+        end = content.find('\n});', start)
+        if end == -1:
+            end = start + 2000
+        
+        test_body = content[start:end]
+        
+        # Check if assertion is in a different block than the action
+        if 'await expect(' in test_body or 'expect(' in test_body:
+            # Assertion exists - check if it's in the same logical block
+            lines = test_body.split('\n')
+            action_line = -1
+            assertion_line = -1
+            
+            for idx, line in enumerate(lines):
+                if 'await page.' in line or 'await expect(' in line:
+                    if action_line == -1 and 'await page.' in line:
+                        action_line = idx
+                    if assertion_line == -1 and 'await expect(' in line:
+                        assertion_line = idx
+            
+            # If assertion is far from action, it might be a scope issue
+            if action_line != -1 and assertion_line != -1:
+                if abs(assertion_line - action_line) > 10:
+                    line_num = content[:match.start()].count('\n') + 1
+                    findings.append(Finding(
+                        rule_id="CODE-QUAL-003",
+                        severity=SUGGESTION,
+                        title="Assertion may be in different scope than action",
+                        location=f"{filepath}:{line_num}",
+                        evidence="Assertion is far from the action it validates",
+                        impact="Assertions should be close to the actions they validate for clarity",
+                        suggestion="Move assertion closer to the action it validates"
+                    ))
+    
+    return findings
+
+
+def check_tag_path_consistency(content: str, filepath: str) -> List[Finding]:
+    """AUTO-CONT-001: Check for tag-path consistency"""
+    findings = []
+    
+    if not filepath.endswith('.spec.ts'):
+        return findings
+    
+    # Extract immediate parent folder (the feature folder, e.g. 'digidoc-neo')
+    path_parts = filepath.split('/')
+    # Find the feature folder: the folder just before the .spec.ts file
+    feature_folder = path_parts[-2] if len(path_parts) >= 2 else ''
+    
+    # Normalize folder name for comparison (e.g. 'digidoc-neo' -> 'digidocneo')
+    feature_normalized = feature_folder.lower().replace('-', '').replace('_', '')
+    
+    # Look for test tags in content
+    test_pattern = re.compile(r'(test|it)\s*\([^,]+,\s*async\s*\([^)]*\)\s*=>\s*\{', re.IGNORECASE)
+    
+    for match in test_pattern.finditer(content):
+        start = match.start()
+        title_end = content.find(',', start)
+        if title_end == -1:
+            continue
+        
+        test_title = content[start:title_end]
+        
+        # Extract tags from test title
+        tags = re.findall(r'@([a-zA-Z0-9_-]+)', test_title)
+        
+        for tag in tags:
+            if 'daily' in tag:
+                # Extract project from tag (e.g., @cots-automationPortal-daily-staging)
+                tag_parts = tag.split('-')
+                if len(tag_parts) >= 2:
+                    project = tag_parts[1].lower().replace('-', '').replace('_', '')
+                    
+                    # Check if tag project matches feature folder
+                    if project != feature_normalized and feature_normalized:
+                        line_num = content[:match.start()].count('\n') + 1
+                        findings.append(Finding(
+                            rule_id="AUTO-CONT-001",
+                            severity=SUGGESTION,
+                            title=f"Tag '@{tag}' project '{tag_parts[1]}' may not match folder '{feature_folder}'",
+                            location=f"{filepath}:{line_num}",
+                            evidence=f"Test tag: @{tag}, folder: {feature_folder}",
+                            impact="Tags should match folder structure for proper test organization and filtering",
+                            suggestion=f"Verify tag project matches folder: expected '{feature_folder}' or similar"
+                        ))
+    
+    return findings
+
+
 def check_breaking_export_removal(content: str, filepath: str, is_diff: bool = False) -> List[Finding]:
     """QA-PRD-003: Check for breaking changes in index.ts files"""
     findings = []
@@ -788,6 +919,8 @@ def check_english_content(content: str, filepath: str) -> List[Finding]:
                     suggestion="Translate comment to English. Exceptions: domain-specific terms (QATM, Peruri), user quotes, or templates that must remain in original language"
                 ))
                 break  # Only report once per line
+    
+    return findings
 def check_test_manager_metrics(content: str, filepath: str) -> List[Finding]:
     """Test Manager: Check for required metrics and evidence"""
     findings = []
@@ -901,6 +1034,9 @@ def review_file(filepath: str) -> List[Finding]:
     findings.extend(check_breaking_export_removal(content, filepath, is_diff=False))
     findings.extend(check_deep_import_paths(content, filepath))
     findings.extend(check_english_content(content, filepath))
+    findings.extend(check_type_only_reexport(content, filepath))
+    findings.extend(check_assertion_scope(content, filepath))
+    findings.extend(check_tag_path_consistency(content, filepath))
     
     # Speed lane specific checks
     if 'qa-web-automation-peruri' in filepath or '/speed/' in filepath:
