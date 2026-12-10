@@ -1,346 +1,346 @@
 ---
 name: uat-doc
-description: Generate User Acceptance Test (UAT) documentation dengan struktur dan template yang sudah ditentukan.
+description: Generate User Acceptance Test (UAT) documentation with predefined structure and templates.
 version: 1.0.0
-last_updated: 2026-12-08
-status: Belum divalidasi Samuel
+last_updated: 2026-12-24
+status: Not validated by Samuel
 priority: P2
 validated_by: Samuel
 ---
 
 # UAT Document Generator
 
-Buat dokumen dan laporan User Acceptance Test (UAT) yang lengkap menggunakan template 03_UAT_REPORT.md. UAT lolos hanya bila acceptance criteria terpenuhi — bukan bila "sudah dicoba".
+Create complete User Acceptance Test (UAT) documents and reports using the 03_UAT_REPORT.md template. UAT passes only when acceptance criteria are met — not when "already tested".
 
-## Kapan Dipakai
+## When to Use
 
-- Saat perlu membuat dokumen UAT dari requirement yang sudah ada
-- Saat perlu mengisi template UAT Report dengan data proyek spesifik
-- Saat perlu membuat acceptance criteria per journey/fitur
-- Saat perlu membuat skenario UAT yang bisa dijalankan oleh business user
-- Saat perlu membuat laporan UAT dengan bukti eksekusi dan sign-off
+- When you need to create UAT documents from existing requirements
+- When you need to fill a UAT Report template with specific project data
+- When you need to create acceptance criteria per journey/feature
+- When you need to create UAT scenarios that can be executed by business users
+- When you need to create UAT reports with execution evidence and sign-off
 
-## Kapan TIDAK Dipakai
+## When NOT to Use
 
-- Saat perlu generate skenario QATM — gunakan `qatm-content-generator`
-- Saat perlu membuat Test Plan — gunakan `test-plan-doc`
-- Saat perlu membuat SIT Report — gunakan `test-reporting`
-- Saat perlu monitoring & control — gunakan `test-manager`
-- Saat perlu review test code compliance — gunakan `ai-review-compliance`
+- When you need to generate QATM scenarios — use `qatm-content-generator`
+- When you need to create a Test Plan — use `test-plan-doc`
+- When you need to create a SIT Report — use `test-reporting`
+- When you need monitoring & control — use `test-manager`
+- When you need to review test code compliance — use `ai-review-compliance`
 
-## Input yang Dibutuhkan
+## Required Input
 
-- Requirement dokumen atau user stories yang akan diuji (sumber kebenaran)
-- Acceptance criteria per journey/fitur (bila sudah ada)
-- Daftar skenario UAT yang akan dieksekusi
-- Bukti eksekusi (screenshot, log, dll)
-- Daftar defect UAT + keputusan
-- Stakeholder yang terlibat (QA Lead, PM, business user)
+- Requirement document or user stories to be tested (source of truth)
+- Acceptance criteria per journey/feature (if available)
+- List of UAT scenarios to be executed
+- Execution evidence (screenshots, logs, etc.)
+- List of UAT defects + decisions
+- Involved stakeholders (QA Lead, PM, business users)
 
-## Langkah Kerja
+## Workflow
 
-### 1. Pahami Konteks Bisnis
+### 1. Understand Business Context
 
-**Baca dan pahami:**
-- Requirement dokumen atau user stories (sumber kebenaran)
-- Acceptance criteria per journey/fitur
-- Skenario UAT yang akan dieksekusi
-- Bukti eksekusi yang tersedia
+**Read and understand:**
+- Requirement document or user stories (source of truth)
+- Acceptance criteria per journey/feature
+- UAT scenarios to be executed
+- Available execution evidence
 
-**Urutan membaca:**
-1. Requirement dokumen terlebih dahulu (sumber kebenaran)
-2. Acceptance criteria per journey/fitur
-3. Skenario UAT yang akan dieksekusi
-4. Bukti eksekusi yang tersedia
+**Reading order:**
+1. Requirement document first (source of truth)
+2. Acceptance criteria per journey/feature
+3. UAT scenarios to be executed
+4. Available execution evidence
 
-**Bila konteks tidak cukup:**
-- Tanyakan ke user untuk requirement yang tidak jelas
-- Tanyakan ke user untuk acceptance criteria yang tidak jelas
-- Tandai field sebagai `[Perlu dikonfirmasi]` — jangan dikarang
+**If context is insufficient:**
+- Ask user for unclear requirements
+- Ask user for unclear acceptance criteria
+- Mark fields as `[Needs confirmation]` — do not fabricate
 
-### 2. Baca Template
+### 2. Read Template
 
-Download dan baca template UAT Report:
+Download and read the UAT Report template:
 - URL: https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/03_UAT_REPORT.md
-- Lihat juga: docs/LINKS.md untuk registry link dinamis
+- See also: docs/LINKS.md for dynamic link registry
 
-### 3. Buat Acceptance Criteria
+### 3. Create Acceptance Criteria
 
-Untuk setiap journey/fitur, buat acceptance criteria yang:
-- **Spesifik** — menjelaskan apa yang diharapkan
-- **Terukur** — bisa diverifikasi (pass/fail)
-- **Traceable** — bisa ditelusur ke requirement
+For each journey/feature, create acceptance criteria that are:
+- **Specific** — explains what is expected
+- **Measurable** — can be verified (pass/fail)
+- **Traceable** — can be traced back to requirements
 
-Contoh acceptance criteria yang benar:
-- ✅ "User bisa login dengan username dan password yang valid, dan diarahkan ke dashboard"
-- ✅ "Sistem menampilkan error message 'Username atau password salah' bila login gagal"
-- ✅ "User bisa menambahkan item ke keranjang dan total harga terupdate otomatis"
+Correct acceptance criteria examples:
+- ✅ "User can login with valid username and password, and is redirected to dashboard"
+- ✅ "System displays error message 'Username or password incorrect' when login fails"
+- ✅ "User can add items to cart and total price updates automatically"
 
-Contoh acceptance criteria yang salah:
-- ❌ "User bisa login" (terlalu umum, tidak terukur)
-- ❌ "Sistem bekerja dengan baik" (tidak spesifik, tidak terukur)
+Incorrect acceptance criteria examples:
+- ❌ "User can login" (too general, not measurable)
+- ❌ "System works well" (not specific, not measurable)
 
-### 4. Buat Skenario UAT
+### 4. Create UAT Scenarios
 
-Untuk setiap acceptance criteria, buat skenario UAT yang:
-- **Berbasis requirement** — tiap skenario WAJIB punya `sourceQuote` verbatim dari requirement dokumen
-- **Langkah jelas** — langkah-langkah yang bisa dijalankan oleh business user
-- **Expected result jelas** — hasil yang diharapkan bisa diverifikasi
-- **Test data jelas** — data yang diperlukan untuk menjalankan skenario
+For each acceptance criteria, create UAT scenarios that:
+- **Requirement-based** — each scenario MUST have `sourceQuote` verbatim from requirement document
+- **Clear steps** — steps that can be executed by business users
+- **Clear expected result** — expected result can be verified
+- **Clear test data** — data needed to execute the scenario
 
-**PENTING:** Setiap skenario WAJIB punya `sourceQuote` verbatim dari requirement dokumen. Jangan fabrikasi requirement, UI elements, kredensial, endpoint, limit, account roles, business rules, atau success evidence.
+**IMPORTANT:** Each scenario MUST have `sourceQuote` verbatim from requirement document. Do not fabricate requirements, UI elements, credentials, endpoints, limits, account roles, business rules, or success evidence.
 
-### 5. Isi Template
+### 5. Fill Template
 
-Isi setiap section template dengan data proyek nyata:
+Fill each template section with real project data:
 
-**1. Pendahuluan**
-- Tujuan UAT: memverifikasi acceptance criteria per journey/fitur
-- Scope: journey/fitur yang diuji
-- Referensi: requirement dokumen, user stories, acceptance criteria
+**1. Introduction**
+- UAT purpose: verify acceptance criteria per journey/feature
+- Scope: journeys/features to be tested
+- References: requirement documents, user stories, acceptance criteria
 
 **2. Acceptance Criteria**
-- Daftar acceptance criteria per journey/fitur
-- Setiap criteria harus spesifik, terukur, dan traceable
+- List of acceptance criteria per journey/feature
+- Each criteria must be specific, measurable, and traceable
 
-**3. Skenario UAT**
-- Daftar skenario UAT per journey/fitur
-- Setiap skenario harus punya sourceQuote verbatim dari requirement
-- Setiap skenario harus punya langkah, expected result, dan test data
+**3. UAT Scenarios**
+- List of UAT scenarios per journey/feature
+- Each scenario must have sourceQuote verbatim from requirements
+- Each scenario must have steps, expected result, and test data
 
-**4. Hasil Eksekusi**
-- Daftar skenario yang dieksekusi
+**4. Execution Results**
+- List of executed scenarios
 - Status: PASS/FAIL/BLOCKED
-- Bukti eksekusi (screenshot, log)
-- Defect ditemukan (jika ada)
+- Execution evidence (screenshots, logs)
+- Defects found (if any)
 
-**5. Daftar Defect UAT**
-- Daftar defect ditemukan selama UAT
-- Severity dan priority
+**5. UAT Defect List**
+- List of defects found during UAT
+- Severity and priority
 - Status: open, in progress, resolved, closed
-- Keputusan: apakah defect blocker atau tidak
+- Decision: whether defect is a blocker or not
 
 **6. Sign-Off**
-- Keputusan: UAT PASS atau FAIL
-- QA Lead: nama, tanggal, tanda tangan
-- PM: nama, tanggal, tanda tangan
-- Business: nama, tanggal, tanda tangan
+- Decision: UAT PASS or FAIL
+- QA Lead: name, date, signature
+- PM: name, date, signature
+- Business: name, date, signature
 
-### 6. Verifikasi Dokumen
+### 6. Verify Document
 
-Pastikan UAT Report memuat:
-- [ ] Acceptance criteria per journey/fitur yang spesifik dan terukur
-- [ ] Skenario UAT dengan sourceQuote verbatim dari requirement
-- [ ] Bukti eksekusi (screenshot, log)
-- [ ] Daftar defect UAT + keputusan
-- [ ] Sign-off stakeholder (QA Lead, PM, business)
+Ensure UAT Report contains:
+- [ ] Specific and measurable acceptance criteria per journey/feature
+- [ ] UAT scenarios with sourceQuote verbatim from requirements
+- [ ] Execution evidence (screenshots, logs)
+- [ ] UAT defect list + decisions
+- [ ] Stakeholder sign-off (QA Lead, PM, business)
 
-### 7. Laporkan Hasil
+### 7. Report Results
 
-Berikan laporan ringkas:
-- Path dokumen UAT Report yang dibuat
-- Jumlah acceptance criteria
-- Jumlah skenario UAT
-- Jumlah skenario PASS/FAIL/BLOCKED
-- Jumlah defect ditemukan
-- Keputusan: UAT PASS atau FAIL
-- Blocker atau field yang perlu dikonfirmasi
+Provide concise report:
+- Path of created UAT Report document
+- Number of acceptance criteria
+- Number of UAT scenarios
+- Number of scenarios PASS/FAIL/BLOCKED
+- Number of defects found
+- Decision: UAT PASS or FAIL
+- Blockers or fields needing confirmation
 
-## Output yang Diharapkan
+## Expected Output
 
-- Dokumen UAT Report yang lengkap dan sesuai template 03_UAT_REPORT.md
-- Acceptance criteria per journey/fitur yang spesifik dan terukur
-- Skenario UAT dengan sourceQuote verbatim dari requirement
-- Bukti eksekusi yang jelas
-- Daftar defect UAT + keputusan
-- Sign-off stakeholder
+- Complete UAT Report document following 03_UAT_REPORT.md template
+- Specific and measurable acceptance criteria per journey/feature
+- UAT scenarios with sourceQuote verbatim from requirements
+- Clear execution evidence
+- UAT defect list + decisions
+- Stakeholder sign-off
 
-## Template yang Dipakai
+## Templates Used
 
-Skill ini memakai template **03_UAT_REPORT.md**:
+This skill uses the **03_UAT_REPORT.md** template:
 
 📄 [03_UAT_REPORT.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/03_UAT_REPORT.md) (v2.0)
 
-Lihat juga [`docs/LINKS.md`](../../docs/LINKS.md) untuk registry link dinamis.
+See also [`docs/LINKS.md`](../../docs/LINKS.md) for dynamic link registry.
 
-## Detail Per-Field Template 03_UAT_REPORT.md
+## Per-Field Details for 03_UAT_REPORT.md Template
 
-Berikut detail setiap field/section di template 03_UAT_REPORT.md — apa field itu, apa yang diisi, format/aturan, dan contoh isi yang benar vs salah.
+Below are details for each field/section in the 03_UAT_REPORT.md template — what the field is, what to fill in, format/rules, and correct vs incorrect examples.
 
-### Informasi Dokumen (Header)
+### Document Information (Header)
 
-| Field | Apa Diisi | Format | Contoh Benar |
-|-------|-----------|--------|-------------|
-| Nomor Dokumen | Identitas dokumen | `UAT/[KodeProyek]/[Modul]/[Tahun]` | `UAT/QA-PLATFORM/AI-REVIEW/2026` |
-| Versi | Versi dokumen | `1.0`, `1.1` | `1.0` |
-| Periode UAT | Rentang UAT | `DD-MM-YYYY s/d DD-MM-YYYY` | `08-12-2026 s/d 12-12-2026` |
-| Tanggal Report | Tanggal laporan | `DD-MM-YYYY` | `15-12-2026` |
-| Status | Status UAT | `APPROVED`, `CONDITIONAL`, `REJECTED` | `APPROVED` |
+| Field | What to Fill | Format | Correct Example |
+|-------|--------------|--------|-----------------|
+| Document Number | Document identity | `UAT/[ProjectCode]/[Module]/[Year]` | `UAT/QA-PLATFORM/AI-REVIEW/2026` |
+| Version | Document version | `1.0`, `1.1` | `1.0` |
+| UAT Period | UAT range | `DD-MM-YYYY to DD-MM-YYYY` | `08-12-2026 to 12-12-2026` |
+| Report Date | Report date | `DD-MM-YYYY` | `15-12-2026` |
+| Status | UAT status | `APPROVED`, `CONDITIONAL`, `REJECTED` | `APPROVED` |
 
-### Persetujuan UAT
+### UAT Approvals
 
-| Field | Apa Diisi | Format |
-|-------|-----------|--------|
-| Business Owner | Nama + keputusan | `[x] Approved` atau `[x] Rejected` |
-| Product Manager | Nama + keputusan | `[x] Approved` atau `[x] Rejected` |
-| Stakeholder | Nama + keputusan | `[x] Approved` atau `[x] Rejected` |
+| Field | What to Fill | Format |
+|-------|--------------|--------|
+| Business Owner | Name + decision | `[x] Approved` or `[x] Rejected` |
+| Product Manager | Name + decision | `[x] Approved` or `[x] Rejected` |
+| Stakeholder | Name + decision | `[x] Approved` or `[x] Rejected` |
 
-### Section 1: Pendahuluan
+### Section 1: Introduction
 
-| Field | Apa Ini | Apa Diisi | Format | Contoh Benar | Contoh Salah |
-|-------|---------|-----------|--------|-------------|-------------|
-| Tujuan Dokumen | Tujuan laporan UAT | Konteks: apa, di proyek apa, untuk apa | 2-3 kalimat | `Dokumen ini mencatat hasil UAT modul Login, memastikan fitur memenuhi PRD sebelum rilis Production` | `Laporan UAT` |
-| Tujuan UAT | Tujuan UAT itu sendiri | 3 tujuan: kesesuaian PRD, validasi business flow, kelayakan rilis | 3 poin dengan sub-bullet | `1. Memastikan kesesuaian fitur dengan PRD - Validasi semua requirement bisnis terpenuhi` | `Test UAT` |
-| Partisipan UAT | Siapa terlibat | Role, Nama, Tanggung Jawab | Tabel: Business Owner, Product Manager, End User Rep, QA Lead, QA Engineer | `Business Owner: [Nama], Final approval` | — |
+| Field | What It Is | What to Fill | Format | Correct Example | Incorrect Example |
+|-------|------------|--------------|--------|-----------------|-------------------|
+| Document Purpose | Purpose of UAT report | Context: what, in which project, for what | 2-3 sentences | `This document records UAT results for Login module, ensuring features meet PRD before Production release` | `UAT Report` |
+| UAT Objectives | Purpose of UAT itself | 3 objectives: PRD compliance, business flow validation, release readiness | 3 points with sub-bullets | `1. Ensure feature compliance with PRD - Validate all business requirements are met` | `UAT Testing` |
+| UAT Participants | Who is involved | Role, Name, Responsibility | Table: Business Owner, Product Manager, End User Rep, QA Lead, QA Engineer | `Business Owner: [Name], Final approval` | — |
 
-### Section 2: Scope UAT
+### Section 2: UAT Scope
 
-| Field | Apa Diisi | Format | Contoh Benar |
-|-------|-----------|--------|-------------|
-| In Scope | Fitur yang diuji UAT | Tabel: No, Feature, Sub-Feature, User Role, Prioritas | `Login, Login dengan email, Admin/User, Critical` |
-| Business Flow | Alur bisnis yang divalidasi | Per flow: step 1, step 2, expected outcome | `Flow Login: 1. Buka app, 2. Masukkan kredensial, 3. Klik Login → Masuk dashboard` |
-| User Roles | Role yang diuji | Checklist: Super Admin, Admin, User, Guest | `[x] Admin, [x] User` |
-| Out of Scope | Yang TIDAK termasuk UAT | Fitur + alasan | `Performance Testing - sudah covered di Perf Test Report` |
+| Field | What to Fill | Format | Correct Example |
+|-------|--------------|--------|-----------------|
+| In Scope | Features tested in UAT | Table: No, Feature, Sub-Feature, User Role, Priority | `Login, Login with email, Admin/User, Critical` |
+| Business Flow | Business flows validated | Per flow: step 1, step 2, expected outcome | `Login Flow: 1. Open app, 2. Enter credentials, 3. Click Login → Enter dashboard` |
+| User Roles | Roles to be tested | Checklist: Super Admin, Admin, User, Guest | `[x] Admin, [x] User` |
+| Out of Scope | What is NOT included in UAT | Features + reasons | `Performance Testing - already covered in Perf Test Report` |
 
-### Section 3: Detail Pelaksanaan
+### Section 3: Execution Details
 
-| Field | Apa Diisi | Format |
-|-------|-----------|--------|
-| Periode Pelaksanaan | Tanggal mulai, selesai, total hari, jumlah sesi | Tabel |
-| Environment | URL, database, VPN required | Tabel |
-| Device & Browser | Hardware + software yang dipakai | Tabel: jenis, model, versi OS, resolusi; software: browser, versi |
-| Test Accounts | Akun test per role | Tabel: role, username, password, tujuan |
+| Field | What to Fill | Format |
+|-------|--------------|--------|
+| Execution Period | Start date, end date, total days, number of sessions | Table |
+| Environment | URL, database, VPN required | Table |
+| Device & Browser | Hardware + software used | Table: type, model, OS version, resolution; software: browser, version |
+| Test Accounts | Test accounts per role | Table: role, username, password, purpose |
 
-### Section 4: Risiko UAT
+### Section 4: UAT Risks
 
-| Field | Apa Diisi | Format |
-|-------|-----------|--------|
-| Risk Assessment | Risiko UAT | Tabel: No, Deskripsi Risiko, Probabilitas, Dampak, Mitigasi |
-| Contoh Risiko | — | Kegagalan UAT (defect kritis), Environment tidak stabil, Perubahan requirement, Participant tidak available, Misalignment PRD vs Implementation |
+| Field | What to Fill | Format |
+|-------|--------------|--------|
+| Risk Assessment | UAT risks | Table: No, Risk Description, Probability, Impact, Mitigation |
+| Example Risks | — | UAT failure (critical defects), Unstable environment, Requirement changes, Participant unavailable, PRD vs Implementation misalignment |
 
 ### Section 5: Entry & Exit Criteria
 
-| Field | Apa Ini | Apa Diisi | Format | Contoh Benar | Contoh Salah |
-|-------|---------|-----------|--------|-------------|-------------|
-| Entry Criteria | Kapan UAT boleh dimulai | 6 syarat: development selesai, SIT PASS, no critical blocker, test scenarios approved, environment ready, participants ready | Checklist terukur | `[x] SIT Report status = PASS, [x] Open Blocker = 0` | `Siap UAT` |
-| Exit Criteria (Mandatory) | Kapan UAT APPROVED | 5 syarat: semua scenario dieksekusi, pass rate >= 95%, no critical blocker, medium/high bugs ada workaround, stakeholder approval | Checklist terukur | `[x] Pass rate >= 95%, [x] Zero critical bugs open` | `UAT selesai` |
-| Exit Criteria (Conditional) | Syarat opsional | Low bugs bisa defer, max N low bugs open dengan approval | — | — |
+| Field | What It Is | What to Fill | Format | Correct Example | Incorrect Example |
+|-------|------------|--------------|--------|-----------------|-------------------|
+| Entry Criteria | When UAT can start | 6 conditions: development complete, SIT PASS, no critical blocker, test scenarios approved, environment ready, participants ready | Measurable checklist | `[x] SIT Report status = PASS, [x] Open Blocker = 0` | `Ready for UAT` |
+| Exit Criteria (Mandatory) | When UAT APPROVED | 5 conditions: all scenarios executed, pass rate >= 95%, no critical blocker, medium/high bugs have workaround, stakeholder approval | Measurable checklist | `[x] Pass rate >= 95%, [x] Zero critical bugs open` | `UAT done` |
+| Exit Criteria (Conditional) | Optional conditions | Low bugs can defer, max N low bugs open with approval | — | — |
 
-### Section 6: Hasil Testing
+### Section 6: Testing Results
 
-| Field | Apa Diisi | Format |
-|-------|-----------|--------|
-| Ringkasan Keseluruhan | Total, Dieksekusi, Passed, Failed, Blocked, Pass Rate | Tabel: metric, count, persentase |
-| Hasil per Feature | Per fitur: total, passed, failed, blocked, pass rate, status | Tabel |
-| Hasil per Prioritas | Per priority: total, passed, failed, blocked, pass rate, status | Tabel |
+| Field | What to Fill | Format |
+|-------|--------------|--------|
+| Overall Summary | Total, Executed, Passed, Failed, Blocked, Pass Rate | Table: metric, count, percentage |
+| Results per Feature | Per feature: total, passed, failed, blocked, pass rate, status | Table |
+| Results per Priority | Per priority: total, passed, failed, blocked, pass rate, status | Table |
 
-### Section 7: Ringkasan Bug
+### Section 7: Bug Summary
 
-| Field | Apa Diisi | Format |
-|-------|-----------|--------|
-| Statistik Bug | Total, Resolved, Open | Tabel |
-| Distribusi per Severity | Per severity: ditemukan, resolved, open | Tabel |
-| Distribusi per Feature | Per fitur: critical/high/medium/low, total, open | Tabel |
-| Bug Critical & High | Detail per bug: ID, Severity, Status, Deskripsi, Dampak UAT, Resolusi | Per bug |
+| Field | What to Fill | Format |
+|-------|--------------|--------|
+| Bug Statistics | Total, Resolved, Open | Table |
+| Distribution per Severity | Per severity: found, resolved, open | Table |
+| Distribution per Feature | Per feature: critical/high/medium/low, total, open | Table |
+| Critical & High Bugs | Details per bug: ID, Severity, Status, Description, UAT Impact, Resolution | Per bug |
 
 ### Section 8: Feedback & Issues
 
-| Field | Apa Diisi | Format |
-|-------|-----------|--------|
-| Feedback Positif | Apa yang berjalan baik | Bullet list |
-| Issues & Concerns | Masalah yang ditemukan | Bullet list + severity + action |
-| Improvement Suggestions | Saran perbaikan | Bullet list + priority |
+| Field | What to Fill | Format |
+|-------|--------------|--------|
+| Positive Feedback | What went well | Bullet list |
+| Issues & Concerns | Problems found | Bullet list + severity + action |
+| Improvement Suggestions | Improvement suggestions | Bullet list + priority |
 
-### Section 9: Kesimpulan & Keputusan
+### Section 9: Conclusions & Decisions
 
-| Field | Apa Diisi | Format | Contoh Benar | Contoh Salah |
-|-------|-----------|--------|-------------|-------------|
-| Status UAT | APPROVED / CONDITIONAL / REJECTED | Status + alasan berdasarkan metrik | `APPROVED: semua acceptance criteria terpenuhi, pass rate 98%, zero critical blocker` | `Done` |
-| Kondisi (jika CONDITIONAL) | Syarat yang harus dipenuhi | Checklist dengan PIC + deadline | `Bug MED-003 harus difix sebelum production release (PIC: John, ETA: 20-12-2026)` | — |
-| Tindak Lanjut | Next steps | Action items dengan PIC + timeline | `Deploy ke Production: 22-12-2026` | — |
+| Field | What to Fill | Format | Correct Example | Incorrect Example |
+|-------|--------------|--------|-----------------|-------------------|
+| UAT Status | APPROVED / CONDITIONAL / REJECTED | Status + reasons based on metrics | `APPROVED: all acceptance criteria met, pass rate 98%, zero critical blocker` | `Done` |
+| Conditions (if CONDITIONAL) | Conditions to be met | Checklist with PIC + deadline | `Bug MED-003 must be fixed before production release (PIC: John, ETA: 20-12-2026)` | — |
+| Follow-up | Next steps | Action items with PIC + timeline | `Deploy to Production: 22-12-2026` | — |
 
-### Section 10: Lampiran
+### Section 10: Attachments
 
-| Field | Apa Diisi | Format |
-|-------|-----------|--------|
-| Evidence | Screenshot, video, log | Link ke drive/attachment |
-| Dokumen Terkait | PRD, Test Plan, SIT Report, QATM | Link |
-| Sign-off | Tanda tangan stakeholder | Scan/foto/digital sign |
+| Field | What to Fill | Format |
+|-------|--------------|--------|
+| Evidence | Screenshots, videos, logs | Link to drive/attachment |
+| Related Documents | PRD, Test Plan, SIT Report, QATM | Link |
+| Sign-off | Stakeholder signatures | Scan/photo/digital sign |
 
-Untuk contoh UAT Report terisi, lihat [`examples/uat-contoh.md`](../../examples/uat-contoh.md).
+For filled UAT Report examples, see [`examples/uat-example.md`](../../examples/uat-example.md).
 
-## Cara Verifikasi
+## Verification Steps
 
-1. Pastikan acceptance criteria per journey/fitur spesifik dan terukur
-2. Pastikan setiap skenario UAT punya sourceQuote verbatim dari requirement
-3. Pastikan bukti eksekusi jelas (screenshot, log)
-4. Pastikan daftar defect UAT + keputusan jelas
-5. Pastikan sign-off stakeholder lengkap (QA Lead, PM, business)
-6. Pastikan tidak ada field yang dikarang (bila konteks tidak cukup, tanya user)
+1. Ensure acceptance criteria per journey/feature are specific and measurable
+2. Ensure each UAT scenario has sourceQuote verbatim from requirements
+3. Ensure execution evidence is clear (screenshots, logs)
+4. Ensure UAT defect list + decisions are clear
+5. Ensure stakeholder sign-off is complete (QA Lead, PM, business)
+6. Ensure no fields are fabricated (if context is insufficient, ask user)
 
-## Batasan
+## Limitations
 
-- Skill ini adalah panduan agent, bukan worker QA Platform otomatis
-- Skill ini tidak menyediakan Risk Matrix detail — itu fitur Fase 2 QA Platform
-- Skill ini tidak menyediakan Lesson Learned detail — itu fitur Fase 2
-- Skill ini tidak menyediakan QATM dinamis — itu fitur Fase 2
-- Skill ini tidak menyediakan closure report — itu DITUNDA (bukan bagian v1)
-- Skill ini tidak mengotorisasi keputusan UAT PASS/FAIL — keputusan akhir ada di stakeholder
-- Skill ini tidak mengotorisasi sign-off — sign-off harus dilakukan oleh stakeholder yang berwenang
+- This skill is an agent guide, not an automatic QA Platform worker
+- This skill does not provide detailed Risk Matrix — that's a Phase 2 QA Platform feature
+- This skill does not provide detailed Lesson Learned — that's a Phase 2 feature
+- This skill does not provide dynamic QATM — that's a Phase 2 feature
+- This skill does not provide closure report — that's DEFERRED (not part of v1)
+- This skill does not authorize UAT PASS/FAIL decisions — final decision is with stakeholders
+- This skill does not authorize sign-off — sign-off must be done by authorized stakeholders
 
-## Format Laporan Akhir
+## Final Report Format
 
 ```text
-UAT Report: [path dokumen]
+UAT Report: [document path]
 Acceptance criteria: [X criteria]
-Skenario UAT: [Y skenario]
-Hasil: [Z PASS, A FAIL, B BLOCKED]
-Defect: [C defect ditemukan]
-Keputusan: [UAT PASS | UAT FAIL]
-Blocker: [jika ada]
+UAT scenarios: [Y scenarios]
+Results: [Z PASS, A FAIL, B BLOCKED]
+Defects: [C defects found]
+Decision: [UAT PASS | UAT FAIL]
+Blockers: [if any]
 ```
 
-## Standar yang Ditegakkan Skill Ini
+## Standards Enforced by This Skill
 
-### Standar UAT Berbasis Acceptance Criteria
+### Acceptance Criteria-Based UAT Standards
 
-**Standar apa:**
-- UAT harus berbasis acceptance criteria per journey/fitur
-- Acceptance criteria harus spesifik, terukur, dan traceable ke requirement
-- Setiap skenario UAT WAJIB punya sourceQuote verbatim dari requirement dokumen
-- UAT lolos hanya bila acceptance criteria terpenuhi — bukan bila "sudah dicoba"
-- Jangan fabrikasi requirement, UI elements, kredensial, endpoint, limit, account roles, business rules, atau success evidence
+**What standards:**
+- UAT must be based on acceptance criteria per journey/feature
+- Acceptance criteria must be specific, measurable, and traceable to requirements
+- Each UAT scenario MUST have sourceQuote verbatim from requirement document
+- UAT passes only when acceptance criteria are met — not when "already tested"
+- Do not fabricate requirements, UI elements, credentials, endpoints, limits, account roles, business rules, or success evidence
 
-**Sumber:**
-- ISTQB CTFL Syllabus (2018) — Certified Tester Foundation Level, bab Acceptance Testing
-- Skill `generate-uat` di repo `qa-automation-agent` (setiap skenario WAJIB `sourceQuote` verbatim)
-- Template 03_UAT_REPORT.md di repo Samuelpangestu/qa-document-templates (v2.0)
+**Sources:**
+- ISTQB CTFL Syllabus (2018) — Certified Tester Foundation Level, chapter Acceptance Testing
+- `generate-uat` skill in `qa-automation-agent` repo (each scenario MUST have `sourceQuote` verbatim)
+- Template 03_UAT_REPORT.md in Samuelpangestu/qa-document-templates repo (v2.0)
 
-**Langkah verifikasi:**
-1. Check setiap acceptance criteria spesifik, terukur, dan traceable ke requirement
-2. Check setiap skenario UAT punya sourceQuote verbatim dari requirement dokumen
-3. Check tidak ada fabrikasi requirement, UI elements, kredensial, endpoint, dll
-4. Check keputusan UAT PASS/FAIL didasarkan pada acceptance criteria (bukan "sudah dicoba")
-5. Check sign-off stakeholder lengkap (QA Lead, PM, business)
+**Verification steps:**
+1. Check each acceptance criteria is specific, measurable, and traceable to requirements
+2. Check each UAT scenario has sourceQuote verbatim from requirement document
+3. Check no fabrication of requirements, UI elements, credentials, endpoints, etc.
+4. Check UAT PASS/FAIL decision is based on acceptance criteria (not "already tested")
+5. Check stakeholder sign-off is complete (QA Lead, PM, business)
 
-### Standar Template qa-document-templates
+### qa-document-templates Standards
 
-**Standar apa:**
-- Dokumen harus mengikuti format template 03_UAT_REPORT.md (v2.0)
-- Bahasa Indonesia primary, istilah teknis English
-- Keputusan PASS/FAIL dan GO/NO-GO tetap English
+**What standards:**
+- Documents must follow 03_UAT_REPORT.md template format (v2.0)
+- English primary, technical terms in English
+- PASS/FAIL and GO/NO-GO decisions remain in English
 
-**Sumber:**
-- Template 03_UAT_REPORT.md di repo Samuelpangestu/qa-document-templates (v2.0)
+**Sources:**
+- Template 03_UAT_REPORT.md in Samuelpangestu/qa-document-templates repo (v2.0)
 
-**Langkah verifikasi:**
-1. Check dokumen mengikuti struktur template 03_UAT_REPORT.md
-2. Check bahasa Indonesia primary, istilah teknis English
-3. Check keputusan PASS/FAIL dalam English
+**Verification steps:**
+1. Check document follows 03_UAT_REPORT.md structure
+2. Check English primary, technical terms in English
+3. Check PASS/FAIL decisions in English
 
 ## References
 
-Skill ini diadaptasi dari:
-- ISTQB CTFL Syllabus (2018) — Certified Tester Foundation Level, bab Acceptance Testing
-- Skill `generate-uat` di repo `qa-automation-agent` (setiap skenario WAJIB `sourceQuote` verbatim, tanpa fabrikasi)
-- Template 03_UAT_REPORT.md di repo Samuelpangestu/qa-document-templates (v2.0)
+This skill is adapted from:
+- ISTQB CTFL Syllabus (2018) — Certified Tester Foundation Level, chapter Acceptance Testing
+- `generate-uat` skill in `qa-automation-agent` repo (each scenario MUST have `sourceQuote` verbatim, no fabrication)
+- Template 03_UAT_REPORT.md in Samuelpangestu/qa-document-templates repo (v2.0)
