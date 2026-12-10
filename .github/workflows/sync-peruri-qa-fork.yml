@@ -35,45 +35,32 @@ jobs:
           git fetch origin
           git fetch fork
 
-      - name: Sync branches
+      - name: Push all branches to fork
         run: |
-          # Get all branch names from origin
-          for ref in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/ | grep -v HEAD); do
-            branch=${ref#origin/}
-            echo "Syncing branch: $branch"
-            git push fork "refs/remotes/$ref:refs/heads/$branch" --force
-          done
+          git push fork --all --force
 
-      - name: Sync tags
+      - name: Push all tags to fork
         run: |
-          # Get all tag names
-          for tag in $(git tag -l); do
-            echo "Syncing tag: $tag"
-            git push fork "refs/tags/$tag:refs/tags/$tag" --force
-          done
+          git push fork --tags --force
 
       - name: Prune deleted refs
         run: |
-          git push fork --prune --force
+          git push fork --prune
 
       - name: Verify sync
         run: |
           echo "=== Verification ==="
-          echo "Upstream refs:"
-          git for-each-ref --format='%(refname:short)' refs/remotes/origin/ | wc -l
-          echo "Fork refs:"
-          git ls-remote fork | wc -l
-          echo ""
-          echo "Comparing main branch..."
           upstream_main=$(git rev-parse origin/main)
           fork_main=$(git ls-remote fork refs/heads/main | cut -f1)
           if [ "$upstream_main" = "$fork_main" ]; then
-            echo "✓ main branch synced: $upstream_main"
+            echo "OK main branch synced: $upstream_main"
           else
-            echo "✗ main branch mismatch!"
+            echo "FAIL main branch mismatch!"
             echo "  Upstream: $upstream_main"
             echo "  Fork: $fork_main"
             exit 1
           fi
-          echo ""
+          upstream_tags=$(git tag -l | wc -l)
+          fork_tags=$(git ls-remote fork 'refs/tags/*' | wc -l)
+          echo "Tags: upstream=$upstream_tags fork=$fork_tags"
           echo "Sync completed at $(date)"
