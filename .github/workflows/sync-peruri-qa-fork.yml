@@ -27,31 +27,40 @@ jobs:
 
       - name: Add fork remote
         run: |
-          git remote add fork https://x-access-token:${{ secrets.PERURI_QA_FORK_SYNC_TOKEN }}@github.com/peruri-qa/qa-agent-skills.git || true
+          git remote remove fork 2>/dev/null || true
+          git remote add fork https://x-access-token:${{ secrets.PERURI_QA_FORK_SYNC_TOKEN }}@github.com/peruri-qa/qa-agent-skills.git
 
-      - name: Sync all branches and tags
+      - name: Fetch all refs
         run: |
           git fetch origin
           git fetch fork
-          
-          # Sync all branches
-          for branch in $(git branch -r | grep "^origin/" | grep -v "HEAD" | sed "s|origin/||"); do
-            if [ "$branch" != "main" ]; then
-              git push fork "origin/$branch:refs/heads/$branch" --force || true
-            fi
-          done
-          
-          # Sync main branch
-          git push fork origin/main:refs/heads/main --force || true
-          
-          # Sync all tags
-          git push fork --tags --force || true
-          
-          # Prune deleted branches/tags
-          git push fork --prune || true
+
+      - name: Push all branches to fork
+        run: |
+          git push fork --all --force
+
+      - name: Push all tags to fork
+        run: |
+          git push fork --tags --force
+
+      - name: Prune deleted refs
+        run: |
+          git push fork --prune
 
       - name: Verify sync
         run: |
+          echo "=== Verification ==="
+          upstream_main=$(git rev-parse origin/main)
+          fork_main=$(git ls-remote fork refs/heads/main | cut -f1)
+          if [ "$upstream_main" = "$fork_main" ]; then
+            echo "OK main branch synced: $upstream_main"
+          else
+            echo "FAIL main branch mismatch!"
+            echo "  Upstream: $upstream_main"
+            echo "  Fork: $fork_main"
+            exit 1
+          fi
+          upstream_tags=$(git tag -l | wc -l)
+          fork_tags=$(git ls-remote fork 'refs/tags/*' | wc -l)
+          echo "Tags: upstream=$upstream_tags fork=$fork_tags"
           echo "Sync completed at $(date)"
-          echo "Upstream: Samuelpangestu/qa-agent-skills"
-          echo "Fork: peruri-qa/qa-agent-skills"
