@@ -38,6 +38,14 @@ Skill ini **TIDAK** menggantikan `test-manager` (planning/monitoring/control) at
 - Saat perlu generate content untuk tab Summary, Appendix, VAPT - Helper dari data yang diberikan
 - Saat ada requirement baru atau perubahan requirement yang perlu test case baru
 
+## Kapan TIDAK Dipakai
+
+- Saat perlu membuat Test Plan — gunakan `test-plan-doc`
+- Saat perlu membuat laporan test (SIT Report, Execution Summary) — gunakan `test-reporting`
+- Saat perlu monitoring & control — gunakan `test-manager`
+- Saat perlu generate test code — gunakan `qa-web-automation` atau `qa-web-automation-peruri`
+- Saat perlu review test code compliance — gunakan `ai-review-compliance`
+
 ## Siapa Pengguna
 
 - QA Engineer / PIC QA yang akan mengisi QATM

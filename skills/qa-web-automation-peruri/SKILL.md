@@ -21,6 +21,13 @@ Skill ini **spesifik untuk repo Playwright INADigital** yang menggunakan Speed l
 - Saat QA perlu menjalankan test Speed dan melaporkan hasilnya
 - Saat QA perlu memahami standar penamaan, tagging, dan helper Speed lane
 
+## Kapan TIDAK Dipakai
+
+- Saat perlu generate test untuk proyek non-INADigital — gunakan `qa-web-automation`
+- Saat perlu generate skenario QATM — gunakan `qatm-content-generator`
+- Saat perlu review test code compliance — gunakan `ai-review-compliance`
+- Saat perlu membuat dokumen (Test Plan, SIT Report, UAT) — gunakan `test-plan-doc`, `test-reporting`, atau `uat-doc`
+
 ## Prasyarat
 
 **Skill ini MEMBUTUHKAN akses ke repository internal INADigital:**

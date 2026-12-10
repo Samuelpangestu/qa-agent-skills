@@ -13,13 +13,20 @@ validated_by: Samuel
 
 Skill ini memandu agent untuk mengumpulkan, menyusun, memperbarui, dan menempatkan product knowledge agar mudah ditemukan, memiliki sumber yang jelas, serta sesuai struktur Confluence Quality Assurance.
 
-## Kapan Gunakan Skill Ini
+## Kapan Dipakai / Kapan Gunakan Skill Ini
 
 - Mengumpulkan informasi tentang produk/proyek QA
 - Membuat dokumen product knowledge baru
 - Memperbarui dokumen product knowledge yang sudah ada
 - Mencari product knowledge yang sudah ada sebelum membuat dokumen baru
 - Memastikan dokumentasi mengikuti struktur dan standar Confluence QA
+
+## Kapan TIDAK Dipakai
+
+- Saat perlu generate test code — gunakan `qa-web-automation` atau `qa-web-automation-peruri`
+- Saat perlu generate skenario QATM — gunakan `qatm-content-generator`
+- Saat perlu membuat Test Plan atau laporan test — gunakan `test-plan-doc` atau `test-reporting`
+- Saat perlu review code compliance — gunakan `ai-review-compliance`
 
 ## Prinsip Utama
 
@@ -29,6 +36,17 @@ Skill ini memandu agent untuk mengumpulkan, menyusun, memperbarui, dan menempatk
 4. **Keamanan** — jangan cantumkan credential, token, OTP, data pelanggan
 5. **Verifikasi struktur** — panduan dan folder dapat berubah, selalu periksa terbaru
 6. **Visual wajib** — setiap dokumen HARUS punya diagram/visual/matriks. Teks saja tidak cukup. Pembaca harus bisa memahami arsitektur, alur, dan hubungan antar komponen dari visual tanpa membaca semua teks. Dokumen tanpa diagram/visual dianggap BELUM SELESAI.
+
+## Langkah Kerja
+
+1. **Cari Dokumen Existing** — Cek Confluence untuk duplikasi atau halaman terkait
+2. **Pilih Folder** — Tentukan lokasi berdasarkan jenis konten (Standards, Products, Test Results, dll)
+3. **Kumpulkan Informasi** — PRD, Jira, commit history, diagram arsitektur
+4. **Buat Diagram/Visual** — Wajib ada minimal 1 diagram (archify, mermaid, atau gambar)
+5. **Tulis Dokumen** — Ikuti template yang sesuai (Product Overview, Feature, Integration)
+6. **Verifikasi Struktur** — Pastikan 7 field minimum terpenuhi
+7. **Tambahkan Referensi** — Link ke Jira, PRD, commit, dan evidence
+8. **Laporkan** — Beritahu tim bahwa dokumentasi sudah siap
 
 ## Alur Wajib Sebelum Membuat Halaman
 
