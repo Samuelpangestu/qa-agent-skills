@@ -4,7 +4,8 @@ description: Merencanakan, memantau, dan mengendalikan pengujian (scope, jadwal,
 version: 1.0.0
 last_updated: 2026-12-08
 status: Belum divalidasi Samuel
-priority: [Menunggu jawaban Samuel]
+priority: Belum ditentukan
+validated_by: Samuel
 ---
 
 # Test Manager
