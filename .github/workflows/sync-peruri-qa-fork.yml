@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          token: ${{ secrets.PERURI_QA_FORK_SYNC_TOKEN }}
+          persist-credentials: false
 
       - name: Configure Git
         run: |
@@ -32,12 +32,18 @@ jobs:
 
       - name: Fetch all refs
         run: |
-          git fetch origin
-          git fetch fork
+          git fetch origin '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*'
+          git fetch fork '+refs/heads/*:refs/remotes/fork/*' '+refs/tags/*:refs/tags/*'
 
       - name: Push all branches to fork
         run: |
-          git push fork --all --force
+          set -euo pipefail
+          while IFS= read -r ref; do
+            branch="${ref#origin/}"
+            if [ "$branch" = "HEAD" ]; then continue; fi
+            echo "Pushing branch: $branch"
+            git push fork "origin/$branch:refs/heads/$branch" --force
+          done < <(git for-each-ref refs/remotes/origin --format='%(refname:short)')
 
       - name: Push all tags to fork
         run: |
@@ -49,18 +55,37 @@ jobs:
 
       - name: Verify sync
         run: |
+          set -euo pipefail
           echo "=== Verification ==="
-          upstream_main=$(git rev-parse origin/main)
-          fork_main=$(git ls-remote fork refs/heads/main | cut -f1)
-          if [ "$upstream_main" = "$fork_main" ]; then
-            echo "OK main branch synced: $upstream_main"
-          else
-            echo "FAIL main branch mismatch!"
-            echo "  Upstream: $upstream_main"
-            echo "  Fork: $fork_main"
-            exit 1
-          fi
-          upstream_tags=$(git tag -l | wc -l)
-          fork_tags=$(git ls-remote fork 'refs/tags/*' | wc -l)
-          echo "Tags: upstream=$upstream_tags fork=$fork_tags"
+          
+          echo "Checking branches..."
+          while IFS= read -r ref; do
+            branch="${ref#origin/}"
+            if [ "$branch" = "HEAD" ]; then continue; fi
+            upstream_sha=$(git rev-parse "origin/$branch")
+            fork_sha=$(git ls-remote fork "refs/heads/$branch" | cut -f1)
+            if [ "$upstream_sha" = "$fork_sha" ]; then
+              echo "OK $branch: $upstream_sha"
+            else
+              echo "FAIL $branch mismatch!"
+              echo "  Upstream: $upstream_sha"
+              echo "  Fork: $fork_sha"
+              exit 1
+            fi
+          done < <(git for-each-ref refs/remotes/origin --format='%(refname:short)')
+          
+          echo "Checking tags..."
+          while IFS= read -r tag; do
+            upstream_sha=$(git rev-parse "$tag")
+            fork_sha=$(git ls-remote fork "refs/tags/$tag" | cut -f1)
+            if [ "$upstream_sha" = "$fork_sha" ]; then
+              echo "OK $tag: $upstream_sha"
+            else
+              echo "FAIL $tag mismatch!"
+              echo "  Upstream: $upstream_sha"
+              echo "  Fork: $fork_sha"
+              exit 1
+            fi
+          done < <(git tag -l)
+          
           echo "Sync completed at $(date)"
