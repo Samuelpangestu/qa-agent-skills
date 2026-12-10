@@ -131,11 +131,25 @@ def check_hardcoded_credentials(content: str, filepath: str) -> List[Finding]:
         (r'token\s*[:=]\s*[\'"][^\'"]+[\'"]', "Hardcoded token"),
     ]
     
+    # Redaction placeholders that should NOT be flagged
+    redaction_markers = [
+        '[PASSWORD_QUOTED_REDACTED]',
+        '[REDACTED]',
+        '[SECRET_REDACTED]',
+        'REDACTED',
+        '***',
+        '<redacted>',
+    ]
+    
     for pattern, desc in cred_patterns:
         for match in re.finditer(pattern, content, re.IGNORECASE):
             # Skip if it's a placeholder or env var reference
             matched_text = match.group(0)
             if 'process.env' in matched_text or '${' in matched_text or 'placeholder' in matched_text.lower():
+                continue
+            
+            # Skip redaction placeholders
+            if any(marker in matched_text for marker in redaction_markers):
                 continue
             
             line_num = content[:match.start()].count('\n') + 1
@@ -274,6 +288,262 @@ def check_execution_tag(content: str, filepath: str) -> List[Finding]:
     return findings
 
 
+def check_thread_sleep_java(content: str, filepath: str) -> List[Finding]:
+    """R4: Check for hardcoded Thread.sleep() without polling loop in Java"""
+    findings = []
+    
+    if not filepath.endswith('.java'):
+        return findings
+    
+    lines = content.split('\n')
+    
+    for i, line in enumerate(lines, 1):
+        # Skip comment lines
+        stripped = line.strip()
+        if stripped.startswith('//') or stripped.startswith('*') or stripped.startswith('/*'):
+            continue
+        
+        if 'Thread.sleep(' in line:
+            # Check if it's inside a polling loop with deadline
+            # Look for while loop with timeout/elapsed pattern in surrounding context
+            context_start = max(0, i - 20)
+            context_end = min(len(lines), i + 5)
+            context = '\n'.join(lines[context_start:context_end])
+            
+            # Polling loop indicators
+            is_polling = any([
+                'while' in context and ('elapsed' in context or 'timeout' in context),
+                'for' in context and ('attempt' in context or 'retry' in context),
+                'AssertionError' in context or 'assertThat' in context,
+                'deadline' in context.lower(),
+            ])
+            
+            if not is_polling:
+                findings.append(Finding(
+                    rule_id="R4",
+                    severity=SUGGESTION,
+                    title="Hardcoded Thread.sleep() without polling loop",
+                    location=f"{filepath}:{i}",
+                    evidence=line.strip(),
+                    impact="Thread.sleep() without polling loop and deadline can cause flaky tests. Consider using wait conditions or assertions with timeout.",
+                    suggestion="Use polling loop with deadline: while (elapsed < timeout) { check(); if (ok) break; Thread.sleep(pollInterval); } with AssertionError if timeout"
+                ))
+    
+    return findings
+
+
+def check_missing_step_annotation(content: str, filepath: str) -> List[Finding]:
+    """R9: Check for public methods in *Steps.java without @Step annotation"""
+    findings = []
+    
+    if not filepath.endswith('Steps.java'):
+        return findings
+    
+    lines = content.split('\n')
+    
+    for i, line in enumerate(lines, 1):
+        # Match public methods (not constructors, not static main)
+        if re.search(r'^\s*public\s+(?!class|static\s+void\s+main)\w+\s+\w+\s*\(', line):
+            # Check if previous non-empty line has @Step annotation
+            prev_line_idx = i - 2
+            while prev_line_idx >= 0 and lines[prev_line_idx].strip() == '':
+                prev_line_idx -= 1
+            
+            has_step = False
+            if prev_line_idx >= 0:
+                prev_line = lines[prev_line_idx]
+                has_step = '@Step(' in prev_line or '@Step' in prev_line
+            
+            if not has_step:
+                method_match = re.search(r'public\s+\w+\s+(\w+)\s*\(', line)
+                method_name = method_match.group(1) if method_match else 'unknown'
+                
+                findings.append(Finding(
+                    rule_id="R9",
+                    severity=SUGGESTION,
+                    title=f"Public method '{method_name}' missing @Step annotation",
+                    location=f"{filepath}:{i}",
+                    evidence=line.strip(),
+                    impact="Public methods in Steps classes should have @Step annotation for better test reporting and traceability",
+                    suggestion="Add @Step annotation: @Step(\"Method description\")"
+                ))
+    
+    return findings
+
+
+def check_empty_catch_typescript(content: str, filepath: str) -> List[Finding]:
+    """R11: Check for empty catch blocks in TypeScript"""
+    findings = []
+    
+    if not (filepath.endswith('.ts') or filepath.endswith('.tsx')):
+        return findings
+    
+    lines = content.split('\n')
+    
+    for i, line in enumerate(lines, 1):
+        # Match catch blocks
+        if re.search(r'catch\s*(\([^)]*\))?\s*\{', line):
+            # Check if catch block is empty (next non-empty line is closing brace)
+            j = i
+            while j < len(lines) and lines[j].strip() == '':
+                j += 1
+            
+            if j < len(lines) and lines[j].strip() == '}':
+                findings.append(Finding(
+                    rule_id="R11",
+                    severity=WARNING,
+                    title="Empty catch block detected",
+                    location=f"{filepath}:{i}",
+                    evidence=line.strip(),
+                    impact="Empty catch blocks silently swallow errors, making debugging difficult and hiding potential issues",
+                    suggestion="Add error handling: catch (error) { console.error('Operation failed:', error); throw error; } or handle specific error cases"
+                ))
+    
+    return findings
+
+
+def check_first_action_locator(content: str, filepath: str) -> List[Finding]:
+    """R15: Check for .first() on action locators (click, fill, check)"""
+    findings = []
+    
+    if not (filepath.endswith('.ts') or filepath.endswith('.tsx')):
+        return findings
+    
+    lines = content.split('\n')
+    
+    for i, line in enumerate(lines, 1):
+        # Check for .first() followed by action methods
+        if '.first()' in line:
+            # Action methods that should have unique locators
+            action_patterns = [
+                r'\.first\(\)\s*\.click\s*\(',
+                r'\.first\(\)\s*\.fill\s*\(',
+                r'\.first\(\)\s*\.check\s*\(',
+                r'\.first\(\)\s*\.uncheck\s*\(',
+                r'\.first\(\)\s*\.selectOption\s*\(',
+                r'\.first\(\)\s*\.press\s*\(',
+                r'\.first\(\)\s*\.type\s*\(',
+                r'\.first\(\)\s*\.hover\s*\(',
+                r'\.first\(\)\s*\.focus\s*\(',
+            ]
+            
+            for pattern in action_patterns:
+                if re.search(pattern, line):
+                    # Check for exception marker
+                    if i > 0 and ('// first-row-allow' in lines[i-1] or '// first-row-allow' in line):
+                        continue
+                    
+                    findings.append(Finding(
+                        rule_id="R15",
+                        severity=WARNING,
+                        title="Action locator uses .first() - may not be unique",
+                        location=f"{filepath}:{i}",
+                        evidence=line.strip(),
+                        impact="Using .first() on action locators (click, fill, etc.) may interact with wrong element if multiple match. Locator should be unique or scoped.",
+                        suggestion="Use more specific selector or scope to container: page.locator('form#login .submit-button').click() or getByRole('button', { name: 'Submit' }).click()"
+                    ))
+                    break
+    
+    return findings
+
+
+def check_missing_return_type(content: str, filepath: str) -> List[Finding]:
+    """R9: Check for exported functions without return type in TypeScript"""
+    findings = []
+    
+    if not (filepath.endswith('.ts') or filepath.endswith('.tsx')):
+        return findings
+    
+    lines = content.split('\n')
+    
+    for i, line in enumerate(lines, 1):
+        # Match exported async functions without return type
+        if re.search(r'^\s*export\s+(async\s+)?function\s+\w+\s*\([^)]*\)\s*\{', line):
+            # Check if line has return type annotation (:) before opening brace
+            if not re.search(r'\)\s*:\s*\w+', line):
+                func_match = re.search(r'function\s+(\w+)', line)
+                func_name = func_match.group(1) if func_match else 'unknown'
+                
+                findings.append(Finding(
+                    rule_id="R9",
+                    severity=SUGGESTION,
+                    title=f"Exported function '{func_name}' missing return type",
+                    location=f"{filepath}:{i}",
+                    evidence=line.strip(),
+                    impact="Exported functions should have explicit return types for better type safety and API documentation",
+                    suggestion="Add return type: export async function myFunction(): Promise<void> { ... }"
+                ))
+    
+    return findings
+
+
+def check_english_content(content: str, filepath: str) -> List[Finding]:
+    """R22: Check for non-English content in comments and documentation"""
+    findings = []
+    
+    # Only check code and documentation files
+    if not any(filepath.endswith(ext) for ext in ['.ts', '.tsx', '.js', '.jsx', '.java', '.md', '.py']):
+        return findings
+    
+    lines = content.split('\n')
+    
+    # Common non-English character patterns (simplified detection)
+    # Detects common non-ASCII characters that indicate non-English text
+    non_english_patterns = [
+        r'[áéíóúüñÁÉÍÓÚÜÑ]',  # Spanish/Portuguese accents
+        r'[àèìòùÀÈÌÒÙ]',  # Italian/French accents
+        r'[âêîôûÂÊÎÔÛ]',  # French circumflex
+        r'[äëïöüÄËÏÖÜ]',  # German umlauts
+        r'[çÇ]',  # French cedilla
+        r'[åÅøØæÆ]',  # Scandinavian
+        r'[čďěňřšťůžČĎĚŇŘŠŤŮŽ]',  # Czech
+        r'[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]',  # Polish
+        r'[бвгджзйклмнптфхцчшщъыьэюяБВГДЖЗЙКЛМНПТФХЦЧШЩЪЫЬЭЮЯ]',  # Russian/Cyrillic
+        r'[αβγδεζηθικλμνξοπρστυφχψωΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ]',  # Greek
+        r'[\u4e00-\u9fff]',  # Chinese characters
+        r'[\u3040-\u309f]',  # Japanese Hiragana
+        r'[\u30a0-\u30ff]',  # Japanese Katakana
+        r'[\uac00-\ud7af]',  # Korean Hangul
+        r'[\u0600-\u06ff]',  # Arabic
+        r'[\u0980-\u09ff]',  # Bengali
+        r'[\u0900-\u097f]',  # Devanagari (Hindi)
+        r'[\u0e00-\u0e7f]',  # Thai
+    ]
+    
+    for i, line in enumerate(lines, 1):
+        # Skip lines that are purely code (no comments)
+        stripped = line.strip()
+        if not stripped:
+            continue
+        
+        # Check comments (// or # or /* */ or /** */)
+        comment_match = re.search(r'(//|#|/\*+|\*+)\s*(.+)', line)
+        if not comment_match:
+            continue
+        
+        comment_text = comment_match.group(2)
+        
+        # Skip if comment is too short (likely just symbols)
+        if len(comment_text) < 3:
+            continue
+        
+        # Check for non-English characters
+        for pattern in non_english_patterns:
+            if re.search(pattern, comment_text):
+                findings.append(Finding(
+                    rule_id="R22",
+                    severity=SUGGESTION,
+                    title="Non-English content detected in comment",
+                    location=f"{filepath}:{i}",
+                    evidence=stripped[:100],
+                    impact="Repository content should be in English for better accessibility and maintainability",
+                    suggestion="Translate comment to English. Exceptions: domain-specific terms (QATM, Peruri), user quotes, or templates that must remain in original language"
+                ))
+                break  # Only report once per line
+    
+    return findings
+
+
 def review_file(filepath: str) -> List[Finding]:
     """Run all checks on a single file"""
     try:
@@ -290,6 +560,14 @@ def review_file(filepath: str) -> List[Finding]:
     findings.extend(check_boilerplate_duplication(content, filepath))
     findings.extend(check_execution_tag(content, filepath))
     findings.extend(check_test_step_usage(content, filepath))
+    
+    # New checks for R4/R9/R11/R15/R22
+    findings.extend(check_thread_sleep_java(content, filepath))
+    findings.extend(check_missing_step_annotation(content, filepath))
+    findings.extend(check_empty_catch_typescript(content, filepath))
+    findings.extend(check_first_action_locator(content, filepath))
+    findings.extend(check_missing_return_type(content, filepath))
+    findings.extend(check_english_content(content, filepath))
     
     return findings
 
