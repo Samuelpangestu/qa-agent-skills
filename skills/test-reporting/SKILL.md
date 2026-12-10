@@ -1,528 +1,528 @@
 ---
 name: test-reporting
-description: Buat laporan test v1 (SIT Report + Test Execution Summary) dari data eksekusi QATM dengan metrik coverage, pass/fail, defect, dan rekomendasi GO/NO-GO yang traceable.
+description: Create test reports v1 (SIT Report + Test Execution Summary) from QATM execution data with coverage metrics, pass/fail, defects, and traceable GO/NO-GO recommendations.
 version: 1.0.0
-last_updated: 2026-12-08
-status: Belum divalidasi Samuel
-priority: Belum ditentukan
+last_updated: 2026-12-24
+status: Not validated by Samuel
+priority: Not determined
 validated_by: Samuel
 ---
 
 # Test Reporting Generator
 
-Buat laporan test v1 yang terdiri dari SIT Report (template 02) dan Test Execution Summary (template 05) berdasarkan data eksekusi QATM yang sudah ada. Laporan ini memisahkan fakta (angka hasil eksekusi) dari rekomendasi (GO/NO-GO + syarat).
+Create test reports v1 consisting of SIT Report (template 02) and Test Execution Summary (template 05) based on existing QATM execution data. This report separates facts (execution result numbers) from recommendations (GO/NO-GO + conditions).
 
-**Catatan:** Closure Report (template 06) DITUNDA — bukan bagian v1. Performance/Security/Regression report juga bukan bagian v1.
+**Note:** Closure Report (template 06) is DEFERRED — not part of v1. Performance/Security/Regression reports are also not part of v1.
 
-## Kapan Dipakai
+## When to Use
 
-- Saat perlu membuat SIT Report setelah eksekusi System Integration Test
-- Saat perlu membuat Test Execution Summary untuk melaporkan progress pengujian
-- Saat perlu menghitung metrik test: coverage, pass/fail/blocked/skipped, defect by severity
-- Saat perlu memberikan rekomendasi GO/NO-GO berdasarkan data eksekusi
-- Saat perlu membandingkan progress aktual vs rencana
+- When you need to create a SIT Report after System Integration Test execution
+- When you need to create a Test Execution Summary to report testing progress
+- When you need to calculate test metrics: coverage, pass/fail/blocked/skipped, defects by severity
+- When you need to provide GO/NO-GO recommendations based on execution data
+- When you need to compare actual progress vs plan
 
-## Kapan TIDAK Dipakai
+## When NOT to Use
 
-- Saat perlu generate skenario QATM — gunakan `qatm-content-generator`
-- Saat perlu membuat Test Plan — gunakan `test-plan-doc`
-- Saat perlu monitoring & control (bukan laporan) — gunakan `test-manager`
-- Saat perlu membuat dokumen UAT — gunakan `uat-doc`
-- Saat perlu review test code compliance — gunakan `ai-review-compliance`
+- When you need to generate QATM scenarios — use `qatm-content-generator`
+- When you need to create a Test Plan — use `test-plan-doc`
+- When you need monitoring & control (not a report) — use `test-manager`
+- When you need to create UAT documents — use `uat-doc`
+- When you need to review test code compliance — use `ai-review-compliance`
 
-## Input yang Dibutuhkan
+## Required Input
 
-- Data eksekusi QATM (skenario, hasil, defect) — sumber kebenaran
-- Test Plan yang menjadi acuan (entry/exit criteria, scope, jadwal)
-- Daftar defect dengan severity dan status
-- Progress aktual vs rencana (timeline)
-- Coverage requirement (berapa % requirement yang sudah diuji)
+- QATM execution data (scenarios, results, defects) — source of truth
+- Test Plan as reference (entry/exit criteria, scope, schedule)
+- Defect list with severity and status
+- Actual progress vs plan (timeline)
+- Coverage requirement (what % of requirements have been tested)
 
-## Langkah Kerja
+## Workflow
 
-### 1. Pahami Konteks Eksekusi
+### 1. Understand Execution Context
 
-**Baca dan pahami:**
-- Data eksekusi QATM (skenario, hasil, defect) — sumber kebenaran
-- Test Plan yang menjadi acuan
-- Daftar defect dengan severity dan status
-- Progress aktual vs rencana
+**Read and understand:**
+- QATM execution data (scenarios, results, defects) — source of truth
+- Test Plan as reference
+- Defect list with severity and status
+- Actual progress vs plan
 
-**Urutan membaca:**
-1. Data eksekusi QATM terlebih dahulu (sumber kebenaran)
-2. Test Plan yang menjadi acuan (entry/exit criteria)
-3. Daftar defect dengan severity dan status
-4. Progress aktual vs rencana
+**Reading order:**
+1. QATM execution data first (source of truth)
+2. Test Plan as reference (entry/exit criteria)
+3. Defect list with severity and status
+4. Actual progress vs plan
 
-**Bila konteks tidak cukup:**
-- Tanyakan ke user untuk data eksekusi yang tidak lengkap
-- Tanyakan ke user untuk defect yang tidak jelas
-- Tandai field sebagai `[Perlu dikonfirmasi]` — jangan dikarang
+**If context is insufficient:**
+- Ask user for incomplete execution data
+- Ask user for unclear defects
+- Mark fields as `[Needs confirmation]` — do not fabricate
 
-### 2. Baca Template
+### 2. Read Templates
 
-Download dan baca template yang diperlukan:
+Download and read required templates:
 - SIT Report: https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/02_SIT_REPORT.md
 - Test Execution Summary: https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/05_TEST_EXECUTION_SUMMARY.md
-- Lihat juga: docs/LINKS.md untuk registry link dinamis
+- See also: docs/LINKS.md for dynamic link registry
 
-### 3. Hitung Metrik Test
+### 3. Calculate Test Metrics
 
-Dari data eksekusi QATM, hitung metrik berikut:
+From QATM execution data, calculate the following metrics:
 
-**Coverage Requirement:**
-- Berapa % requirement yang sudah punya test case
-- Berapa % requirement yang sudah dieksekusi
-- Rumus: (jumlah requirement yang diuji / total requirement) × 100%
+**Requirement Coverage:**
+- What % of requirements have test cases
+- What % of requirements have been executed
+- Formula: (number of requirements tested / total requirements) × 100%
 
 **Pass/Fail/Blocked/Skipped:**
-- Total test case yang dieksekusi
-- Jumlah PASS
-- Jumlah FAIL
-- Jumlah BLOCKED (test tidak bisa dieksekusi karena blocker)
-- Jumlah SKIPPED (test tidak dieksekusi karena alasan tertentu)
-- Pass rate: (jumlah PASS / total yang dieksekusi) × 100%
+- Total test cases executed
+- Number of PASS
+- Number of FAIL
+- Number of BLOCKED (tests could not be executed due to blockers)
+- Number of SKIPPED (tests not executed for certain reasons)
+- Pass rate: (number of PASS / total executed) × 100%
 
-**Defect by Severity:**
-- Critical: berapa open, berapa resolved, berapa closed
-- Major: berapa open, berapa resolved, berapa closed
-- Minor: berapa open, berapa resolved, berapa closed
-- Cosmetic: berapa open, berapa resolved, berapa closed
+**Defects by Severity:**
+- Critical: how many open, resolved, closed
+- Major: how many open, resolved, closed
+- Minor: how many open, resolved, closed
+- Cosmetic: how many open, resolved, closed
 
-**Defect by Status:**
-- Open: defect yang belum dikerjakan
-- In Progress: defect yang sedang dikerjakan
-- Resolved: defect yang sudah diperbaiki tapi belum diverifikasi
-- Closed: defect yang sudah diverifikasi dan ditutup
-- Rejected: defect yang ditolak (bukan defect atau duplicate)
+**Defects by Status:**
+- Open: defects not yet worked on
+- In Progress: defects being worked on
+- Resolved: defects fixed but not yet verified
+- Closed: defects verified and closed
+- Rejected: defects rejected (not a defect or duplicate)
 
-**Progress Aktual vs Rencana:**
-- Timeline rencana: kapan mulai, kapan selesai
-- Timeline aktual: kapan mulai, kapan selesai (atau progress saat ini)
-- Deviasi: berapa hari/minggu deviasi dari rencana
+**Actual Progress vs Plan:**
+- Planned timeline: when to start, when to finish
+- Actual timeline: when started, when finished (or current progress)
+- Deviation: how many days/weeks deviation from plan
 
-### 4. Isi Template SIT Report
+### 4. Fill SIT Report Template
 
-Isi setiap section template 02_SIT_REPORT.md dengan data proyek nyata:
+Fill each section of 02_SIT_REPORT.md template with real project data:
 
-**1. Pendahuluan**
-- Tujuan SIT Report: melaporkan hasil System Integration Test
-- Scope: modul/fitur yang diuji
-- Periode: tanggal mulai sampai tanggal selesai
-- Referensi: Test Plan, requirement dokumen
+**1. Introduction**
+- SIT Report purpose: report System Integration Test results
+- Scope: modules/features tested
+- Period: start date to end date
+- References: Test Plan, requirement documents
 
-**2. Ringkasan Eksekusi**
-- Total test case: berapa test case yang direncanakan
-- Test case dieksekusi: berapa yang sudah dieksekusi
-- Pass: berapa yang PASS
-- Fail: berapa yang FAIL
-- Blocked: berapa yang BLOCKED
-- Skipped: berapa yang SKIPPED
-- Pass rate: (PASS / dieksekusi) × 100%
+**2. Executive Summary**
+- Total test cases: how many test cases planned
+- Test cases executed: how many have been executed
+- Pass: how many PASS
+- Fail: how many FAIL
+- Blocked: how many BLOCKED
+- Skipped: how many SKIPPED
+- Pass rate: (PASS / executed) × 100%
 
-**3. Coverage Requirement**
-- Total requirement: berapa requirement yang harus diuji
-- Requirement diuji: berapa requirement yang sudah diuji
-- Coverage: (requirement diuji / total requirement) × 100%
+**3. Requirement Coverage**
+- Total requirements: how many requirements to be tested
+- Requirements tested: how many requirements have been tested
+- Coverage: (requirements tested / total requirements) × 100%
 
 **4. Defect Summary**
-- Total defect: berapa defect ditemukan
-- Defect by severity: Critical, Major, Minor, Cosmetic (open/resolved/closed)
-- Defect by status: Open, In Progress, Resolved, Closed, Rejected
-- Defect density: defect per modul/fitur
+- Total defects: how many defects found
+- Defects by severity: Critical, Major, Minor, Cosmetic (open/resolved/closed)
+- Defects by status: Open, In Progress, Resolved, Closed, Rejected
+- Defect density: defects per module/feature
 
-**5. Progress Aktual vs Rencana**
-- Timeline rencana: kapan mulai, kapan selesai
-- Timeline aktual: progress saat ini
-- Deviasi: berapa hari/minggu deviasi
+**5. Actual Progress vs Plan**
+- Planned timeline: when to start, when to finish
+- Actual timeline: current progress
+- Deviation: how many days/weeks deviation
 
-**6. Rekomendasi GO/NO-GO**
-- Keputusan: GO (lanjut ke UAT) atau NO-GO (tunda atau batalkan)
-- Syarat: apa yang harus dipenuhi sebelum lanjut
-- Dasar keputusan: metrik + defect (harus traceable ke data)
+**6. GO/NO-GO Recommendation**
+- Decision: GO (proceed to UAT) or NO-GO (delay or cancel)
+- Conditions: what must be met before proceeding
+- Decision basis: metrics + defects (must be traceable to data)
 
-Contoh rekomendasi yang benar:
-- ✅ "GO: exit criteria terpenuhi (0 open critical, pass rate 97%, coverage 95%)"
-- ✅ "NO-GO: masih ada 2 open defect critical, pass rate 89%, perlu fix dulu"
+Correct recommendation examples:
+- ✅ "GO: exit criteria met (0 open critical, pass rate 97%, coverage 95%)"
+- ✅ "NO-GO: still have 2 open critical defects, pass rate 89%, need to fix first"
 
-Contoh rekomendasi yang salah:
-- ❌ "Lanjut" (tidak ada dasar keputusan)
-- ❌ "Selesai" (tidak ada metrik)
+Incorrect recommendation examples:
+- ❌ "Proceed" (no decision basis)
+- ❌ "Done" (no metrics)
 
-### 5. Isi Template Test Execution Summary
+### 5. Fill Test Execution Summary Template
 
-Isi setiap section template 05_TEST_EXECUTION_SUMMARY.md dengan data proyek nyata:
+Fill each section of 05_TEST_EXECUTION_SUMMARY.md template with real project data:
 
-**1. Ringkasan Eksekusi**
-- Total test case: berapa test case yang direncanakan
-- Test case dieksekusi: berapa yang sudah dieksekusi
+**1. Executive Summary**
+- Total test cases: how many test cases planned
+- Test cases executed: how many have been executed
 - Pass/Fail/Blocked/Skipped
 - Pass rate
 
-**2. Coverage Requirement**
-- Total requirement
-- Requirement diuji
+**2. Requirement Coverage**
+- Total requirements
+- Requirements tested
 - Coverage %
 
 **3. Defect Summary**
-- Total defect
-- Defect by severity
-- Defect by status
-- Defect density per modul
+- Total defects
+- Defects by severity
+- Defects by status
+- Defect density per module
 
-**4. Progress Aktual vs Rencana**
-- Timeline rencana
-- Timeline aktual
-- Deviasi
+**4. Actual Progress vs Plan**
+- Planned timeline
+- Actual timeline
+- Deviation
 
-**5. Rekomendasi**
-- Keputusan GO/NO-GO
-- Syarat
-- Dasar keputusan (metrik + defect)
+**5. Recommendation**
+- GO/NO-GO decision
+- Conditions
+- Decision basis (metrics + defects)
 
-### 6. Verifikasi Laporan
+### 6. Verify Report
 
-Pastikan laporan memuat:
-- [ ] Metrik test yang benar (coverage, pass/fail, defect by severity/status)
-- [ ] Progress aktual vs rencana
-- [ ] Rekomendasi GO/NO-GO yang traceable ke data
-- [ ] Tidak ada angka yang dikarang (semua berdasarkan data eksekusi)
-- [ ] Pemisahan fakta (angka) dari rekomendasi (GO/NO-GO)
+Ensure report contains:
+- [ ] Correct test metrics (coverage, pass/fail, defects by severity/status)
+- [ ] Actual progress vs plan
+- [ ] GO/NO-GO recommendation traceable to data
+- [ ] No fabricated numbers (all based on execution data)
+- [ ] Separation of facts (numbers) from recommendations (GO/NO-GO)
 
-### 7. Laporkan Hasil
+### 7. Report Results
 
-Berikan laporan ringkas:
-- Path dokumen SIT Report yang dibuat
-- Path dokumen Test Execution Summary yang dibuat
-- Metrik utama: coverage, pass rate, defect count
-- Keputusan GO/NO-GO
-- Blocker atau field yang perlu dikonfirmasi
+Provide concise report:
+- Path of created SIT Report document
+- Path of created Test Execution Summary document
+- Key metrics: coverage, pass rate, defect count
+- GO/NO-GO decision
+- Blockers or fields needing confirmation
 
-## Output yang Diharapkan
+## Expected Output
 
-- Dokumen SIT Report yang lengkap dan sesuai template 02_SIT_REPORT.md
-- Dokumen Test Execution Summary yang lengkap dan sesuai template 05_TEST_EXECUTION_SUMMARY.md
-- Metrik test yang benar dan traceable ke data eksekusi
-- Rekomendasi GO/NO-GO yang didasarkan pada metrik + defect (bukan asumsi)
-- Pemisahan fakta (angka) dari rekomendasi (GO/NO-GO)
+- Complete SIT Report document following 02_SIT_REPORT.md template
+- Complete Test Execution Summary document following 05_TEST_EXECUTION_SUMMARY.md template
+- Correct test metrics traceable to execution data
+- GO/NO-GO recommendation based on metrics + defects (not assumptions)
+- Separation of facts (numbers) from recommendations (GO/NO-GO)
 
-## Template yang Dipakai
+## Templates Used
 
-Skill ini memakai template:
-- **02_SIT_REPORT.md** — untuk SIT Report
-- **05_TEST_EXECUTION_SUMMARY.md** — untuk Test Execution Summary
-- **09_QATM.md** — untuk standar QATM (struktur test case, execution status, bug lifecycle, metrik)
+This skill uses templates:
+- **02_SIT_REPORT.md** — for SIT Report
+- **05_TEST_EXECUTION_SUMMARY.md** — for Test Execution Summary
+- **09_QATM.md** — for QATM standard (test case structure, execution status, bug lifecycle, metrics)
 
 📄 [02_SIT_REPORT.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/02_SIT_REPORT.md) (v2.0)
 📄 [05_TEST_EXECUTION_SUMMARY.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/05_TEST_EXECUTION_SUMMARY.md) (v2.0)
-📄 [09_QATM.md](../../docs/templates/09_QATM.md) (v2.1 — salinan in-repo)
-📄 [QATM-COLUMNS.md](../../docs/templates/QATM-COLUMNS.md) — detail per-kolom QATM (96 kolom, 10 tab)
+📄 [09_QATM.md](../../docs/templates/09_QATM.md) (v2.1 — in-repo copy)
+📄 [QATM-COLUMNS.md](../../docs/templates/QATM-COLUMNS.md) — QATM per-column details (96 columns, 10 tabs)
 
-Lihat juga [`docs/LINKS.md`](../../docs/LINKS.md) untuk registry link dinamis.
+See also [`docs/LINKS.md`](../../docs/LINKS.md) for dynamic link registry.
 
-## QATM — Kolom yang Dibaca Skill Ini (Input Data)
+## QATM — Columns Read by This Skill (Input Data)
 
-Skill test-reporting MEMBACA data dari QATM sebagai sumber kebenaran. Berikut kolom-kolom yang wajib dipahami:
+The test-reporting skill READS data from QATM as the source of truth. Here are the columns that must be understood:
 
-### TC_Execution (Tab 3) — Sumber Data Metrik Eksekusi
+### TC_Execution (Tab 3) — Source of Execution Metrics Data
 
-| Kolom | Keterangan | Cara Hitung Metrik |
-|-------|-----------|--------------------|
-| A-G | [AUTO] Sync dari TC_Master | — |
-| H-Z (kolom tanggal) | [INPUT] Status per run: `TODO`/`PASSED`/`FAILED`/`BLOCKED` | Pass rate = PASSED / Total × 100% |
-| Z | [AUTO] Latest Status; FAILED > BLOCKED > IN PROGRESS > PASSED > TODO | Pakai langsung |
+| Column | Description | How to Calculate Metrics |
+|--------|-------------|-------------------------|
+| A-G | [AUTO] Sync from TC_Master | — |
+| H-Z (date columns) | [INPUT] Status per run: `TODO`/`PASSED`/`FAILED`/`BLOCKED` | Pass rate = PASSED / Total × 100% |
+| Z | [AUTO] Latest Status; FAILED > BLOCKED > IN PROGRESS > PASSED > TODO | Use directly |
 
-### API_Execution (Tab 5) — Sumber Data Metrik API
+### API_Execution (Tab 5) — Source of API Metrics Data
 
-| Kolom | Keterangan |
-|-------|-----------|
-| A-F | [AUTO] Sync dari API_Master |
-| G-Y (kolom tanggal) | [INPUT] Status per run |
+| Column | Description |
+|--------|-------------|
+| A-F | [AUTO] Sync from API_Master |
+| G-Y (date columns) | [INPUT] Status per run |
 | Z | [AUTO] Latest Status |
 
-### BugReport (Tab 6) — Sumber Data Defect (22 kolom: A-V)
+### BugReport (Tab 6) — Source of Defect Data (22 columns: A-V)
 
-| Kolom | Header | Arti untuk Reporting | Cara Hitung Metrik |
-|-------|--------|---------------------|--------------------|
+| Column | Header | Meaning for Reporting | How to Calculate Metrics |
+|--------|--------|----------------------|-------------------------|
 | A | Bug ID | Unique identifier | — |
-| C | Priority | `Critical`/`High`/`Medium`/`Low` | Defect by severity = count per Priority |
-| D | Status | `Open`/`In Progress`/`Fixed`/`Verified`/`Closed`/`Reopen`/`Won't Fix` | Defect by status = count per Status |
-| E | Feature | Fitur terdampak | Defect density = defect per Feature |
-| I | Environment | `Dev`/`Staging/UAT`/`Production` | Filter defect per env |
-| M | Related TC_ID | Link ke test case | Traceability defect → test case |
+| C | Priority | `Critical`/`High`/`Medium`/`Low` | Defects by severity = count per Priority |
+| D | Status | `Open`/`In Progress`/`Fixed`/`Verified`/`Closed`/`Reopen`/`Won't Fix` | Defects by status = count per Status |
+| E | Feature | Impacted feature | Defect density = defects per Feature |
+| I | Environment | `Dev`/`Staging/UAT`/`Production` | Filter defects per env |
+| M | Related TC_ID | Link to test case | Traceability defect → test case |
 
-**Open Blocker:** Status Open/In Progress/Reopen/Fixed/Verified/In Progress VAPT/Done VAPT + Priority Critical/High/Medium. Target: 0 sebelum production release.
+**Open Blocker:** Status Open/In Progress/Reopen/Fixed/Verified/In Progress VAPT/Done VAPT + Priority Critical/High/Medium. Target: 0 before production release.
 
-### Summary (Tab 1) — Sumber KPI Dashboard
+### Summary (Tab 1) — Source of Dashboard KPIs
 
-| Kolom | Arti untuk Reporting |
-|-------|---------------------|
-| Pass Rate | (PASSED / Total) × 100% — langsung pakai |
-| Open Blocker | Bug blocking release — target 0 |
-| Prod Bugs | Bug di Production |
+| Column | Meaning for Reporting |
+|--------|----------------------|
+| Pass Rate | (PASSED / Total) × 100% — use directly |
+| Open Blocker | Bugs blocking release — target 0 |
+| Prod Bugs | Bugs in Production |
 
-### TC_Master (Tab 2) — Sumber Coverage
+### TC_Master (Tab 2) — Source of Coverage
 
-| Kolom | Header | Arti untuk Reporting |
-|-------|--------|---------------------|
-| B | SubModul | Coverage per submodul |
-| C | TC_ID | Total test case planned |
-| D | Feature | Coverage per fitur |
+| Column | Header | Meaning for Reporting |
+|--------|--------|----------------------|
+| B | SubModule | Coverage per submodule |
+| C | TC_ID | Total test cases planned |
+| D | Feature | Coverage per feature |
 | E | Priority | Filter by priority |
 | N | [AUTO] Test Level | Smoke vs Regression |
 
-> **Detail lengkap semua kolom (dengan note sheet):** [`docs/templates/QATM-COLUMNS.md`](../../docs/templates/QATM-COLUMNS.md)
+> **Complete details of all columns (with note sheet):** [`docs/templates/QATM-COLUMNS.md`](../../docs/templates/QATM-COLUMNS.md)
 
-## Detail Per-Field Template 02_SIT_REPORT.md
+## Per-Field Details for 02_SIT_REPORT.md Template
 
-Berikut detail setiap field/section di template 02_SIT_REPORT.md — apa field itu, apa yang diisi, format/aturan, dan contoh isi yang benar vs salah.
+Below are details for each field/section in the 02_SIT_REPORT.md template — what the field is, what to fill in, format/rules, and correct vs incorrect examples.
 
-### Informasi Dokumen (Header)
+### Document Information (Header)
 
-| Field | Apa Diisi | Format | Contoh Benar |
-|-------|-----------|--------|-------------|
-| Nomor Dokumen | Identitas dokumen | `SIT/[KodeProyek]/[Modul]/[Tahun]` | `SIT/QA-PLATFORM/AI-REVIEW/2026` |
-| Versi | Versi dokumen | `1.0`, `1.1` | `1.0` |
-| Periode Testing | Rentang testing | `DD-MM-YYYY s/d DD-MM-YYYY` | `01-12-2026 s/d 05-12-2026` |
-| Tanggal Report | Tanggal laporan | `DD-MM-YYYY` | `08-12-2026` |
-| Status | Status SIT | `PASS`, `CONDITIONAL`, `NOT PASS` | `PASS` |
+| Field | What to Fill | Format | Correct Example |
+|-------|--------------|--------|-----------------|
+| Document Number | Document identity | `SIT/[ProjectCode]/[Module]/[Year]` | `SIT/QA-PLATFORM/AI-REVIEW/2026` |
+| Version | Document version | `1.0`, `1.1` | `1.0` |
+| Testing Period | Testing range | `DD-MM-YYYY to DD-MM-YYYY` | `01-12-2026 to 05-12-2026` |
+| Report Date | Report date | `DD-MM-YYYY` | `08-12-2026` |
+| Status | SIT status | `PASS`, `CONDITIONAL`, `NOT PASS` | `PASS` |
 
-### Section 1: Ringkasan Eksekutif
+### Section 1: Executive Summary
 
-| Field | Apa Diisi | Format | Contoh Benar | Contoh Salah |
-|-------|-----------|--------|-------------|-------------|
-| Ringkasan | Konteks SIT | Periode, environment, komponen yang diintegrasi | `SIT untuk modul Login dilaksanakan 01-05 Des 2026 di Staging` | `SIT selesai` |
-| Hasil Utama | Tabel metric vs target | Total TC, Execution Rate, Pass Rate, Open Blocker, Prod Bugs | Pass Rate 97% (target >= 95%) → PASS | — |
-| Status Keseluruhan | PASS/CONDITIONAL/NOT PASS + alasan | Status + justifikasi berdasarkan metrik | `PASS: Pass rate 97%, zero blocker` | `OK` |
-| Highlight Utama | Ringkasan angka kunci | Total dieksekusi, pass rate, total bug, critical/high bugs | `45/45 executed, 97% pass, 3 bugs (0 critical)` | — |
+| Field | What to Fill | Format | Correct Example | Incorrect Example |
+|-------|--------------|--------|-----------------|-------------------|
+| Summary | SIT context | Period, environment, integrated components | `SIT for Login module conducted Dec 1-5, 2026 in Staging` | `SIT done` |
+| Key Results | Metrics vs target table | Total TC, Execution Rate, Pass Rate, Open Blocker, Prod Bugs | Pass Rate 97% (target >= 95%) → PASS | — |
+| Overall Status | PASS/CONDITIONAL/NOT PASS + reasons | Status + justification based on metrics | `PASS: Pass rate 97%, zero blocker` | `OK` |
+| Main Highlights | Key numbers summary | Total executed, pass rate, total bugs, critical/high bugs | `45/45 executed, 97% pass, 3 bugs (0 critical)` | — |
 
-### Section 2: Tujuan SIT
+### Section 2: SIT Objectives
 
-| Field | Apa Diisi | Format |
-|-------|-----------|--------|
-| Objektif Testing | Tujuan integrasi | Validasi integrasi antar komponen, data flow, API contract, error handling |
-| Kriteria Keberhasilan | Kapan SIT PASS | Checklist terukur: Pass rate >= 95%, zero Critical/High blocker, all integration points working |
+| Field | What to Fill | Format |
+|-------|--------------|--------|
+| Testing Objectives | Integration objectives | Validate integration between components, data flow, API contracts, error handling |
+| Success Criteria | When SIT PASS | Measurable checklist: Pass rate >= 95%, zero Critical/High blocker, all integration points working |
 
-### Section 3: Scope Testing
+### Section 3: Testing Scope
 
-| Field | Apa Diisi | Format |
-|-------|-----------|--------|
-| Internal Component Integration | Komponen yang diintegrasi | Tabel: Komponen A, Komponen B, Jenis Integrasi, Test Coverage |
-| Data Flow Scenarios | Alur data | Create/Read/Update/Delete flow |
-| Error Handling | Error yang diuji | 400, 401, 403, 404, 500 |
-| Out of Scope | Yang TIDAK diuji | External integration, Performance, Security, UI/UX |
-| Test Environment | Environment detail | URL, database, services, test data |
+| Field | What to Fill | Format |
+|-------|--------------|--------|
+| Internal Component Integration | Integrated components | Table: Component A, Component B, Integration Type, Test Coverage |
+| Data Flow Scenarios | Data flows | Create/Read/Update/Delete flows |
+| Error Handling | Errors tested | 400, 401, 403, 404, 500 |
+| Out of Scope | What is NOT tested | External integration, Performance, Security, UI/UX |
+| Test Environment | Environment details | URL, database, services, test data |
 
-### Section 4: Ringkasan Eksekusi Test
+### Section 4: Test Execution Summary
 
-| Field | Apa Diisi | Format | Cara Hitung |
-|-------|-----------|--------|-------------|
-| Statistik Keseluruhan | Total, Dieksekusi, Passed, Failed, Blocked | Tabel: metric, count, persentase | Dari TC_Execution Latest Status |
-| Eksekusi per Komponen | Per komponen: total, passed, failed, blocked, pass rate | Tabel | Group by SubModul |
-| Eksekusi per Prioritas | Per priority: total, passed, failed, blocked, pass rate | Tabel | Group by Priority |
-| Timeline Eksekusi | Timeline harian | Hari 1: Setup & Smoke, Hari 2-3: Core, Hari 4: Error, Hari 5: Fix & Retest | — |
+| Field | What to Fill | Format | How to Calculate |
+|-------|--------------|--------|------------------|
+| Overall Statistics | Total, Executed, Passed, Failed, Blocked | Table: metric, count, percentage | From TC_Execution Latest Status |
+| Execution per Component | Per component: total, passed, failed, blocked, pass rate | Table | Group by SubModule |
+| Execution per Priority | Per priority: total, passed, failed, blocked, pass rate | Table | Group by Priority |
+| Execution Timeline | Daily timeline | Day 1: Setup & Smoke, Day 2-3: Core, Day 4: Error, Day 5: Fix & Retest | — |
 
-### Section 5: Analisis Bug
+### Section 5: Bug Analysis
 
-| Field | Apa Diisi | Format |
-|-------|-----------|--------|
-| Ringkasan Bug | Total, Resolved, Open | Dari BugReport |
-| Per Severity | Ditemukan, Resolved, Open per Critical/High/Medium/Low | Group by Priority |
-| Status Blocker | Open Blocker, Prod Bugs | Target: 0 |
-| Distribusi per Komponen | Critical/High/Medium/Low per komponen | Group by SubModul + Priority |
-| Bug Critical & High | Detail per bug | Bug ID, Severity, Status, Komponen, Deskripsi, Impact, Workaround, Resolusi |
+| Field | What to Fill | Format |
+|-------|--------------|--------|
+| Bug Summary | Total, Resolved, Open | From BugReport |
+| Per Severity | Found, Resolved, Open per Critical/High/Medium/Low | Group by Priority |
+| Blocker Status | Open Blocker, Prod Bugs | Target: 0 |
+| Distribution per Component | Critical/High/Medium/Low per component | Group by SubModule + Priority |
+| Critical & High Bugs | Details per bug | Bug ID, Severity, Status, Component, Description, Impact, Workaround, Resolution |
 
-### Section 6: Metric QATM
+### Section 6: QATM Metrics
 
-| Field | Apa Diisi | Format |
-|-------|-----------|--------|
-| QATM Spreadsheet URL | Link sheet | Full URL |
-| Spreadsheet ID | ID sheet | 44-character ID |
-| Metric Utama | Pass Rate, Open Blocker, Prod Bugs, Execution Rate | Dari Summary tab |
+| Field | What to Fill | Format |
+|-------|--------------|--------|
+| QATM Spreadsheet URL | Sheet link | Full URL |
+| Spreadsheet ID | Sheet ID | 44-character ID |
+| Key Metrics | Pass Rate, Open Blocker, Prod Bugs, Execution Rate | From Summary tab |
 
-### Section 7: Kesimpulan & Rekomendasi
+### Section 7: Conclusions & Recommendations
 
-| Field | Apa Diisi | Format | Contoh Benar | Contoh Salah |
-|-------|-----------|--------|-------------|-------------|
-| Kesimpulan | Ringkasan hasil SIT | 2-3 kalimat | `SIT PASS: semua integrasi berfungsi, pass rate 97%, zero blocker` | `Selesai` |
-| Rekomendasi | GO/NO-GO ke UAT | GO atau NO-GO + syarat | `GO: lanjut ke UAT sesuai jadwal` atau `NO-GO: perbaiki 2 bug critical dulu` | `Lanjut` |
-| Catatan Tambahan | Informasi tambahan | Known issues, workaround, lesson learned | `Bug MED-003 punya workaround: refresh halaman` | — |
+| Field | What to Fill | Format | Correct Example | Incorrect Example |
+|-------|--------------|--------|-----------------|-------------------|
+| Conclusion | SIT results summary | 2-3 sentences | `SIT PASS: all integrations working, pass rate 97%, zero blocker` | `Done` |
+| Recommendation | GO/NO-GO to UAT | GO or NO-GO + conditions | `GO: proceed to UAT as scheduled` or `NO-GO: fix 2 critical bugs first` | `Proceed` |
+| Additional Notes | Additional information | Known issues, workarounds, lessons learned | `Bug MED-003 has workaround: refresh page` | — |
 
-## Detail Per-Field Template 05_TEST_EXECUTION_SUMMARY.md
+## Per-Field Details for 05_TEST_EXECUTION_SUMMARY.md Template
 
-Berikut detail setiap field/section di template 05_TEST_EXECUTION_SUMMARY.md.
+Below are details for each field/section in the 05_TEST_EXECUTION_SUMMARY.md template.
 
-### Informasi Dokumen (Header)
+### Document Information (Header)
 
-| Field | Apa Diisi | Format |
-|-------|-----------|--------|
-| Nomor Dokumen | Identitas | `TES/[KodeProyek]/[Modul]/[Tahun]` |
-| Versi | Versi | `1.0` |
-| Periode Testing | Rentang | `DD-MM-YYYY s/d DD-MM-YYYY` |
-| Tanggal Laporan | Tanggal | `DD-MM-YYYY` |
-| Kesiapan UAT | Status | `READY` atau `NOT READY` |
+| Field | What to Fill | Format |
+|-------|--------------|--------|
+| Document Number | Identity | `TES/[ProjectCode]/[Module]/[Year]` |
+| Version | Version | `1.0` |
+| Testing Period | Range | `DD-MM-YYYY to DD-MM-YYYY` |
+| Report Date | Date | `DD-MM-YYYY` |
+| UAT Readiness | Status | `READY` or `NOT READY` |
 
-### Ringkasan Eksekutif
+### Executive Summary
 
-| Field | Apa Diisi | Format | Contoh Benar | Contoh Salah |
-|-------|-----------|--------|-------------|-------------|
-| Status Keseluruhan | Penyelesaian, Pass Rate, Kesiapan UAT | 3 angka + status | `100% complete, 97% pass, READY FOR UAT` | `OK` |
-| Metric Utama | Total TC, Executed, Passed, Failed, Blocked, Bugs, Open Blocker, Prod Bugs | Tabel: metric, value, status | `Open Blocker: 0 → PASS` | — |
-| Keputusan Kesiapan UAT | READY atau NOT READY + kriteria | Checklist terukur | `READY: pass rate 97% >= 95%, Open Blocker 0` | `READY` (tanpa justifikasi) |
+| Field | What to Fill | Format | Correct Example | Incorrect Example |
+|-------|--------------|--------|-----------------|-------------------|
+| Overall Status | Completion, Pass Rate, UAT Readiness | 3 numbers + status | `100% complete, 97% pass, READY FOR UAT` | `OK` |
+| Key Metrics | Total TC, Executed, Passed, Failed, Blocked, Bugs, Open Blocker, Prod Bugs | Table: metric, value, status | `Open Blocker: 0 → PASS` | — |
+| UAT Readiness Decision | READY or NOT READY + criteria | Measurable checklist | `READY: pass rate 97% >= 95%, Open Blocker 0` | `READY` (no justification) |
 
-### Status Eksekusi Test
+### Test Execution Status
 
-| Field | Apa Diisi | Format |
-|-------|-----------|--------|
-| Eksekusi per Jenis Test | Functional (Web), Functional (Mobile), API, Integration | Tabel per jenis: total, executed, passed, failed, blocked, pass rate |
-| Eksekusi per Feature | Per fitur | Tabel: total, executed, passed, failed, pass rate, status |
-| Eksekusi per Priority | Critical, High, Medium, Low | Tabel: total, executed, passed, failed, pass rate |
+| Field | What to Fill | Format |
+|-------|--------------|--------|
+| Execution per Test Type | Functional (Web), Functional (Mobile), API, Integration | Table per type: total, executed, passed, failed, blocked, pass rate |
+| Execution per Feature | Per feature | Table: total, executed, passed, failed, pass rate, status |
+| Execution per Priority | Critical, High, Medium, Low | Table: total, executed, passed, failed, pass rate |
 
-### Ringkasan Bug
+### Bug Summary
 
-| Field | Apa Diisi | Format |
-|-------|-----------|--------|
-| Statistik Bug | Total, Resolved, Open | Dari BugReport |
-| Distribusi per Severity | Per Critical/High/Medium/Low: Total, Open, In Progress, Fixed, Verified, Closed | Group by Priority + Status |
-| Distribusi per Feature | Per fitur: Critical/High/Medium/Low, Total, Open | Group by Feature + Priority |
-| Bug Critical & High | Detail per bug + dampak UAT | Bug ID, Severity, Status, Deskripsi, Dampak, Resolusi, Dampak UAT |
-| Bug Trend | Timeline bug | Tanggal, New Bugs, Resolved, Open Cumulative + analisis trend |
+| Field | What to Fill | Format |
+|-------|--------------|--------|
+| Bug Statistics | Total, Resolved, Open | From BugReport |
+| Distribution per Severity | Per Critical/High/Medium/Low: Total, Open, In Progress, Fixed, Verified, Closed | Group by Priority + Status |
+| Distribution per Feature | Per feature: Critical/High/Medium/Low, Total, Open | Group by Feature + Priority |
+| Critical & High Bugs | Details per bug + UAT impact | Bug ID, Severity, Status, Description, Impact, Resolution, UAT Impact |
+| Bug Trend | Bug timeline | Date, New Bugs, Resolved, Open Cumulative + trend analysis |
 
-### Status Environment
+### Environment Status
 
-| Field | Apa Diisi | Format |
-|-------|-----------|--------|
-| Kesiapan Environment | Dev, Staging, UAT: URL, Status, Issues, Ready | Tabel per env |
-| Checklist UAT Environment | Deployed, test data, test accounts, integration, infrastructure | Checklist |
+| Field | What to Fill | Format |
+|-------|--------------|--------|
+| Environment Readiness | Dev, Staging, UAT: URL, Status, Issues, Ready | Table per env |
+| UAT Environment Checklist | Deployed, test data, test accounts, integration, infrastructure | Checklist |
 
 ### Outstanding Items
 
-| Field | Apa Diisi | Format |
-|-------|-----------|--------|
-| Item Critical | Yang HARUS selesai sebelum UAT | Tabel: item, PIC, ETA, status |
-| Item Non-Critical | Bisa defer ke post-UAT | Tabel: item, PIC, target, notes |
+| Field | What to Fill | Format |
+|-------|--------------|--------|
+| Critical Items | What MUST be completed before UAT | Table: item, PIC, ETA, status |
+| Non-Critical Items | Can defer to post-UAT | Table: item, PIC, target, notes |
 
 ### QATM Metrics
 
-| Field | Apa Diisi | Format |
-|-------|-----------|--------|
-| QATM URL + ID | Link sheet | Full URL + 44-char ID |
-| Metric Utama | Web/API/Mobile Pass Rate, Open Blocker, Prod Bugs, Execution Rate | Tabel: metric, value, target, status |
-| Sumber Data | TC_Master, API_Master, BugReport count | Jumlah per tab |
+| Field | What to Fill | Format |
+|-------|--------------|--------|
+| QATM URL + ID | Sheet link | Full URL + 44-char ID |
+| Key Metrics | Web/API/Mobile Pass Rate, Open Blocker, Prod Bugs, Execution Rate | Table: metric, value, target, status |
+| Data Source | TC_Master, API_Master, BugReport count | Count per tab |
 
-### Rekomendasi
+### Recommendation
 
-| Field | Apa Diisi | Format | Contoh Benar |
-|-------|-----------|--------|-------------|
-| Rekomendasi | GO/NO-GO + syarat | `READY FOR UAT` atau `NOT READY` + justifikasi metrik | `READY FOR UAT: pass rate 97%, 0 open blocker, environment stabil` |
+| Field | What to Fill | Format | Correct Example |
+|-------|--------------|--------|-----------------|
+| Recommendation | GO/NO-GO + conditions | `READY FOR UAT` or `NOT READY` + metrics justification | `READY FOR UAT: pass rate 97%, 0 open blocker, environment stable` |
 
-Untuk contoh laporan terisi, lihat:
-- [`examples/sit-report-contoh.md`](../../examples/sit-report-contoh.md)
-- [`examples/execution-summary-contoh.md`](../../examples/execution-summary-contoh.md)
+For filled report examples, see:
+- [`examples/sit-report-example.md`](../../examples/sit-report-example.md)
+- [`examples/execution-summary-example.md`](../../examples/execution-summary-example.md)
 
-## Cara Verifikasi
+## Verification Steps
 
-1. Pastikan metrik test benar (coverage, pass/fail, defect by severity/status)
-2. Pastikan progress aktual vs rencana jelas
-3. Pastikan rekomendasi GO/NO-GO traceable ke data (metrik + defect)
-4. Pastikan tidak ada angka yang dikarang (semua berdasarkan data eksekusi)
-5. Pastikan pemisahan fakta (angka) dari rekomendasi (GO/NO-GO)
-6. Pastikan tidak ada field yang dikarang (bila konteks tidak cukup, tanya user)
+1. Ensure test metrics are correct (coverage, pass/fail, defects by severity/status)
+2. Ensure actual progress vs plan is clear
+3. Ensure GO/NO-GO recommendation is traceable to data (metrics + defects)
+4. Ensure no fabricated numbers (all based on execution data)
+5. Ensure separation of facts (numbers) from recommendations (GO/NO-GO)
+6. Ensure no fabricated fields (if context is insufficient, ask user)
 
-## Batasan
+## Limitations
 
-- Skill ini adalah panduan agent, bukan worker QA Platform otomatis
-- Skill ini tidak menyediakan Risk Matrix detail — itu fitur Fase 2 QA Platform
-- Skill ini tidak menyediakan Lesson Learned detail — itu fitur Fase 2
-- Skill ini tidak menyediakan QATM dinamis — itu fitur Fase 2
-- Skill ini tidak menyediakan closure report (template 06) — itu DITUNDA (bukan bagian v1)
-- Skill ini tidak menyediakan performance/security/regression report — itu bukan bagian v1
-- Skill ini tidak mengotorisasi keputusan GO/NO-GO — keputusan akhir ada di stakeholder
-- Skill ini hanya memakai QATM yang sudah ada — bukan QATM dinamis (Fase 2)
+- This skill is an agent guide, not an automatic QA Platform worker
+- This skill does not provide detailed Risk Matrix — that's a Phase 2 QA Platform feature
+- This skill does not provide detailed Lesson Learned — that's a Phase 2 feature
+- This skill does not provide dynamic QATM — that's a Phase 2 feature
+- This skill does not provide closure report (template 06) — that's DEFERRED (not part of v1)
+- This skill does not provide performance/security/regression reports — those are not part of v1
+- This skill does not authorize GO/NO-GO decisions — final decision is with stakeholders
+- This skill only uses existing QATM — not dynamic QATM (Phase 2)
 
-## Format Laporan Akhir
+## Final Report Format
 
 ```text
-SIT Report: [path dokumen]
-Execution Summary: [path dokumen]
+SIT Report: [document path]
+Execution Summary: [document path]
 Coverage: [X%]
 Pass rate: [Y%]
-Defect: [Z total, A critical, B major, C minor]
-Progress: [aktual vs rencana]
-Keputusan: [GO | NO-GO]
-Blocker: [jika ada]
+Defects: [Z total, A critical, B major, C minor]
+Progress: [actual vs plan]
+Decision: [GO | NO-GO]
+Blockers: [if any]
 ```
 
-## Standar yang Ditegakkan Skill Ini
+## Standards Enforced by This Skill
 
-### Standar ISTQB CTAL-TM (Monitoring & Control)
+### ISTQB CTAL-TM Standards (Monitoring & Control)
 
-**Standar apa:**
-- Laporan test harus memisahkan fakta (angka hasil eksekusi) dari rekomendasi (GO/NO-GO + syarat)
-- Rekomendasi GO/NO-GO harus didasarkan pada metrik + defect (bukan asumsi)
-- Metrik test harus traceable ke data eksekusi (bukan dikarang)
-- Progress aktual vs rencana harus dilaporkan
-- Defect harus dilaporkan by severity dan status
-- Coverage requirement harus dihitung
+**What standards:**
+- Test reports must separate facts (execution result numbers) from recommendations (GO/NO-GO + conditions)
+- GO/NO-GO recommendations must be based on metrics + defects (not assumptions)
+- Test metrics must be traceable to execution data (not fabricated)
+- Actual progress vs plan must be reported
+- Defects must be reported by severity and status
+- Requirement coverage must be calculated
 
-**Sumber:**
-- ISTQB CTAL-TM Syllabus (2019) — Certified Tester Advanced Level: Test Manager, bab Monitoring & Control
+**Sources:**
+- ISTQB CTAL-TM Syllabus (2019) — Certified Tester Advanced Level: Test Manager, chapter Monitoring & Control
 - ISTQB CTFL Syllabus (2018) — Certified Tester Foundation Level
-- Materi Confluence CTAL-TM: digitalperuri, space TEST, folder "Team Knowledge & Improvement"
+- Confluence CTAL-TM materials: digitalperuri, space TEST, folder "Team Knowledge & Improvement"
 
-**Langkah verifikasi:**
-1. Check laporan memisahkan fakta (angka) dari rekomendasi (GO/NO-GO)
-2. Check rekomendasi GO/NO-GO didasarkan pada metrik + defect (traceable)
-3. Check metrik test traceable ke data eksekusi (bukan dikarang)
-4. Check progress aktual vs rencana dilaporkan
-5. Check defect dilaporkan by severity dan status
-6. Check coverage requirement dihitung
+**Verification steps:**
+1. Check report separates facts (numbers) from recommendations (GO/NO-GO)
+2. Check GO/NO-GO recommendation is based on metrics + defects (traceable)
+3. Check test metrics are traceable to execution data (not fabricated)
+4. Check actual progress vs plan is reported
+5. Check defects are reported by severity and status
+6. Check requirement coverage is calculated
 
-### Standar Metrik Test Reporting
+### Test Reporting Metrics Standards
 
-**Standar apa:**
-- Coverage requirement: (requirement diuji / total requirement) × 100%
-- Pass rate: (PASS / dieksekusi) × 100%
-- Defect density: defect per modul/fitur
-- Defect by severity: Critical, Major, Minor, Cosmetic
-- Defect by status: Open, In Progress, Resolved, Closed, Rejected
-- Progress aktual vs rencana: deviasi dari timeline
+**What standards:**
+- Requirement coverage: (requirements tested / total requirements) × 100%
+- Pass rate: (PASS / executed) × 100%
+- Defect density: defects per module/feature
+- Defects by severity: Critical, Major, Minor, Cosmetic
+- Defects by status: Open, In Progress, Resolved, Closed, Rejected
+- Actual progress vs plan: deviation from timeline
 
-**Sumber:**
-- ISTQB CTAL-TM Syllabus (2019) — bab Monitoring & Control
-- ISTQB CTFL Syllabus (2018) — bab Test Measurement
-- QATM (QA Test Management) template yang sudah ada di repo internal
+**Sources:**
+- ISTQB CTAL-TM Syllabus (2019) — chapter Monitoring & Control
+- ISTQB CTFL Syllabus (2018) — chapter Test Measurement
+- Existing QATM (QA Test Management) templates in internal repo
 
-**Langkah verifikasi:**
-1. Check coverage requirement dihitung dengan benar
-2. Check pass rate dihitung dengan benar
-3. Check defect density dihitung per modul/fitur
-4. Check defect dilaporkan by severity (Critical, Major, Minor, Cosmetic)
-5. Check defect dilaporkan by status (Open, In Progress, Resolved, Closed, Rejected)
-6. Check progress aktual vs rencana dilaporkan (deviasi dari timeline)
+**Verification steps:**
+1. Check requirement coverage is calculated correctly
+2. Check pass rate is calculated correctly
+3. Check defect density is calculated per module/feature
+4. Check defects are reported by severity (Critical, Major, Minor, Cosmetic)
+5. Check defects are reported by status (Open, In Progress, Resolved, Closed, Rejected)
+6. Check actual progress vs plan is reported (deviation from timeline)
 
-### Standar Template qa-document-templates
+### qa-document-templates Standards
 
-**Standar apa:**
-- Dokumen harus mengikuti format template 02_SIT_REPORT.md dan 05_TEST_EXECUTION_SUMMARY.md (v2.0)
-- Bahasa Indonesia primary, istilah teknis English
-- Keputusan PASS/FAIL dan GO/NO-GO tetap English
+**What standards:**
+- Documents must follow 02_SIT_REPORT.md and 05_TEST_EXECUTION_SUMMARY.md template formats (v2.0)
+- English primary, technical terms in English
+- PASS/FAIL and GO/NO-GO decisions remain in English
 
-**Sumber:**
-- Template 02_SIT_REPORT.md di repo Samuelpangestu/qa-document-templates (v2.0)
-- Template 05_TEST_EXECUTION_SUMMARY.md di repo Samuelpangestu/qa-document-templates (v2.0)
+**Sources:**
+- Template 02_SIT_REPORT.md in Samuelpangestu/qa-document-templates repo (v2.0)
+- Template 05_TEST_EXECUTION_SUMMARY.md in Samuelpangestu/qa-document-templates repo (v2.0)
 
-**Langkah verifikasi:**
-1. Check dokumen mengikuti struktur template 02 dan 05
-2. Check bahasa Indonesia primary, istilah teknis English
-3. Check keputusan GO/NO-GO dalam English
+**Verification steps:**
+1. Check documents follow templates 02 and 05 structure
+2. Check English primary, technical terms in English
+3. Check GO/NO-GO decisions in English
 
 ## References
 
-Skill ini diadaptasi dari:
-- ISTQB CTAL-TM Syllabus (2019) — Certified Tester Advanced Level: Test Manager, bab Monitoring & Control
-- ISTQB CTFL Syllabus (2018) — Certified Tester Foundation Level, bab Test Measurement
-- Materi Confluence CTAL-TM: digitalperuri, space TEST, folder "Team Knowledge & Improvement"
-- QATM (QA Test Management) template yang sudah ada di repo internal
-- Template 02_SIT_REPORT.md di repo Samuelpangestu/qa-document-templates (v2.0)
-- Template 05_TEST_EXECUTION_SUMMARY.md di repo Samuelpangestu/qa-document-templates (v2.0)
+This skill is adapted from:
+- ISTQB CTAL-TM Syllabus (2019) — Certified Tester Advanced Level: Test Manager, chapter Monitoring & Control
+- ISTQB CTFL Syllabus (2018) — Certified Tester Foundation Level, chapter Test Measurement
+- Confluence CTAL-TM materials: digitalperuri, space TEST, folder "Team Knowledge & Improvement"
+- Existing QATM (QA Test Management) templates in internal repo
+- Template 02_SIT_REPORT.md in Samuelpangestu/qa-document-templates repo (v2.0)
+- Template 05_TEST_EXECUTION_SUMMARY.md in Samuelpangestu/qa-document-templates repo (v2.0)

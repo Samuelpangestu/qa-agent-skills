@@ -198,6 +198,18 @@ Tidak ada 10 baris literal yang dikutip, dan angka itu berasal dari pemakaian va
 - Marker harus di baris yang sama atau baris sebelumnya dari pattern yang di-izinkan.
 - Reviewer **TIDAK** perlu flag pattern yang punya marker, tapi tetap bisa SUGGESTION untuk verifikasi.
 
+### R22: English Content for Repo Documentation
+- **Severity:** SUGGESTION
+- **Rule:** Repository content (README, SKILL.md, docs/, comments) should be in English when possible to improve accessibility and maintainability.
+- **Exceptions (Bahasa Indonesia allowed):**
+  - Domain-specific terms (QATM, Peruri, INADigital product names)
+  - User quotes and examples from actual conversations
+  - Templates that must remain in Bahasa Indonesia (e.g., specific Peruri document formats)
+  - Column names in QATM tables (TC_Master, API_Master, etc.)
+  - Code comments explaining Bahasa Indonesia-specific business logic
+- **Compliance:** SUGGESTION to translate non-English content to English, but do not block MR for this. Prioritize clarity and accuracy over language.
+- **Rationale:** English-first policy improves international collaboration while preserving domain-specific terminology.
+
 ### Severity R4/R7 Clarification
 **R4 (Execution Tag):**
 - **BLOCKER** bila:
