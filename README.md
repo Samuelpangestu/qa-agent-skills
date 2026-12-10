@@ -1,184 +1,184 @@
 # QA Agent Skills
 
-Repo public berisi **skill AI agent untuk QA** yang bisa dipakai langsung oleh tim QA. Skill ini adalah panduan agent untuk membuat, memperbaiki, dan menjalankan test automation serta dokumentasi test (Test Plan, SIT Report, UAT Report, dll).
+Public repository containing **AI agent skills for QA** that can be used directly by QA teams. These skills are agent guides for creating, fixing, and running test automation and test documentation (Test Plan, SIT Report, UAT Report, etc.).
 
-## Prasyarat
+## Prerequisites
 
-| Kebutuhan | Versi Minimum | Untuk Skill |
-|-----------|---------------|-------------|
+| Requirement | Minimum Version | For Skills |
+|-------------|-----------------|------------|
 | Node.js | v18+ | `qa-web-automation`, `qa-web-automation-peruri` |
 | Playwright | v1.40+ | `qa-web-automation`, `qa-web-automation-peruri` |
 | Python | v3.8+ | `ai-review-compliance` (review.py) |
-| Git | v2.30+ | Semua skill |
+| Git | v2.30+ | All skills |
 
-**Catatan penting:** Skill automation (`qa-web-automation`) menyediakan aplikasi demo login sederhana di `examples/qa-web-automation/demo-app/` untuk testing end-to-end. Untuk proyek nyata, QA harus menyediakan aplikasi sendiri.
+**Important note:** The automation skills (`qa-web-automation`) provide a simple demo login application in `examples/qa-web-automation/demo-app/` for end-to-end testing. For real projects, QA must provide their own application.
 
-## Decision Tree — Mau Apa? Pakai Skill Ini
+## Decision Tree — What Do You Need? Use This Skill
 
 ```
-Apakah kamu perlu...
+Do you need to...
 
-├─ 📄 DOKUMEN PERENCANAAN
-│  ├─ Buat Test Plan baru dari nol?
-│  │  └─ → pakai test-plan-doc
-│  └─ Kelola scope, jadwal, risiko, monitoring test?
-│     └─ → pakai test-manager
+├─ 📄 PLANNING DOCUMENTS
+│  ├─ Create a new Test Plan from scratch?
+│  │  └─ → use test-plan-doc
+│  └─ Manage scope, schedule, risks, test monitoring?
+│     └─ → use test-manager
 │
-├─ 🎯 SKENARIO / TEST CASE QATM
-│  └─ Generate skenario/test case siap QATM dari PRD/AC/requirement?
-│     └─ → pakai qatm-content-generator
+├─ 🎯 QATM SCENARIOS / TEST CASES
+│  └─ Generate QATM-ready scenarios/test cases from PRD/AC/requirements?
+│     └─ → use qatm-content-generator
 │
 ├─ 📚 PRODUCT KNOWLEDGE
-│  └─ Dokumentasi product knowledge (architecture, user journey, capability matrix)?
-│     └─ → pakai product-knowledge
+│  └─ Product knowledge documentation (architecture, user journey, capability matrix)?
+│     └─ → use product-knowledge
 │
-├─ 📊 LAPORAN & DOKUMEN EKSEKUSI
-│  ├─ Buat SIT Report dari hasil testing?
-│  ├─ Buat Execution Summary?
-│  │  └─ → pakai test-reporting
-│  └─ Buat UAT Report untuk user acceptance?
-│     └─ → pakai uat-doc
+├─ 📊 REPORTS & EXECUTION DOCUMENTS
+│  ├─ Create SIT Report from test results?
+│  ├─ Create Execution Summary?
+│  │  └─ → use test-reporting
+│  └─ Create UAT Report for user acceptance?
+│     └─ → use uat-doc
 │
 ├─ 🤖 TEST AUTOMATION (PLAYWRIGHT)
-│  ├─ Proyek umum (bukan INADigital)?
-│  │  └─ → pakai qa-web-automation
-│  └─ Repo INADigital dengan Speed lane?
-│     └─ → pakai qa-web-automation-peruri
+│  ├─ General projects (not INADigital)?
+│  │  └─ → use qa-web-automation
+│  └─ INADigital repos with Speed lane?
+│     └─ → use qa-web-automation-peruri
 │
 ├─ ✅ REVIEW & COMPLIANCE
-│  ├─ Cek code sebelum MR agar minim feedback AI reviewer?
-│  │  └─ → pakai ai-review-compliance
-│  └─ Review application code untuk security & data integrity?
-│     └─ → pakai qa-application-review
+│  ├─ Check code before MR to minimize AI reviewer feedback?
+│  │  └─ → use ai-review-compliance
+│  └─ Review application code for security & data integrity?
+│     └─ → use qa-application-review
 │
-└─ 🧪 TESTING SKILL
-   └─ Validasi & testing skill QA agent (loop MR, verifikasi)?
-      └─ → pakai qa-skills-testing
+└─ 🧪 TESTING SKILLS
+   └─ Validate & test QA agent skills (loop MR, verify)?
+      └─ → use qa-skills-testing
 ```
 
-## Perbedaan Skill yang Sering Membingungkan
+## Skills That Are Often Confused
 
 ### qatm-content-generator vs test-manager
 
-| Aspek | qatm-content-generator | test-manager |
-|-------|------------------------|--------------|
-| **Fokus** | Generate baris skenario QATM dari PRD/AC | Perencanaan + monitoring + GO/NO-GO |
-| **Output** | Tabel markdown siap copy-paste ke TC_Master/API_Master | Laporan monitoring & rekomendasi |
-| **Kapan pakai** | "Generate skenario login dari PRD ini" | "Apakah kita siap release? GO/NO-GO?" |
-| **Hubungan** | Menghasilkan INPUT untuk QATM | Membaca QATM untuk monitoring & keputusan |
+| Aspect | qatm-content-generator | test-manager |
+|--------|------------------------|--------------|
+| **Focus** | Generate QATM scenario rows from PRD/AC | Planning + monitoring + GO/NO-GO |
+| **Output** | Markdown tables ready to copy-paste to TC_Master/API_Master | Monitoring reports & recommendations |
+| **When to use** | "Generate login scenarios from this PRD" | "Are we ready for release? GO/NO-GO?" |
+| **Relationship** | Produces INPUT for QATM | Reads QATM for monitoring & decisions |
 
 ### test-plan-doc vs test-manager
 
-| Aspek | test-plan-doc | test-manager |
-|-------|---------------|--------------|
-| **Fokus** | Generate dokumen Test Plan | Perencanaan + monitoring + GO/NO-GO |
-| **Output** | File markdown (Test Plan) | Laporan monitoring & rekomendasi |
-| **Kapan pakai** | Butuh dokumen Test Plan dari template | Butuh analisis metrik, risiko, keputusan |
-| **Contoh** | "Buatkan test plan untuk fitur login" | "Apakah kita siap release? GO/NO-GO?" |
+| Aspect | test-plan-doc | test-manager |
+|--------|---------------|--------------|
+| **Focus** | Generate Test Plan document | Planning + monitoring + GO/NO-GO |
+| **Output** | Markdown file (Test Plan) | Monitoring reports & recommendations |
+| **When to use** | Need Test Plan document from template | Need metrics analysis, risks, decisions |
+| **Example** | "Create a test plan for the login feature" | "Are we ready for release? GO/NO-GO?" |
 
 ### qa-web-automation vs qa-web-automation-peruri
 
-| Aspek | qa-web-automation | qa-web-automation-peruri |
-|-------|-------------------|--------------------------|
-| **Scope** | Proyek apa pun | Khusus repo INADigital Speed lane |
-| **Helper** | Playwright standar | `@peruri-qa/web-test-core` + resolveUtils |
-| **Struktur** | Bebas | `tests/speed/<project>/<module>/<submodule>/<feature>/<scenario>.spec.ts` |
-| **Prasyarat** | Node.js + Playwright | Akses repo internal INADigital + package internal |
-| **Demo app** | Ada (examples/qa-web-automation/demo-app/) | Tidak ada (butuh repo internal) |
+| Aspect | qa-web-automation | qa-web-automation-peruri |
+|--------|-------------------|--------------------------|
+| **Scope** | Any project | Specific to INADigital Speed lane repos |
+| **Helper** | Standard Playwright | `@peruri-qa/web-test-core` + resolveUtils |
+| **Structure** | Free-form | `tests/speed/<project>/<module>/<submodule>/<feature>/<scenario>.spec.ts` |
+| **Prerequisites** | Node.js + Playwright | Access to INADigital internal repos + internal packages |
+| **Demo app** | Available (examples/qa-web-automation/demo-app/) | Not available (requires internal repos) |
 
 ## Quick Start — End-to-End
 
-### Skenario: QA baru mendapat fitur login untuk di-test
+### Scenario: QA receives a login feature to test
 
-**Langkah 1: Buat Test Plan**
+**Step 1: Create Test Plan**
 ```
-Prompt: "Buatkan test plan untuk fitur login berdasarkan requirement ini: [paste requirement]"
-Skill yang dipakai: test-plan-doc
-```
-
-**Langkah 2: Buat Test Automation**
-```
-Prompt: "Buatkan test automation Playwright untuk skenario login di test plan"
-Skill yang dipakai: qa-web-automation
+Prompt: "Create a test plan for the login feature based on this requirement: [paste requirement]"
+Skill used: test-plan-doc
 ```
 
-**Langkah 3: Jalankan Test**
+**Step 2: Create Test Automation**
+```
+Prompt: "Create Playwright test automation for the login scenarios in the test plan"
+Skill used: qa-web-automation
+```
+
+**Step 3: Run Tests**
 ```bash
-# Setup demo app (untuk latihan)
+# Setup demo app (for practice)
 cd examples/qa-web-automation/demo-app && npm install && npm start &
 
-# Jalankan test
+# Run tests
 cd examples/qa-web-automation && npm install && npx playwright test
 ```
 
-**Langkah 4: Review Code Sebelum Commit**
+**Step 4: Review Code Before Commit**
 ```bash
 python3 scripts/review.py --self tests/
 ```
 
-**Langkah 5: Buat Laporan**
+**Step 5: Create Report**
 ```
-Prompt: "Buatkan SIT report dari hasil testing ini: [paste hasil]"
-Skill yang dipakai: test-reporting
-```
-
-**Langkah 6: Monitoring & GO/NO-GO**
-```
-Prompt: "Berdasarkan hasil testing, apakah kita siap release?"
-Skill yang dipakai: test-manager
+Prompt: "Create a SIT report from these test results: [paste results]"
+Skill used: test-reporting
 ```
 
-## Daftar Skill
+**Step 6: Monitoring & GO/NO-GO**
+```
+Prompt: "Based on the test results, are we ready for release?"
+Skill used: test-manager
+```
 
-| Skill | Deskripsi | Output |
-|-------|-----------|--------|
-| `qa-web-automation` | Playwright automation umum — buat/perbaiki/jalankan test web automation | Source code `.spec.ts` |
-| `qa-web-automation-peruri` | Playwright automation spesifik Peruri Speed lane | Source code `.spec.ts` |
-| `qatm-content-generator` | Generate content untuk semua 12 tab QATM dari PRD/AC/API doc | Baris TC_Master, API_Master, BugReport, VAPT, dll (tabel markdown) |
-| `test-manager` | Perencanaan dan monitoring pengujian sesuai ISTQB CTAL-TM | Laporan monitoring + GO/NO-GO |
-| `test-plan-doc` | Generator dokumen Test Plan dari template | File Test Plan markdown |
-| `uat-doc` | Generator dokumen UAT dari template | File UAT Report markdown |
-| `test-reporting` | Generator SIT Report + Execution Summary | File laporan markdown |
-| `ai-review-compliance` | Rule AI review (R1-R21) + CLI self-check (review.py) | Code compliant + laporan review |
-| `qa-application-review` | Static analysis application-level QA rules (QA-PRD-002/004, QA-SEC-001..005) | Compliance report markdown |
-| `product-knowledge` | Dokumentasi product knowledge dengan visual wajib (architecture, user journey, capability matrix) | File dokumentasi markdown + diagram |
-| `qa-skills-testing` | Validasi & testing skill QA agent — loop MR test per rule | Test report + checklist |
+## Skills List
 
-## Cara Pakai
+| Skill | Description | Output |
+|-------|-------------|--------|
+| `qa-web-automation` | General Playwright automation — create/fix/run web automation tests | Source code `.spec.ts` |
+| `qa-web-automation-peruri` | Playwright automation specific to Peruri Speed lane | Source code `.spec.ts` |
+| `qatm-content-generator` | Generate content for all 12 QATM tabs from PRD/AC/API docs | TC_Master, API_Master, BugReport, VAPT rows, etc. (markdown tables) |
+| `test-manager` | Test planning and monitoring according to ISTQB CTAL-TM | Monitoring reports + GO/NO-GO |
+| `test-plan-doc` | Test Plan document generator from template | Markdown Test Plan file |
+| `uat-doc` | UAT document generator from template | Markdown UAT Report file |
+| `test-reporting` | SIT Report + Execution Summary generator | Markdown report files |
+| `ai-review-compliance` | AI review rules (R1-R21) + CLI self-check (review.py) | Compliant code + review reports |
+| `qa-application-review` | Static analysis of application-level QA rules (QA-PRD-002/004, QA-SEC-001..005) | Markdown compliance report |
+| `product-knowledge` | Product knowledge documentation with mandatory visuals (architecture, user journey, capability matrix) | Markdown documentation file + diagrams |
+| `qa-skills-testing` | Validate & test QA agent skills — loop MR test per rule | Test report + checklist |
+
+## How to Use
 
 ### Format 1: Agent Skills (SKILL.md)
 
-1. Clone repo ini:
+1. Clone this repository:
    ```bash
    git clone https://github.com/Samuelpangestu/qa-agent-skills.git
    ```
 
-2. Copy skill yang dibutuhkan ke project kamu:
+2. Copy the skills you need to your project:
    ```bash
    cp -r qa-agent-skills/skills/test-manager /path/to/your-project/.agents/skills/
    ```
 
-3. Verifikasi skill sudah ter-copy dengan benar:
+3. Verify the skill has been copied correctly:
    ```bash
    ls /path/to/your-project/.agents/skills/test-manager/
    ```
 
-4. Agent AI (Claude Code, Codex, Cursor, dll) akan otomatis membaca SKILL.md saat bekerja di project tersebut.
+4. AI agents (Claude Code, Codex, Cursor, etc.) will automatically read SKILL.md when working in that project.
 
-5. Gunakan skill dengan memberikan instruksi yang sesuai, misalnya:
-   - "Buatkan test plan untuk fitur login"
-   - "Generate UAT report dari hasil testing"
-   - "Buat test automation untuk halaman checkout"
+5. Use the skill by providing appropriate instructions, such as:
+   - "Create a test plan for the login feature"
+   - "Generate UAT report from test results"
+   - "Create test automation for the checkout page"
 
 ### Format 2: Plugin
 
-1. Install sebagai plugin:
+1. Install as a plugin:
    ```bash
    cd /path/to/your-project
    git clone https://github.com/Samuelpangestu/qa-agent-skills.git .qa-agent-skills
    ```
 
-2. Konfigurasi plugin di file konfigurasi agent (jika diperlukan):
+2. Configure the plugin in your agent config file (if needed):
    ```json
    {
      "plugins": [
@@ -190,62 +190,63 @@ Skill yang dipakai: test-manager
    }
    ```
 
-3. Verifikasi plugin sudah ter-load:
+3. Verify the plugin has been loaded:
    ```bash
    cat .qa-agent-skills/plugins/plugin.json | grep -A 5 '"skills"'
    ```
 
 ## Self-Check CLI (review.py)
 
-Untuk memeriksa code test sebelum MR:
+To check test code before MR:
 
 ```bash
-# Check file atau direktori
+# Check file or directory
 python3 scripts/review.py --self <path>
 
-# Check file dari diff
+# Check file from diff
 python3 scripts/review.py --diff <file-diff>
 
-# Output ringkas
+# Summary output
 python3 scripts/review.py --self <path> --quiet
 
-# Output JSON
+# JSON output
 python3 scripts/review.py --self <path> --json
 ```
 
-Exit code: 0 = clean, 1 = ada BLOCKER atau error.
+Exit code: 0 = clean, 1 = BLOCKER or error found.
 
-## Template Dokumen
+## Document Templates
 
-Semua skill dokumen menunjuk ke template di repo terpisah:
+All document skills point to templates in a separate repository:
 
-📄 **[qa-document-templates](https://github.com/Samuelpangestu/qa-document-templates)** — template standar untuk Test Plan, SIT Report, UAT Report, dll.
+📄 **[qa-document-templates](https://github.com/Samuelpangestu/qa-document-templates)** — standard templates for Test Plan, SIT Report, UAT Report, etc.
 
-Registry link dinamis ada di [`docs/LINKS.md`](docs/LINKS.md).
+Dynamic link registry is in [`docs/LINKS.md`](docs/LINKS.md).
 
-## Contoh Dokumen
+## Example Documents
 
-Contoh dokumen terisi ada di folder `examples/`:
-- [`examples/test-plan-contoh.md`](examples/test-plan-contoh.md) — contoh Test Plan
-- [`examples/uat-contoh.md`](examples/uat-contoh.md) — contoh UAT Report
-- [`examples/sit-report-contoh.md`](examples/sit-report-contoh.md) — contoh SIT Report
-- [`examples/execution-summary-contoh.md`](examples/execution-summary-contoh.md) — contoh Execution Summary
-- [`examples/qa-web-automation/login-success.spec.ts`](examples/qa-web-automation/login-success.spec.ts) — contoh spec Playwright general
-- [`examples/qa-web-automation-peruri/login-success.spec.ts`](examples/qa-web-automation-peruri/login-success.spec.ts) — contoh spec Speed lane
+Filled document examples are in the `examples/` folder:
+- [`examples/test-plan-contoh.md`](examples/test-plan-contoh.md) — Test Plan example
+- [`examples/uat-contoh.md`](examples/uat-contoh.md) — UAT Report example
+- [`examples/sit-report-contoh.md`](examples/sit-report-contoh.md) — SIT Report example
+- [`examples/execution-summary-contoh.md`](examples/execution-summary-contoh.md) — Execution Summary example
+- [`examples/qa-web-automation/login-example.spec.ts`](examples/qa-web-automation/login-example.spec.ts) — general Playwright spec example
+- [`examples/qa-web-automation-peruri/login-success.spec.ts`](examples/qa-web-automation-peruri/login-success.spec.ts) — Speed lane spec example
 
-## Bahasa
+## Language Policy
 
-- **Bahasa Indonesia** untuk semua konten skill dan dokumentasi
-- Istilah teknis tetap dalam **Bahasa English** (misal: test plan, test case, defect, severity)
-- Keputusan PASS/FAIL dan GO/NO-GO tetap dalam English
+- **English** for all skill content and documentation
+- Technical terms remain in **English** (e.g., test plan, test case, defect, severity)
+- PASS/FAIL and GO/NO-GO decisions remain in English
+- **Exceptions**: Domain-specific terms, product names, user quotes, and templates that must remain in Bahasa Indonesia (e.g., QATM column names, specific Peruri terminology)
 
-## Dokumentasi Lengkap
+## Complete Documentation
 
-Peta dokumentasi lengkap ada di [`docs/README.md`](docs/README.md) — mulai dari arsitektur, skills, rules, templates, testing evidence, reports/archive, measurement, sampai kontribusi. Baca peta itu dulu untuk navigasi penuh.
+Complete documentation map is in [`docs/README.md`](docs/README.md) — from architecture, skills, rules, templates, testing evidence, reports/archive, measurement, to contributions. Read that map first for full navigation.
 
 ## Versioning
 
-Repo ini mengikuti [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html). Kebijakan versioning lengkap (kapan bump MAJOR/MINOR/PATCH, hubungan tag vs plugin.json vs versi per skill, checklist release + consumer pin) ada di [`docs/VERSIONING.md`](docs/VERSIONING.md).
+This repository follows [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html). Complete versioning policy (when to bump MAJOR/MINOR/PATCH, relationship between tags vs plugin.json vs per-skill versions, release checklist + consumer pin) is in [`docs/VERSIONING.md`](docs/VERSIONING.md).
 
 **Current:** v1.0.0 (tag v1.0.0@7272423) | Plugin: v1.0.0 | Rules: v0.7.0 | Skills: 8x v1.0.0, 2x v1.1.0
 
@@ -256,19 +257,19 @@ Repo ini mengikuti [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html). Kebijaka
 
 ## Status
 
-11 skills: 10 DONE, 1 PARTIAL (qa-web-automation-peruri). Detail lengkap di [`docs/reports/_AGGREGATOR.md`](docs/reports/_AGGREGATOR.md).
+11 skills: 10 DONE, 1 PARTIAL (qa-web-automation-peruri). Full details in [`docs/reports/_AGGREGATOR.md`](docs/reports/_AGGREGATOR.md).
 
-## Lisensi
+## License
 
 [MIT License](LICENSE) — Copyright (c) 2026 Samuel Pangestu
 
-## Referensi
+## References
 
-Skill di repo ini diadaptasi dari berbagai sumber dengan lisensi MIT:
-- [lackeyjb/playwright-skill](https://github.com/lackeyjb/playwright-skill) — Playwright automation umum
+Skills in this repository are adapted from various sources with MIT license:
+- [lackeyjb/playwright-skill](https://github.com/lackeyjb/playwright-skill) — General Playwright automation
 - [fugazi/test-automation-skills-agents](https://github.com/fugazi/test-automation-skills-agents) — ISTQB-based test automation
 - [testdino-hq/playwright-skill](https://github.com/testdino-hq/playwright-skill) — Playwright best practices
 - [currents-dev/playwright-best-practices-skill](https://github.com/currents-dev/playwright-best-practices-skill) — Playwright best practices
 - [LambdaTest/agent-skills](https://github.com/LambdaTest/agent-skills) — Test automation skill registry
 
-Tiap SKILL.md mencantumkan sumber referensinya di bagian References.
+Each SKILL.md lists its reference sources in the References section.
