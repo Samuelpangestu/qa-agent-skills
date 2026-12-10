@@ -463,7 +463,7 @@ Dokumentasi tambahan: Workflow Guide, Glossary, References.
 
 ## ✅ Template Defects Fixed (v1.3.7)
 
-**Status (10 Des 2026):** ✅ Template fixes verified by Pingu (Summary PASS)
+**Status (10 Des 2026):** ✅ Template fixes verified by Pingu
 
 **Dummy:** `1ObLo2CkIMCcAZkIrElLf2izaigm9mTEsv829nLvyz-g`  
 **Template:** `1Ewn7SYhlhAq0lIRE11tlPzj-VeiZxQNTO8j-oFc8gQ0`
@@ -479,6 +479,19 @@ Dokumentasi tambahan: Workflow Guide, Glossary, References.
 **Auto Rate:**
 - ✅ Auto Rate Web (H19): PASS
 - ✅ Auto Rate API (S19): PASS
+
+**Audit Results (Koreksi 10 Des 2026):**
+- ✅ Duplicate TC_ID: 0
+- ✅ Broken Bug references: 0
+- ✅ Placeholder values: 0
+
+### Clone Artifact (BUKAN Template Defect)
+
+**Issue:** Dummy clone truncated at 200 rows (PerfTest tab)
+**Impact:** Summary A113:J161 shows #REF errors
+**Root Cause:** Formula references PerfTest rows beyond 200, but clone only has 200 rows
+**Status:** NOT a template defect — template asli `1Ewn7SYhlhAq0lIRE11tlPzj-VeiZxQNTO8j-oFc8gQ0` is correct
+**Resolution:** Need full clone (not truncated) to complete edge/negative validation
 
 ### Fix yang Sudah Diterapkan dan Diverifikasi
 
@@ -512,21 +525,22 @@ Dokumentasi tambahan: Workflow Guide, Glossary, References.
 #### 5. ✅ API_Master Notes A2:L2 — FIXED & VERIFIED
 **Status:** Selaras dengan header tanpa memindah kolom
 
-### Edge/Negative Testing (In Progress)
+### Audit Status (Koreksi 10 Des 2026)
 
-**10 test cases siap dijalankan oleh Pingu:**
-1. Duplicate TC_ID detection
-2. Cross-tab reference validation
-3. Invalid dropdown values
-4. Priority → Test Level mapping
-5. Multiple run Latest Status
-6. VAPT lifecycle validation
-7. PerfTest boundary validation
-8. Empty fields handling
-9. Special characters
-10. Unicode characters
+**✅ PASS (scope Samuel validasi):**
+- Template fixes: 5/5 verified
+- Summary formulas: Smoke API, Auto Rate Web/API correct
+- Coverage dates: DD-MM-YYYY format, no 1899-12-31
+- Duplicate TC_ID: 0
+- Broken Bug references: 0
+- Placeholder values: 0
 
-**Verdict final:** Pending hasil edge/negative tests dari Pingu
+**⚠️ PENDING (edge/negative final):**
+- Dummy clone truncated at 200 rows (PerfTest tab)
+- Summary A113:J161 shows #REF errors (clone artifact, NOT template defect)
+- Formula references PerfTest rows beyond 200, but clone only has 200 rows
+- Need full clone (not truncated) to complete edge/negative validation
+- This is NOT a template defect — template asli is correct
 
 ### Agent Validation Checklist (Wajib Sebelum Generate)
 

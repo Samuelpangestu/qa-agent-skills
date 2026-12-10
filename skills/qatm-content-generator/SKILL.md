@@ -1195,7 +1195,7 @@ Saat agent generate content yang melibatkan HPA field:
 
 ### Validation Checklist (Wajib Sebelum Generate)
 
-**Status Template (10 Des 2026):** ✅ Template fixes verified by Pingu (Summary PASS)
+**Status Template (10 Des 2026):** ✅ Template fixes verified by Pingu
 
 **Fix yang sudah diterapkan dan diverifikasi:**
 1. ✅ **Summary Smoke API M19:T19** — Formula merujuk API_Execution kolom D (Priority)
@@ -1220,10 +1220,22 @@ Saat agent generate content yang melibatkan HPA field:
 - [ ] **Date format:** Semua tanggal pakai DD-MM-YYYY, bukan YYYY-MM-DD atau format lain
 - [ ] **API_Master notes:** Verifikasi selaras dengan header
 
-**Edge/Negative Testing (In Progress):**
-- 10 test cases siap dijalankan oleh Pingu di dummy
-- Test cases: duplicate TC_ID, cross-tab refs, invalid dropdowns, priority mapping, latest status, VAPT lifecycle, PerfTest boundary, empty fields, special characters, unicode
-- Verdict final pending hasil edge/negative tests
+**Audit Status (Koreksi 10 Des 2026):**
+
+✅ **PASS (scope Samuel validasi):**
+- Template fixes: 5/5 verified
+- Summary formulas: Smoke API, Auto Rate Web/API correct
+- Coverage dates: DD-MM-YYYY format, no 1899-12-31
+- Duplicate TC_ID: 0
+- Broken Bug references: 0
+- Placeholder values: 0
+
+⚠️ **PENDING (edge/negative final):**
+- Dummy clone truncated at 200 rows (PerfTest tab)
+- Summary A113:J161 shows #REF errors (clone artifact, NOT template defect)
+- Formula references PerfTest rows beyond 200, but clone only has 200 rows
+- Need full clone (not truncated) to complete edge/negative validation
+- This is NOT a template defect — template asli `1Ewn7SYhlhAq0lIRE11tlPzj-VeiZxQNTO8j-oFc8gQ0` is correct
 
 **Bila agent menemukan defect baru:** Laporkan ke user sebelum generate. Jangan abaikan defect template.
 
