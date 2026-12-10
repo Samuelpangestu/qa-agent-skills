@@ -613,11 +613,19 @@ The `review.py` script includes automated pattern detection for the following ru
 - **Scope**: Only flags action methods, not visibility checks
 - **Implementation**: `check_first_action_locator()`
 
+#### R22: English Content Policy (All files)
+- **Pattern**: Detects non-English comments (Spanish, French, German, etc.)
+- **Severity**: SUGGESTION
+- **Scope**: Checks `.ts`, `.tsx`, `.js`, `.jsx`, `.java`, `.md`, `.py` files
+- **Exclusions**: Domain-specific terms (QATM, Peruri), user quotes, templates
+- **Implementation**: `check_english_content()`
+- **Detection**: Spanish accents (áéíóúñ), French (ç, âêîôû), German (äöüß), Cyrillic, CJK, Arabic, etc.
+
 ### Test Coverage
 
 All pattern detections have been validated with positive and negative tests:
-- **Positive tests**: 8/8 violations detected (100%)
-- **Negative tests**: 0/5 false positives (0%)
+- **Positive tests**: 10/10 violations detected (100%)
+- **Negative tests**: 0/6 false positives (0%)
 - **Overall accuracy**: 100%
 
 Test files located in `test/phase2/positive/` and `test/phase2/negative/`.
