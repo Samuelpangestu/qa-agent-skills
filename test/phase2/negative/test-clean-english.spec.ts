@@ -3,7 +3,7 @@
 
 import { test, expect } from '@playwright/test';
 
-test('login test', async ({ page }) => {
+test('@e2e login test', async ({ page }) => {
   // Navigate to login page
   await page.goto(process.env.BASE_URL || 'https://example.com/login');
   

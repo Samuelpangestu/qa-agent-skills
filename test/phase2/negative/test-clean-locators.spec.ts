@@ -3,10 +3,10 @@
 
 import { test, expect } from '@playwright/test';
 
-test('login with unique locators', async ({ page }) => {
+test('@e2e login with unique locators', async ({ page }) => {
   await page.goto(process.env.BASE_URL || 'https://example.com/login');
   
-  // ✅ R15 COMPLIANT: Using specific role-based locators
+  // R15 COMPLIANT: Using specific role-based locators
   await page.getByRole('textbox', { name: 'Username' }).fill(process.env.TEST_USER || 'testuser');
   await page.getByRole('textbox', { name: 'Password' }).fill(process.env.TEST_PASS || '[PASSWORD_QUOTED_REDACTED]');
   await page.getByRole('button', { name: 'Submit' }).click();

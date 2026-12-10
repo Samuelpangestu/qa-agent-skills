@@ -3,7 +3,7 @@
 
 import { test, expect } from '@playwright/test';
 
-// ✅ R7 COMPLIANT: Helper function to avoid duplication
+// R7 COMPLIANT: Helper function to avoid duplication
 async function performLogin(page: any) {
   await page.goto(process.env.BASE_URL || 'https://example.com/login');
   await page.fill('#username', process.env.TEST_USER || 'testuser');
@@ -11,12 +11,12 @@ async function performLogin(page: any) {
   await page.click('button[type="submit"]');
 }
 
-test('login using helper function', async ({ page }) => {
+test('@e2e login using helper function', async ({ page }) => {
   await performLogin(page);
   await expect(page).toHaveURL(/.*dashboard/);
 });
 
-test('another test using same helper', async ({ page }) => {
+test('@regression another test using same helper', async ({ page }) => {
   await performLogin(page);
   await expect(page.getByRole('heading', { name: 'Welcome' })).toBeVisible();
 });
