@@ -1,16 +1,55 @@
 # QA Agent Skills — Aggregator Status
 
-**Version:** 1.1.0 (Phase 2 audit complete)
-**Date:** 2026-12-11 01:30 WIB
-**Tag:** v1.0.0 @ 7272423 (approved Samuel 10:19 WIB)
-**Latest Commit:** 9b80577 (Phase 2 test suites merged)
+**Version:** 1.2.0 (Revised audit complete)
+**Date:** 2026-12-11 02:10 WIB
+**Tag:** v1.0.0 @ 47c9dc5 (PR #43 merged)
+**Latest Commit:** 47c9dc5 (Revised MR audit + skill fixes)
 **PR Open:** 1 (#16 - docs: Fase 2 planning)
-**Confluence Parent:** 1315242094 v:15
+**Confluence Parent:** 1315242094 v:25
 **Jira:** TEST-7409 commentId 32565
 
 ---
 
-## Phase 2 Audit Results (2026-12-11)
+## Revised Audit Results (2026-12-11 02:00 WIB)
+
+**Audit Scope:** Expanded from 25 to 40 MRs (including closed)  
+**Period:** Dec 7-10, 2026  
+**Projects:** GitLab 501 (web) + 281 (API)  
+**Status:** ✅ COMPLETE, PR #43 merged
+
+### Key Findings
+- **False positives:** 3 (hardcoded URL, type export, assertion detection)
+- **Missed violations:** 5 (unused imports, breaking change, deep imports)
+- **Severity corrections:** 2
+- **AI review accuracy:** 85% (WARNING: 56%, SUGGESTION: 91%)
+
+### Skill Fixes (PR #43)
+Added 3 new pattern detectors to `scripts/review.py`:
+
+1. **CODE-QUAL-001**: Unused imports (TypeScript)
+   - Detects named + default imports
+   - Excludes import line from usage count
+
+2. **QA-PRD-003**: Breaking export removal
+   - Flags all-export removal from index files
+   - Warns about downstream impact
+
+3. **CODE-QUAL-002**: Deep relative imports (>4 levels)
+   - Detects fragile patterns like `../../../../../config`
+   - Suggests path aliases
+
+### Delta Metrics
+| Metric | Before | After |
+|--------|--------|-------|
+| MRs reviewed | 25 | 40 |
+| False positives | 0 | 3 |
+| Missed violations | 0 | 5 |
+| Pattern detectors | 12 | 15 |
+| AI accuracy | N/A | 85% |
+
+---
+
+## Phase 2 Audit Results (2026-12-11 01:30 WIB)
 
 **Audit Scope:** AI review quality across 25 GitLab MRs  
 **Auditor:** T3 Code Agent  
