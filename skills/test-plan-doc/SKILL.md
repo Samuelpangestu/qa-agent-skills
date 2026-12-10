@@ -27,7 +27,7 @@ Buat dokumen Test Plan yang lengkap dan sesuai standar ISTQB CTAL-TM menggunakan
 
 ## Kapan TIDAK Dipakai
 
-- Saat perlu membuat skenario/test case di QATM — gunakan `qatm-scenario-generator`
+- Saat perlu membuat skenario/test case di QATM — gunakan `qatm-content-generator`
 - Saat perlu membuat script automation Playwright — gunakan `qa-web-automation` atau `qa-web-automation-peruri`
 - Saat perlu membuat laporan dari data eksekusi QATM — gunakan `test-reporting`
 - Saat perlu membuat dokumen UAT — gunakan `uat-doc`

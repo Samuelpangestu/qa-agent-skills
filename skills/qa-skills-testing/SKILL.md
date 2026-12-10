@@ -21,6 +21,20 @@ Framework dan prosedur testing untuk memvalidasi semua skill dan rule di qa-agen
 - Menyediakan prosedur testing yang konsisten dan terdokumentasi
 - Menghasilkan bukti testing yang dapat diaudit
 
+## Kapan Dipakai
+
+- Saat perlu validasi skill qa-agent-skills berfungsi sesuai spesifikasi
+- Saat perlu loop testing per rule dengan MR test di consumer
+- Saat perlu dokumentasi hasil testing yang konsisten dan teraudit
+- Saat perlu tracking progress testing semua skill
+
+## Kapan TIDAK Dipakai
+
+- Saat perlu generate test code — gunakan `qa-web-automation` atau `qa-web-automation-peruri`
+- Saat perlu generate dokumen (Test Plan, SIT Report, UAT) — gunakan `test-plan-doc`, `test-reporting`, atau `uat-doc`
+- Saat perlu review test code compliance — gunakan `ai-review-compliance`
+- Saat perlu review application code — gunakan `qa-application-review`
+
 ## Ruang Lingkup
 
 Skill ini mencakup:
@@ -28,6 +42,16 @@ Skill ini mencakup:
 - Loop testing per rule via MR test di consumer
 - Dokumentasi hasil testing
 - Tracking progress testing
+
+## Langkah Kerja
+
+1. **Pilih Skill yang Akan Ditest** — Dari 11 skill yang tersedia
+2. **Generate Output** — Gunakan skill untuk menghasilkan dokumen/spec/code
+3. **Verifikasi Struktur** — Cek kelengkapan dan kebenaran output
+4. **Verifikasi Compliance** — Cek apakah output mematuhi rule yang relevan
+5. **Loop Testing per Rule** — Buat MR test positif dan negatif di consumer
+6. **Dokumentasi Hasil** — Update checklist dan buat laporan testing
+7. **Verifikasi Deteksi** — Pastikan AI review mendeteksi pelanggaran (untuk loop test)
 
 ## Metodologi Testing
 

@@ -22,6 +22,14 @@ Buat laporan test v1 yang terdiri dari SIT Report (template 02) dan Test Executi
 - Saat perlu memberikan rekomendasi GO/NO-GO berdasarkan data eksekusi
 - Saat perlu membandingkan progress aktual vs rencana
 
+## Kapan TIDAK Dipakai
+
+- Saat perlu generate skenario QATM — gunakan `qatm-content-generator`
+- Saat perlu membuat Test Plan — gunakan `test-plan-doc`
+- Saat perlu monitoring & control (bukan laporan) — gunakan `test-manager`
+- Saat perlu membuat dokumen UAT — gunakan `uat-doc`
+- Saat perlu review test code compliance — gunakan `ai-review-compliance`
+
 ## Input yang Dibutuhkan
 
 - Data eksekusi QATM (skenario, hasil, defect) — sumber kebenaran

@@ -12,12 +12,19 @@ validated_by: Samuel
 
 Skill ini memastikan code yang di-generate mematuhi rule AI review (R1-R21) sehingga minim feedback dari AI reviewer.
 
-## Kapan Gunakan Skill Ini
+## Kapan Dipakai / Kapan Gunakan Skill Ini
 
 - Generate test code baru (API, Web, Performance)
 - Modify existing test code
 - Review code sendiri sebelum commit
 - Agent lain minta "buat code yang compliant dengan AI review"
+
+## Kapan TIDAK Dipakai
+
+- Saat perlu generate dokumen (Test Plan, SIT Report, UAT) — gunakan `test-plan-doc`, `test-reporting`, atau `uat-doc`
+- Saat perlu generate skenario QATM — gunakan `qatm-content-generator`
+- Saat perlu review application code (bukan test code) — gunakan `qa-application-review`
+- Saat perlu validasi skill lain — gunakan `qa-skills-testing`
 
 ## Rule AI Review (R1-R21)
 
@@ -242,6 +249,15 @@ Setiap review HARUS cek apakah perubahan mengikuti prinsip ini:
 
 ### 6. Standard Patterns
 ✅ Ikuti pola standar yang sudah ada
+
+## Langkah Kerja
+
+1. **Baca Policy Review** — Pahami R1-R21 dan 6 Core Principles
+2. **Baca Code yang Akan Di-review** — Identifikasi test file, helper, dan shared data
+3. **Periksa per Kategori** — Execution & Tags, Evidence, Assertion, Locator, Code Quality, Schema, Error Handling
+4. **Self-Check** — Gunakan checklist sebelum submit
+5. **Klasifikasi Temuan** — BLOCKER/WARNING/SUGGESTION sesuai severity
+6. **Berikan Rekomendasi** — Sertakan contoh perbaikan (before/after)
 
 ## Checklist Sebelum Submit Code
 

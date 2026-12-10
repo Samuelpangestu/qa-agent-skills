@@ -20,6 +20,14 @@ Buat dokumen dan laporan User Acceptance Test (UAT) yang lengkap menggunakan tem
 - Saat perlu membuat skenario UAT yang bisa dijalankan oleh business user
 - Saat perlu membuat laporan UAT dengan bukti eksekusi dan sign-off
 
+## Kapan TIDAK Dipakai
+
+- Saat perlu generate skenario QATM — gunakan `qatm-content-generator`
+- Saat perlu membuat Test Plan — gunakan `test-plan-doc`
+- Saat perlu membuat SIT Report — gunakan `test-reporting`
+- Saat perlu monitoring & control — gunakan `test-manager`
+- Saat perlu review test code compliance — gunakan `ai-review-compliance`
+
 ## Input yang Dibutuhkan
 
 - Requirement dokumen atau user stories yang akan diuji (sumber kebenaran)

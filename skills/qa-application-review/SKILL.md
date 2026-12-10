@@ -21,6 +21,19 @@ Validate application-level QA rules that cannot be enforced via MR test. These r
 - Generate compliance reports with PASS/FAIL per sub-rule
 - Bridge gap until SAST tools (SonarQube, Semgrep) are installed
 
+## Kapan Dipakai
+
+- Saat perlu review application code untuk compliance dengan QA-PRD-002/004 dan QA-SEC-001..005
+- Saat perlu validasi data integrity, input validation, authentication, authorization, data protection, API security
+- Saat SAST tools belum tersedia dan perlu static analysis manual
+
+## Kapan TIDAK Dipakai
+
+- Saat perlu review test code — gunakan `ai-review-compliance`
+- Saat perlu generate dokumen (Test Plan, SIT Report, UAT) — gunakan `test-plan-doc`, `test-reporting`, atau `uat-doc`
+- Saat perlu generate skenario QATM — gunakan `qatm-content-generator`
+- Saat perlu validasi skill lain — gunakan `qa-skills-testing`
+
 ## Ruang Lingkup
 
 This skill covers:
@@ -32,6 +45,15 @@ This skill covers:
 - QA-SEC-003: Authorization (RBAC, IDOR prevention, least privilege)
 - QA-SEC-004: Data Protection (encryption, PII masking, TLS)
 - QA-SEC-005: API Security (rate limiting, CORS, security headers)
+
+## Langkah Kerja
+
+1. **Identifikasi Scope** — Tentukan repository dan file yang akan di-review
+2. **Pilih Rule yang Relevan** — QA-PRD-002/004 dan/atau QA-SEC-001..005
+3. **Jalankan Static Analysis** — Gunakan grep/regex patterns dari Metodologi
+4. **Dokumentasi Temuan** — Catat PASS/FAIL per sub-rule dengan evidence
+5. **Buat Laporan Compliance** — Format: rule, status, evidence, rekomendasi
+6. **Berikan Rekomendasi Perbaikan** — Sertakan code example untuk fix
 
 ## Metodologi
 

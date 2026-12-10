@@ -19,6 +19,13 @@ Buat, perbaiki, atau jalankan test web automation Playwright yang stabil, mudah 
 - Saat QA perlu menjalankan test automation dan melaporkan hasilnya
 - Saat QA perlu review kualitas test automation yang sudah ada
 
+## Kapan TIDAK Dipakai
+
+- Saat perlu generate test untuk repo INADigital Speed lane — gunakan `qa-web-automation-peruri`
+- Saat perlu generate skenario QATM — gunakan `qatm-content-generator`
+- Saat perlu review test code compliance — gunakan `ai-review-compliance`
+- Saat perlu membuat dokumen (Test Plan, SIT Report, UAT) — gunakan `test-plan-doc`, `test-reporting`, atau `uat-doc`
+
 ## Aplikasi Demo untuk Testing
 
 Repo ini menyediakan aplikasi demo login sederhana di `examples/qa-web-automation/demo-app/` untuk keperluan testing end-to-end.
@@ -306,7 +313,7 @@ Berikan laporan ringkas:
 
 Skill ini tidak memakai template dokumen. Output adalah source code test automation (`.spec.ts` atau `.test.ts`).
 
-Untuk contoh spec Playwright, lihat [`examples/qa-web-automation/login-success.spec.ts`](../../examples/qa-web-automation/login-success.spec.ts).
+Untuk contoh spec Playwright, lihat [`examples/qa-web-automation/login-example.spec.ts`](../../examples/qa-web-automation/login-example.spec.ts).
 
 ## Cara Verifikasi
 
@@ -678,7 +685,7 @@ Remaining: none
 |---------------|-------------------|--------|
 | Demo app | `examples/qa-web-automation/demo-app/` | Repo ini |
 | Demo test | `examples/qa-web-automation/demo-test.spec.ts` | Repo ini |
-| Contoh login test | `examples/qa-web-automation/login-success.spec.ts` | Repo ini |
+| Contoh login test | `examples/qa-web-automation/login-example.spec.ts` | Repo ini |
 | Playwright config template | `playwright.config.ts` (template di SKILL.md) | SKILL.md § Quick Start |
 | Rules | CODE-QUAL-001..003, AUTO-CONT-001..002, SCENARIO-GEN-001 | `rules/` |
 | lackeyjb/playwright-skill | MIT, v5.0.0 | GitHub |
