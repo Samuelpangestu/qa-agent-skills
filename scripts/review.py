@@ -271,6 +271,83 @@ def check_execution_tag(content: str, filepath: str) -> List[Finding]:
                     suggestion="Verify tag matches Automation Contract for this test scope"
                 ))
     
+    # R4: Check for missing execution tags in test definitions
+    test_pattern = re.compile(r'(test|it)\s*\([^,]+,\s*async\s*\([^)]*\)\s*=>\s*\{', re.IGNORECASE)
+    
+    for match in test_pattern.finditer(content):
+        # Get the test title (first argument)
+        start = match.start()
+        title_end = content.find(',', start)
+        if title_end == -1:
+            continue
+        
+        test_title = content[start:title_end]
+        
+        # Check if test title contains execution tags
+        has_execution_tag = any(tag in test_title for tag in ['@e2e', '@regression', '@smoke', '@sanity', '@api', '@web', '@mobile'])
+        
+        if not has_execution_tag:
+            line_num = content[:match.start()].count('\n') + 1
+            findings.append(Finding(
+                rule_id="R4",
+                severity=WARNING,
+                title="Missing execution tag in test",
+                location=f"{filepath}:{line_num}",
+                evidence=f"Test definition: {test_title[:100]}...",
+                impact="Tests should have execution tags (@e2e, @regression, @smoke, etc.) for proper test categorization and filtering",
+                suggestion="Add execution tag to test title: test('@e2e should login successfully', async ({ page }) => { ... })"
+            ))
+    
+    return findings
+
+
+def check_non_english_comments(content: str, filepath: str) -> List[Finding]:
+    """R22: Check for non-English comments"""
+    findings = []
+    
+    # Pattern to match single-line comments (// or #)
+    comment_pattern = re.compile(r'(//|#)\s*(.+)', re.MULTILINE)
+    
+    # Non-ASCII character pattern (detects non-English characters)
+    non_ascii_pattern = re.compile(r'[^\x00-\x7F]')
+    
+    # Common emojis used for visual marking (allowed)
+    allowed_emojis = {
+        '✅', '❌', '⚠️', '🔴', '🟡', '🟢', '🔵', '🟣', '🟠', '⚫', '⚪',
+        '👍', '👎', '🎯', '🚀', '💡', '📝', '🔧', '🔨', '⚡', '🎨',
+        '📌', '📎', '🔗', '💻', '🖥️', '📱', '🌐', '🔒', '🔓', '⭐'
+    }
+    
+    for match in comment_pattern.finditer(content):
+        comment_text = match.group(2).strip()
+        
+        # Skip empty comments
+        if not comment_text:
+            continue
+        
+        # Check for non-ASCII characters
+        if non_ascii_pattern.search(comment_text):
+            # Filter out allowed emojis
+            non_emoji_chars = []
+            for char in comment_text:
+                if non_ascii_pattern.match(char) and char not in allowed_emojis:
+                    non_emoji_chars.append(char)
+            
+            # Only report if there are actual non-English text characters
+            if non_emoji_chars:
+                line_num = content[:match.start()].count('\n') + 1
+                sample = ''.join(non_emoji_chars[:20]) + '...' if len(non_emoji_chars) > 20 else ''.join(non_emoji_chars)
+                
+                findings.append(Finding(
+                    rule_id="R22",
+                    severity=SUGGESTION,
+                    title="Non-English comment detected",
+                    location=f"{filepath}:{line_num}",
+                    evidence=f"Comment contains non-English text: {sample}",
+                    impact="Repository content should be in English for better accessibility and maintainability",
+                    suggestion="Translate comment to English. Exception: domain-specific terms, user quotes, or templates that must remain in original language"
+                ))
+    
     return findings
 
 
@@ -289,6 +366,7 @@ def review_file(filepath: str) -> List[Finding]:
     findings.extend(check_locator_uniqueness(content, filepath))
     findings.extend(check_boilerplate_duplication(content, filepath))
     findings.extend(check_execution_tag(content, filepath))
+    findings.extend(check_non_english_comments(content, filepath))
     findings.extend(check_test_step_usage(content, filepath))
     
     return findings
