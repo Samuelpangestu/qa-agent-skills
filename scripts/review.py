@@ -266,6 +266,27 @@ def check_boilerplate_duplication(content: str, filepath: str) -> List[Finding]:
     return findings
 
 
+def check_speed_path_structure(filepath: str) -> List[Finding]:
+    """Speed Lane: Check if file path follows Speed structure"""
+    findings = []
+    
+    # Speed path pattern: tests/speed/<project>/<module>/<submodule>/<feature>/<scenario>.spec.ts
+    speed_path_pattern = re.compile(r'tests/speed/[^/]+/[^/]+/[^/]+/[^/]+/[^/]+\.spec\.ts$')
+    
+    if not speed_path_pattern.search(filepath):
+        findings.append(Finding(
+            rule_id="SPEED-PATH",
+            severity=WARNING,
+            title="File path does not follow Speed lane structure",
+            location=filepath,
+            evidence=f"Current path: {filepath}",
+            impact="Speed lane tests must follow structure: tests/speed/<project>/<module>/<submodule>/<feature>/<scenario>.spec.ts",
+            suggestion="Move file to: tests/speed/<project>/<module>/<submodule>/<feature>/<scenario>.spec.ts"
+        ))
+    
+    return findings
+
+
 def check_execution_tag(content: str, filepath: str) -> List[Finding]:
     """R4/R5: Check for execution tag issues"""
     findings = []
@@ -283,6 +304,83 @@ def check_execution_tag(content: str, filepath: str) -> List[Finding]:
                     evidence=line.strip(),
                     impact="Tag should match Automation Contract format: @scope-environment (e.g., @cots-telkomGroup-daily-staging)",
                     suggestion="Verify tag matches Automation Contract for this test scope"
+                ))
+    
+    # R4: Check for missing execution tags in test definitions
+    test_pattern = re.compile(r'(test|it)\s*\([^,]+,\s*async\s*\([^)]*\)\s*=>\s*\{', re.IGNORECASE)
+    
+    for match in test_pattern.finditer(content):
+        # Get the test title (first argument)
+        start = match.start()
+        title_end = content.find(',', start)
+        if title_end == -1:
+            continue
+        
+        test_title = content[start:title_end]
+        
+        # Check if test title contains execution tags
+        has_execution_tag = any(tag in test_title for tag in ['@e2e', '@regression', '@smoke', '@sanity', '@api', '@web', '@mobile', '@speed'])
+        
+        if not has_execution_tag:
+            line_num = content[:match.start()].count('\n') + 1
+            findings.append(Finding(
+                rule_id="R4",
+                severity=WARNING,
+                title="Missing execution tag in test",
+                location=f"{filepath}:{line_num}",
+                evidence=f"Test definition: {test_title[:100]}...",
+                impact="Tests should have execution tags (@e2e, @regression, @smoke, etc.) for proper test categorization and filtering",
+                suggestion="Add execution tag to test title: test('@e2e should login successfully', async ({ page }) => { ... })"
+            ))
+    
+    return findings
+
+
+def check_non_english_comments(content: str, filepath: str) -> List[Finding]:
+    """R22: Check for non-English comments"""
+    findings = []
+    
+    # Pattern to match single-line comments (// or #)
+    comment_pattern = re.compile(r'(//|#)\s*(.+)', re.MULTILINE)
+    
+    # Non-ASCII character pattern (detects non-English characters)
+    non_ascii_pattern = re.compile(r'[^\x00-\x7F]')
+    
+    # Common emojis used for visual marking (allowed)
+    allowed_emojis = {
+        '✅', '❌', '⚠️', '🔴', '🟡', '🟢', '🔵', '🟣', '🟠', '⚫', '⚪',
+        '👍', '👎', '🎯', '🚀', '💡', '📝', '🔧', '🔨', '⚡', '🎨',
+        '📌', '📎', '🔗', '💻', '🖥️', '📱', '🌐', '🔒', '🔓', '⭐'
+    }
+    
+    for match in comment_pattern.finditer(content):
+        comment_text = match.group(2).strip()
+        
+        # Skip empty comments
+        if not comment_text:
+            continue
+        
+        # Check for non-ASCII characters
+        if non_ascii_pattern.search(comment_text):
+            # Filter out allowed emojis
+            non_emoji_chars = []
+            for char in comment_text:
+                if non_ascii_pattern.match(char) and char not in allowed_emojis:
+                    non_emoji_chars.append(char)
+            
+            # Only report if there are actual non-English text characters
+            if non_emoji_chars:
+                line_num = content[:match.start()].count('\n') + 1
+                sample = ''.join(non_emoji_chars[:20]) + '...' if len(non_emoji_chars) > 20 else ''.join(non_emoji_chars)
+                
+                findings.append(Finding(
+                    rule_id="R22",
+                    severity=SUGGESTION,
+                    title="Non-English comment detected",
+                    location=f"{filepath}:{line_num}",
+                    evidence=f"Comment contains non-English text: {sample}",
+                    impact="Repository content should be in English for better accessibility and maintainability",
+                    suggestion="Translate comment to English. Exception: domain-specific terms, user quotes, or templates that must remain in original language"
                 ))
     
     return findings
@@ -540,6 +638,87 @@ def check_english_content(content: str, filepath: str) -> List[Finding]:
                     suggestion="Translate comment to English. Exceptions: domain-specific terms (QATM, Peruri), user quotes, or templates that must remain in original language"
                 ))
                 break  # Only report once per line
+def check_test_manager_metrics(content: str, filepath: str) -> List[Finding]:
+    """Test Manager: Check for required metrics and evidence"""
+    findings = []
+    
+    # Check for missing GO/NO-GO evidence (no metrics backing decision)
+    if 'Recommendation' in content and 'GO' in content:
+        # Extract recommendation section
+        rec_start = content.find('## Recommendation')
+        if rec_start != -1:
+            rec_end = content.find('##', rec_start + 1)
+            if rec_end == -1:
+                rec_end = len(content)
+            rec_section = content[rec_start:rec_end]
+            
+            # Check if recommendation section contains metrics
+            if 'pass rate' not in rec_section.lower() and 'coverage' not in rec_section.lower() and 'defect' not in rec_section.lower():
+                findings.append(Finding(
+                    rule_id="TM-001",
+                    severity=WARNING,
+                    title="GO/NO-GO decision lacks evidence in recommendation",
+                    location=filepath,
+                    evidence="Recommendation section present but no supporting metrics",
+                    impact="GO/NO-GO decisions must be backed by measurable metrics in the recommendation",
+                    suggestion="Add metrics to recommendation: 'GO: exit criteria met, pass rate 97%, 0 open Critical'"
+                ))
+    
+    # Check for unmeasurable exit criteria
+    vague_patterns = ['testing is done', 'system works well', 'ready for release', 'no major issues']
+    for pattern in vague_patterns:
+        if pattern.lower() in content.lower():
+            findings.append(Finding(
+                rule_id="TM-002",
+                severity=WARNING,
+                title=f"Unmeasurable exit criteria detected: '{pattern}'",
+                location=filepath,
+                evidence=f"Found vague phrase: {pattern}",
+                impact="Exit criteria must be measurable (e.g., '0 open Critical', 'pass rate >= 95%')",
+                suggestion="Replace with measurable criteria: '0 open Critical defects', 'Pass rate >= 95%'"
+            ))
+            break
+    
+    # Check for missing risk mitigation (look for Risks section without Mitigation section)
+    has_risks_section = '## Risks' in content or '## Risk' in content
+    has_mitigation_section = '## Mitigation' in content or '## Mitigations' in content
+    if has_risks_section and not has_mitigation_section:
+        findings.append(Finding(
+            rule_id="TM-003",
+            severity=WARNING,
+            title="Risks listed without mitigation plans",
+            location=filepath,
+            evidence="Risks section present but no mitigation strategies",
+            impact="Each identified risk must have a mitigation plan",
+            suggestion="Add mitigation for each risk: Risk: X, Mitigation: Y"
+        ))
+    
+    # Check for missing monitoring metrics
+    required_metrics = ['Pass rate', 'Requirement coverage', 'Defect density']
+    missing_metrics = [m for m in required_metrics if m not in content]
+    if len(missing_metrics) >= 2:
+        findings.append(Finding(
+            rule_id="TM-004",
+            severity=WARNING,
+            title="Missing monitoring metrics",
+            location=filepath,
+            evidence=f"Missing metrics: {', '.join(missing_metrics)}",
+            impact="Test management reports must include key metrics for monitoring",
+            suggestion="Add metrics: Pass rate, Requirement coverage, Defect density"
+        ))
+    
+    # Check for missing scope definition (look for Scope section header)
+    has_scope_section = '## Scope' in content or '## Test Scope' in content
+    if not has_scope_section:
+        findings.append(Finding(
+            rule_id="TM-005",
+            severity=WARNING,
+            title="Missing scope definition",
+            location=filepath,
+            evidence="No scope section found",
+            impact="Test management reports must define what is and is not tested",
+            suggestion="Add Scope section: 'Scope: [modules/features tested]. Out of Scope: [not tested + reason]'"
+        ))
     
     return findings
 
@@ -559,6 +738,7 @@ def review_file(filepath: str) -> List[Finding]:
     findings.extend(check_locator_uniqueness(content, filepath))
     findings.extend(check_boilerplate_duplication(content, filepath))
     findings.extend(check_execution_tag(content, filepath))
+    findings.extend(check_non_english_comments(content, filepath))
     findings.extend(check_test_step_usage(content, filepath))
     
     # New checks for R4/R9/R11/R15/R22
@@ -568,6 +748,14 @@ def review_file(filepath: str) -> List[Finding]:
     findings.extend(check_first_action_locator(content, filepath))
     findings.extend(check_missing_return_type(content, filepath))
     findings.extend(check_english_content(content, filepath))
+    
+    # Speed lane specific checks
+    if 'qa-web-automation-peruri' in filepath or '/speed/' in filepath:
+        findings.extend(check_speed_path_structure(filepath))
+    
+    # Test manager specific checks
+    if 'test-manager' in filepath:
+        findings.extend(check_test_manager_metrics(content, filepath))
     
     return findings
 
@@ -584,7 +772,7 @@ def review_path(path: str) -> List[Finding]:
         findings.extend(review_file(str(path_obj)))
     elif path_obj.is_dir():
         # Review common test file extensions
-        for ext in ['*.ts', '*.js', '*.feature', '*.java']:
+        for ext in ['*.ts', '*.js', '*.feature', '*.java', '*.md']:
             for file_path in path_obj.rglob(ext):
                 # Skip node_modules, dist, build
                 if any(part in str(file_path) for part in ['node_modules', 'dist', 'build', '.git']):
