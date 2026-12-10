@@ -82,16 +82,28 @@ This review follows rules from `qa-agent-skills/rules/`:
 
 ### 🟡 WARNING - Should Fix
 - Code quality issues (DRY violations, complex methods)
-- Environment config violations
+- Environment config violations (ONLY truly hardcoded values, NOT `resolveUtils.resolvedValue()` or `{ENV_VAR}` patterns)
 - BDD pattern violations
 - MR format issues
 - Test evidence missing untuk medium-risk changes
+- Interface property redefinition that can cause TypeScript errors
+
+**WARNING False Positive Prevention:**
+- `resolveUtils.resolvedValue('{VAR}')` is NOT hardcoded — it resolves at runtime from env
+- `resolveUtils.resolveUrlParts('{VAR}')` is NOT hardcoded — same as above
+- `export * from './types'` is NOT a runtime export if the file only contains type definitions
+- An assertion present in the next line/block is NOT missing — check broader context (at least 10 lines) before flagging
+- Scoped locators (`.filter().locator()`) are NOT ambiguous — check parent scope first
+- Type-only re-exports should not be flagged as runtime exports
 
 ### 🟢 SUGGESTION - Nice to Have
 - Code readability improvements
 - Test data management suggestions
 - Performance optimizations
 - Documentation improvements
+- Scoped locator ambiguity (when locator IS scoped but could be more specific)
+- Unused imports/variables (code cleanliness, not correctness)
+- Deep relative imports (>4 levels) — suggest path aliases
 
 ## Review Output Format
 
