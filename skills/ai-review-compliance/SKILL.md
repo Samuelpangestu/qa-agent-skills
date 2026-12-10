@@ -3,6 +3,8 @@ name: ai-review-compliance
 description: Memastikan code yang di-generate mematuhi rule AI review (R1-R21) sehingga minim feedback dari AI reviewer. Gunakan saat generate test code baru, modify existing test code, atau review code sendiri sebelum commit.
 version: 1.0.0
 last_updated: 2026-12-08
+status: Belum divalidasi Samuel
+priority: [Menunggu jawaban Samuel]
 ---
 
 # AI Review Compliance

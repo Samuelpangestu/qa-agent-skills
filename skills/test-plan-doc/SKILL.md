@@ -3,6 +3,8 @@ name: test-plan-doc
 description: Buat dokumen Test Plan lengkap dari template 01_TEST_PLAN.md dengan data proyek, traceability requirement, dan entry/exit criteria yang terukur.
 version: 1.0.0
 last_updated: 2026-12-08
+status: Belum divalidasi Samuel
+priority: [Menunggu jawaban Samuel]
 ---
 
 # Test Plan Document Generator

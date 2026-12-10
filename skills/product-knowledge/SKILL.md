@@ -4,6 +4,8 @@ description: Panduan untuk menyusun, memelihara, dan menempatkan dokumentasi pro
 version: 1.1.0
 author: QA Platform Team
 last_updated: 2026-12-07
+status: Belum divalidasi Samuel
+priority: [Menunggu jawaban Samuel]
 ---
 
 # Product Knowledge Documentation
