@@ -5,8 +5,8 @@ category: security
 version: 1.0.0
 author: Samuel Pangestu
 license: MIT
-status: Belum divalidasi Samuel
-priority: Belum ditentukan
+status: Not validated by Samuel
+priority: Not determined
 validated_by: Samuel
 ---
 
@@ -14,27 +14,27 @@ validated_by: Samuel
 
 Validate application-level QA rules that cannot be enforced via MR test. These rules require analysis of application code, not test code.
 
-## Tujuan
+## Objectives
 
 - Enforce 7 FAIL rules (QA-PRD-002/004, QA-SEC-001..005) via agent-executable patterns
 - Provide static analysis methodology when SAST tools are not available
 - Generate compliance reports with PASS/FAIL per sub-rule
 - Bridge gap until SAST tools (SonarQube, Semgrep) are installed
 
-## Kapan Dipakai
+## When to Use
 
-- Saat perlu review application code untuk compliance dengan QA-PRD-002/004 dan QA-SEC-001..005
-- Saat perlu validasi data integrity, input validation, authentication, authorization, data protection, API security
-- Saat SAST tools belum tersedia dan perlu static analysis manual
+- When you need to review application code for compliance with QA-PRD-002/004 and QA-SEC-001..005
+- When you need to validate data integrity, input validation, authentication, authorization, data protection, API security
+- When SAST tools are not yet available and manual static analysis is needed
 
-## Kapan TIDAK Dipakai
+## When NOT to Use
 
-- Saat perlu review test code — gunakan `ai-review-compliance`
-- Saat perlu generate dokumen (Test Plan, SIT Report, UAT) — gunakan `test-plan-doc`, `test-reporting`, atau `uat-doc`
-- Saat perlu generate skenario QATM — gunakan `qatm-content-generator`
-- Saat perlu validasi skill lain — gunakan `qa-skills-testing`
+- When you need to review test code — use `ai-review-compliance`
+- When you need to generate documents (Test Plan, SIT Report, UAT) — use `test-plan-doc`, `test-reporting`, or `uat-doc`
+- When you need to generate QATM scenarios — use `qatm-content-generator`
+- When you need to validate other skills — use `qa-skills-testing`
 
-## Ruang Lingkup
+## Scope
 
 This skill covers:
 - QA-PRD-002: Data Integrity (FK constraints, cascade rules, transactions)
@@ -46,16 +46,16 @@ This skill covers:
 - QA-SEC-004: Data Protection (encryption, PII masking, TLS)
 - QA-SEC-005: API Security (rate limiting, CORS, security headers)
 
-## Langkah Kerja
+## Workflow
 
-1. **Identifikasi Scope** — Tentukan repository dan file yang akan di-review
-2. **Pilih Rule yang Relevan** — QA-PRD-002/004 dan/atau QA-SEC-001..005
-3. **Jalankan Static Analysis** — Gunakan grep/regex patterns dari Metodologi
-4. **Dokumentasi Temuan** — Catat PASS/FAIL per sub-rule dengan evidence
-5. **Buat Laporan Compliance** — Format: rule, status, evidence, rekomendasi
-6. **Berikan Rekomendasi Perbaikan** — Sertakan code example untuk fix
+1. **Identify Scope** — Determine repository and files to review
+2. **Select Relevant Rules** — QA-PRD-002/004 and/or QA-SEC-001..005
+3. **Run Static Analysis** — Use grep/regex patterns from Methodology
+4. **Document Findings** — Record PASS/FAIL per sub-rule with evidence
+5. **Generate Compliance Report** — Format: rule, status, evidence, recommendations
+6. **Provide Fix Recommendations** — Include code examples for fixes
 
-## Metodologi
+## Methodology
 
 ### 1. Pattern-Based Static Analysis
 
@@ -233,25 +233,25 @@ qa-application-review:
 
 ## Detail Skill
 
-### Siapa Pengguna
+### Who Are the Users
 
-| Pengguna | Fungsi skill ini untuk mereka |
-|----------|------------------------------|
+| User | How this skill helps them |
+|------|---------------------------|
 | QA Engineer | Validate application code for QA-PRD/SEC compliance |
 | Developer | Self-check application code before MR |
 | Agent (autonomous) | Generate compliance reports for application repos |
 | Security Team | Audit application security patterns |
 
-### Input — Apa yang Dibutuhkan
+### Input — What's Needed
 
-| Input | Wajib/Opsional | Sumber |
-|-------|---------------|--------|
-| Application code repository | Wajib | Git provider |
-| Source code directory | Wajib | `src/`, `app/`, `lib/` |
-| Database schema files | Opsional | `migrations/`, `schema.sql` |
-| Configuration files | Opsional | `config/`, `.env.example` |
+| Input | Required/Optional | Source |
+|-------|-------------------|--------|
+| Application code repository | Required | Git provider |
+| Source code directory | Required | `src/`, `app/`, `lib/` |
+| Database schema files | Optional | `migrations/`, `schema.sql` |
+| Configuration files | Optional | `config/`, `.env.example` |
 
-### Workflow — Langkah Detail
+### Workflow — Detailed Steps
 
 1. **Clone repository** (if not already cloned)
 2. **Identify source directory** (`src/`, `app/`, `lib/`)
@@ -260,7 +260,7 @@ qa-application-review:
 5. **Generate compliance report** (PASS/FAIL per rule, detailed findings)
 6. **Post report** to MR or save as artifact
 
-### Output — Apa yang Dihasilkan
+### Output — What's Produced
 
 | Output | Format |
 |--------|--------|
@@ -269,7 +269,7 @@ qa-application-review:
 | Recommendations | Code snippets showing correct patterns |
 | Overall status | ✅ PASS or ❌ FAIL |
 
-### Contoh Hasil
+### Example Results
 
 **Compliance report:**
 ```markdown
@@ -330,26 +330,26 @@ const response = await fetch(url, { signal: controller.signal });
 - Add timeout configuration to HTTP client
 ```
 
-### Batasan
+### Limitations
 
-| Batasan | Keterangan |
-|---------|-----------|
+| Limitation | Description |
+|------------|-------------|
 | Pattern-based only | Cannot detect all violations (e.g., complex business logic) |
 | False positives possible | May flag safe code as violation |
 | Requires application code | Cannot validate from test code alone |
 | No runtime validation | Only static analysis, not dynamic testing |
 | SAST tools recommended | This skill is a workaround until SAST is installed |
 
-### Pemetaan ke Template & Referensi
+### Mapping to Templates & References
 
-| Komponen Skill | Template/Referensi | Lokasi |
-|---------------|-------------------|--------|
+| Skill Component | Template/Reference | Location |
+|-----------------|-------------------|----------|
 | Rule definitions | `rules/product-rules/*.md`, `rules/security-privacy/*.md` | `rules/` |
 | Workaround analysis | `WORKAROUND-ANALYSIS.md` | `test/` |
 | SAST implementation | `SAST-IMPLEMENTATION.md` | `docs/` |
 | Validation scripts | `scripts/validate-qa-prd-rules.sh`, `scripts/validate-qa-sec-rules.sh` | `scripts/` |
 
-## Referensi
+## References
 
 - [WORKAROUND-ANALYSIS.md](../../test/WORKAROUND-ANALYSIS.md) - Workaround methodology per rule
 - [SAST-IMPLEMENTATION.md](../../docs/SAST-IMPLEMENTATION.md) - SAST tool installation plan
