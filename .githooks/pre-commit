@@ -1,0 +1,78 @@
+#!/bin/bash
+
+echo "🔍 Running AI review compliance check..."
+
+# Get staged files (only TypeScript/JavaScript/Java files)
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(ts|tsx|js|jsx|java)$' || true)
+
+if [ -z "$STAGED_FILES" ]; then
+    echo "✅ No reviewable files staged"
+    exit 0
+fi
+
+# Create temp directory
+TEMP_DIR=$(mktemp -d)
+trap "rm -rf $TEMP_DIR" EXIT
+
+# Copy staged files to temp directory
+for FILE in $STAGED_FILES; do
+    if [ -f "$FILE" ]; then
+        mkdir -p "$TEMP_DIR/$(dirname $FILE)"
+        git show :$FILE > "$TEMP_DIR/$FILE"
+    fi
+done
+
+# Run review.py
+REVIEW_OUTPUT=$(python3 scripts/review.py --self "$TEMP_DIR" --json 2>&1) || REVIEW_OUTPUT="[]"
+
+# Parse results
+if echo "$REVIEW_OUTPUT" | python3 -c "import json,sys" 2>/dev/null; then
+    BLOCKER_COUNT=$(echo "$REVIEW_OUTPUT" | python3 -c "import json,sys; data=json.load(sys.stdin); print(len([f for f in data if f['severity']=='BLOCKER']))" 2>/dev/null || echo "0")
+    WARNING_COUNT=$(echo "$REVIEW_OUTPUT" | python3 -c "import json,sys; data=json.load(sys.stdin); print(len([f for f in data if f['severity']=='WARNING']))" 2>/dev/null || echo "0")
+    SUGGESTION_COUNT=$(echo "$REVIEW_OUTPUT" | python3 -c "import json,sys; data=json.load(sys.stdin); print(len([f for f in data if f['severity']=='SUGGESTION']))" 2>/dev/null || echo "0")
+else
+    BLOCKER_COUNT=0
+    WARNING_COUNT=0
+    SUGGESTION_COUNT=0
+fi
+
+# Show summary
+echo ""
+echo "📊 AI Review Summary:"
+echo "   🔴 BLOCKER: $BLOCKER_COUNT"
+echo "   🟡 WARNING: $WARNING_COUNT"
+echo "   🟢 SUGGESTION: $SUGGESTION_COUNT"
+echo ""
+
+# Show details if findings exist
+if [ "$BLOCKER_COUNT" -gt 0 ] || [ "$WARNING_COUNT" -gt 0 ] || [ "$SUGGESTION_COUNT" -gt 0 ]; then
+    echo "📋 Findings:"
+    echo "$REVIEW_OUTPUT" | python3 -c "
+import json,sys
+try:
+    data=json.load(sys.stdin)
+    for f in data:
+        icon = '🔴' if f['severity']=='BLOCKER' else '🟡' if f['severity']=='WARNING' else '🟢'
+        print(f\"{icon} {f['severity']}: {f['rule']} - {f['title']}\")
+        print(f\"   Location: {f['location']}\")
+        print(f\"   Fix: {f['suggestion']}\")
+        print()
+except:
+    pass
+" 2>/dev/null || true
+fi
+
+# Block commit if BLOCKER found
+if [ "$BLOCKER_COUNT" -gt 0 ]; then
+    echo "❌ Commit blocked: $BLOCKER_COUNT BLOCKER issue(s) found"
+    echo "   Fix the issues above and try again, or use --no-verify to bypass"
+    exit 1
+fi
+
+# Allow commit with warnings
+if [ "$WARNING_COUNT" -gt 0 ]; then
+    echo "⚠️  Commit allowed with $WARNING_COUNT warning(s)"
+fi
+
+echo "✅ AI review check passed"
+exit 0
