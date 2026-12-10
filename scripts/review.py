@@ -575,6 +575,156 @@ def check_missing_return_type(content: str, filepath: str) -> List[Finding]:
     return findings
 
 
+def check_unused_imports_typescript(content: str, filepath: str) -> List[Finding]:
+    """CODE-QUAL-001: Check for unused imports in TypeScript files"""
+    findings = []
+    
+    if not (filepath.endswith('.ts') or filepath.endswith('.tsx')):
+        return findings
+    
+    lines = content.split('\n')
+    
+    for i, line in enumerate(lines, 1):
+        stripped = line.strip()
+        
+        if stripped.startswith('//') or stripped.startswith('/*') or stripped.startswith('*'):
+            continue
+        
+        # Match named imports: import { X, Y } from '...'
+        named_import_match = re.search(r'import\s+(?:type\s+)?{([^}]+)}\s+from', line)
+        if named_import_match:
+            imports = [imp.strip() for imp in named_import_match.group(1).split(',')]
+            
+            # Remove this import line from content for usage counting
+            content_without_import = '\n'.join(lines[:i-1] + lines[i:])
+            
+            for imp in imports:
+                if not imp or imp.startswith('type '):
+                    continue
+                
+                clean_imp = imp.split(' as ')[0].strip() if ' as ' in imp else imp.strip()
+                if not clean_imp:
+                    continue
+                
+                # Count usage in code (excluding import line)
+                import_pattern = re.compile(r'\b' + re.escape(clean_imp) + r'\b')
+                usage_count = len(import_pattern.findall(content_without_import))
+                
+                if usage_count == 0:
+                    findings.append(Finding(
+                        rule_id="CODE-QUAL-001",
+                        severity=SUGGESTION,
+                        title=f"Unused import: '{clean_imp}'",
+                        location=f"{filepath}:{i}",
+                        evidence=f"import {{ {imp} }} from '...'",
+                        impact="Unused imports increase bundle size and reduce code clarity",
+                        suggestion=f"Remove unused import: '{clean_imp}'"
+                    ))
+        
+        # Match default imports: import X from '...'
+        default_import_match = re.search(r'import\s+(\w+)\s+from\s+[\'"]', line)
+        if default_import_match and not named_import_match:
+            default_imp = default_import_match.group(1)
+            
+            if default_imp in ['type', 'React']:
+                continue
+            
+            # Remove this import line from content for usage counting
+            content_without_import = '\n'.join(lines[:i-1] + lines[i:])
+            
+            # Count usage in code (excluding import line)
+            import_pattern = re.compile(r'\b' + re.escape(default_imp) + r'\b')
+            usage_count = len(import_pattern.findall(content_without_import))
+            
+            if usage_count == 0:
+                findings.append(Finding(
+                    rule_id="CODE-QUAL-001",
+                    severity=SUGGESTION,
+                    title=f"Unused import: '{default_imp}'",
+                    location=f"{filepath}:{i}",
+                    evidence=f"import {default_imp} from '...'",
+                    impact="Unused imports increase bundle size and reduce code clarity",
+                    suggestion=f"Remove unused import: '{default_imp}'"
+                ))
+    
+    return findings
+
+
+def check_breaking_export_removal(content: str, filepath: str, is_diff: bool = False) -> List[Finding]:
+    """QA-PRD-003: Check for breaking changes in index.ts files"""
+    findings = []
+    
+    if not filepath.endswith('index.ts') and not filepath.endswith('index.tsx'):
+        return findings
+    
+    if is_diff:
+        lines = content.split('\n')
+        removed_exports = 0
+        added_exports = 0
+        
+        for line in lines:
+            if line.startswith('-') and 'export' in line:
+                removed_exports += 1
+            elif line.startswith('+') and 'export' in line:
+                added_exports += 1
+        
+        if removed_exports >= 3 and added_exports == 0:
+            findings.append(Finding(
+                rule_id="QA-PRD-003",
+                severity=WARNING,
+                title="Breaking change: All exports removed from index file",
+                location=filepath,
+                evidence=f"Removed {removed_exports} export statements",
+                impact="Removing all exports from index files breaks downstream consumers",
+                suggestion="Add deprecation notices or provide migration path before removing exports"
+            ))
+    else:
+        export_count = len(re.findall(r'^\s*export\s+', content, re.MULTILINE))
+        if export_count == 0:
+            findings.append(Finding(
+                rule_id="QA-PRD-003",
+                severity=WARNING,
+                title="Index file has no exports",
+                location=filepath,
+                evidence="File is empty or has no export statements",
+                impact="Index files should export modules for consumers",
+                suggestion="Add export statements or delete the index file"
+            ))
+    
+    return findings
+
+
+def check_deep_import_paths(content: str, filepath: str) -> List[Finding]:
+    """CODE-QUAL-002: Check for deep relative imports (>4 levels)"""
+    findings = []
+    
+    if not (filepath.endswith('.ts') or filepath.endswith('.tsx') or filepath.endswith('.js')):
+        return findings
+    
+    lines = content.split('\n')
+    
+    for i, line in enumerate(lines, 1):
+        import_match = re.search(r'from\s+[\'"](\.\.?/[^\'"]+)[\'"]', line)
+        if not import_match:
+            continue
+        
+        import_path = import_match.group(1)
+        depth = import_path.count('../')
+        
+        if depth > 4:
+            findings.append(Finding(
+                rule_id="CODE-QUAL-002",
+                severity=SUGGESTION,
+                title=f"Deep relative import path ({depth} levels)",
+                location=f"{filepath}:{i}",
+                evidence=f"import ... from '{import_path}'",
+                impact="Deep relative imports are fragile and hard to maintain. Refactoring can break many imports.",
+                suggestion="Use absolute imports with path aliases (e.g., @/fixtures/...) or restructure to reduce nesting"
+            ))
+    
+    return findings
+
+
 def check_english_content(content: str, filepath: str) -> List[Finding]:
     """R22: Check for non-English content in comments and documentation"""
     findings = []
@@ -747,6 +897,9 @@ def review_file(filepath: str) -> List[Finding]:
     findings.extend(check_empty_catch_typescript(content, filepath))
     findings.extend(check_first_action_locator(content, filepath))
     findings.extend(check_missing_return_type(content, filepath))
+    findings.extend(check_unused_imports_typescript(content, filepath))
+    findings.extend(check_breaking_export_removal(content, filepath, is_diff=False))
+    findings.extend(check_deep_import_paths(content, filepath))
     findings.extend(check_english_content(content, filepath))
     
     # Speed lane specific checks
