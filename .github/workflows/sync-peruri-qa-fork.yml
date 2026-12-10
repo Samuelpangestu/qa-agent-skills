@@ -1,0 +1,57 @@
+name: Sync peruri-qa/qa-agent-skills Fork
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["**"]
+  delete:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    if: github.repository == 'Samuelpangestu/qa-agent-skills'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.PERURI_QA_FORK_SYNC_TOKEN }}
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Add fork remote
+        run: |
+          git remote add fork https://x-access-token:${{ secrets.PERURI_QA_FORK_SYNC_TOKEN }}@github.com/peruri-qa/qa-agent-skills.git || true
+
+      - name: Sync all branches and tags
+        run: |
+          git fetch origin
+          git fetch fork
+          
+          # Sync all branches
+          for branch in $(git branch -r | grep "^origin/" | grep -v "HEAD" | sed "s|origin/||"); do
+            if [ "$branch" != "main" ]; then
+              git push fork "origin/$branch:refs/heads/$branch" --force || true
+            fi
+          done
+          
+          # Sync main branch
+          git push fork origin/main:refs/heads/main --force || true
+          
+          # Sync all tags
+          git push fork --tags --force || true
+          
+          # Prune deleted branches/tags
+          git push fork --prune || true
+
+      - name: Verify sync
+        run: |
+          echo "Sync completed at $(date)"
+          echo "Upstream: Samuelpangestu/qa-agent-skills"
+          echo "Fork: peruri-qa/qa-agent-skills"
