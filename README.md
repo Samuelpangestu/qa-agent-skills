@@ -51,6 +51,10 @@ Do you need to...
 │  └─ Review application code for security & data integrity?
 │     └─ → use qa-application-review
 │
+├─ 🔒 DOCUMENT SECURITY
+│  └─ Classify & protect PDF documents with labels/watermarks/passwords?
+│     └─ → use document-classifier
+│
 └─ 🧪 TESTING SKILLS
    └─ Validate & test QA agent skills (loop MR, verify)?
       └─ → use qa-skills-testing
@@ -143,6 +147,7 @@ Skill used: test-manager
 | `qa-application-review` | Static analysis of application-level QA rules (QA-PRD-002/004, QA-SEC-001..005) | Markdown compliance report |
 | `product-knowledge` | Product knowledge documentation with mandatory visuals (architecture, user journey, capability matrix) | Markdown documentation file + diagrams |
 | `qa-skills-testing` | Validate & test QA agent skills — loop MR test per rule | Test report + checklist |
+| `document-classifier` | Classify & protect PDF documents with labels/watermarks/passwords (FixHub replica) | Protected PDF with classification labels |
 
 ## How to Use
 
@@ -257,7 +262,7 @@ This repository follows [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html). Com
 
 ## Status
 
-11 skills: 10 DONE, 1 PARTIAL (qa-web-automation-peruri). Full details in [`docs/reports/_AGGREGATOR.md`](docs/reports/_AGGREGATOR.md).
+12 skills: 10 DONE, 1 PARTIAL (qa-web-automation-peruri), 1 BELUM DIVALIDASI SAMUEL (document-classifier). Full details in [`docs/reports/_AGGREGATOR.md`](docs/reports/_AGGREGATOR.md).
 
 ## License
 
