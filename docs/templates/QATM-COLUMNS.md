@@ -458,3 +458,74 @@ Dokumentasi tambahan: Workflow Guide, Glossary, References.
 - Tab TC_Execution dan API_Execution me-sync kolom dari master tab masing-masing. Jangan isi ulang kolom yang sudah di-sync.
 - Semua status value case-sensitive. Jangan gunakan lowercase atau custom label.
 - Kolom [AUTO] tidak boleh diedit manual.
+
+---
+
+## ⚠️ Template Defects (v1.3.6)
+
+**PENTING:** Agent WAJIB memvalidasi dan flag defect template berikut. Jangan abaikan.
+
+### 1. Summary Smoke API Formula — Column Reference Defect
+
+**Defect:** Summary formula untuk menghitung "Smoke API" count merujuk ke kolom yang salah.
+
+**Current (WRONG):**
+- Formula menghitung dari `API_Execution` kolom **E (Endpoint)**
+- Hasil: Smoke API = 0 (karena kolom E berisi endpoint URL, bukan priority)
+
+**Should Be (CORRECT):**
+- Formula HARUS menghitung dari `API_Execution` kolom **D (Priority)**
+- Kolom D berisi Priority values (Critical/High/Medium/Low/Lowest)
+- Smoke = Critical/High/Medium, Regression = Low/Lowest
+
+**Validation:**
+```
+Bila Smoke API = 0 padahal ada API test cases → FLAG DEFECT
+Laporkan: "Summary Smoke API formula salah kolom referensi (E→D)"
+```
+
+---
+
+### 2. Coverage SubModul — Date Format Issue
+
+**Defect:** Coverage SubModul menampilkan tanggal aneh seperti `1899-12-31`.
+
+**Root Cause:**
+- Coverage field menggunakan format tanggal Excel/Google Sheets
+- Bila cell kosong atau format salah, Google Sheets menampilkan default date `1899-12-31`
+
+**Validation:**
+```
+Bila melihat tanggal 1899-12-31 atau tahun aneh → FLAG DEFECT
+Laporkan: "Coverage SubModul format tanggal salah (1899-12-31 → DD-MM-YYYY)"
+Format yang benar: DD-MM-YYYY (contoh: 10-12-2026)
+```
+
+---
+
+### 3. HPA (High Priority Alert) — String Format Required
+
+**Defect:** HPA field harus diisi dengan string "true" atau "false" dalam format RAW.
+
+**Validation:**
+```
+✅ CORRECT: "true" (string, lowercase, RAW format)
+❌ WRONG: TRUE (boolean, uppercase)
+❌ WRONG: 1 (number)
+❌ WRONG: =TRUE() (formula)
+
+Bila HPA kosong atau format salah → FLAG DEFECT
+Laporkan: "HPA format salah (harus string 'true'/'false' RAW)"
+```
+
+---
+
+### Validation Checklist (Wajib Sebelum Generate)
+
+- [ ] **Summary Smoke API:** Formula merujuk kolom D (Priority), bukan E (Endpoint)
+- [ ] **Coverage SubModul:** Format tanggal DD-MM-YYYY, tidak ada 1899-12-31
+- [ ] **HPA field:** String "true"/"false" lowercase, RAW format, bukan boolean/number/formula
+- [ ] **Empty fields:** Jangan biarkan cell kosong bila ada data yang harus diisi
+- [ ] **Date format:** Semua tanggal pakai DD-MM-YYYY, bukan YYYY-MM-DD atau format lain
+
+**Bila ada defect:** Agent WAJIB flag dan laporkan ke user sebelum generate.

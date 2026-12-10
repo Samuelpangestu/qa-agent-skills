@@ -1,8 +1,8 @@
 ---
 name: qatm-content-generator
 description: Generate content untuk semua 12 tab QATM (QA Test Management) — Summary, External Test Report, Appendix, TC_Master, TC_Execution, BugReport, VAPT Helper, VAPT Detail Finding, VAPT Evidence, API_Execution, API_Master, PerfTest. Output mencakup skenario test case (TC_Master + API_Master) dengan coverage Positive/Negative/Edge, priority mapping, scenario naming standard, Steps/Gherkin, Expected Result terukur, requirement traceability, bug report, VAPT findings, performance test results, dan validasi akhir.
-version: 1.3.5
-last_updated: 2026-12-09
+version: 1.3.6
+last_updated: 2026-12-10
 ---
 
 # QATM Content Generator
@@ -1110,6 +1110,97 @@ All rows in API_Master MUST have corresponding execution rows in API_Execution. 
 8. **Tidak membuat Test Plan.** Test Plan adalah ranah `test-plan-doc`.
 9. **API_Master misalignment.** Output memakai header 09_QATM.md; QA yang mengisi sheet menyesuaikan posisi kolom.
 10. **Keputusan akhir di QA.** Skill ini adalah asisten generate; QA Lead/PIC QA yang memutuskan final scenario, priority, dan coverage.
+
+## Template Defects & Validation Rules
+
+**⚠️ PENTING:** Agent WAJIB memvalidasi dan flag defect template berikut saat generate content untuk QATM. Jangan abaikan defect ini.
+
+### 1. Summary Smoke API Formula — Column Reference Defect
+
+**Defect:** Summary tab formula untuk menghitung "Smoke API" count merujuk ke kolom yang salah di API_Execution.
+
+**Current (WRONG):**
+- Summary formula menghitung Smoke API dari `API_Execution` kolom **E (Endpoint)**
+- Hasil: Smoke API count = 0 (karena kolom E berisi endpoint URL, bukan priority)
+
+**Should Be (CORRECT):**
+- Summary formula HARUS menghitung Smoke API dari `API_Execution` kolom **D (Priority)**
+- Kolom D berisi Priority values (Critical/High/Medium/Low/Lowest)
+- Smoke = Critical/High/Medium, Regression = Low/Lowest
+
+**Validation Rule:**
+```
+Saat agent generate Summary atau melihat Summary metrics:
+1. Cek formula Smoke API count
+2. Pastikan merujuk ke kolom D (Priority), BUKAN kolom E (Endpoint)
+3. Bila Smoke API = 0 padahal ada API test cases → FLAG DEFECT
+4. Laporkan: "Summary Smoke API formula salah kolom referensi (E→D)"
+```
+
+**Impact:** Smoke API count di Summary akan selalu 0 jika formula salah. Agent WAJIB flag ini.
+
+---
+
+### 2. Coverage SubModul — Date Format Issue
+
+**Defect:** Coverage SubModul di Summary menampilkan tanggal aneh seperti `1899-12-31` karena format tanggal salah.
+
+**Root Cause:**
+- Coverage field di Summary menggunakan format tanggal Excel/Google Sheets
+- Bila cell kosong atau format salah, Google Sheets menampilkan default date `1899-12-31`
+- Ini terjadi karena cell dikosongkan atau diisi dengan format yang tidak sesuai
+
+**Validation Rule:**
+```
+Saat agent generate Coverage SubModul:
+1. Pastikan format tanggal DD-MM-YYYY (contoh: 10-12-2026)
+2. JANGAN biarkan cell kosong bila Coverage ada
+3. Bila melihat tanggal 1899-12-31 atau tahun aneh → FLAG DEFECT
+4. Laporkan: "Coverage SubModul format tanggal salah (1899-12-31 → DD-MM-YYYY)"
+```
+
+**Impact:** Coverage SubModul akan menampilkan tanggal tidak valid. Agent WAJIB flag ini.
+
+---
+
+### 3. HPA (High Priority Alert) — String Format Required
+
+**Defect:** HPA field harus diisi dengan string "true" atau "false" dalam format RAW, bukan boolean TRUE/FALSE.
+
+**Validation Rule:**
+```
+Saat agent generate content yang melibatkan HPA field:
+1. HPA WAJIB diisi dengan string: "true" atau "false" (lowercase, quoted)
+2. JANGAN pakai boolean TRUE/FALSE (uppercase, unquoted)
+3. JANGAN pakai angka 1/0
+4. Format RAW: cell harus berisi text "true" atau "false", bukan formula
+5. Bila HPA kosong atau format salah → FLAG DEFECT
+6. Laporkan: "HPA format salah (harus string 'true'/'false' RAW)"
+```
+
+**Example:**
+```
+✅ CORRECT: "true" (string, lowercase, RAW format)
+❌ WRONG: TRUE (boolean, uppercase)
+❌ WRONG: 1 (number)
+❌ WRONG: =TRUE() (formula)
+```
+
+**Impact:** HPA yang tidak dalam format string RAW tidak akan terdeteksi oleh automation/validation script. Agent WAJIB flag ini.
+
+---
+
+### Validation Checklist (Wajib Sebelum Generate)
+
+Sebelum agent generate output QATM, WAJIB validasi:
+
+- [ ] **Summary Smoke API:** Formula merujuk kolom D (Priority), bukan E (Endpoint)
+- [ ] **Coverage SubModul:** Format tanggal DD-MM-YYYY, tidak ada 1899-12-31
+- [ ] **HPA field:** String "true"/"false" lowercase, RAW format, bukan boolean/number/formula
+- [ ] **Empty fields:** Jangan biarkan cell kosong bila ada data yang harus diisi
+- [ ] **Date format:** Semua tanggal pakai DD-MM-YYYY, bukan YYYY-MM-DD atau format lain
+
+**Bila ada defect:** Agent WAJIB flag dan laporkan ke user sebelum generate. Jangan abaikan defect template.
 
 ## Template yang Dipakai
 
