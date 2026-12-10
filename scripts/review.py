@@ -266,6 +266,27 @@ def check_boilerplate_duplication(content: str, filepath: str) -> List[Finding]:
     return findings
 
 
+def check_speed_path_structure(filepath: str) -> List[Finding]:
+    """Speed Lane: Check if file path follows Speed structure"""
+    findings = []
+    
+    # Speed path pattern: tests/speed/<project>/<module>/<submodule>/<feature>/<scenario>.spec.ts
+    speed_path_pattern = re.compile(r'tests/speed/[^/]+/[^/]+/[^/]+/[^/]+/[^/]+\.spec\.ts$')
+    
+    if not speed_path_pattern.search(filepath):
+        findings.append(Finding(
+            rule_id="SPEED-PATH",
+            severity=WARNING,
+            title="File path does not follow Speed lane structure",
+            location=filepath,
+            evidence=f"Current path: {filepath}",
+            impact="Speed lane tests must follow structure: tests/speed/<project>/<module>/<submodule>/<feature>/<scenario>.spec.ts",
+            suggestion="Move file to: tests/speed/<project>/<module>/<submodule>/<feature>/<scenario>.spec.ts"
+        ))
+    
+    return findings
+
+
 def check_execution_tag(content: str, filepath: str) -> List[Finding]:
     """R4/R5: Check for execution tag issues"""
     findings = []
@@ -646,6 +667,10 @@ def review_file(filepath: str) -> List[Finding]:
     findings.extend(check_first_action_locator(content, filepath))
     findings.extend(check_missing_return_type(content, filepath))
     findings.extend(check_english_content(content, filepath))
+    
+    # Speed lane specific checks
+    if 'qa-web-automation-peruri' in filepath or '/speed/' in filepath:
+        findings.extend(check_speed_path_structure(filepath))
     
     return findings
 
