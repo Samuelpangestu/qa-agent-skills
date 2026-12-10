@@ -37,9 +37,13 @@ jobs:
 
       - name: Push all branches to fork
         run: |
-          for branch in $(git branch -r | grep '^origin/' | grep -v 'HEAD' | sed 's|origin/||'); do
+          set -euo pipefail
+          while IFS= read -r ref; do
+            branch="${ref#origin/}"
+            if [ "$branch" = "HEAD" ]; then continue; fi
+            echo "Pushing branch: $branch"
             git push fork "origin/$branch:refs/heads/$branch" --force
-          done
+          done < <(git for-each-ref refs/remotes/origin --format='%(refname:short)')
 
       - name: Push all tags to fork
         run: |
@@ -51,11 +55,13 @@ jobs:
 
       - name: Verify sync
         run: |
+          set -euo pipefail
           echo "=== Verification ==="
           
-          # Compare all branch heads
           echo "Checking branches..."
-          for branch in $(git branch -r | grep '^origin/' | grep -v 'HEAD' | sed 's|origin/||'); do
+          while IFS= read -r ref; do
+            branch="${ref#origin/}"
+            if [ "$branch" = "HEAD" ]; then continue; fi
             upstream_sha=$(git rev-parse "origin/$branch")
             fork_sha=$(git ls-remote fork "refs/heads/$branch" | cut -f1)
             if [ "$upstream_sha" = "$fork_sha" ]; then
@@ -66,17 +72,20 @@ jobs:
               echo "  Fork: $fork_sha"
               exit 1
             fi
-          done
+          done < <(git for-each-ref refs/remotes/origin --format='%(refname:short)')
           
-          # Compare all tags
           echo "Checking tags..."
-          upstream_tags=$(git tag -l | wc -l)
-          fork_tags=$(git ls-remote fork 'refs/tags/*' | wc -l)
-          echo "Tags: upstream=$upstream_tags fork=$fork_tags"
-          
-          if [ "$upstream_tags" -ne "$fork_tags" ]; then
-            echo "FAIL tag count mismatch!"
-            exit 1
-          fi
+          while IFS= read -r tag; do
+            upstream_sha=$(git rev-parse "$tag")
+            fork_sha=$(git ls-remote fork "refs/tags/$tag" | cut -f1)
+            if [ "$upstream_sha" = "$fork_sha" ]; then
+              echo "OK $tag: $upstream_sha"
+            else
+              echo "FAIL $tag mismatch!"
+              echo "  Upstream: $upstream_sha"
+              echo "  Fork: $fork_sha"
+              exit 1
+            fi
+          done < <(git tag -l)
           
           echo "Sync completed at $(date)"
