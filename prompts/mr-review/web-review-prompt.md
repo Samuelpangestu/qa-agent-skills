@@ -234,7 +234,7 @@ test('user login', async ({ page, loginPage }) => {
 ## Output Constraints
 
 - Maximum 8,000 tokens
-- Maximum 12 findings total (4 BLOCKER, 4 WARNING, 4 SUGGESTION)
+- Maximum 50 findings total (15 BLOCKER, 20 WARNING, 15 SUGGESTION)
 - Each finding max 120 words (excluding code snippets)
 - Code snippets max 15 lines
 - Always complete all sections including Final Recommendation
