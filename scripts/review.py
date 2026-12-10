@@ -477,6 +477,73 @@ def check_missing_return_type(content: str, filepath: str) -> List[Finding]:
     return findings
 
 
+def check_english_content(content: str, filepath: str) -> List[Finding]:
+    """R22: Check for non-English content in comments and documentation"""
+    findings = []
+    
+    # Only check code and documentation files
+    if not any(filepath.endswith(ext) for ext in ['.ts', '.tsx', '.js', '.jsx', '.java', '.md', '.py']):
+        return findings
+    
+    lines = content.split('\n')
+    
+    # Common non-English character patterns (simplified detection)
+    # Detects common non-ASCII characters that indicate non-English text
+    non_english_patterns = [
+        r'[áéíóúüñÁÉÍÓÚÜÑ]',  # Spanish/Portuguese accents
+        r'[àèìòùÀÈÌÒÙ]',  # Italian/French accents
+        r'[âêîôûÂÊÎÔÛ]',  # French circumflex
+        r'[äëïöüÄËÏÖÜ]',  # German umlauts
+        r'[çÇ]',  # French cedilla
+        r'[åÅøØæÆ]',  # Scandinavian
+        r'[čďěňřšťůžČĎĚŇŘŠŤŮŽ]',  # Czech
+        r'[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]',  # Polish
+        r'[бвгджзйклмнптфхцчшщъыьэюяБВГДЖЗЙКЛМНПТФХЦЧШЩЪЫЬЭЮЯ]',  # Russian/Cyrillic
+        r'[αβγδεζηθικλμνξοπρστυφχψωΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ]',  # Greek
+        r'[\u4e00-\u9fff]',  # Chinese characters
+        r'[\u3040-\u309f]',  # Japanese Hiragana
+        r'[\u30a0-\u30ff]',  # Japanese Katakana
+        r'[\uac00-\ud7af]',  # Korean Hangul
+        r'[\u0600-\u06ff]',  # Arabic
+        r'[\u0980-\u09ff]',  # Bengali
+        r'[\u0900-\u097f]',  # Devanagari (Hindi)
+        r'[\u0e00-\u0e7f]',  # Thai
+    ]
+    
+    for i, line in enumerate(lines, 1):
+        # Skip lines that are purely code (no comments)
+        stripped = line.strip()
+        if not stripped:
+            continue
+        
+        # Check comments (// or # or /* */ or /** */)
+        comment_match = re.search(r'(//|#|/\*+|\*+)\s*(.+)', line)
+        if not comment_match:
+            continue
+        
+        comment_text = comment_match.group(2)
+        
+        # Skip if comment is too short (likely just symbols)
+        if len(comment_text) < 3:
+            continue
+        
+        # Check for non-English characters
+        for pattern in non_english_patterns:
+            if re.search(pattern, comment_text):
+                findings.append(Finding(
+                    rule_id="R22",
+                    severity=SUGGESTION,
+                    title="Non-English content detected in comment",
+                    location=f"{filepath}:{i}",
+                    evidence=stripped[:100],
+                    impact="Repository content should be in English for better accessibility and maintainability",
+                    suggestion="Translate comment to English. Exceptions: domain-specific terms (QATM, Peruri), user quotes, or templates that must remain in original language"
+                ))
+                break  # Only report once per line
+    
+    return findings
+
+
 def review_file(filepath: str) -> List[Finding]:
     """Run all checks on a single file"""
     try:
@@ -500,6 +567,7 @@ def review_file(filepath: str) -> List[Finding]:
     findings.extend(check_empty_catch_typescript(content, filepath))
     findings.extend(check_first_action_locator(content, filepath))
     findings.extend(check_missing_return_type(content, filepath))
+    findings.extend(check_english_content(content, filepath))
     
     return findings
 
