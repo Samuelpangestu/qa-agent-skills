@@ -1,18 +1,21 @@
-// R22 Violation: Non-English content in comments
-// This file contains comments in non-English languages
+// R22 Violation: Non-English Content
+// This test deliberately violates R22 by using non-English comments
 
-import { Page } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 
-export async function testFunction(page: Page): Promise<void> {
-    // Esta es una función de prueba en español
-    await page.goto('https://example.com');
-    
-    // Ceci est un commentaire en français
-    await page.click('.button');
-    
-    // Dies ist ein Kommentar auf Deutsch mit Umlauten
-    await page.fill('.input', 'test');
-    
-    // 
-    await page.waitForTimeout(1000);
-}
+test('login test', async ({ page }) => {
+  // ❌ R22 VIOLATION: Comment in Chinese
+  // 
+  await page.goto(process.env.BASE_URL || 'https://example.com/login');
+  
+  // ❌ R22 VIOLATION: Comment in Spanish
+  // Ingresar credenciales de usuario
+  await page.fill('#username', process.env.TEST_USER || 'testuser');
+  await page.fill('#password', process.env.TEST_PASS || '[PASSWORD_QUOTED_REDACTED]');
+  
+  // ❌ R22 VIOLATION: Comment in Japanese
+  // 
+  await page.click('button[type="submit"]');
+  
+  await expect(page).toHaveURL(/.*dashboard/);
+});
