@@ -1,8 +1,10 @@
 ---
 name: qatm-content-generator
 description: Generate content untuk semua 12 tab QATM (QA Test Management) — Summary, External Test Report, Appendix, TC_Master, TC_Execution, BugReport, VAPT Helper, VAPT Detail Finding, VAPT Evidence, API_Execution, API_Master, PerfTest. Output mencakup skenario test case (TC_Master + API_Master) dengan coverage Positive/Negative/Edge, priority mapping, scenario naming standard, Steps/Gherkin, Expected Result terukur, requirement traceability, bug report, VAPT findings, performance test results, dan validasi akhir.
-version: 1.3.6
+version: 1.3.7
 last_updated: 2026-12-10
+status: PASS
+priority: [Menunggu jawaban Samuel]
 ---
 
 # QATM Content Generator
@@ -1192,15 +1194,37 @@ Saat agent generate content yang melibatkan HPA field:
 
 ### Validation Checklist (Wajib Sebelum Generate)
 
-Sebelum agent generate output QATM, WAJIB validasi:
+**Status Template (10 Des 2026):** ✅ Template fixes verified by Pingu (Summary PASS)
 
-- [ ] **Summary Smoke API:** Formula merujuk kolom D (Priority), bukan E (Endpoint)
-- [ ] **Coverage SubModul:** Format tanggal DD-MM-YYYY, tidak ada 1899-12-31
+**Fix yang sudah diterapkan dan diverifikasi:**
+1. ✅ **Summary Smoke API M19:T19** — Formula merujuk API_Execution kolom D (Priority)
+   - **Verified:** Web smoke 6 total, 5 passed, 1 blocked, 83%
+   - **Verified:** API smoke 5 total, 4 passed, 1 failed, 80%
+2. ✅ **Auto Rate API S19** — Pakai API_Master J (Automated) + G (Priority)
+3. ✅ **Auto Rate Web H19** — Pakai TC_Master H (Automated) + E (Priority)
+4. ✅ **Coverage A51:A62, L51:L62** — Format TO_TEXT + TEXT
+   - **Verified:** SubModul 1.1 tampil sebagai text "1.1" (bukan 1899-12-31)
+   - **Verified:** Web 6/83%, API 5/80%
+5. ✅ **API_Master Notes A2:L2** — Selaras dengan header tanpa memindah kolom
+
+**Dummy untuk testing:** `1ObLo2CkIMCcAZkIrElLf2izaigm9mTEsv829nLvyz-g`
+
+**Agent tetap WAJIB validasi saat generate:**
+
+- [ ] **Summary Smoke API:** Verifikasi formula merujuk kolom D (Priority), bukan E (Endpoint)
+- [ ] **Auto Rate Web/API:** Verifikasi formula pakai Automated + Priority
+- [ ] **Coverage SubModul:** Verifikasi format DD-MM-YYYY, tidak ada 1899-12-31
 - [ ] **HPA field:** String "true"/"false" lowercase, RAW format, bukan boolean/number/formula
 - [ ] **Empty fields:** Jangan biarkan cell kosong bila ada data yang harus diisi
 - [ ] **Date format:** Semua tanggal pakai DD-MM-YYYY, bukan YYYY-MM-DD atau format lain
+- [ ] **API_Master notes:** Verifikasi selaras dengan header
 
-**Bila ada defect:** Agent WAJIB flag dan laporkan ke user sebelum generate. Jangan abaikan defect template.
+**Edge/Negative Testing (In Progress):**
+- 10 test cases siap dijalankan oleh Pingu di dummy
+- Test cases: duplicate TC_ID, cross-tab refs, invalid dropdowns, priority mapping, latest status, VAPT lifecycle, PerfTest boundary, empty fields, special characters, unicode
+- Verdict final pending hasil edge/negative tests
+
+**Bila agent menemukan defect baru:** Laporkan ke user sebelum generate. Jangan abaikan defect template.
 
 ## Template yang Dipakai
 

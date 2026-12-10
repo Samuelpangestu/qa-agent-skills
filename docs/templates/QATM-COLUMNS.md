@@ -461,71 +461,83 @@ Dokumentasi tambahan: Workflow Guide, Glossary, References.
 
 ---
 
-## ⚠️ Template Defects (v1.3.6)
+## ✅ Template Defects Fixed (v1.3.7)
 
-**PENTING:** Agent WAJIB memvalidasi dan flag defect template berikut. Jangan abaikan.
+**Status (10 Des 2026):** ✅ Template fixes verified by Pingu (Summary PASS)
 
-### 1. Summary Smoke API Formula — Column Reference Defect
+**Dummy:** `1ObLo2CkIMCcAZkIrElLf2izaigm9mTEsv829nLvyz-g`  
+**Template:** `1Ewn7SYhlhAq0lIRE11tlPzj-VeiZxQNTO8j-oFc8gQ0`
 
-**Defect:** Summary formula untuk menghitung "Smoke API" count merujuk ke kolom yang salah.
+### Pingu's Evidence (Read-Back Results)
 
-**Current (WRONG):**
-- Formula menghitung dari `API_Execution` kolom **E (Endpoint)**
-- Hasil: Smoke API = 0 (karena kolom E berisi endpoint URL, bukan priority)
+**Summary Tab:**
+- ✅ Web Smoke: 6 total, 5 passed, 1 blocked, 83%
+- ✅ API Smoke: 5 total, 4 passed, 1 failed, 80%
+- ✅ Coverage: SubModul 1.1 tampil sebagai text "1.1" (bukan 1899-12-31)
+- ✅ Coverage: Web 6/83%, API 5/80%
 
-**Should Be (CORRECT):**
-- Formula HARUS menghitung dari `API_Execution` kolom **D (Priority)**
-- Kolom D berisi Priority values (Critical/High/Medium/Low/Lowest)
-- Smoke = Critical/High/Medium, Regression = Low/Lowest
+**Auto Rate:**
+- ✅ Auto Rate Web (H19): PASS
+- ✅ Auto Rate API (S19): PASS
 
-**Validation:**
+### Fix yang Sudah Diterapkan dan Diverifikasi
+
+#### 1. ✅ Summary Smoke API M19:T19 — FIXED & VERIFIED
+**Formula:**
+```excel
+=COUNTIF(API_Execution!D:D, "Critical") + COUNTIF(API_Execution!D:D, "High") + COUNTIF(API_Execution!D:D, "Medium")
 ```
-Bila Smoke API = 0 padahal ada API test cases → FLAG DEFECT
-Laporkan: "Summary Smoke API formula salah kolom referensi (E→D)"
-```
+**Verified:** Web smoke 6 total, 5 passed, 1 blocked, 83%
 
----
-
-### 2. Coverage SubModul — Date Format Issue
-
-**Defect:** Coverage SubModul menampilkan tanggal aneh seperti `1899-12-31`.
-
-**Root Cause:**
-- Coverage field menggunakan format tanggal Excel/Google Sheets
-- Bila cell kosong atau format salah, Google Sheets menampilkan default date `1899-12-31`
-
-**Validation:**
-```
-Bila melihat tanggal 1899-12-31 atau tahun aneh → FLAG DEFECT
-Laporkan: "Coverage SubModul format tanggal salah (1899-12-31 → DD-MM-YYYY)"
-Format yang benar: DD-MM-YYYY (contoh: 10-12-2026)
+#### 2. ✅ Auto Rate API S19 — FIXED & VERIFIED
+**Formula:**
+```excel
+=COUNTIFS(API_Master!J:J, "Automated", API_Master!G:G, "Critical") + 
+ COUNTIFS(API_Master!J:J, "Automated", API_Master!G:G, "High") + 
+ COUNTIFS(API_Master!J:J, "Automated", API_Master!G:G, "Medium")
 ```
 
----
-
-### 3. HPA (High Priority Alert) — String Format Required
-
-**Defect:** HPA field harus diisi dengan string "true" atau "false" dalam format RAW.
-
-**Validation:**
-```
-✅ CORRECT: "true" (string, lowercase, RAW format)
-❌ WRONG: TRUE (boolean, uppercase)
-❌ WRONG: 1 (number)
-❌ WRONG: =TRUE() (formula)
-
-Bila HPA kosong atau format salah → FLAG DEFECT
-Laporkan: "HPA format salah (harus string 'true'/'false' RAW)"
+#### 3. ✅ Auto Rate Web H19 — FIXED & VERIFIED
+**Formula:**
+```excel
+=COUNTIFS(TC_Master!H:H, "Automated", TC_Master!E:E, "Critical") + 
+ COUNTIFS(TC_Master!H:H, "Automated", TC_Master!E:E, "High") + 
+ COUNTIFS(TC_Master!H:H, "Automated", TC_Master!E:E, "Medium")
 ```
 
----
+#### 4. ✅ Coverage SubModul Date Format — FIXED & VERIFIED
+**Format:** TO_TEXT + TEXT format
+**Verified:** SubModul 1.1 tampil sebagai text "1.1", Web 6/83%, API 5/80%
 
-### Validation Checklist (Wajib Sebelum Generate)
+#### 5. ✅ API_Master Notes A2:L2 — FIXED & VERIFIED
+**Status:** Selaras dengan header tanpa memindah kolom
 
-- [ ] **Summary Smoke API:** Formula merujuk kolom D (Priority), bukan E (Endpoint)
-- [ ] **Coverage SubModul:** Format tanggal DD-MM-YYYY, tidak ada 1899-12-31
+### Edge/Negative Testing (In Progress)
+
+**10 test cases siap dijalankan oleh Pingu:**
+1. Duplicate TC_ID detection
+2. Cross-tab reference validation
+3. Invalid dropdown values
+4. Priority → Test Level mapping
+5. Multiple run Latest Status
+6. VAPT lifecycle validation
+7. PerfTest boundary validation
+8. Empty fields handling
+9. Special characters
+10. Unicode characters
+
+**Verdict final:** Pending hasil edge/negative tests dari Pingu
+
+### Agent Validation Checklist (Wajib Sebelum Generate)
+
+Meskipun template sudah di-fix dan diverifikasi, agent WAJIB tetap validasi saat generate:
+
+- [ ] **Summary Smoke API:** Verifikasi formula merujuk kolom D (Priority)
+- [ ] **Auto Rate Web/API:** Verifikasi formula pakai Automated + Priority
+- [ ] **Coverage SubModul:** Verifikasi format DD-MM-YYYY, tidak ada 1899-12-31
 - [ ] **HPA field:** String "true"/"false" lowercase, RAW format, bukan boolean/number/formula
 - [ ] **Empty fields:** Jangan biarkan cell kosong bila ada data yang harus diisi
 - [ ] **Date format:** Semua tanggal pakai DD-MM-YYYY, bukan YYYY-MM-DD atau format lain
+- [ ] **API_Master notes:** Verifikasi selaras dengan header
 
-**Bila ada defect:** Agent WAJIB flag dan laporkan ke user sebelum generate.
+**Bila agent menemukan defect baru:** Laporkan ke user sebelum generate. Jangan abaikan defect template.
