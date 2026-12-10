@@ -4,7 +4,8 @@ description: Generate content untuk semua 12 tab QATM (QA Test Management) — S
 version: 1.3.7
 last_updated: 2026-12-10
 status: PASS
-priority: [Menunggu jawaban Samuel]
+priority: P0
+validated_by: Samuel
 ---
 
 # QATM Content Generator

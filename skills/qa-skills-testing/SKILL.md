@@ -6,7 +6,8 @@ version: 1.1.0
 author: Samuel Pangestu
 license: MIT
 status: Belum divalidasi Samuel
-priority: [Menunggu jawaban Samuel]
+priority: Belum ditentukan
+validated_by: Samuel
 ---
 
 # QA Skills Testing

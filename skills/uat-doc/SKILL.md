@@ -1,8 +1,11 @@
 ---
 name: uat-doc
-description: Buat dokumen dan laporan UAT dari template 03_UAT_REPORT.md dengan acceptance criteria per journey, skenario UAT oleh business user, bukti eksekusi, dan sign-off stakeholder.
+description: Generate User Acceptance Test (UAT) documentation dengan struktur dan template yang sudah ditentukan.
 version: 1.0.0
 last_updated: 2026-12-08
+status: Belum divalidasi Samuel
+priority: P2
+validated_by: Samuel
 ---
 
 # UAT Document Generator

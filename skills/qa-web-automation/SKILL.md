@@ -1,10 +1,11 @@
 ---
 name: qa-web-automation
-description: Buat, perbaiki, atau jalankan test web automation Playwright yang stabil dan mudah dirawat untuk proyek apa pun, tanpa perlu tahu framework internal Peruri.
+description: Generate Playwright test code untuk web automation dengan best practices dan struktur yang standar.
 version: 1.0.0
 last_updated: 2026-12-08
 status: Belum divalidasi Samuel
-priority: [Menunggu jawaban Samuel]
+priority: Belum ditentukan
+validated_by: Samuel
 ---
 
 # QA Web Automation (General)

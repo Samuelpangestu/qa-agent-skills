@@ -5,7 +5,8 @@ version: 1.1.0
 author: QA Platform Team
 last_updated: 2026-12-07
 status: Belum divalidasi Samuel
-priority: [Menunggu jawaban Samuel]
+priority: Belum ditentukan
+validated_by: Samuel
 ---
 
 # Product Knowledge Documentation
