@@ -6,6 +6,22 @@
 
 ---
 
+## Methodology & Scope
+
+**Inclusion criteria:**
+- Developer MRs (not bot/automated MRs) updated 7-10 Dec 2026
+- Projects 501 (web-test-automation) and 281 (api-test-automation)
+- MR must have AI review findings OR be in scope for review (code changes present)
+
+**Exclusion criteria:**
+- Bot/automated MRs (dependency updates, sync MRs)
+- MRs with no code changes (docs-only, config-only without review)
+- MRs updated outside 7-10 Dec 2026 window
+
+**Total MRs Audited:** 20 (10 from project 501, 10 from project 281)
+
+---
+
 ## Executive Summary
 
 - **Total MRs Audited:** 20 (10 from project 501, 10 from project 281)
@@ -92,7 +108,7 @@
 **Accuracy:** 6/7 = 85.7%  
 **Missed Violations:** 2
 1. **R15 (Locator specificity):** Multiple tests use `.first()` on action locators without uniqueness check
-2. **R22 (Error handling):** Several `try-catch` blocks swallow errors without proper logging
+2. **R23 (Error handling):** Several `try-catch` blocks swallow errors without proper logging
 
 ---
 
@@ -208,7 +224,7 @@
 
 **Accuracy:** N/A (no findings)  
 **Missed Violations:** 1
-1. **R18 (Schema validation):** JSON schemas exist but tests don't validate response schemas
+1. **R24 (Schema validation):** JSON schemas exist but tests don't validate response schemas
 
 ---
 
@@ -229,8 +245,8 @@
 
 **Accuracy:** 1/1 = 100%  
 **Missed Violations:** 2
-1. **R25 (SQL injection):** UUID validation exists but parameterized queries would be safer
-2. **R18 (Schema validation):** Multiple JSON schemas but no response validation in tests
+1. **R26 (SQL injection):** UUID validation exists but parameterized queries would be safer
+2. **R24 (Schema validation):** Multiple JSON schemas but no response validation in tests
 
 ---
 
@@ -252,9 +268,9 @@
 
 **Accuracy:** 2/2 = 100%  
 **Missed Violations:** 3
-1. **R22 (Error handling):** Multiple methods lack proper error handling
+1. **R23 (Error handling):** Multiple methods lack proper error handling
 2. **R15 (Locator specificity):** Tests use hardcoded IDs instead of dynamic locators
-3. **R08 (Test data management):** Test data hardcoded instead of using fixtures
+3. **R25 (Test data management):** Test data hardcoded instead of using fixtures
 
 ---
 
@@ -292,7 +308,7 @@
 ## Severity Calibration Notes
 
 1. **WARNING vs SUGGESTION boundary:** Some findings classified as SUGGESTION could be WARNING:
-   - MR 548 SUGGESTION #3 (test without assertion) → Should be WARNING (R22 violation)
+   - MR 548 SUGGESTION #3 (test without assertion) → Should be WARNING (R23 violation)
    - MR 547 SUGGESTION #2 (positional selector) → Should be WARNING (R15 violation)
 
 2. **False Positive Patterns:**
@@ -301,10 +317,10 @@
 
 3. **Missed Violations by Rule:**
    - R15 (Locator specificity): 4 instances missed
-   - R18 (Schema validation): 2 instances missed
-   - R22 (Error handling): 3 instances missed
-   - R08 (Test data management): 1 instance missed
-   - R25 (SQL injection): 1 instance missed
+   - R23 (Error handling): 3 instances missed
+   - R24 (Schema validation): 2 instances missed
+   - R25 (Test data management): 1 instance missed
+   - R26 (SQL injection): 1 instance missed
    - Other: 1 instance missed
 
 ---
@@ -317,15 +333,15 @@
 
 2. **Enhance missed violation detection:**
    - Add checks for R15 (locator specificity) in all test files
-   - Add checks for R18 (schema validation) when JSON schemas exist
-   - Add checks for R22 (error handling) in all try-catch blocks
+   - Add checks for R24 (schema validation) when JSON schemas exist
+   - Add checks for R23 (error handling) in all try-catch blocks
 
 3. **Severity calibration:**
    - Reclassify test-without-assertion as WARNING (not SUGGESTION)
    - Reclassify positional selectors as WARNING (not SUGGESTION)
 
 4. **Rule coverage gaps:**
-   - R15, R18, R22 need better detection logic
+   - R15, R23, R24 need better detection logic
    - Add automated checks for these rules in AI review
 
 ---
@@ -334,7 +350,7 @@
 
 AI review accuracy is **94.1%** with 64/68 findings verified as correct. The main issues are:
 - 4 false positives (5.9%) - mostly performance/future-proofing concerns
-- 12 missed violations - primarily R15, R18, R22 rule violations
+- 12 missed violations - primarily R15, R23, R24 rule violations
 
 **Overall grade: A-** (Excellent accuracy with room for improvement in missed violations)
 
@@ -343,3 +359,20 @@ AI review accuracy is **94.1%** with 64/68 findings verified as correct. The mai
 **Report Generated:** 2026-12-11  
 **Status:** Complete  
 **Next Review:** Recommended after addressing missed violation patterns
+
+---
+
+## Appendix: Rule ID Mapping (Audit → Final)
+
+The audit report initially used draft rule IDs that were later finalized. This appendix maps the audit findings to the final rule IDs in the rulebase:
+
+| Audit ID (Draft) | Description | Final Rule ID | Status |
+|---|---|---|---|
+| R15 | Locator specificity | **R15** (enhanced) | ✅ Aligned |
+| R22 | Error handling | **R23** (new) | ✅ Mapped |
+| R18 | Schema validation | **R24** (new) | ✅ Mapped |
+| R08 | Test data management | **R25** (new) | ✅ Mapped |
+| R25 | SQL injection | **R26** (new) | ✅ Mapped |
+| Other | Various | Existing rules | ✅ Covered |
+
+**Note:** R22 in the live rulebase is "English Content for Repo Documentation" (not error handling). The audit's "R22 Error handling" finding was mapped to the new R23 rule.
