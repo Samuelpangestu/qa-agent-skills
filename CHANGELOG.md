@@ -5,6 +5,84 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.3] - 2026-12-11
+
+### Fixed
+- **Severity consistency in multi-violation scenarios** — Added explicit clarification that R17, R23, and R25 are ALWAYS WARNING (never BLOCKER or SUGGESTION), even when combined with BLOCKER violations
+- **Multi-violation severity isolation** — Added critical rule: when a test has multiple violations, each violation must be reported at ITS OWN severity level. Do not escalate all violations to BLOCKER just because one BLOCKER exists.
+
+### Changed
+- prompts/mr-review/api-review-prompt.md: Enhanced severity guidelines with explicit "never BLOCKER or SUGGESTION" for R17/R23/R25 and added multi-violation isolation rule
+- prompts/mr-review/web-review-prompt.md: Synced with API prompt, added same severity consistency rules
+- plugin.json: version 1.4.2 → 1.4.3
+
+### Context
+Round 3 deep test revealed that in multi-violation scenarios, WARNING-level violations (R17, R23, R25) were being incorrectly escalated to BLOCKER when combined with actual BLOCKER violations. This patch adds explicit clarification that severity levels must remain isolated per violation, regardless of other violations present in the same test.
+
+## [1.4.2] - 2026-12-11
+
+### Fixed
+- **Severity de-escalation prevention** — Added explicit "DO NOT de-escalate WARNING to SUGGESTION" rules to both API and web review prompts
+- **R17 severity clarification** — Explicitly documented R17 (Vacuous assertions) as ALWAYS WARNING, never SUGGESTION
+- **R25 severity clarification** — Explicitly documented R25 (Test data management) as ALWAYS WARNING, never SUGGESTION
+- **Multi-violation detection** — Added requirement that ALL violations must be detected and reported at their correct severity in multi-violation scenarios (e.g., R17+R22+R23)
+
+### Changed
+- prompts/mr-review/api-review-prompt.md: Enhanced severity guidelines with de-escalation rules and explicit ALWAYS WARNING annotations for R17/R23/R25
+- prompts/mr-review/web-review-prompt.md: Synced with API prompt, added same de-escalation rules and ALWAYS WARNING annotations
+- plugin.json: version 1.4.1 → 1.4.2
+
+### Context
+Round 2 cross-check revealed severity de-escalation issues: R17 and R25 were being reported as SUGGESTION instead of WARNING in multi-violation cases. This patch adds explicit anti-de-escalation guidance and clarifies that R17/R23/R25 are ALWAYS WARNING regardless of context.
+
+## [1.4.1] - 2026-12-11
+
+### Fixed
+- **Severity escalation prevention** — Added explicit "NO SEVERITY ESCALATION" guidance to both API and web review prompts to prevent AI reviewer from upgrading WARNING to BLOCKER in multi-violation cases
+- **R23 severity clarification** — Explicitly documented R23 (Error handling) as ALWAYS WARNING, never BLOCKER, in both prompts
+- **Multi-violation handling** — Clarified that each violation must be reported at its defined severity (e.g., R17=WARNING + R22=SUGGESTION, not escalated to BLOCKER)
+- **R26 severity confirmation** — Explicitly listed R26 (SQL injection) as BLOCKER in severity guidelines
+
+### Changed
+- prompts/mr-review/api-review-prompt.md: Added "CRITICAL: NO SEVERITY ESCALATION" section with explicit rules
+- prompts/mr-review/web-review-prompt.md: Added same severity escalation prevention guidance
+- plugin.json: version 1.4.0 → 1.4.1
+
+### Context
+Round 2 deep test (v1.4.0) revealed severity accuracy regression: 67% (6/9) vs baseline 100%. Root cause: AI reviewer was escalating WARNING to BLOCKER in multi-violation cases despite no escalation rule in prompts. This patch adds explicit anti-escalation guidance to prevent misinterpretation.
+
+Metrics after fix: Target 100% severity accuracy, 0% FP on clean tests (clean-web-a/b).
+
+## [1.4.0] - 2026-12-11
+
+### Added
+- **R23 Error Handling detector** — flags empty catch blocks and try-catch around assertions (WARNING)
+- **R24 Schema Validation detector** — flags API response checks without JSON schema validation (WARNING)
+- **R25 Test Data Management detector** — flags hardcoded email, phone numbers, and IDs (WARNING)
+- **R26 SQL Injection detector** — flags string interpolation/concatenation in SQL queries (BLOCKER)
+- Deep test report for ai-review-compliance skill (PR #49)
+- Incident report for 281!466 accidental closure (PR #49)
+- R23-R26 positive/negative test files in test/phase2/ and tests/
+
+### Changed
+- **R4 (Execution Tags) detector** — fixed false positive: now only flags test/it blocks, skips skip/fixme/todo markers
+- **SUGGEST-001 (test.step) detector** — fixed false positive: threshold raised to 5+ actions AND multiple sections
+- Detection rate: 31% (8/26) → 46% (12/26)
+- False positive rate: 58% (7/12) → 0% (0/4 clean files)
+- plugin.json version: 1.0.0 → 1.4.0
+
+### Fixed
+- R4 false positive on non-test files (skip/fixme/todo markers no longer flagged)
+- SUGGEST-001 false positive on tests with fewer than 5 actions or no logical sections
+- Audit backlog: ID remap R18→R24, R22→R23, R08→R25, R25→R26 (PR #48)
+
+### Documented
+- AI Review Compliance report (PR #46): accuracy audit with 12/26 detectors
+- Rule gap analysis R23-R26 (PR #47)
+- Backlog corrections: scope/kriteria, R26 prompt checks, count 51 (PR #48)
+- Deep test validation: 100% detection, 0% FP on clean files (PR #49)
+- Confluence page 1315766275 synced to v:10
+
 ## [1.0.0] - 2026-12-09
 
 ### Added

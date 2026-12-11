@@ -75,17 +75,22 @@ def check_test_step_usage(content: str, filepath: str) -> List[Finding]:
         test_body = content[start:end]
         action_count = test_body.count('await page.') + test_body.count('await page\n')
         
-        if action_count >= 3 and 'test.step(' not in test_body:
-            line_num = content[:match.start()].count('\n') + 1
-            findings.append(Finding(
-                rule_id="SUGGEST-001",
-                severity=SUGGESTION,
-                title="Consider using test.step() for better readability",
-                location=f"{filepath}:{line_num}",
-                evidence=f"Test has {action_count} page actions without test.step() grouping",
-                impact="Tests with many actions are harder to read and debug without step grouping",
-                suggestion="Group related actions with test.step('description', async () => { ... })"
-            ))
+        # Only flag if 5+ actions AND no test.step() AND not a simple linear flow
+        if action_count >= 5 and 'test.step(' not in test_body:
+            # Check if there are multiple logical sections (indicated by comments or blank lines)
+            has_sections = test_body.count('//') > 2 or test_body.count('\n\n') > 3
+            
+            if has_sections:
+                line_num = content[:match.start()].count('\n') + 1
+                findings.append(Finding(
+                    rule_id="SUGGEST-001",
+                    severity=SUGGESTION,
+                    title="Consider using test.step() for better readability",
+                    location=f"{filepath}:{line_num}",
+                    evidence=f"Test has {action_count} page actions with multiple sections but no test.step() grouping",
+                    impact="Tests with many actions and logical sections are harder to read and debug without step grouping",
+                    suggestion="Group related actions with test.step('description', async () => { ... })"
+                ))
     
     return findings
 
@@ -315,16 +320,11 @@ def check_execution_tag(content: str, filepath: str) -> List[Finding]:
                 ))
     
     # R4: Check for missing execution tags in test definitions
-    test_pattern = re.compile(r'(test|it)\s*\([^,]+,\s*async\s*\([^)]*\)\s*=>\s*\{', re.IGNORECASE)
+    # Match test('name', async ...) or test("name", async ...)
+    test_pattern = re.compile(r'(test|it)\s*\(\s*[\'"]([^\'"]+)[\'"]\s*,\s*async', re.IGNORECASE)
     
     for match in test_pattern.finditer(content):
-        # Get the test title (first argument)
-        start = match.start()
-        title_end = content.find(',', start)
-        if title_end == -1:
-            continue
-        
-        test_title = content[start:title_end]
+        test_title = match.group(2)
         
         # Check if test title contains execution tags
         has_execution_tag = any(tag in test_title for tag in ['@e2e', '@regression', '@smoke', '@sanity', '@api', '@web', '@mobile', '@speed'])
@@ -336,7 +336,7 @@ def check_execution_tag(content: str, filepath: str) -> List[Finding]:
                 severity=WARNING,
                 title="Missing execution tag in test",
                 location=f"{filepath}:{line_num}",
-                evidence=f"Test definition: {test_title[:100]}...",
+                evidence=f"Test title: '{test_title}'",
                 impact="Tests should have execution tags (@e2e, @regression, @smoke, etc.) for proper test categorization and filtering",
                 suggestion="Add execution tag to test title: test('@e2e should login successfully', async ({ page }) => { ... })"
             ))
@@ -1006,6 +1006,218 @@ def check_test_manager_metrics(content: str, filepath: str) -> List[Finding]:
     return findings
 
 
+def check_error_handling(content: str, filepath: str) -> List[Finding]:
+    """R23: Check for error handling issues in test code"""
+    findings = []
+    
+    if not (filepath.endswith('.ts') or filepath.endswith('.tsx') or filepath.endswith('.js')):
+        return findings
+    
+    lines = content.split('\n')
+    
+    for i, line in enumerate(lines, 1):
+        stripped = line.strip()
+        
+        # Skip comment lines
+        if stripped.startswith('//') or stripped.startswith('/*') or stripped.startswith('*'):
+            continue
+        
+        # Pattern 1: Empty catch blocks
+        if re.search(r'catch\s*\([^)]*\)\s*\{\s*\}', line):
+            findings.append(Finding(
+                rule_id="R23",
+                severity=WARNING,
+                title="Empty catch block detected",
+                location=f"{filepath}:{i}",
+                evidence=line.strip(),
+                impact="Empty catch blocks silently swallow errors, making debugging difficult",
+                suggestion="Add error handling: catch (error) { console.error('Operation failed:', error); throw error; }"
+            ))
+        
+        # Pattern 2: Catch with only console.log (no re-throw or recovery)
+        if re.search(r'catch\s*\([^)]*\)\s*\{\s*console\.log\([^)]*\)\s*\}', line):
+            findings.append(Finding(
+                rule_id="R23",
+                severity=WARNING,
+                title="Catch block only logs error without re-throw or recovery",
+                location=f"{filepath}:{i}",
+                evidence=line.strip(),
+                impact="Error is logged but not handled or re-thrown, potentially hiding failures",
+                suggestion="Add re-throw or recovery: catch (error) { console.error(error); throw error; }"
+            ))
+        
+        # Pattern 3: Try-catch around assertions (hides test failures)
+        if 'try' in line and i < len(lines):
+            # Look ahead for expect() in try block
+            try_block = '\n'.join(lines[i:min(i+10, len(lines))])
+            if 'expect(' in try_block and 'catch' in try_block:
+                # Check if catch block has re-throw (valid error handling)
+                catch_block = '\n'.join(lines[i:min(i+15, len(lines))])
+                has_rethrow = 'throw' in catch_block and ('throw error' in catch_block or 'throw e' in catch_block or 'throw ex' in catch_block)
+                
+                if not has_rethrow:
+                    findings.append(Finding(
+                        rule_id="R23",
+                        severity=WARNING,
+                        title="Try-catch around assertion may hide test failures",
+                        location=f"{filepath}:{i}",
+                        evidence="Try-catch block contains expect() assertion without re-throw",
+                        impact="Catching assertion errors hides test failures and provides false confidence",
+                        suggestion="Remove try-catch around assertions, or add explicit error handling that re-throws"
+                    ))
+    
+    return findings
+
+
+def check_schema_validation(content: str, filepath: str) -> List[Finding]:
+    """R24: Check for missing schema validation in API tests"""
+    findings = []
+    
+    # Only check TypeScript/JavaScript/Java files
+    if not (filepath.endswith('.ts') or filepath.endswith('.tsx') or filepath.endswith('.java')):
+        return findings
+    
+    lines = content.split('\n')
+    
+    # Check each API call individually
+    for i, line in enumerate(lines, 1):
+        # Detect API calls
+        if 'request.get(' in line or 'request.post(' in line or 'request.put(' in line or 'request.delete(' in line:
+            # Look ahead 10 lines to see if there's schema validation
+            context = '\n'.join(lines[i-1:min(i+10, len(lines))])
+            
+            # Check if this specific API call has schema validation
+            has_validation = 'toMatchJsonSchema' in context or 'matchesJsonSchema' in context or 'matchesSchema' in context
+            
+            if not has_validation:
+                findings.append(Finding(
+                    rule_id="R24",
+                    severity=WARNING,
+                    title="API response not validated against JSON schema",
+                    location=f"{filepath}:{i}",
+                    evidence=line.strip(),
+                    impact="API responses should be validated against schema to ensure contract compliance",
+                    suggestion="Add schema validation: await expect(response).toMatchJsonSchema(schema)"
+                ))
+    
+    return findings
+
+
+def check_test_data_management(content: str, filepath: str) -> List[Finding]:
+    """R25: Check for hardcoded test data"""
+    findings = []
+    
+    if not (filepath.endswith('.ts') or filepath.endswith('.tsx') or filepath.endswith('.js')):
+        return findings
+    
+    lines = content.split('\n')
+    
+    for i, line in enumerate(lines, 1):
+        stripped = line.strip()
+        
+        # Skip comment lines
+        if stripped.startswith('//') or stripped.startswith('/*') or stripped.startswith('*'):
+            continue
+        
+        # Pattern 1: Hardcoded email addresses (not from env/fixture)
+        if re.search(r'[\'"][a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}[\'"]', line):
+            # Skip if it's from env or fixture
+            if 'process.env' not in line and 'fixture' not in line.lower() and 'test-data' not in line.lower():
+                findings.append(Finding(
+                    rule_id="R25",
+                    severity=WARNING,
+                    title="Hardcoded email address in test",
+                    location=f"{filepath}:{i}",
+                    evidence=line.strip(),
+                    impact="Hardcoded test data should come from fixtures or environment variables for reusability",
+                    suggestion="Use fixture or environment variable: const email = process.env.TEST_EMAIL || fixture.email"
+                ))
+        
+        # Pattern 2: Hardcoded phone numbers
+        if re.search(r'[\'"]\+?[0-9]{10,15}[\'"]', line):
+            if 'process.env' not in line and 'fixture' not in line.lower():
+                findings.append(Finding(
+                    rule_id="R25",
+                    severity=WARNING,
+                    title="Hardcoded phone number in test",
+                    location=f"{filepath}:{i}",
+                    evidence=line.strip(),
+                    impact="Hardcoded test data should come from fixtures or environment variables",
+                    suggestion="Use fixture or environment variable: const phone = process.env.TEST_PHONE || fixture.phone"
+                ))
+        
+        # Pattern 3: Hardcoded IDs (alphanumeric codes like "A001", "12345")
+        if re.search(r'[\'"][A-Z][0-9]{3,}[\'"]', line) or re.search(r'[\'"][0-9]{5,}[\'"]', line):
+            if 'process.env' not in line and 'fixture' not in line.lower():
+                findings.append(Finding(
+                    rule_id="R25",
+                    severity=WARNING,
+                    title="Hardcoded ID in test",
+                    location=f"{filepath}:{i}",
+                    evidence=line.strip(),
+                    impact="Hardcoded IDs should come from fixtures or environment variables",
+                    suggestion="Use fixture or environment variable: const id = process.env.TEST_ID || fixture.id"
+                ))
+    
+    return findings
+
+
+def check_sql_injection(content: str, filepath: str) -> List[Finding]:
+    """R26: Check for SQL injection vulnerabilities"""
+    findings = []
+    
+    if not (filepath.endswith('.ts') or filepath.endswith('.tsx') or filepath.endswith('.js') or filepath.endswith('.java')):
+        return findings
+    
+    lines = content.split('\n')
+    
+    for i, line in enumerate(lines, 1):
+        stripped = line.strip()
+        
+        # Skip comment lines
+        if stripped.startswith('//') or stripped.startswith('/*') or stripped.startswith('*'):
+            continue
+        
+        # Pattern 1: String concatenation in SQL queries (TypeScript/JavaScript)
+        if re.search(r'(SELECT|INSERT|UPDATE|DELETE|DROP|CREATE).*\$\{.*\}', line, re.IGNORECASE):
+            findings.append(Finding(
+                rule_id="R26",
+                severity=BLOCKER,
+                title="SQL query uses string interpolation - SQL injection vulnerable",
+                location=f"{filepath}:{i}",
+                evidence=line.strip(),
+                impact="SQL injection vulnerability allows attackers to execute arbitrary SQL commands",
+                suggestion="Use parameterized query or ORM: db.query('SELECT * FROM users WHERE id = ?', [id])"
+            ))
+        
+        # Pattern 2: String concatenation with + operator
+        if re.search(r'(SELECT|INSERT|UPDATE|DELETE|DROP|CREATE).*["\'].*\+.*\w+', line, re.IGNORECASE):
+            findings.append(Finding(
+                rule_id="R26",
+                severity=BLOCKER,
+                title="SQL query uses string concatenation - SQL injection vulnerable",
+                location=f"{filepath}:{i}",
+                evidence=line.strip(),
+                impact="SQL injection vulnerability allows attackers to execute arbitrary SQL commands",
+                suggestion="Use parameterized query or ORM: db.query('SELECT * FROM users WHERE id = ?', [id])"
+            ))
+        
+        # Pattern 3: Java string concatenation in SQL
+        if filepath.endswith('.java'):
+            if re.search(r'(SELECT|INSERT|UPDATE|DELETE).*"\s*\+\s*\w+\s*\+\s*"', line, re.IGNORECASE):
+                findings.append(Finding(
+                    rule_id="R26",
+                    severity=BLOCKER,
+                    title="SQL query uses string concatenation in Java - SQL injection vulnerable",
+                    location=f"{filepath}:{i}",
+                    evidence=line.strip(),
+                    impact="SQL injection vulnerability allows attackers to execute arbitrary SQL commands",
+                    suggestion="Use PreparedStatement: PreparedStatement stmt = conn.prepareStatement('SELECT * FROM users WHERE id = ?');"
+                ))
+    
+    return findings
+
+
 def review_file(filepath: str) -> List[Finding]:
     """Run all checks on a single file"""
     try:
@@ -1037,6 +1249,12 @@ def review_file(filepath: str) -> List[Finding]:
     findings.extend(check_type_only_reexport(content, filepath))
     findings.extend(check_assertion_scope(content, filepath))
     findings.extend(check_tag_path_consistency(content, filepath))
+    
+    # R23-R26 checks
+    findings.extend(check_error_handling(content, filepath))
+    findings.extend(check_schema_validation(content, filepath))
+    findings.extend(check_test_data_management(content, filepath))
+    findings.extend(check_sql_injection(content, filepath))
     
     # Speed lane specific checks
     if 'qa-web-automation-peruri' in filepath or '/speed/' in filepath:
