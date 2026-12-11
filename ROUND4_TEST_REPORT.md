@@ -60,15 +60,15 @@ Round 4 testing on QA_RULES_REF v1.4.3 verified against actual GitLab AI review 
 - **Expected rules detected:** 27/29 MRs (93.1%)
 - **No rule detected:** 2/29 MRs (6.9%) - !636 (CODE-QUAL), !637 (QA-PRD-003)
 - **Cross-detection:** 25/29 MRs detected additional rules beyond expected (86.2%)
-  - Most common: R10 (hardcoded URL) detected in 20 MRs
+  - Most common: R10 (hardcoded URL) detected in 14 MRs
   - NEWLINE detected in 29/29 MRs (100%)
 
 ### Severity Classification (ACTUAL from GitLab)
 - **BLOCKER:** 1 finding (501!635 R26 SQL Injection) ✅ Correct
-- **WARNING:** 15 findings across 13 MRs ✅ Mostly correct
+- **WARNING:** 19 findings across 14 MRs ✅ Mostly correct
   - R10 (hardcoded URL): 10 occurrences
-  - R23 (error handling): 3 occurrences
-  - R25 (test data): 2 occurrences
+  - R23 (error handling): 4 occurrences
+  - R25 (test data): 4 occurrences
   - R15 (.first()): 1 occurrence
 - **SUGGESTION:** All other findings (NEWLINE, R4, R7, R9, R11, R17, R22, R24, etc.)
 
@@ -79,11 +79,25 @@ Round 4 testing on QA_RULES_REF v1.4.3 verified against actual GitLab AI review 
 
 **Severity accuracy: NOT 100%** — R17 dan R24 masih di bawah policy level.
 
+| Rule | Policy | Actual (Round 4) | Hasil |
+|------|--------|------------------|-------|
+| R26 | BLOCKER | BLOCKER (501!635) | 1/1 |
+| R23 | WARNING | WARNING (501!632, 501!642, 281!491, 281!497) | 4/4 |
+| R25 | WARNING | WARNING (501!634, 501!642, 281!493, 281!497) | 4/4 |
+| R15 | WARNING | WARNING (501!629) | 1/1 |
+| R22 | SUGGESTION | SUGGESTION (501!631, 501!641, 281!496) | 3/3 |
+| R11 | SUGGESTION | SUGGESTION (501!628) | 1/1 |
+| R17 | WARNING | SUGGESTION (501!630, 501!641, 281!490, 281!496) | 0/4 |
+| R24 | WARNING | SUGGESTION (501!633, 281!492) | 0/2 |
+| **Total** | | | **14/20 rule instance (70%), 10/16 MR (62.5%)** |
+
+Dihitung ulang dari test matrix di atas terhadap `rules/review-checklist/r01-r21-review-policy.md`, hanya untuk target rule yang policy severity-nya tetap. R4, R7, R9 dan R10 tidak dihitung karena severity-nya tergantung konteks. R10 dilaporkan WARNING di 10 MR dan SUGGESTION di 4 MR (501!626, 501!627, 501!630, 501!640).
+
 ## Key Findings
 
 ### ✅ Positive
 1. **100% review coverage** - All 29 MRs received AI review
-2. **Accurate severity classification** - BLOCKER/WARNING/SUGGESTION correctly applied
+2. **Severity mostly correct** - R26 BLOCKER, R23/R25/R15 WARNING dan R11/R22 SUGGESTION sesuai policy (14/20); R17 dan R24 satu tingkat di bawah policy
 3. **Multi-violation detection works** - MRs !641, !642, !496, !497 correctly detected multiple rules
 4. **Security detection** - R26 SQL Injection correctly flagged as BLOCKER
 
@@ -97,7 +111,7 @@ Round 4 testing on QA_RULES_REF v1.4.3 verified against actual GitLab AI review 
 
 #### 2. Cross-Detection (86.2%)
 Most MRs detected additional rules beyond the expected one:
-- **R10 (hardcoded URL):** Detected in 20/29 MRs - test files contain hardcoded URLs
+- **R10 (hardcoded URL):** Detected in 14/29 MRs - test files contain hardcoded URLs
 - **NEWLINE:** Detected in 29/29 MRs - all test files missing trailing newline
 - **R17 (vacuous assertion):** Detected in 6 MRs - test files contain weak assertions
 
@@ -110,7 +124,7 @@ Most MRs detected additional rules beyond the expected one:
 | Round 1 | v1.3.5 | N/A | N/A | Initial testing |
 | Round 2 | v1.4.0 | 100% | 67% | Severity issues |
 | Round 3 | v1.4.2 | 100% | 0% | All classified as SUGGESTION |
-| **Round 4** | **v1.4.3** | **100%** | **~90%** | **R17 SUGGESTION (policy WARNING), R24 satu tingkat rendah** |
+| **Round 4** | **v1.4.3** | **100%** | **70% (14/20)** | **R17 SUGGESTION (policy WARNING), R24 satu tingkat rendah** |
 
 ## Cleanup Status
 
@@ -131,12 +145,12 @@ Most MRs detected additional rules beyond the expected one:
 
 Round 4 demonstrates **strong AI review performance** on QA_RULES_REF v1.4.3:
 - **100% coverage** - All MRs reviewed
-- **~90% severity accuracy** - R26 BLOCKER correct, WARNING mostly correct, R17/R24 backlog
+- **70% severity accuracy (14/20 rule instance, 10/16 MR)** - R26 BLOCKER, R23/R25/R15 WARNING correct; semua miss di R17 (0/4) dan R24 (0/2), backlog
 - **93.1% rule detection** - 27/29 expected rules detected
 - **Security awareness** - R26 SQL Injection correctly flagged as BLOCKER
 - **Multi-violation detection** - 4/4 multi-MRs detected correctly
 
-**Skill Status:** ✅ **PASS** — Validated by Samuel (11 Des 2026)
+**Skill Status:** ✅ **PASS** — Validated by Samuel (11 Des 2026, 20:22 WIB), dengan catatan R17
 
 **Backlog (keputusan Samuel):**
 - R17 severity masih SUGGESTION (policy WARNING)
@@ -149,11 +163,13 @@ Round 4 demonstrates **strong AI review performance** on QA_RULES_REF v1.4.3:
 
 **Report Date:** 2026-12-11 18:30 WIB  
 **Data Source:** GitLab API (actual AI review comments)  
-**Next Steps:** Samuel validation → Production deployment
+**Next Steps:** Samuel validation selesai (PASS, 11 Des 2026 20:22 WIB). Backlog: severity R17 dan R24.
 
 ---
 
 ## Handoff: T3 Code → Pingu
+
+> Catatan: handoff ini ditulis 18:30 WIB, sebelum recount dan validasi Samuel. Angka severity di bawah sudah digantikan oleh bagian Metrics di atas.
 
 **Date:** 2026-12-11 18:30 WIB  
 **From:** opencode (T3 Code agent)  
