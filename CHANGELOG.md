@@ -5,6 +5,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-11
+
+### Added
+- **R23 Error Handling detector** — flags empty catch blocks and try-catch around assertions (WARNING)
+- **R24 Schema Validation detector** — flags API response checks without JSON schema validation (WARNING)
+- **R25 Test Data Management detector** — flags hardcoded email, phone numbers, and IDs (WARNING)
+- **R26 SQL Injection detector** — flags string interpolation/concatenation in SQL queries (BLOCKER)
+- Deep test report for ai-review-compliance skill (PR #49)
+- Incident report for 281!466 accidental closure (PR #49)
+- R23-R26 positive/negative test files in test/phase2/ and tests/
+
+### Changed
+- **R4 (Execution Tags) detector** — fixed false positive: now only flags test/it blocks, skips skip/fixme/todo markers
+- **SUGGEST-001 (test.step) detector** — fixed false positive: threshold raised to 5+ actions AND multiple sections
+- Detection rate: 31% (8/26) → 46% (12/26)
+- False positive rate: 58% (7/12) → 0% (0/4 clean files)
+- plugin.json version: 1.0.0 → 1.4.0
+
+### Fixed
+- R4 false positive on non-test files (skip/fixme/todo markers no longer flagged)
+- SUGGEST-001 false positive on tests with fewer than 5 actions or no logical sections
+- Audit backlog: ID remap R18→R24, R22→R23, R08→R25, R25→R26 (PR #48)
+
+### Documented
+- AI Review Compliance report (PR #46): accuracy audit with 12/26 detectors
+- Rule gap analysis R23-R26 (PR #47)
+- Backlog corrections: scope/kriteria, R26 prompt checks, count 51 (PR #48)
+- Deep test validation: 100% detection, 0% FP on clean files (PR #49)
+- Confluence page 1315766275 synced to v:10
+
 ## [1.0.0] - 2026-12-09
 
 ### Added
