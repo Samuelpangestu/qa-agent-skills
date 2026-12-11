@@ -5,6 +5,29 @@ All notable changes to the QA Agent Skills rules will be documented in this file
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0] - 2026-12-11
+
+### Added
+- **R23: Error Handling in Test Code** — Catch blocks must log with context, re-throw, or handle explicitly. Empty catch blocks or silent swallowing = WARNING. Detection patterns: empty catch, catch without re-throw, try-catch around assertions that swallow errors.
+- **R24: Schema Validation Enforcement** — When JSON schema files exist in repo, tests must validate responses against them. Missing schema validation = WARNING. Detection patterns: schema files present but no `matchesJsonSchema()` calls, manual field checks instead of schema validation.
+- **R25: Test Data Management** — Test data should come from fixtures/factories/environment variables, not hardcoded. Hardcoded user data, IDs, dates, or duplicate data = WARNING. Detection patterns: hardcoded user data, hardcoded IDs, duplicate test data across files.
+- **R26: SQL Injection Prevention in Test Helpers** — SQL queries must use parameterized queries or ORM, never string concatenation. String concatenation in SQL = BLOCKER. Detection patterns: template literals with variables in SQL, string concatenation for SQL queries.
+
+### Changed
+- **R15: Locator Unik** — Added explicit detection patterns to catch missed violations: `.first()` on action locators (click/fill/check/selectOption/hover/dblclick/focus/press/type/tap), `nth()` on action locators, positional CSS selectors (td:nth-child, tr:nth-of-type), locator chains without scope narrowing.
+- **Severity table** — Updated to include R23-R26 severity mappings.
+- **Web review prompt** — Added R15 detection patterns, R23 error handling checks, R25 test data management checks.
+- **API review prompt** — Added R23 error handling checks, R24 schema validation checks, R25 test data management checks.
+
+### Fixed
+- 12 missed violations from audit report (PR #46, audit `ai-review-accuracy-audit-dec2026`):
+  - Audit R15 (Locator specificity, 4 instances) → enhanced R15 detection patterns
+  - Audit R22 (Error handling, 3 instances) → new R23
+  - Audit R18 (Schema validation, 2 instances) → new R24
+  - Audit R08 (Test data management, 1 instance) → new R25
+  - Audit R25 (SQL injection, 1 instance) → new R26
+  - Audit "other" (1 instance) → covered by existing rules
+
 ## [0.7.0] - 2026-12-08
 
 ### Added

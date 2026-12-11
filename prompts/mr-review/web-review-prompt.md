@@ -47,6 +47,11 @@ This review follows rules from `qa-agent-skills/rules/`:
   - Non-unique locators yang bisa match multiple elements
   - XPath yang fragile (prefer data-testid, role, text)
   - Hardcoded wait times (prefer auto-waiting)
+  - **R15 detection patterns (WAJIB check):**
+    - `.first()` pada action locator (`.click()`, `.fill()`, `.check()`, `.selectOption()`, `.hover()`, `.dblclick()`, `.focus()`, `.press()`, `.type()`, `.tap()`) — selalu WARNING
+    - `nth(0)`, `nth(1)` pada action locator — sama seperti `.first()`, WARNING
+    - Positional CSS selector: `td:nth-child(N)`, `tr:nth-of-type(N)`, `div > span:nth-child(N)` — WARNING
+    - Locator chain tanpa scope narrowing: `page.locator('.item').locator('.action')` tanpa `.filter()` — SUGGESTION
 
 - **Assertions:**
   - **CODE-QUAL-003**: Vacuous assertions (hanya cek element exists)
@@ -58,13 +63,22 @@ This review follows rules from `qa-agent-skills/rules/`:
   - Missing page object abstraction (logic di test file)
   - Duplicate locator definitions
   - Inconsistent method naming
-  - Missing error handling
+  - **R23 Error handling (WAJIB check):**
+    - Empty catch block `catch (e) {}` — WARNING
+    - Catch block hanya log tanpa re-throw `catch (e) { console.log(e) }` — WARNING
+    - Try-catch di sekitar assertion yang swallow assertion error — WARNING
+    - Catch block harus: log dengan context, re-throw, atau explicit recovery
 
 - **Test Structure:**
   - Scenario >15 steps (consider breaking down)
   - Background >5 steps (move to helper)
   - Duplicate scenario titles
   - Polarity tag bertentangan dengan judul
+  - **R25 Test data management (WAJIB check):**
+    - Hardcoded user data (name, email, phone) di test body — WARNING, pakai fixture/factory
+    - Hardcoded ID (`"A001"`, `"12345"`) yang seharusnya dari config — WARNING
+    - Duplicate test data di multiple test files — WARNING (DRY violation)
+    - Hardcoded payload JSON di test body (>5 lines) — SUGGESTION untuk pakai fixture file
 
 ### 5. Execution Tags (BLOCKER)
 - **AUTO-CONT-001**: Missing combined run-suite tag `@<module>-<submodule>-<suite>-<env>`

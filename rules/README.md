@@ -19,10 +19,10 @@ rules/
 
 ## Daftar Rule
 
-Total: **47 rule** dalam **27 file**
+Total: **51 rule** dalam **27 file**
 
-### Review Policy (21 rule)
-- `review-checklist/r01-r21-review-policy.md` — R1 sampai R21 (severity guidance untuk AI reviewer)
+### Review Policy (26 rule)
+- `review-checklist/r01-r21-review-policy.md` — R1 sampai R26 (severity guidance untuk AI reviewer, termasuk R22-English content, R23-Error handling, R24-Schema validation, R25-Test data management, R26-SQL injection prevention)
 - `review-checklist/review-scope.md` — REVIEW-SCOPE (AI review hanya review current diff)
 
 ### Code Quality (4 rule)

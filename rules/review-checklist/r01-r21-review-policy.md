@@ -89,6 +89,12 @@ Setiap kali AI reviewer melakukan review MR di repo QA (api-test-automation, web
   - ✅ `await expect(page.locator('table tr').first()).toBeVisible()` — OK, visibility check
   - ✅ `const text = await page.locator('table tr').first().innerText()` — OK, snapshot
   - ❌ `await page.locator('.submit-button').first().click()` — WARNING, action pada locator tidak unik
+- **Detection patterns (WAJIB check di setiap diff):**
+  1. `.first()` pada action locator (`.click()`, `.fill()`, `.check()`, `.selectOption()`, `.hover()`, `.dblclick()`, `.focus()`, `.press()`, `.type()`, `.tap()`) — selalu WARNING kecuali ada bukti keunikan.
+  2. Positional CSS selector tanpa data attribute: `td:nth-child(N)`, `tr:nth-of-type(N)`, `div > span:nth-child(N)` — WARNING, tergantung urutan kolom/baris yang bisa berubah.
+  3. Hardcoded element ID yang tidak dinamis: `#element-123` yang seharusnya dihasilkan dari data — SUGGESTION untuk pakai dynamic locator.
+  4. Locator chain tanpa scope narrowing: `page.locator('.item').locator('.action')` tanpa `.filter()` atau `[data-testid]` — SUGGESTION untuk memperkecil scope.
+  5. `nth(0)`, `nth(1)` pada action locator — sama seperti `.first()`, selalu WARNING.
 
 ### R16: Helper Implementation Tidak Tersedia
 - **Severity:** SUGGESTION
@@ -230,6 +236,68 @@ Tidak ada 10 baris literal yang dikutip, dan angka itu berasal dari pemakaian va
   - Formatting cosmetic (spacing, indentation) yang tidak affect execution
   - Single file dengan naming yang bisa di-improve
 
+### R23: Error Handling in Test Code
+- **Severity:** WARNING
+- **Aturan:** Try-catch blocks yang swallow errors tanpa proper logging atau re-throw = WARNING. Empty catch blocks = WARNING.
+- **Cara patuh:** 
+  - Setiap catch block harus melakukan salah satu: log error (dengan context), re-throw, atau handle dengan explicit recovery.
+  - Empty catch `catch (e) {}` atau `catch (e) { /* ignore */ }` tanpa komentar yang menjelaskan mengapa = WARNING.
+  - `catch (e) { console.log(e) }` tanpa re-throw atau recovery = WARNING (hanya log tidak cukup).
+  - Try-catch di sekitar assertion yang swallow assertion error = WARNING (ini menyembunyikan test failure).
+- **Detection patterns:**
+  1. `catch (e) {}` atau `catch (e) { }` — empty catch, WARNING.
+  2. `catch (e) { console.log(e) }` tanpa re-throw — WARNING.
+  3. `try { await expect(...).toBeVisible() } catch { /* ignore */ }` — WARNING, ini menyembunyikan test failure.
+  4. `catch (error) { logger.error(error) }` tanpa re-throw atau return — WARNING, error tidak di-handle.
+  5. `try { ... } catch (e) { /* expected */ }` tanpa komentar yang jelas mengapa expected — SUGGESTION untuk dokumentasi.
+- **Exception:** Catch block dengan komentar eksplisit `// expected to fail` atau `// intentional swallow` + alasan = SUGGESTION (bukan WARNING).
+
+### R24: Schema Validation Enforcement
+- **Severity:** WARNING
+- **Aturan:** Bila JSON schema file ada di repo tapi test tidak memvalidasi response terhadap schema tersebut = WARNING.
+- **Cara patuh:**
+  - Bila ada file `.json` di folder `schemas/` atau `fixtures/schemas/`, test yang memanggil endpoint terkait WAJIB menggunakan `matchesJsonSchema()` atau equivalent.
+  - Test yang hanya cek status code atau manual field check tanpa schema validation = WARNING.
+  - Schema validation harus dilakukan untuk SETIAP API response, bukan hanya happy path.
+- **Detection patterns:**
+  1. File schema ada di `schemas/*.json` atau `fixtures/schemas/*.json` tapi tidak ada `matchesJsonSchema()` di test file terkait — WARNING.
+  2. Test hanya cek `expect(response.status).toBe(200)` tanpa schema validation — SUGGESTION untuk tambah schema validation.
+  3. Manual field check (`expect(response.body.id).toBeDefined()`) tanpa schema validation — SUGGESTION untuk pakai schema.
+  4. Schema validation hanya di positive test, tidak di negative test — SUGGESTION untuk konsistensi.
+- **Exception:** Test yang memang tidak butuh schema validation (mis. test untuk error response dengan dynamic error message) = SUGGESTION, bukan WARNING.
+
+### R25: Test Data Management
+- **Severity:** WARNING
+- **Aturan:** Test data yang di-hardcode langsung di test code (bukan dari fixture, factory, atau environment variable) = WARNING bila data tersebut seharusnya dinamis atau reusable.
+- **Cara patuh:**
+  - Gunakan fixture, factory, atau builder pattern untuk test data yang kompleks.
+  - Gunakan environment variable untuk data yang berbeda per environment (URL, credential, ID).
+  - Gunakan constant atau config file untuk data yang sama di banyak test.
+  - Hardcode hanya boleh untuk data yang benar-benar static dan tidak akan berubah (mis. enum value, constant string).
+- **Detection patterns:**
+  1. Hardcoded user data (name, email, phone) di test body — WARNING, pakai fixture/factory.
+  2. Hardcoded ID (`"A001"`, `"12345"`) yang seharusnya dari config atau environment — WARNING.
+  3. Hardcoded date/time yang tidak menggunakan relative date (`new Date()`, `moment().add()`) — SUGGESTION.
+  4. Duplicate test data di multiple test files — WARNING (DRY violation).
+  5. Hardcoded payload JSON di test body (>5 lines) — SUGGESTION untuk pakai fixture file.
+- **Exception:** Hardcode untuk test data yang memang static dan tidak akan berubah (mis. constant string "admin", "user") = SUGGESTION, bukan WARNING.
+
+### R26: SQL Injection Prevention in Test Helpers
+- **Severity:** BLOCKER
+- **Aturan:** Test helper atau utility yang menggunakan string concatenation untuk SQL query = BLOCKER, bahkan di test code.
+- **Cara patuh:**
+  - Gunakan parameterized query atau prepared statement untuk SEMUA SQL query, termasuk di test helper.
+  - String concatenation untuk SQL query (`DELETE FROM table WHERE id = '${id}'`) = BLOCKER.
+  - UUID validation saja tidak cukup — tetap gunakan parameterized query.
+  - ORM query builder (Prisma, TypeORM, Sequelize) yang auto-escape = OK.
+- **Detection patterns:**
+  1. `` `DELETE FROM ${table} WHERE id = '${id}'` `` — BLOCKER, SQL injection vulnerable.
+  2. `` `SELECT * FROM users WHERE email = '${email}'` `` — BLOCKER.
+  3. `` `INSERT INTO logs (message) VALUES ('${msg}')` `` — BLOCKER.
+  4. String concatenation dengan `+` untuk SQL query — BLOCKER.
+  5. ORM query dengan raw SQL string concatenation — BLOCKER.
+- **Exception:** ORM query builder yang auto-escape (Prisma `where: { id }`, TypeORM `where: { id }`) = OK, bukan BLOCKER.
+
 ## Ground Facts
 
 - Ground facts di versi dependency terinstal dan helper yang benar-benar diimpor.
@@ -242,8 +310,8 @@ Tidak ada 10 baris literal yang dikutip, dan angka itu berasal dari pemakaian va
 
 | Severity | Kapan |
 |----------|-------|
-| BLOCKER | Scope error yang stop eksekusi; bukti eksekusi hilang (R3/R14); execution tag hilang/tidak cocok (R4, kontrak terbukti) |
-| WARNING | Locator tidak unik (R15); vacuous assertions tanpa pembuktian lain (R17); timeout change (R18); flakiness terbukti (R19); optional popup terbukti (R20); schema keyword tidak efektif (R21); DRY dengan dampak konkret (R7/R9) |
+| BLOCKER | Scope error yang stop eksekusi; bukti eksekusi hilang (R3/R14); execution tag hilang/tidak cocok (R4, kontrak terbukti); SQL injection (R26) |
+| WARNING | Locator tidak unik (R15); vacuous assertions tanpa pembuktian lain (R17); timeout change (R18); flakiness terbukti (R19); optional popup terbukti (R20); schema keyword tidak efektif (R21); DRY dengan dampak konkret (R7/R9); error handling buruk (R23); schema validation hilang (R24); test data management buruk (R25) |
 | SUGGESTION | Mutasi data bersama (R1); naming/formatting (R7/R9); ENV prefix (R10); error matching (R11); registry tidak tersedia (R5); performance params (R6); snapshot assertions (R19); helper tidak tersedia (R16); required fields belum terbukti (R8) |
 
 ## Referensi
