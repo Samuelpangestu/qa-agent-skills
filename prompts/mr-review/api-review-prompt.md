@@ -41,6 +41,16 @@ This review follows rules from `qa-agent-skills/rules/`:
 - **CODE-QUAL-003**: Vacuous assertions, self-comparisons
 - Complex methods (>50 lines, cognitive complexity >15)
 - Magic numbers tanpa constants
+- **R23 Error handling (WAJIB check):**
+  - Empty catch block `catch (e) {}` — WARNING
+  - Catch block hanya log tanpa re-throw `catch (e) { logger.error(e) }` — WARNING
+  - Try-catch di sekitar assertion yang swallow assertion error — WARNING
+  - Catch block harus: log dengan context, re-throw, atau explicit recovery
+- **R25 Test data management (WAJIB check):**
+  - Hardcoded user data (name, email, phone) di test body — WARNING, pakai fixture/factory
+  - Hardcoded ID (`"A001"`, `"12345"`) yang seharusnya dari config — WARNING
+  - Duplicate test data di multiple test files — WARNING (DRY violation)
+  - Hardcoded payload JSON di test body (>5 lines) — SUGGESTION untuk pakai fixture file
 
 ### 4. BDD Patterns (WARNING/SUGGESTION)
 - Scenario >15 steps
@@ -49,6 +59,11 @@ This review follows rules from `qa-agent-skills/rules/`:
 - Polarity tag bertentangan dengan judul (@negative pada "Successfully...")
 - Assertion tidak membuktikan Then step
 - UI terminology dalam API tests
+- **R24 Schema validation (WAJIB check):**
+  - Bila ada file schema di `schemas/*.json` atau `fixtures/schemas/*.json`, test WAJIB pakai `matchesJsonSchema()` — WARNING bila tidak
+  - Test hanya cek status code tanpa schema validation — SUGGESTION
+  - Manual field check (`expect(response.body.id).toBeDefined()`) tanpa schema — SUGGESTION
+  - Schema validation hanya di positive test — SUGGESTION untuk konsistensi di negative test juga
 
 ### 5. Execution Tags (BLOCKER)
 - **AUTO-CONT-001**: Missing combined run-suite tag `@<module>-<submodule>-<suite>-<env>`
