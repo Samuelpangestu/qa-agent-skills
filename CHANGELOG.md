@@ -17,7 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - plugin.json: version 1.4.2 → 1.4.3
 
 ### Validated
-- **ai-review-compliance skill: PASS** — Validated by Samuel (11 Des 2026)
+- **ai-review-compliance skill: PASS** — Validated by Samuel (11 Des 2026, 20:22 WIB), dengan catatan R17
+- Round 4 severity recount: 14/20 rule instance (70%), 10/16 MR (62.5%); semua miss di R17 (0/4) dan R24 (0/2)
 - Round 4 evidence: 29 MR, trigger 29/29, deteksi 27/29 (93%), multi 4/4, R26 BLOCKER correct, clean 0 FP rule
 
 ### Backlog (Samuel 11 Des 2026)
