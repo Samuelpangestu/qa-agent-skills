@@ -16,6 +16,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - prompts/mr-review/web-review-prompt.md: Synced with API prompt, added same severity consistency rules
 - plugin.json: version 1.4.2 → 1.4.3
 
+### Validated
+- **ai-review-compliance skill: PASS** — Validated by Samuel (11 Des 2026)
+- Round 4 evidence: 29 MR, trigger 29/29, deteksi 27/29 (93%), multi 4/4, R26 BLOCKER correct, clean 0 FP rule
+
+### Backlog (Samuel 11 Des 2026)
+- R17 severity masih SUGGESTION (policy WARNING)
+- R24 satu tingkat rendah
+- CODE-QUAL/QA-PRD-003 = rule aplikasi/SAST, di luar MR test-code
+
 ### Context
 Round 3 deep test revealed that in multi-violation scenarios, WARNING-level violations (R17, R23, R25) were being incorrectly escalated to BLOCKER when combined with actual BLOCKER violations. This patch adds explicit clarification that severity levels must remain isolated per violation, regardless of other violations present in the same test.
 

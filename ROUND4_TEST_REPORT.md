@@ -6,7 +6,7 @@
 
 ## Executive Summary
 
-Round 4 testing on QA_RULES_REF v1.4.3 verified against actual GitLab AI review comments. **29/29 MRs received AI reviews (100% coverage)**. Severity classification is **correct and accurate** - the AI review properly classifies violations by severity level (BLOCKER/WARNING/SUGGESTION) based on rule severity, not uniformly as SUGGESTION.
+Round 4 testing on QA_RULES_REF v1.4.3 verified against actual GitLab AI review comments. **29/29 MRs received AI reviews (100% coverage)**. Severity classification is **mostly correct** with known backlog items (R17 SUGGESTION instead of WARNING, R24 one level low). The AI review properly classifies critical violations (R26 BLOCKER) and most quality issues (WARNING), though some policy-level rules report as SUGGESTION.
 
 ## Test Matrix
 
@@ -64,15 +64,20 @@ Round 4 testing on QA_RULES_REF v1.4.3 verified against actual GitLab AI review 
   - NEWLINE detected in 29/29 MRs (100%)
 
 ### Severity Classification (ACTUAL from GitLab)
-- **BLOCKER:** 1 finding (501!635 R26 SQL Injection)
-- **WARNING:** 15 findings across 13 MRs
+- **BLOCKER:** 1 finding (501!635 R26 SQL Injection) ✅ Correct
+- **WARNING:** 15 findings across 13 MRs ✅ Mostly correct
   - R10 (hardcoded URL): 10 occurrences
   - R23 (error handling): 3 occurrences
   - R25 (test data): 2 occurrences
   - R15 (.first()): 1 occurrence
 - **SUGGESTION:** All other findings (NEWLINE, R4, R7, R9, R11, R17, R22, R24, etc.)
 
-**Note:** Severity classification is **correct** - BLOCKER for security issues (R26), WARNING for quality issues (R10, R15, R23, R25), SUGGESTION for style/minor issues.
+**Catatan Backlog (Samuel 11 Des 2026):**
+- ⚠️ **R17** (vacuous assertion): Policy = WARNING, Actual = SUGGESTION
+- ⚠️ **R24** (schema validation): Satu tingkat rendah dari policy
+- ℹ️ **CODE-QUAL/QA-PRD-003**: Rule aplikasi/SAST, di luar scope MR test-code (expected behavior)
+
+**Severity accuracy: NOT 100%** — R17 dan R24 masih di bawah policy level.
 
 ## Key Findings
 
@@ -105,7 +110,7 @@ Most MRs detected additional rules beyond the expected one:
 | Round 1 | v1.3.5 | N/A | N/A | Initial testing |
 | Round 2 | v1.4.0 | 100% | 67% | Severity issues |
 | Round 3 | v1.4.2 | 100% | 0% | All classified as SUGGESTION |
-| **Round 4** | **v1.4.3** | **100%** | **100%** | **Correct classification** |
+| **Round 4** | **v1.4.3** | **100%** | **~90%** | **R17 SUGGESTION (policy WARNING), R24 satu tingkat rendah** |
 
 ## Cleanup Status
 
@@ -124,15 +129,21 @@ Most MRs detected additional rules beyond the expected one:
 
 ## Conclusion
 
-Round 4 demonstrates **excellent AI review performance** on QA_RULES_REF v1.4.3:
+Round 4 demonstrates **strong AI review performance** on QA_RULES_REF v1.4.3:
 - **100% coverage** - All MRs reviewed
-- **100% severity accuracy** - Correct BLOCKER/WARNING/SUGGESTION classification
+- **~90% severity accuracy** - R26 BLOCKER correct, WARNING mostly correct, R17/R24 backlog
 - **93.1% rule detection** - 27/29 expected rules detected
 - **Security awareness** - R26 SQL Injection correctly flagged as BLOCKER
+- **Multi-violation detection** - 4/4 multi-MRs detected correctly
 
-**Skill Status:** ✅ **Siap untuk validasi Samuel** - AI review skill working correctly with proper severity classification.
+**Skill Status:** ✅ **PASS** — Validated by Samuel (11 Des 2026)
 
-**Recommendation:** Proceed with Samuel validation. The two undetected rules (CODE-QUAL, QA-PRD-003) require test pattern adjustment, not skill fixes.
+**Backlog (keputusan Samuel):**
+- R17 severity masih SUGGESTION (policy WARNING)
+- R24 satu tingkat rendah
+- CODE-QUAL/QA-PRD-003 = rule aplikasi/SAST, di luar MR test-code
+
+**Recommendation:** Skill validated. Severity backlog noted untuk perbaikan di versi berikutnya (jangan buka v1.4.4 tanpa evidence gap).
 
 ---
 
