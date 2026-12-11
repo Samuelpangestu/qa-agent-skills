@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.3] - 2026-12-11
+
+### Fixed
+- **Severity consistency in multi-violation scenarios** — Added explicit clarification that R17, R23, and R25 are ALWAYS WARNING (never BLOCKER or SUGGESTION), even when combined with BLOCKER violations
+- **Multi-violation severity isolation** — Added critical rule: when a test has multiple violations, each violation must be reported at ITS OWN severity level. Do not escalate all violations to BLOCKER just because one BLOCKER exists.
+
+### Changed
+- prompts/mr-review/api-review-prompt.md: Enhanced severity guidelines with explicit "never BLOCKER or SUGGESTION" for R17/R23/R25 and added multi-violation isolation rule
+- prompts/mr-review/web-review-prompt.md: Synced with API prompt, added same severity consistency rules
+- plugin.json: version 1.4.2 → 1.4.3
+
+### Context
+Round 3 deep test revealed that in multi-violation scenarios, WARNING-level violations (R17, R23, R25) were being incorrectly escalated to BLOCKER when combined with actual BLOCKER violations. This patch adds explicit clarification that severity levels must remain isolated per violation, regardless of other violations present in the same test.
+
 ## [1.4.2] - 2026-12-11
 
 ### Fixed
