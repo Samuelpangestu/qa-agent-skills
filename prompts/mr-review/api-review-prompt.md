@@ -51,6 +51,10 @@ This review follows rules from `qa-agent-skills/rules/`:
   - Hardcoded ID (`"A001"`, `"12345"`) yang seharusnya dari config — WARNING
   - Duplicate test data di multiple test files — WARNING (DRY violation)
   - Hardcoded payload JSON di test body (>5 lines) — SUGGESTION untuk pakai fixture file
+- **R26 SQL injection prevention (WAJIB check):**
+  - String concatenation untuk SQL query di test helper — BLOCKER
+  - Template literal dengan variabel di SQL query (`DELETE FROM table WHERE id = '${id}'`) — BLOCKER
+  - ORM query builder (Prisma, TypeORM, Sequelize) yang auto-escape = OK
 
 ### 4. BDD Patterns (WARNING/SUGGESTION)
 - Scenario >15 steps

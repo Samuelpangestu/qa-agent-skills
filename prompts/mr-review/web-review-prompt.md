@@ -74,11 +74,15 @@ This review follows rules from `qa-agent-skills/rules/`:
   - Background >5 steps (move to helper)
   - Duplicate scenario titles
   - Polarity tag bertentangan dengan judul
-  - **R25 Test data management (WAJIB check):**
-    - Hardcoded user data (name, email, phone) di test body — WARNING, pakai fixture/factory
-    - Hardcoded ID (`"A001"`, `"12345"`) yang seharusnya dari config — WARNING
-    - Duplicate test data di multiple test files — WARNING (DRY violation)
-    - Hardcoded payload JSON di test body (>5 lines) — SUGGESTION untuk pakai fixture file
+- **R25 Test data management (WAJIB check):**
+  - Hardcoded user data (name, email, phone) di test body — WARNING, pakai fixture/factory
+  - Hardcoded ID (`"A001"`, `"12345"`) yang seharusnya dari config — WARNING
+  - Duplicate test data di multiple test files — WARNING (DRY violation)
+  - Hardcoded payload JSON di test body (>5 lines) — SUGGESTION untuk pakai fixture file
+- **R26 SQL injection prevention (WAJIB check):**
+  - String concatenation untuk SQL query di test helper — BLOCKER
+  - Template literal dengan variabel di SQL query (`DELETE FROM table WHERE id = '${id}'`) — BLOCKER
+  - ORM query builder (Prisma, TypeORM, Sequelize) yang auto-escape = OK
 
 ### 5. Execution Tags (BLOCKER)
 - **AUTO-CONT-001**: Missing combined run-suite tag `@<module>-<submodule>-<suite>-<env>`
