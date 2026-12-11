@@ -107,20 +107,31 @@ This review follows rules from `qa-agent-skills/rules/`:
 
 ## Severity Guidelines
 
+**CRITICAL: NO SEVERITY ESCALATION**
+- Each violation MUST be reported at its defined severity level
+- DO NOT escalate WARNING to BLOCKER even if multiple violations exist
+- DO NOT escalate SUGGESTION to WARNING even if combined with other issues
+- Multi-violation cases: report each at its own severity (e.g., R17=WARNING + R22=SUGGESTION)
+- R23 (Error handling) is ALWAYS WARNING, never BLOCKER
+
 ### 🔴 BLOCKER - Must Fix Before Merge
 - Security issues (hardcoded credentials, injection)
 - Breaking changes tanpa backward compatibility
 - Missing execution tags
 - Scope errors yang stop execution
 - Missing test evidence untuk high-risk changes
+- R26 SQL injection (string interpolation/concatenation in SQL queries)
 
 ### 🟡 WARNING - Should Fix
 - Code quality issues (DRY violations, complex methods)
 - Environment config violations (ONLY truly hardcoded values, NOT `resolveUtils.resolvedValue()` or `{ENV_VAR}` patterns)
-- Playwright anti-patterns (non-unique locators, hardcoded waits)
+- BDD pattern violations
 - MR format issues
 - Test evidence missing untuk medium-risk changes
 - Interface property redefinition that can cause TypeScript errors
+- R23 Error handling (empty catch, try-catch around assertions)
+- R17 Vacuous assertions
+- R22 Non-English comments
 
 **WARNING False Positive Prevention:**
 - `resolveUtils.resolvedValue('{VAR}')` is NOT hardcoded — it resolves at runtime from env

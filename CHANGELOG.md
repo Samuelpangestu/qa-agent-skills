@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.1] - 2026-12-11
+
+### Fixed
+- **Severity escalation prevention** — Added explicit "NO SEVERITY ESCALATION" guidance to both API and web review prompts to prevent AI reviewer from upgrading WARNING to BLOCKER in multi-violation cases
+- **R23 severity clarification** — Explicitly documented R23 (Error handling) as ALWAYS WARNING, never BLOCKER, in both prompts
+- **Multi-violation handling** — Clarified that each violation must be reported at its defined severity (e.g., R17=WARNING + R22=SUGGESTION, not escalated to BLOCKER)
+- **R26 severity confirmation** — Explicitly listed R26 (SQL injection) as BLOCKER in severity guidelines
+
+### Changed
+- prompts/mr-review/api-review-prompt.md: Added "CRITICAL: NO SEVERITY ESCALATION" section with explicit rules
+- prompts/mr-review/web-review-prompt.md: Added same severity escalation prevention guidance
+- plugin.json: version 1.4.0 → 1.4.1
+
+### Context
+Round 2 deep test (v1.4.0) revealed severity accuracy regression: 67% (6/9) vs baseline 100%. Root cause: AI reviewer was escalating WARNING to BLOCKER in multi-violation cases despite no escalation rule in prompts. This patch adds explicit anti-escalation guidance to prevent misinterpretation.
+
+Metrics after fix: Target 100% severity accuracy, 0% FP on clean tests (clean-web-a/b).
+
 ## [1.4.0] - 2026-12-11
 
 ### Added
