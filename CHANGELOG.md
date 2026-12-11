@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.2] - 2026-12-11
+
+### Fixed
+- **Severity de-escalation prevention** — Added explicit "DO NOT de-escalate WARNING to SUGGESTION" rules to both API and web review prompts
+- **R17 severity clarification** — Explicitly documented R17 (Vacuous assertions) as ALWAYS WARNING, never SUGGESTION
+- **R25 severity clarification** — Explicitly documented R25 (Test data management) as ALWAYS WARNING, never SUGGESTION
+- **Multi-violation detection** — Added requirement that ALL violations must be detected and reported at their correct severity in multi-violation scenarios (e.g., R17+R22+R23)
+
+### Changed
+- prompts/mr-review/api-review-prompt.md: Enhanced severity guidelines with de-escalation rules and explicit ALWAYS WARNING annotations for R17/R23/R25
+- prompts/mr-review/web-review-prompt.md: Synced with API prompt, added same de-escalation rules and ALWAYS WARNING annotations
+- plugin.json: version 1.4.1 → 1.4.2
+
+### Context
+Round 2 cross-check revealed severity de-escalation issues: R17 and R25 were being reported as SUGGESTION instead of WARNING in multi-violation cases. This patch adds explicit anti-de-escalation guidance and clarifies that R17/R23/R25 are ALWAYS WARNING regardless of context.
+
 ## [1.4.1] - 2026-12-11
 
 ### Fixed
