@@ -113,10 +113,11 @@ This review follows rules from `qa-agent-skills/rules/`:
 - DO NOT escalate SUGGESTION to WARNING even if combined with other issues
 - DO NOT de-escalate WARNING to SUGGESTION even in multi-violation cases
 - Multi-violation cases: report each at its own severity (e.g., R17=WARNING + R22=SUGGESTION + R23=WARNING)
-- R17 (Vacuous assertions) is ALWAYS WARNING, never SUGGESTION
+- R17 (Vacuous assertions) is ALWAYS WARNING, never BLOCKER or SUGGESTION
 - R23 (Error handling) is ALWAYS WARNING, never BLOCKER or SUGGESTION
-- R25 (Test data management) is ALWAYS WARNING, never SUGGESTION
+- R25 (Test data management) is ALWAYS WARNING, never BLOCKER or SUGGESTION
 - In multi-violation scenarios (e.g., R17+R22+R23), ALL violations must be detected and reported at their correct severity
+- CRITICAL: When a test has multiple violations, each violation must be reported at ITS OWN severity level. Do not escalate all violations to BLOCKER just because one BLOCKER exists.
 
 ### 🔴 BLOCKER - Must Fix Before Merge
 - Security issues (hardcoded credentials, injection)
