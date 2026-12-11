@@ -1,6 +1,6 @@
 {
   "name": "qa-agent-skills",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Koleksi skill AI agent untuk QA: web automation, test management, test planning, UAT, dan reporting",
   "author": {
     "name": "Samuel Pangestu",
