@@ -1,11 +1,10 @@
 ---
 name: test-reporting
 description: Create test reports v1 (SIT Report + Test Execution Summary) from QATM execution data with coverage metrics, pass/fail, defects, and traceable GO/NO-GO recommendations.
-version: 1.0.0
-last_updated: 2026-12-24
-status: Not validated by Samuel
+version: 1.1.0
+last_updated: 2026-12-13
+status: Partial — awaiting Samuel validation
 priority: Not determined
-validated_by: Samuel
 ---
 
 # Test Reporting Generator
@@ -417,8 +416,8 @@ Below are details for each field/section in the 05_TEST_EXECUTION_SUMMARY.md tem
 | Recommendation | GO/NO-GO + conditions | `READY FOR UAT` or `NOT READY` + metrics justification | `READY FOR UAT: pass rate 97%, 0 open blocker, environment stable` |
 
 For filled report examples, see:
-- [`examples/sit-report-example.md`](../../examples/sit-report-example.md)
-- [`examples/execution-summary-example.md`](../../examples/execution-summary-example.md)
+- [`examples/sit-report-contoh.md`](../../examples/sit-report-contoh.md)
+- [`examples/execution-summary-contoh.md`](../../examples/execution-summary-contoh.md)
 
 ## Verification Steps
 
@@ -526,3 +525,31 @@ This skill is adapted from:
 - Existing QATM (QA Test Management) templates in internal repo
 - Template 02_SIT_REPORT.md in Samuelpangestu/qa-document-templates repo (v2.0)
 - Template 05_TEST_EXECUTION_SUMMARY.md in Samuelpangestu/qa-document-templates repo (v2.0)
+
+## Confluence QA Documentation SOP
+
+This skill aligns with Confluence QA SOP 1315209328:
+- Test reports must separate facts (execution result numbers) from recommendations (GO/NO-GO + conditions)
+- GO/NO-GO recommendations must be based on metrics + defects (not assumptions)
+- Test metrics must be traceable to execution data (not fabricated)
+- Actual progress vs plan must be reported
+- Defects must be reported by severity and status
+- Requirement coverage must be calculated
+
+## Language Rules (Aligned with Confluence QA SOP 1315209328)
+
+- Narrative sections (Executive Summary, Conclusions, Recommendations): English
+- Technical terms (API, SLA, P95, Critical/High/Medium/Low, PASS/FAIL, GO/NO-GO): English
+- Field names in tables: English
+- Date format: DD-MM-YYYY
+
+## Changelog
+
+- **v1.1.0** (2026-12-13) - Phase 2 review fixes
+  - Remove contradictory validated_by from frontmatter (status: Partial, awaiting Samuel validation)
+  - Fix future date: 2026-12-24 → 2026-12-13
+  - Fix broken example references: sit-report-example.md → sit-report-contoh.md, execution-summary-example.md → execution-summary-contoh.md
+  - Add Confluence QA SOP 1315209328 alignment section
+  - Add language rules section (aligned with Confluence QA SOP)
+  - Add Changelog section
+- **v1.0.0** (2026-12-08) - Initial version
