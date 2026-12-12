@@ -1,11 +1,9 @@
 ---
 name: test-manager
 description: Plan, monitor, and control testing (scope, schedule, risks, defects, GO/NO-GO) according to ISTQB CTAL-TM, with evidence-based trustworthy decisions.
-version: 1.0.0
-last_updated: 2026-12-24
+version: 1.1.0
+last_updated: 2026-12-13
 status: Not validated by Samuel
-priority: Not determined
-validated_by: Samuel
 ---
 
 # Test Manager
@@ -223,7 +221,7 @@ The test-manager skill uses QATM for monitoring & control. The following columns
 
 > **Complete details of all columns (with sheet notes):** [`docs/templates/QATM-COLUMNS.md`](../../docs/templates/QATM-COLUMNS.md)
 
-For filled Test Plan examples, see [`examples/test-plan-example.md`](../../examples/test-plan-example.md).
+For filled Test Plan examples, see [`examples/test-plan-contoh.md`](../../examples/test-plan-contoh.md).
 
 ## Verification Steps
 
@@ -350,6 +348,36 @@ This skill follows rules from `qa-agent-skills/rules/`:
 | [COMMIT-001](../../rules/commit-versioning/conventional-commit.md) | commit-versioning | Conventional commit format — versioning and release management |
 
 **How to use:** When planning testing, ensure test scenarios follow SCENARIO-GEN-001 for coverage and priority. Use SCENARIO-GEN-002 to assess PRD readiness before planning.
+
+## Confluence QA Documentation SOP
+
+This skill aligns with Confluence QA SOP 1315209328:
+
+- **One topic, one page:** Test management documents are created as standalone pages under the appropriate product folder
+- **Minimum content:** Every test management report must include: purpose, scope, audience, owner/PIC, status, update date, source/Jira links
+- **No fabrication:** Fields marked `[Needs confirmation]` must not be fabricated
+- **Evidence linking:** Reports must link to Jira tickets, MR/commits, and test evidence
+- **Visual requirements:** Workflows must include diagrams, status matrices, and timelines as specified in the SOP
+
+## Language Rules (Aligned with Confluence QA SOP 1315209328)
+
+- **English primary:** All skill content, test plans, and reports are in English
+- **Technical terms:** ISTQB terms (GO/NO-GO, pass rate, defect density) remain in English
+- **Confluence page titles:** May be in Indonesian (reference only, not translated)
+- **No fabrication:** Never fabricate status, dates, PIC, KPI numbers, or evidence
+
+## Changelog
+
+### v1.1.0 (2026-12-13)
+- Fix broken example reference (test-plan-example.md -> test-plan-contoh.md)
+- Remove contradictory validated_by field
+- Correct future date (2026-12-24 -> 2026-12-13)
+- Add Confluence QA SOP 1315209328 alignment section
+- Add language rules section
+- Add Changelog section
+
+### v1.0.0 (2026-12-10)
+- Initial release: ISTQB CTAL-TM test management skill
 
 ## References
 
