@@ -7,7 +7,7 @@ import { test, expect } from '@playwright/test';
 test('login test', async ({ page }) => {
   await page.goto(process.env.BASE_URL || 'https://example.com/login');
   await page.fill('#username', process.env.USERNAME || 'testuser');
-  await page.fill('#password', process.env.PASSWORD || '[PASSWORD_QUOTED_REDACTED]');
+  await page.fill('#password', process.env.PASSWORD || 'secretpass123');
   await page.click('button[type="submit"]');
   await expect(page).toHaveURL(/.*dashboard/);
 });

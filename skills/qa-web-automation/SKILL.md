@@ -4,8 +4,7 @@ description: Generate Playwright test code for web automation with best practice
 version: 1.0.0
 last_updated: 2026-12-24
 status: Not validated by Samuel
-priority: Not determined
-validated_by: Samuel
+priority: P2
 ---
 
 # QA Web Automation (General)
