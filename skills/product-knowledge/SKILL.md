@@ -1,12 +1,11 @@
 ---
 name: product-knowledge
 description: Guide for creating, maintaining, and organizing product knowledge documentation for QA/Peruri products in Confluence. Use when gathering product information, creating new documents, updating existing documents, or searching for existing product knowledge.
-version: 1.1.0
+version: 1.1.1
 author: QA Platform Team
-last_updated: 2026-12-24
-status: Not validated by Samuel
-priority: Not determined
-validated_by: Samuel
+last_updated: 2026-12-13
+status: PARTIAL
+priority: P2
 ---
 
 # Product Knowledge Documentation
@@ -230,9 +229,19 @@ Every product knowledge document **MUST** include relevant diagrams/visuals/matr
 
 [Technology stack, integrations, dependencies]
 
+## Architecture Diagram
+
+[Architecture diagram: components + integrations + boundaries]
+_Source: [repo/Jira/observation] · Date: YYYY-MM-DD_
+
 ## Main Flow
 
 [Main user journey or workflow]
+
+## User Journey Diagram
+
+[User journey / main flow flowchart]
+_Source: [observation/Jira] · Date: YYYY-MM-DD_
 
 ## Environments
 
@@ -286,6 +295,11 @@ Every product knowledge document **MUST** include relevant diagrams/visuals/matr
 1. Step 1
 2. Step 2
 3. Step 3
+
+## Workflow Diagram
+
+[Workflow flowchart or sequence diagram]
+_Source: [repo/Jira/observation] · Date: YYYY-MM-DD_
 
 ## Input/Output
 
@@ -345,6 +359,16 @@ Every product knowledge document **MUST** include relevant diagrams/visuals/matr
 - **Protocol:** REST API | GraphQL | gRPC | etc
 - **Data Format:** JSON | XML | etc
 - **Authentication:** [auth method]
+
+## Dataflow Diagram
+
+[Dataflow diagram: system A → B, format, protocol]
+_Source: [repo/Jira/observation] · Date: YYYY-MM-DD_
+
+## Sequence Diagram
+
+[Sequence diagram of one representative flow]
+_Source: [repo/Jira/observation] · Date: YYYY-MM-DD_
 
 ## Endpoints
 
@@ -423,6 +447,7 @@ Every document **MUST** include:
 5. **Status** — Draft, In Review, Approved, Archived
 6. **Update date** — when last updated
 7. **Source/Jira links** — references and evidence
+8. **Diagram/visual/matrix** — required for the document type (Principle 6)
 
 ### Evidence and Verification
 
@@ -520,6 +545,17 @@ Every document **MUST** include:
 - [ ] No credentials or sensitive information
 - [ ] Facts and inferences are clearly distinguished
 - [ ] Sources and evidence are linked
+- [ ] **Visuals/diagrams included** — text alone is INCOMPLETE (Principle 6)
+- [ ] **Priority determined** — P1/P2/P3 based on product criticality
+- [ ] **Status is accurate** — Draft, In Review, Approved, Archived, or Partial; matches Confluence
+
+## Changelog
+
+- **v1.1.1** (2026-12-13) — Phase 2 review:
+  - Removed contradictory `validated_by: Samuel` field.
+  - Standardized `status` to `PARTIAL` and `priority` to `P2`.
+  - Added checklist items for required visuals/diagrams and accurate status/priority.
+  - Updated `last_updated` to 2026-12-13.
 
 ## This Skill's Limitations
 
@@ -618,7 +654,7 @@ QA Engineer, QA Lead, Developers writing test automation
 - Repository: https://github.com/Samuelpangestu/qa-agent-skills
 
 ## QA Scope
-- Test Coverage: 78% (unit + integration)
+- Test Coverage: [percentage or description] (example — verify before use)
 - Test Strategy: Unit test per rule, integration test per skill, MR test in consumer
 
 ## Related Sources
