@@ -5,7 +5,6 @@ version: 1.0.0
 last_updated: 2026-12-24
 status: Not validated by Samuel
 priority: P0
-validated_by: Samuel
 ---
 
 # QA Web Automation — Peruri Speed Lane

@@ -146,7 +146,7 @@ def check_hardcoded_credentials(content: str, filepath: str) -> List[Finding]:
     
     # Redaction placeholders that should NOT be flagged
     redaction_markers = [
-        '[PASSWORD_QUOTED_REDACTED]',
+        'PASSWORD_QUOTED_REDACTED',
         '[REDACTED]',
         '[SECRET_REDACTED]',
         'REDACTED',
