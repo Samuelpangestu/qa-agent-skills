@@ -42,7 +42,7 @@ echo "" >> "$REPORT_FILE"
 # Check for transactions in application code
 echo "### Transaction Management" >> "$REPORT_FILE"
 if [ -d "$SOURCE_DIR" ]; then
-    TX_COUNT=$(grep -rE "beginTransaction|BEGIN TRANSACTION|@Transactional|transaction\(" --include="*.ts" --include="*.js" --include="*.java" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
+    TX_COUNT=$(grep -rE "beginTransaction|BEGIN TRANSACTION|@Transactional|transaction\(|\.query\('BEGIN|\.query\('COMMIT|\.query\('ROLLBACK" --include="*.ts" --include="*.js" --include="*.java" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
     
     echo "- Transaction usage found: $TX_COUNT" >> "$REPORT_FILE"
     
@@ -57,7 +57,7 @@ echo "" >> "$REPORT_FILE"
 # Check for data validation
 echo "### Data Validation" >> "$REPORT_FILE"
 if [ -d "$SOURCE_DIR" ]; then
-    VALIDATION_COUNT=$(grep -rE "validate|isValid|schema\.validate|Joi\.|Zod\.|class-validator" --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
+    VALIDATION_COUNT=$(grep -rE "validate|isValid|schema\.validate|Joi\.|Zod\.|z\.object|z\.string|z\.number|class-validator|safeParse" --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
     
     echo "- Validation patterns found: $VALIDATION_COUNT" >> "$REPORT_FILE"
     
