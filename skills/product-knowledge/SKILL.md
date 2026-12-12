@@ -6,7 +6,6 @@ author: QA Platform Team
 last_updated: 2026-12-24
 status: Not validated by Samuel
 priority: Not determined
-validated_by: Samuel
 ---
 
 # Product Knowledge Documentation

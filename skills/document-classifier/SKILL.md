@@ -3,8 +3,8 @@ name: document-classifier
 description: "Classify & protect PDF documents like FixHub Document Classifier PERURI, without opening the website: add classification labels/watermarks (Biasa, Terbatas, Rahasia, Sangat Rahasia) + work unit to PDF, plus open/edit password protection and print/copy/edit permission controls. Use when PDF documents need classification, labels/watermarks, or password protection according to classification level."
 version: 1.0.0
 last_updated: 2026-12-10
-status: Belum divalidasi Samuel
-priority: undetermined
+status: Not validated by Samuel
+priority: Not determined
 ---
 
 # Document Classifier (FixHub Replica)
