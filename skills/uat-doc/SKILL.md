@@ -1,11 +1,10 @@
 ---
 name: uat-doc
 description: Generate User Acceptance Test (UAT) documentation with predefined structure and templates.
-version: 1.0.0
-last_updated: 2026-12-24
+version: 1.1.0
+last_updated: 2026-12-13
 status: Not validated by Samuel
 priority: P2
-validated_by: Samuel
 ---
 
 # UAT Document Generator
@@ -267,7 +266,8 @@ Below are details for each field/section in the 03_UAT_REPORT.md template — wh
 | Related Documents | PRD, Test Plan, SIT Report, QATM | Link |
 | Sign-off | Stakeholder signatures | Scan/photo/digital sign |
 
-For filled UAT Report examples, see [`examples/uat-example.md`](../../examples/uat-example.md).
+For filled UAT Report examples, see [`examples/uat-contoh.md`](../../examples/uat-contoh.md).
+> **Note:** `examples/uat-contoh.md` uses the old v1 template structure and has not been updated to v2.0. For correct structure, follow the `03_UAT_REPORT.md` template (v2.0) and Per-Field Details above.
 
 ## Verification Steps
 
@@ -301,6 +301,17 @@ Blockers: [if any]
 ```
 
 ## Standards Enforced by This Skill
+
+### Language Rules (Aligned with Confluence QA SOP 1315209328)
+
+**What rules:**
+- Narrative sections (Purpose, Scope Description, Business Value, Risk descriptions): **Bahasa Indonesia**
+- Technical terms (API, SLA, P95, RBAC, Critical/High/Medium/Low, PASS/FAIL, GO/NO-GO): **English**
+- Field names in tables: **English** (matching the Per-Field Details below)
+- Example values in Per-Field Details: **English** (for consistency with field names and technical terms)
+- Date format: **DD-MM-YYYY** (e.g., 13-12-2026) — consistent across all sections
+
+**Why:** Consistency with Confluence QA SOP 1315209328 and test-plan-doc v1.2.0 language rules.
 
 ### Acceptance Criteria-Based UAT Standards
 
