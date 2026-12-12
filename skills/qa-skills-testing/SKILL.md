@@ -103,9 +103,15 @@ For each code-level rule, perform:
    - Ensure no irrelevant warnings/errors
 
 5. **Close Test MR**:
-   - After both scenarios pass, close MR without merging
-   - Update status in RULE-TEST-CHECKLIST.md
-   - Proceed to next rule
+    - After both scenarios pass, close MR without merging
+    - **SAFETY CHECK (4 verifikasi sebelum close/hapus):**
+      1. Author akun tes (bukan developer)
+      2. Judul mengandung TEST/DO NOT MERGE/Deep Test
+      3. Branch berisi deep-test/dummy/test-
+      4. MR tercatat dibuat oleh thread ini
+    - **Jika salah satu tidak cocok → JANGAN sentuh, laporkan Pingu**
+    - Update status in RULE-TEST-CHECKLIST.md
+    - Proceed to next rule
 
 **Contoh:**
 ```bash

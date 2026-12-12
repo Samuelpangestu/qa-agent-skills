@@ -652,6 +652,24 @@ Test files located in `test/phase2/positive/` and `test/phase2/negative/`.
 | K6 performance prompt | `ai_mr_k6_performance_prompt.md` | `api-test-core/ai-prompt/mr/` |
 | Automation Contract (tags) | QATM Config tab | QA Dashboard |
 
+## Test MR Cleanup Safety
+
+**CRITICAL:** Before closing or deleting any test MR, verify ALL 4 conditions:
+
+1. **Author verification:** MR author is test account (not developer account)
+2. **Title verification:** MR title contains "TEST" or "DO NOT MERGE" or "Deep Test"
+3. **Branch verification:** Branch name contains "deep-test" or "dummy" or "test-"
+4. **Thread verification:** MR is recorded as created by this thread
+
+**If ANY condition fails:**
+- ❌ DO NOT close/delete the MR
+- 📝 Report to Pingu immediately
+- 🔍 Investigate before proceeding
+
+**Incident reference:** 281!466 was accidentally closed during Round 4 testing (2026-12-11). This rule prevents recurrence.
+
+---
+
 ## References
 
 - `rules/review-checklist/r01-r21-review-policy.md` — Single source of truth for R1-R21
