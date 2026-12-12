@@ -1,11 +1,10 @@
 ---
 name: test-plan-doc
 description: Generate test plan documents with predefined structure and templates.
-version: 1.0.0
-last_updated: 2026-12-24
+version: 1.1.0
+last_updated: 2026-12-12
 status: Not validated by Samuel
 priority: P1
-validated_by: Samuel
 ---
 
 # Test Plan Document Generator
@@ -269,6 +268,8 @@ Download and read the Test Plan template:
 - URL: https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/01_TEST_PLAN.md
 - See also: docs/LINKS.md for dynamic link registry
 
+**Important:** The 01_TEST_PLAN.md template is in Bahasa Indonesia (with English technical terms). This is intentional — the template follows the organization's standard. When filling the template, use Bahasa Indonesia for narrative sections and English for technical terms, PASS/FAIL, and GO/NO-GO decisions.
+
 ### 3. Fill Template
 
 Fill each template section with real project data:
@@ -507,6 +508,17 @@ Blockers: [if any]
 ```
 
 ## Standards Enforced by This Skill
+
+### Confluence QA Documentation SOP
+
+This skill aligns with the Confluence QA documentation SOP (page 1315209328 — "MULAI DI SINI — Panduan Dokumentasi QA"). Key alignment points:
+
+- **One topic, one page:** Test Plan documents are created as standalone pages under the appropriate product folder, not duplicated across folders
+- **Folder placement:** Test Plan documents go under Standards & Templates > Template/ (for generic templates) or under the specific product folder (for product-specific Test Plans)
+- **Minimum content:** Every Test Plan must include: purpose, scope, audience, owner/PIC, status (Draft/Review/Approved), update date, source/Jira links
+- **Visual requirements:** Workflows must include diagrams (Mermaid or tables), status matrices, and timelines as specified in the SOP
+- **No fabrication:** Fields marked `[Needs confirmation]` must not be fabricated — this aligns with the SOP rule "Jangan mengarang status, tanggal, PIC, angka KPI atau bukti"
+- **Evidence linking:** Test Plans must link to Jira tickets, MR/commits, and test evidence per SOP requirements
 
 ### ISTQB CTAL-TM Standards (Test Manager)
 
