@@ -43,6 +43,18 @@ This skill is **specific to INADigital Playwright repositories** using Speed lan
 
 This skill cannot be used without those internal resources as it depends on INADigital-specific packages and configurations.
 
+### Setup Before Verification
+
+After cloning the repository, run `npm install` before any speed commands. Without it, `speed run` fails with `ERR_MODULE_NOT_FOUND` for `@peruri-qa/web-test-core`.
+
+```bash
+git clone <repo-url>
+cd <repo-dir>
+npm install
+```
+
+The `.npmrc` must contain the GitHub Packages registry config for `@peruri-qa` scope.
+
 ## Required Input
 
 - Test scenarios or TC IDs to be automated
@@ -117,7 +129,7 @@ test('@speed @<positive|negative> @<critical|high|medium|low> @<module>-<submodu
 | Polarity | `@positive` or `@negative` according to business scenario |
 | Severity | `@critical`, `@high`, `@medium`, or `@low` — choose according to risk |
 | Run-suite | Registered combined tag, e.g., `@cots-pertamina-smoke-staging`. Match module/submodule to approved repo scope and environment to actual config |
-| Feature | Clear business feature tag, e.g., `@login`, `@manage-notifications`. Not a replacement for run-suite, TC ID, or severity |
+| Feature | **Required.** Clear business feature tag, e.g., `@login`, `@manage-notifications`. `speed check` BLOCKS if missing — TC ID alone is not enough |
 | TC ID | Registered identifier exactly like `TC-LOGIN-001`, `HCDPN.013`. Don't fabricate IDs |
 | Scenario | Clear business outcome, not just "test" or tool action |
 
@@ -128,6 +140,8 @@ test('@speed @positive @high @cots-pertamina-smoke-staging @login TC-LOGIN-001 L
   // ...
 });
 ```
+
+**Common `speed check` blocker:** Missing feature tag. The title `@speed @positive @critical @peruriid-smoke-staging @EXT.001 User access menu` fails because `@EXT.001` is a TC ID, not a feature tag. Fix: add `@dashboard` or similar feature tag before the TC ID.
 
 ### 5. ENV Variables
 
@@ -166,6 +180,9 @@ test('@speed @positive @high @cots-pertamina-smoke-staging @login TC-LOGIN-001 L
 Run the following checks:
 
 ```bash
+# 0. Install dependencies (required after clone)
+npm install
+
 # 1. Check prerequisites
 npm run speed -- doctor
 
@@ -183,6 +200,21 @@ Verification rules:
 - Read actual results and failure evidence
 - Fix proven script defects, then repeat full verification after last source edit
 - Previous passes don't verify later revisions
+
+**Dummy test for environment verification:**
+
+When verifying the environment works (not business tests), create a temporary dummy spec:
+
+```typescript
+import { test, expect } from '@playwright/test';
+
+test('@speed @positive @low @dummy-smoke-staging @dummy DUMMY-001 Dummy sanity check', async ({ page }) => {
+  await page.goto('data:text/html,<html><body><h1>Dummy</h1></body></html>');
+  await expect(page.getByRole('heading', { name: 'Dummy' })).toBeVisible();
+});
+```
+
+Run with `npm run speed -- run tests/speed/inadigital/dummy/dummy/dummy/dummy-check.spec.ts`, then delete the dummy folder. This confirms the toolchain works without touching business data or accounts.
 
 ### 9. Report Results
 
@@ -451,6 +483,34 @@ Remaining: none
 | Speed spec example | `examples/qa-web-automation-peruri/login-success.spec.ts` | This repo |
 | Rules | AUTO-CONT-001..002, CODE-QUAL-001..003, SCENARIO-GEN-001 | `rules/` |
 | Core package | `@peruri-qa/web-test-core` | Internal npm registry |
+
+## Live Verification Results (2026-12-12)
+
+**Environment:** `inadigital-web-test-automation-playwright` repo, local clone at `/Users/qainadigital/WebstormProjects/inadigital-web-test-automation-playwright`
+
+**Git access:** `git ls-remote` OK (GITLAB_HOST=git.inadigital.co.id)
+**npm install:** OK (423 packages, `.npmrc` configured for GitHub Packages)
+**@peruri-qa/web-test-core:** v2.47.2 installed
+
+**speed doctor:**
+```
+[OK] Node.js: v22.19.0
+[OK] npm: 10.9.3
+[OK] Playwright: Version 1.65.1
+[OK] @peruri-qa/web-test-core: 2.47.2
+[OK] Speed config: playwright.speed.config.ts found
+[OK] Speed folder: tests/speed found
+Speed doctor passed.
+```
+
+**speed check:** 867 files checked, 19 blocking errors, 61 warnings, 22 suggestions
+- 18 blocking: missing feature tag (TC ID present but no separate `@feature` tag)
+- 1 blocking: naming violation
+- 61 warnings: excessive `.nth()` usage (should use `getByRole`/`getByTestId`/`filter()`)
+
+**speed run (dummy spec):** 1 passed (5.7s) — toolchain works end-to-end
+
+**Status:** PARTIAL — toolchain verified live. Skill docs updated with gaps found. Not validated by Samuel.
 
 ## References
 
