@@ -31,7 +31,7 @@ echo "" >> "$REPORT_FILE"
 SQL_INJECT=$(grep -rE "SELECT.*\+.*req\.|INSERT.*\+.*req\.|UPDATE.*\+.*req\.|f\"SELECT.*\{|f\"INSERT.*\{" --include="*.ts" --include="*.js" --include="*.py" --include="*.java" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
 PARAM_QUERIES=$(grep -rE "query\(\".*\?\"|query\(\".*:.*\"|prepareStatement" --include="*.ts" --include="*.js" --include="*.java" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
 XSS=$(grep -rE "innerHTML|outerHTML|document\.write" --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
-VALIDATION=$(grep -rE "validate|isValid|schema\.validate|Joi\.|Zod\." --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
+VALIDATION=$(grep -rE "validate|isValid|schema\.validate|Joi\.|Zod\.|z\.object|z\.string|z\.number|safeParse" --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
 
 echo "- SQL injection patterns: $SQL_INJECT" >> "$REPORT_FILE"
 echo "- Parameterized queries: $PARAM_QUERIES" >> "$REPORT_FILE"
@@ -125,9 +125,9 @@ echo "" >> "$REPORT_FILE"
 echo "## QA-SEC-005: API Security" >> "$REPORT_FILE"
 echo "" >> "$REPORT_FILE"
 
-RATE=$(grep -rE "rate.*limit|RateLimiter|express-rate-limit|throttle" --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
+RATE=$(grep -rE "rate.*limit|RateLimiter|express-rate-limit|throttle|rateLimit\(|rateLimit " --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
 CORS=$(grep -rE "cors\(|CORS|allowedOrigins|Access-Control" --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
-HEADERS=$(grep -rE "X-Frame-Options|X-Content-Type-Options|Content-Security-Policy|Strict-Transport-Security" --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
+HEADERS=$(grep -rE "X-Frame-Options|X-Content-Type-Options|Content-Security-Policy|Strict-Transport-Security|helmet\(\)|helmet " --include="*.ts" --include="*.js" "$SOURCE_DIR" 2>/dev/null | wc -l | tr -d '[:space:]')
 
 echo "- Rate limiting: $RATE" >> "$REPORT_FILE"
 echo "- CORS config: $CORS" >> "$REPORT_FILE"
