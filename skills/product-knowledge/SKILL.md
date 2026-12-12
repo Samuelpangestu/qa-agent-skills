@@ -555,6 +555,7 @@ Every document **MUST** include:
   - Removed contradictory `validated_by: Samuel` field.
   - Standardized `status` to `PARTIAL` and `priority` to `P2`.
   - Added checklist items for required visuals/diagrams and accurate status/priority.
+  - Added diagram placeholders to all three templates and a diagram/visual requirement to minimum content.
   - Updated `last_updated` to 2026-12-13.
 
 ## This Skill's Limitations

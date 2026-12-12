@@ -1,10 +1,10 @@
 ---
 name: document-classifier
 description: "Classify & protect PDF documents like FixHub Document Classifier PERURI, without opening the website: add classification labels/watermarks (Biasa, Terbatas, Rahasia, Sangat Rahasia) + work unit to PDF, plus open/edit password protection and print/copy/edit permission controls. Use when PDF documents need classification, labels/watermarks, or password protection according to classification level."
-version: 1.0.0
-last_updated: 2026-12-10
-status: Belum divalidasi Samuel
-priority: undetermined
+version: 1.1.0
+last_updated: 2026-12-13
+status: Not validated by Samuel
+priority: Not determined
 ---
 
 # Document Classifier (FixHub Replica)
@@ -84,3 +84,10 @@ python3 -m venv .venv-pdf
 ## Limitations Not Yet Verified
 
 Default edit/print/copy permissions exactly matching original tool not yet verified because password field in Mac browser cannot be filled by agent; skill uses default permissions `print,copy` and can be changed via `--permissions`. Complete work unit list also not yet extracted — accept codes user provides.
+
+## Changelog
+
+- **v1.1.0** (2026-12-13) — Phase 2 review:
+  - Standardized metadata: status "Not validated by Samuel", priority "Not determined".
+  - Added Phase 2 scenario fixtures (11: 4 positive, 4 negative, 3 edge) covering the hard password rule, encryption/permissions, page scoping, display=none, custom output, invalid inputs, and the 15 MB limit.
+  - Python smoke suite remains 4/4; the fixtures are the expanded Phase 2 evidence.
