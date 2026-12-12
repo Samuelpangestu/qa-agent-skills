@@ -2,12 +2,11 @@
 name: qa-skills-testing
 description: Testing framework and procedures for all skills in qa-agent-skills, including loop testing per rule with test MR in consumer
 category: testing
-version: 1.1.0
+version: 1.2.0
 author: Samuel Pangestu
 license: MIT
-status: Not validated by Samuel
+status: Partial — awaiting Samuel validation
 priority: Not determined
-validated_by: Samuel
 ---
 
 # QA Skills Testing
@@ -45,7 +44,7 @@ This skill covers:
 
 ## Workflow
 
-1. **Select Skill to Test** — From the 11 available skills
+1. **Select Skill to Test** — From the 13 available skills
 2. **Generate Output** — Use skill to produce documents/specs/code
 3. **Verify Structure** — Check completeness and correctness of output
 4. **Verify Compliance** — Check if output complies with relevant rules
@@ -199,7 +198,7 @@ Some rules cannot be tested via MR due to limitations:
 - `test/RULE-TEST-CHECKLIST.md` - Testing checklist per rule
 
 ### Testing Results
-- `test/TEST-RESULTS.md` - Testing results summary (to be created)
+- `test/TEST-RESULTS.md` - Testing results summary
 - Update RULE-TEST-CHECKLIST.md as testing progresses
 
 ### Consumer MR Test
@@ -231,7 +230,7 @@ Gunakan RULE-TEST-CHECKLIST.md untuk tracking:
 Testing is considered successful if:
 
 1. **All skills tested** with appropriate methods
-2. **All code-level rules** (25 rules) tested via MR loop
+2. **All code-level rules** (47 rules) tested via MR loop
 3. **Each rule** has:
    - Positive test MR (violation detected)
    - Negative test MR (no false positives)
@@ -297,7 +296,7 @@ Testing is considered successful if:
 | Test MRs (positive + negative) | MRs in consumer repo, closed unmerged |
 | Review notes (AI detection) | Saved in MR discussion |
 | Checklist update | `RULE-TEST-CHECKLIST.md` updated |
-| Test results summary | `test/TEST-RESULTS.md` (to be created) |
+| Test results summary | `test/TEST-RESULTS.md` |
 
 ### Example Results
 
@@ -342,7 +341,7 @@ Action: Close MR unmerged
 |-----------------|-------------------|----------|
 | Test plan | `QA-SKILLS-TEST-PLAN.md` | `test/` |
 | Rule checklist | `RULE-TEST-CHECKLIST.md` | `test/` |
-| Test results | `TEST-RESULTS.md` | `test/` (to be created) |
+| Test results | `TEST-RESULTS.md` | `test/` |
 | Rules registry | `rules/README.md` | `rules/` |
 | Skills registry | `README.md` | Root repo |
 | Consumer repo (MR test) | `inadigital-web-test-automation-playwright` | Git provider |
@@ -358,6 +357,12 @@ Action: Close MR unmerged
 
 ## Changelog
 
+- **v1.2.0** (2026-12-13) - Phase 2 review fixes
+  - Remove contradictory validated_by from frontmatter (status: Partial, awaiting Samuel validation)
+  - Update skill count: 11 → 13 (added document-classifier, product-knowledge)
+  - Update rule count: 25 → 47 (per RULE-TEST-CHECKLIST.md summary)
+  - Remove "(to be created)" from test/TEST-RESULTS.md references (file exists)
+  - Update status: "Not validated by Samuel" → "Partial — awaiting Samuel validation"
 - **v1.1.0** (2026-12-08) - Added workaround methodology for application-level rules
   - Documented workaround for QA-PRD-002, QA-PRD-004, QA-SEC-001..005
   - Explained why AI review cannot detect these rules from test code
