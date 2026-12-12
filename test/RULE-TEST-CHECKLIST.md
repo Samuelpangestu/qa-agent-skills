@@ -17,6 +17,21 @@
 
 ---
 
+## Test MR Cleanup Safety Checklist
+
+**CRITICAL:** Before closing/deleting any test MR, verify ALL 4 conditions:
+
+| # | Check | Expected | Action if fail |
+|---|-------|----------|----------------|
+| 1 | Author | Test account (not developer) | STOP, report Pingu |
+| 2 | Title | Contains TEST/DO NOT MERGE/Deep Test | STOP, report Pingu |
+| 3 | Branch | Contains deep-test/dummy/test- | STOP, report Pingu |
+| 4 | Thread | Recorded as created by this thread | STOP, report Pingu |
+
+**Incident reference:** 281!466 accidentally closed during Round 4 (2026-12-11).
+
+---
+
 ## R1-R21: Review Policy (21 rules)
 
 **Catatan:** R1-R21 adalah severity guidance untuk AI reviewer, bukan rule code-level yang bisa di-enforce via pattern matching. Testing via MR test akan fokus pada rule code-level.
