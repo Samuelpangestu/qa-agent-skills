@@ -1,7 +1,7 @@
 ---
 name: test-plan-doc
 description: Generate test plan documents with predefined structure and templates.
-version: 1.1.0
+version: 1.2.0
 last_updated: 2026-12-12
 status: Not validated by Samuel
 priority: P1
@@ -270,6 +270,13 @@ Download and read the Test Plan template:
 
 **Important:** The 01_TEST_PLAN.md template is in Bahasa Indonesia (with English technical terms). This is intentional — the template follows the organization's standard. When filling the template, use Bahasa Indonesia for narrative sections and English for technical terms, PASS/FAIL, and GO/NO-GO decisions.
 
+**Language rules (aligned with Confluence QA SOP 1315209328):**
+- Narrative sections (Purpose, Scope Description, Business Value, Risk descriptions): **Bahasa Indonesia**
+- Technical terms (API, SLA, P95, RBAC, Critical/High/Medium/Low, PASS/FAIL, GO/NO-GO): **English**
+- Field names in tables: **English** (matching the Per-Field Details below)
+- Example values in Per-Field Details: **English** (for consistency with field names and technical terms)
+- Date format: **DD-MM-YYYY** (e.g., 12-12-2026) — consistent across all sections
+
 ### 3. Fill Template
 
 Fill each template section with real project data:
@@ -475,8 +482,8 @@ Below are details for each field/section in the 01_TEST_PLAN.md template — wha
 | Standards | Standards used | ISTQB, OWASP, WCAG + link |
 | Glossary | Term list | Term + definition |
 
-For filled Test Plan examples, see [`examples/test-plan-example.md`](../../examples/test-plan-example.md).
-> **Note:** `examples/test-plan-example.md` uses the old v1 template structure and has not been updated to v2.0. For correct structure, follow the `01_TEST_PLAN.md` template (v2.0) and Per-Field Details above.
+For filled Test Plan examples, see [`examples/test-plan-contoh.md`](../../examples/test-plan-contoh.md).
+> **Note:** `examples/test-plan-contoh.md` uses the old v1 template structure and has not been updated to v2.0. For correct structure, follow the `01_TEST_PLAN.md` template (v2.0) and Per-Field Details above.
 
 ## Verification Steps
 

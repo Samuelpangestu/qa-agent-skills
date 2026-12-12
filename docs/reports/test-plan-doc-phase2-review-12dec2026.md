@@ -140,3 +140,51 @@
 - Page 1315242094: added note "Phase 2 review done, awaiting Samuel validation"
 
 **Next:** Samuel validation decision on D5-D7 and overall PASS/PARTIAL status.
+
+---
+
+## D5-D7 Resolution Addendum (2026-12-13 00:10 WIB)
+
+**Context:** Pingu inbox 2257 (12 Des 22:57 WIB) — lanjutkan D5-D7, keputusan produk rutin tidak perlu konfirmasi Samuel.
+
+**D5 (Per-field examples language) — RESOLVED:**
+- Decision: Per-Field Details examples stay in **English** (consistent with field names and technical terms)
+- Added explicit language rules section aligned with Confluence QA SOP 1315209328:
+  - Narrative sections (Purpose, Scope Description, Business Value, Risk descriptions): **Bahasa Indonesia**
+  - Technical terms (API, SLA, P95, RBAC, Critical/High/Medium/Low, PASS/FAIL, GO/NO-GO): **English**
+  - Field names in tables: **English**
+  - Example values in Per-Field Details: **English**
+  - Date format: **DD-MM-YYYY**
+
+**D6 (Missing example file reference) — RESOLVED:**
+- `examples/test-plan-example.md` does NOT exist, but `examples/test-plan-contoh.md` DOES exist (161 lines, dummy data)
+- Fixed reference: `test-plan-example.md` → `test-plan-contoh.md`
+- No broken references remain
+
+**D7 (Date format locale ambiguity) — RESOLVED:**
+- Documented as **DD-MM-YYYY** standard in language rules section
+- Consistent with template 01_TEST_PLAN.md and all Per-Field Details
+- Example: 12-12-2026
+
+**Version bump:** 1.1.0 → 1.2.0
+
+**Retest results (D5-D7 specific):**
+
+| Test | Input | Expected | Result |
+|------|-------|----------|--------|
+| RT-1: Language rules present | Read SKILL.md lines 271-278 | Language rules section exists with 5 bullet points | PASS |
+| RT-2: Example file reference valid | Check examples/test-plan-contoh.md exists | File exists (161 lines) | PASS |
+| RT-3: No broken references | grep for test-plan-example.md | No matches | PASS |
+| RT-4: Date format documented | Check language rules section | DD-MM-YYYY explicitly stated | PASS |
+| RT-5: Confluence SOP alignment | Check language rules reference SOP | "aligned with Confluence QA SOP 1315209328" present | PASS |
+| RT-6: Frontmatter version | Check frontmatter | 1.2.0, last_updated 2026-12-12 | PASS |
+
+**Overall retest: 6/6 PASS**
+
+**Cumulative test results (Phase 2 complete):**
+- Positive: 6/6 PASS
+- Negative/Edge: 6/6 PASS (3 fixed in D1-D4, 3 fixed in D5-D7)
+- D5-D7 retest: 6/6 PASS
+- **Total: 18/18 PASS**
+
+**Status: READY for Samuel validation (no longer PARTIAL — all defects resolved)**
