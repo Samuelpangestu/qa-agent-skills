@@ -122,3 +122,21 @@
 2. **D6:** Missing examples/test-plan-example.md — create or remove reference?
 3. **Confluence page 1315569668:** Has wrong skill name (`qatm-scenario-generator` vs `qatm-content-generator`) — update?
 4. **Overall PASS/PARTIAL:** Samuel to confirm if fixes are sufficient for validation
+
+---
+
+## Post-Merge Addendum (2026-12-12 23:50 WIB)
+
+**PR #61 MERGED** 15:47:09Z (22:47:09 WIB), merge commit **6b2d2536c6bc42d630bdedd81fefe0bef811ccc8**
+
+**Status: PARTIAL (not PASS)**
+- 4 defects fixed (D1-D4): validated_by contradiction removed, future date corrected, Confluence SOP alignment added, language guidance added
+- 3 defects remain as backlog (D5-D7): language examples mismatch, missing example file reference, date format ambiguity
+- Skill status unchanged: "Not validated by Samuel"
+- Version: 1.1.0 (was 1.0.0)
+
+**Confluence Sync (post-merge):**
+- Page 1315569668: updated to v1.1.0, fixed skill name reference
+- Page 1315242094: added note "Phase 2 review done, awaiting Samuel validation"
+
+**Next:** Samuel validation decision on D5-D7 and overall PASS/PARTIAL status.
