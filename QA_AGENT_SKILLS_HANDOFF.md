@@ -231,8 +231,8 @@ Helper tool `confluence-read` is **read-only** — no write capability available
 
 **Problem:** Zero branch protection on `main` in both upstream and fork. Direct push to main bypasses PR review entirely.
 
-**Solution: PR#82** — `feat/main-guardrail-direct-commit`
-- Branch: `feat/main-guardrail-direct-commit` (d3214db)
+**Solution: PR#84** (merged via squash 410c690; PR#82 closed duplicate)
+- Branch: `feat/main-guardrail-direct-commit` (d3214db, squashed into main via PR#84)
 - **Layer 1 — CI Workflow** (`.github/workflows/main-guardrail.yml`):
   - Triggers on `push: branches: [main]`
   - Fails immediately with clear rejection message + remediation steps
@@ -249,7 +249,8 @@ Go to Settings → Branches → Add rule for `main`:
 - Require approvals (1 minimum)
 - Require status checks to pass
 
-**PR URL:** https://github.com/Samuelpangestu/qa-agent-skills/pull/82
+**Merge SHA:** 410c690a13d2c6512484b51c916ff15c37717cfb
+**PR URL:** https://github.com/Samuelpangestu/qa-agent-skills/pull/84
 
 ### What Was NOT Done
 - Did NOT delete fork branches manually (root cause must be fixed first)
@@ -262,3 +263,9 @@ Go to Settings → Branches → Add rule for `main`:
 - Branch protection: CI guardrail blocks push but is softer than GitHub branch protection; admin setting preferred
 - Fork prune: relies on sync workflow running successfully; PAT token must still be valid
 - Local hook: only applies when installed via `scripts/setup-hooks.sh`; not enforced for all contributors
+
+### Merge Record (2026-12-13 22:30 WIB)
+- **PR#83** — fix prune: merged SHA `(pending)`, checks: sync SUCCESS + no-internal-content SUCCESS
+- **PR#86** — outbox docs: merged SHA `(pending)`, checks: sync SUCCESS + no-internal-content SUCCESS
+- **PR#84** — guardrail (pre-existing): merged SHA 410c690, guardrail live on main
+- **PR#82** — CLOSED (duplicate of PR#84)
