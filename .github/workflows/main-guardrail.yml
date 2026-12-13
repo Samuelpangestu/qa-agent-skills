@@ -1,0 +1,27 @@
+name: Main Branch Guardrail
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  reject-direct-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reject direct push to main
+        run: |
+          echo "=== DIRECT PUSH TO MAIN DETECTED ==="
+          echo ""
+          echo "Commit pushed directly to main bypassing pull request review."
+          echo "This guardrail exists because branch protection is not configured"
+          echo "on this repository."
+          echo ""
+          echo "Required: all changes to main must go through a pull request."
+          echo ""
+          echo "To fix:"
+          echo "  1. Revert this commit on main"
+          echo "  2. Create a feature branch"
+          echo "  3. Open a pull request"
+          echo ""
+          echo "=== REJECTED ==="
+          exit 1
