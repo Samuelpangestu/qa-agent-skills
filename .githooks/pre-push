@@ -1,0 +1,28 @@
+#!/bin/bash
+# Pre-push guardrail: warn on direct push to main
+
+set -euo pipefail
+
+current_branch=$(git rev-parse --abbrev-ref HEAD)
+remote_name="${1:-origin}"
+
+if [ "$current_branch" = "main" ]; then
+  echo ""
+  echo "⚠️  WARNING: You are pushing directly to main."
+  echo ""
+  echo "All changes to main should go through a pull request."
+  echo "If you proceed, the CI guardrail will reject this push."
+  echo ""
+  read -r -p "Continue push to main? [y/N] " response
+  case "$response" in
+    [yY][eE][sS]|[yY])
+      echo "Proceeding with direct push to main..."
+      ;;
+    *)
+      echo "Push aborted. Please create a feature branch and open a PR."
+      exit 1
+      ;;
+  esac
+fi
+
+exit 0
