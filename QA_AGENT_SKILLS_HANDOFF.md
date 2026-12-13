@@ -202,3 +202,63 @@ Helper tool `confluence-read` is **read-only** — no write capability available
 3. Manual update by user with Confluence edit access
 
 **Status:** READ-BACK COMPLETE, WRITE BLOCKED — all 7 pages need update but no write tool available.
+
+---
+
+## T3 Code → Pingu (2026-12-13 22:20 WIB)
+
+### Task 4: FORK peruri-qa BRANCH PRUNE
+
+**Root Cause Found:** `git push fork --prune` without explicit refspec only prunes the current/default branch, not all branches. Fork accumulated 15 stale branches.
+
+**Evidence:**
+- Fork (peruri-qa): 77 branches via GitHub API
+- Upstream (Samuelpangestu): 62 branches via local `git branch -r origin/*`
+- 15 stale branches on fork that were deleted upstream but never pruned
+
+**Fix: PR#83** — `fix/sync-workflow-prune-stale-branches`
+- Branch: `fix/sync-workflow-prune-stale-branches` (93b1a0a)
+- Replaces `git push fork --prune` with explicit enumeration:
+  - Lists all fork branches via `git for-each-ref refs/remotes/fork`
+  - Checks each against origin branches
+  - Deletes any not found on origin with `git push fork --delete`
+- No manual branch deletion done — waiting for PR merge + sync workflow run
+- After merge, fork will auto-prune to 1:1 with upstream
+
+**PR URL:** https://github.com/Samuelpangestu/qa-agent-skills/pull/83
+
+### Task 5: GUARDRAIL DIRECT-TO-MAIN
+
+**Problem:** Zero branch protection on `main` in both upstream and fork. Direct push to main bypasses PR review entirely.
+
+**Solution: PR#82** — `feat/main-guardrail-direct-commit`
+- Branch: `feat/main-guardrail-direct-commit` (d3214db)
+- **Layer 1 — CI Workflow** (`.github/workflows/main-guardrail.yml`):
+  - Triggers on `push: branches: [main]`
+  - Fails immediately with clear rejection message + remediation steps
+- **Layer 2 — Local Pre-Push Hook** (`.githooks/pre-push`):
+  - Warns when pushing to main
+  - Requires explicit `y/N` confirmation
+  - `scripts/setup-hooks.sh` installs all hooks
+- No existing flows/standards changed
+- No GitHub settings changed (requires admin)
+
+**Proposal for Samuel (admin action):**
+Go to Settings → Branches → Add rule for `main`:
+- Require pull request before merging
+- Require approvals (1 minimum)
+- Require status checks to pass
+
+**PR URL:** https://github.com/Samuelpangestu/qa-agent-skills/pull/82
+
+### What Was NOT Done
+- Did NOT delete fork branches manually (root cause must be fixed first)
+- Did NOT change flow/standard (Samuel decision needed)
+- Did NOT touch 281!466
+- Did NOT do v1.4.4/severity changes
+- Did NOT modify PR#16/R17-R24
+
+### Batas / Limits
+- Branch protection: CI guardrail blocks push but is softer than GitHub branch protection; admin setting preferred
+- Fork prune: relies on sync workflow running successfully; PAT token must still be valid
+- Local hook: only applies when installed via `scripts/setup-hooks.sh`; not enforced for all contributors
