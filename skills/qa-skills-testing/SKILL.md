@@ -2,7 +2,7 @@
 name: qa-skills-testing
 description: Testing framework and procedures for all skills in qa-agent-skills, including loop testing per rule with test MR in consumer
 category: testing
-version: 1.2.0
+version: 1.2.1
 author: Samuel Pangestu
 license: MIT
 status: Partial — awaiting Samuel validation
@@ -357,11 +357,14 @@ Action: Close MR unmerged
 
 ## Changelog
 
+- **v1.2.1** (2026-12-13) - Create missing test/TEST-RESULTS.md
+  - test/TEST-RESULTS.md was referenced in v1.2.0 changelog as existing but file was missing
+  - Created test/TEST-RESULTS.md with current status summary (13 skills, 47 rules, PARTIAL)
 - **v1.2.0** (2026-12-13) - Phase 2 review fixes
   - Remove contradictory validated_by from frontmatter (status: Partial, awaiting Samuel validation)
   - Update skill count: 11 → 13 (added document-classifier, product-knowledge)
   - Update rule count: 25 → 47 (per RULE-TEST-CHECKLIST.md summary)
-  - Remove "(to be created)" from test/TEST-RESULTS.md references (file exists)
+  - Remove "(to be created)" from test/TEST-RESULTS.md references
   - Update status: "Not validated by Samuel" → "Partial — awaiting Samuel validation"
 - **v1.1.0** (2026-12-08) - Added workaround methodology for application-level rules
   - Documented workaround for QA-PRD-002, QA-PRD-004, QA-SEC-001..005
