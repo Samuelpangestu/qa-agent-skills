@@ -1218,6 +1218,109 @@ def check_sql_injection(content: str, filepath: str) -> List[Finding]:
     return findings
 
 
+def check_non_descriptive_test_name(content: str, filepath: str) -> List[Finding]:
+    """R27: Check for non-descriptive test names (e.g. 'test1', 'should work')"""
+    findings = []
+
+    non_descriptive_patterns = [
+        r'test\d+',
+        r'should work\b',
+        r'should pass\b',
+        r'test\b',
+        r'foo\b',
+        r'bar\b',
+        r'untitled',
+        r'new test',
+        r'my test',
+        r'test case',
+        r'scenario \d+',
+        r'todo',
+        r'wip',
+    ]
+
+    test_pattern = re.compile(r"(test|it)\s*\(\s*['\"]([^'\"]+)['\"]", re.IGNORECASE)
+
+    for match in test_pattern.finditer(content):
+        test_name = match.group(2).strip().lower()
+
+        for pattern in non_descriptive_patterns:
+            if re.fullmatch(pattern, test_name, re.IGNORECASE):
+                line_num = content[:match.start()].count('\n') + 1
+                findings.append(Finding(
+                    rule_id="R27",
+                    severity=WARNING,
+                    title=f"Non-descriptive test name: '{match.group(2)}'",
+                    location=f"{filepath}:{line_num}",
+                    evidence=f"test('{match.group(2)}', ...)",
+                    impact="Non-descriptive test names make debugging and test reports harder to understand",
+                    suggestion="Use descriptive name: test('@e2e should show error message for invalid email', ...)"
+                ))
+                break
+
+    return findings
+
+
+def check_assertion_without_message(content: str, filepath: str) -> List[Finding]:
+    """R28: Check for expect() assertions without custom failure message (second argument)"""
+    findings = []
+
+    if not (filepath.endswith('.ts') or filepath.endswith('.tsx') or filepath.endswith('.js')):
+        return findings
+
+    assertion_pattern = re.compile(
+        r'(?:await\s+)?expect\s*\([^)]+\)\s*\.\s*(to[a-zA-Z]+|not\.to[a-zA-Z]+)\s*\([^)]*\)\s*(?:;|(?=\s*(?:$|\n|//)))',
+        re.MULTILINE
+    )
+
+    for match in assertion_pattern.finditer(content):
+        full_match = match.group(0)
+        if full_match.count(',') < 2:
+            line_num = content[:match.start()].count('\n') + 1
+            findings.append(Finding(
+                rule_id="R28",
+                severity=SUGGESTION,
+                title="Assertion missing custom failure message",
+                location=f"{filepath}:{line_num}",
+                evidence=full_match.strip()[:80],
+                impact="Assertions without custom messages make test failures harder to diagnose",
+                suggestion="Add failure message: expect(value).toBe(expected, 'Should match expected value')"
+            ))
+
+    return findings
+
+
+def check_duplicate_test_steps(content: str, filepath: str) -> List[Finding]:
+    """R29: Check for duplicate test steps within the same file"""
+    findings = []
+
+    lines = content.split('\n')
+    action_lines = []
+
+    for i, line in enumerate(lines, 1):
+        stripped = line.strip()
+        if any(stripped.startswith(prefix) for prefix in ['await page.', 'await expect(', 'await ']):
+            action_lines.append((i, stripped))
+
+    seen = {}
+    for line_num, action in action_lines:
+        normalized = re.sub(r'\s+', ' ', action).strip()
+        if normalized in seen:
+            prev_line = seen[normalized]
+            findings.append(Finding(
+                rule_id="R29",
+                severity=SUGGESTION,
+                title=f"Duplicate test step (also at line {prev_line})",
+                location=f"{filepath}:{line_num}",
+                evidence=action[:80],
+                impact="Duplicate steps suggest missed refactoring opportunity",
+                suggestion="Extract to helper function or use test.step() to avoid duplication"
+            ))
+        else:
+            seen[normalized] = line_num
+
+    return findings
+
+
 def review_file(filepath: str) -> List[Finding]:
     """Run all checks on a single file"""
     try:
@@ -1255,6 +1358,11 @@ def review_file(filepath: str) -> List[Finding]:
     findings.extend(check_schema_validation(content, filepath))
     findings.extend(check_test_data_management(content, filepath))
     findings.extend(check_sql_injection(content, filepath))
+
+    # R27-R29 semantic detectors
+    findings.extend(check_non_descriptive_test_name(content, filepath))
+    findings.extend(check_assertion_without_message(content, filepath))
+    findings.extend(check_duplicate_test_steps(content, filepath))
     
     # Speed lane specific checks
     if 'qa-web-automation-peruri' in filepath or '/speed/' in filepath:

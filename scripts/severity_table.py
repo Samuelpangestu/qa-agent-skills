@@ -52,6 +52,9 @@ SEVERITY_TABLE: Dict[str, str] = {
     "SPEED-PATH": WARNING,
     "R10-URL": WARNING,
     "R11-EMPTY-CATCH": WARNING,
+    "R27": WARNING,
+    "R28": SUGGESTION,
+    "R29": SUGGESTION,
 
     # === SUGGESTION ===
     "R1": SUGGESTION,
