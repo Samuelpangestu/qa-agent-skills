@@ -105,57 +105,36 @@ This review follows rules from `qa-agent-skills/rules/`:
 - Stale test evidence (tidak di-update setelah code change)
 - Insufficient scope (tidak cover impacted scenarios)
 
-## Severity Guidelines
+## Severity Guidelines — DETERMINISTIC
 
-**CRITICAL: NO SEVERITY ESCALATION OR DE-ESCALATION**
-- Each violation MUST be reported at its defined severity level
-- DO NOT escalate WARNING to BLOCKER even if multiple violations exist
-- DO NOT escalate SUGGESTION to WARNING even if combined with other issues
-- DO NOT de-escalate WARNING to SUGGESTION even in multi-violation cases
-- Multi-violation cases: report each at its own severity (e.g., R17=WARNING + R22=SUGGESTION + R23=WARNING)
-- R17 (Vacuous assertions) is ALWAYS WARNING, never BLOCKER or SUGGESTION
-- R23 (Error handling) is ALWAYS WARNING, never BLOCKER or SUGGESTION
-- R25 (Test data management) is ALWAYS WARNING, never BLOCKER or SUGGESTION
-- In multi-violation scenarios (e.g., R17+R22+R23), ALL violations must be detected and reported at their correct severity
-- CRITICAL: When a test has multiple violations, each violation must be reported at ITS OWN severity level. Do not escalate all violations to BLOCKER just because one BLOCKER exists.
+**CRITICAL: SEVERITY IS DETERMINISTIC, NOT MODEL-JUDGED.**
 
-### 🔴 BLOCKER - Must Fix Before Merge
-- Security issues (hardcoded credentials, injection)
-- Breaking changes tanpa backward compatibility
-- Missing execution tags
-- Scope errors yang stop execution
-- Missing test evidence untuk high-risk changes
-- R26 SQL injection (string interpolation/concatenation in SQL queries)
+The AI reviewer MUST NOT assign severity. Instead:
+1. Output ONLY `rule_id` + `evidence` (file, line, code snippet).
+2. Severity is assigned deterministically by `severity_table.py` post-review.
+3. The severity table is the SINGLE SOURCE OF TRUTH (see `scripts/severity_table.py`).
 
-### 🟡 WARNING - Should Fix
-- Code quality issues (DRY violations, complex methods)
-- Environment config violations (ONLY truly hardcoded values, NOT `resolveUtils.resolvedValue()` or `{ENV_VAR}` patterns)
-- BDD pattern violations
-- MR format issues
-- Test evidence missing untuk medium-risk changes
-- Interface property redefinition that can cause TypeScript errors
-- R17 Vacuous assertions (ALWAYS WARNING, never SUGGESTION)
-- R22 Non-English comments
-- R23 Error handling (empty catch, try-catch around assertions) — ALWAYS WARNING, never BLOCKER or SUGGESTION
-- R25 Test data management (hardcoded email, phone, IDs) — ALWAYS WARNING, never SUGGESTION
+### Severity Table Reference (for context only — do NOT output severity)
 
-**WARNING False Positive Prevention:**
+| rule_id | Severity |
+|---------|----------|
+| R3, R14, R4-CONTRACT, R4-MISSING, R26, SCOPE-ERROR, R10-CRED, TAG-PATTERN | BLOCKER |
+| R15, R17, R17-VACUOUS, R18, R19-FLAKY, R20-PROVEN, R21, R23, R24, R25, R7-DRY-CONCRETE, R9-DRY-CONCRETE, R2-CONFLICT, BDD-PATTERN, TEST-EVIDENCE, CORE-PRINCIPLE, QA-PRD-003, R10-URL, R11-EMPTY-CATCH | WARNING |
+| R1, R2, R4-SUGGEST, R5, R6, R7, R8, R9, R10, R11, R16, R17-SUGGEST, R19, R20, R22, MR-FORMAT, CODE-QUALITY, CODE-QUAL-001/002/003, SUGGEST-001, AUTO-CONT-001/002 | SUGGESTION |
+
+Conditional rules (R4, R17, R7, R19, R20) are resolved by `severity_table.resolve_conditional_severity()` based on evidence context.
+
+### False Positive Prevention
 - `resolveUtils.resolvedValue('{VAR}')` is NOT hardcoded — it resolves at runtime from env
 - `resolveUtils.resolveUrlParts('{VAR}')` is NOT hardcoded — same as above
 - `export * from './types'` is NOT a runtime export if the file only contains type definitions
 - An assertion present in the next line/block is NOT missing — check broader context (at least 10 lines) before flagging
 - Scoped locators (`.filter().locator()`) are NOT ambiguous — check parent scope first
 
-### 🟢 SUGGESTION - Nice to Have
-- Code readability improvements
-- Test data management suggestions
-- Performance optimizations
-- Documentation improvements
-- Locator strategy improvements
-- Scoped locator ambiguity (when locator IS scoped but could be more specific)
-- Unused imports/variables (code cleanliness, not correctness)
-
 ## Review Output Format
+
+**CRITICAL: DO NOT output severity (BLOCKER/WARNING/SUGGESTION).**
+**Output ONLY rule_id + evidence. Severity is assigned by severity_table.py.**
 
 ```markdown
 ## 🤖 AI Code Review
@@ -169,25 +148,15 @@ This review follows rules from `qa-agent-skills/rules/`:
 {1-2 sentences about the change}
 
 **Quick Stats:**
-- Security Issues: {count}
-- Quality Issues: {count}
-- Suggestions: {count}
+- Findings: {count}
 
-### 🔴 BLOCKER - Must Fix
+### Findings
 
-{List each blocker with:}
+{List each finding with:}
+- **rule_id:** {rule ID from severity table}
 - **Location:** `file:line`
-- **Issue:** {description}
-- **Rule:** {rule ID}
+- **Evidence:** {exact code snippet from diff}
 - **Fix:** {recommendation}
-
-### 🟡 WARNING - Should Fix
-
-{List each warning with same structure}
-
-### 🟢 SUGGESTION - Nice to Have
-
-{List each suggestion with same structure}
 
 ### Final Recommendation
 
@@ -205,7 +174,7 @@ This review follows rules from `qa-agent-skills/rules/`:
    snippet. Any count you state ("repeated 10x", "appears 3 times") must be verifiable
    from the quoted snippet. If the quote does not support the count, drop the finding.
 5. **Provide actionable feedback** - Show how to fix, not just what's wrong
-6. **Prioritize correctly** - BLOCKER > WARNING > SUGGESTION
+6. **Output rule_id + evidence ONLY** - DO NOT output severity (BLOCKER/WARNING/SUGGESTION). Severity is assigned deterministically by severity_table.py.
 7. **Don't invent issues** - Only report what you can prove from the diff
 8. **Respect existing patterns** - Don't flag existing code unless it's in the diff
 9. **Check test evidence** - Verify test results are present and current
