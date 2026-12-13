@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-13
+
+### Added
+- **Severity deterministik** — `scripts/severity_table.py`: single source of truth for rule_id → severity mapping. AI reviewer outputs rule_id + evidence only; severity is assigned deterministically post-review, eliminating model hallucination on severity levels.
+- Severity table covers all rules R1-R26 plus CODE-QUAL, AUTO-CONT, TM, SPEED-PATH, BDD-PATTERN, TEST-EVIDENCE, CORE-PRINCIPLE, MR-FORMAT, QA-PRD-003, SUGGEST-001.
+
+### Changed
+- **prompts/mr-review/api-review-prompt.md**: Removed severity assignment from AI reviewer. Reviewer now outputs rule_id + evidence only. Severity section replaced with deterministic table reference.
+- **prompts/mr-review/web-review-prompt.md**: Same deterministic architecture applied. Output format changed from BLOCKER/WARNING/SUGGESTION sections to flat Findings section with rule_id only.
+- **review.py**: Severity constants unchanged (already correct). Severity table consumed as import.
+
+### Fixed
+- **R17 severity** — Now WARNING in severity_table.py (was at risk of model de-escalation to SUGGESTION in old prompts). Target: R17/R24/R10 no longer downgraded.
+- **R24 severity** — Now WARNING in severity_table.py (was at risk of model de-escalation).
+- **R10 severity** — split into R10-URL (WARNING) and R10-CRED (BLOCKER) for precision.
+
+### Validated
+- ai-review-compliance skill: PASS Samuel (2026-12-13, catatan R17) — not revoked; this is improvement on top.
+
 ## [1.4.3] - 2026-12-11
 
 ### Fixed
