@@ -49,9 +49,19 @@ jobs:
         run: |
           git push fork --tags --force
 
-      - name: Prune deleted refs
+      - name: Prune stale fork branches
         run: |
-          git push fork --prune
+          set -euo pipefail
+          while IFS= read -r ref; do
+            branch="${ref#fork/}"
+            if [ "$branch" = "HEAD" ]; then continue; fi
+            if git for-each-ref "refs/remotes/origin/$branch" --format='%(refname)' | grep -q .; then
+              : # branch still exists on origin
+            else
+              echo "Deleting stale fork branch: $branch"
+              git push fork --delete "$branch" || true
+            fi
+          done < <(git for-each-ref refs/remotes/fork --format='%(refname:short)')
 
       - name: Verify sync
         run: |
