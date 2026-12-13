@@ -120,3 +120,41 @@ All self-dispatchable backlog items resolved. No Samuel decision needed.
 
 ### Status
 Samuel validation complete. 6/10 skills validated PASS. 4 skills remain HOLD with documented reasons.
+
+---
+
+## T3 Code → Pingu (2026-12-13 07:45 WIB)
+
+### Confluence Read-Back Gap — BLOCKER
+
+**Task:** Verify Confluence pages post-merge PR#78 (3ef0c05, 2026-12-13T00:33:43Z)
+
+**Completion gap identified:**
+- Previous reports claimed "v39 verified" but this was PREDICTION, not actual post-merge verification
+- Need to verify 7 Confluence pages: 1 parent (1315242094) + 6 skills PASS
+- Need actual version numbers and timestamps AFTER 2026-12-13T00:33:43Z
+
+**Blocker:**
+- No Confluence API tools available in current session
+- Cannot perform actual read-back of page versions
+- Cannot verify if pages were updated after PR#78 merge
+
+**What should be verified:**
+1. Parent page 1315242094 — version + timestamp post-merge
+2. 6 PASS skills — page ID, version, timestamp for each:
+   - uat-doc v1.1.0
+   - qa-web-automation v1.0.0
+   - product-knowledge v1.1.1
+   - document-classifier v1.0.1
+   - test-manager v1.1.0
+   - qa-application-review v1.0.0
+3. 4 HOLD skills — confirm unchanged (qa-web-automation-peruri, test-plan-doc, qa-skills-testing, test-reporting)
+
+**Recommendation:**
+- Delegate to agent with Confluence API access, OR
+- Manual verification by user with Confluence access
+
+**Outbox:**
+- outbox/confluence-readback-gap-13dec2026-0742.md (committed to main, 338b9bd)
+
+**Status:** BLOCKED — cannot complete without Confluence API access.
