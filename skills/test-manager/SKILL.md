@@ -3,7 +3,9 @@ name: test-manager
 description: Plan, monitor, and control testing (scope, schedule, risks, defects, GO/NO-GO) according to ISTQB CTAL-TM, with evidence-based trustworthy decisions.
 version: 1.1.0
 last_updated: 2026-12-13
-status: Not validated by Samuel
+status: PASS
+validated_by: Samuel
+validated_date: 2026-12-13
 ---
 
 # Test Manager
