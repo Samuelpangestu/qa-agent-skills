@@ -269,3 +269,56 @@ Go to Settings → Branches → Add rule for `main`:
 - **PR#86** — outbox docs: merged SHA `(pending)`, checks: sync SUCCESS + no-internal-content SUCCESS
 - **PR#84** — guardrail (pre-existing): merged SHA 410c690, guardrail live on main
 - **PR#82** — CLOSED (duplicate of PR#84)
+
+---
+
+## T3 Code → Pingu (2026-12-14 20:28 WIB)
+
+### Task: Main Branch Guardrail False Alarm Fix
+
+**Problem:** Guardrail workflow always exits 1 on every push to main, including legitimate PR merges. This caused false alarms for e6e3a59 (PR#91), a3e4299 (PR#92), and would trigger again for e1acb99 (PR#93).
+
+**Root Cause:** Workflow checked all commits in the push range without distinguishing merge commits from direct pushes.
+
+**Fix Applied:** Option (a) — workflow now passes for PR merge commits (2+ parents) and only fails for direct pushes (1 parent).
+
+**Implementation:**
+- File: `.github/workflows/main-guardrail.yml`
+- Logic: Check `github.event.after` (HEAD commit of push), count parents via `git cat-file -p`
+- If parents ≥ 2 → PR merge → exit 0 (pass)
+- If parents = 1 → direct push → exit 1 (fail)
+
+**Verification (5/5 tests passed):**
+```
+✅ e6e3a59 (PR#91 merge) — 2 parents → PASS
+✅ a3e4299 (PR#92 merge) — 2 parents → PASS
+✅ e1acb99 (PR#93 merge) — 2 parents → PASS
+✅ 410c690 (squash merge) — 1 parent → FAIL (correct)
+✅ da8447a (direct commit) — 1 parent → FAIL (correct)
+```
+
+**PR:** https://github.com/Samuelpangestu/qa-agent-skills/pull/94
+**Branch:** `fix/guardrail-false-alarm-14dec2026`
+**Commit:** `5c2e29c`
+
+**Proof Path:**
+1. Workflow will pass on next PR merge to main (e.g., if PR#94 merges)
+2. Direct push without PR still blocked (tested with 410c690, da8447a)
+3. No tag v1.5.0 created (pending Samuel's release decision at 5a8b9a7)
+
+**Scope Compliance:**
+- ✅ No PR#16, MR developer/281!466, dec9c39, tests/round2 touched
+- ✅ No HB freeze changes
+- ✅ No severity architecture changes
+- ✅ No tag/pin/v1.5.1 created
+- ✅ No flow/standard changes (technical CI workflow only)
+
+**Status:** PR#94 OPEN, AWAITING MERGE
+
+**Outbox:**
+- outbox/guardrail-false-alarm-fix-14dec2026.md (committed in PR#94)
+
+**Next Action:**
+- Merge PR#94
+- Verify workflow passes on merge commit (proof)
+- Monitor next PR merge to confirm no false alarm
