@@ -509,46 +509,64 @@ def check_empty_catch_typescript(content: str, filepath: str) -> List[Finding]:
 
 
 def check_first_action_locator(content: str, filepath: str) -> List[Finding]:
-    """R15: Check for .first() on action locators (click, fill, check)"""
+    """R15: Check for .first() on action locators (click, fill, check) — single-line + multi-line variable pattern"""
     findings = []
     
     if not (filepath.endswith('.ts') or filepath.endswith('.tsx')):
         return findings
     
     lines = content.split('\n')
+    action_methods = ['click', 'fill', 'check', 'uncheck', 'selectOption', 'press', 'type', 'hover', 'focus', 'dblclick', 'tap', 'dragTo']
     
     for i, line in enumerate(lines, 1):
-        # Check for .first() followed by action methods
-        if '.first()' in line:
-            # Action methods that should have unique locators
-            action_patterns = [
-                r'\.first\(\)\s*\.click\s*\(',
-                r'\.first\(\)\s*\.fill\s*\(',
-                r'\.first\(\)\s*\.check\s*\(',
-                r'\.first\(\)\s*\.uncheck\s*\(',
-                r'\.first\(\)\s*\.selectOption\s*\(',
-                r'\.first\(\)\s*\.press\s*\(',
-                r'\.first\(\)\s*\.type\s*\(',
-                r'\.first\(\)\s*\.hover\s*\(',
-                r'\.first\(\)\s*\.focus\s*\(',
-            ]
-            
-            for pattern in action_patterns:
-                if re.search(pattern, line):
-                    # Check for exception marker
-                    if i > 0 and ('// first-row-allow' in lines[i-1] or '// first-row-allow' in line):
-                        continue
-                    
-                    findings.append(Finding(
-                        rule_id="R15",
-                        severity=WARNING,
-                        title="Action locator uses .first() - may not be unique",
-                        location=f"{filepath}:{i}",
-                        evidence=line.strip(),
-                        impact="Using .first() on action locators (click, fill, etc.) may interact with wrong element if multiple match. Locator should be unique or scoped.",
-                        suggestion="Use more specific selector or scope to container: page.locator('form#login .submit-button').click() or getByRole('button', { name: 'Submit' }).click()"
-                    ))
-                    break
+        if '.first()' not in line:
+            continue
+        
+        stripped = line.strip()
+        if stripped.startswith('//') or stripped.startswith('/*') or stripped.startswith('*'):
+            continue
+        
+        # Single-line pattern: .first().action()
+        for method in action_methods:
+            if re.search(rf'\.first\(\)\s*\.{re.escape(method)}\s*\(', line):
+                if i > 0 and ('// first-row-allow' in lines[i-1] or '// first-row-allow' in line):
+                    continue
+                findings.append(Finding(
+                    rule_id="R15",
+                    severity=WARNING,
+                    title=f"Action locator uses .first().{method}() - may not be unique",
+                    location=f"{filepath}:{i}",
+                    evidence=stripped,
+                    impact="Using .first() on action locators may interact with wrong element if multiple match. Locator should be unique or scoped.",
+                    suggestion="Use more specific selector or scope to container: page.locator('form#login .submit-button').click() or getByRole('button', { name: 'Submit' }).click()"
+                ))
+                break
+        
+        # Multi-line pattern: variable = page.locator(...).first(); await variable.action()
+        var_match = re.search(r'(?:const|let|var)\s+(\w+)\s*=\s*.+\.first\(\)', line)
+        if var_match:
+            var_name = var_match.group(1)
+            if ('// first-row-allow' in line or
+                (i >= 2 and '// first-row-allow' in lines[i-2]) or
+                (i >= 1 and '// first-row-allow' in lines[i-1])):
+                continue
+            context_end = min(len(lines), i + 15)
+            for j in range(i, context_end):
+                ctx_line = lines[j].strip()
+                if ctx_line.startswith('//'):
+                    continue
+                for method in action_methods:
+                    if re.search(rf'{re.escape(var_name)}\s*\.{re.escape(method)}\s*\(', ctx_line):
+                        findings.append(Finding(
+                            rule_id="R15",
+                            severity=WARNING,
+                            title=f"Action locator '{var_name}' uses .first() then .{method}() on line {j+1} - may not be unique",
+                            location=f"{filepath}:{i}",
+                            evidence=f"line {i}: {stripped}\nline {j+1}: {ctx_line}",
+                            impact="Using .first() on action locators may interact with wrong element if multiple match. Locator should be unique or scoped.",
+                            suggestion="Use more specific selector or scope to container"
+                        ))
+                        break
     
     return findings
 
@@ -1047,15 +1065,41 @@ def check_error_handling(content: str, filepath: str) -> List[Finding]:
             ))
         
         # Pattern 3: Try-catch around assertions (hides test failures)
-        if 'try' in line and i < len(lines):
-            # Look ahead for expect() in try block
-            try_block = '\n'.join(lines[i:min(i+10, len(lines))])
-            if 'expect(' in try_block and 'catch' in try_block:
-                # Check if catch block has re-throw (valid error handling)
-                catch_block = '\n'.join(lines[i:min(i+15, len(lines))])
-                has_rethrow = 'throw' in catch_block and ('throw error' in catch_block or 'throw e' in catch_block or 'throw ex' in catch_block)
+        # Only flag if: try block contains expect() AND catch block does NOT re-throw AND catch block is not empty (empty = Pattern 1)
+        if 'try' in line and '{' in line and i < len(lines):
+            try_start = i - 1
+            brace_depth = 0
+            try_block_end = -1
+            catch_start = -1
+            catch_block_end = -1
+            
+            # Find try block end and catch start
+            for j in range(try_start, min(len(lines), try_start + 30)):
+                for ch in lines[j]:
+                    if ch == '{':
+                        brace_depth += 1
+                    elif ch == '}':
+                        brace_depth -= 1
+                        if brace_depth == 0 and j > try_start:
+                            if try_block_end == -1:
+                                try_block_end = j
+                            elif catch_start != -1:
+                                catch_block_end = j
+                                break
+                if 'catch' in lines[j] and try_block_end != -1 and catch_start == -1:
+                    catch_start = j
+                if catch_block_end != -1:
+                    break
+            
+            if try_block_end != -1 and catch_start != -1:
+                try_content = '\n'.join(lines[try_start:try_block_end + 1])
+                catch_content = '\n'.join(lines[catch_start:catch_block_end + 1]) if catch_block_end != -1 else '\n'.join(lines[catch_start:catch_start + 10])
                 
-                if not has_rethrow:
+                has_expect_in_try = 'expect(' in try_content
+                has_rethrow_in_catch = bool(re.search(r'throw\s+(error|e|ex|err)', catch_content))
+                catch_is_empty = bool(re.search(r'catch\s*\([^)]*\)\s*\{\s*\}', catch_content))
+                
+                if has_expect_in_try and not has_rethrow_in_catch and not catch_is_empty:
                     findings.append(Finding(
                         rule_id="R23",
                         severity=WARNING,
