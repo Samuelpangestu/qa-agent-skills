@@ -30,7 +30,7 @@ Setiap kali AI reviewer melakukan review MR di repo QA (api-test-automation, web
 
 ### R2: Data Variant & TC ID
 - **Severity:** WARNING (hanya untuk konflik mapping yang terbukti)
-- **Aturan:** Data variant dari satu business TC boleh share TC ID dengan judul berbeda. Business TC berbeda mengikuti QATM IDs.
+- **Aturan:** Data variant dari satu business TC boleh share TC ID dengan judul berbeda. Business TC berbeda mengikuti test case registry IDs.
 - **Cara patuh:** WARNING hanya bila ada konflik mapping yang terbukti, bukan asumsi.
 
 ### R3/R14: Bukti Eksekusi
@@ -210,10 +210,10 @@ Tidak ada 10 baris literal yang dikutip, dan angka itu berasal dari pemakaian va
 - **Severity:** SUGGESTION
 - **Rule:** Repository content (README, SKILL.md, docs/, comments) should be in English when possible to improve accessibility and maintainability.
 - **Exceptions (Bahasa Indonesia allowed):**
-  - Domain-specific terms (QATM, Peruri, INADigital product names)
+  - Domain-specific terms (test management terms and product names)
   - User quotes and examples from actual conversations
   - Templates that must remain in Bahasa Indonesia (e.g., specific Peruri document formats)
-  - Column names in QATM tables (TC_Master, API_Master, etc.)
+  - Column names in test management tables (TC_Master, API_Master, etc.)
   - Code comments explaining Bahasa Indonesia-specific business logic
 - **Compliance:** SUGGESTION to translate non-English content to English, but do not block MR for this. Prioritize clarity and accuracy over language.
 - **Rationale:** English-first policy improves international collaboration while preserving domain-specific terminology.
