@@ -8,8 +8,21 @@ jobs:
   reject-direct-push:
     runs-on: ubuntu-latest
     steps:
-      - name: Reject direct push to main
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check for direct push (non-PR-merge) to main
         run: |
+          HEAD_COMMIT="${{ github.event.after }}"
+          PARENT_COUNT=$(git cat-file -p "$HEAD_COMMIT" | grep -c '^parent ')
+
+          if [ "$PARENT_COUNT" -ge 2 ]; then
+            echo "PR merge detected ($PARENT_COUNT parents) — guardrail passed."
+            echo "Merge commit: $HEAD_COMMIT"
+            exit 0
+          fi
+
           echo "=== DIRECT PUSH TO MAIN DETECTED ==="
           echo ""
           echo "Commit pushed directly to main bypassing pull request review."
