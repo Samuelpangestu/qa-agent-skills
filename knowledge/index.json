@@ -28,6 +28,15 @@
       "version": "v2.1",
       "url": "https://github.com/Samuelpangestu/qa-document-templates",
       "summary": "Kumpulan template dokumen QA (test plan, SIT/UAT report, performance, security, regression, execution summary). Daftar lengkap per template ada di docs/LINKS.md."
+    },
+    {
+      "id": "PLAYWRIGHT-1.60",
+      "title": "Playwright 1.60 API Reference",
+      "kind": "reference",
+      "scope": ["web"],
+      "version": "1.60.0",
+      "url": "https://playwright.dev/docs/api/class-page",
+      "summary": "Playwright 1.60 API: page.addInitScript() returns Promise<Disposable> (not Promise<void>). Disposable has dispose(): Promise<void> method. page.locator(), page.getByRole(), page.getByText() return Locator. page.waitForTimeout() accepts ms. First-party API: no need to destructure or await .dispose() for script registration."
     }
   ]
 }
