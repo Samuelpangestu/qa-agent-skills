@@ -10,7 +10,7 @@ Core identity: 281 uses peruri-qa/api-test-core@main review scripts (Maven com.i
 
 Skills CI initially hit pre-existing QATM wording in the edited policy; three public-term replacements fix the local guard without changing it. Details and run/job links: docs/reports/r10-credential-scorecard-supplement-dec2026.md; sanitized pipeline evidence: docs/reports/r10-core-pipeline-evidence-dec2026.json.
 
-Release/audit owner remains scorecard mcp:4cc3d936-4cdc-437f-84c1-ce3994d11b05. Required next dependency: green merges, coordinated v1.5.1 tag+fork sync+consumer pin MRs, then actual-version targeted retest and overall audit. No tag/pin or duplicate release executed here. No dummy created; 281!466 and developer MRs untouched; HB frozen; skill 8/12 PASS unchanged.
+Release/audit owner remains scorecard mcp:4cc3d936-4cdc-437f-84c1-ce3994d11b05. Required next dependency: green merges, coordinated v1.5.1 tag+fork sync+consumer pin MRs, then actual-version targeted retest and overall audit. No tag/pin or duplicate release executed here. No dummy created; 281!466 and developer MRs untouched; HB frozen; skill 10/12 PASS / 2 HOLD (corrected from stale 8/12/4).
 
 ## Merged checkpoint — 14 December 2026, 22:33 WIB
 

@@ -61,7 +61,7 @@ Sanitized pipeline job identities/statuses are in `r10-core-pipeline-evidence-de
 
 The scorecard thread owns the overall release/audit. Once all routine patches merge with green CI, it must cut v1.5.1 from skills main, resolve the tag, verify peruri-qa fork synchronization, merge proper consumer pin MRs with green CI, verify both consumer mains use v1.5.1, then run the positive/negative R10 dummies on that actual version and check ten available cards, knowledge index and zero UNAVAILABLE. Do not retag v1.5.0 or start v1.5.2 without a measured gap. Organic audit belongs to that owner after availability verification.
 
-This task created no dummy MRs, so it has no dummy cleanup to perform at this checkpoint. Existing 281!499–503 were already closed by their owner. Any subsequent dummy must be recorded and checked for the test author, TEST/DO NOT MERGE title and dummy/* source before closing and deleting its branch; verify closed and deleted, never merge it. 281!466 and developer MRs were not modified. HB freeze and skill 8/12 PASS remain unchanged.
+This task created no dummy MRs, so it has no dummy cleanup to perform at this checkpoint. Existing 281!499–503 were already closed by their owner. Any subsequent dummy must be recorded and checked for the test author, TEST/DO NOT MERGE title and dummy/* source before closing and deleting its branch; verify closed and deleted, never merge it. 281!466 and developer MRs were not modified. HB freeze and skill 10/12 PASS / 2 HOLD (corrected from stale 8/12/4) remain unchanged.
 
 ## Merged checkpoint — 14 December 2026, 22:33 WIB
 
