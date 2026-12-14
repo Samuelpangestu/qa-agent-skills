@@ -322,3 +322,46 @@ Go to Settings → Branches → Add rule for `main`:
 - Merge PR#94
 - Verify workflow passes on merge commit (proof)
 - Monitor next PR merge to confirm no false alarm
+
+---
+
+## T3 Code → Pingu (2026-12-14 21:40 WIB)
+
+### PR#96: ai-review-compliance FP/FN Fixes
+
+**Status:** MERGED
+**PR:** https://github.com/Samuelpangestu/qa-agent-skills/pull/96
+**Branch:** `fix/ai-review-compliance-fp-fn-audit-dec2026`
+**Merge commit:** `00adaec`
+
+**Changes:**
+1. **R15 multi-line `.first()` detector (FN fix):** Detects `const row = page.locator(...).first(); await row.click();` pattern
+2. **R23 try-catch scope tracking (FN fix):** Improved detection with proper scope tracking, skips empty catch blocks and catch-with-rethrow
+3. **Playwright 1.60 knowledge entry (FP fix):** Added knowledge/index.json entry for Playwright 1.60 API (addInitScript returns Disposable)
+4. **CI fetch-depth fix:** Added `fetch-depth: 0` to no-internal-content.yml workflow
+5. **Phase 3 test cases:** 2 positive + 2 negative tests for R15/R23 fixes
+
+**Verification:**
+- Phase 2 regression: 17 positive tests pass, 12 negative tests pass
+- Phase 3 new tests: 4/4 pass
+- CI: check-internal-content PASS, sync PASS
+
+**Scope Compliance:**
+- ✅ No PR#16, MR developer/281!466, dec9c39, tests/round2 touched
+- ✅ No HB freeze changes
+- ✅ No severity architecture changes
+- ✅ No tag/pin/v1.5.1 created (proposed, not executed)
+- ✅ No flow/standard changes (detector improvements + CI fix only)
+
+**Outbox:**
+- docs/outbox/PR96-14dec2026.md
+
+**Proposal for v1.5.1 (pending scorecard decision):**
+- Tag: `v1.5.1`
+- Contents: PR#96 fixes (R15/R23 detectors, Playwright 1.60 knowledge, CI fix) + PR#95 guardrail fixes
+- Pin: `QA_RULES_REF=v1.5.1` in consumer CI
+- Decision owner: Scorecard thread `4cc3d936` (running)
+
+**Next Action:**
+- Scorecard 4cc3d936 decides v1.5.1 tag/pin
+- Monitor next developer MR to verify R15/R23 fixes in production
