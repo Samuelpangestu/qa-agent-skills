@@ -120,7 +120,7 @@ def check_hardcoded_urls(content: str, filepath: str) -> List[Finding]:
         
         line_num = content[:match.start()].count('\n') + 1
         findings.append(Finding(
-            rule_id="R10",
+            rule_id="R10-URL",
             severity=WARNING,
             title="Hardcoded URL detected",
             location=f"{filepath}:{line_num}",
@@ -133,49 +133,36 @@ def check_hardcoded_urls(content: str, filepath: str) -> List[Finding]:
 
 
 def check_hardcoded_credentials(content: str, filepath: str) -> List[Finding]:
-    """R10: Check for hardcoded credentials"""
+    """R10-CRED: Scan assignments and JSON keys without exposing values."""
     findings = []
-    
-    # Pattern for hardcoded passwords/secrets
-    cred_patterns = [
-        (r'password\s*[:=]\s*[\'"][^\'"]+[\'"]', "Hardcoded password"),
-        (r'secret\s*[:=]\s*[\'"][^\'"]+[\'"]', "Hardcoded secret"),
-        (r'api[_-]?key\s*[:=]\s*[\'"][^\'"]+[\'"]', "Hardcoded API key"),
-        (r'token\s*[:=]\s*[\'"][^\'"]+[\'"]', "Hardcoded token"),
-    ]
-    
-    # Redaction placeholders that should NOT be flagged
-    redaction_markers = [
-        'PASSWORD_QUOTED_REDACTED',
-        '[REDACTED]',
-        '[SECRET_REDACTED]',
-        'REDACTED',
-        '***',
-        '<redacted>',
-    ]
-    
-    for pattern, desc in cred_patterns:
-        for match in re.finditer(pattern, content, re.IGNORECASE):
-            # Skip if it's a placeholder or env var reference
-            matched_text = match.group(0)
-            if 'process.env' in matched_text or '${' in matched_text or 'placeholder' in matched_text.lower():
-                continue
-            
-            # Skip redaction placeholders
-            if any(marker in matched_text for marker in redaction_markers):
-                continue
-            
-            line_num = content[:match.start()].count('\n') + 1
-            findings.append(Finding(
-                rule_id="R10",
-                severity=BLOCKER,
-                title=desc,
-                location=f"{filepath}:{line_num}",
-                evidence=matched_text[:50] + "..." if len(matched_text) > 50 else matched_text,
-                impact="Credentials must never be hardcoded. They should come from environment variables or secure secret management",
-                suggestion="Use environment variable: const password = process.env.TEST_PASSWORD;"
-            ))
-    
+    credential = re.compile(
+        r'''(?<![\w])(?P<key_quote>["']?)(?P<key>password|secret|api[_-]?key|token)'''
+        r'''(?P=key_quote)\s*[:=]\s*(?P<quote>["'])(?P<value>(?:\\.|(?!(?P=quote))[^\\\n])*)(?P=quote)''',
+        re.IGNORECASE,
+    )
+    for match in credential.finditer(content):
+        value = match.group('value')
+        line_start = content.rfind('\n', 0, match.start()) + 1
+        if content[line_start:match.start()].lstrip().startswith(('//', '#', '*')):
+            continue
+        # Config references, gateway redactions and deliberate invalid auth data
+        # are not evidence of a literal credential.
+        if not value or '${' in value or re.fullmatch(r'\{[A-Z][A-Z0-9_]*\}|<[\w]+>', value):
+            continue
+        if re.fullmatch(r'\[?(?:[A-Z_]*REDACTED)\]?|\*{3}|<redacted>', value, re.IGNORECASE):
+            continue
+        if value.lower() in {'wrong-password', 'invalid', 'expired-token', 'dummy-token', 'fake-api-key', 'placeholder'}:
+            continue
+        line_num = content[:match.start()].count('\n') + 1
+        findings.append(Finding(
+            rule_id="R10-CRED",
+            severity=BLOCKER,
+            title="Hardcoded credential",
+            location=f"{filepath}:{line_num}",
+            evidence=f"{match.group('key')}: non-empty literal in original source (value withheld)",
+            impact="Credentials must come from environment variables or secure secret management",
+            suggestion="Use the existing credential resolver or environment lookup",
+        ))
     return findings
 
 

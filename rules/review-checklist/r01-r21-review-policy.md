@@ -67,6 +67,8 @@ Setiap kali AI reviewer melakukan review MR di repo QA (api-test-automation, web
 - **Severity:** SUGGESTION
 - **Aturan:** ENV prefix mengikuti tipe data dengan nama modul yang jelas. Kekhawatiran naming = SUGGESTION.
 - **Cara patuh:** Jangan tuntut ACCOUNT_ untuk device ID/non-account data.
+- **R10-CRED: BLOCKER** untuk nilai credential literal di source asli, termasuk key JSON berquote (`"password": ...`) dalam docstring Gherkin. **R10-URL: WARNING** untuk URL environment yang di-hardcode. Naming tetap SUGGESTION.
+- Precheck yang memeriksa diff asli sebelum redaksi boleh menjadi bukti credential: laporkan path, baris, nama field, dan jenis literal; jangan tampilkan nilainya. Marker redaksi gateway sendiri bukan bukti. Placeholder `{ACCOUNT_*}`, lookup env, dan nilai invalid untuk uji autentikasi negatif bukan credential.
 
 ### R11: Error Matching
 - **Severity:** SUGGESTION
@@ -171,7 +173,7 @@ Tidak ada 10 baris literal yang dikutip, dan angka itu berasal dari pemakaian va
 - Rincian prosedur: [CODE-QUAL-001 §4a/4b](../code-quality/centralized-config.md#4a-magic-string-hanya-bila-literal-berulang).
 
 ### Centralized Config Violations
-- Pelanggaran centralized config (hardcoded URL, kredensial, konstanta) = WARNING bila menyebabkan masalah maintainability atau kegagalan spesifik environment. SUGGESTION untuk kasus minor tanpa dampak terbukti.
+- Hardcoded credential asli = **R10-CRED / BLOCKER**; hardcoded URL environment = **R10-URL / WARNING**. Konstanta lain = WARNING bila dampak maintainability atau kegagalan spesifik environment terbukti, SUGGESTION untuk kasus minor tanpa dampak terbukti.
 
 ### DRY Violations
 - Pelanggaran DRY = WARNING bila boilerplate diulang 3+ kali atau menyebabkan 50+ baris duplikasi yang bisa dieliminasi dengan helper. SUGGESTION untuk kasus minor.
