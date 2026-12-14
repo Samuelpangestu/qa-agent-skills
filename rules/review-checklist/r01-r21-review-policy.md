@@ -30,7 +30,7 @@ Setiap kali AI reviewer melakukan review MR di repo QA (api-test-automation, web
 
 ### R2: Data Variant & TC ID
 - **Severity:** WARNING (hanya untuk konflik mapping yang terbukti)
-- **Aturan:** Data variant dari satu business TC boleh share TC ID dengan judul berbeda. Business TC berbeda mengikuti QATM IDs.
+- **Aturan:** Data variant dari satu business TC boleh share TC ID dengan judul berbeda. Business TC berbeda mengikuti test case registry IDs.
 - **Cara patuh:** WARNING hanya bila ada konflik mapping yang terbukti, bukan asumsi.
 
 ### R3/R14: Bukti Eksekusi
@@ -67,6 +67,8 @@ Setiap kali AI reviewer melakukan review MR di repo QA (api-test-automation, web
 - **Severity:** SUGGESTION
 - **Aturan:** ENV prefix mengikuti tipe data dengan nama modul yang jelas. Kekhawatiran naming = SUGGESTION.
 - **Cara patuh:** Jangan tuntut ACCOUNT_ untuk device ID/non-account data.
+- **R10-CRED: BLOCKER** untuk nilai credential literal di source asli, termasuk key JSON berquote (`"password": ...`) dalam docstring Gherkin. **R10-URL: WARNING** untuk URL environment yang di-hardcode. Naming tetap SUGGESTION.
+- Precheck yang memeriksa diff asli sebelum redaksi boleh menjadi bukti credential: laporkan path, baris, nama field, dan jenis literal; jangan tampilkan nilainya. Marker redaksi gateway sendiri bukan bukti. Placeholder `{ACCOUNT_*}`, lookup env, dan nilai invalid untuk uji autentikasi negatif bukan credential.
 
 ### R11: Error Matching
 - **Severity:** SUGGESTION
@@ -171,7 +173,7 @@ Tidak ada 10 baris literal yang dikutip, dan angka itu berasal dari pemakaian va
 - Rincian prosedur: [CODE-QUAL-001 §4a/4b](../code-quality/centralized-config.md#4a-magic-string-hanya-bila-literal-berulang).
 
 ### Centralized Config Violations
-- Pelanggaran centralized config (hardcoded URL, kredensial, konstanta) = WARNING bila menyebabkan masalah maintainability atau kegagalan spesifik environment. SUGGESTION untuk kasus minor tanpa dampak terbukti.
+- Hardcoded credential asli = **R10-CRED / BLOCKER**; hardcoded URL environment = **R10-URL / WARNING**. Konstanta lain = WARNING bila dampak maintainability atau kegagalan spesifik environment terbukti, SUGGESTION untuk kasus minor tanpa dampak terbukti.
 
 ### DRY Violations
 - Pelanggaran DRY = WARNING bila boilerplate diulang 3+ kali atau menyebabkan 50+ baris duplikasi yang bisa dieliminasi dengan helper. SUGGESTION untuk kasus minor.
@@ -208,10 +210,10 @@ Tidak ada 10 baris literal yang dikutip, dan angka itu berasal dari pemakaian va
 - **Severity:** SUGGESTION
 - **Rule:** Repository content (README, SKILL.md, docs/, comments) should be in English when possible to improve accessibility and maintainability.
 - **Exceptions (Bahasa Indonesia allowed):**
-  - Domain-specific terms (QATM, Peruri, INADigital product names)
+  - Domain-specific terms (test management terms and product names)
   - User quotes and examples from actual conversations
   - Templates that must remain in Bahasa Indonesia (e.g., specific Peruri document formats)
-  - Column names in QATM tables (TC_Master, API_Master, etc.)
+  - Column names in test management tables (TC_Master, API_Master, etc.)
   - Code comments explaining Bahasa Indonesia-specific business logic
 - **Compliance:** SUGGESTION to translate non-English content to English, but do not block MR for this. Prioritize clarity and accuracy over language.
 - **Rationale:** English-first policy improves international collaboration while preserving domain-specific terminology.

@@ -1,0 +1,89 @@
+{
+  "checked_at": "2026-12-14T15:29:02.460547+00:00",
+  "consumer_pipeline_checks": [
+    {
+      "project": 281,
+      "pipeline": 17390,
+      "status": "success",
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17390",
+      "jobs": [
+        {
+          "id": 31719,
+          "name": "approval_gate",
+          "status": "success",
+          "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/jobs/31719"
+        },
+        {
+          "id": 31718,
+          "name": "static_checks",
+          "status": "success",
+          "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/jobs/31718"
+        },
+        {
+          "id": 31717,
+          "name": "ai_code_review",
+          "status": "success",
+          "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/jobs/31717"
+        }
+      ]
+    },
+    {
+      "project": 501,
+      "pipeline": 17385,
+      "status": "success",
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17385",
+      "jobs": [
+        {
+          "id": 31704,
+          "name": "approval_gate",
+          "status": "success",
+          "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/jobs/31704"
+        },
+        {
+          "id": 31703,
+          "name": "static_checks",
+          "status": "success",
+          "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/jobs/31703"
+        },
+        {
+          "id": 31702,
+          "name": "ai_code_review",
+          "status": "success",
+          "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/jobs/31702"
+        }
+      ]
+    },
+    {
+      "project": 501,
+      "pipeline": 17384,
+      "status": "failed",
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17384",
+      "jobs": [
+        {
+          "id": 31701,
+          "name": "approval_gate",
+          "status": "success",
+          "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/jobs/31701"
+        },
+        {
+          "id": 31700,
+          "name": "static_checks",
+          "status": "failed",
+          "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/jobs/31700"
+        },
+        {
+          "id": 31699,
+          "name": "ai_code_review",
+          "status": "success",
+          "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/jobs/31699"
+        }
+      ]
+    }
+  ],
+  "failed_job_31700_safe_diagnostics": [
+    "ERROR: Hardcoded password detected in tests/r10-dummy.spec.ts:5",
+    "Errors (blocking): 1",
+    "WARNING: speed check has blocking findings only in files this MR does not change",
+    "ERROR: Job failed: exit status 1"
+  ]
+}
