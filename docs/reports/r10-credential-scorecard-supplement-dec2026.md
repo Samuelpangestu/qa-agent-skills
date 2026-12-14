@@ -62,3 +62,15 @@ Sanitized pipeline job identities/statuses are in `r10-core-pipeline-evidence-de
 The scorecard thread owns the overall release/audit. Once all routine patches merge with green CI, it must cut v1.5.1 from skills main, resolve the tag, verify peruri-qa fork synchronization, merge proper consumer pin MRs with green CI, verify both consumer mains use v1.5.1, then run the positive/negative R10 dummies on that actual version and check ten available cards, knowledge index and zero UNAVAILABLE. Do not retag v1.5.0 or start v1.5.2 without a measured gap. Organic audit belongs to that owner after availability verification.
 
 This task created no dummy MRs, so it has no dummy cleanup to perform at this checkpoint. Existing 281!499–503 were already closed by their owner. Any subsequent dummy must be recorded and checked for the test author, TEST/DO NOT MERGE title and dummy/* source before closing and deleting its branch; verify closed and deleted, never merge it. 281!466 and developer MRs were not modified. HB freeze and skill 8/12 PASS remain unchanged.
+
+## Merged checkpoint — 14 December 2026, 22:33 WIB
+
+All three routine PRs merged after green checks: skills PR98 at `471e2c29935419257cbbd5030e445eb1007f127a`, API core PR119 at `2c9ab3b4e9cf1c0fb5087fab693c85b4cac1fca1`, web core PR125 at `f6bf8a32cfeeecbadff31c1234c5a187775e4b9f`.
+
+Latest post-merge peruri-qa/api-test-core pipeline [49322784456](https://github.com/peruri-qa/api-test-core/actions/runs/49322784456): completed / success; failed jobs: none observed.
+
+Latest post-merge peruri-qa/web-test-core pipeline [49322811262](https://github.com/peruri-qa/web-test-core/actions/runs/49322811262): completed / success; failed jobs: none observed.
+
+Core automated reviews incorrectly called `previous_added` unused; the allow-pattern check reads it on the next added line, and the context/hunk regression verifies that behavior. The false-positive cleanup recommendation was not applied. No change to that review flow is included.
+
+At this checkpoint v1.5.1 is absent upstream and the fork main still resolves to `2104fb95bf4be732a195912d1b4950fab37fa576`; no completed release or consumer retest is claimed. The next step stays with the scorecard release owner. Consumer main pin MRs, ten-card/zero-UNAVAILABLE live availability and actual-version positive/negative retests remain required.
