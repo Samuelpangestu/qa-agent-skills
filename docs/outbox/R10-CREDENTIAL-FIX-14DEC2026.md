@@ -11,3 +11,15 @@ Core identity: 281 uses peruri-qa/api-test-core@main review scripts (Maven com.i
 Skills CI initially hit pre-existing QATM wording in the edited policy; three public-term replacements fix the local guard without changing it. Details and run/job links: docs/reports/r10-credential-scorecard-supplement-dec2026.md; sanitized pipeline evidence: docs/reports/r10-core-pipeline-evidence-dec2026.json.
 
 Release/audit owner remains scorecard mcp:4cc3d936-4cdc-437f-84c1-ce3994d11b05. Required next dependency: green merges, coordinated v1.5.1 tag+fork sync+consumer pin MRs, then actual-version targeted retest and overall audit. No tag/pin or duplicate release executed here. No dummy created; 281!466 and developer MRs untouched; HB frozen; skill 8/12 PASS unchanged.
+
+## Merged checkpoint — 14 December 2026, 22:33 WIB
+
+All three routine PRs merged after green checks: skills PR98 at `471e2c29935419257cbbd5030e445eb1007f127a`, API core PR119 at `2c9ab3b4e9cf1c0fb5087fab693c85b4cac1fca1`, web core PR125 at `f6bf8a32cfeeecbadff31c1234c5a187775e4b9f`.
+
+Latest post-merge peruri-qa/api-test-core pipeline [49322784456](https://github.com/peruri-qa/api-test-core/actions/runs/49322784456): completed / success; failed jobs: none observed.
+
+Latest post-merge peruri-qa/web-test-core pipeline [49322811262](https://github.com/peruri-qa/web-test-core/actions/runs/49322811262): completed / success; failed jobs: none observed.
+
+Core automated reviews incorrectly called `previous_added` unused; the allow-pattern check reads it on the next added line, and the context/hunk regression verifies that behavior. The false-positive cleanup recommendation was not applied. No change to that review flow is included.
+
+At this checkpoint v1.5.1 is absent upstream and the fork main still resolves to `2104fb95bf4be732a195912d1b4950fab37fa576`; no completed release or consumer retest is claimed. The next step stays with the scorecard release owner. Consumer main pin MRs, ten-card/zero-UNAVAILABLE live availability and actual-version positive/negative retests remain required.

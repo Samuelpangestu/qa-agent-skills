@@ -85,5 +85,41 @@
     "Errors (blocking): 1",
     "WARNING: speed check has blocking findings only in files this MR does not change",
     "ERROR: Job failed: exit status 1"
+  ],
+  "post_merge_core_runs": [
+    {
+      "repository": "peruri-qa/api-test-core",
+      "run_id": 49322784456,
+      "conclusion": "success",
+      "headSha": "2c9ab3b4e9cf1c0fb5087fab693c85b4cac1fca1",
+      "jobs": [
+        {
+          "databaseId": 151770363824,
+          "name": "release",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/peruri-qa/api-test-core/actions/runs/49322784456/job/151770363824"
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/peruri-qa/api-test-core/actions/runs/49322784456"
+    },
+    {
+      "repository": "peruri-qa/web-test-core",
+      "run_id": 49322811262,
+      "conclusion": "success",
+      "headSha": "f6bf8a32cfeeecbadff31c1234c5a187775e4b9f",
+      "jobs": [
+        {
+          "databaseId": 151770458561,
+          "name": "release",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/peruri-qa/web-test-core/actions/runs/49322811262/job/151770458561"
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/peruri-qa/web-test-core/actions/runs/49322811262"
+    }
   ]
 }

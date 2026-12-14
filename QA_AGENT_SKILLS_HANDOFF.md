@@ -365,3 +365,25 @@ Go to Settings → Branches → Add rule for `main`:
 **Next Action:**
 - Scorecard 4cc3d936 decides v1.5.1 tag/pin
 - Monitor next developer MR to verify R15/R23 fixes in production
+
+
+## R10 credential patch checkpoint — 14 Dec 2026, Dev Codex
+
+- Skills PR98, API core PR119, web core PR125 fix quoted-JSON original-source credential detection; all evidence values withheld.
+- Actual 281!502 replay changes 0/1 to 1/1 R10-CRED/BLOCKER; live consumer post-release retest not yet executed.
+- Official 281 matrix 3/4 fully detected positive MRs; cross-check 4/5 designed violation instances; negative 1/1. No projected post-patch numbers.
+- Latest pre-change core main pipelines API47983070896 and web47279918271 both success. Earlier consumer501/17384 static_checks failure was expected planted R10 literal detection; subsequent clean501/17385 succeeded.
+- Full evidence/outbox: docs/reports/r10-credential-scorecard-supplement-dec2026.md and docs/outbox/R10-CREDENTIAL-FIX-14DEC2026.md.
+- Release/audit stays with scorecard mcp:4cc3d936-4cdc-437f-84c1-ce3994d11b05: merge green, v1.5.1 tag+fork sync+consumer pins, verify ten cards/zero UNAVAILABLE, then retest/audit actual version. No duplicate release or new dummy yet; 281!466/developer MRs untouched.
+
+## Merged checkpoint — 14 December 2026, 22:33 WIB
+
+All three routine PRs merged after green checks: skills PR98 at `471e2c29935419257cbbd5030e445eb1007f127a`, API core PR119 at `2c9ab3b4e9cf1c0fb5087fab693c85b4cac1fca1`, web core PR125 at `f6bf8a32cfeeecbadff31c1234c5a187775e4b9f`.
+
+Latest post-merge peruri-qa/api-test-core pipeline [49322784456](https://github.com/peruri-qa/api-test-core/actions/runs/49322784456): completed / success; failed jobs: none observed.
+
+Latest post-merge peruri-qa/web-test-core pipeline [49322811262](https://github.com/peruri-qa/web-test-core/actions/runs/49322811262): completed / success; failed jobs: none observed.
+
+Core automated reviews incorrectly called `previous_added` unused; the allow-pattern check reads it on the next added line, and the context/hunk regression verifies that behavior. The false-positive cleanup recommendation was not applied. No change to that review flow is included.
+
+At this checkpoint v1.5.1 is absent upstream and the fork main still resolves to `2104fb95bf4be732a195912d1b4950fab37fa576`; no completed release or consumer retest is claimed. The next step stays with the scorecard release owner. Consumer main pin MRs, ten-card/zero-UNAVAILABLE live availability and actual-version positive/negative retests remain required.
