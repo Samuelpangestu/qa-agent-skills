@@ -120,23 +120,28 @@ def check_file(file_path: Path) -> list[tuple[int, str, str]]:
 
 
 def get_changed_files():
-    """Get list of changed files in PR context (GitHub Actions)."""
+    """Get list of changed rules/*.md files vs base branch.
+
+    Works in CI (GITHUB_BASE_SHA) and locally (git diff origin/main).
+    Returns None if git diff fails (non-git context).
+    """
     import subprocess
 
-    # GitHub Actions provides these environment variables for PRs
-    if os.environ.get('GITHUB_EVENT_NAME') == 'pull_request':
-        base_sha = os.environ.get('GITHUB_BASE_SHA', 'main')
-        try:
-            result = subprocess.run(
-                ['git', 'diff', '--name-only', f'{base_sha}...HEAD', '--', 'rules/'],
-                capture_output=True,
-                text=True,
-                check=True
-            )
-            return [f for f in result.stdout.strip().split('\n') if f.endswith('.md')]
-        except subprocess.CalledProcessError:
-            return None
-    return None
+    # CI: use GITHUB_BASE_SHA for PRs
+    base_ref = os.environ.get('GITHUB_BASE_SHA', '')
+    if not base_ref:
+        base_ref = 'origin/main'
+
+    try:
+        result = subprocess.run(
+            ['git', 'diff', '--name-only', f'{base_ref}...HEAD', '--', 'rules/'],
+            capture_output=True,
+            text=True,
+            check=True
+        )
+        return [f for f in result.stdout.strip().split('\n') if f.endswith('.md')]
+    except subprocess.CalledProcessError:
+        return None
 
 
 def main():
@@ -147,18 +152,17 @@ def main():
         print(f"Rules directory not found: {rules_dir}", file=sys.stderr)
         sys.exit(1)
 
-    # Check if we're in PR context and should only check changed files
+    # Check only changed files vs base branch (CI and local)
     changed_files = get_changed_files()
+    full_scan = os.environ.get('FULL_SCAN', '') == '1'
 
-    if changed_files is not None:
-        # PR context: only check changed files
+    if changed_files is not None and not full_scan:
         files_to_check = [Path(f) for f in changed_files if Path(f).exists()]
         if not files_to_check:
             print("\u2705 Internal content check PASSED")
-            print("No rules files changed in this PR.")
+            print("No rules files changed vs base branch.")
             sys.exit(0)
     else:
-        # Local context or no PR: check all files
         files_to_check = list(rules_dir.rglob('*.md'))
 
     all_violations = {}
