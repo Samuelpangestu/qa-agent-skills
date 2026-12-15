@@ -1,7 +1,7 @@
 # v1.5.2 release verification — 15 December 2026
 
 **Patch published and both consumer pins adopted. Overall operational verdict remains NO-GO.**
-Consumer dummy retest requires a dedicated test identity. New-version organic reviewer
+Consumer dummy retest is complete and cleaned up; see the retest adjudication report. New-version organic reviewer
 precision, severity and missed-finding rates are not established by pin adoption.
 
 ## Immutable release and CI
@@ -64,8 +64,9 @@ Those historical opportunities are not replaced by the six-MR new-pin cohort.
 The bounded local lab is31/31 corrected file/rule/line obligations, with custom-message
 negative control0 findings. The baseline was27/31 and control1. The empty-catch legacy
 fixture is explicitly remapped R11->R23; policy severity and >=95% thresholds are unchanged.
-The16 legacy negative files still produce37 alerts in11 files; their FP status is not
-adjudicated. This lab cannot establish consumer precision or semantic detection coverage.
+The16 legacy negative files produce37 alerts in11 files:24 valid R28 suggestions,
+11 detector FPs (10 R29,1 scope heuristic), and2 R4 context/severity defects.
+See v152-negative-adjudication.json for every alert. This lab cannot establish consumer precision or semantic detection coverage.
 
 | Targeted historical re-audit | Selected candidates confirmed | Known missed BLOCKER | Known missed WARNING |
 |---|---:|---:|---:|
@@ -83,12 +84,11 @@ retain inline rule TP credit. No unsupported combined precision is projected fro
 
 ## Remaining constraints and handoff
 
-1. Consumer dummy positive/negative retest and cleanup remain BLOCKED. Authenticated
-   identity metadata is samuel.gonggom, bot=false; no authorized dedicated test identity
-   is available in this session. The existing cleanup policy requires all four checks,
-   including: **“MR author is test account (not developer account)”**. Do not create a
-   dummy knowing this condition cannot be met. Test Data/Pingu must arrange test identity
-   access without placing credentials, OTPs or tokens in reports. No dummy was created.
+1. Controlled retest completed: 501!665/!666 and 281!508/!509 are closed and their
+   dummy source branches return404. Explicit 18:41 authorization accepts samuel.gonggom
+   under the v1.5.1 precedent; the earlier identity blocker is withdrawn. Clean controls
+   have0 code findings but1 title suggestion each. Strict consumer target detection5/8;
+   see [per-finding adjudication](../reports/v152-retest-adjudication.md).
 2. New-version organic detection audit requires actual target-version review output. Keep
    developer MRs read-only under this task. An authorized reviewer/pipeline owner must
    arrange re-review; until then the6-MR coverage audit above stays NO-GO.

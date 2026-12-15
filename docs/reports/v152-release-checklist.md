@@ -25,10 +25,10 @@ The v1.5.1 tag must remain at 471e2c2. No direct-to-main push is permitted.
   summary90130 v1.5.2 matches source8ab92e578b082c9a4bbbbfce1ab79636e1ab2cd9.
 - [x] Consumer MR pipelines17523/17524: reviewer, static and approval jobs all success,6/6.
   Existing core release pipelines succeeded but four R10 tests/core were NOT RUN; fix plan remains OPEN.
-- [ ] BLOCKED: new-version consumer dummy positive/negative retest and cleanup. The only
-  authenticated GitLab identity is samuel.gonggom (developer, not a dedicated test account).
-  Cleanup policy requires test-account author; do not create a knowingly uncleanable dummy.
-  Test Data/Pingu must supply an authorized test identity without credentials in reports.
+- [x] Controlled dummy retest completed and cleaned up: 501!665/!666,281!508/!509;
+  all4 closed/unmerged, source branches404. Identity blocker withdrawn by explicit
+  precedent authorization. Code-clean controls0 each; title advice1 each. Consumer
+  strict target detection5/8, not a release gate pass; see retest adjudication report.
 - [ ] New-version organic detection/precision audit: pending target-version organic reviews.
   Post-pin metadata measured5010/2,2810/4,combined0/6 current target reviews;
   stale reviews are not upgraded by pinning.

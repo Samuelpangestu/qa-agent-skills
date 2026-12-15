@@ -1,0 +1,281 @@
+{
+  "snapshot_at": "2026-12-15T11:55:55.047862+00:00",
+  "target_rules_ref": "v1.5.2",
+  "projects": {
+    "281": {
+      "pin_at": "2026-12-15T11:41:27.026Z",
+      "counts": {
+        "eligible": 4,
+        "reviewed": 0,
+        "available": 0,
+        "updated_after": 0,
+        "open_at_pin": 4,
+        "overlap": 0,
+        "excluded": 0
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 4,
+        "percent": 0.0
+      },
+      "availability": {
+        "numerator": 0,
+        "denominator": 4,
+        "percent": 0.0
+      },
+      "latest_summary_findings": {
+        "tp": 0,
+        "fp": 0,
+        "pending": 0,
+        "excluded_suggestion_or_non_rule": 0,
+        "adjudicated_precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        },
+        "precision_complete": true
+      },
+      "current_inline_findings": {
+        "tp": 0,
+        "fp": 0,
+        "pending": 0,
+        "excluded_suggestion_or_non_rule": 0,
+        "adjudicated_precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        },
+        "precision_complete": true
+      },
+      "ledger": [
+        {
+          "iid": 452,
+          "head_sha": "1de475eff7954e240b0c84fe7c66376c766585e4",
+          "cohort": {
+            "updated_after": false,
+            "open_at_pin": true
+          },
+          "latest_summary_note_id": null,
+          "latest_summary_reviewed_sha": null,
+          "latest_summary_created_at": null,
+          "latest_summary_rules_ref": null,
+          "reviewed": false,
+          "available": false,
+          "coverage_gaps": [
+            "missing_summary"
+          ],
+          "inline": []
+        },
+        {
+          "iid": 453,
+          "head_sha": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+          "cohort": {
+            "updated_after": false,
+            "open_at_pin": true
+          },
+          "latest_summary_note_id": 85555,
+          "latest_summary_reviewed_sha": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+          "latest_summary_created_at": "2026-12-03T08:16:45.440Z",
+          "latest_summary_rules_ref": "v0.2.0",
+          "reviewed": false,
+          "available": false,
+          "coverage_gaps": [
+            "pre_pin_summary",
+            "wrong_rules_ref"
+          ],
+          "inline": []
+        },
+        {
+          "iid": 458,
+          "head_sha": "d1e0ed8c9d097dd20daa4d7a87fc60a29541ae15",
+          "cohort": {
+            "updated_after": false,
+            "open_at_pin": true
+          },
+          "latest_summary_note_id": 87967,
+          "latest_summary_reviewed_sha": "d1e0ed8c9d097dd20daa4d7a87fc60a29541ae15",
+          "latest_summary_created_at": "2026-12-10T10:13:13.227Z",
+          "latest_summary_rules_ref": "v1.3.5",
+          "reviewed": false,
+          "available": false,
+          "coverage_gaps": [
+            "pre_pin_summary",
+            "wrong_rules_ref"
+          ],
+          "inline": []
+        },
+        {
+          "iid": 506,
+          "head_sha": "2474f9343c473d95fa9ae118704e2e0d373e79e0",
+          "cohort": {
+            "updated_after": false,
+            "open_at_pin": true
+          },
+          "latest_summary_note_id": 90071,
+          "latest_summary_reviewed_sha": "2474f9343c473d95fa9ae118704e2e0d373e79e0",
+          "latest_summary_created_at": "2026-12-15T09:56:14.116Z",
+          "latest_summary_rules_ref": "v1.5.1",
+          "reviewed": false,
+          "available": false,
+          "coverage_gaps": [
+            "pre_pin_summary",
+            "wrong_rules_ref"
+          ],
+          "inline": [
+            {
+              "note_id": 90021,
+              "reviewed_sha": "dcfd279673aa330b9c360689a53dff2212b855f0",
+              "created_at": "2026-12-15T08:57:39.547Z",
+              "rules_ref": "v1.5.1",
+              "current_sha": false,
+              "resolved": false,
+              "included_in_current_metrics": false,
+              "findings": {
+                "tp": 0,
+                "fp": 0,
+                "pending": 0,
+                "excluded_suggestion_or_non_rule": 0,
+                "adjudicated_precision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "percent": null
+                },
+                "precision_complete": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "501": {
+      "pin_at": "2026-12-15T11:40:43.228Z",
+      "counts": {
+        "eligible": 2,
+        "reviewed": 0,
+        "available": 0,
+        "updated_after": 1,
+        "open_at_pin": 2,
+        "overlap": 1,
+        "excluded": 0
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 2,
+        "percent": 0.0
+      },
+      "availability": {
+        "numerator": 0,
+        "denominator": 2,
+        "percent": 0.0
+      },
+      "latest_summary_findings": {
+        "tp": 0,
+        "fp": 0,
+        "pending": 0,
+        "excluded_suggestion_or_non_rule": 0,
+        "adjudicated_precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        },
+        "precision_complete": true
+      },
+      "current_inline_findings": {
+        "tp": 0,
+        "fp": 0,
+        "pending": 0,
+        "excluded_suggestion_or_non_rule": 0,
+        "adjudicated_precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        },
+        "precision_complete": true
+      },
+      "ledger": [
+        {
+          "iid": 647,
+          "head_sha": "8d1b15f2492b447217f6ce2c9e7bffa69e965808",
+          "cohort": {
+            "updated_after": false,
+            "open_at_pin": true
+          },
+          "latest_summary_note_id": 90081,
+          "latest_summary_reviewed_sha": "8d1b15f2492b447217f6ce2c9e7bffa69e965808",
+          "latest_summary_created_at": "2026-12-15T10:08:50.541Z",
+          "latest_summary_rules_ref": "v1.5.1",
+          "reviewed": false,
+          "available": false,
+          "coverage_gaps": [
+            "pre_pin_summary",
+            "wrong_rules_ref"
+          ],
+          "inline": []
+        },
+        {
+          "iid": 663,
+          "head_sha": "9671bccef33cc3714b3d398221eb5c9f9973379e",
+          "cohort": {
+            "updated_after": true,
+            "open_at_pin": true
+          },
+          "latest_summary_note_id": 90133,
+          "latest_summary_reviewed_sha": "9671bccef33cc3714b3d398221eb5c9f9973379e",
+          "latest_summary_created_at": "2026-12-15T11:43:00.803Z",
+          "latest_summary_rules_ref": "v1.5.1",
+          "reviewed": false,
+          "available": false,
+          "coverage_gaps": [
+            "wrong_rules_ref"
+          ],
+          "inline": []
+        }
+      ]
+    }
+  },
+  "combined": {
+    "counts": {
+      "eligible": 6,
+      "reviewed": 0,
+      "available": 0,
+      "updated_after": 1,
+      "open_at_pin": 6,
+      "overlap": 1,
+      "excluded": 0
+    },
+    "coverage": {
+      "numerator": 0,
+      "denominator": 6,
+      "percent": 0.0
+    },
+    "availability": {
+      "numerator": 0,
+      "denominator": 6,
+      "percent": 0.0
+    },
+    "latest_summary_findings": {
+      "tp": 0,
+      "fp": 0,
+      "pending": 0,
+      "excluded_suggestion_or_non_rule": 0,
+      "adjudicated_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      },
+      "precision_complete": true
+    },
+    "current_inline_findings": {
+      "tp": 0,
+      "fp": 0,
+      "pending": 0,
+      "excluded_suggestion_or_non_rule": 0,
+      "adjudicated_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      },
+      "precision_complete": true
+    }
+  }
+}
