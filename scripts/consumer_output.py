@@ -37,11 +37,13 @@ def render(review, blocks):
     status = "NEEDS CHANGES" if blocks["BLOCKER"] else (
         "APPROVED WITH SUGGESTIONS" if any(blocks.values()) else "APPROVED")
     marker = re.search(r"^### Final Recommendation", review, re.M)
+    recommendation = (f"### Final Recommendation\n\n**Status:** {status}\n\n"
+                      "**Reasoning:** See the verified code findings above. MR title advice is metadata and excluded from code finding counts.")
     if marker:
-        tail = re.sub(r"(\*\*Status:\*\*\s*)(?:NEEDS CHANGES|APPROVED WITH SUGGESTIONS|APPROVED)",
-                      lambda m: m.group(1) + status, review[marker.start():])
-        return review[:marker.start()] + "\n\n".join(sections) + "\n\n" + tail
-    return review + "\n\n" + "\n\n".join(sections) + f"\n\n### Final Recommendation\n\n**Status:** {status}"
+        next_section = re.search(r"^### (?!Final Recommendation)", review[marker.end():], re.M)
+        suffix = review[marker.end() + next_section.start():] if next_section else ""
+        return review[:marker.start()] + "\n\n".join(sections) + "\n\n" + recommendation + "\n\n" + suffix
+    return review + "\n\n" + "\n\n".join(sections) + "\n\n" + recommendation
 
 
 def normalize(review, inline, sources, detector, severity, guard):
@@ -64,6 +66,9 @@ def normalize(review, inline, sources, detector, severity, guard):
             elif rid in MANAGED_RULES:
                 level_from_table = severity.get_severity(rid)
                 block = re.sub(r"_\(Diturunkan otomatis ke SUGGESTION:.*?\)_", "", block, flags=re.S)
+                if rid == "R23":
+                    block = re.sub(r"\*\*(?:Cara Fix|Fix|Code Rekomendasi|Recommended):?\*\*.*?(?=</details>)",
+                                   "**Fix:** Handle or rethrow the error; comments alone are not executable recovery.\n\n", block, flags=re.S | re.I)
                 if f"[{rid}]" not in block:
                     block = re.sub(r"(<summary[^>]*>)", lambda m: m.group(1) + f"[{rid}] ", block, count=1)
                 blocks_to_move.append((level_from_table, block))
@@ -134,6 +139,9 @@ def normalize(review, inline, sources, detector, severity, guard):
         suggestion = finding.get("suggestion")
         if suggestion and guard.ungrounded_suggestion_reason(suggestion, finding.get("original") or "", visible):
             finding["suggestion"] = None
+        if rule_id(finding) == "R23":
+            finding["suggestion"] = None
+            finding["body"] = "Catch swallows errors without executable handling. Handle or rethrow the error; comments alone are not recovery."
         finding["body"], _ = guard.strip_ungrounded_recommendations(finding.get("body", ""), visible)
         sanitized.append(finding)
     inline = sanitized

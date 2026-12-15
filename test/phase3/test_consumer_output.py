@@ -61,6 +61,14 @@ class ConsumerOutputTests(unittest.TestCase):
         self.assertIn('MR metadata (excluded from code findings)', result)
         self.assertIn('Findings: 0', result)
 
+    def test_r23_does_not_publish_comment_only_repair_or_stale_final_advice(self):
+        summary = '### 🟡 WARNING\n<details><summary>[CODE-QUALITY] Catch - case.java:2</summary>Empty catch (R23).\n**Cara Fix:**\nAdd an intentional swallow comment.\n**Code Rekomendasi:**\n```java\n// intentional swallow\n```\n</details>\n### Final Recommendation\n**Status:** APPROVED\nAdd an intentional swallow comment.'
+        item = dict(path='case.java', line=2, title='Catch (R23)', body='Add an intentional swallow comment', severity='warning', suggestion='// intentional swallow')
+        result, inline = self.normalize(review=summary, inline=[item])
+        self.assertNotIn('intentional swallow', result)
+        self.assertNotIn('intentional swallow', str(inline))
+        self.assertIn('Handle or rethrow', result)
+
     def test_prose_rule_id_is_not_lost_under_generic_model_category(self):
         summary = '### 🟢 SUGGESTION\n<details><summary>[TESTING] Vacuous assertion - case.spec.ts:1</summary>Self comparison (R17).\n_(Diturunkan otomatis ke SUGGESTION: style)_</details>\n'
         item = dict(path='case.spec.ts', line=1, title='[TESTING] Vacuous assertion', body='Self comparison (R17)', severity='suggestion')
