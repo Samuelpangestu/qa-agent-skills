@@ -1,14 +1,24 @@
-# AI Review Compliance Scorecard: v1.5.4 adoption and separate historical cohorts
+# AI Review Compliance Scorecard: v1.5.5 adoption and separate historical cohorts
 
 **Verdict: NO-GO provisional. Komposit <90 untuk keputusan ini; tidak ada klaim komposit lolos atau nilai komposit final yang telah tersertifikasi.**
 
-## Current v1.5.4 adoption (15 December 2026)
+## Current v1.5.5 adoption (15 December 2026)
+
+Immutable annotated tage8435e932339d8713329e117e8c5522b5822b705 ->48448f020a75bee089770b3bd8b332d697b18e4f independently verified origin/GitHub fork;124 branch/tag refs equal at read-back. Pin501!674 merged13:02:36.470Z at190ddd1d53285f328b3664aa9a294d49db989b43;281!516 merged13:02:44.490Z ate09b0fdaa6e395d0ced10b8f700f6e46d18864ec. Exact-ref/source-SHA summaries90224/90226 and6/6jobs verified. Pin availability2/2 is maintenance evidence only.
+
+Fresh v155organic **0/7** (web0/3,API0/4) at2026-12-15T13:04:35.222436+00:00; same seven eligible developer MRs as prior adoption snapshot, no qualifying v155/head summary. Organic precision/severity/semantic recall remain unmeasured. v1540/7 remains separate historical evidence. v154 controlled6/8 with severity/repairFAIL is published in mergedPR115; v15542regressions/local31/31 and captured replay are offline evidence only, live dummies pending owner. NO-GO and finalaudit_complete=false.
+
+Existing task12dec545 targetv1.5.5; same binding/hourly interval and next20:14:23 WIB. Fresh heartbeat and independent model-free healthhealthy. Exclude new501!674/!675/!676 and281!516/!517/!518 plus all old pins/dummies; developer!670 remains eligible. Dummy scoring/cleanup and any further fix/release stay with existing owner. No developer MR or HB mutation.
+
+[Adoption and fresh organic receipt](v155-organic-adoption.md), [inventory](v155-organic-inventory.json), [measured coverage](v155-organic-measured.json).
+
+## Historical v1.5.4 adoption (15 December 2026)
 
 Annotated tag31227cc524941625ddb99eeefe776ca4c39d6361 → commit1e6b2baa76b7dbc430b6f6323f1c962b9ee8714e verified on origin/GitHub peruri-qa fork,118 branch/tag refs equal. Pin501!671 merged12:49:50.681Z at7e47e744322deb7d4c31d8bc72a00d55278e516a;281!513 merged12:49:56.069Z atfd3862d6df57c342b25408d7eae442fb80531469. Exact-ref/source-SHA summaries90195/90197 and all6 jobs independently verified. Pin maintenance availability2/2 is separate from organic evidence.
 
 Fresh v1.5.4 organic coverage **0/7** (web0/3,API0/4), snapshot2026-12-15T12:52:11.483508+00:00. Eligible developer501!647/!663/!670 and281!452/!453/!458/!506; !670 is real developer work reviewed under v1.5.3, not a v1.5.4 numerator. No v1.5.4 organic attempt or qualifying current-head summary; precision/severity/semantic recall unmeasured. Earlier v1.5.3 snapshot0/6 predates!670 and is retained as historical, not a current growing-cohort claim.
 
-Existing task12dec545 target changed to v1.5.4 only after adoption verification; same binding/hourly interval and next20:14:23 WIB. Current heartbeat and model-free health healthy; batch_complete is separate from final audit_complete=false. New dummies501!672/!673 and281!514/!515 and all old pins/dummies excluded; scoring/cleanup owned by existing consumer-fix thread. Offline tests and local5/8 preservation/clean0 do not establish live or organic quality. NO-GO remains.
+Historical adoption receipt: existing task12dec545 target changed to v1.5.4 only after adoption verification; same binding/hourly interval and next20:14:23 WIB. Current heartbeat and model-free health healthy; batch_complete is separate from final audit_complete=false. New dummies501!672/!673 and281!514/!515 and all old pins/dummies excluded; scoring/cleanup owned by existing consumer-fix thread. Offline tests and local5/8 preservation/clean0 do not establish live or organic quality. NO-GO remains.
 
 [Adoption, schedule and organic receipt](v154-organic-adoption.md), [current inventory](v154-organic-inventory.json), [current measured coverage](v154-organic-measured.json).
 
@@ -23,7 +33,8 @@ Version cohorts remain separate:
 |v1.5.1|Broad11/18; activity11/15; new diff11/14, historical snapshot|Local27/31; dummy8/9; historical adjudication below|NO-GO historical|
 |v1.5.2|0/6 (5010/2,2810/4), snapshot11:55:55Z|Local31/31; consumer dummy5/8 strict; clean0 code +1 title each|NO-GO historical|
 |v1.5.3|0/6 (5010/2,2810/4), historical12:33:17Z snapshot|Local31/31;30 regressions pass; consumer dummy4/8 strict; clean0 code +1 title each|NO-GO historical|
-|v1.5.4|0/7 (5010/3,2810/4), current adoption snapshot|Offline contract/integration only; live dummies in-flight under release owner|NO-GO current|
+|v1.5.4|0/7 (5010/3,2810/4), historical12:52:11Z snapshot|Controlled6/8; clean0code; severity/repairFAIL, see v154 ledger|NO-GO historical|
+|v1.5.5|0/7 (5010/3,2810/4), current adoption snapshot|Captured-output/offline replay only; live dummy owner in-flight|NO-GO current|
 
 At the historical12:33:17Z snapshot, the v1.5.3 eligible cohort was501!647/!663 and281!452/!453/!458/!506. No matching v1.5.3/current-headSHA organic summary was observed. Organic availability has no attempt denominator; precision, semantic recall, severity and missed-finding rates are unmeasured. Empty findings arrays in coverage metadata mean not adjudicated, not zero defects. Pin/dummy attempts never enter organic precision. Full provenance: [v1.5.3 release](v153-release-verification.md), [coverage inventory](v153-organic-inventory.json), [measured coverage](v153-organic-measured.json).
 
@@ -81,4 +92,4 @@ Scope perubahan docs-only melalui branch + PR, merge hanya bila checks hijau, la
 
 Ledger adjudication lengkap dan sumber immutable: [finding audit](../outbox/SCORECARD-V151-FINDING-AUDIT-15DEC2026.md). Lab detail: [lab receipt](../outbox/SCORECARD-V151-LAB-15DEC2026.md). Publication/read-back: [Confluence receipt](../outbox/SCORECARD-V151-CONFLUENCE-15DEC2026.md). Handoff: [v23](../handoff/SCORECARD-V151-V23-15DEC2026.md).
 
-Confluence canonical mirror: https://digitalperuri.atlassian.net/wiki/pages/viewpage.action?pageId=1315766275 (v1.5.4 adoption update; publication receipt in v154-organic-adoption.md). Repo scorecard dan bagian canonical scorecard Confluence harus identik. Histori PR #100/#101/#102/#103/#104 bukan validasi pribadi Samuel.
+Confluence canonical mirror: https://digitalperuri.atlassian.net/wiki/pages/viewpage.action?pageId=1315766275 (v1.5.5 adoption update; publication receipt in v155-organic-adoption.md). Repo scorecard dan bagian canonical scorecard Confluence harus identik. Histori PR #100/#101/#102/#103/#104 bukan validasi pribadi Samuel.
