@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.5.5] - 2026-12-15
+
+- Do not parse a file-scoped detector location as a line number in consumer normalization. File-scoped advice stays with contextual review; line-scoped findings at added lines still carry through with evidence.
+- Add a regression with real R7 file-level/R29 line-level output. v1.5.4 remains immutable; organic verdict remains NO-GO.
+
 ## [1.5.4] - 2026-12-15
 
 - Add a consumer output contract that carries local detector rule IDs and evidence into final summary and inline findings at the exact reviewed source SHA.

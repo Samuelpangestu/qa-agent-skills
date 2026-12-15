@@ -61,6 +61,16 @@ class ConsumerOutputTests(unittest.TestCase):
         self.assertIn('MR metadata (excluded from code findings)', result)
         self.assertIn('Findings: 0', result)
 
+    def test_file_scoped_local_finding_does_not_abort_consumer_review(self):
+        source = '\n'.join(['await page.click(selector);', 'await page.fill(input, value);',
+                            'await page.press(input, key);'] * 3)
+        self.assertTrue(any(f.rule_id == 'R7' and f.location == 'case.spec.ts'
+                            for f in detector.review_content(source, 'case.spec.ts')))
+        result, inline = self.normalize(source)
+        self.assertTrue(any(f['rule_id'] == 'R29' for f in inline))
+        self.assertTrue(all(isinstance(f['line'], int) for f in inline))
+        self.assertNotIn('[R7]', result)
+
     def test_existing_unchanged_line_is_not_added_to_review(self):
         result, inline = contract.normalize('', [], [('case.spec.ts', "test('test1', async () => {});", set())], detector, severity, self.guard)
         self.assertEqual(inline, [])

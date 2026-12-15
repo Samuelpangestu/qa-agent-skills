@@ -87,7 +87,11 @@ def normalize(review, inline, sources, detector, severity, guard):
             rid = finding.rule_id
             if rid not in severity.get_all_rules():
                 continue
-            line = int(finding.location.rsplit(":", 1)[1])
+            _, separator, line_text = finding.location.rpartition(":")
+            if not separator or not line_text.isdigit():
+                # File-scoped advice has no proven added line; contextual review owns it.
+                continue
+            line = int(line_text)
             if line not in added:
                 continue
             local.append({"rule_id": rid, "path": path, "line": line,
