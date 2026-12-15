@@ -13,6 +13,10 @@ def rule_id(finding):
     return str(explicit or (match.group(1) if match else "")).upper()
 
 
+def has_location(block, path, line):
+    return bool(re.search(re.escape(f"{path}:{line}") + r"(?!\d)", block))
+
+
 def finding_blocks(review):
     result = {s: [] for s in ("BLOCKER", "WARNING", "SUGGESTION")}
     for match in re.finditer(r"^###\s+(?:(?:🔴|🟡|🟢)\s*)?(BLOCKER|WARNING|SUGGESTION)\b[^\n]*\n(.*?)(?=^###\s|\Z)", review, re.M | re.S):
@@ -55,7 +59,7 @@ def normalize(review, inline, sources, detector, severity, guard):
         candidates = {RULE.search(block).group(1).upper()
                       for group in blocks.values() for block in group
                       if RULE.search(block) and finding.get("path")
-                      and f"{finding['path']}:{finding.get('line')}" in block}
+                      and has_location(block, finding["path"], finding.get("line"))}
         if not rule_id(finding) and len(candidates) == 1:
             finding = {**finding, "rule_id": candidates.pop()}
         linked_inline.append(finding)
@@ -69,7 +73,7 @@ def normalize(review, inline, sources, detector, severity, guard):
             rid = match.group(1).upper() if match else ""
             if not rid:
                 candidates = {rule_id(f) for f in inline if rule_id(f) and f.get("path")
-                              and f"{f['path']}:{f.get('line')}" in block}
+                              and has_location(block, f["path"], f.get("line"))}
                 if len(candidates) == 1:
                     rid = candidates.pop()
             if rid == "MR-FORMAT":
@@ -127,7 +131,7 @@ def normalize(review, inline, sources, detector, severity, guard):
         for previous_level in blocks:
             blocks[previous_level] = [b for b in blocks[previous_level] if not (
                 (RULE.search(b) and RULE.search(b).group(1).upper() == finding["rule_id"])
-                and finding["path"] + ":" + str(finding["line"]) in b)]
+                and has_location(b, finding["path"], finding["line"]))]
         blocks[level].append(
             '<details>\n<summary>' + html.escape(finding["title"]) + '</summary>\n\n'
             + f'`{html.escape(finding["path"])}:{finding["line"]}`\n\n'

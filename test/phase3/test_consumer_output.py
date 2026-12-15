@@ -61,6 +61,10 @@ class ConsumerOutputTests(unittest.TestCase):
         self.assertIn('MR metadata (excluded from code findings)', result)
         self.assertIn('Findings: 0', result)
 
+    def test_rule_linking_uses_exact_line_not_numeric_prefix(self):
+        self.assertTrue(contract.has_location('case.spec.ts:10', 'case.spec.ts', 10))
+        self.assertFalse(contract.has_location('case.spec.ts:10', 'case.spec.ts', 1))
+
     def test_summary_rule_is_carried_into_inline_copy_without_id(self):
         summary = '### 🟢 SUGGESTION\n<details><summary>[TESTING] Vacuity - case.spec.ts:1</summary>Self comparison (R17).</details>\n'
         item = dict(path='case.spec.ts', line=1, title='Vacuous assertion', body='Self comparison', severity='suggestion')
