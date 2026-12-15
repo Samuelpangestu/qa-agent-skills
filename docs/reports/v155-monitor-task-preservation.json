@@ -1,0 +1,23 @@
+{
+  "task_id": "scheduled-task:12dec545-a7c1-4bf9-b440-70ec6ed37f7b",
+  "target": "v1.5.5",
+  "before": {
+    "binding": "mcp:launch:4d73b50c85ed33fb77374df4e297319ad5491b17cde754acf39426de824eb3bb",
+    "schedule": {
+      "type": "interval",
+      "everyMs": 3600000
+    },
+    "next_run_at": "2026-12-15T13:14:23.695Z",
+    "fresh_session": false
+  },
+  "after": {
+    "binding": "mcp:launch:4d73b50c85ed33fb77374df4e297319ad5491b17cde754acf39426de824eb3bb",
+    "schedule": {
+      "type": "interval",
+      "everyMs": 3600000
+    },
+    "next_run_at": "2026-12-15T13:14:23.695Z",
+    "fresh_session": false
+  },
+  "preserved": true
+}
