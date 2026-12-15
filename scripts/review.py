@@ -672,56 +672,6 @@ def check_type_only_reexport(content: str, filepath: str) -> List[Finding]:
     return findings
 
 
-def check_assertion_scope(content: str, filepath: str) -> List[Finding]:
-    """CODE-QUAL-003: Check for assertions that span multiple code blocks"""
-    findings = []
-    
-    if not (filepath.endswith('.ts') or filepath.endswith('.tsx')):
-        return findings
-    
-    # Look for test functions
-    test_pattern = re.compile(r'(test|it)\s*\([^,]+,\s*async\s*\([^)]*\)\s*=>\s*\{', re.IGNORECASE)
-    
-    for match in test_pattern.finditer(content):
-        # Find the end of this test function
-        start = match.end()
-        end = content.find('\n});', start)
-        if end == -1:
-            end = start + 2000
-        
-        test_body = content[start:end]
-        
-        # Check if assertion is in a different block than the action
-        if 'await expect(' in test_body or 'expect(' in test_body:
-            # Assertion exists - check if it's in the same logical block
-            lines = test_body.split('\n')
-            action_line = -1
-            assertion_line = -1
-            
-            for idx, line in enumerate(lines):
-                if 'await page.' in line or 'await expect(' in line:
-                    if action_line == -1 and 'await page.' in line:
-                        action_line = idx
-                    if assertion_line == -1 and 'await expect(' in line:
-                        assertion_line = idx
-            
-            # If assertion is far from action, it might be a scope issue
-            if action_line != -1 and assertion_line != -1:
-                if abs(assertion_line - action_line) > 10:
-                    line_num = content[:match.start()].count('\n') + 1
-                    findings.append(Finding(
-                        rule_id="CODE-QUAL-003",
-                        severity=SUGGESTION,
-                        title="Assertion may be in different scope than action",
-                        location=f"{filepath}:{line_num}",
-                        evidence="Assertion is far from the action it validates",
-                        impact="Assertions should be close to the actions they validate for clarity",
-                        suggestion="Move assertion closer to the action it validates"
-                    ))
-    
-    return findings
-
-
 def check_tag_path_consistency(content: str, filepath: str) -> List[Finding]:
     """AUTO-CONT-001: Check for tag-path consistency"""
     findings = []
@@ -1327,33 +1277,42 @@ def check_assertion_without_message(content: str, filepath: str) -> List[Finding
 
 
 def check_duplicate_test_steps(content: str, filepath: str) -> List[Finding]:
-    """R29: Check for duplicate test steps within the same file"""
+    """R29: Keep independent test callbacks out of each other's duplicate history."""
     findings = []
-
-    lines = content.split('\n')
-    action_lines = []
-
-    for i, line in enumerate(lines, 1):
-        stripped = line.strip()
-        if any(stripped.startswith(prefix) for prefix in ['await page.', 'await expect(', 'await ']):
-            action_lines.append((i, stripped))
+    code = mask_js_literals(content)
+    test_ranges = []
+    for match in re.finditer(r'\b(?:test|it)(?:\.(?:only|skip|fixme))?\s*\(', code):
+        parsed = call_arguments(code, match.end() - 1)
+        if parsed is not None:
+            end, args = parsed
+            if len(args) >= 2:
+                test_ranges.append((match.start(), end))
 
     seen = {}
-    for line_num, action in action_lines:
-        normalized = re.sub(r'\s+', ' ', action).strip()
-        if normalized in seen:
-            prev_line = seen[normalized]
+    offset = 0
+    for line_num, line in enumerate(content.splitlines(keepends=True), 1):
+        stripped = line.strip()
+        visible = code[offset:offset + len(line)].strip()
+        owner = next((start for start, end in reversed(test_ranges)
+                      if start <= offset <= end), None)
+        offset += len(line)
+        if not visible.startswith('await '):
+            continue
+        normalized = re.sub(r'\s+', ' ', stripped)
+        key = (owner, normalized)
+        if key in seen:
+            prev_line = seen[key]
             findings.append(Finding(
                 rule_id="R29",
                 severity=SUGGESTION,
                 title=f"Duplicate test step (also at line {prev_line})",
                 location=f"{filepath}:{line_num}",
-                evidence=action[:80],
+                evidence=stripped[:80],
                 impact="Duplicate steps suggest missed refactoring opportunity",
                 suggestion="Extract to helper function or use test.step() to avoid duplication"
             ))
         else:
-            seen[normalized] = line_num
+            seen[key] = line_num
 
     return findings
 
@@ -1387,7 +1346,6 @@ def review_file(filepath: str) -> List[Finding]:
     findings.extend(check_deep_import_paths(content, filepath))
     findings.extend(check_english_content(content, filepath))
     findings.extend(check_type_only_reexport(content, filepath))
-    findings.extend(check_assertion_scope(content, filepath))
     findings.extend(check_tag_path_consistency(content, filepath))
     
     # R23-R26 checks

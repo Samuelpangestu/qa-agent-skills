@@ -58,6 +58,49 @@ class DetectionTests(unittest.TestCase):
         for expression in ('// catch (e) {}', 'catch (e) { throw e; }', "const x = 'catch {}';"):
             self.assertEqual(review.check_empty_catch_typescript(expression, 'test.ts'), [])
 
+    def test_duplicate_steps_do_not_leak_between_tests(self):
+        content = """
+        test('@e2e opens dashboard', async ({ page }) => {
+            await page.goto(baseUrl);
+        });
+        it.only('@smoke opens home', async ({ page }) => {
+            await page.goto(baseUrl);
+        });
+        """
+        self.assertEqual(review.check_duplicate_test_steps(content, 'test.ts'), [])
+
+    def test_duplicate_steps_still_detect_within_callback(self):
+        content = """
+        test('@e2e reloads', async ({ page }) => {
+            await page.reload();
+            await page.reload();
+        });
+        test('@smoke reloads', async ({ page }) => {
+            await page.reload();
+        });
+        """
+        findings = review.check_duplicate_test_steps(content, 'test.ts')
+        self.assertEqual([(f.rule_id, f.location) for f in findings], [('R29', 'test.ts:4')])
+        self.assertEqual(review.check_duplicate_test_steps(
+            "// await page.reload();\nawait page.reload();\n", 'test.ts'), [])
+
+    def test_line_distance_is_not_assertion_scope_evidence(self):
+        content = """import { test, expect } from '@playwright/test';
+        test('@e2e submits form', async ({ page }) => {
+            await page.goto(baseUrl);
+        """ + "\n" * 12 + """
+            await page.getByRole('button', { name: 'Submit' }).click();
+            await expect(page, 'Submit should open dashboard').toHaveURL('/dashboard');
+        });
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'scope.spec.ts'
+            path.write_text(content)
+            self.assertEqual([f for f in review.review_file(str(path))
+                              if f.rule_id == 'CODE-QUAL-003'], [])
+        self.assertEqual(len(review.check_vacuous_assertion(
+            "test('@e2e does nothing', async () => {});", 'test.ts')), 1)
+
 
 if __name__ == '__main__':
     unittest.main()
