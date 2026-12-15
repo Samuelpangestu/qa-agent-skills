@@ -1,0 +1,140 @@
+[
+  {
+    "core": "web-consumer-fix",
+    "project": 501,
+    "kind": "positive",
+    "code_findings": 4,
+    "findings": [
+      {
+        "rule_id": "R10-URL",
+        "path": "tests/dummy-v153-url.spec.ts",
+        "line": 1,
+        "severity": "warning",
+        "evidence": "URL: https://service.invalid.dev/login"
+      },
+      {
+        "rule_id": "R23",
+        "path": "tests/dummy-v153-catch.spec.ts",
+        "line": 4,
+        "severity": "warning",
+        "evidence": "catch block contains no executable handling"
+      },
+      {
+        "rule_id": "R28",
+        "path": "tests/dummy-v153-nested.spec.ts",
+        "line": 5,
+        "severity": "suggestion",
+        "evidence": "expect has one argument and a matcher"
+      },
+      {
+        "rule_id": "R27",
+        "path": "tests/dummy-v153-name.spec.ts",
+        "line": 3,
+        "severity": "warning",
+        "evidence": "test('@e2e test1', ...)"
+      }
+    ],
+    "unplaced": 0
+  },
+  {
+    "core": "web-consumer-fix",
+    "project": 501,
+    "kind": "clean",
+    "code_findings": 0,
+    "findings": [],
+    "unplaced": 0
+  },
+  {
+    "core": "web-consumer-fix",
+    "project": 281,
+    "kind": "positive",
+    "code_findings": 1,
+    "findings": [
+      {
+        "rule_id": "R10-URL",
+        "path": "src/test/java/inadigital/dummy/DummyV153UrlTest.java",
+        "line": 4,
+        "severity": "warning",
+        "evidence": "URL: https://service.invalid.dev/login"
+      }
+    ],
+    "unplaced": 0
+  },
+  {
+    "core": "web-consumer-fix",
+    "project": 281,
+    "kind": "clean",
+    "code_findings": 0,
+    "findings": [],
+    "unplaced": 0
+  },
+  {
+    "core": "api-consumer-fix",
+    "project": 501,
+    "kind": "positive",
+    "code_findings": 4,
+    "findings": [
+      {
+        "rule_id": "R10-URL",
+        "path": "tests/dummy-v153-url.spec.ts",
+        "line": 1,
+        "severity": "warning",
+        "evidence": "URL: https://service.invalid.dev/login"
+      },
+      {
+        "rule_id": "R23",
+        "path": "tests/dummy-v153-catch.spec.ts",
+        "line": 4,
+        "severity": "warning",
+        "evidence": "catch block contains no executable handling"
+      },
+      {
+        "rule_id": "R28",
+        "path": "tests/dummy-v153-nested.spec.ts",
+        "line": 5,
+        "severity": "suggestion",
+        "evidence": "expect has one argument and a matcher"
+      },
+      {
+        "rule_id": "R27",
+        "path": "tests/dummy-v153-name.spec.ts",
+        "line": 3,
+        "severity": "warning",
+        "evidence": "test('@e2e test1', ...)"
+      }
+    ],
+    "unplaced": 0
+  },
+  {
+    "core": "api-consumer-fix",
+    "project": 501,
+    "kind": "clean",
+    "code_findings": 0,
+    "findings": [],
+    "unplaced": 0
+  },
+  {
+    "core": "api-consumer-fix",
+    "project": 281,
+    "kind": "positive",
+    "code_findings": 1,
+    "findings": [
+      {
+        "rule_id": "R10-URL",
+        "path": "src/test/java/inadigital/dummy/DummyV153UrlTest.java",
+        "line": 4,
+        "severity": "warning",
+        "evidence": "URL: https://service.invalid.dev/login"
+      }
+    ],
+    "unplaced": 0
+  },
+  {
+    "core": "api-consumer-fix",
+    "project": 281,
+    "kind": "clean",
+    "code_findings": 0,
+    "findings": [],
+    "unplaced": 0
+  }
+]

@@ -1,0 +1,71 @@
+import sys
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
+import consumer_output as contract
+import review as detector
+import severity_table as severity
+
+
+class ConsumerOutputTests(unittest.TestCase):
+    def setUp(self):
+        self.guard = SimpleNamespace(
+            strip_ungrounded_recommendations=lambda text, _: (text, []),
+            ungrounded_suggestion_reason=lambda replacement, original, visible: 'unsupported' if 'inventedValue' in replacement else None,
+        )
+
+    def normalize(self, source='', review='', inline=None):
+        return contract.normalize(review, inline or [], [('case.spec.ts', source, set(range(1, len(source.splitlines()) + 1)))], detector, severity, self.guard)
+
+    def test_r17_uses_table_for_summary_and_inline(self):
+        text = '### 🟢 SUGGESTION\n<details><summary>[R17] Vacuous assertion</summary>case.spec.ts:1</details>\n'
+        finding = dict(rule_id='R17', path='case.spec.ts', line=1, title='[R17] Vacuous', body='Check the business result', severity='suggestion')
+        result, inline = self.normalize(review=text, inline=[finding])
+        blocks = contract.finding_blocks(result)
+        self.assertEqual(len(blocks['WARNING']), 1)
+        self.assertEqual(blocks['SUGGESTION'], [])
+        self.assertEqual(inline[0]['severity'], severity.get_severity('R17').lower())
+        self.assertEqual(inline[0]['_policy_severity'], 'warning')
+
+    def test_r27_r28_cannot_be_lost_by_model_omission(self):
+        source = "test('test1', async () => {\n  expect(actual).toBe(expected);\n});"
+        result, inline = self.normalize(source)
+        actual = {(f['rule_id'], f['line'], f['evidence']) for f in inline}
+        expected = {(f.rule_id, int(f.location.rsplit(':', 1)[1]), f.evidence) for f in detector.review_content(source, 'case.spec.ts') if f.rule_id in severity.get_all_rules()}
+        self.assertEqual(actual, expected)
+        self.assertEqual({f['rule_id'] for f in inline}, {'R27', 'R28'})
+        for f in inline:
+            self.assertIn(f['rule_id'], result)
+            self.assertTrue(f['evidence'])
+
+    def test_empty_and_comment_only_catch_remain_r23_warning(self):
+        for body in ('', '/* intentional */', '// intentional\n'):
+            with self.subTest(body=body):
+                _, inline = self.normalize('try { work(); } catch (e) {' + body + '}')
+                self.assertTrue(any(f['rule_id'] == 'R23' and f['severity'] == 'warning' for f in inline))
+                self.assertTrue(all(f['suggestion'] is None for f in inline))
+
+    def test_unsupported_inline_replacement_is_removed(self):
+        finding = dict(path='case.spec.ts', line=1, title='Fix result', body='Use verified context', severity='warning', suggestion='return inventedValue;', original='return value;')
+        _, inline = self.normalize('return value;', inline=[finding])
+        self.assertIsNone(inline[0]['suggestion'])
+        self.assertNotIn('inventedValue', str(inline))
+
+    def test_title_is_summary_metadata_and_clean_has_zero_code_findings(self):
+        title = dict(rule_id='MR-FORMAT', path='case.spec.ts', line=1, title='[MR-FORMAT] Conventional title', body='Use a conventional title', severity='suggestion')
+        result, inline = self.normalize('// clean source', review='Findings: 1', inline=[title])
+        self.assertEqual(inline, [])
+        self.assertTrue(all(not b for b in contract.finding_blocks(result).values()))
+        self.assertIn('MR metadata (excluded from code findings)', result)
+        self.assertIn('Findings: 0', result)
+
+    def test_existing_unchanged_line_is_not_added_to_review(self):
+        result, inline = contract.normalize('', [], [('case.spec.ts', "test('test1', async () => {});", set())], detector, severity, self.guard)
+        self.assertEqual(inline, [])
+        self.assertTrue(all(not b for b in contract.finding_blocks(result).values()))
+
+
+if __name__ == '__main__':
+    unittest.main()

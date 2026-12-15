@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.4] - 2026-12-15
+
+- Add a consumer output contract that carries local detector rule IDs and evidence into final summary and inline findings at the exact reviewed source SHA.
+- Resolve R17/R23/R27/R28 severity through severity_table.py, retain empty/comment-only catches, remove unsupported replacement examples, and separate MR title metadata from code finding counts.
+- Expose review_content() for the consumer path without changing local detector checks. Consumer core integration and v1.5.4 pin are required to activate this contract.
+- Add six contract regressions. Offline consumer lab: local target carry-through 5/8, two clean controls zero code findings; live dummy and organic gates remain separate and pending.
+
 ## v1.5.2 — 2026-12-15
 
 - Correct arbitrary-TLD URL detection, generic names with tags, nested assertion/message parsing,
