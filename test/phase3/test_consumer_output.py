@@ -61,6 +61,26 @@ class ConsumerOutputTests(unittest.TestCase):
         self.assertIn('MR metadata (excluded from code findings)', result)
         self.assertIn('Findings: 0', result)
 
+    def test_prose_rule_id_is_not_lost_under_generic_model_category(self):
+        summary = '### 🟢 SUGGESTION\n<details><summary>[TESTING] Vacuous assertion - case.spec.ts:1</summary>Self comparison (R17).\n_(Diturunkan otomatis ke SUGGESTION: style)_</details>\n'
+        item = dict(path='case.spec.ts', line=1, title='[TESTING] Vacuous assertion', body='Self comparison (R17)', severity='suggestion')
+        result, inline = self.normalize(review=summary, inline=[item])
+        blocks = contract.finding_blocks(result)
+        self.assertEqual(len(blocks['WARNING']), 1)
+        self.assertEqual(blocks['SUGGESTION'], [])
+        self.assertIn('[R17]', result)
+        self.assertNotIn('Diturunkan otomatis', result)
+        self.assertEqual(inline[0]['severity'], 'warning')
+
+    def test_local_finding_coalesces_generic_model_category_at_same_location(self):
+        source = 'try { work(); } catch (e) {}'
+        summary = '### 🟢 SUGGESTION\n<details><summary>[CODE-QUALITY] Catch - case.spec.ts:1</summary>Empty catch (R23).</details>\n'
+        result, inline = self.normalize(source, review=summary)
+        blocks = contract.finding_blocks(result)
+        self.assertEqual(len(blocks['WARNING']), 1)
+        self.assertEqual(blocks['SUGGESTION'], [])
+        self.assertEqual(len(inline), 1)
+
     def test_file_scoped_local_finding_does_not_abort_consumer_review(self):
         source = '\n'.join(['await page.click(selector);', 'await page.fill(input, value);',
                             'await page.press(input, key);'] * 3)

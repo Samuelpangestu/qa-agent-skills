@@ -4,7 +4,7 @@ import html
 import re
 
 MANAGED_RULES = {"R17", "R17-VACUOUS", "R23", "R27", "R28"}
-RULE = re.compile(r"\[(R[0-9]+(?:-[A-Z]+)?|MR-FORMAT)\]", re.I)
+RULE = re.compile(r"(?<![A-Z0-9-])(R[0-9]+(?:-[A-Z]+)?|MR-FORMAT)(?![A-Z0-9-])", re.I)
 
 
 def rule_id(finding):
@@ -63,7 +63,9 @@ def normalize(review, inline, sources, detector, severity, guard):
                 metadata.append(block)
             elif rid in MANAGED_RULES:
                 level_from_table = severity.get_severity(rid)
-                block = re.sub(r"\b(?:BLOCKER|WARNING|SUGGESTION)\b", level_from_table, block)
+                block = re.sub(r"_\(Diturunkan otomatis ke SUGGESTION:.*?\)_", "", block, flags=re.S)
+                if f"[{rid}]" not in block:
+                    block = re.sub(r"(<summary[^>]*>)", lambda m: m.group(1) + f"[{rid}] ", block, count=1)
                 blocks_to_move.append((level_from_table, block))
             else:
                 kept.append(block)
@@ -106,8 +108,10 @@ def normalize(review, inline, sources, detector, severity, guard):
         inline.append(finding)
     for finding in local:
         level = severity.get_severity(finding["rule_id"])
-        blocks[level] = [b for b in blocks[level] if not (
-            "[" + finding["rule_id"] + "]" in b and finding["path"] + ":" + str(finding["line"]) in b)]
+        for previous_level in blocks:
+            blocks[previous_level] = [b for b in blocks[previous_level] if not (
+                (RULE.search(b) and RULE.search(b).group(1).upper() == finding["rule_id"])
+                and finding["path"] + ":" + str(finding["line"]) in b)]
         blocks[level].append(
             '<details>\n<summary>' + html.escape(finding["title"]) + '</summary>\n\n'
             + f'`{html.escape(finding["path"])}:{finding["line"]}`\n\n'
@@ -119,6 +123,8 @@ def normalize(review, inline, sources, detector, severity, guard):
         review += '\n\n### MR metadata (excluded from code findings)\n\n' + '\n\n'.join(metadata)
     review = re.sub(r'(?m)^([*-]?\s*(?:\*\*)?(?:Code )?Findings(?:\*\*)?:\s*)\d+',
                     lambda m: m.group(1) + str(sum(map(len, blocks.values()))), review)
+    review = re.sub(r"(?m)^- Security Issues:.*$",
+                    f"- Security Issues: {len(blocks['BLOCKER'])} | Quality Issues: {len(blocks['WARNING'])} | Suggestions: {len(blocks['SUGGESTION'])} (code only)", review)
     visible = '\n'.join(s[1] for s in sources)
     sanitized = []
     for finding in inline:
