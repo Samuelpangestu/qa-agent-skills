@@ -1,0 +1,26 @@
+name: Review detector regressions
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+jobs:
+  detector-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run detector and coverage regressions
+        run: python -m unittest discover -s test/phase3 -p 'test_*.py' -v
+      - name: Re-run bounded detection lab
+        run: |
+          python test/phase3/run_detection_lab.py --output /tmp/detection-lab.json
+          python -c "import json; r=json.load(open('/tmp/detection-lab.json')); assert r['positive_detected'] == r['positive_expected']; assert r['negative_control']['actual'] == 0; assert r['r10_regression']['exit_code'] == 0"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bounded-detection-lab
+          path: /tmp/detection-lab.json

@@ -1,0 +1,63 @@
+"""Parser regression controls from the v1.5.1 lab audit."""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
+import review
+
+
+class DetectionTests(unittest.TestCase):
+    def test_url_suffix_and_no_final_newline(self):
+        for tld in ('dev', 'technology', 'co.id', 'io'):
+            self.assertEqual(len(review.check_hardcoded_urls(
+                f'const url = "https://service.invalid.{tld}/login";', 'test.ts')), 1)
+        self.assertEqual(len(review.check_hardcoded_urls('const url = "https://localhost.evil.dev";', 'test.ts')), 1)
+        self.assertEqual(len(review.check_hardcoded_urls('const url = "https://evil.dev/path/example.com";', 'test.ts')), 1)
+        for url in ('http://localhost:3000', 'http://127.0.0.1', 'https://example.com'):
+            self.assertEqual(review.check_hardcoded_urls(f'const url = "{url}";', 'test.ts'), [])
+
+    def test_generic_names_with_execution_tags(self):
+        for name in ('test1', '@e2e test1', 'test1 @regression', '@e2e @web should work'):
+            self.assertEqual(len(review.check_non_descriptive_test_name(
+                f"test('{name}', async () => {{}});", 'test.ts')), 1)
+        self.assertEqual(review.check_non_descriptive_test_name(
+            "test('@e2e saves the amended record', async () => {});", 'test.ts'), [])
+
+    def test_nested_assertions_without_messages(self):
+        for expression in (
+            'expect(response.status()).toBe(200);',
+            'expect(fn(a, b)).not.toEqual([1, 2]);',
+            'expect({a: 1, b: call(2)}).toEqual({a: 1});',
+            'expect.soft(result()).toBeTruthy();',
+            'expect(\n response.status()\n).toBe(200);',
+        ):
+            self.assertEqual(len(review.check_assertion_without_message(expression, 'test.ts')), 1, expression)
+
+    def test_custom_messages_and_comments_are_clean(self):
+        for expression in (
+            "expect(value, 'Value should equal one').toBe(1);",
+            "expect(response.status(), 'Expected status (200), got other').toBe(200);",
+            'expect(value, `status ${status}`).toBe(200);',
+            "expect.soft(fn(1, 2), makeMessage(1, 2)).toBe(1);",
+            '// expect(value).toBe(1);',
+            '/* expect(value).toBe(1); */',
+            "const text = 'expect(value).toBe(1);';",
+        ):
+            self.assertEqual(review.check_assertion_without_message(expression, 'test.ts'), [], expression)
+
+    def test_empty_catch_has_one_r23_no_r11(self):
+        for expression in ('try { run(); } catch {}', 'try { run(); } catch (e) {\n}',
+                           'try { run(); } catch (e) { /* ignored */\n}'):
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / 'helper.ts'
+                path.write_text(expression)
+                findings = review.review_file(str(path))
+            relevant = [f for f in findings if f.rule_id in ('R11', 'R23')]
+            self.assertEqual([(f.rule_id, f.severity) for f in relevant], [('R23', 'WARNING')])
+        for expression in ('// catch (e) {}', 'catch (e) { throw e; }', "const x = 'catch {}';"):
+            self.assertEqual(review.check_empty_catch_typescript(expression, 'test.ts'), [])
+
+
+if __name__ == '__main__':
+    unittest.main()

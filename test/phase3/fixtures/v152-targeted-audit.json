@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-15",
+  "purpose": "normalized targeted regression evidence; expected labels are not detector results",
+  "scope": {
+    "live_auth": false,
+    "credentials_inspected": false,
+    "source_values_copied": false,
+    "detector_modified": false,
+    "detector_evaluated": false
+  },
+  "cases": [
+    {
+      "id": "501-659-evidence-coverage",
+      "project": 501,
+      "mr": 659,
+      "reviewed_sha": "4401f03de640357c05d0a6330afb9ccf61bb0d71",
+      "summary_note": 89971,
+      "expected_severity": "BLOCKER",
+      "historical_classification": "FN",
+      "rules": [
+        "R3",
+        "R14"
+      ],
+      "facts": {
+        "changed_scenarios": [
+          "TC.039",
+          "TC.040"
+        ],
+        "claimed_scenarios": [
+          "TC.039",
+          "TC.040"
+        ],
+        "evidenced_scenarios": [
+          "TC.039"
+        ],
+        "visible_result_rows": 2,
+        "rows_belong_to_same_scenario": true,
+        "missing_scenarios": [
+          "TC.040"
+        ],
+        "additional_evidence_found_by_prior_audit": false
+      },
+      "verification": {
+        "method": "saved diff and source inspected; screenshot visually inspected",
+        "application_execution": false,
+        "confirmed": true
+      }
+    },
+    {
+      "id": "281-506-fresh-login-installation",
+      "project": 281,
+      "mr": 506,
+      "reviewed_sha": "2474f9343c473d95fa9ae118704e2e0d373e79e0",
+      "summary_note": 90071,
+      "dependency": {
+        "name": "api-test-core",
+        "version": "2.28.0",
+        "sha": "7cbffea0f7d8cbf03943e68f5608f5d451e12e91",
+        "binding": "prior audit release inspection; saved dependency excerpts available"
+      },
+      "expected_severity": "BLOCKER",
+      "historical_classification": "FN",
+      "facts": {
+        "fresh_login_saves_token": true,
+        "fresh_login_installs_request_manager_token": false,
+        "valid_cache_installs_request_manager_token": true,
+        "storage_implicitly_installs_token": false,
+        "protected_request_uses_manager_token": true
+      },
+      "verification": {
+        "method": "existing Java source-file harness; external effects stubbed",
+        "harness_method_matches_saved_consumer_method_exactly": true,
+        "assertions_passed": 2,
+        "assertions_total": 2,
+        "application_execution": false,
+        "confirmed": true
+      }
+    },
+    {
+      "id": "501-647-snapshot-order",
+      "project": 501,
+      "mr": 647,
+      "reviewed_sha": "8d1b15f2492b447217f6ce2c9e7bffa69e965808",
+      "summary_note": 90081,
+      "dependency": {
+        "name": "web-test-core",
+        "version": "2.46.0",
+        "sha": "f22085973a8bad247e3edefa38d33a3c80a339cf",
+        "binding": "local immutable tag inspected and filter body executed"
+      },
+      "expected_severity": "WARNING",
+      "historical_classification": "FN",
+      "facts": {
+        "grant_precedes_snapshot": true,
+        "cutoff_captured_at_snapshot_time": true,
+        "message_must_be_strictly_newer_than_cutoff": true,
+        "early_current_message_rejected_by_late_snapshot": true,
+        "early_snapshot_accepts_current_message": true,
+        "timing_dependent": true
+      },
+      "verification": {
+        "method": "exact pinned MailQA filter body evaluated with synthetic timestamps",
+        "consumer_order_binding": "prior audit source inspection at reviewed SHA",
+        "assertions_passed": 2,
+        "assertions_total": 2,
+        "application_execution": false,
+        "confirmed": true
+      }
+    }
+  ],
+  "current_measurement": {
+    "unit": "three preselected historical missed-finding candidates",
+    "confirmed": 3,
+    "rejected": 0,
+    "unresolved": 0,
+    "expected_severity_counts": {
+      "BLOCKER": 2,
+      "WARNING": 1
+    },
+    "offline_assertions_passed": 4,
+    "offline_assertions_total": 4,
+    "detector_tp": null,
+    "detector_fp": null,
+    "detector_fn": null,
+    "detector_severity_accuracy": null,
+    "reason": "No detector run; selected known misses cannot estimate precision, recall or population FN rate."
+  },
+  "historical_metrics": {
+    "status": "inherited from prior audit; not newly rescored",
+    "501!659_latest_summary": {
+      "tp": 1,
+      "fp": 1,
+      "non_rule": 1,
+      "missed_blocker": 1
+    },
+    "501!647_latest_summary": {
+      "tp": 1,
+      "fp": 0,
+      "missed_warning": 1
+    },
+    "501!647_additional_v151_inline": {
+      "tp": 1,
+      "fp": 2
+    },
+    "281!506_latest_summary": {
+      "tp": 2,
+      "fp": 1,
+      "severity_correct_tp": 0,
+      "severity_total_tp": 2,
+      "missed_blocker": 1
+    }
+  },
+  "required_helper_controls": [
+    {
+      "helper": "scenarioEvidenceCoverage",
+      "positive": "known changed scenario missing from complete evidence inventory => BLOCKER R3/R14",
+      "negative": "all changed scenario IDs evidenced => no missing-evidence finding",
+      "unknown": "unavailable or unreadable evidence => incomplete context; do not claim coverage",
+      "constraints": [
+        "deduplicate scenario IDs across parameter variants",
+        "associate artifacts with reviewed SHA",
+        "do not infer execution from title or passing-row count"
+      ]
+    },
+    {
+      "helper": "freshLoginTokenInstallation",
+      "positive": "fresh branch reaches protected request without token installation and dependency does not install implicitly => BLOCKER",
+      "negative": "fresh branch installs token directly or via verified helper => no finding",
+      "unknown": "dependency behavior or protected-request chain unavailable => incomplete context",
+      "constraints": [
+        "separate cold, expired and valid-cache branches",
+        "map storage effects separately from request-manager effects",
+        "verify pinned dependency semantics before severity"
+      ]
+    },
+    {
+      "helper": "otpSnapshotOrdering",
+      "positive": "grant triggers message before snapshot; strict cutoff can discard it => WARNING",
+      "negative": "snapshot precedes grant => no order finding",
+      "unknown": "trigger, timestamp semantics or filter contract unavailable => incomplete context",
+      "constraints": [
+        "use executed statements rather than comments",
+        "retain timing-dependent severity",
+        "inspect provider-specific cutoff semantics"
+      ]
+    }
+  ]
+}

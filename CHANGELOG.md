@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.5.2 — 2026-12-15
+
+- Correct arbitrary-TLD URL detection, generic names with tags, nested assertion/message parsing,
+  and empty-catch mapping to R23 without changing policy severity or gate thresholds.
+- Add reproducible bounded lab and Python regression CI; distinguish pattern detection from
+  semantic review and consumer execution coverage.
+- Require per-scenario evidence, auth-branch propagation and response-capture ordering checks;
+  exclude non-rule advice from summary findings and TP credit.
+- Measure updated activity and all-open-at-pin re-review cohorts separately by project and
+  combined, with exact rules version/head matching and separate summary/inline coverage.
+- Organic precision, consumer availability, pin adoption and release lifecycle require their
+  own evidence. A passing local lab does not certify those gates.
+
+
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),

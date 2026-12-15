@@ -7,8 +7,8 @@ Usage:
     python3 review.py --diff <diff_file>      # Check files listed in a diff/patch
     python3 review.py --help
 
-This script runs the same checks as the MR reviewer, allowing developers
-to catch violations before opening a merge request.
+This script runs a bounded subset of pattern checks for developers before MR.
+Contextual MR review, execution evidence and dependency tracing are separate.
 
 Exit codes:
     0 — no BLOCKER found
@@ -26,6 +26,7 @@ import os
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 from typing import Dict, List, Tuple
 
 
@@ -100,14 +101,16 @@ def check_hardcoded_urls(content: str, filepath: str) -> List[Finding]:
     findings = []
     
     # Pattern for hardcoded URLs (excluding localhost for dev)
-    url_pattern = re.compile(r'https?://(?!localhost|127\.0\.0\.1)[a-zA-Z0-9.-]+\.(com|net|org|io|co\.id)[^\s\'"]*', re.IGNORECASE)
+    url_pattern = re.compile(r'https?://(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}[^\s\'"]*', re.IGNORECASE)
     
     for match in url_pattern.finditer(content):
         url = match.group(0)
         # Skip if it's in a comment or example
         line_start = content.rfind('\n', 0, match.start()) + 1
-        line = content[line_start:content.find('\n', match.end())]
-        if line.strip().startswith('//') or line.strip().startswith('#') or 'example.com' in url:
+        line_end = content.find('\n', match.end())
+        line = content[line_start:line_end if line_end >= 0 else len(content)]
+        host = urlsplit(url).hostname or ''
+        if line.strip().startswith(('//', '#')) or host in {'localhost', '127.0.0.1', 'example.com'} or host.endswith('.example.com'):
             continue
         
         # Skip if URL is inside resolveUtils.resolvedValue() or similar env resolver
@@ -465,33 +468,18 @@ def check_missing_step_annotation(content: str, filepath: str) -> List[Finding]:
 
 
 def check_empty_catch_typescript(content: str, filepath: str) -> List[Finding]:
-    """R11: Check for empty catch blocks in TypeScript"""
+    """R23: Empty catch blocks; R11 is reserved for exact error messages."""
+    if not filepath.endswith(('.ts', '.tsx', '.js')):
+        return []
     findings = []
-    
-    if not (filepath.endswith('.ts') or filepath.endswith('.tsx')):
-        return findings
-    
-    lines = content.split('\n')
-    
-    for i, line in enumerate(lines, 1):
-        # Match catch blocks
-        if re.search(r'catch\s*(\([^)]*\))?\s*\{', line):
-            # Check if catch block is empty (next non-empty line is closing brace)
-            j = i
-            while j < len(lines) and lines[j].strip() == '':
-                j += 1
-            
-            if j < len(lines) and lines[j].strip() == '}':
-                findings.append(Finding(
-                    rule_id="R11",
-                    severity=WARNING,
-                    title="Empty catch block detected",
-                    location=f"{filepath}:{i}",
-                    evidence=line.strip(),
-                    impact="Empty catch blocks silently swallow errors, making debugging difficult and hiding potential issues",
-                    suggestion="Add error handling: catch (error) { console.error('Operation failed:', error); throw error; } or handle specific error cases"
-                ))
-    
+    for match in re.finditer(r'\bcatch\s*(\([^)]*\))?\s*\{\s*\}', mask_js_literals(content)):
+        line = content[:match.start()].count('\n') + 1
+        findings.append(Finding(
+            rule_id="R23", severity=WARNING, title="Empty catch block detected",
+            location=f"{filepath}:{line}", evidence="catch block contains no executable handling",
+            impact="Empty catch blocks silently swallow errors and hide test failures",
+            suggestion="Handle the error or re-throw it",
+        ))
     return findings
 
 
@@ -1027,18 +1015,6 @@ def check_error_handling(content: str, filepath: str) -> List[Finding]:
         if stripped.startswith('//') or stripped.startswith('/*') or stripped.startswith('*'):
             continue
         
-        # Pattern 1: Empty catch blocks
-        if re.search(r'catch\s*\([^)]*\)\s*\{\s*\}', line):
-            findings.append(Finding(
-                rule_id="R23",
-                severity=WARNING,
-                title="Empty catch block detected",
-                location=f"{filepath}:{i}",
-                evidence=line.strip(),
-                impact="Empty catch blocks silently swallow errors, making debugging difficult",
-                suggestion="Add error handling: catch (error) { console.error('Operation failed:', error); throw error; }"
-            ))
-        
         # Pattern 2: Catch with only console.log (no re-throw or recovery)
         if re.search(r'catch\s*\([^)]*\)\s*\{\s*console\.log\([^)]*\)\s*\}', line):
             findings.append(Finding(
@@ -1272,7 +1248,8 @@ def check_non_descriptive_test_name(content: str, filepath: str) -> List[Finding
     test_pattern = re.compile(r"(test|it)\s*\(\s*['\"]([^'\"]+)['\"]", re.IGNORECASE)
 
     for match in test_pattern.finditer(content):
-        test_name = match.group(2).strip().lower()
+        test_name = re.sub(r'(?<!\S)@[\w:-]+\b', '', match.group(2))
+        test_name = ' '.join(test_name.lower().split())
 
         for pattern in non_descriptive_patterns:
             if re.fullmatch(pattern, test_name, re.IGNORECASE):
@@ -1291,32 +1268,61 @@ def check_non_descriptive_test_name(content: str, filepath: str) -> List[Finding
     return findings
 
 
+def mask_js_literals(content: str) -> str:
+    """Keep offsets and delimiters while hiding comments and string contents."""
+    pattern = r"//[^\n]*|/\*[\s\S]*?\*/|\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`"
+    def mask(match):
+        value = match.group()
+        hidden = ''.join('\n' if char == '\n' else ' ' for char in value)
+        # A literal remains an argument even when it contains only punctuation.
+        return hidden if value.startswith(('/',)) else 'x' + hidden[1:]
+    return re.sub(pattern, mask, content)
+
+
+def call_arguments(code: str, start: int):
+    """Return the closing offset and top-level argument spans of a balanced call."""
+    stack = [')']
+    parts = []
+    part = start + 1
+    pairs = {'(': ')', '[': ']', '{': '}'}
+    for offset in range(start + 1, len(code)):
+        char = code[offset]
+        if char in pairs:
+            stack.append(pairs[char])
+        elif char in ')]}':
+            if char != stack.pop():
+                return None
+            if not stack:
+                if code[part:offset].strip():
+                    parts.append((part, offset))
+                return offset, parts
+        elif char == ',' and len(stack) == 1:
+            parts.append((part, offset))
+            part = offset + 1
+    return None
+
+
 def check_assertion_without_message(content: str, filepath: str) -> List[Finding]:
-    """R28: Check for expect() assertions without custom failure message (second argument)"""
+    """R28: Inspect expect's arguments separately from nested calls and matchers."""
+    if not filepath.endswith(('.ts', '.tsx', '.js')):
+        return []
     findings = []
-
-    if not (filepath.endswith('.ts') or filepath.endswith('.tsx') or filepath.endswith('.js')):
-        return findings
-
-    assertion_pattern = re.compile(
-        r'(?:await\s+)?expect\s*\([^)]+\)\s*\.\s*(to[a-zA-Z]+|not\.to[a-zA-Z]+)\s*\([^)]*\)\s*(?:;|(?=\s*(?:$|\n|//)))',
-        re.MULTILINE
-    )
-
-    for match in assertion_pattern.finditer(content):
-        full_match = match.group(0)
-        if full_match.count(',') < 2:
-            line_num = content[:match.start()].count('\n') + 1
-            findings.append(Finding(
-                rule_id="R28",
-                severity=SUGGESTION,
-                title="Assertion missing custom failure message",
-                location=f"{filepath}:{line_num}",
-                evidence=full_match.strip()[:80],
-                impact="Assertions without custom messages make test failures harder to diagnose",
-                suggestion="Add failure message: expect(value).toBe(expected, 'Should match expected value')"
-            ))
-
+    code = mask_js_literals(content)
+    for match in re.finditer(r'\bexpect(?:\.soft)?\s*\(', code):
+        parsed = call_arguments(code, match.end() - 1)
+        if parsed is None:
+            continue
+        end, args = parsed
+        matcher = re.match(r'\s*\.(?:(?:not|resolves|rejects)\s*\.\s*)*to[A-Za-z]+\s*\(', code[end + 1:])
+        if not matcher or len(args) != 1:
+            continue
+        line = content[:match.start()].count('\n') + 1
+        findings.append(Finding(
+            rule_id="R28", severity=SUGGESTION, title="Assertion missing custom failure message",
+            location=f"{filepath}:{line}", evidence="expect has one argument and a matcher",
+            impact="Assertions without custom messages make failures harder to diagnose",
+            suggestion="Add the message as expect's second argument: expect(value, 'Expected result').toBe(expected)",
+        ))
     return findings
 
 

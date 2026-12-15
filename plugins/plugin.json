@@ -1,6 +1,6 @@
 {
   "name": "qa-agent-skills",
-  "version": "1.5.0",
+  "version": "1.5.2",
   "description": "Koleksi skill AI agent untuk QA: web automation, test management, test planning, UAT, dan reporting",
   "author": {
     "name": "Samuel Pangestu",
@@ -68,7 +68,7 @@
       "description": "Memastikan code mematuhi rule AI review (R1-R21) sehingga minim feedback dari AI reviewer",
       "path": "skills/ai-review-compliance/SKILL.md",
       "category": "compliance",
-      "version": "1.0.0"
+      "version": "1.1.1"
     },
     {
       "name": "qa-skills-testing",

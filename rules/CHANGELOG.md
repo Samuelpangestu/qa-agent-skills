@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-15 — Review evidence and measurement clarification
+
+- Existing R3/R14 evidence must cover each changed scenario and shared-helper branch.
+- Trace fresh/cached authentication into the actual request manager; reproduce capture races
+  before using existing SCOPE-ERROR / R19-FLAKY classifications.
+- Keep dormant-open re-review in the cohort; separate project totals, summaries, inline and
+  historical SHA findings. Non-rule recommendations receive no precision TP credit.
+- Local empty-catch mapping is corrected from legacy R11 to existing R23 WARNING. Rule
+  severity and release gates are unchanged. Reported to Pingu before merge.
+
+
 All notable changes to the QA Agent Skills rules will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
