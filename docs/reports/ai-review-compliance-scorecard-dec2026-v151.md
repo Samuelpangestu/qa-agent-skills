@@ -2,15 +2,15 @@
 
 **Verdict: NO-GO provisional. Komposit <90 untuk keputusan ini; tidak ada klaim komposit lolos atau nilai komposit final yang telah tersertifikasi.**
 
-## Current v1.5.5 adoption (15 December 2026)
+## Current v1.5.5 adoption and live verification (15 December 2026)
 
-Immutable annotated tage8435e932339d8713329e117e8c5522b5822b705 ->48448f020a75bee089770b3bd8b332d697b18e4f independently verified origin/GitHub fork;124 branch/tag refs equal at read-back. Pin501!674 merged13:02:36.470Z at190ddd1d53285f328b3664aa9a294d49db989b43;281!516 merged13:02:44.490Z ate09b0fdaa6e395d0ced10b8f700f6e46d18864ec. Exact-ref/source-SHA summaries90224/90226 and6/6jobs verified. Pin availability2/2 is maintenance evidence only.
+Immutable annotated tag `e8435e932339d8713329e117e8c5522b5822b705` -> `48448f020a75bee089770b3bd8b332d697b18e4f` verified 1:1 on origin/GitHub `peruri-qa` fork (125/125 branch/tag refs identical at read-back). Pin `501 !674` merged `13:02:36.470Z` at `190ddd1d53285f328b3664aa9a294d49db989b43`; `281 !516` merged `13:02:44.490Z` at `e09b0fdaa6e395d0ced10b8f700f6e46d18864ec`. Exact-ref/source-SHA summaries `90224`/`90226` and `6/6` jobs verified; both consumer `main` `.gitlab-ci.yml` files verified at `QA_RULES_REF="${QA_RULES_REF:-v1.5.5}"`.
 
-Fresh v155organic **0/7** (web0/3,API0/4) at2026-12-15T13:04:35.222436+00:00; same seven eligible developer MRs as prior adoption snapshot, no qualifying v155/head summary. Organic precision/severity/semantic recall remain unmeasured. v1540/7 remains separate historical evidence. v154 controlled6/8 with severity/repairFAIL is published in mergedPR115; v15542regressions/local31/31 and captured replay are offline evidence only, live dummies pending owner. NO-GO and finalaudit_complete=false.
+Live controlled dummy retest (`501 !675/!676`, `281 !517/!518`) completed: `12/12` jobs success, `4/4` summaries exact `qa-agent-skills@v1.5.5` (`10 rule card(s), 4 knowledge entrie(s)`) + exact head SHA, controlled availability `6/6` (2 pins + 4 dummies), `UNAVAILABLE=0`. Consumer primary detection `6/8` (`4/4` web, `2/4` Java API) vs strict local detector `5/8` (`4/4` web, `1/4` Java API); web auxiliary `2/2` vs `1/2` local; incidental Java `R17` `1/1`; clean controls `0/2` code FP (`APPROVED`, `[MR-FORMAT]` metadata only). All five v1.5.4 output/normalization defects (`R17` table severity in summary+inline, local/model duplicate coalescing, `R23` handle-or-rethrow repair, unsupported snippet stripping, clean metadata isolation) are verified fixed live. All 4 dummies closed unmerged (`merged_at: null`), all 4 `dummy/*` branches `404`. Pre-existing Java `R27`/`R28` misses and local Java `R23` gap remain open.
 
-Existing task12dec545 targetv1.5.5; same binding/hourly interval and next20:14:23 WIB. Fresh heartbeat and independent model-free healthhealthy. Exclude new501!674/!675/!676 and281!516/!517/!518 plus all old pins/dummies; developer!670 remains eligible. Dummy scoring/cleanup and any further fix/release stay with existing owner. No developer MR or HB mutation.
+Organic v1.5.5 coverage remains **0/7** (web `0/3`: `!647`/`!663`/`!670`; API `0/4`: `!452`/`!453`/`!458`/`!506`); organic precision, severity accuracy, missed-BLOCKER rate, and full round semantic lab remain unmeasured/incomplete. Monitoring continues via `feb09255-9774-415f-a97e-79d70805be4c` (after `4d73b50c` limit failure). **Verdict remains NO-GO** (`finalaudit_complete=false`).
 
-[Adoption and fresh organic receipt](v155-organic-adoption.md), [inventory](v155-organic-inventory.json), [measured coverage](v155-organic-measured.json).
+[Release verification](v155-release-verification.md), [controlled retest adjudication](v155-retest-adjudication.md), [adoption and fresh organic receipt](v155-organic-adoption.md), [inventory](v155-organic-inventory.json), [measured coverage](v155-organic-measured.json).
 
 ## Historical v1.5.4 adoption (15 December 2026)
 
@@ -34,7 +34,7 @@ Version cohorts remain separate:
 |v1.5.2|0/6 (5010/2,2810/4), snapshot11:55:55Z|Local31/31; consumer dummy5/8 strict; clean0 code +1 title each|NO-GO historical|
 |v1.5.3|0/6 (5010/2,2810/4), historical12:33:17Z snapshot|Local31/31;30 regressions pass; consumer dummy4/8 strict; clean0 code +1 title each|NO-GO historical|
 |v1.5.4|0/7 (5010/3,2810/4), historical12:52:11Z snapshot|Controlled6/8; clean0code; severity/repairFAIL, see v154 ledger|NO-GO historical|
-|v1.5.5|0/7 (5010/3,2810/4), current adoption snapshot|Captured-output/offline replay only; live dummy owner in-flight|NO-GO current|
+|v1.5.5|0/7 (501 0/3, 281 0/4), current organic snapshot|42 regressions + 31/31 lab; live dummy 6/8 primary, 2/2 aux, 1/1 inc R17, 0/2 clean FP; 5 output fixes verified|NO-GO current|
 
 At the historical12:33:17Z snapshot, the v1.5.3 eligible cohort was501!647/!663 and281!452/!453/!458/!506. No matching v1.5.3/current-headSHA organic summary was observed. Organic availability has no attempt denominator; precision, semantic recall, severity and missed-finding rates are unmeasured. Empty findings arrays in coverage metadata mean not adjudicated, not zero defects. Pin/dummy attempts never enter organic precision. Full provenance: [v1.5.3 release](v153-release-verification.md), [coverage inventory](v153-organic-inventory.json), [measured coverage](v153-organic-measured.json).
 
@@ -92,4 +92,4 @@ Scope perubahan docs-only melalui branch + PR, merge hanya bila checks hijau, la
 
 Ledger adjudication lengkap dan sumber immutable: [finding audit](../outbox/SCORECARD-V151-FINDING-AUDIT-15DEC2026.md). Lab detail: [lab receipt](../outbox/SCORECARD-V151-LAB-15DEC2026.md). Publication/read-back: [Confluence receipt](../outbox/SCORECARD-V151-CONFLUENCE-15DEC2026.md). Handoff: [v23](../handoff/SCORECARD-V151-V23-15DEC2026.md).
 
-Confluence canonical mirror: https://digitalperuri.atlassian.net/wiki/pages/viewpage.action?pageId=1315766275 (v1.5.5 adoption update; publication receipt in v155-organic-adoption.md). Repo scorecard dan bagian canonical scorecard Confluence harus identik. Histori PR #100/#101/#102/#103/#104 bukan validasi pribadi Samuel.
+Confluence canonical mirror: https://digitalperuri.atlassian.net/wiki/pages/viewpage.action?pageId=1315766275 (v1.5.5 controlled verification + NO-GO update; publication receipt in v155-confluence-readback.json). Repo scorecard dan bagian canonical scorecard Confluence harus identik. Histori PR #100/#101/#102/#103/#104 bukan validasi pribadi Samuel.

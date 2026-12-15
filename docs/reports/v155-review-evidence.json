@@ -97,10 +97,27 @@
       {
         "id": 31999,
         "name": "ai_code_review",
-        "status": "running"
+        "status": "success"
       }
     ],
-    "notes": []
+    "notes": [
+      {
+        "id": 90244,
+        "body": "<!-- ai-mr-review:inadigital-api -->\n## \ud83e\udd16 AI Code Review\n\n`63353978` \u00b7 `dummy/v155-positive-retest` \u2192 `main` \u00b7 core `api-test-core@main` \u00b7 `inadigital/inadigital-pro`\n4 file diubah \u00b7 0 peer file \u00b7 0 class di-import\nQA rules: qa-agent-skills@v1.5.5 (10 rule card(s), 4 knowledge entrie(s))\n\n### Executive Summary\n\n**Perubahan:** Penambahan empat file dummy test untuk memvalidasi parser statis dan aturan review AI v1.5.5 (empty catch, hardcoded URL, vacuous assertion, dan nested helper).\n\n**Quick Stats:**\n- Files Changed: 4\n- Java Files: 4 | Feature Files: 0 | Config: 0\n- Security Issues: 0 | Quality Issues: 3 | Suggestions: 0 (code only)\n\n**MR Hygiene:**\n- Title Format: Invalid (tidak mengikuti conventional commit), namun sesuai kebijakan repo ini tidak menggunakan auto-versioning.\n- Version Impact: tidak relevan (repo tanpa auto-versioning)\n- Test Evidence: Skip (dummy MR untuk static parser fixtures, tidak ada eksekusi aplikasi)\n- Impacted Scenario Test: Tidak relevan (file dummy)\n\n---\n\n### MR Format & Test Evidence\n\n> **Status:** Ditemukan 1 issue (SUGGESTION)\n\n**Title & Versioning Check:**\n- Title saat ini: `[TEST][DO NOT MERGE] v1.5.5 positive review retest`\n- Expected format: `<type>(<scope>): <description>`\n- Predicted version impact: tidak relevan (repo tanpa auto-versioning)\n- Assessment: Format title tidak mengikuti conventional commit, tetapi karena repo tidak memakai auto-versioning, ini hanya berstatus SUGGESTION `[MR-FORMAT]`.\n\n**Test Evidence Check:**\n- MR description mencantumkan hasil test: Skip (dummy MR)\n- Test command/status/scope jelas: Tidak (synthetic static parser fixtures)\n- Hasil test tampak diperbarui setelah update code: Tidak relevan\n- Format evidence: Tidak ada\n\n**Impacted Scenario Check:**\n- Scenario/project terdampak yang terdeteksi: Tidak ada (file dummy)\n- Test yang seharusnya dicantumkan: Tidak ada\n\n---\n\n### \ud83d\udd34 BLOCKER\n\n> **Status:** 0 code findings\n\n\n\n### \ud83d\udfe1 WARNING\n\n> **Status:** 3 code findings\n\n<details>\n<summary>[R23] <b>[CODE-QUALITY] Empty Catch Block</b> - `src/test/java/inadigital/dummy/DummyV155CatchTest.java:7`</summary>\n\n**Masalah:**\nCatch block kosong tanpa logging, re-throw, atau komentar penjelasan. Ini melanggar R23 (Error Handling) karena menyembunyikan kegagalan eksekusi `action.run()` dan membuat debug mustahil.\n\n**Dampak:**\n- Test bisa lulus atau gagal tanpa konteks yang jelas.\n- Melanggar prinsip *easy to debug*.\n\n**Code Saat Ini:**\n```java\n        } catch (RuntimeException error) {\n        }\n```\n\n**Fix:** Handle or rethrow the error; comments alone are not executable recovery.\n\n</details>\n\n<details>\n<summary>[R17] <b>[TESTING] Vacuous Assertion</b> - `src/test/java/inadigital/dummy/DummyV155NestedTest.java:9`</summary>\n\n**Masalah:**\nAssertion `assertEquals(200, statusOf(200))` adalah vacuous (R17) karena method `statusOf(int value)` hanya mengembalikan nilai yang sama persis (`return value;`). Ini tidak membuktikan tujuan bisnis apa pun, hanya memverifikasi bahwa method mengembalikan inputnya.\n\n**Dampak:**\n- Test tidak memvalidasi behavior yang sebenarnya.\n- Memberikan rasa aman palsu (false sense of security).\n\n**Code Saat Ini:**\n```java\n    @Test\n    public void reportsResponseStatus() {\n        assertEquals(200, statusOf(200));\n    }\n\n    private int statusOf(int value) {\n        return value;\n    }\n```\n\n**Cara Fix:**\nPastikan method `statusOf` melakukan pemrosesan nyata atau assertion memverifikasi nilai yang berasal dari sumber eksternal (misal: response API).\n\n**Code Rekomendasi:**\n> _Contoh kode dihapus karena tidak didukung diff/context. Gunakan kode yang terverifikasi._\n\n\n</details>\n\n<details>\n<summary>[R10-URL] Hardcoded URL detected</summary>\n\n`src/test/java/inadigital/dummy/DummyV155UrlTest.java:4`\n\n**Evidence:** <code>URL: https://service.invalid.dev/login</code>\n\nURLs should come from centralized config (environment variables, config files) to support multiple environments (dev/staging/prod)\n\n</details>\n\n### \ud83d\udfe2 SUGGESTION\n\n> **Status:** 0 code findings\n\n\n\n### Final Recommendation\n\n**Status:** APPROVED WITH SUGGESTIONS\n\n**Reasoning:** See the verified code findings above. MR title advice is metadata and excluded from code finding counts.\n\n\n\n### MR metadata (excluded from code findings)\n\n<details>\n<summary><b>[MR-FORMAT] MR Title Format</b> - `MR Metadata`</summary>\n\n**Saran:**\nJudul MR `[TEST][DO NOT MERGE] v1.5.5 positive review retest` tidak mengikuti format conventional commit `<type>(<scope>): <description>`. Meskipun repo ini tidak menggunakan auto-versioning sehingga tidak akan memblokir merge, penggunaan format standar tetap disarankan untuk konsistensi dan kejelasan histori.\n\n**Recommended:**\n`test(dummy): add static parser fixtures for v1.5.5 review`\n</details>\n\n> \ud83d\udccc 3 temuan diposting sebagai komentar inline di baris kode.\n\n<!-- ai-review-sha:633539786afa53c648761e9409c445c3fec209f3 -->"
+      },
+      {
+        "id": 90243,
+        "body": "<!-- ai-mr-review:inadigital-api -->\n**\ud83d\udfe1 WARNING** \u00b7 [R10-URL] Hardcoded URL detected\n\nURLs should come from centralized config (environment variables, config files) to support multiple environments (dev/staging/prod)\n\n**Evidence:** <code>URL: https://service.invalid.dev/login</code>"
+      },
+      {
+        "id": 90242,
+        "body": "<!-- ai-mr-review:inadigital-api -->\n**\ud83d\udfe1 WARNING** \u00b7 [R17] Vacuous assertion (R17)\n\nAssertion ini vacuous karena method statusOf hanya mengembalikan nilai inputnya. Ini tidak membuktikan tujuan bisnis apa pun dan memberikan rasa aman palsu.\n\n**Evidence:** <code>        assertEquals(200, statusOf(200));</code>"
+      },
+      {
+        "id": 90241,
+        "body": "<!-- ai-mr-review:inadigital-api -->\n**\ud83d\udfe1 WARNING** \u00b7 [R23] Empty catch block tanpa handling\n\nCatch swallows errors without executable handling. Handle or rethrow the error; comments alone are not recovery.\n\n**Evidence:** <code>        } catch (RuntimeException error) {</code>"
+      }
+    ]
   },
   {
     "project": 281,
@@ -110,19 +127,24 @@
       {
         "id": 32004,
         "name": "approval_gate",
-        "status": "pending"
+        "status": "success"
       },
       {
         "id": 32003,
         "name": "static_checks",
-        "status": "pending"
+        "status": "success"
       },
       {
         "id": 32002,
         "name": "ai_code_review",
-        "status": "running"
+        "status": "success"
       }
     ],
-    "notes": []
+    "notes": [
+      {
+        "id": 90246,
+        "body": "<!-- ai-mr-review:inadigital-api -->\n## \ud83e\udd16 AI Code Review\n\n`b0bc52e9` \u00b7 `dummy/v155-clean-retest` \u2192 `main` \u00b7 core `api-test-core@main` \u00b7 `inadigital/inadigital-pro`\n1 file diubah \u00b7 0 peer file \u00b7 0 class di-import\nQA rules: qa-agent-skills@v1.5.5 (10 rule card(s), 4 knowledge entrie(s))\n\n### Executive Summary\n\n**Perubahan:** Penambahan file dummy test `DummyV155CleanTest.java` untuk keperluan static parser fixture tanpa eksekusi aplikasi atau autentikasi.\n\n**Quick Stats:**\n- Files Changed: 1\n- Java Files: 1 | Feature Files: 0 | Config: 0\n- Security Issues: 0 | Quality Issues: 0 | Suggestions: 0 (code only)\n\n**MR Hygiene:**\n- Title Format: Invalid (tidak mengikuti conventional commit) - namun sesuai kebijakan repo, ini hanya SUGGESTION.\n- Version Impact: tidak relevan (repo tanpa auto-versioning)\n- Test Evidence: Missing - namun deskripsi menyatakan ini adalah synthetic static parser fixture tanpa eksekusi, sehingga evidence tidak diwajibkan.\n- Impacted Scenario Test: N/A (dummy file)\n\n---\n\n### MR Format & Test Evidence\n\n> **Status:** Ditemukan 1 issue (SUGGESTION)\n\n**Title & Versioning Check:**\n- Title saat ini: `[TEST][DO NOT MERGE] v1.5.5 clean review retest`\n- Expected format: `<type>(<scope>): <description>`\n- Predicted version impact: tidak relevan (repo tanpa auto-versioning)\n- Assessment: Title tidak mengikuti conventional commit, namun sesuai kebijakan repo, masalah format title paling tinggi berstatus SUGGESTION dan tidak memblokir pipeline atau memicu version bump.\n\n**Test Evidence Check:**\n- MR description mencantumkan hasil test: Tidak (Synthetic static parser fixtures, no application/auth execution)\n- Test command/status/scope jelas: Tidak relevan\n- Hasil test tampak diperbarui setelah update code: Tidak relevan\n- Format evidence: Tidak ada (dikecualikan karena dummy/static fixture)\n\n**Impacted Scenario Check:**\n- Scenario/project terdampak yang terdeteksi: Tidak ada (file dummy)\n- Test yang seharusnya dicantumkan: Tidak ada\n\n---\n\n### \ud83d\udd34 BLOCKER\n\n> **Status:** 0 code findings\n\n\n\n### \ud83d\udfe1 WARNING\n\n> **Status:** 0 code findings\n\n\n\n### \ud83d\udfe2 SUGGESTION\n\n> **Status:** 0 code findings\n\n\n\n### Final Recommendation\n\n**Status:** APPROVED\n\n**Reasoning:** See the verified code findings above. MR title advice is metadata and excluded from code finding counts.\n\n\n\n### MR metadata (excluded from code findings)\n\n<details>\n<summary><b>[MR-FORMAT] Format Judul MR</b> - `MR Title`</summary>\n\n**Saran:**\nJudul MR saat ini (`[TEST][DO NOT MERGE] v1.5.5 clean review retest`) tidak mengikuti format conventional commit `<type>(<scope>): <description>`. Meskipun repo ini tidak menggunakan auto-versioning sehingga tidak akan memblokir pipeline, penggunaan format standar tetap disarankan untuk konsistensi riwayat commit dan kemudahan pembacaan.\n\n**Current:**\n```text\n[TEST][DO NOT MERGE] v1.5.5 clean review retest\n```\n\n**Recommended:**\n```text\ntest(dummy): add v1.5.5 clean review static parser fixture\n```\n\n**Benefit:** Konsistensi dengan standar conventional commit dan memudahkan pelacakan riwayat perubahan.\n\n</details>\n\n<!-- ai-review-sha:b0bc52e93cde550f7e830f737439b4520294f80c -->"
+      }
+    ]
   }
 ]
