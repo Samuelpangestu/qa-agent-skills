@@ -5,6 +5,10 @@
 **Source thread:** 83d6891f (rujukan inbox; lookup T3 saat koreksi mengembalikan thread_not_found). Rujukan 4cc3d936 pada handoff lama salah.
 **Baseline:** v1.5.1 @ 471e2c2. Dokumen ini menggantikan verdict GO dan skor 96/100 dari PR #100, merge 8c979db.
 
+## Pending-evidence audit update: 15 December 2026
+
+NO-GO. Fixed-cohort summary groups now **TP9 + FP3 + pending4 =16**; upper bound precision **13/16=81.25%**, not final measured precision. AdditionalFP501!659 config relocation/alias concern contradicted by root config/index.ts export and tsconfig baseUrl. Four groups remain pending; full FN/security/schema/lab audit unfinished. GitLab returns empty diff for three new large281 feature files despite overflow=false; raw reviewed-SHA contents must be audited. Never treat empty API diff as pre-existing code. [Evidence receipt](../outbox/SCORECARD-V151-AUDIT-RECEIPT-15DEC2026.md).
+
 ## Finding audit update: 15 December 2026
 
 **NO-GO** for the fixed n10 cohort: latest-summary groups16 = TP9 + FP2 + pending5. Precision upper bound **14/16=87.5%**, below95%, even if all5 pending prove TP. This is a group-level bound, not final measured precision. Partial TP severity **8/9** correct; one WARNING should be SUGGESTION absent concrete impact. FN/full lab remain incomplete; no composite score.
