@@ -1,0 +1,58 @@
+[
+  {
+    "project": 501,
+    "mr": 674,
+    "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/674",
+    "source_sha": "4a68ef41a8feae11980fee1fbdf83d78282d0375",
+    "branch": "chore/pin-qa-rules-v1.5.5",
+    "pipeline": 17543,
+    "jobs": [
+      {
+        "id": 31989,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 31988,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 31987,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ],
+    "summary_note": 90224,
+    "merge_sha": "190ddd1d53285f328b3664aa9a294d49db989b43",
+    "merged_at": "2026-12-15T13:02:36.470Z"
+  },
+  {
+    "project": 281,
+    "mr": 516,
+    "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/516",
+    "source_sha": "9339d55ddb18670b23c5efbef674e461e90c4c62",
+    "branch": "chore/pin-qa-rules-v1.5.5",
+    "pipeline": 17544,
+    "jobs": [
+      {
+        "id": 31992,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 31991,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 31990,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ],
+    "summary_note": 90226,
+    "merge_sha": "e09b0fdaa6e395d0ced10b8f700f6e46d18864ec",
+    "merged_at": "2026-12-15T13:02:44.490Z"
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "project": 501,
+    "source_mr": 672,
+    "counts": {
+      "BLOCKER": 0,
+      "WARNING": 5,
+      "SUGGESTION": 1
+    },
+    "inline_rules": [
+      {
+        "rule_id": "R17",
+        "path": "tests/dummy-v154-vacuous.spec.ts",
+        "line": 4,
+        "severity": "warning"
+      },
+      {
+        "rule_id": "R10-URL",
+        "path": "tests/dummy-v154-url.spec.ts",
+        "line": 1,
+        "severity": "warning"
+      },
+      {
+        "rule_id": "R23",
+        "path": "tests/dummy-v154-catch.spec.ts",
+        "line": 4,
+        "severity": "warning"
+      },
+      {
+        "rule_id": "R27",
+        "path": "tests/dummy-v154-name.spec.ts",
+        "line": 3,
+        "severity": "warning"
+      },
+      {
+        "rule_id": "R23",
+        "path": "tests/dummy-v154-comment-catch.spec.ts",
+        "line": 4,
+        "severity": "warning"
+      },
+      {
+        "rule_id": "R28",
+        "path": "tests/dummy-v154-nested.spec.ts",
+        "line": 5,
+        "severity": "suggestion"
+      }
+    ],
+    "r17_verified": true
+  },
+  {
+    "project": 281,
+    "source_mr": 514,
+    "counts": {
+      "BLOCKER": 0,
+      "WARNING": 3,
+      "SUGGESTION": 0
+    },
+    "inline_rules": [
+      {
+        "rule_id": "R17",
+        "path": "src/test/java/inadigital/dummy/DummyV154NestedTest.java",
+        "line": 9,
+        "severity": "warning"
+      },
+      {
+        "rule_id": "R10-URL",
+        "path": "src/test/java/inadigital/dummy/DummyV154UrlTest.java",
+        "line": 4,
+        "severity": "warning"
+      }
+    ],
+    "r17_verified": true
+  }
+]
