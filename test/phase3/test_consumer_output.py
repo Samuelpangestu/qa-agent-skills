@@ -61,6 +61,16 @@ class ConsumerOutputTests(unittest.TestCase):
         self.assertIn('MR metadata (excluded from code findings)', result)
         self.assertIn('Findings: 0', result)
 
+    def test_summary_rule_is_carried_into_inline_copy_without_id(self):
+        summary = '### 🟢 SUGGESTION\n<details><summary>[TESTING] Vacuity - case.spec.ts:1</summary>Self comparison (R17).</details>\n'
+        item = dict(path='case.spec.ts', line=1, title='Vacuous assertion', body='Self comparison', severity='suggestion')
+        _, inline = self.normalize(source='expect(actual).toBe(actual);', review=summary, inline=[item])
+        r17 = next(f for f in inline if f.get('rule_id') == 'R17')
+        self.assertEqual(r17['severity'], 'warning')
+        self.assertEqual(r17['_policy_severity'], 'warning')
+        self.assertIn('[R17]', r17['title'])
+        self.assertTrue(r17['evidence'])
+
     def test_r23_does_not_publish_comment_only_repair_or_stale_final_advice(self):
         summary = '### 🟡 WARNING\n<details><summary>[CODE-QUALITY] Catch - case.java:2</summary>Empty catch (R23).\n**Cara Fix:**\nAdd an intentional swallow comment.\n**Code Rekomendasi:**\n```java\n// intentional swallow\n```\n</details>\n### Final Recommendation\n**Status:** APPROVED\nAdd an intentional swallow comment.'
         item = dict(path='case.java', line=2, title='Catch (R23)', body='Add an intentional swallow comment', severity='warning', suggestion='// intentional swallow')

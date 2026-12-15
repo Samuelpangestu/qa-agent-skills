@@ -49,6 +49,17 @@ def render(review, blocks):
 def normalize(review, inline, sources, detector, severity, guard):
     """sources: (path, exact-head source, added line numbers), never patch fragments."""
     blocks = finding_blocks(review)
+    # Carry explicit IDs from summary evidence into inline copies that omitted the field.
+    linked_inline = []
+    for finding in inline:
+        candidates = {RULE.search(block).group(1).upper()
+                      for group in blocks.values() for block in group
+                      if RULE.search(block) and finding.get("path")
+                      and f"{finding['path']}:{finding.get('line')}" in block}
+        if not rule_id(finding) and len(candidates) == 1:
+            finding = {**finding, "rule_id": candidates.pop()}
+        linked_inline.append(finding)
+    inline = linked_inline
     metadata = []
     blocks_to_move = []
     for level in blocks:
@@ -134,7 +145,15 @@ def normalize(review, inline, sources, detector, severity, guard):
     sanitized = []
     for finding in inline:
         finding = dict(finding)
-        if rule_id(finding) in MANAGED_RULES:
+        rid = rule_id(finding)
+        if rid and f"[{rid}]" not in finding.get("title", ""):
+            finding["title"] = f"[{rid}] " + finding.get("title", "")
+        if not finding.get("evidence"):
+            for path, content, _ in sources:
+                line = finding.get("line", 0)
+                if path == finding.get("path") and 0 < line <= len(content.splitlines()):
+                    finding["evidence"] = content.splitlines()[line - 1]
+        if rid in MANAGED_RULES:
             finding["_policy_severity"] = severity.get_severity(rule_id(finding)).lower()
         suggestion = finding.get("suggestion")
         if suggestion and guard.ungrounded_suggestion_reason(suggestion, finding.get("original") or "", visible):
