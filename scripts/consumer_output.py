@@ -1,0 +1,131 @@
+"""Consumer contract applied after model filters, before summary/inline publication."""
+
+import html
+import re
+
+MANAGED_RULES = {"R17", "R17-VACUOUS", "R23", "R27", "R28"}
+RULE = re.compile(r"\[(R[0-9]+(?:-[A-Z]+)?|MR-FORMAT)\]", re.I)
+
+
+def rule_id(finding):
+    explicit = finding.get("rule_id")
+    match = RULE.search(finding.get("title", "") + " " + finding.get("body", ""))
+    return str(explicit or (match.group(1) if match else "")).upper()
+
+
+def finding_blocks(review):
+    result = {s: [] for s in ("BLOCKER", "WARNING", "SUGGESTION")}
+    for match in re.finditer(r"^###\s+(?:(?:🔴|🟡|🟢)\s*)?(BLOCKER|WARNING|SUGGESTION)\b[^\n]*\n(.*?)(?=^###\s|\Z)", review, re.M | re.S):
+        body = match.group(2)
+        details = re.findall(r"<details\b[^>]*>.*?</details>", body, re.I | re.S)
+        # Preserve supported non-details output too; do not silently discard model findings.
+        rest = re.sub(r"<details\b[^>]*>.*?</details>", "", body, flags=re.I | re.S)
+        lines = [line for line in rest.splitlines() if line.strip() and line.strip() != "---"
+                 and "**Status:**" not in line
+                 and not re.match(r"^[>\s*-]*(?:Tidak ada|No (?:findings?|issues?|blockers?|warnings?|suggestions?))\b", line, re.I)]
+        result[match.group(1)].extend(details + (["\n".join(lines)] if lines else []))
+    return result
+
+
+def render(review, blocks):
+    sections = []
+    for level, icon in (("BLOCKER", "🔴"), ("WARNING", "🟡"), ("SUGGESTION", "🟢")):
+        sections.append(f"### {icon} {level}\n\n> **Status:** {len(blocks[level])} code findings\n\n"
+                        + "\n\n".join(blocks[level]))
+    review = re.sub(r"^###\s+(?:(?:🔴|🟡|🟢)\s*)?(?:BLOCKER|WARNING|SUGGESTION)\b[^\n]*\n.*?(?=^###\s|\Z)",
+                    "", review, flags=re.M | re.S).rstrip()
+    status = "NEEDS CHANGES" if blocks["BLOCKER"] else (
+        "APPROVED WITH SUGGESTIONS" if any(blocks.values()) else "APPROVED")
+    marker = re.search(r"^### Final Recommendation", review, re.M)
+    if marker:
+        tail = re.sub(r"(\*\*Status:\*\*\s*)(?:NEEDS CHANGES|APPROVED WITH SUGGESTIONS|APPROVED)",
+                      lambda m: m.group(1) + status, review[marker.start():])
+        return review[:marker.start()] + "\n\n".join(sections) + "\n\n" + tail
+    return review + "\n\n" + "\n\n".join(sections) + f"\n\n### Final Recommendation\n\n**Status:** {status}"
+
+
+def normalize(review, inline, sources, detector, severity, guard):
+    """sources: (path, exact-head source, added line numbers), never patch fragments."""
+    blocks = finding_blocks(review)
+    metadata = []
+    blocks_to_move = []
+    for level in blocks:
+        kept = []
+        for block in blocks[level]:
+            match = RULE.search(block)
+            rid = match.group(1).upper() if match else ""
+            if not rid:
+                candidates = {rule_id(f) for f in inline if rule_id(f) and f.get("path")
+                              and f"{f['path']}:{f.get('line')}" in block}
+                if len(candidates) == 1:
+                    rid = candidates.pop()
+            if rid == "MR-FORMAT":
+                metadata.append(block)
+            elif rid in MANAGED_RULES:
+                level_from_table = severity.get_severity(rid)
+                block = re.sub(r"\b(?:BLOCKER|WARNING|SUGGESTION)\b", level_from_table, block)
+                blocks_to_move.append((level_from_table, block))
+            else:
+                kept.append(block)
+        blocks[level] = kept
+
+    for level, block in blocks_to_move:
+        blocks[level].append(block)
+
+    for finding in inline:
+        if rule_id(finding) == "MR-FORMAT" and not metadata:
+            metadata.append('<details><summary>' + html.escape(finding.get("title", "[MR-FORMAT] Title"))
+                            + '</summary>\n\n' + html.escape(finding.get("body", "")) + '\n</details>')
+
+    # Detector-owned rules cannot disappear, be relabelled, or gain a guessed repair.
+    inline = [{**f, "rule_id": rule_id(f), "severity": severity.get_severity(rule_id(f)).lower()}
+              if rule_id(f) in MANAGED_RULES else f
+              for f in inline if rule_id(f) != "MR-FORMAT"]
+    local = []
+    for path, content, added in sources:
+        for finding in detector.review_content(content, path):
+            rid = finding.rule_id
+            if rid not in severity.get_all_rules():
+                continue
+            line = int(finding.location.rsplit(":", 1)[1])
+            if line not in added:
+                continue
+            local.append({"rule_id": rid, "path": path, "line": line,
+                          "title": f"[{rid}] {finding.title}",
+                          "body": finding.impact, "evidence": finding.evidence,
+                          "original": content.splitlines()[line - 1], "suggestion": None,
+                          "severity": severity.get_severity(rid).lower(),
+                          "_policy_severity": severity.get_severity(rid).lower()})
+    for finding in local:
+        inline = [f for f in inline if not (rule_id(f) == finding["rule_id"]
+                  and f.get("path") == finding["path"] and f.get("line") == finding["line"])]
+        inline.append(finding)
+    for finding in local:
+        level = severity.get_severity(finding["rule_id"])
+        blocks[level] = [b for b in blocks[level] if not (
+            "[" + finding["rule_id"] + "]" in b and finding["path"] + ":" + str(finding["line"]) in b)]
+        blocks[level].append(
+            '<details>\n<summary>' + html.escape(finding["title"]) + '</summary>\n\n'
+            + f'`{html.escape(finding["path"])}:{finding["line"]}`\n\n'
+            + '**Evidence:** <code>' + html.escape(finding["evidence"]) + '</code>\n\n'
+            + html.escape(finding["body"]) + '\n\n</details>'
+        )
+    review = render(review, blocks)
+    if metadata:
+        review += '\n\n### MR metadata (excluded from code findings)\n\n' + '\n\n'.join(metadata)
+    review = re.sub(r'(?m)^([*-]?\s*(?:\*\*)?(?:Code )?Findings(?:\*\*)?:\s*)\d+',
+                    lambda m: m.group(1) + str(sum(map(len, blocks.values()))), review)
+    visible = '\n'.join(s[1] for s in sources)
+    sanitized = []
+    for finding in inline:
+        finding = dict(finding)
+        if rule_id(finding) in MANAGED_RULES:
+            finding["_policy_severity"] = severity.get_severity(rule_id(finding)).lower()
+        suggestion = finding.get("suggestion")
+        if suggestion and guard.ungrounded_suggestion_reason(suggestion, finding.get("original") or "", visible):
+            finding["suggestion"] = None
+        finding["body"], _ = guard.strip_ungrounded_recommendations(finding.get("body", ""), visible)
+        sanitized.append(finding)
+    inline = sanitized
+    review, _ = guard.strip_ungrounded_recommendations(review, '\n'.join(s[1] for s in sources))
+    return review, inline

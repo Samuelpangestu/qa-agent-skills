@@ -1325,6 +1325,11 @@ def review_file(filepath: str) -> List[Finding]:
     except Exception as e:
         return [Finding("ERROR", BLOCKER, f"Cannot read file: {e}", filepath, "", "", "")]
     
+    return review_content(content, filepath)
+
+
+def review_content(content: str, filepath: str) -> List[Finding]:
+    """Run the same local checks on source fetched at the reviewed commit."""
     findings = []
     findings.extend(check_hardcoded_urls(content, filepath))
     findings.extend(check_hardcoded_credentials(content, filepath))
