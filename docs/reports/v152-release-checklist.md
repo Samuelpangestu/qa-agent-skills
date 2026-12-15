@@ -13,16 +13,27 @@ The v1.5.1 tag must remain at 471e2c2. No direct-to-main push is permitted.
   to Pingu in pre-merge outbox before merge. No new semantic emitter is claimed.
 - [x] Updated-activity/all-open denominator helper; summary and inline channels separate.
 - [x] Core R10 gap verified NOT RUN; durable core-only CI fix plan recorded separately.
-- [ ] PR CI passed on final head (record actual check results after CI).
-- [ ] PR merge and exact origin/main SHA verified.
-- [ ] New immutable v1.5.2 tag created and SHA verified; never retag v1.5.1.
-- [ ] GitHub fork tag/branch sync verified.
-- [ ] Dedicated 501 pin MR merged; exact merge SHA and rules availability verified.
-- [ ] Dedicated 281 pin MR merged; exact merge SHA and rules availability verified.
-- [ ] Core and consumer pipeline status recorded per job, with approval gates separate.
-- [ ] New-version dummy positive/negative retest and authorized cleanup verified.
-- [ ] New-version organic audit measured per-project and combined.
-- [ ] Thread, outbox and handoff contain final outcome and exact SHAs.
+- [x] PR106: 3/3 checks passed on f6dffe4980410f28324f3d6dd37cbd1077352e64;
+  detector-tests trace confirms the bounded lab. Post-merge detector CI also passed at a36086e.
+- [x] PR106 merged at a36086ef0df152d447cc9ab0a71e5cb334855740; origin/main read back.
+- [x] v1.5.2 annotated tag dea595e41931ed765f25e0d478e1b5de31f4daf2 peels to a36086e.
+  v1.5.1 remains 0d30023a tag object / 471e2c29935419257cbbd5030e445eb1007f127a commit.
+- [x] GitHub fork main and v1.5.2 tag/peeled commit match origin; both raw policy URLs HTTP200.
+- [x] 501!664 merged c3fd36357e373ae54d23c09f6237c2f0236866d0;
+  summary90126 v1.5.2 matches source3d752864cad8eca0ef0cb9ee8bad3396263afd55.
+- [x] 281!507 merged38d5e5ed5701a7382f65d154ca97ce0a78c55574;
+  summary90130 v1.5.2 matches source8ab92e578b082c9a4bbbbfce1ab79636e1ab2cd9.
+- [x] Consumer MR pipelines17523/17524: reviewer, static and approval jobs all success,6/6.
+  Existing core release pipelines succeeded but four R10 tests/core were NOT RUN; fix plan remains OPEN.
+- [x] Controlled dummy retest completed and cleaned up: 501!665/!666,281!508/!509;
+  all4 closed/unmerged, source branches404. Identity blocker withdrawn by explicit
+  precedent authorization. Code-clean controls0 each; title advice1 each. Consumer
+  strict target detection5/8, not a release gate pass; see retest adjudication report.
+- [ ] New-version organic detection/precision audit: pending target-version organic reviews.
+  Post-pin metadata measured5010/2,2810/4,combined0/6 current target reviews;
+  stale reviews are not upgraded by pinning.
+  Re-running/commenting on developer MRs is outside this task's explicit read-only constraint.
+- [x] Thread, outbox and release handoff contain measured state, SHAs and remaining blockers.
 
 ## Measured limitations
 

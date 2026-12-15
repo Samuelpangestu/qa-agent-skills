@@ -1,0 +1,267 @@
+{
+  "target": "v1.5.2",
+  "sha": "dea595e41931ed765f25e0d478e1b5de31f4daf2",
+  "files_scanned": 16,
+  "files_with_alerts": 11,
+  "alerts": [
+    {
+      "file": "test/phase2/negative/test-clean-assertions.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 14,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "test/phase2/negative/test-clean-assertions.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 15,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "test/phase2/negative/test-clean-assertions.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 16,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "test/phase2/negative/test-clean-catch-handling.spec.ts",
+      "rule": "R4",
+      "severity": "WARNING",
+      "line": 6,
+      "adjudication": "missing tag is factual; WARNING unsupported without contract/registry"
+    },
+    {
+      "file": "test/phase2/negative/test-clean-catch-handling.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 17,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "test/phase2/negative/test-clean-english.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 17,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "test/phase2/negative/test-clean-env-variables.spec.ts",
+      "rule": "CODE-QUAL-003",
+      "severity": "SUGGESTION",
+      "line": 6,
+      "adjudication": "detector FP; distance from first action does not establish wrong scope"
+    },
+    {
+      "file": "test/phase2/negative/test-clean-env-variables.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 20,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "test/phase2/negative/test-clean-first-usage.spec.ts",
+      "rule": "R4",
+      "severity": "WARNING",
+      "line": 6,
+      "adjudication": "missing tag is factual; WARNING unsupported without contract/registry"
+    },
+    {
+      "file": "test/phase2/negative/test-clean-first-usage.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 11,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "test/phase2/negative/test-clean-first-usage.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 16,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "test/phase2/negative/test-clean-helper.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 16,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "test/phase2/negative/test-clean-helper.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 21,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "test/phase2/negative/test-clean-helper.spec.ts",
+      "rule": "R29",
+      "severity": "SUGGESTION",
+      "line": 20,
+      "adjudication": "detector FP; repeated actions belong to separate tests"
+    },
+    {
+      "file": "test/phase2/negative/test-clean-locators.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 14,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "tests/clean-batch-1.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 6,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "tests/clean-batch-1.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 11,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "tests/clean-batch-1.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 17,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "tests/clean-batch-1.spec.ts",
+      "rule": "R29",
+      "severity": "SUGGESTION",
+      "line": 10,
+      "adjudication": "detector FP; repeated actions belong to separate tests"
+    },
+    {
+      "file": "tests/clean-batch-1.spec.ts",
+      "rule": "R29",
+      "severity": "SUGGESTION",
+      "line": 15,
+      "adjudication": "detector FP; repeated actions belong to separate tests"
+    },
+    {
+      "file": "tests/clean-batch-2.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 8,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "tests/clean-batch-2.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 14,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "tests/clean-batch-2.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 21,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "tests/clean-batch-2.spec.ts",
+      "rule": "R29",
+      "severity": "SUGGESTION",
+      "line": 12,
+      "adjudication": "detector FP; repeated actions belong to separate tests"
+    },
+    {
+      "file": "tests/clean-batch-2.spec.ts",
+      "rule": "R29",
+      "severity": "SUGGESTION",
+      "line": 13,
+      "adjudication": "detector FP; repeated actions belong to separate tests"
+    },
+    {
+      "file": "tests/clean-batch-2.spec.ts",
+      "rule": "R29",
+      "severity": "SUGGESTION",
+      "line": 18,
+      "adjudication": "detector FP; repeated actions belong to separate tests"
+    },
+    {
+      "file": "tests/clean-batch-2.spec.ts",
+      "rule": "R29",
+      "severity": "SUGGESTION",
+      "line": 20,
+      "adjudication": "detector FP; repeated actions belong to separate tests"
+    },
+    {
+      "file": "tests/clean-batch-3.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 7,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "tests/clean-batch-3.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 13,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "tests/clean-batch-3.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 19,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "tests/clean-batch-3.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 20,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "tests/clean-batch-3.spec.ts",
+      "rule": "R29",
+      "severity": "SUGGESTION",
+      "line": 11,
+      "adjudication": "detector FP; repeated actions belong to separate tests"
+    },
+    {
+      "file": "tests/clean-batch-3.spec.ts",
+      "rule": "R29",
+      "severity": "SUGGESTION",
+      "line": 17,
+      "adjudication": "detector FP; repeated actions belong to separate tests"
+    },
+    {
+      "file": "tests/clean-test-no-violations.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 11,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "tests/clean-test-no-violations.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 12,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "tests/clean-test-no-violations.spec.ts",
+      "rule": "R28",
+      "severity": "SUGGESTION",
+      "line": 18,
+      "adjudication": "valid suggestion; stale global-clean expectation"
+    },
+    {
+      "file": "tests/clean-test-no-violations.spec.ts",
+      "rule": "R29",
+      "severity": "SUGGESTION",
+      "line": 16,
+      "adjudication": "detector FP; repeated actions belong to separate tests"
+    }
+  ]
+}

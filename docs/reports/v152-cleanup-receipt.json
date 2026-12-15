@@ -1,0 +1,50 @@
+[
+  {
+    "project": 501,
+    "iid": 665,
+    "sha": "df67af92c9308c4e7eb7fb7cef93a1a8844fdb43",
+    "branch": "dummy/v152-detection-retest",
+    "state": "closed",
+    "closed_at": "2026-12-15T11:54:48.114Z",
+    "merged_at": null,
+    "branch_get_status": 404,
+    "pipeline": 17526,
+    "pipeline_status": "success"
+  },
+  {
+    "project": 281,
+    "iid": 508,
+    "sha": "8e44880fd45390fcf72ffc7284a28b38c6809c53",
+    "branch": "dummy/v152-detection-retest",
+    "state": "closed",
+    "closed_at": "2026-12-15T11:54:50.348Z",
+    "merged_at": null,
+    "branch_get_status": 404,
+    "pipeline": 17527,
+    "pipeline_status": "success"
+  },
+  {
+    "project": 501,
+    "iid": 666,
+    "sha": "eff1439c52827b1b775b97bf723f416496644eed",
+    "branch": "dummy/v152-clean-control",
+    "state": "closed",
+    "closed_at": "2026-12-15T11:54:52.992Z",
+    "merged_at": null,
+    "branch_get_status": 404,
+    "pipeline": 17528,
+    "pipeline_status": "success"
+  },
+  {
+    "project": 281,
+    "iid": 509,
+    "sha": "d9c0a22cfea836edb8df6e2e7663dc9fa9c57532",
+    "branch": "dummy/v152-clean-control",
+    "state": "closed",
+    "closed_at": "2026-12-15T11:54:57.381Z",
+    "merged_at": null,
+    "branch_get_status": 404,
+    "pipeline": 17529,
+    "pipeline_status": "success"
+  }
+]

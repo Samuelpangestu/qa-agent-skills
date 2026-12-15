@@ -1,0 +1,20 @@
+[
+  {
+    "project_id": 501,
+    "iid": 664,
+    "sha": "3d752864cad8eca0ef0cb9ee8bad3396263afd55",
+    "merge_commit_sha": "c3fd36357e373ae54d23c09f6237c2f0236866d0",
+    "merged_at": "2026-12-15T11:40:43.228Z",
+    "state": "merged",
+    "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/664"
+  },
+  {
+    "project_id": 281,
+    "iid": 507,
+    "sha": "8ab92e578b082c9a4bbbbfce1ab79636e1ab2cd9",
+    "merge_commit_sha": "38d5e5ed5701a7382f65d154ca97ce0a78c55574",
+    "merged_at": "2026-12-15T11:41:27.026Z",
+    "state": "merged",
+    "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/507"
+  }
+]
