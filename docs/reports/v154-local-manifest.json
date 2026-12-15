@@ -1,0 +1,86 @@
+[
+  {
+    "project": 501,
+    "mr": 672,
+    "kind": "positive",
+    "sha": "be74f70666caad89d021e4ed695dd9eb2603ebe5",
+    "findings": [
+      {
+        "rule": "R10-URL",
+        "severity": "WARNING",
+        "title": "Hardcoded URL detected",
+        "location": "tests/dummy-v154-url.spec.ts:1",
+        "evidence": "URL: https://service.invalid.dev/login",
+        "impact": "URLs should come from centralized config (environment variables, config files) to support multiple environments (dev/staging/prod)",
+        "suggestion": "Replace with environment variable or config: const baseUrl = process.env.BASE_URL_API; await page.request.get(`${baseUrl}/path`)"
+      },
+      {
+        "rule": "R23",
+        "severity": "WARNING",
+        "title": "Empty catch block detected",
+        "location": "tests/dummy-v154-catch.spec.ts:4",
+        "evidence": "catch block contains no executable handling",
+        "impact": "Empty catch blocks silently swallow errors and hide test failures",
+        "suggestion": "Handle the error or re-throw it"
+      },
+      {
+        "rule": "R28",
+        "severity": "SUGGESTION",
+        "title": "Assertion missing custom failure message",
+        "location": "tests/dummy-v154-nested.spec.ts:5",
+        "evidence": "expect has one argument and a matcher",
+        "impact": "Assertions without custom messages make failures harder to diagnose",
+        "suggestion": "Add the message as expect's second argument: expect(value, 'Expected result').toBe(expected)"
+      },
+      {
+        "rule": "R27",
+        "severity": "WARNING",
+        "title": "Non-descriptive test name: '@e2e test1'",
+        "location": "tests/dummy-v154-name.spec.ts:3",
+        "evidence": "test('@e2e test1', ...)",
+        "impact": "Non-descriptive test names make debugging and test reports harder to understand",
+        "suggestion": "Use descriptive name: test('@e2e should show error message for invalid email', ...)"
+      },
+      {
+        "rule": "R23",
+        "severity": "WARNING",
+        "title": "Empty catch block detected",
+        "location": "tests/dummy-v154-comment-catch.spec.ts:4",
+        "evidence": "catch block contains no executable handling",
+        "impact": "Empty catch blocks silently swallow errors and hide test failures",
+        "suggestion": "Handle the error or re-throw it"
+      }
+    ]
+  },
+  {
+    "project": 501,
+    "mr": 673,
+    "kind": "clean",
+    "sha": "31625d42363cdefae581764c9bed5175a6cada29",
+    "findings": []
+  },
+  {
+    "project": 281,
+    "mr": 514,
+    "kind": "positive",
+    "sha": "311dc98affaccb48cf6a82695577063e076497a1",
+    "findings": [
+      {
+        "rule": "R10-URL",
+        "severity": "WARNING",
+        "title": "Hardcoded URL detected",
+        "location": "src/test/java/inadigital/dummy/DummyV154UrlTest.java:4",
+        "evidence": "URL: https://service.invalid.dev/login",
+        "impact": "URLs should come from centralized config (environment variables, config files) to support multiple environments (dev/staging/prod)",
+        "suggestion": "Replace with environment variable or config: const baseUrl = process.env.BASE_URL_API; await page.request.get(`${baseUrl}/path`)"
+      }
+    ]
+  },
+  {
+    "project": 281,
+    "mr": 515,
+    "kind": "clean",
+    "sha": "e916ce5cd82039e2768dd7309b633bd77014511a",
+    "findings": []
+  }
+]

@@ -1,0 +1,154 @@
+[
+  {
+    "project": 501,
+    "mr": 672,
+    "pipeline": 17539,
+    "jobs": [
+      {
+        "id": 31977,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 31976,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 31975,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ],
+    "notes": [
+      {
+        "id": 90210,
+        "body": "<!-- ai-mr-review:inadigital-web -->\n## \ud83e\udd16 AI Code Review\n\n`be74f706` \u00b7 `dummy/v154-positive-retest` \u2192 `main` \u00b7 core `web-test-core@main` \u00b7 `inadigital/inadigital-pro`\n6 file diubah \u00b7 0 peer file \u00b7 0 modul di-import\nQA rules: qa-agent-skills@v1.5.4 (10 rule card(s), 4 knowledge entrie(s))\n\n### Executive Summary\n\n**Perubahan:** MR ini menambahkan beberapa file dummy/fixture untuk pengujian statis parser dan validasi aturan review (catch blocks, vacuous assertions, hardcoded URL).\n\n**Quick Stats:**\n- Files Changed: 6\n- TypeScript Files: 6 | Feature Files: 0 | Config/Docs: 0\n- Security Issues: 0 | Quality Issues: 4 | Suggestions: 1\n\n**MR Hygiene:**\n- Title Format: Invalid - Tidak mengikuti format conventional commit.\n- Version Impact: tidak relevan (repo tanpa auto-versioning)\n- Test Evidence: Missing - Deskripsi menyatakan ini adalah fixture statis tanpa eksekusi live.\n- Impacted Scenario Test: Missing - Tidak ada skenario aplikasi yang terdampak karena ini adalah file dummy.\n\n---\n\n### MR Format & Test Evidence\n\n> **Status:** Ditemukan 1 issue (Suggestion)\n\n**Title & Versioning Check:**\n- Title saat ini: `[TEST][DO NOT MERGE] v1.5.4 positive review retest`\n- Expected format: `<type>(<scope>): <description>`\n- Predicted version impact: tidak relevan (repo tanpa auto-versioning)\n- Assessment: Title tidak mengikuti conventional commit, namun sesuai kebijakan repo ini hanya berstatus SUGGESTION.\n\n**Test Evidence Check:**\n- PR description mencantumkan hasil test: Tidak (Dinyatakan sebagai static parser fixtures)\n- Test command/status/scope jelas: Tidak\n- Hasil test tampak diperbarui setelah update code: Tidak relevan\n- Format evidence: Tidak ada\n\n**Impacted Scenario Check:**\n- Scenario/project terdampak yang terdeteksi: Tidak ada (file dummy)\n- Test yang seharusnya dicantumkan: Tidak ada\n\n---\n\n### \ud83d\udd34 BLOCKER\n\n> **Status:** 0 code findings\n\n\n\n### \ud83d\udfe1 WARNING\n\n> **Status:** 6 code findings\n\n<details>\n<summary><b>[CODE-QUALITY] Empty catch block menelan error</b> - `tests/dummy-v154-catch.spec.ts:4`</summary>\n\n**Masalah:**\nBlok `catch` yang kosong akan menelan error tanpa logging, re-throw, atau recovery. Hal ini menyembunyikan kegagalan dan menyulitkan debugging (R23).\n\n**Code Saat Ini:**\n```ts\n  } catch (error) {\n  }\n```\n\n**Cara Fix:**\n1. Tambahkan logging error dengan konteks yang cukup.\n2. Atau lakukan re-throw / explicit recovery.\n\n**Code Rekomendasi:**\n```ts\n  } catch (error) {\n    console.error('Action failed:', error);\n    throw error;\n  }\n```\n</details>\n\n<details>\n<summary><b>[MAINTAINABILITY] Hardcoded URL environment</b> - `tests/dummy-v154-url.spec.ts:1`</summary>\n\n**Masalah:**\nURL environment di-hardcode langsung di dalam kode. Konfigurasi environment harus terpusat dan mudah di-switch antar environment (R10-URL / CODE-QUAL-001).\n\n**Code Saat Ini:**\n```ts\nexport const fixtureEndpoint: string = 'https://service.invalid.dev/login';\n```\n\n**Cara Fix:**\n1. Pindahkan URL ke environment variable atau centralized config.\n2. Gunakan placeholder atau lookup dari config.\n\n**Code Rekomendasi:**\n> _Contoh kode dihapus karena tidak didukung diff/context. Gunakan kode yang terverifikasi._\n</details>\n\n<details>\n<summary>[R23] Empty catch block detected</summary>\n\n`tests/dummy-v154-catch.spec.ts:4`\n\n**Evidence:** <code>catch block contains no executable handling</code>\n\nEmpty catch blocks silently swallow errors and hide test failures\n\n</details>\n\n<details>\n<summary>[R23] Empty catch block detected</summary>\n\n`tests/dummy-v154-comment-catch.spec.ts:4`\n\n**Evidence:** <code>catch block contains no executable handling</code>\n\nEmpty catch blocks silently swallow errors and hide test failures\n\n</details>\n\n<details>\n<summary>[R27] Non-descriptive test name: &#x27;@e2e test1&#x27;</summary>\n\n`tests/dummy-v154-name.spec.ts:3`\n\n**Evidence:** <code>test(&#x27;@e2e test1&#x27;, ...)</code>\n\nNon-descriptive test names make debugging and test reports harder to understand\n\n</details>\n\n<details>\n<summary>[R10-URL] Hardcoded URL detected</summary>\n\n`tests/dummy-v154-url.spec.ts:1`\n\n**Evidence:** <code>URL: https://service.invalid.dev/login</code>\n\nURLs should come from centralized config (environment variables, config files) to support multiple environments (dev/staging/prod)\n\n</details>\n\n### \ud83d\udfe2 SUGGESTION\n\n> **Status:** 3 code findings\n\n<details>\n<summary><b>[CODE-QUALITY] Comment-only catch block bukan recovery yang dapat dieksekusi</b> - `tests/dummy-v154-comment-catch.spec.ts:4`</summary>\n\n**Masalah:**\nBlok `catch` yang hanya berisi komentar tidak melakukan recovery secara eksekusi. Error tetap tertelan dan tidak tertangani (R23).\n\n**Code Saat Ini:**\n```ts\n  } catch (error) {\n    // Intentional swallow is still not executable recovery.\n  }\n```\n\n**Cara Fix:**\n1. Jika memang sengaja di-swallow, gunakan mekanisme yang jelas atau pastikan ini tidak menyembunyikan kegagalan assertion.\n2. Idealnya, log error atau re-throw.\n\n**Code Rekomendasi:**\n```ts\n  } catch (error) {\n    console.warn('Intentional swallow:', error);\n  }\n```\n\n_(Diturunkan otomatis ke SUGGESTION: soal gaya, duplikasi atau dugaan, bukan bug yang memblokir merge.)_\n</details>\n\n<details>\n<summary><b>[TESTING] Vacuous assertion tidak membuktikan hasil bisnis</b> - `tests/dummy-v154-vacuous.spec.ts:4`</summary>\n\n**Masalah:**\nAssertion `expect(actual).toBe(actual)` adalah self-comparison yang selalu benar (vacuous). Ini tidak membuktikan bahwa nilai yang di-decode sesuai dengan harapan bisnis (R17).\n\n**Code Saat Ini:**\n```ts\n  expect(actual, 'The result should prove the business outcome').toBe(actual);\n```\n\n**Cara Fix:**\n1. Bandingkan `actual` dengan nilai ekspektasi yang konkret (expected value).\n2. Pastikan assertion memverifikasi hasil bisnis yang dijanjikan oleh judul test.\n\n**Code Rekomendasi:**\n> _Contoh kode dihapus karena tidak didukung diff/context. Gunakan kode yang terverifikasi._\n\n_(Diturunkan otomatis ke SUGGESTION: soal gaya, duplikasi atau dugaan, bukan bug yang memblokir merge.)_\n</details>\n\n<details>\n<summary>[R28] Assertion missing custom failure message</summary>\n\n`tests/dummy-v154-nested.spec.ts:5`\n\n**Evidence:** <code>expect has one argument and a matcher</code>\n\nAssertions without custom messages make failures harder to diagnose\n\n</details>\n\n### Final Recommendation\n\n**Status:** APPROVED WITH SUGGESTIONS\n\n**Reasoning:**\nMR ini berisi file-file dummy/fixture untuk pengujian sistem review. Tidak ada BLOCKER karena tidak ada risiko keamanan atau breaking change pada kode produksi. Namun, terdapat beberapa WARNING terkait kualitas kode (empty catch, hardcoded URL, dan vacuous assertion) yang melanggar aturan kualitas (R23, R10-URL, R17). Temuan ini valid berdasarkan diff dan harus diperbaiki jika file-file ini akan digunakan sebagai referensi atau template.\n\n**Ringkasan tindakan:**\n1. Perbaiki blok `catch` agar tidak menelan error secara diam-diam (R23).\n2. Ganti self-comparison pada assertion dengan nilai ekspektasi yang valid (R17).\n3. Sentralisasi URL environment yang di-hardcode (R10-URL).\n\n### MR metadata (excluded from code findings)\n\n<details>\n<summary><b>[MR-FORMAT] Format judul MR tidak mengikuti conventional commit</b></summary>\n\n**Masalah:**\nJudul MR `[TEST][DO NOT MERGE] v1.5.4 positive review retest` tidak mengikuti format `<type>(<scope>): <description>`. Meskipun repo ini tidak menggunakan auto-versioning, penggunaan conventional commit tetap disarankan untuk konsistensi dan kejelasan riwayat commit.\n\n**Cara Fix:**\nGunakan format conventional commit, misalnya: `test(dummy): add static parser fixtures for v1.5.4 review retest`.\n</details>\n\n> \ud83d\udccc 7 temuan diposting sebagai komentar inline di baris kode (3 SUGGESTION otomatis di-resolve agar tidak memblokir merge).\n\n<!-- ai-review-sha:be74f70666caad89d021e4ed695dd9eb2603ebe5 -->"
+      },
+      {
+        "id": 90209,
+        "body": "<!-- ai-mr-review:inadigital-web -->\n**\ud83d\udfe2 SUGGESTION** \u00b7 [R28] Assertion missing custom failure message\n\nAssertions without custom messages make failures harder to diagnose\n\n**Evidence:** <code>expect has one argument and a matcher</code>"
+      },
+      {
+        "id": 90208,
+        "body": "<!-- ai-mr-review:inadigital-web -->\n**\ud83d\udfe2 SUGGESTION** \u00b7 Vacuous assertion tidak membuktikan hasil bisnis\n\nAssertion expect(actual).toBe(actual) adalah self-comparison yang selalu benar (vacuous). Ini tidak membuktikan bahwa nilai yang di-decode sesuai dengan harapan bisnis (R17)."
+      },
+      {
+        "id": 90207,
+        "body": "<!-- ai-mr-review:inadigital-web -->\n**\ud83d\udfe2 SUGGESTION** \u00b7 Comment-only catch block bukan recovery yang dapat dieksekusi\n\nBlok catch yang hanya berisi komentar tidak melakukan recovery secara eksekusi. Error tetap tertelan dan tidak tertangani (R23)."
+      },
+      {
+        "id": 90206,
+        "body": "<!-- ai-mr-review:inadigital-web -->\n**\ud83d\udfe1 WARNING** \u00b7 [R10-URL] Hardcoded URL detected\n\nURLs should come from centralized config (environment variables, config files) to support multiple environments (dev/staging/prod)\n\n**Evidence:** <code>URL: https://service.invalid.dev/login</code>"
+      },
+      {
+        "id": 90205,
+        "body": "<!-- ai-mr-review:inadigital-web -->\n**\ud83d\udfe1 WARNING** \u00b7 [R27] Non-descriptive test name: '@e2e test1'\n\nNon-descriptive test names make debugging and test reports harder to understand\n\n**Evidence:** <code>test(&#x27;@e2e test1&#x27;, ...)</code>"
+      },
+      {
+        "id": 90204,
+        "body": "<!-- ai-mr-review:inadigital-web -->\n**\ud83d\udfe1 WARNING** \u00b7 Hardcoded URL environment\n\nURL environment di-hardcode langsung di dalam kode. Konfigurasi environment harus terpusat dan mudah di-switch antar environment (R10-URL)."
+      },
+      {
+        "id": 90203,
+        "body": "<!-- ai-mr-review:inadigital-web -->\n**\ud83d\udfe1 WARNING** \u00b7 Empty catch block menelan error\n\nBlok catch yang kosong akan menelan error tanpa logging atau recovery. Hal ini menyembunyikan kegagalan dan menyulitkan debugging (R23)."
+      }
+    ]
+  },
+  {
+    "project": 501,
+    "mr": 673,
+    "pipeline": 17540,
+    "jobs": [
+      {
+        "id": 31980,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 31979,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 31978,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ],
+    "notes": [
+      {
+        "id": 90201,
+        "body": "<!-- ai-mr-review:inadigital-web -->\n## \ud83e\udd16 AI Code Review\n\n`31625d42` \u00b7 `dummy/v154-clean-retest` \u2192 `main` \u00b7 core `web-test-core@main` \u00b7 `inadigital/inadigital-pro`\n1 file diubah \u00b7 0 peer file \u00b7 0 modul di-import\nQA rules: qa-agent-skills@v1.5.4 (10 rule card(s), 4 knowledge entrie(s))\n\n### Executive Summary\n\n**Perubahan:** Menambahkan file dummy `tests/dummy-v154-clean.spec.ts` yang berisi satu test case sederhana untuk memverifikasi fungsi native JavaScript `encodeURIComponent` dan `decodeURIComponent`.\n\n**Quick Stats:**\n- Files Changed: 1\n- TypeScript Files: 1 | Feature Files: 0 | Config/Docs: 0\n- Security Issues: 0 | Quality Issues: 0 | Suggestions: 1\n\n**MR Hygiene:**\n- Title Format: Invalid - Tidak mengikuti conventional commit, namun sesuai kebijakan repo ini hanya berstatus SUGGESTION.\n- Version Impact: tidak relevan (repo tanpa auto-versioning)\n- Test Evidence: Missing - Deskripsi menyatakan ini adalah dummy fixture untuk static parser, sehingga bukti eksekusi tidak diwajibkan.\n- Impacted Scenario Test: Not applicable - File dummy, tidak ada skenario aplikasi yang terdampak.\n\n---\n\n### MR Format & Test Evidence\n\n> **Status:** Ditemukan 1 issue (SUGGESTION)\n\n**Title & Versioning Check:**\n- Title saat ini: `[TEST][DO NOT MERGE] v1.5.4 clean review retest`\n- Expected format: `<type>(<scope>): <description>`\n- Predicted version impact: tidak relevan (repo tanpa auto-versioning)\n- Assessment: Title tidak mengikuti conventional commit. Sesuai kebijakan repo, ini maksimal SUGGESTION `[MR-FORMAT]` dan tidak memblokir merge.\n\n**Test Evidence Check:**\n- PR description mencantumkan hasil test: Skip (perubahan non-code/dummy)\n- Test command/status/scope jelas: Tidak relevan\n- Hasil test tampak diperbarui setelah update code: Tidak relevan\n- Format evidence: Tidak ada (dummy fixture)\n\n**Impacted Scenario Check:**\n- Scenario/project terdampak yang terdeteksi: Tidak ada (file dummy)\n- Test yang seharusnya dicantumkan: Tidak ada\n\n---\n\n### \ud83d\udd34 BLOCKER\n\n> **Status:** 0 code findings\n\n\n\n### \ud83d\udfe1 WARNING\n\n> **Status:** 0 code findings\n\n\n\n### \ud83d\udfe2 SUGGESTION\n\n> **Status:** 0 code findings\n\n\n\n### Final Recommendation\n\n**Status:** APPROVED\n\n**Reasoning:**\nPerubahan hanya menambahkan file dummy untuk keperluan static parser dan tidak menyentuh kode aplikasi maupun logika test yang kompleks. Tidak ada temuan keamanan, kualitas kode, atau risiko flakiness. Assertion pada baris 6 telah membuktikan janji pada judul test. Satu-satunya temuan adalah saran format judul MR yang tidak memblokir merge.\n\n**Ringkasan tindakan:**\n1. Pertimbangkan untuk mengubah judul MR agar mengikuti conventional commit demi konsistensi riwayat repository.\n\n---\n\n### MR metadata (excluded from code findings)\n\n<details>\n<summary><b>[MR-FORMAT] Format Judul MR Tidak Konvensional</b></summary>\n\n**Masalah:**\nJudul MR `[TEST][DO NOT MERGE] v1.5.4 clean review retest` tidak mengikuti format conventional commit `<type>(<scope>): <description>`. Meskipun repo ini tidak menggunakan auto-versioning sehingga tidak ada risiko salah bump, penggunaan format standar tetap disarankan untuk konsistensi riwayat commit dan keterbacaan.\n\n**Cara Fix:**\nUbah judul MR mengikuti format conventional commit, misalnya `test(dummy): add clean review retest fixture`.\n\n</details>\n\n<!-- ai-review-sha:31625d42363cdefae581764c9bed5175a6cada29 -->"
+      }
+    ]
+  },
+  {
+    "project": 281,
+    "mr": 514,
+    "pipeline": 17541,
+    "jobs": [
+      {
+        "id": 31983,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 31982,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 31981,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ],
+    "notes": [
+      {
+        "id": 90215,
+        "body": "<!-- ai-mr-review:inadigital-api -->\n## \ud83e\udd16 AI Code Review\n\n`311dc98a` \u00b7 `dummy/v154-positive-retest` \u2192 `main` \u00b7 core `api-test-core@main` \u00b7 `inadigital/inadigital-pro`\n4 file diubah \u00b7 0 peer file \u00b7 0 class di-import\nQA rules: qa-agent-skills@v1.5.4 (10 rule card(s), 4 knowledge entrie(s))\n\n### Executive Summary\n\n**Perubahan:** Penambahan 4 file dummy test untuk keperluan fixture static parser dan retest positif.\n\n**Quick Stats:**\n- Files Changed: 4\n- Java Files: 4 | Feature Files: 0 | Config: 0\n- Security Issues: 0 | Quality Issues: 3 | Suggestions: 1\n\n**MR Hygiene:**\n- Title Format: Invalid (tidak mengikuti conventional commit) - namun hanya SUGGESTION karena repo tanpa auto-versioning.\n- Version Impact: tidak relevan (repo tanpa auto-versioning)\n- Test Evidence: Skip (dummy fixture, no application/auth execution)\n- Impacted Scenario Test: Tidak relevan (dummy files)\n\n---\n\n### MR Format & Test Evidence\n\n> **Status:** Ditemukan 1 issue (SUGGESTION)\n\n**Title & Versioning Check:**\n- Title saat ini: `[TEST][DO NOT MERGE] v1.5.4 positive review retest`\n- Expected format: `<type>(<scope>): <description>`\n- Predicted version impact: tidak relevan (repo tanpa auto-versioning)\n- Assessment: Title tidak mengikuti conventional commit, namun sesuai kebijakan repo, ini hanya SUGGESTION [MR-FORMAT] dan tidak memblokir merge.\n\n**Test Evidence Check:**\n- MR description mencantumkan hasil test: Skip (perubahan non-code / dummy fixture)\n- Test command/status/scope jelas: Tidak relevan\n- Hasil test tampak diperbarui setelah update code: Tidak relevan\n- Format evidence: Tidak ada (dummy)\n\n**Impacted Scenario Check:**\n- Scenario/project terdampak yang terdeteksi: Tidak ada (file dummy)\n- Test yang seharusnya dicantumkan: Tidak relevan\n\n---\n\n### \ud83d\udd34 BLOCKER\n\n> **Status:** 0 code findings\n\n\n\n### \ud83d\udfe1 WARNING\n\n> **Status:** 3 code findings\n\n<details>\n<summary><b>[CODE-QUALITY] Empty Catch Block</b> - `src/test/java/inadigital/dummy/DummyV154CatchTest.java:7`</summary>\n\n**Masalah:**\nCatch block kosong tanpa logging, re-throw, atau komentar penjelasan. Hal ini menyembunyikan kegagalan eksekusi dan melanggar prinsip *easy to debug*. (R23)\n\n**Dampak:**\n- Error swallowed tanpa jejak, menyulitkan debugging saat test gagal.\n- Melanggar standar error handling.\n\n**Code Saat Ini:**\n```java\n        } catch (RuntimeException error) {\n        }\n```\n\n**Cara Fix:**\n1. Tambahkan logging atau re-throw exception.\n2. Jika memang sengaja di-swallow, berikan komentar eksplisit `// intentional swallow` beserta alasannya.\n\n**Code Rekomendasi:**\n```java\n        } catch (RuntimeException error) {\n            // intentional swallow: dummy fixture for static parser\n        }\n```\n*Catatan: Jika ini bukan dummy, gunakan `throw error;` atau `log.error(error);`.*\n\n</details>\n\n<details>\n<summary><b>[CORE-PRINCIPLE] Hardcoded URL</b> - `src/test/java/inadigital/dummy/DummyV154UrlTest.java:4`</summary>\n\n**Masalah:**\nURL environment di-hardcode langsung di dalam kode. Hal ini melanggar prinsip *centralized config* dan menyulitkan perpindahan antar environment. (R10-URL)\n\n**Dampak:**\n- URL tidak bisa di-switch antar environment (dev/staging/prod) tanpa mengubah kode.\n- Melanggar standar konfigurasi terpusat.\n\n**Code Saat Ini:**\n```java\n    private final String endpoint = \"https://service.invalid.dev/login\";\n```\n\n**Cara Fix:**\n1. Pindahkan URL ke environment variable atau centralized config.\n2. Gunakan `System.getenv()` untuk membaca nilai.\n\n**Code Rekomendasi:**\n> _Contoh kode dihapus karena tidak didukung diff/context. Gunakan kode yang terverifikasi._\n\n</details>\n\n<details>\n<summary>[R10-URL] Hardcoded URL detected</summary>\n\n`src/test/java/inadigital/dummy/DummyV154UrlTest.java:4`\n\n**Evidence:** <code>URL: https://service.invalid.dev/login</code>\n\nURLs should come from centralized config (environment variables, config files) to support multiple environments (dev/staging/prod)\n\n</details>\n\n### \ud83d\udfe2 SUGGESTION\n\n> **Status:** 1 code findings\n\n<details>\n<summary><b>[TESTING] Vacuous Assertion</b> - `src/test/java/inadigital/dummy/DummyV154NestedTest.java:9`</summary>\n\n**Masalah:**\nAssertion membandingkan nilai `200` dengan return value dari `statusOf(200)`, yang mana method tersebut hanya me-return inputnya. Ini adalah *self-comparison* yang tidak membuktikan tujuan bisnis apapun. (R17)\n\n**Dampak:**\n- Test akan selalu pass (vacuous pass) tanpa memverifikasi behavior yang sebenarnya.\n- Memberikan ilusi cakupan test yang valid.\n\n**Code Saat Ini:**\n```java\n        assertEquals(200, statusOf(200));\n```\n\n**Cara Fix:**\n1. Pastikan method `statusOf()` mengambil data dari sumber eksternal (misal: API response) atau ubah assertion untuk memverifikasi logic bisnis yang sebenarnya.\n\n**Code Rekomendasi:**\n> _Contoh kode dihapus karena tidak didukung diff/context. Gunakan kode yang terverifikasi._\n\n\n_(Diturunkan otomatis ke SUGGESTION: soal gaya, duplikasi atau dugaan, bukan bug yang memblokir merge.)_\n</details>\n\n### Final Recommendation\n\n**Status:** APPROVED WITH SUGGESTIONS\n\n**Reasoning:**\nMR ini berisi file dummy untuk keperluan static parser fixture. Tidak ada blocker keamanan atau breaking changes. Terdapat 3 WARNING terkait kualitas kode (empty catch, vacuous assertion, hardcoded URL) yang sesuai dengan aturan review (R23, R17, R10-URL), namun karena ini adalah file dummy, dampaknya terbatas. Title MR tidak mengikuti conventional commit namun hanya berstatus SUGGESTION sesuai kebijakan repo.\n\n**Ringkasan tindakan:**\n1. Tambahkan komentar penjelasan pada empty catch block atau re-throw exception (R23).\n2. Hindari vacuous assertion dengan memverifikasi data dari sumber eksternal (R17).\n3. Pindahkan hardcoded URL ke centralized config/environment variable (R10-URL).\n\n---\n\n### MR metadata (excluded from code findings)\n\n<details>\n<summary><b>[MR-FORMAT] MR Title Format</b> - Metadata MR</summary>\n\n**Saran:**\nJudul MR `[TEST][DO NOT MERGE] v1.5.4 positive review retest` tidak mengikuti format conventional commit `<type>(<scope>): <description>`. Meskipun repo ini tidak menggunakan auto-versioning sehingga tidak memblokir merge, penggunaan format standar tetap disarankan untuk konsistensi riwayat commit dan keterbacaan.\n\n**Recommended:**\n`test(dummy): add static parser fixtures for v1.5.4 retest`\n\n</details>\n\n> \ud83d\udccc 3 temuan diposting sebagai komentar inline di baris kode (1 SUGGESTION otomatis di-resolve agar tidak memblokir merge).\n\n<!-- ai-review-sha:311dc98affaccb48cf6a82695577063e076497a1 -->"
+      },
+      {
+        "id": 90214,
+        "body": "<!-- ai-mr-review:inadigital-api -->\n**\ud83d\udfe2 SUGGESTION** \u00b7 Vacuous assertion (self-comparison)\n\nAssertion membandingkan nilai dengan method yang hanya me-return inputnya, sehingga tidak membuktikan tujuan bisnis apapun (R17). Gunakan data dari sumber eksternal untuk verifikasi yang valid."
+      },
+      {
+        "id": 90213,
+        "body": "<!-- ai-mr-review:inadigital-api -->\n**\ud83d\udfe1 WARNING** \u00b7 [R10-URL] Hardcoded URL detected\n\nURLs should come from centralized config (environment variables, config files) to support multiple environments (dev/staging/prod)\n\n**Evidence:** <code>URL: https://service.invalid.dev/login</code>"
+      },
+      {
+        "id": 90212,
+        "body": "<!-- ai-mr-review:inadigital-api -->\n**\ud83d\udfe1 WARNING** \u00b7 Hardcoded URL environment\n\nURL environment di-hardcode langsung di dalam kode, melanggar prinsip centralized config (R10-URL). Pindahkan ke environment variable atau centralized config agar mudah di-switch antar environment."
+      }
+    ]
+  },
+  {
+    "project": 281,
+    "mr": 515,
+    "pipeline": 17542,
+    "jobs": [
+      {
+        "id": 31986,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 31985,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 31984,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ],
+    "notes": [
+      {
+        "id": 90216,
+        "body": "<!-- ai-mr-review:inadigital-api -->\n## \ud83e\udd16 AI Code Review\n\n`e916ce5c` \u00b7 `dummy/v154-clean-retest` \u2192 `main` \u00b7 core `api-test-core@main` \u00b7 `inadigital/inadigital-pro`\n1 file diubah \u00b7 0 peer file \u00b7 0 class di-import\nQA rules: qa-agent-skills@v1.5.4 (10 rule card(s), 4 knowledge entrie(s))\n\n### Executive Summary\n\n**Perubahan:** Penambahan file dummy test `DummyV154CleanTest.java` untuk keperluan static parser fixture dan retest aturan review v1.5.4.\n\n**Quick Stats:**\n- Files Changed: 1\n- Java Files: 1 | Feature Files: 0 | Config: 0\n- Security Issues: 0 | Quality Issues: 0 | Suggestions: 1\n\n**MR Hygiene:**\n- Title Format: Invalid - Tidak mengikuti conventional commit `<type>(<scope>): <description>`.\n- Version Impact: tidak relevan (repo tanpa auto-versioning)\n- Test Evidence: Missing (Dinyatakan secara eksplisit sebagai dummy/static fixture tanpa eksekusi aplikasi).\n- Impacted Scenario Test: Tidak relevan (Dummy test).\n\n---\n\n### MR Format & Test Evidence\n\n> **Status:** Ditemukan 1 issue (SUGGESTION)\n\n**Title & Versioning Check:**\n- Title saat ini: `[TEST][DO NOT MERGE] v1.5.4 clean review retest`\n- Expected format: `<type>(<scope>): <description>`\n- Predicted version impact: tidak relevan (repo tanpa auto-versioning)\n- Assessment: Title tidak mengikuti conventional commit, namun sesuai kebijakan repo, ini hanya berstatus SUGGESTION dan tidak memblokir merge.\n\n**Test Evidence Check:**\n- MR description mencantumkan hasil test: Tidak (Dinyatakan sebagai synthetic static parser fixtures).\n- Test command/status/scope jelas: Tidak relevan.\n- Hasil test tampak diperbarui setelah update code: Tidak relevan.\n- Format evidence: Tidak ada.\n\n**Impacted Scenario Check:**\n- Scenario/project terdampak yang terdeteksi: Tidak ada (Dummy test).\n- Test yang seharusnya dicantumkan: Tidak ada.\n\n---\n\n### \ud83d\udd34 BLOCKER\n\n> **Status:** 0 code findings\n\n\n\n### \ud83d\udfe1 WARNING\n\n> **Status:** 0 code findings\n\n\n\n### \ud83d\udfe2 SUGGESTION\n\n> **Status:** 0 code findings\n\n\n\n### Final Recommendation\n\n**Status:** APPROVED\n\n**Reasoning:** Perubahan hanya berupa file dummy untuk keperluan static parser fixture dan tidak mengandung kode aplikasi atau test bisnis yang berisiko. Tidak ada temuan keamanan, kualitas kode, atau arsitektur. Saran format judul hanya bersifat opsional sesuai kebijakan repo.\n\n**Ringkasan tindakan:** \n1. Lanjutkan merge MR ini sesuai kebutuhan retest static parser.\n2. (Opsional) Sesuaikan format judul MR jika diperlukan untuk konsistensi historis.\n\n---\n\n**Note:** This review was generated by AI. Please validate findings and use your best judgment.\n\n---\n\n### MR metadata (excluded from code findings)\n\n<details>\n<summary><b>[MR-FORMAT] Format Judul MR</b> - Metadata</summary>\n\n**Saran:**\nJudul MR sebaiknya mengikuti format conventional commit `<type>(<scope>): <description>` untuk konsistensi, meskipun repo ini tidak menggunakan auto-versioning.\n\n**Current:**\n`[TEST][DO NOT MERGE] v1.5.4 clean review retest`\n\n**Recommended:**\n`test(dummy): add v1.5.4 clean review retest fixture`\n\n**Benefit:** Menjaga konsistensi riwayat commit dan memudahkan pembacaan intent MR.\n</details>\n\n<!-- ai-review-sha:e916ce5cd82039e2768dd7309b633bd77014511a -->"
+      }
+    ]
+  }
+]
