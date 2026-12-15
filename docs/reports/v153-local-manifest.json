@@ -1,0 +1,102 @@
+[
+  {
+    "project": 501,
+    "mr": 668,
+    "kind": "positive",
+    "path": "tests/dummy-v153-url.spec.ts",
+    "findings": [
+      {
+        "rule": "R10-URL",
+        "severity": "WARNING",
+        "location": "/tmp/v153-fixtures/501/tests/dummy-v153-url.spec.ts:1"
+      }
+    ]
+  },
+  {
+    "project": 501,
+    "mr": 668,
+    "kind": "positive",
+    "path": "tests/dummy-v153-catch.spec.ts",
+    "findings": [
+      {
+        "rule": "R23",
+        "severity": "WARNING",
+        "location": "/tmp/v153-fixtures/501/tests/dummy-v153-catch.spec.ts:4"
+      }
+    ]
+  },
+  {
+    "project": 501,
+    "mr": 668,
+    "kind": "positive",
+    "path": "tests/dummy-v153-nested.spec.ts",
+    "findings": [
+      {
+        "rule": "R28",
+        "severity": "SUGGESTION",
+        "location": "/tmp/v153-fixtures/501/tests/dummy-v153-nested.spec.ts:5"
+      }
+    ]
+  },
+  {
+    "project": 501,
+    "mr": 668,
+    "kind": "positive",
+    "path": "tests/dummy-v153-name.spec.ts",
+    "findings": [
+      {
+        "rule": "R27",
+        "severity": "WARNING",
+        "location": "/tmp/v153-fixtures/501/tests/dummy-v153-name.spec.ts:3"
+      }
+    ]
+  },
+  {
+    "project": 501,
+    "mr": 669,
+    "kind": "clean",
+    "path": "tests/dummy-v153-clean.spec.ts",
+    "findings": []
+  },
+  {
+    "project": 281,
+    "mr": 511,
+    "kind": "positive",
+    "path": "src/test/java/inadigital/dummy/DummyV153UrlTest.java",
+    "findings": [
+      {
+        "rule": "R10-URL",
+        "severity": "WARNING",
+        "location": "/tmp/v153-fixtures/281/src/test/java/inadigital/dummy/DummyV153UrlTest.java:4"
+      }
+    ]
+  },
+  {
+    "project": 281,
+    "mr": 511,
+    "kind": "positive",
+    "path": "src/test/java/inadigital/dummy/DummyV153CatchTest.java",
+    "findings": []
+  },
+  {
+    "project": 281,
+    "mr": 511,
+    "kind": "positive",
+    "path": "src/test/java/inadigital/dummy/DummyV153NestedTest.java",
+    "findings": []
+  },
+  {
+    "project": 281,
+    "mr": 511,
+    "kind": "positive",
+    "path": "src/test/java/inadigital/dummy/DummyV153NameTest.java",
+    "findings": []
+  },
+  {
+    "project": 281,
+    "mr": 512,
+    "kind": "clean",
+    "path": "src/test/java/inadigital/dummy/DummyV153CleanTest.java",
+    "findings": []
+  }
+]

@@ -1,0 +1,114 @@
+[
+  {
+    "project": 501,
+    "mr": 668,
+    "sha": "f66cbc5dbe84e3588946301f60d40a52c087ed03",
+    "branch": "dummy/v153-positive-retest",
+    "state": "closed",
+    "merged": false,
+    "branch_get": 404,
+    "summary_note": 90166,
+    "pipeline": 17532,
+    "jobs": [
+      {
+        "id": 31956,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 31955,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 31954,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "project": 501,
+    "mr": 669,
+    "sha": "7cfcb6edd21643ee198d10a2e8ff4de0525f36de",
+    "branch": "dummy/v153-clean-retest",
+    "state": "closed",
+    "merged": false,
+    "branch_get": 404,
+    "summary_note": 90163,
+    "pipeline": 17533,
+    "jobs": [
+      {
+        "id": 31959,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 31958,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 31957,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "project": 281,
+    "mr": 511,
+    "sha": "a5122d1d726f3f3844dd635372f1286d2ce42cef",
+    "branch": "dummy/v153-positive-retest",
+    "state": "closed",
+    "merged": false,
+    "branch_get": 404,
+    "summary_note": 90173,
+    "pipeline": 17534,
+    "jobs": [
+      {
+        "id": 31962,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 31961,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 31960,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "project": 281,
+    "mr": 512,
+    "sha": "0b2926d60086b2b54180c2717c990419bf5919cd",
+    "branch": "dummy/v153-clean-retest",
+    "state": "closed",
+    "merged": false,
+    "branch_get": 404,
+    "summary_note": 90168,
+    "pipeline": 17535,
+    "jobs": [
+      {
+        "id": 31965,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 31964,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 31963,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ]
+  }
+]

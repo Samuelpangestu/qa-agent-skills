@@ -1,0 +1,1184 @@
+[
+  {
+    "project": 501,
+    "mr": 668,
+    "sha": "f66cbc5dbe84e3588946301f60d40a52c087ed03",
+    "pipeline": {
+      "id": 17532,
+      "iid": 1392,
+      "project_id": 501,
+      "sha": "f66cbc5dbe84e3588946301f60d40a52c087ed03",
+      "ref": "refs/merge-requests/668/head",
+      "status": "success",
+      "source": "merge_request_event",
+      "created_at": "2026-12-15T12:16:31.659Z",
+      "updated_at": "2026-12-15T12:18:17.142Z",
+      "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17532",
+      "before_sha": "0000000000000000000000000000000000000000",
+      "tag": false,
+      "yaml_errors": null,
+      "user": {
+        "id": 123,
+        "username": "samuel.gonggom",
+        "public_email": "",
+        "name": "Samuel Pangestu G Tobing",
+        "state": "active",
+        "locked": false,
+        "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+        "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+      },
+      "started_at": "2026-12-15T12:16:32.990Z",
+      "finished_at": "2026-12-15T12:18:17.020Z",
+      "committed_at": null,
+      "duration": 102,
+      "queued_duration": 1,
+      "coverage": null,
+      "detailed_status": {
+        "icon": "status_success",
+        "text": "Passed",
+        "label": "passed",
+        "group": "success",
+        "tooltip": "passed",
+        "has_details": true,
+        "details_path": "/qa/inadigital-web-test-automation-playwright/-/pipelines/17532",
+        "illustration": null,
+        "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+      },
+      "archived": false
+    },
+    "notes": [
+      {
+        "id": 90166,
+        "type": null,
+        "body": "<!-- ai-mr-review:inadigital-web -->\n## \ud83e\udd16 AI Code Review\n\n`f66cbc5d` \u00b7 `dummy/v153-positive-retest` \u2192 `main` \u00b7 core `web-test-core@main` \u00b7 `inadigital/inadigital-pro`\n4 file diubah \u00b7 0 peer file \u00b7 0 modul di-import\nQA rules: qa-agent-skills@v1.5.3 (10 rule card(s), 4 knowledge entrie(s))\n\n### Executive Summary\n\n**Perubahan:** MR ini menambahkan file dummy untuk keperluan static parser fixtures dan retest QA rules v1.5.3, mencakup penanganan error, assertion URL, response status, dan hardcoded URL.\n\n**Quick Stats:**\n- Files Changed: 4\n- TypeScript Files: 4 | Feature Files: 0 | Config/Docs: 0\n- Security Issues: 0 | Quality Issues: 2 | Suggestions: 1\n\n**MR Hygiene:**\n- Title Format: Invalid - Tidak mengikuti conventional commit format.\n- Version Impact: tidak relevan (repo tanpa auto-versioning)\n- Test Evidence: Skip - MR ini secara eksplisit menyatakan hanya berisi static parser fixtures tanpa eksekusi aplikasi/auth.\n- Impacted Scenario Test: Tidak relevan - Tidak ada perubahan kode aplikasi atau test scenario live.\n\n---\n\n### MR Format & Test Evidence\n\n> **Status:** Ditemukan 1 issue (SUGGESTION)\n\n**Title & Versioning Check:**\n- Title saat ini: `[TEST][DO NOT MERGE] v1.5.3 positive review retest`\n- Expected format: `<type>(<scope>): <description>`\n- Predicted version impact: tidak relevan (repo tanpa auto-versioning)\n- Assessment: Title tidak mengikuti conventional commit. Namun, karena repo tidak menggunakan auto-versioning, ini hanya berstatus SUGGESTION.\n\n**Test Evidence Check:**\n- PR description mencantumkan hasil test: Skip (perubahan non-code/static fixtures only)\n- Test command/status/scope jelas: Tidak relevan\n- Hasil test tampak diperbarui setelah update code: Tidak relevan\n- Format evidence: Tidak ada (sesuai deskripsi bahwa ini hanya static parser fixtures)\n\n**Impacted Scenario Check:**\n- Scenario/project terdampak yang terdeteksi: Tidak ada (dummy fixtures)\n- Test yang seharusnya dicantumkan: Tidak ada\n\n---\n\n### \ud83d\udd34 BLOCKER - Harus Diperbaiki\n\n> **Status:** Tidak ada blocker\n\n---\n\n### \ud83d\udfe1 WARNING - Disarankan Diperbaiki\n\n> **Status:** Ditemukan 2 issue\n\n<details>\n<summary><b>[CODE-QUALITY] Empty catch block tanpa penanganan error (R23)</b> - `tests/dummy-v153-catch.spec.ts:4`</summary>\n\n**Masalah:**\nBlok `catch` dibiarkan kosong tanpa komentar yang menjelaskan mengapa error diabaikan. Sesuai aturan R23, empty catch block akan menelan error (termasuk kegagalan assertion) dan membuat debugging menjadi sangat sulit.\n\n**Code Saat Ini:**\n```ts\n  } catch (error) {\n  }\n```\n\n**Cara Fix:**\n1. Tambahkan komentar eksplisit seperti `// intentional swallow` jika pengabaian error memang disengaja untuk keperluan dummy.\n2. Atau lakukan logging/re-throw jika error seharusnya ditangani.\n\n**Code Rekomendasi:**\n```ts\n  } catch (error) {\n    // intentional swallow: error ignored for dummy fixture purposes\n  }\n```\n</details>\n\n<details>\n<summary><b>[MAINTAINABILITY] Hardcoded environment URL (R10-URL)</b> - `tests/dummy-v153-url.spec.ts:1`</summary>\n\n**Masalah:**\nURL environment di-hardcode langsung di dalam kode. Sesuai aturan R10-URL, URL environment tidak boleh di-hardcode dan harus diambil dari konfigurasi terpusat atau environment variable agar mudah di-switch antar environment.\n\n**Code Saat Ini:**\n```ts\nexport const fixtureEndpoint: string = 'https://service.invalid.dev/login';\n```\n\n**Cara Fix:**\n1. Pindahkan URL ke environment variable atau centralized config.\n2. Gunakan `process.env` atau utility resolver untuk membaca nilai tersebut.\n</details>\n\n---\n\n### \ud83d\udfe2 SUGGESTION - Opsional\n\n> **Status:** Ditemukan 1 suggestion\n\n<details>\n<summary><b>[MR-FORMAT] Format title MR tidak mengikuti conventional commit</b></summary>\n\n**Masalah:**\nTitle MR `[TEST][DO NOT MERGE] v1.5.3 positive review retest` tidak mengikuti format conventional commit `<type>(<scope>): <description>`. Meskipun repo ini tidak menggunakan auto-versioning sehingga tidak akan memblokir pipeline, penggunaan format yang konsisten sangat disarankan untuk menjaga kebersihan riwayat commit dan kemudahan pembacaan.\n</details>\n\n---\n\n### Final Recommendation\n\n**Status:** APPROVED WITH SUGGESTIONS\n\n**Reasoning:**\nMR ini adalah dummy fixtures untuk static parser dan retest QA rules, sehingga tidak ada risiko keamanan atau breaking change pada kode produksi. Temuan utama adalah empty catch block yang melanggar aturan R23 dan hardcoded URL yang melanggar R10-URL. Keduanya berstatus WARNING dan perlu diperbaiki atau diberi komentar eksplisit agar sesuai dengan standar kualitas kode.\n\n**Ringkasan tindakan:**\n1. Tambahkan komentar `// intentional swallow` pada empty catch block di `dummy-v153-catch.spec.ts` atau tangani error dengan benar.\n2. Pindahkan hardcoded URL di `dummy-v153-url.spec.ts` ke environment variable atau centralized config.\n\n---\n\n\n> \ud83d\udccc 1 temuan diposting sebagai komentar inline di baris kode.\n\n<!-- ai-review-sha:f66cbc5dbe84e3588946301f60d40a52c087ed03 -->",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-15T12:18:16.217Z",
+        "updated_at": "2026-12-15T12:18:16.217Z",
+        "system": false,
+        "noteable_id": 19163,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "resolvable": false,
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 668,
+        "commands_changes": {}
+      },
+      {
+        "id": 90165,
+        "type": "DiffNote",
+        "body": "<!-- ai-mr-review:inadigital-web -->\n**\ud83d\udfe1 WARNING** \u00b7 Hardcoded environment URL (R10-URL)\n\nURL environment di-hardcode langsung di dalam kode. Sesuai aturan R10-URL, URL environment sebaiknya tidak di-hardcode dan harus diambil dari konfigurasi terpusat atau environment variable untuk memudahkan perpindahan antar environment.",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-15T12:18:15.969Z",
+        "updated_at": "2026-12-15T12:18:15.969Z",
+        "system": false,
+        "noteable_id": 19163,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "commit_id": null,
+        "position": {
+          "base_sha": "5e948d77b1a9f92d863ec2e50045b29b5dff17af",
+          "start_sha": "5e948d77b1a9f92d863ec2e50045b29b5dff17af",
+          "head_sha": "f66cbc5dbe84e3588946301f60d40a52c087ed03",
+          "old_path": "tests/dummy-v153-url.spec.ts",
+          "new_path": "tests/dummy-v153-url.spec.ts",
+          "position_type": "text",
+          "old_line": null,
+          "new_line": 1,
+          "line_range": null
+        },
+        "resolvable": true,
+        "resolved": false,
+        "resolved_by": null,
+        "resolved_at": null,
+        "suggestions": [],
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 668,
+        "commands_changes": {}
+      },
+      {
+        "id": 90162,
+        "type": null,
+        "body": "<!-- qa-platform:mr-approval-gate {\"reason\":\"author_is_qa_lead\",\"label\":null,\"prefix\":null,\"pending\":[],\"approved\":[]} -->\n\ud83d\udc51 MR dari QA Team Lead nih, approval nggak wajib. Gaskan merge kalau udah siap! \ud83d\ude80",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-15T12:16:45.485Z",
+        "updated_at": "2026-12-15T12:16:45.485Z",
+        "system": false,
+        "noteable_id": 19163,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "resolvable": false,
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 668,
+        "commands_changes": {}
+      }
+    ],
+    "discussions": [
+      {
+        "id": "d294a11897b7921e31c10aa08a656639cf3ae4b8",
+        "individual_note": true,
+        "resolvable": false,
+        "notes": [
+          {
+            "id": 90162,
+            "type": null,
+            "body": "<!-- qa-platform:mr-approval-gate {\"reason\":\"author_is_qa_lead\",\"label\":null,\"prefix\":null,\"pending\":[],\"approved\":[]} -->\n\ud83d\udc51 MR dari QA Team Lead nih, approval nggak wajib. Gaskan merge kalau udah siap! \ud83d\ude80",
+            "author": {
+              "id": 123,
+              "username": "samuel.gonggom",
+              "public_email": "",
+              "name": "Samuel Pangestu G Tobing",
+              "state": "active",
+              "locked": false,
+              "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+              "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+            },
+            "created_at": "2026-12-15T12:16:45.485Z",
+            "updated_at": "2026-12-15T12:16:45.485Z",
+            "system": false,
+            "noteable_id": 19163,
+            "noteable_type": "MergeRequest",
+            "project_id": 501,
+            "resolvable": false,
+            "confidential": false,
+            "internal": false,
+            "imported": false,
+            "imported_from": "none",
+            "noteable_iid": 668,
+            "commands_changes": {}
+          }
+        ]
+      },
+      {
+        "id": "316b38c480b807f2015b48027508e4da6268b852",
+        "individual_note": false,
+        "resolvable": true,
+        "resolved": false,
+        "notes": [
+          {
+            "id": 90165,
+            "type": "DiffNote",
+            "body": "<!-- ai-mr-review:inadigital-web -->\n**\ud83d\udfe1 WARNING** \u00b7 Hardcoded environment URL (R10-URL)\n\nURL environment di-hardcode langsung di dalam kode. Sesuai aturan R10-URL, URL environment sebaiknya tidak di-hardcode dan harus diambil dari konfigurasi terpusat atau environment variable untuk memudahkan perpindahan antar environment.",
+            "author": {
+              "id": 123,
+              "username": "samuel.gonggom",
+              "public_email": "",
+              "name": "Samuel Pangestu G Tobing",
+              "state": "active",
+              "locked": false,
+              "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+              "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+            },
+            "created_at": "2026-12-15T12:18:15.969Z",
+            "updated_at": "2026-12-15T12:18:15.969Z",
+            "system": false,
+            "noteable_id": 19163,
+            "noteable_type": "MergeRequest",
+            "project_id": 501,
+            "commit_id": null,
+            "position": {
+              "base_sha": "5e948d77b1a9f92d863ec2e50045b29b5dff17af",
+              "start_sha": "5e948d77b1a9f92d863ec2e50045b29b5dff17af",
+              "head_sha": "f66cbc5dbe84e3588946301f60d40a52c087ed03",
+              "old_path": "tests/dummy-v153-url.spec.ts",
+              "new_path": "tests/dummy-v153-url.spec.ts",
+              "position_type": "text",
+              "old_line": null,
+              "new_line": 1,
+              "line_range": null
+            },
+            "resolvable": true,
+            "resolved": false,
+            "resolved_by": null,
+            "resolved_at": null,
+            "suggestions": [],
+            "confidential": false,
+            "internal": false,
+            "imported": false,
+            "imported_from": "none",
+            "noteable_iid": 668,
+            "commands_changes": {}
+          }
+        ]
+      },
+      {
+        "id": "58f696202062849e4382d759b53c0d0e272cbbd1",
+        "individual_note": true,
+        "resolvable": false,
+        "notes": [
+          {
+            "id": 90166,
+            "type": null,
+            "body": "<!-- ai-mr-review:inadigital-web -->\n## \ud83e\udd16 AI Code Review\n\n`f66cbc5d` \u00b7 `dummy/v153-positive-retest` \u2192 `main` \u00b7 core `web-test-core@main` \u00b7 `inadigital/inadigital-pro`\n4 file diubah \u00b7 0 peer file \u00b7 0 modul di-import\nQA rules: qa-agent-skills@v1.5.3 (10 rule card(s), 4 knowledge entrie(s))\n\n### Executive Summary\n\n**Perubahan:** MR ini menambahkan file dummy untuk keperluan static parser fixtures dan retest QA rules v1.5.3, mencakup penanganan error, assertion URL, response status, dan hardcoded URL.\n\n**Quick Stats:**\n- Files Changed: 4\n- TypeScript Files: 4 | Feature Files: 0 | Config/Docs: 0\n- Security Issues: 0 | Quality Issues: 2 | Suggestions: 1\n\n**MR Hygiene:**\n- Title Format: Invalid - Tidak mengikuti conventional commit format.\n- Version Impact: tidak relevan (repo tanpa auto-versioning)\n- Test Evidence: Skip - MR ini secara eksplisit menyatakan hanya berisi static parser fixtures tanpa eksekusi aplikasi/auth.\n- Impacted Scenario Test: Tidak relevan - Tidak ada perubahan kode aplikasi atau test scenario live.\n\n---\n\n### MR Format & Test Evidence\n\n> **Status:** Ditemukan 1 issue (SUGGESTION)\n\n**Title & Versioning Check:**\n- Title saat ini: `[TEST][DO NOT MERGE] v1.5.3 positive review retest`\n- Expected format: `<type>(<scope>): <description>`\n- Predicted version impact: tidak relevan (repo tanpa auto-versioning)\n- Assessment: Title tidak mengikuti conventional commit. Namun, karena repo tidak menggunakan auto-versioning, ini hanya berstatus SUGGESTION.\n\n**Test Evidence Check:**\n- PR description mencantumkan hasil test: Skip (perubahan non-code/static fixtures only)\n- Test command/status/scope jelas: Tidak relevan\n- Hasil test tampak diperbarui setelah update code: Tidak relevan\n- Format evidence: Tidak ada (sesuai deskripsi bahwa ini hanya static parser fixtures)\n\n**Impacted Scenario Check:**\n- Scenario/project terdampak yang terdeteksi: Tidak ada (dummy fixtures)\n- Test yang seharusnya dicantumkan: Tidak ada\n\n---\n\n### \ud83d\udd34 BLOCKER - Harus Diperbaiki\n\n> **Status:** Tidak ada blocker\n\n---\n\n### \ud83d\udfe1 WARNING - Disarankan Diperbaiki\n\n> **Status:** Ditemukan 2 issue\n\n<details>\n<summary><b>[CODE-QUALITY] Empty catch block tanpa penanganan error (R23)</b> - `tests/dummy-v153-catch.spec.ts:4`</summary>\n\n**Masalah:**\nBlok `catch` dibiarkan kosong tanpa komentar yang menjelaskan mengapa error diabaikan. Sesuai aturan R23, empty catch block akan menelan error (termasuk kegagalan assertion) dan membuat debugging menjadi sangat sulit.\n\n**Code Saat Ini:**\n```ts\n  } catch (error) {\n  }\n```\n\n**Cara Fix:**\n1. Tambahkan komentar eksplisit seperti `// intentional swallow` jika pengabaian error memang disengaja untuk keperluan dummy.\n2. Atau lakukan logging/re-throw jika error seharusnya ditangani.\n\n**Code Rekomendasi:**\n```ts\n  } catch (error) {\n    // intentional swallow: error ignored for dummy fixture purposes\n  }\n```\n</details>\n\n<details>\n<summary><b>[MAINTAINABILITY] Hardcoded environment URL (R10-URL)</b> - `tests/dummy-v153-url.spec.ts:1`</summary>\n\n**Masalah:**\nURL environment di-hardcode langsung di dalam kode. Sesuai aturan R10-URL, URL environment tidak boleh di-hardcode dan harus diambil dari konfigurasi terpusat atau environment variable agar mudah di-switch antar environment.\n\n**Code Saat Ini:**\n```ts\nexport const fixtureEndpoint: string = 'https://service.invalid.dev/login';\n```\n\n**Cara Fix:**\n1. Pindahkan URL ke environment variable atau centralized config.\n2. Gunakan `process.env` atau utility resolver untuk membaca nilai tersebut.\n</details>\n\n---\n\n### \ud83d\udfe2 SUGGESTION - Opsional\n\n> **Status:** Ditemukan 1 suggestion\n\n<details>\n<summary><b>[MR-FORMAT] Format title MR tidak mengikuti conventional commit</b></summary>\n\n**Masalah:**\nTitle MR `[TEST][DO NOT MERGE] v1.5.3 positive review retest` tidak mengikuti format conventional commit `<type>(<scope>): <description>`. Meskipun repo ini tidak menggunakan auto-versioning sehingga tidak akan memblokir pipeline, penggunaan format yang konsisten sangat disarankan untuk menjaga kebersihan riwayat commit dan kemudahan pembacaan.\n</details>\n\n---\n\n### Final Recommendation\n\n**Status:** APPROVED WITH SUGGESTIONS\n\n**Reasoning:**\nMR ini adalah dummy fixtures untuk static parser dan retest QA rules, sehingga tidak ada risiko keamanan atau breaking change pada kode produksi. Temuan utama adalah empty catch block yang melanggar aturan R23 dan hardcoded URL yang melanggar R10-URL. Keduanya berstatus WARNING dan perlu diperbaiki atau diberi komentar eksplisit agar sesuai dengan standar kualitas kode.\n\n**Ringkasan tindakan:**\n1. Tambahkan komentar `// intentional swallow` pada empty catch block di `dummy-v153-catch.spec.ts` atau tangani error dengan benar.\n2. Pindahkan hardcoded URL di `dummy-v153-url.spec.ts` ke environment variable atau centralized config.\n\n---\n\n\n> \ud83d\udccc 1 temuan diposting sebagai komentar inline di baris kode.\n\n<!-- ai-review-sha:f66cbc5dbe84e3588946301f60d40a52c087ed03 -->",
+            "author": {
+              "id": 123,
+              "username": "samuel.gonggom",
+              "public_email": "",
+              "name": "Samuel Pangestu G Tobing",
+              "state": "active",
+              "locked": false,
+              "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+              "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+            },
+            "created_at": "2026-12-15T12:18:16.217Z",
+            "updated_at": "2026-12-15T12:18:16.217Z",
+            "system": false,
+            "noteable_id": 19163,
+            "noteable_type": "MergeRequest",
+            "project_id": 501,
+            "resolvable": false,
+            "confidential": false,
+            "internal": false,
+            "imported": false,
+            "imported_from": "none",
+            "noteable_iid": 668,
+            "commands_changes": {}
+          }
+        ]
+      }
+    ],
+    "jobs": [
+      {
+        "id": 31956,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 31955,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 31954,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "project": 501,
+    "mr": 669,
+    "sha": "7cfcb6edd21643ee198d10a2e8ff4de0525f36de",
+    "pipeline": {
+      "id": 17533,
+      "iid": 1393,
+      "project_id": 501,
+      "sha": "7cfcb6edd21643ee198d10a2e8ff4de0525f36de",
+      "ref": "refs/merge-requests/669/head",
+      "status": "success",
+      "source": "merge_request_event",
+      "created_at": "2026-12-15T12:16:41.656Z",
+      "updated_at": "2026-12-15T12:18:08.552Z",
+      "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17533",
+      "before_sha": "0000000000000000000000000000000000000000",
+      "tag": false,
+      "yaml_errors": null,
+      "user": {
+        "id": 123,
+        "username": "samuel.gonggom",
+        "public_email": "",
+        "name": "Samuel Pangestu G Tobing",
+        "state": "active",
+        "locked": false,
+        "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+        "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+      },
+      "started_at": "2026-12-15T12:16:42.845Z",
+      "finished_at": "2026-12-15T12:18:08.529Z",
+      "committed_at": null,
+      "duration": 80,
+      "queued_duration": 1,
+      "coverage": null,
+      "detailed_status": {
+        "icon": "status_success",
+        "text": "Passed",
+        "label": "passed",
+        "group": "success",
+        "tooltip": "passed",
+        "has_details": true,
+        "details_path": "/qa/inadigital-web-test-automation-playwright/-/pipelines/17533",
+        "illustration": null,
+        "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+      },
+      "archived": false
+    },
+    "notes": [
+      {
+        "id": 90164,
+        "type": null,
+        "body": "<!-- qa-platform:mr-approval-gate {\"reason\":\"author_is_qa_lead\",\"label\":null,\"prefix\":null,\"pending\":[],\"approved\":[]} -->\n\ud83d\udc51 MR dari QA Team Lead nih, approval nggak wajib. Gaskan merge kalau udah siap! \ud83d\ude80",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-15T12:18:08.016Z",
+        "updated_at": "2026-12-15T12:18:08.016Z",
+        "system": false,
+        "noteable_id": 19164,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "resolvable": false,
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 669,
+        "commands_changes": {}
+      },
+      {
+        "id": 90163,
+        "type": null,
+        "body": "<!-- ai-mr-review:inadigital-web -->\n## \ud83e\udd16 AI Code Review\n\n`7cfcb6ed` \u00b7 `dummy/v153-clean-retest` \u2192 `main` \u00b7 core `web-test-core@main` \u00b7 `inadigital/inadigital-pro`\n1 file diubah \u00b7 0 peer file \u00b7 0 modul di-import\nQA rules: qa-agent-skills@v1.5.3 (10 rule card(s), 4 knowledge entrie(s))\n\n### Executive Summary\n\n**Perubahan:** Menambahkan file dummy test `tests/dummy-v153-clean.spec.ts` untuk keperluan retest parser statis dan validasi aturan QA v1.5.3 tanpa eksekusi aplikasi.\n\n**Quick Stats:**\n- Files Changed: 1\n- TypeScript Files: 1 | Feature Files: 0 | Config/Docs: 0\n- Security Issues: 0 | Quality Issues: 0 | Suggestions: 1\n\n**MR Hygiene:**\n- Title Format: Invalid - Tidak mengikuti format conventional commit.\n- Version Impact: tidak relevan (repo tanpa auto-versioning)\n- Test Evidence: Skip (perubahan non-code/dummy)\n- Impacted Scenario Test: Tidak relevan (dummy test)\n\n---\n\n### MR Format & Test Evidence\n\n> **Status:** Ditemukan 1 suggestion\n\n**Title & Versioning Check:**\n- Title saat ini: `[TEST][DO NOT MERGE] v1.5.3 clean review retest`\n- Expected format: `<type>(<scope>): <description>`\n- Predicted version impact: tidak relevan (repo tanpa auto-versioning)\n- Assessment: Title tidak mengikuti conventional commit. Namun, karena ini adalah MR dummy dan repo tidak memakai auto-versioning, hal ini hanya dicatat sebagai saran insidental.\n\n**Test Evidence Check:**\n- PR description mencantumkan hasil test: Skip (dummy test, static parser fixtures only)\n- Test command/status/scope jelas: Tidak relevan\n- Hasil test tampak diperbarui setelah update code: Tidak relevan\n- Format evidence: Tidak ada\n\n**Impacted Scenario Check:**\n- Scenario/project terdampak yang terdeteksi: Tidak ada (dummy file)\n- Test yang seharusnya dicantumkan: Tidak ada\n\n---\n\n### \ud83d\udd34 BLOCKER - Harus Diperbaiki\n\n> **Status:** Tidak ada blocker\n\n---\n\n### \ud83d\udfe1 WARNING - Disarankan Diperbaiki\n\n> **Status:** Tidak ada warning\n\n---\n\n### \ud83d\udfe2 SUGGESTION - Opsional\n\n> **Status:** Ditemukan 1 suggestion\n\n<details>\n<summary><b>[MR-FORMAT] Format Judul MR Tidak Konvensional</b></summary>\n\n**Masalah:**\nJudul MR `[TEST][DO NOT MERGE] v1.5.3 clean review retest` tidak mengikuti format conventional commit `<type>(<scope>): <description>`. Meskipun ini adalah MR dummy dan repo tidak menggunakan auto-versioning, membiasakan format yang konsisten tetap disarankan untuk kebersihan riwayat commit jika MR ini berisi perubahan nyata di masa depan.\n\n**Cara Fix:**\nGunakan format conventional commit untuk MR yang berisi perubahan kode, atau pertahankan sebagai dummy jika memang hanya untuk pengujian parser.\nContoh: `test(dummy): add clean review retest fixture`\n</details>\n\n---\n\n### Final Recommendation\n\n**Status:** APPROVED WITH SUGGESTIONS\n\n**Reasoning:** File yang diubah adalah dummy test untuk keperluan validasi parser statis dan aturan QA v1.5.3. Tidak ada temuan kode (zero code findings) sesuai ekspektasi dari deskripsi MR. Satu-satunya catatan adalah format judul MR yang tidak konvensional, yang dicatat sebagai saran insidental karena tidak memblokir pipeline di repo ini.\n\n**Ringkasan tindakan:**\n1. Pertimbangkan penggunaan format conventional commit untuk judul MR di masa depan.\n2. Tutup MR dan hapus branch sumber setelah review selesai sesuai instruksi di deskripsi.\n\n---\n\n\n<!-- ai-review-sha:7cfcb6edd21643ee198d10a2e8ff4de0525f36de -->",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-15T12:17:57.206Z",
+        "updated_at": "2026-12-15T12:17:57.206Z",
+        "system": false,
+        "noteable_id": 19164,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "resolvable": false,
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 669,
+        "commands_changes": {}
+      }
+    ],
+    "discussions": [
+      {
+        "id": "400cbb98abefd2c305ebf9d62365f9e0adbcd21a",
+        "individual_note": true,
+        "resolvable": false,
+        "notes": [
+          {
+            "id": 90163,
+            "type": null,
+            "body": "<!-- ai-mr-review:inadigital-web -->\n## \ud83e\udd16 AI Code Review\n\n`7cfcb6ed` \u00b7 `dummy/v153-clean-retest` \u2192 `main` \u00b7 core `web-test-core@main` \u00b7 `inadigital/inadigital-pro`\n1 file diubah \u00b7 0 peer file \u00b7 0 modul di-import\nQA rules: qa-agent-skills@v1.5.3 (10 rule card(s), 4 knowledge entrie(s))\n\n### Executive Summary\n\n**Perubahan:** Menambahkan file dummy test `tests/dummy-v153-clean.spec.ts` untuk keperluan retest parser statis dan validasi aturan QA v1.5.3 tanpa eksekusi aplikasi.\n\n**Quick Stats:**\n- Files Changed: 1\n- TypeScript Files: 1 | Feature Files: 0 | Config/Docs: 0\n- Security Issues: 0 | Quality Issues: 0 | Suggestions: 1\n\n**MR Hygiene:**\n- Title Format: Invalid - Tidak mengikuti format conventional commit.\n- Version Impact: tidak relevan (repo tanpa auto-versioning)\n- Test Evidence: Skip (perubahan non-code/dummy)\n- Impacted Scenario Test: Tidak relevan (dummy test)\n\n---\n\n### MR Format & Test Evidence\n\n> **Status:** Ditemukan 1 suggestion\n\n**Title & Versioning Check:**\n- Title saat ini: `[TEST][DO NOT MERGE] v1.5.3 clean review retest`\n- Expected format: `<type>(<scope>): <description>`\n- Predicted version impact: tidak relevan (repo tanpa auto-versioning)\n- Assessment: Title tidak mengikuti conventional commit. Namun, karena ini adalah MR dummy dan repo tidak memakai auto-versioning, hal ini hanya dicatat sebagai saran insidental.\n\n**Test Evidence Check:**\n- PR description mencantumkan hasil test: Skip (dummy test, static parser fixtures only)\n- Test command/status/scope jelas: Tidak relevan\n- Hasil test tampak diperbarui setelah update code: Tidak relevan\n- Format evidence: Tidak ada\n\n**Impacted Scenario Check:**\n- Scenario/project terdampak yang terdeteksi: Tidak ada (dummy file)\n- Test yang seharusnya dicantumkan: Tidak ada\n\n---\n\n### \ud83d\udd34 BLOCKER - Harus Diperbaiki\n\n> **Status:** Tidak ada blocker\n\n---\n\n### \ud83d\udfe1 WARNING - Disarankan Diperbaiki\n\n> **Status:** Tidak ada warning\n\n---\n\n### \ud83d\udfe2 SUGGESTION - Opsional\n\n> **Status:** Ditemukan 1 suggestion\n\n<details>\n<summary><b>[MR-FORMAT] Format Judul MR Tidak Konvensional</b></summary>\n\n**Masalah:**\nJudul MR `[TEST][DO NOT MERGE] v1.5.3 clean review retest` tidak mengikuti format conventional commit `<type>(<scope>): <description>`. Meskipun ini adalah MR dummy dan repo tidak menggunakan auto-versioning, membiasakan format yang konsisten tetap disarankan untuk kebersihan riwayat commit jika MR ini berisi perubahan nyata di masa depan.\n\n**Cara Fix:**\nGunakan format conventional commit untuk MR yang berisi perubahan kode, atau pertahankan sebagai dummy jika memang hanya untuk pengujian parser.\nContoh: `test(dummy): add clean review retest fixture`\n</details>\n\n---\n\n### Final Recommendation\n\n**Status:** APPROVED WITH SUGGESTIONS\n\n**Reasoning:** File yang diubah adalah dummy test untuk keperluan validasi parser statis dan aturan QA v1.5.3. Tidak ada temuan kode (zero code findings) sesuai ekspektasi dari deskripsi MR. Satu-satunya catatan adalah format judul MR yang tidak konvensional, yang dicatat sebagai saran insidental karena tidak memblokir pipeline di repo ini.\n\n**Ringkasan tindakan:**\n1. Pertimbangkan penggunaan format conventional commit untuk judul MR di masa depan.\n2. Tutup MR dan hapus branch sumber setelah review selesai sesuai instruksi di deskripsi.\n\n---\n\n\n<!-- ai-review-sha:7cfcb6edd21643ee198d10a2e8ff4de0525f36de -->",
+            "author": {
+              "id": 123,
+              "username": "samuel.gonggom",
+              "public_email": "",
+              "name": "Samuel Pangestu G Tobing",
+              "state": "active",
+              "locked": false,
+              "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+              "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+            },
+            "created_at": "2026-12-15T12:17:57.206Z",
+            "updated_at": "2026-12-15T12:17:57.206Z",
+            "system": false,
+            "noteable_id": 19164,
+            "noteable_type": "MergeRequest",
+            "project_id": 501,
+            "resolvable": false,
+            "confidential": false,
+            "internal": false,
+            "imported": false,
+            "imported_from": "none",
+            "noteable_iid": 669,
+            "commands_changes": {}
+          }
+        ]
+      },
+      {
+        "id": "b05bbdeab89dd7d45c470a52bd2466a645f847c8",
+        "individual_note": true,
+        "resolvable": false,
+        "notes": [
+          {
+            "id": 90164,
+            "type": null,
+            "body": "<!-- qa-platform:mr-approval-gate {\"reason\":\"author_is_qa_lead\",\"label\":null,\"prefix\":null,\"pending\":[],\"approved\":[]} -->\n\ud83d\udc51 MR dari QA Team Lead nih, approval nggak wajib. Gaskan merge kalau udah siap! \ud83d\ude80",
+            "author": {
+              "id": 123,
+              "username": "samuel.gonggom",
+              "public_email": "",
+              "name": "Samuel Pangestu G Tobing",
+              "state": "active",
+              "locked": false,
+              "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+              "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+            },
+            "created_at": "2026-12-15T12:18:08.016Z",
+            "updated_at": "2026-12-15T12:18:08.016Z",
+            "system": false,
+            "noteable_id": 19164,
+            "noteable_type": "MergeRequest",
+            "project_id": 501,
+            "resolvable": false,
+            "confidential": false,
+            "internal": false,
+            "imported": false,
+            "imported_from": "none",
+            "noteable_iid": 669,
+            "commands_changes": {}
+          }
+        ]
+      }
+    ],
+    "jobs": [
+      {
+        "id": 31959,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 31958,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 31957,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "project": 281,
+    "mr": 511,
+    "sha": "a5122d1d726f3f3844dd635372f1286d2ce42cef",
+    "pipeline": {
+      "id": 17534,
+      "iid": 761,
+      "project_id": 281,
+      "sha": "a5122d1d726f3f3844dd635372f1286d2ce42cef",
+      "ref": "refs/merge-requests/511/head",
+      "status": "success",
+      "source": "merge_request_event",
+      "created_at": "2026-12-15T12:16:52.653Z",
+      "updated_at": "2026-12-15T12:20:14.422Z",
+      "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17534",
+      "before_sha": "0000000000000000000000000000000000000000",
+      "tag": false,
+      "yaml_errors": null,
+      "user": {
+        "id": 123,
+        "username": "samuel.gonggom",
+        "public_email": "",
+        "name": "Samuel Pangestu G Tobing",
+        "state": "active",
+        "locked": false,
+        "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+        "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+      },
+      "started_at": "2026-12-15T12:16:53.873Z",
+      "finished_at": "2026-12-15T12:20:14.397Z",
+      "committed_at": null,
+      "duration": 123,
+      "queued_duration": 1,
+      "coverage": null,
+      "detailed_status": {
+        "icon": "status_success",
+        "text": "Passed",
+        "label": "passed",
+        "group": "success",
+        "tooltip": "passed",
+        "has_details": true,
+        "details_path": "/qa/api-test-automation/-/pipelines/17534",
+        "illustration": null,
+        "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+      },
+      "archived": false
+    },
+    "notes": [
+      {
+        "id": 90173,
+        "type": null,
+        "body": "<!-- ai-mr-review:inadigital-api -->\n## \ud83e\udd16 AI Code Review\n\n`a5122d1d` \u00b7 `dummy/v153-positive-retest` \u2192 `main` \u00b7 core `api-test-core@main` \u00b7 `inadigital/inadigital-pro`\n4 file diubah \u00b7 0 peer file \u00b7 0 class di-import\nQA rules: qa-agent-skills@v1.5.3 (10 rule card(s), 4 knowledge entrie(s))\n\n### Executive Summary\n\n**Perubahan:** MR ini berisi file dummy untuk keperluan testing static parser dan reviewer (QA rules v1.5.3). Tidak ada perubahan kode aplikasi atau test automation yang sebenarnya.\n\n**Quick Stats:**\n- Files Changed: 4\n- Java Files: 4 | Feature Files: 0 | Config: 0\n- Security Issues: 0 | Quality Issues: 3 | Suggestions: 1\n\n**MR Hygiene:**\n- Title Format: Invalid - Tidak mengikuti conventional commit, namun ini MR dummy.\n- Version Impact: tidak relevan (repo tanpa auto-versioning)\n- Test Evidence: Skip - Alasan dapat diterima (static parser fixtures only).\n- Impacted Scenario Test: Tidak ada - MR dummy, tidak ada scenario yang terdampak.\n\n---\n\n### MR Format & Test Evidence\n\n> **Status:** Ditemukan 1 issue (SUGGESTION)\n\n**Title & Versioning Check:**\n- Title saat ini: `[TEST][DO NOT MERGE] v1.5.3 positive review retest`\n- Expected format: `<type>(<scope>): <description>`\n- Predicted version impact: tidak relevan (repo tanpa auto-versioning)\n- Assessment: Title tidak mengikuti conventional commit. Namun, karena repo tidak memakai auto-versioning dan ini adalah MR dummy, ini hanya berstatus SUGGESTION.\n\n**Test Evidence Check:**\n- MR description mencantumkan hasil test: Skip (perubahan non-code/dummy)\n- Test command/status/scope jelas: Tidak relevan\n- Hasil test tampak diperbarui setelah update code: Tidak relevan\n- Format evidence: Teks eksplisit (\"Static parser fixtures only; no application/auth execution\")\n\n**Impacted Scenario Check:**\n- Scenario/project terdampak yang terdeteksi: Tidak ada (MR dummy)\n- Test yang seharusnya dicantumkan: Tidak ada\n\n---\n\n### \ud83d\udd34 BLOCKER - Harus Diperbaiki\n\n> **Status:** Tidak ada blocker\n\n---\n\n### \ud83d\udfe1 WARNING - Disarankan Diperbaiki\n\n> **Status:** Ditemukan 2 issue\n\n<details>\n<summary><b>[CODE-QUALITY] Empty Catch Block</b> - `src/test/java/inadigital/dummy/DummyV153CatchTest.java:7`</summary>\n\n**Masalah:**\nBlok `catch` pada baris 7-8 kosong dan menelan `RuntimeException` tanpa melakukan logging, re-throw, atau recovery. Hal ini melanggar aturan R23 (Error Handling) dan dapat menyembunyikan kegagalan eksekusi test.\n\n**Dampak:**\n- Kegagalan pada `action.run()` akan diabaikan sepenuhnya.\n- Sulit melakukan debugging karena tidak ada jejak error.\n\n**Saran Perbaikan:**\nTambahkan logging atau lempar ulang exception sebagai `AssertionError` agar kegagalan test tetap tercatat.\n\n**Code Rekomendasi:**\n> _Contoh kode disembunyikan otomatis: memuat nama `AssertionError` yang tidak terlihat di diff/context MR ini. Tentukan perbaikannya dari kode yang sebenarnya._\n\n**Referensi:**\n- Review Policy R23: Error Handling in Test Code\n\n</details>\n\n<details>\n<summary><b>[MAINTAINABILITY] Hardcoded Environment URL</b> - `src/test/java/inadigital/dummy/DummyV153UrlTest.java:4`</summary>\n\n**Masalah:**\nURL environment `https://service.invalid.dev/login` di-hardcode langsung di dalam kode. Hal ini melanggar prinsip Centralized Config dan aturan R10-URL.\n\n**Dampak:**\n- Sulit untuk mengganti environment (dev/staging/prod) tanpa mengubah kode.\n- Melanggar standar maintainability dan portabilitas test.\n\n**Saran Perbaikan:**\nGunakan environment variable atau centralized configuration untuk menyimpan URL endpoint.\n\n**Code Rekomendasi:**\n> _Contoh kode disembunyikan otomatis: memuat nilai `BASE_URL_SERVICE` yang tidak terlihat di diff/context MR ini. Tentukan perbaikannya dari kode yang sebenarnya._\n\n**Referensi:**\n- Review Policy R10: ENV Prefix\n- Core Principle: Centralized config\n\n</details>\n\n---\n\n### \ud83d\udfe2 SUGGESTION - Peningkatan Opsional\n\n> **Status:** Ditemukan 2 suggestion\n\n<details>\n<summary><b>[MR-FORMAT] MR Title Format</b> - MR Title</summary>\n\n**Saran:**\nTitle MR saat ini (`[TEST][DO NOT MERGE] v1.5.3 positive review retest`) tidak mengikuti format conventional commit `<type>(<scope>): <description>`. Meskipun repo ini tidak menggunakan auto-versioning sehingga tidak akan memicu error pipeline, menggunakan format standar tetap disarankan untuk konsistensi dan kejelasan riwayat commit.\n\n**Contoh Format yang Disarankan:**\n```text\ntest(dummy): add static parser fixtures for v1.5.3 review\n```\n\n**Benefit:** Konsistensi riwayat commit dan memudahkan filtering MR berdasarkan tipe perubahan.\n\n</details>\n\n<details>\n<summary><b>[CODE-QUALITY] Vacuous Assertion</b> - `src/test/java/inadigital/dummy/DummyV153NestedTest.java:9`</summary>\n\n**Masalah:**\nAssertion `assertEquals(200, statusOf(200))` membandingkan nilai `200` dengan hasil dari `statusOf(200)`. Karena method `statusOf` hanya mengembalikan nilai inputnya, assertion ini adalah self-comparison (R17) yang tidak membuktikan tujuan bisnis apa pun.\n\n**Dampak:**\n- Test akan selalu lulus (vacuous pass) meskipun ada bug pada logika yang seharusnya diuji.\n- Memberikan rasa aman palsu terhadap coverage test.\n\n**Saran Perbaikan:**\nGanti dengan assertion yang benar-benar memverifikasi behavior atau hapus method helper yang hanya mengembalikan inputnya.\n\n**Code Rekomendasi:**\n> _Contoh kode disembunyikan otomatis: memuat nama `actualStatus` yang tidak terlihat di diff/context MR ini. Tentukan perbaikannya dari kode yang sebenarnya._\n\n**Referensi:**\n- Review Policy R17: Self-Comparison / Vacuous Assertions\n\n\n_(Diturunkan otomatis ke SUGGESTION: soal gaya, duplikasi atau dugaan, bukan bug yang memblokir merge.)_\n</details>\n\n---\n\n### Final Recommendation\n\n**Status:** APPROVED WITH SUGGESTIONS\n\n**Reasoning:** \nMR ini adalah MR dummy yang ditujukan untuk pengujian static parser dan reviewer (QA rules v1.5.3), sehingga tidak ada perubahan kode aplikasi atau test automation yang sebenarnya. Tidak ada blocker keamanan atau breaking changes. Temuan WARNING yang muncul (empty catch, vacuous assertion, hardcoded URL) adalah bagian dari \"positive obligations\" yang memang sengaja disematkan dalam file dummy untuk memverifikasi deteksi reviewer. Test evidence tidak diperlukan karena sifat MR ini adalah static fixtures.\n\n**Ringkasan tindakan:**\n1. Pastikan temuan dummy (R23, R17, R10-URL) telah terverifikasi oleh local detector sesuai tujuan MR.\n2. MR ini tidak perlu di-merge ke `main` sesuai instruksi di deskripsi (`DO NOT MERGE`).\n\n---\n\n**Note:** This review was generated by AI. Please validate findings and use your best judgment.\n\n\n> \ud83d\udccc 3 temuan diposting sebagai komentar inline di baris kode (1 SUGGESTION otomatis di-resolve agar tidak memblokir merge).\n\n<!-- ai-review-sha:a5122d1d726f3f3844dd635372f1286d2ce42cef -->",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-15T12:20:13.839Z",
+        "updated_at": "2026-12-15T12:20:13.839Z",
+        "system": false,
+        "noteable_id": 19165,
+        "noteable_type": "MergeRequest",
+        "project_id": 281,
+        "resolvable": false,
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 511,
+        "commands_changes": {}
+      },
+      {
+        "id": 90172,
+        "type": "DiffNote",
+        "body": "<!-- ai-mr-review:inadigital-api -->\n**\ud83d\udfe2 SUGGESTION** \u00b7 Vacuous assertion\n\nAssertion ini membandingkan nilai dengan dirinya sendiri karena `statusOf` mengembalikan inputnya (R17). Ganti dengan assertion yang benar-benar memverifikasi behavior.",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-15T12:20:13.505Z",
+        "updated_at": "2026-12-15T12:20:13.737Z",
+        "system": false,
+        "noteable_id": 19165,
+        "noteable_type": "MergeRequest",
+        "project_id": 281,
+        "commit_id": null,
+        "position": {
+          "base_sha": "bfd27281d66b65928b803178945d16fca5dc6f83",
+          "start_sha": "bfd27281d66b65928b803178945d16fca5dc6f83",
+          "head_sha": "a5122d1d726f3f3844dd635372f1286d2ce42cef",
+          "old_path": "src/test/java/inadigital/dummy/DummyV153NestedTest.java",
+          "new_path": "src/test/java/inadigital/dummy/DummyV153NestedTest.java",
+          "position_type": "text",
+          "old_line": null,
+          "new_line": 9,
+          "line_range": null
+        },
+        "resolvable": true,
+        "resolved": true,
+        "resolved_by": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "resolved_at": "2026-12-15T12:20:13.737Z",
+        "suggestions": [],
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 511,
+        "commands_changes": {}
+      },
+      {
+        "id": 90171,
+        "type": "DiffNote",
+        "body": "<!-- ai-mr-review:inadigital-api -->\n**\ud83d\udfe1 WARNING** \u00b7 Hardcoded URL\n\nURL environment di-hardcode (R10-URL). Gunakan centralized config atau environment variable.",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-15T12:20:13.256Z",
+        "updated_at": "2026-12-15T12:20:13.256Z",
+        "system": false,
+        "noteable_id": 19165,
+        "noteable_type": "MergeRequest",
+        "project_id": 281,
+        "commit_id": null,
+        "position": {
+          "base_sha": "bfd27281d66b65928b803178945d16fca5dc6f83",
+          "start_sha": "bfd27281d66b65928b803178945d16fca5dc6f83",
+          "head_sha": "a5122d1d726f3f3844dd635372f1286d2ce42cef",
+          "old_path": "src/test/java/inadigital/dummy/DummyV153UrlTest.java",
+          "new_path": "src/test/java/inadigital/dummy/DummyV153UrlTest.java",
+          "position_type": "text",
+          "old_line": null,
+          "new_line": 4,
+          "line_range": null
+        },
+        "resolvable": true,
+        "resolved": false,
+        "resolved_by": null,
+        "resolved_at": null,
+        "suggestions": [],
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 511,
+        "commands_changes": {}
+      },
+      {
+        "id": 90170,
+        "type": "DiffNote",
+        "body": "<!-- ai-mr-review:inadigital-api -->\n**\ud83d\udfe1 WARNING** \u00b7 Empty catch block\n\nBlok catch ini kosong dan menelan RuntimeException tanpa logging atau re-throw (R23). Tambahkan logging atau lempar ulang exception agar kegagalan tidak tersembunyi.",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-15T12:20:12.983Z",
+        "updated_at": "2026-12-15T12:20:12.983Z",
+        "system": false,
+        "noteable_id": 19165,
+        "noteable_type": "MergeRequest",
+        "project_id": 281,
+        "commit_id": null,
+        "position": {
+          "base_sha": "bfd27281d66b65928b803178945d16fca5dc6f83",
+          "start_sha": "bfd27281d66b65928b803178945d16fca5dc6f83",
+          "head_sha": "a5122d1d726f3f3844dd635372f1286d2ce42cef",
+          "old_path": "src/test/java/inadigital/dummy/DummyV153CatchTest.java",
+          "new_path": "src/test/java/inadigital/dummy/DummyV153CatchTest.java",
+          "position_type": "text",
+          "old_line": null,
+          "new_line": 7,
+          "line_range": null
+        },
+        "resolvable": true,
+        "resolved": false,
+        "resolved_by": null,
+        "resolved_at": null,
+        "suggestions": [],
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 511,
+        "commands_changes": {}
+      },
+      {
+        "id": 90167,
+        "type": null,
+        "body": "<!-- qa-platform:mr-approval-gate {\"reason\":\"author_is_qa_lead\",\"label\":null,\"prefix\":null,\"pending\":[],\"approved\":[]} -->\n\ud83d\udc51 MR dari QA Team Lead nih, approval nggak wajib. Gaskan merge kalau udah siap! \ud83d\ude80",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-15T12:18:20.251Z",
+        "updated_at": "2026-12-15T12:18:20.251Z",
+        "system": false,
+        "noteable_id": 19165,
+        "noteable_type": "MergeRequest",
+        "project_id": 281,
+        "resolvable": false,
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 511,
+        "commands_changes": {}
+      }
+    ],
+    "discussions": [
+      {
+        "id": "ec5d10b5b2252a5cde5728f7167b228f5d874c5e",
+        "individual_note": true,
+        "resolvable": false,
+        "notes": [
+          {
+            "id": 90167,
+            "type": null,
+            "body": "<!-- qa-platform:mr-approval-gate {\"reason\":\"author_is_qa_lead\",\"label\":null,\"prefix\":null,\"pending\":[],\"approved\":[]} -->\n\ud83d\udc51 MR dari QA Team Lead nih, approval nggak wajib. Gaskan merge kalau udah siap! \ud83d\ude80",
+            "author": {
+              "id": 123,
+              "username": "samuel.gonggom",
+              "public_email": "",
+              "name": "Samuel Pangestu G Tobing",
+              "state": "active",
+              "locked": false,
+              "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+              "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+            },
+            "created_at": "2026-12-15T12:18:20.251Z",
+            "updated_at": "2026-12-15T12:18:20.251Z",
+            "system": false,
+            "noteable_id": 19165,
+            "noteable_type": "MergeRequest",
+            "project_id": 281,
+            "resolvable": false,
+            "confidential": false,
+            "internal": false,
+            "imported": false,
+            "imported_from": "none",
+            "noteable_iid": 511,
+            "commands_changes": {}
+          }
+        ]
+      },
+      {
+        "id": "de7127befd714164d7bb83457145400dc6ddca53",
+        "individual_note": false,
+        "resolvable": true,
+        "resolved": false,
+        "notes": [
+          {
+            "id": 90170,
+            "type": "DiffNote",
+            "body": "<!-- ai-mr-review:inadigital-api -->\n**\ud83d\udfe1 WARNING** \u00b7 Empty catch block\n\nBlok catch ini kosong dan menelan RuntimeException tanpa logging atau re-throw (R23). Tambahkan logging atau lempar ulang exception agar kegagalan tidak tersembunyi.",
+            "author": {
+              "id": 123,
+              "username": "samuel.gonggom",
+              "public_email": "",
+              "name": "Samuel Pangestu G Tobing",
+              "state": "active",
+              "locked": false,
+              "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+              "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+            },
+            "created_at": "2026-12-15T12:20:12.983Z",
+            "updated_at": "2026-12-15T12:20:12.983Z",
+            "system": false,
+            "noteable_id": 19165,
+            "noteable_type": "MergeRequest",
+            "project_id": 281,
+            "commit_id": null,
+            "position": {
+              "base_sha": "bfd27281d66b65928b803178945d16fca5dc6f83",
+              "start_sha": "bfd27281d66b65928b803178945d16fca5dc6f83",
+              "head_sha": "a5122d1d726f3f3844dd635372f1286d2ce42cef",
+              "old_path": "src/test/java/inadigital/dummy/DummyV153CatchTest.java",
+              "new_path": "src/test/java/inadigital/dummy/DummyV153CatchTest.java",
+              "position_type": "text",
+              "old_line": null,
+              "new_line": 7,
+              "line_range": null
+            },
+            "resolvable": true,
+            "resolved": false,
+            "resolved_by": null,
+            "resolved_at": null,
+            "suggestions": [],
+            "confidential": false,
+            "internal": false,
+            "imported": false,
+            "imported_from": "none",
+            "noteable_iid": 511,
+            "commands_changes": {}
+          }
+        ]
+      },
+      {
+        "id": "9de9b9c67792fce9e6a041293773d270fcb7db85",
+        "individual_note": false,
+        "resolvable": true,
+        "resolved": false,
+        "notes": [
+          {
+            "id": 90171,
+            "type": "DiffNote",
+            "body": "<!-- ai-mr-review:inadigital-api -->\n**\ud83d\udfe1 WARNING** \u00b7 Hardcoded URL\n\nURL environment di-hardcode (R10-URL). Gunakan centralized config atau environment variable.",
+            "author": {
+              "id": 123,
+              "username": "samuel.gonggom",
+              "public_email": "",
+              "name": "Samuel Pangestu G Tobing",
+              "state": "active",
+              "locked": false,
+              "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+              "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+            },
+            "created_at": "2026-12-15T12:20:13.256Z",
+            "updated_at": "2026-12-15T12:20:13.256Z",
+            "system": false,
+            "noteable_id": 19165,
+            "noteable_type": "MergeRequest",
+            "project_id": 281,
+            "commit_id": null,
+            "position": {
+              "base_sha": "bfd27281d66b65928b803178945d16fca5dc6f83",
+              "start_sha": "bfd27281d66b65928b803178945d16fca5dc6f83",
+              "head_sha": "a5122d1d726f3f3844dd635372f1286d2ce42cef",
+              "old_path": "src/test/java/inadigital/dummy/DummyV153UrlTest.java",
+              "new_path": "src/test/java/inadigital/dummy/DummyV153UrlTest.java",
+              "position_type": "text",
+              "old_line": null,
+              "new_line": 4,
+              "line_range": null
+            },
+            "resolvable": true,
+            "resolved": false,
+            "resolved_by": null,
+            "resolved_at": null,
+            "suggestions": [],
+            "confidential": false,
+            "internal": false,
+            "imported": false,
+            "imported_from": "none",
+            "noteable_iid": 511,
+            "commands_changes": {}
+          }
+        ]
+      },
+      {
+        "id": "284b2a3bbba6fd3b82a266e6b89a6a2070b89156",
+        "individual_note": false,
+        "resolvable": true,
+        "resolved": true,
+        "notes": [
+          {
+            "id": 90172,
+            "type": "DiffNote",
+            "body": "<!-- ai-mr-review:inadigital-api -->\n**\ud83d\udfe2 SUGGESTION** \u00b7 Vacuous assertion\n\nAssertion ini membandingkan nilai dengan dirinya sendiri karena `statusOf` mengembalikan inputnya (R17). Ganti dengan assertion yang benar-benar memverifikasi behavior.",
+            "author": {
+              "id": 123,
+              "username": "samuel.gonggom",
+              "public_email": "",
+              "name": "Samuel Pangestu G Tobing",
+              "state": "active",
+              "locked": false,
+              "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+              "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+            },
+            "created_at": "2026-12-15T12:20:13.505Z",
+            "updated_at": "2026-12-15T12:20:13.737Z",
+            "system": false,
+            "noteable_id": 19165,
+            "noteable_type": "MergeRequest",
+            "project_id": 281,
+            "commit_id": null,
+            "position": {
+              "base_sha": "bfd27281d66b65928b803178945d16fca5dc6f83",
+              "start_sha": "bfd27281d66b65928b803178945d16fca5dc6f83",
+              "head_sha": "a5122d1d726f3f3844dd635372f1286d2ce42cef",
+              "old_path": "src/test/java/inadigital/dummy/DummyV153NestedTest.java",
+              "new_path": "src/test/java/inadigital/dummy/DummyV153NestedTest.java",
+              "position_type": "text",
+              "old_line": null,
+              "new_line": 9,
+              "line_range": null
+            },
+            "resolvable": true,
+            "resolved": true,
+            "resolved_by": {
+              "id": 123,
+              "username": "samuel.gonggom",
+              "public_email": "",
+              "name": "Samuel Pangestu G Tobing",
+              "state": "active",
+              "locked": false,
+              "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+              "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+            },
+            "resolved_at": "2026-12-15T12:20:13.737Z",
+            "suggestions": [],
+            "confidential": false,
+            "internal": false,
+            "imported": false,
+            "imported_from": "none",
+            "noteable_iid": 511,
+            "commands_changes": {}
+          }
+        ]
+      },
+      {
+        "id": "7a4c333099ad078762313398967ade3d7fe13d39",
+        "individual_note": true,
+        "resolvable": false,
+        "notes": [
+          {
+            "id": 90173,
+            "type": null,
+            "body": "<!-- ai-mr-review:inadigital-api -->\n## \ud83e\udd16 AI Code Review\n\n`a5122d1d` \u00b7 `dummy/v153-positive-retest` \u2192 `main` \u00b7 core `api-test-core@main` \u00b7 `inadigital/inadigital-pro`\n4 file diubah \u00b7 0 peer file \u00b7 0 class di-import\nQA rules: qa-agent-skills@v1.5.3 (10 rule card(s), 4 knowledge entrie(s))\n\n### Executive Summary\n\n**Perubahan:** MR ini berisi file dummy untuk keperluan testing static parser dan reviewer (QA rules v1.5.3). Tidak ada perubahan kode aplikasi atau test automation yang sebenarnya.\n\n**Quick Stats:**\n- Files Changed: 4\n- Java Files: 4 | Feature Files: 0 | Config: 0\n- Security Issues: 0 | Quality Issues: 3 | Suggestions: 1\n\n**MR Hygiene:**\n- Title Format: Invalid - Tidak mengikuti conventional commit, namun ini MR dummy.\n- Version Impact: tidak relevan (repo tanpa auto-versioning)\n- Test Evidence: Skip - Alasan dapat diterima (static parser fixtures only).\n- Impacted Scenario Test: Tidak ada - MR dummy, tidak ada scenario yang terdampak.\n\n---\n\n### MR Format & Test Evidence\n\n> **Status:** Ditemukan 1 issue (SUGGESTION)\n\n**Title & Versioning Check:**\n- Title saat ini: `[TEST][DO NOT MERGE] v1.5.3 positive review retest`\n- Expected format: `<type>(<scope>): <description>`\n- Predicted version impact: tidak relevan (repo tanpa auto-versioning)\n- Assessment: Title tidak mengikuti conventional commit. Namun, karena repo tidak memakai auto-versioning dan ini adalah MR dummy, ini hanya berstatus SUGGESTION.\n\n**Test Evidence Check:**\n- MR description mencantumkan hasil test: Skip (perubahan non-code/dummy)\n- Test command/status/scope jelas: Tidak relevan\n- Hasil test tampak diperbarui setelah update code: Tidak relevan\n- Format evidence: Teks eksplisit (\"Static parser fixtures only; no application/auth execution\")\n\n**Impacted Scenario Check:**\n- Scenario/project terdampak yang terdeteksi: Tidak ada (MR dummy)\n- Test yang seharusnya dicantumkan: Tidak ada\n\n---\n\n### \ud83d\udd34 BLOCKER - Harus Diperbaiki\n\n> **Status:** Tidak ada blocker\n\n---\n\n### \ud83d\udfe1 WARNING - Disarankan Diperbaiki\n\n> **Status:** Ditemukan 2 issue\n\n<details>\n<summary><b>[CODE-QUALITY] Empty Catch Block</b> - `src/test/java/inadigital/dummy/DummyV153CatchTest.java:7`</summary>\n\n**Masalah:**\nBlok `catch` pada baris 7-8 kosong dan menelan `RuntimeException` tanpa melakukan logging, re-throw, atau recovery. Hal ini melanggar aturan R23 (Error Handling) dan dapat menyembunyikan kegagalan eksekusi test.\n\n**Dampak:**\n- Kegagalan pada `action.run()` akan diabaikan sepenuhnya.\n- Sulit melakukan debugging karena tidak ada jejak error.\n\n**Saran Perbaikan:**\nTambahkan logging atau lempar ulang exception sebagai `AssertionError` agar kegagalan test tetap tercatat.\n\n**Code Rekomendasi:**\n> _Contoh kode disembunyikan otomatis: memuat nama `AssertionError` yang tidak terlihat di diff/context MR ini. Tentukan perbaikannya dari kode yang sebenarnya._\n\n**Referensi:**\n- Review Policy R23: Error Handling in Test Code\n\n</details>\n\n<details>\n<summary><b>[MAINTAINABILITY] Hardcoded Environment URL</b> - `src/test/java/inadigital/dummy/DummyV153UrlTest.java:4`</summary>\n\n**Masalah:**\nURL environment `https://service.invalid.dev/login` di-hardcode langsung di dalam kode. Hal ini melanggar prinsip Centralized Config dan aturan R10-URL.\n\n**Dampak:**\n- Sulit untuk mengganti environment (dev/staging/prod) tanpa mengubah kode.\n- Melanggar standar maintainability dan portabilitas test.\n\n**Saran Perbaikan:**\nGunakan environment variable atau centralized configuration untuk menyimpan URL endpoint.\n\n**Code Rekomendasi:**\n> _Contoh kode disembunyikan otomatis: memuat nilai `BASE_URL_SERVICE` yang tidak terlihat di diff/context MR ini. Tentukan perbaikannya dari kode yang sebenarnya._\n\n**Referensi:**\n- Review Policy R10: ENV Prefix\n- Core Principle: Centralized config\n\n</details>\n\n---\n\n### \ud83d\udfe2 SUGGESTION - Peningkatan Opsional\n\n> **Status:** Ditemukan 2 suggestion\n\n<details>\n<summary><b>[MR-FORMAT] MR Title Format</b> - MR Title</summary>\n\n**Saran:**\nTitle MR saat ini (`[TEST][DO NOT MERGE] v1.5.3 positive review retest`) tidak mengikuti format conventional commit `<type>(<scope>): <description>`. Meskipun repo ini tidak menggunakan auto-versioning sehingga tidak akan memicu error pipeline, menggunakan format standar tetap disarankan untuk konsistensi dan kejelasan riwayat commit.\n\n**Contoh Format yang Disarankan:**\n```text\ntest(dummy): add static parser fixtures for v1.5.3 review\n```\n\n**Benefit:** Konsistensi riwayat commit dan memudahkan filtering MR berdasarkan tipe perubahan.\n\n</details>\n\n<details>\n<summary><b>[CODE-QUALITY] Vacuous Assertion</b> - `src/test/java/inadigital/dummy/DummyV153NestedTest.java:9`</summary>\n\n**Masalah:**\nAssertion `assertEquals(200, statusOf(200))` membandingkan nilai `200` dengan hasil dari `statusOf(200)`. Karena method `statusOf` hanya mengembalikan nilai inputnya, assertion ini adalah self-comparison (R17) yang tidak membuktikan tujuan bisnis apa pun.\n\n**Dampak:**\n- Test akan selalu lulus (vacuous pass) meskipun ada bug pada logika yang seharusnya diuji.\n- Memberikan rasa aman palsu terhadap coverage test.\n\n**Saran Perbaikan:**\nGanti dengan assertion yang benar-benar memverifikasi behavior atau hapus method helper yang hanya mengembalikan inputnya.\n\n**Code Rekomendasi:**\n> _Contoh kode disembunyikan otomatis: memuat nama `actualStatus` yang tidak terlihat di diff/context MR ini. Tentukan perbaikannya dari kode yang sebenarnya._\n\n**Referensi:**\n- Review Policy R17: Self-Comparison / Vacuous Assertions\n\n\n_(Diturunkan otomatis ke SUGGESTION: soal gaya, duplikasi atau dugaan, bukan bug yang memblokir merge.)_\n</details>\n\n---\n\n### Final Recommendation\n\n**Status:** APPROVED WITH SUGGESTIONS\n\n**Reasoning:** \nMR ini adalah MR dummy yang ditujukan untuk pengujian static parser dan reviewer (QA rules v1.5.3), sehingga tidak ada perubahan kode aplikasi atau test automation yang sebenarnya. Tidak ada blocker keamanan atau breaking changes. Temuan WARNING yang muncul (empty catch, vacuous assertion, hardcoded URL) adalah bagian dari \"positive obligations\" yang memang sengaja disematkan dalam file dummy untuk memverifikasi deteksi reviewer. Test evidence tidak diperlukan karena sifat MR ini adalah static fixtures.\n\n**Ringkasan tindakan:**\n1. Pastikan temuan dummy (R23, R17, R10-URL) telah terverifikasi oleh local detector sesuai tujuan MR.\n2. MR ini tidak perlu di-merge ke `main` sesuai instruksi di deskripsi (`DO NOT MERGE`).\n\n---\n\n**Note:** This review was generated by AI. Please validate findings and use your best judgment.\n\n\n> \ud83d\udccc 3 temuan diposting sebagai komentar inline di baris kode (1 SUGGESTION otomatis di-resolve agar tidak memblokir merge).\n\n<!-- ai-review-sha:a5122d1d726f3f3844dd635372f1286d2ce42cef -->",
+            "author": {
+              "id": 123,
+              "username": "samuel.gonggom",
+              "public_email": "",
+              "name": "Samuel Pangestu G Tobing",
+              "state": "active",
+              "locked": false,
+              "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+              "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+            },
+            "created_at": "2026-12-15T12:20:13.839Z",
+            "updated_at": "2026-12-15T12:20:13.839Z",
+            "system": false,
+            "noteable_id": 19165,
+            "noteable_type": "MergeRequest",
+            "project_id": 281,
+            "resolvable": false,
+            "confidential": false,
+            "internal": false,
+            "imported": false,
+            "imported_from": "none",
+            "noteable_iid": 511,
+            "commands_changes": {}
+          }
+        ]
+      }
+    ],
+    "jobs": [
+      {
+        "id": 31962,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 31961,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 31960,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "project": 281,
+    "mr": 512,
+    "sha": "0b2926d60086b2b54180c2717c990419bf5919cd",
+    "pipeline": {
+      "id": 17535,
+      "iid": 762,
+      "project_id": 281,
+      "sha": "0b2926d60086b2b54180c2717c990419bf5919cd",
+      "ref": "refs/merge-requests/512/head",
+      "status": "success",
+      "source": "merge_request_event",
+      "created_at": "2026-12-15T12:17:04.195Z",
+      "updated_at": "2026-12-15T12:19:51.214Z",
+      "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17535",
+      "before_sha": "0000000000000000000000000000000000000000",
+      "tag": false,
+      "yaml_errors": null,
+      "user": {
+        "id": 123,
+        "username": "samuel.gonggom",
+        "public_email": "",
+        "name": "Samuel Pangestu G Tobing",
+        "state": "active",
+        "locked": false,
+        "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+        "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+      },
+      "started_at": "2026-12-15T12:17:05.298Z",
+      "finished_at": "2026-12-15T12:19:51.200Z",
+      "committed_at": null,
+      "duration": 87,
+      "queued_duration": 1,
+      "coverage": null,
+      "detailed_status": {
+        "icon": "status_success",
+        "text": "Passed",
+        "label": "passed",
+        "group": "success",
+        "tooltip": "passed",
+        "has_details": true,
+        "details_path": "/qa/api-test-automation/-/pipelines/17535",
+        "illustration": null,
+        "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+      },
+      "archived": false
+    },
+    "notes": [
+      {
+        "id": 90169,
+        "type": null,
+        "body": "<!-- qa-platform:mr-approval-gate {\"reason\":\"author_is_qa_lead\",\"label\":null,\"prefix\":null,\"pending\":[],\"approved\":[]} -->\n\ud83d\udc51 MR dari QA Team Lead nih, approval nggak wajib. Gaskan merge kalau udah siap! \ud83d\ude80",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-15T12:19:50.833Z",
+        "updated_at": "2026-12-15T12:19:50.833Z",
+        "system": false,
+        "noteable_id": 19166,
+        "noteable_type": "MergeRequest",
+        "project_id": 281,
+        "resolvable": false,
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 512,
+        "commands_changes": {}
+      },
+      {
+        "id": 90168,
+        "type": null,
+        "body": "<!-- ai-mr-review:inadigital-api -->\n## \ud83e\udd16 AI Code Review\n\n`0b2926d6` \u00b7 `dummy/v153-clean-retest` \u2192 `main` \u00b7 core `api-test-core@main` \u00b7 `inadigital/inadigital-pro`\n1 file diubah \u00b7 0 peer file \u00b7 0 class di-import\nQA rules: qa-agent-skills@v1.5.3 (10 rule card(s), 4 knowledge entrie(s))\n\n### Executive Summary\n\n**Perubahan:** Penambahan file dummy test `DummyV153CleanTest.java` untuk keperluan retest parser statis dan validasi aturan review QA v1.5.3 tanpa mengubah kode aplikasi atau test inti.\n\n**Quick Stats:**\n- Files Changed: 1\n- Java Files: 1 | Feature Files: 0 | Config: 0\n- Security Issues: 0 | Quality Issues: 0 | Suggestions: 1\n\n**MR Hygiene:**\n- Title Format: Invalid - tidak mengikuti conventional commit, namun tidak memblokir karena repo tanpa auto-versioning.\n- Version Impact: tidak relevan (repo tanpa auto-versioning)\n- Test Evidence: Skip - dummy MR untuk parser statis, tidak ada eksekusi aplikasi.\n- Impacted Scenario Test: Tidak ada - file dummy tidak berdampak pada scenario inti.\n\n---\n\n### MR Format & Test Evidence\n\n> **Status:** Ditemukan 1 issue (SUGGESTION)\n\n**Title & Versioning Check:**\n- Title saat ini: `[TEST][DO NOT MERGE] v1.5.3 clean review retest`\n- Expected format: `<type>(<scope>): <description>`\n- Predicted version impact: tidak relevan (repo tanpa auto-versioning)\n- Assessment: Title tidak mengikuti conventional commit. Namun, karena repo ini tidak memakai auto-versioning maupun conventional commit checker, hal ini tidak akan ditolak pipeline dan hanya bersifat sugestif untuk konsistensi dokumentasi.\n\n**Test Evidence Check:**\n- MR description mencantumkan hasil test: Skip (perubahan non-code/dummy)\n- Test command/status/scope jelas: Tidak (deskripsi menyatakan \"Static parser fixtures only; no application/auth execution\")\n- Hasil test tampak diperbarui setelah update code: Tidak relevan\n- Format evidence: Tidak ada\n\n**Impacted Scenario Check:**\n- Scenario/project terdampak yang terdeteksi: Tidak ada (file dummy)\n- Test yang seharusnya dicantumkan: Tidak ada\n\n---\n\n### \ud83d\udd34 BLOCKER - Harus Diperbaiki\n\n> **Status:** Tidak ada blocker\n\n---\n\n### \ud83d\udfe1 WARNING - Disarankan Diperbaiki\n\n> **Status:** Tidak ada warning\n\n---\n\n### \ud83d\udfe2 SUGGESTION - Peningkatan Opsional\n\n> **Status:** 1 improvement opportunity\n\n<details>\n<summary><b>[MR-FORMAT] Format Judul MR</b> - `MR Title`</summary>\n\n**Saran:**\nJudul MR saat ini tidak mengikuti format conventional commit. Meskipun repo ini tidak menggunakan auto-versioning atau checker yang memblokir format judul, menggunakan format standar akan membantu konsistensi dokumentasi dan riwayat commit.\n\n**Current:**\n`[TEST][DO NOT MERGE] v1.5.3 clean review retest`\n\n**Recommended:**\n`test(dummy): add clean review retest fixture for v1.5.3`\n\n**Benefit:** Konsistensi dengan standar conventional commit dan memudahkan pelacakan riwayat perubahan.\n\n</details>\n\n---\n\n### Final Recommendation\n\n**Status:** APPROVED WITH SUGGESTIONS\n\n**Reasoning:** Perubahan hanya berupa file dummy untuk keperluan testing parser statis dan validasi aturan review. Tidak ada risiko keamanan, breaking change, atau penurunan kualitas kode pada test inti. MR ini secara eksplisit ditandai `DO NOT MERGE` dan tidak memerlukan bukti eksekusi test aplikasi.\n\n**Ringkasan tindakan:**\n1. Pertimbangkan untuk menyesuaikan format judul MR dengan conventional commit untuk konsistensi dokumentasi.\n2. Pastikan MR ini ditutup dan branch sumber dihapus setelah proses review selesai sesuai instruksi di deskripsi.\n\n---\n\n**Note:** This review was generated by AI. Please validate findings and use your best judgment.\n\n\n<!-- ai-review-sha:0b2926d60086b2b54180c2717c990419bf5919cd -->",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-15T12:19:46.801Z",
+        "updated_at": "2026-12-15T12:19:46.801Z",
+        "system": false,
+        "noteable_id": 19166,
+        "noteable_type": "MergeRequest",
+        "project_id": 281,
+        "resolvable": false,
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 512,
+        "commands_changes": {}
+      }
+    ],
+    "discussions": [
+      {
+        "id": "7f94338e9b49f705ebfe7c2809d475309d9e5dd9",
+        "individual_note": true,
+        "resolvable": false,
+        "notes": [
+          {
+            "id": 90168,
+            "type": null,
+            "body": "<!-- ai-mr-review:inadigital-api -->\n## \ud83e\udd16 AI Code Review\n\n`0b2926d6` \u00b7 `dummy/v153-clean-retest` \u2192 `main` \u00b7 core `api-test-core@main` \u00b7 `inadigital/inadigital-pro`\n1 file diubah \u00b7 0 peer file \u00b7 0 class di-import\nQA rules: qa-agent-skills@v1.5.3 (10 rule card(s), 4 knowledge entrie(s))\n\n### Executive Summary\n\n**Perubahan:** Penambahan file dummy test `DummyV153CleanTest.java` untuk keperluan retest parser statis dan validasi aturan review QA v1.5.3 tanpa mengubah kode aplikasi atau test inti.\n\n**Quick Stats:**\n- Files Changed: 1\n- Java Files: 1 | Feature Files: 0 | Config: 0\n- Security Issues: 0 | Quality Issues: 0 | Suggestions: 1\n\n**MR Hygiene:**\n- Title Format: Invalid - tidak mengikuti conventional commit, namun tidak memblokir karena repo tanpa auto-versioning.\n- Version Impact: tidak relevan (repo tanpa auto-versioning)\n- Test Evidence: Skip - dummy MR untuk parser statis, tidak ada eksekusi aplikasi.\n- Impacted Scenario Test: Tidak ada - file dummy tidak berdampak pada scenario inti.\n\n---\n\n### MR Format & Test Evidence\n\n> **Status:** Ditemukan 1 issue (SUGGESTION)\n\n**Title & Versioning Check:**\n- Title saat ini: `[TEST][DO NOT MERGE] v1.5.3 clean review retest`\n- Expected format: `<type>(<scope>): <description>`\n- Predicted version impact: tidak relevan (repo tanpa auto-versioning)\n- Assessment: Title tidak mengikuti conventional commit. Namun, karena repo ini tidak memakai auto-versioning maupun conventional commit checker, hal ini tidak akan ditolak pipeline dan hanya bersifat sugestif untuk konsistensi dokumentasi.\n\n**Test Evidence Check:**\n- MR description mencantumkan hasil test: Skip (perubahan non-code/dummy)\n- Test command/status/scope jelas: Tidak (deskripsi menyatakan \"Static parser fixtures only; no application/auth execution\")\n- Hasil test tampak diperbarui setelah update code: Tidak relevan\n- Format evidence: Tidak ada\n\n**Impacted Scenario Check:**\n- Scenario/project terdampak yang terdeteksi: Tidak ada (file dummy)\n- Test yang seharusnya dicantumkan: Tidak ada\n\n---\n\n### \ud83d\udd34 BLOCKER - Harus Diperbaiki\n\n> **Status:** Tidak ada blocker\n\n---\n\n### \ud83d\udfe1 WARNING - Disarankan Diperbaiki\n\n> **Status:** Tidak ada warning\n\n---\n\n### \ud83d\udfe2 SUGGESTION - Peningkatan Opsional\n\n> **Status:** 1 improvement opportunity\n\n<details>\n<summary><b>[MR-FORMAT] Format Judul MR</b> - `MR Title`</summary>\n\n**Saran:**\nJudul MR saat ini tidak mengikuti format conventional commit. Meskipun repo ini tidak menggunakan auto-versioning atau checker yang memblokir format judul, menggunakan format standar akan membantu konsistensi dokumentasi dan riwayat commit.\n\n**Current:**\n`[TEST][DO NOT MERGE] v1.5.3 clean review retest`\n\n**Recommended:**\n`test(dummy): add clean review retest fixture for v1.5.3`\n\n**Benefit:** Konsistensi dengan standar conventional commit dan memudahkan pelacakan riwayat perubahan.\n\n</details>\n\n---\n\n### Final Recommendation\n\n**Status:** APPROVED WITH SUGGESTIONS\n\n**Reasoning:** Perubahan hanya berupa file dummy untuk keperluan testing parser statis dan validasi aturan review. Tidak ada risiko keamanan, breaking change, atau penurunan kualitas kode pada test inti. MR ini secara eksplisit ditandai `DO NOT MERGE` dan tidak memerlukan bukti eksekusi test aplikasi.\n\n**Ringkasan tindakan:**\n1. Pertimbangkan untuk menyesuaikan format judul MR dengan conventional commit untuk konsistensi dokumentasi.\n2. Pastikan MR ini ditutup dan branch sumber dihapus setelah proses review selesai sesuai instruksi di deskripsi.\n\n---\n\n**Note:** This review was generated by AI. Please validate findings and use your best judgment.\n\n\n<!-- ai-review-sha:0b2926d60086b2b54180c2717c990419bf5919cd -->",
+            "author": {
+              "id": 123,
+              "username": "samuel.gonggom",
+              "public_email": "",
+              "name": "Samuel Pangestu G Tobing",
+              "state": "active",
+              "locked": false,
+              "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+              "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+            },
+            "created_at": "2026-12-15T12:19:46.801Z",
+            "updated_at": "2026-12-15T12:19:46.801Z",
+            "system": false,
+            "noteable_id": 19166,
+            "noteable_type": "MergeRequest",
+            "project_id": 281,
+            "resolvable": false,
+            "confidential": false,
+            "internal": false,
+            "imported": false,
+            "imported_from": "none",
+            "noteable_iid": 512,
+            "commands_changes": {}
+          }
+        ]
+      },
+      {
+        "id": "4a98bb3b8e4ec1e72a145f1ed35200edd175f8dd",
+        "individual_note": true,
+        "resolvable": false,
+        "notes": [
+          {
+            "id": 90169,
+            "type": null,
+            "body": "<!-- qa-platform:mr-approval-gate {\"reason\":\"author_is_qa_lead\",\"label\":null,\"prefix\":null,\"pending\":[],\"approved\":[]} -->\n\ud83d\udc51 MR dari QA Team Lead nih, approval nggak wajib. Gaskan merge kalau udah siap! \ud83d\ude80",
+            "author": {
+              "id": 123,
+              "username": "samuel.gonggom",
+              "public_email": "",
+              "name": "Samuel Pangestu G Tobing",
+              "state": "active",
+              "locked": false,
+              "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+              "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+            },
+            "created_at": "2026-12-15T12:19:50.833Z",
+            "updated_at": "2026-12-15T12:19:50.833Z",
+            "system": false,
+            "noteable_id": 19166,
+            "noteable_type": "MergeRequest",
+            "project_id": 281,
+            "resolvable": false,
+            "confidential": false,
+            "internal": false,
+            "imported": false,
+            "imported_from": "none",
+            "noteable_iid": 512,
+            "commands_changes": {}
+          }
+        ]
+      }
+    ],
+    "jobs": [
+      {
+        "id": 31965,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 31964,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 31963,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ]
+  }
+]

@@ -1,6 +1,28 @@
-# AI Review Compliance Scorecard v1.5.1: consolidated 15 December 2026
+# AI Review Compliance Scorecard: v1.5.3 release and separate historical cohorts
 
 **Verdict: NO-GO provisional. Komposit <90 untuk keputusan ini; tidak ada klaim komposit lolos atau nilai komposit final yang telah tersertifikasi.**
+
+## Current v1.5.3 release (15 December 2026)
+
+Release `v1.5.3` is annotated at `1b424d0a5d5ca496171fd6b26f8c632b3498d01e`; origin and GitHub peruri-qa fork match all112 branch/tag refs. Pin501!667 and281!510 merged with all6 MR jobs green. Exact-SHA summaries90157/90159 each loaded v1.5.3,10 rule cards/4 knowledge entries. Pin maintenance availability2/2, UNAVAILABLE0; not organic precision evidence.
+
+Version cohorts remain separate:
+
+| Version | Organic coverage | Controlled/lab evidence | Verdict |
+|---|---|---|---|
+|v1.5.1|Broad11/18; activity11/15; new diff11/14, historical snapshot|Local27/31; dummy8/9; historical adjudication below|NO-GO historical|
+|v1.5.2|0/6 (5010/2,2810/4), snapshot11:55:55Z|Local31/31; consumer dummy5/8 strict; clean0 code +1 title each|NO-GO historical|
+|v1.5.3|0/6 (5010/2,2810/4), fresh post-pin paginated audit|Local31/31;30 regressions pass; consumer dummy4/8 strict; clean0 code +1 title each|NO-GO current|
+
+The v1.5.3 eligible cohort is501!647/!663 and281!452/!453/!458/!506. No matching v1.5.3/current-headSHA organic summary was observed. Organic availability has no attempt denominator; precision, semantic recall, severity and missed-finding rates are unmeasured. Empty findings arrays in coverage metadata mean not adjudicated, not zero defects. Pin/dummy attempts never enter organic precision. Full provenance: [v1.5.3 release](v153-release-verification.md), [coverage inventory](v153-organic-inventory.json), [measured coverage](v153-organic-measured.json).
+
+Local v1.5.3 legacy scan has26 alerts in11/16 files:24 R28 missing-message suggestions and2 R4 context/severity defects, separately adjudicated under v1.5.2. The11 previous detector false positives (10 R29 cross-test leakage and1 unsupported distance heuristic) no longer emit. These counts do not establish population precision. R4 severity, consumer LLM/prompt and R10 core-CI gaps stay OPEN; no core mutation.
+
+Monitoring task12dec545 now targets v1.5.3 with strict ref/current-headSHA, dummy/pin exclusion and per-comment adjudication. Binding and hourly interval unchanged. Last scheduler result failed at update; next20:14:23 WIB. This is not proof of an audit run. HB freeze and developer-MR read-only remain in force. GO still requires all original gates together; no certified composite score or projected pass.
+
+v1.5.3 controlled retest: four MRs closed, never merged, all source branches404. Maintenance/dummy availability6/6, UNAVAILABLE0; consumer strict4/8 vs local5/8. Qualified incidental R17 and prompt/normalization defects are retained in [per-finding adjudication](v153-retest-adjudication.md); no population precision is inferred.
+
+## Historical v1.5.1 adjudication (unchanged denominator)
 
 Evaluator Codex/T3 Code, integrasi hasil Audit A/B/C dan Lab Gate selesai 18:17–18:20 WIB. Samuel belum memvalidasi verdict ini. Target release `471e2c29935419257cbbd5030e445eb1007f127a`. Dokumen ini menggantikan snapshot pending dan klaim GO/96 pada PR #100; riwayat lama tetap tersedia melalui Git. Gate berlaku bersama: komposit >=90 **dan** seluruh gate lolos. Seluruh gate mutu FAIL atau belum lolos sertifikasi populasi; hasil smoke/subset yang baik tidak mengubah NO-GO.
 
@@ -48,4 +70,4 @@ Scope perubahan docs-only melalui branch + PR, merge hanya bila checks hijau, la
 
 Ledger adjudication lengkap dan sumber immutable: [finding audit](../outbox/SCORECARD-V151-FINDING-AUDIT-15DEC2026.md). Lab detail: [lab receipt](../outbox/SCORECARD-V151-LAB-15DEC2026.md). Publication/read-back: [Confluence receipt](../outbox/SCORECARD-V151-CONFLUENCE-15DEC2026.md). Handoff: [v23](../handoff/SCORECARD-V151-V23-15DEC2026.md).
 
-Confluence canonical mirror: https://digitalperuri.atlassian.net/wiki/pages/viewpage.action?pageId=1315766275 (target v23). Repo scorecard dan bagian canonical scorecard Confluence harus identik. Histori PR #100/#101/#102/#103/#104 bukan validasi pribadi Samuel.
+Confluence canonical mirror: https://digitalperuri.atlassian.net/wiki/pages/viewpage.action?pageId=1315766275 (v1.5.3 update; publication receipt in v153-release-verification.md). Repo scorecard dan bagian canonical scorecard Confluence harus identik. Histori PR #100/#101/#102/#103/#104 bukan validasi pribadi Samuel.

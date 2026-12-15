@@ -1,0 +1,56 @@
+[
+  {
+    "project": 501,
+    "mr": 667,
+    "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/667",
+    "source_sha": "c1ec0306865778e6bde9924523b90282497f5a5a",
+    "pipeline": 17530,
+    "jobs": [
+      {
+        "id": 31950,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 31949,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 31948,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ],
+    "summary_note": 90157,
+    "merge_sha": "5e948d77b1a9f92d863ec2e50045b29b5dff17af",
+    "merged_at": "2026-12-15T12:15:57.872Z"
+  },
+  {
+    "project": 281,
+    "mr": 510,
+    "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/510",
+    "source_sha": "f5aa90bd7bf08739ba3edff04569b652ae637f1a",
+    "pipeline": 17531,
+    "jobs": [
+      {
+        "id": 31953,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 31952,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 31951,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ],
+    "summary_note": 90159,
+    "merge_sha": "bfd27281d66b65928b803178945d16fca5dc6f83",
+    "merged_at": "2026-12-15T12:16:05.907Z"
+  }
+]
