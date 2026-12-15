@@ -1,0 +1,44 @@
+{
+  "checked_at": "2026-12-15T12:34:45.899591+00:00",
+  "task_id": "scheduled-task:12dec545-a7c1-4bf9-b440-70ec6ed37f7b",
+  "thread_id": "mcp:launch:4d73b50c85ed33fb77374df4e297319ad5491b17cde754acf39426de824eb3bb",
+  "dispatch": false,
+  "database_read_only": true,
+  "task": {
+    "task_id": "scheduled-task:12dec545-a7c1-4bf9-b440-70ec6ed37f7b",
+    "enabled": 1,
+    "thread_id": "mcp:launch:4d73b50c85ed33fb77374df4e297319ad5491b17cde754acf39426de824eb3bb",
+    "next_run_at": "2026-12-15T13:14:23.695Z",
+    "last_run_at": "2026-12-15T12:14:23.636Z",
+    "last_run_status": "failed",
+    "run_count": 19
+  },
+  "actual_run": {
+    "run_id": "run:thread:mcp%3Alaunch%3A4d73b50c85ed33fb77374df4e297319ad5491b17cde754acf39426de824eb3bb:ordinal:1",
+    "ordinal": 1,
+    "status": "running",
+    "requested_at": "2026-12-15T12:31:58.963Z",
+    "completed_at": null
+  },
+  "last_completed_run": null,
+  "hermes_cron": {
+    "id": "cb12a2a6502d",
+    "last_status": "ok",
+    "last_run_at": "2026-12-15T19:24:56.150508+07:00",
+    "next_run_at": "2026-12-15T19:35:25.788237+07:00",
+    "failure_streak": 0
+  },
+  "heartbeat": {
+    "started_at": "2026-12-15T12:33:09.593551+00:00",
+    "status": "running",
+    "audit_complete": false,
+    "batch_complete": false,
+    "thread_id": "mcp:launch:4d73b50c85ed33fb77374df4e297319ad5491b17cde754acf39426de824eb3bb",
+    "scheduled_task_id": "scheduled-task:12dec545-a7c1-4bf9-b440-70ec6ed37f7b",
+    "rules_ref": "v1.5.3",
+    "mode": "catch-up",
+    "report_path": "/Users/qainadigital/qa-agent-skills/docs/reports/v153-monitor-catchup.md"
+  },
+  "issues": [],
+  "status": "healthy"
+}

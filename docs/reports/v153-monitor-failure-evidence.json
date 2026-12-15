@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-15T12:35:51.825550+00:00",
+  "run_id": "run:thread:mcp%3Ad829a7a3-1bce-408c-9555-aefac184bf7f:ordinal:20",
+  "thread_id": "mcp:d829a7a3-1bce-408c-9555-aefac184bf7f",
+  "status": "failed",
+  "started_at": "2026-12-15T12:14:34.600Z",
+  "completed_at": "2026-12-15T12:14:50.461Z",
+  "failure": {
+    "class": "usage_limit",
+    "message": "Your ChatGPT usage limit was reached. Check ChatGPT Usage settings for your available allowance.",
+    "code": "subscription_sharing_usage_limit_exceeded",
+    "retryable": null,
+    "resetAt": null
+  },
+  "retry": {
+    "attempt": 5,
+    "maxAttempts": 5,
+    "retryDelayMs": null
+  },
+  "source": "read-only orchestration_v2_projection_turn_items; no provider connection payload"
+}

@@ -1,0 +1,38 @@
+{
+  "checked_at": "2026-12-15T12:34:29.434800+00:00",
+  "mutation": false,
+  "rows": [
+    {
+      "project": 501,
+      "mr": 668,
+      "sha": "f66cbc5dbe84e3588946301f60d40a52c087ed03",
+      "state": "closed",
+      "merged_at": null,
+      "branch_get": 404
+    },
+    {
+      "project": 501,
+      "mr": 669,
+      "sha": "7cfcb6edd21643ee198d10a2e8ff4de0525f36de",
+      "state": "closed",
+      "merged_at": null,
+      "branch_get": 404
+    },
+    {
+      "project": 281,
+      "mr": 511,
+      "sha": "a5122d1d726f3f3844dd635372f1286d2ce42cef",
+      "state": "closed",
+      "merged_at": null,
+      "branch_get": 404
+    },
+    {
+      "project": 281,
+      "mr": 512,
+      "sha": "0b2926d60086b2b54180c2717c990419bf5919cd",
+      "state": "closed",
+      "merged_at": null,
+      "branch_get": 404
+    }
+  ]
+}
