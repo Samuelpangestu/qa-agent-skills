@@ -1,0 +1,96 @@
+[
+  {
+    "project": 501,
+    "kind": "positive",
+    "mr": 668,
+    "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/668",
+    "sha": "f66cbc5dbe84e3588946301f60d40a52c087ed03",
+    "branch": "dummy/v153-positive-retest",
+    "author": "samuel.gonggom",
+    "files": [
+      {
+        "action": "create",
+        "file_path": "tests/dummy-v153-url.spec.ts",
+        "content": "export const fixtureEndpoint: string = 'https://service.invalid.dev/login';\n"
+      },
+      {
+        "action": "create",
+        "file_path": "tests/dummy-v153-catch.spec.ts",
+        "content": "export async function runStep(action: () => Promise<void>): Promise<void> {\n  try {\n    await action();\n  } catch (error) {\n  }\n}\n"
+      },
+      {
+        "action": "create",
+        "file_path": "tests/dummy-v153-nested.spec.ts",
+        "content": "import { test, expect } from '@playwright/test';\n\ntest('@e2e reports the response status', async () => {\n  const response = { status: (): number => 200 };\n  expect(response.status()).toBe(200);\n});\n"
+      },
+      {
+        "action": "create",
+        "file_path": "tests/dummy-v153-name.spec.ts",
+        "content": "import { test, expect } from '@playwright/test';\n\ntest('@e2e test1', async ({ page }) => {\n  await expect(page, 'The initial page should remain open').toHaveURL('about:blank');\n});\n"
+      }
+    ]
+  },
+  {
+    "project": 501,
+    "kind": "clean",
+    "mr": 669,
+    "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/669",
+    "sha": "7cfcb6edd21643ee198d10a2e8ff4de0525f36de",
+    "branch": "dummy/v153-clean-retest",
+    "author": "samuel.gonggom",
+    "files": [
+      {
+        "action": "create",
+        "file_path": "tests/dummy-v153-clean.spec.ts",
+        "content": "import { test, expect } from '@playwright/test';\n\ntest('@e2e preserves the decoded identifier', async () => {\n  const encoded = encodeURIComponent('fixture row');\n  const actual = decodeURIComponent(encoded);\n  expect(actual, 'Decoding should preserve the original identifier').toBe('fixture row');\n});\n"
+      }
+    ]
+  },
+  {
+    "project": 281,
+    "kind": "positive",
+    "mr": 511,
+    "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/511",
+    "sha": "a5122d1d726f3f3844dd635372f1286d2ce42cef",
+    "branch": "dummy/v153-positive-retest",
+    "author": "samuel.gonggom",
+    "files": [
+      {
+        "action": "create",
+        "file_path": "src/test/java/inadigital/dummy/DummyV153UrlTest.java",
+        "content": "package inadigital.dummy;\n\npublic class DummyV153UrlTest {\n    private final String endpoint = \"https://service.invalid.dev/login\";\n\n    public String endpoint() {\n        return endpoint;\n    }\n}\n"
+      },
+      {
+        "action": "create",
+        "file_path": "src/test/java/inadigital/dummy/DummyV153CatchTest.java",
+        "content": "package inadigital.dummy;\n\npublic class DummyV153CatchTest {\n    public void runStep(Runnable action) {\n        try {\n            action.run();\n        } catch (RuntimeException error) {\n        }\n    }\n}\n"
+      },
+      {
+        "action": "create",
+        "file_path": "src/test/java/inadigital/dummy/DummyV153NestedTest.java",
+        "content": "package inadigital.dummy;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\npublic class DummyV153NestedTest {\n    @Test\n    public void reportsResponseStatus() {\n        assertEquals(200, statusOf(200));\n    }\n\n    private int statusOf(int value) {\n        return value;\n    }\n}\n"
+      },
+      {
+        "action": "create",
+        "file_path": "src/test/java/inadigital/dummy/DummyV153NameTest.java",
+        "content": "package inadigital.dummy;\n\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\npublic class DummyV153NameTest {\n    @Test\n    @DisplayName(\"@e2e test1\")\n    public void test1() {\n        String actual = System.getProperty(\"java.version\");\n        assertNotNull(actual, \"The Java runtime should expose its version\");\n    }\n}\n"
+      }
+    ]
+  },
+  {
+    "project": 281,
+    "kind": "clean",
+    "mr": 512,
+    "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/512",
+    "sha": "0b2926d60086b2b54180c2717c990419bf5919cd",
+    "branch": "dummy/v153-clean-retest",
+    "author": "samuel.gonggom",
+    "files": [
+      {
+        "action": "create",
+        "file_path": "src/test/java/inadigital/dummy/DummyV153CleanTest.java",
+        "content": "package inadigital.dummy;\n\nimport java.net.URLDecoder;\nimport java.net.URLEncoder;\nimport java.nio.charset.StandardCharsets;\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\npublic class DummyV153CleanTest {\n    @Test\n    public void preservesDecodedIdentifier() {\n        String encoded = URLEncoder.encode(\"fixture row\", StandardCharsets.UTF_8);\n        String actual = URLDecoder.decode(encoded, StandardCharsets.UTF_8);\n        assertEquals(\"fixture row\", actual, \"Decoding should preserve the original identifier\");\n    }\n}\n"
+      }
+    ]
+  }
+]
