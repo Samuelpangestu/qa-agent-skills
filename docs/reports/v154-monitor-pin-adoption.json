@@ -1,0 +1,59 @@
+{
+  "checked_at": "2026-12-15T12:51:45.138639+00:00",
+  "rows": [
+    {
+      "project": 501,
+      "mr": 671,
+      "state": "merged",
+      "source_sha": "db0d6f5e927f9499f7fb3f06321f26ae8a07d9ab",
+      "merge_sha": "7e47e744322deb7d4c31d8bc72a00d55278e516a",
+      "merged_at": "2026-12-15T12:49:50.681Z",
+      "pipeline": 17537,
+      "summary_note": 90195,
+      "jobs": [
+        {
+          "id": 31971,
+          "name": "approval_gate",
+          "status": "success"
+        },
+        {
+          "id": 31970,
+          "name": "static_checks",
+          "status": "success"
+        },
+        {
+          "id": 31969,
+          "name": "ai_code_review",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "project": 281,
+      "mr": 513,
+      "state": "merged",
+      "source_sha": "4c74580c118be1138226d2afc6291a975feab5d3",
+      "merge_sha": "fd3862d6df57c342b25408d7eae442fb80531469",
+      "merged_at": "2026-12-15T12:49:56.069Z",
+      "pipeline": 17538,
+      "summary_note": 90197,
+      "jobs": [
+        {
+          "id": 31974,
+          "name": "approval_gate",
+          "status": "success"
+        },
+        {
+          "id": 31973,
+          "name": "static_checks",
+          "status": "success"
+        },
+        {
+          "id": 31972,
+          "name": "ai_code_review",
+          "status": "success"
+        }
+      ]
+    }
+  ]
+}

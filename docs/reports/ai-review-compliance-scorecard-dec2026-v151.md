@@ -1,8 +1,18 @@
-# AI Review Compliance Scorecard: v1.5.3 release and separate historical cohorts
+# AI Review Compliance Scorecard: v1.5.4 adoption and separate historical cohorts
 
 **Verdict: NO-GO provisional. Komposit <90 untuk keputusan ini; tidak ada klaim komposit lolos atau nilai komposit final yang telah tersertifikasi.**
 
-## Current v1.5.3 release (15 December 2026)
+## Current v1.5.4 adoption (15 December 2026)
+
+Annotated tag31227cc524941625ddb99eeefe776ca4c39d6361 → commit1e6b2baa76b7dbc430b6f6323f1c962b9ee8714e verified on origin/GitHub peruri-qa fork,118 branch/tag refs equal. Pin501!671 merged12:49:50.681Z at7e47e744322deb7d4c31d8bc72a00d55278e516a;281!513 merged12:49:56.069Z atfd3862d6df57c342b25408d7eae442fb80531469. Exact-ref/source-SHA summaries90195/90197 and all6 jobs independently verified. Pin maintenance availability2/2 is separate from organic evidence.
+
+Fresh v1.5.4 organic coverage **0/7** (web0/3,API0/4), snapshot2026-12-15T12:52:11.483508+00:00. Eligible developer501!647/!663/!670 and281!452/!453/!458/!506; !670 is real developer work reviewed under v1.5.3, not a v1.5.4 numerator. No v1.5.4 organic attempt or qualifying current-head summary; precision/severity/semantic recall unmeasured. Earlier v1.5.3 snapshot0/6 predates!670 and is retained as historical, not a current growing-cohort claim.
+
+Existing task12dec545 target changed to v1.5.4 only after adoption verification; same binding/hourly interval and next20:14:23 WIB. Current heartbeat and model-free health healthy; batch_complete is separate from final audit_complete=false. New dummies501!672/!673 and281!514/!515 and all old pins/dummies excluded; scoring/cleanup owned by existing consumer-fix thread. Offline tests and local5/8 preservation/clean0 do not establish live or organic quality. NO-GO remains.
+
+[Adoption, schedule and organic receipt](v154-organic-adoption.md), [current inventory](v154-organic-inventory.json), [current measured coverage](v154-organic-measured.json).
+
+## Historical v1.5.3 release (15 December 2026)
 
 Release `v1.5.3` is annotated at `1b424d0a5d5ca496171fd6b26f8c632b3498d01e`; origin and GitHub peruri-qa fork match all112 branch/tag refs. Pin501!667 and281!510 merged with all6 MR jobs green. Exact-SHA summaries90157/90159 each loaded v1.5.3,10 rule cards/4 knowledge entries. Pin maintenance availability2/2, UNAVAILABLE0; not organic precision evidence.
 
@@ -12,13 +22,14 @@ Version cohorts remain separate:
 |---|---|---|---|
 |v1.5.1|Broad11/18; activity11/15; new diff11/14, historical snapshot|Local27/31; dummy8/9; historical adjudication below|NO-GO historical|
 |v1.5.2|0/6 (5010/2,2810/4), snapshot11:55:55Z|Local31/31; consumer dummy5/8 strict; clean0 code +1 title each|NO-GO historical|
-|v1.5.3|0/6 (5010/2,2810/4), fresh post-pin paginated audit|Local31/31;30 regressions pass; consumer dummy4/8 strict; clean0 code +1 title each|NO-GO current|
+|v1.5.3|0/6 (5010/2,2810/4), historical12:33:17Z snapshot|Local31/31;30 regressions pass; consumer dummy4/8 strict; clean0 code +1 title each|NO-GO historical|
+|v1.5.4|0/7 (5010/3,2810/4), current adoption snapshot|Offline contract/integration only; live dummies in-flight under release owner|NO-GO current|
 
-The v1.5.3 eligible cohort is501!647/!663 and281!452/!453/!458/!506. No matching v1.5.3/current-headSHA organic summary was observed. Organic availability has no attempt denominator; precision, semantic recall, severity and missed-finding rates are unmeasured. Empty findings arrays in coverage metadata mean not adjudicated, not zero defects. Pin/dummy attempts never enter organic precision. Full provenance: [v1.5.3 release](v153-release-verification.md), [coverage inventory](v153-organic-inventory.json), [measured coverage](v153-organic-measured.json).
+At the historical12:33:17Z snapshot, the v1.5.3 eligible cohort was501!647/!663 and281!452/!453/!458/!506. No matching v1.5.3/current-headSHA organic summary was observed. Organic availability has no attempt denominator; precision, semantic recall, severity and missed-finding rates are unmeasured. Empty findings arrays in coverage metadata mean not adjudicated, not zero defects. Pin/dummy attempts never enter organic precision. Full provenance: [v1.5.3 release](v153-release-verification.md), [coverage inventory](v153-organic-inventory.json), [measured coverage](v153-organic-measured.json).
 
 Local v1.5.3 legacy scan has26 alerts in11/16 files:24 R28 missing-message suggestions and2 R4 context/severity defects, separately adjudicated under v1.5.2. The11 previous detector false positives (10 R29 cross-test leakage and1 unsupported distance heuristic) no longer emit. These counts do not establish population precision. R4 severity, consumer LLM/prompt and R10 core-CI gaps stay OPEN; no core mutation.
 
-Monitoring task12dec545 remains hourly, next13:14:23.695Z =20:14:23 WIB, bound to Personal/Samuel codex_60a73c5f. Immediate catch-up executed in that thread with fresh12:33:09Z heartbeat; model-free health read-back12:34:45Z healthy. Run20 failed from provider usage_limit (subscription_sharing_usage_limit_exceeded),5/5attempts; no new heartbeat. Repaired remaining hardcoded-old-thread watchdog bug, added actual-run plus bound/fresh heartbeat and persisted batch-receipt checks;12/12 regressions pass. Scheduler last result failed remains historical; next scheduled execution is not yet proven. Batch completion does not imply final audit_complete. Fresh organic snapshot 2026-12-15T12:33:17.030188+00:00:0/6 unchanged. [Catch-up/root cause evidence](v153-monitor-catchup.md). Consumer fix/next patch already assigned to its existing owner; no duplicate dispatch. HB freeze and developer-MR read-only remain in force. GO requires every original gate; no projected pass.
+Historical v1.5.3 monitoring receipt (superseded by v1.5.4 adoption above): task12dec545 remains hourly, next13:14:23.695Z =20:14:23 WIB, bound to Personal/Samuel codex_60a73c5f. Immediate catch-up executed in that thread with fresh12:33:09Z heartbeat; model-free health read-back12:34:45Z healthy. Run20 failed from provider usage_limit (subscription_sharing_usage_limit_exceeded),5/5attempts; no new heartbeat. Repaired remaining hardcoded-old-thread watchdog bug, added actual-run plus bound/fresh heartbeat and persisted batch-receipt checks;12/12 regressions pass. Scheduler last result failed remains historical; next scheduled execution is not yet proven. Batch completion does not imply final audit_complete. Fresh organic snapshot 2026-12-15T12:33:17.030188+00:00:0/6 unchanged. [Catch-up/root cause evidence](v153-monitor-catchup.md). Consumer fix/next patch already assigned to its existing owner; no duplicate dispatch. HB freeze and developer-MR read-only remain in force. GO requires every original gate; no projected pass.
 
 v1.5.3 controlled retest: four MRs closed, never merged, all source branches404. Maintenance/dummy availability6/6, UNAVAILABLE0; consumer strict4/8 vs local5/8. Qualified incidental R17 and prompt/normalization defects are retained in [per-finding adjudication](v153-retest-adjudication.md); no population precision is inferred.
 
@@ -70,4 +81,4 @@ Scope perubahan docs-only melalui branch + PR, merge hanya bila checks hijau, la
 
 Ledger adjudication lengkap dan sumber immutable: [finding audit](../outbox/SCORECARD-V151-FINDING-AUDIT-15DEC2026.md). Lab detail: [lab receipt](../outbox/SCORECARD-V151-LAB-15DEC2026.md). Publication/read-back: [Confluence receipt](../outbox/SCORECARD-V151-CONFLUENCE-15DEC2026.md). Handoff: [v23](../handoff/SCORECARD-V151-V23-15DEC2026.md).
 
-Confluence canonical mirror: https://digitalperuri.atlassian.net/wiki/pages/viewpage.action?pageId=1315766275 (v1.5.3 update; publication receipt in v153-release-verification.md). Repo scorecard dan bagian canonical scorecard Confluence harus identik. Histori PR #100/#101/#102/#103/#104 bukan validasi pribadi Samuel.
+Confluence canonical mirror: https://digitalperuri.atlassian.net/wiki/pages/viewpage.action?pageId=1315766275 (v1.5.4 adoption update; publication receipt in v154-organic-adoption.md). Repo scorecard dan bagian canonical scorecard Confluence harus identik. Histori PR #100/#101/#102/#103/#104 bukan validasi pribadi Samuel.
