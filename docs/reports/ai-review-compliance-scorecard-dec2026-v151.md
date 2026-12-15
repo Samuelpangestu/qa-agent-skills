@@ -5,6 +5,12 @@
 **Source thread:** 83d6891f (rujukan inbox; lookup T3 saat koreksi mengembalikan thread_not_found). Rujukan 4cc3d936 pada handoff lama salah.
 **Baseline:** v1.5.1 @ 471e2c2. Dokumen ini menggantikan verdict GO dan skor 96/100 dari PR #100, merge 8c979db.
 
+## Finding audit update: 15 December 2026
+
+**NO-GO** for the fixed n10 cohort: latest-summary groups16 = TP9 + FP2 + pending5. Precision upper bound **14/16=87.5%**, below95%, even if all5 pending prove TP. This is a group-level bound, not final measured precision. Partial TP severity **8/9** correct; one WARNING should be SUGGESTION absent concrete impact. FN/full lab remain incomplete; no composite score.
+
+Confirmed FP:501!660 assertion group flags unchanged code in tag-only MR (REVIEW-SCOPE);501!662 invents replacement contract key from folder (R4/R5). Historical281!506 BLOCKER90021 was valid at originaldcfd2796 and fixed at2474f934; thread remains unresolved. Latest summary omission is not an FP proof. Full evidence, per-group adjudication and pending audit: [finding audit](../outbox/SCORECARD-V151-FINDING-AUDIT-15DEC2026.md). Samuel has not validated this verdict. No developer writes or HB mutation.
+
 ## Monitoring update 15 December 2026 (2026-12-15T11:04:22.257828+00:00)
 
 **NO-GO sementara tetap berlaku.** Organik baru teridentifikasi n=10: 501!655–!663 (9) dan 281!506 (1). Sepuluh review terbaru menyatakan v1.5.1 dengan 10 kartu/4 knowledge, tanpa UNAVAILABLE; reviewed SHA sama dengan head pada snapshot. Availability dan coverage snapshot masing-masing **10/10=100%** untuk MR baru sesudah pin. Ambang n>=10 tercapai, bukan izin GO.
