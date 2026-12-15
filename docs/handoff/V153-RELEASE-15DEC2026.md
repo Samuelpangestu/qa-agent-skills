@@ -7,3 +7,7 @@ v1.5.3 at1b424d0a5d5ca496171fd6b26f8c632b3498d01e,annotated8f15639c6d2f5f70808a8
 Fresh v153 organic coverage0/6 (web0/2,API0/4),no current-ref/headSHA review. v151/v152 historical denominators retained separately. Continue read-only per-comment audit as reviews arrive; no rerun/comment/update to developer MRs. Keep NO-GO until every gate proven. No projection/composite pass. Core/prompt,R4context-severity,R10coreCI remain open outside this change. Prompt/normalization findings above require Pingu confirmation before flow/standard fixes are merged.
 
 Monitoring12dec545 title/prompt updated strictv153;binding/hourly schedule unchanged,next13:14:23.695Z;last scheduler statusfailed is a health blocker,not audit evidence. Retain heartbeat/receipt responsibility in bound monitor thread. No HB dispatch/mutation,core mutation,developer MR write or credential operations.
+
+Monitoring recovery: see [binding receipt](../outbox/V153-MONITOR-REBIND-15DEC2026.md). Server read-back confirms new Samuel/medium empty thread,original next13:14:23.695Z/hourly interval preserved. PR109 mergedaf6a206a81c13015095e0cd4b3c2f65251dd19ef; all retest/publication evidence now on main.
+
+Confluence1315766275 version25 published2026-12-15T12:26:16.620Z;independent published read-back canonical scorecard text matches repository,including recovered monitor binding status.
