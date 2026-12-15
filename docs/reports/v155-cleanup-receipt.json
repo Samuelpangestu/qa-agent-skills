@@ -1,0 +1,38 @@
+[
+  {
+    "project": 501,
+    "mr": 675,
+    "state": "closed",
+    "merged_at": null,
+    "branch": "dummy/v155-positive-retest",
+    "branch_get_status": 404,
+    "sha": "b30f818fa81c27e90b37183b50477f5e5e1e0246"
+  },
+  {
+    "project": 501,
+    "mr": 676,
+    "state": "closed",
+    "merged_at": null,
+    "branch": "dummy/v155-clean-retest",
+    "branch_get_status": 404,
+    "sha": "9a5bc1a00ff7d4d71c78a3caa44161ba9f6deb07"
+  },
+  {
+    "project": 281,
+    "mr": 517,
+    "state": "closed",
+    "merged_at": null,
+    "branch": "dummy/v155-positive-retest",
+    "branch_get_status": 404,
+    "sha": "633539786afa53c648761e9409c445c3fec209f3"
+  },
+  {
+    "project": 281,
+    "mr": 518,
+    "state": "closed",
+    "merged_at": null,
+    "branch": "dummy/v155-clean-retest",
+    "branch_get_status": 404,
+    "sha": "b0bc52e93cde550f7e830f737439b4520294f80c"
+  }
+]

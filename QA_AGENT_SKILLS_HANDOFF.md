@@ -387,3 +387,13 @@ Latest post-merge peruri-qa/web-test-core pipeline [49322811262](https://github.
 Core automated reviews incorrectly called `previous_added` unused; the allow-pattern check reads it on the next added line, and the context/hunk regression verifies that behavior. The false-positive cleanup recommendation was not applied. No change to that review flow is included.
 
 At this checkpoint v1.5.1 is absent upstream and the fork main still resolves to `2104fb95bf4be732a195912d1b4950fab37fa576`; no completed release or consumer retest is claimed. The next step stays with the scorecard release owner. Consumer main pin MRs, ten-card/zero-UNAVAILABLE live availability and actual-version positive/negative retests remain required.
+
+
+## 15 Dec 2026 20:39 WIB (cycle v1.5.5-final)
+
+- **Verdict:** **NO-GO** (organic coverage `0/7`, organic precision/severity/missed-BLOCKER gates unmeasured, round semantic lab incomplete, pre-existing Java `R27`/`R28` misses open).
+- **Release & Fork Sync:** PR #113 merged `48448f020a75bee089770b3bd8b332d697b18e4f`; annotated tag `v1.5.5` (`e8435e932339d8713329e117e8c5522b5822b705`) -> `48448f0`; origin & GitHub `peruri-qa` fork 125/125 branch/tag refs identical (`docs/reports/v155-ref-sync.json`).
+- **Offline Regressions & Lab:** 42/42 unit tests (`test/phase3` + `test_monitor_health`) pass; bounded detection lab `31/31` positive, `0` negative control, `R10` regression exit `0`.
+- **Consumer Pins:** `501 !674` (`190ddd1d53285f328b3664aa9a294d49db989b43`, summary `90224`) and `281 !516` (`e09b0fdaa6e395d0ced10b8f700f6e46d18864ec`, summary `90226`) merged (`6/6` jobs); both `main` `.gitlab-ci.yml` files verified at `QA_RULES_REF="${QA_RULES_REF:-v1.5.5}"`.
+- **Live Controlled Retest & Cleanup:** `501 !675/!676` and `281 !517/!518` (`12/12` jobs `success`, `qa-agent-skills@v1.5.5`, controlled availability `6/6`, `UNAVAILABLE=0`). Consumer `6/8` primary (`4/4` web, `2/4` API) vs strict local `review.py` `5/8` (`4/4` web, `1/4` API); web aux `2/2` vs `1/2` local; incidental Java `R17` `1/1`; clean `0/2` FP. All 5 PR #113 output/normalization fixes verified live. All 4 dummies closed unmerged (`merged_at: null`), all 4 `dummy/*` branches `404` (`docs/reports/v155-cleanup-receipt.json`). Developer MRs untouched.
+- **Evidence, Confluence & Monitoring:** Full ledger in `docs/reports/v155-retest-adjudication.md` and `docs/reports/v155-release-verification.md`; Confluence `1315766275` published **v29** (`2026-12-15T13:38:04.765Z`, `canonical_text_match: true`, `docs/reports/v155-confluence-readback.json`); outbox/handoff `docs/outbox/V155-RELEASE-15DEC2026.md` & `docs/handoff/V155-RELEASE-15DEC2026.md`; monitoring receipt sent to `feb09255-9774-415f-a97e-79d70805be4c`.
