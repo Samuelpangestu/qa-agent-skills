@@ -1,9 +1,21 @@
 # AI Review Compliance Scorecard v1.5.1: corrected 15 December 2026
 
-**Verdict: NO-GO sementara. Sampel organik v1.5.1 belum cukup (baru dummy retest).**
+**Verdict: NO-GO sementara. n=10 organik teridentifikasi; audit komentar/diff dan full lab belum selesai.**
 **Evaluator koreksi:** Codex (T3 Code agent), 15 December 2026 WIB, berdasarkan instruksi Pingu inbox 0010, PR #100/#101 dan pembacaan GitLab read-only. Samuel belum memvalidasi verdict v1.5.1 ini. Penguji dummy: T3 Code agent menurut laporan PR #100, bukan validasi pribadi Samuel; identitas manusia penguji tidak dibuktikan oleh akun API.
 **Source thread:** 83d6891f (rujukan inbox; lookup T3 saat koreksi mengembalikan thread_not_found). Rujukan 4cc3d936 pada handoff lama salah.
 **Baseline:** v1.5.1 @ 471e2c2. Dokumen ini menggantikan verdict GO dan skor 96/100 dari PR #100, merge 8c979db.
+
+## Monitoring update 15 December 2026 (2026-12-15T11:04:22.257828+00:00)
+
+**NO-GO sementara tetap berlaku.** Organik baru teridentifikasi n=10: 501!655–!663 (9) dan 281!506 (1). Sepuluh review terbaru menyatakan v1.5.1 dengan 10 kartu/4 knowledge, tanpa UNAVAILABLE; reviewed SHA sama dengan head pada snapshot. Availability dan coverage snapshot masing-masing **10/10=100%** untuk MR baru sesudah pin. Ambang n>=10 tercapai, bukan izin GO.
+
+Audit metadata review selesai **10/10 MR**; audit kebenaran per komentar dan diff/FN **belum selesai**. Terdapat **16 kelompok temuan pada summary terbaru** (13 di 501, 3 di 281), belum menjadi denominator precision final. Temuan inline lama/re-review wajib didedup dan diaudit terpisah. Precision, severity, missed dan komposit tetap **N/A**, bukan 0/0 setelah temuan tersedia: numerator TP/FP/FN belum diputuskan. Full lab tetap belum terbukti.
+
+MR 501!663 berubah selama batch: review lama note90054 @b470fada digantikan note90098 pada SHA6ad98ecc; gunakan metadata terbaru pada ledger batch. Jangan menghitung keduanya sebagai MR berbeda. 281!506 masih mempertahankan komentar BLOCKER lama note90021, sementara summary terbaru note90071 menyatakan tidak ada BLOCKER: perlu audit diff pada versi komentar sebelum menilai stale/FP atau keberhasilan perbaikan. Belum ada kesimpulan flow/standard atau rekomendasi perubahan skill.
+
+Jeda monitoring: app runs6–16 gagal membuka provider (ChatGPT connection renewal). Batch gagal tidak dihitung sebagai hasil audit. Query catch-up seluruh state sesudah pin tetap dilakukan, bukan hanya sejak batch terakhir. HB tetap freeze; tidak menulis ke MR developer. Evaluator metadata: Codex/T3 Code agent, bukan Samuel.
+
+Ledger metadata dan handoff: [batch organik](../outbox/SCORECARD-V151-ORGANIC-15DEC2026.md). Bagian n=0 di bawah adalah snapshot historis sebelum MR developer masuk, bukan status terbaru.
 
 ## Gate Samuel (dipulihkan tanpa perubahan standar)
 
