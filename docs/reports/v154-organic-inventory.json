@@ -1,0 +1,189 @@
+{
+  "snapshot_at": "2026-12-15T12:52:11.483508+00:00",
+  "target_rules_ref": "v1.5.4",
+  "projects": [
+    {
+      "project_id": 501,
+      "pin_at": "2026-12-15T12:49:50.681Z",
+      "discovery": {
+        "updated_after": "2026-12-15T12:49:50.681Z",
+        "updated_after_complete": true,
+        "all_open_at_pin_complete": true
+      },
+      "mrs": [
+        {
+          "iid": 647,
+          "created_at": "2026-12-14T07:01:57.823Z",
+          "updated_at": "2026-12-15T10:08:50.625Z",
+          "open_at_pin": true,
+          "eligible": true,
+          "head_sha": "8d1b15f2492b447217f6ce2c9e7bffa69e965808",
+          "summaries": [
+            {
+              "note_id": 90081,
+              "created_at": "2026-12-15T10:08:50.541Z",
+              "reviewed_sha": "8d1b15f2492b447217f6ce2c9e7bffa69e965808",
+              "rules_ref": "v1.5.1",
+              "availability": "AVAILABLE",
+              "findings": []
+            }
+          ],
+          "inline": [],
+          "diff_after_pin": false,
+          "unparsed_summary_note_ids": [],
+          "provenance": "paginated read-only MR, notes, versions and state-events API"
+        },
+        {
+          "iid": 663,
+          "created_at": "2026-12-15T09:45:48.515Z",
+          "updated_at": "2026-12-15T11:43:00.879Z",
+          "open_at_pin": true,
+          "eligible": true,
+          "head_sha": "9671bccef33cc3714b3d398221eb5c9f9973379e",
+          "summaries": [
+            {
+              "note_id": 90133,
+              "created_at": "2026-12-15T11:43:00.803Z",
+              "reviewed_sha": "9671bccef33cc3714b3d398221eb5c9f9973379e",
+              "rules_ref": "v1.5.1",
+              "availability": "AVAILABLE",
+              "findings": []
+            }
+          ],
+          "inline": [],
+          "diff_after_pin": false,
+          "unparsed_summary_note_ids": [],
+          "provenance": "paginated read-only MR, notes, versions and state-events API"
+        },
+        {
+          "iid": 670,
+          "created_at": "2026-12-15T12:38:48.975Z",
+          "updated_at": "2026-12-15T12:40:44.157Z",
+          "open_at_pin": true,
+          "eligible": true,
+          "head_sha": "0beb8187b017aecaaa4ddbbd5db66ef30575ec1a",
+          "summaries": [
+            {
+              "note_id": 90193,
+              "created_at": "2026-12-15T12:40:44.557Z",
+              "reviewed_sha": "0beb8187b017aecaaa4ddbbd5db66ef30575ec1a",
+              "rules_ref": "v1.5.3",
+              "availability": "AVAILABLE",
+              "findings": []
+            }
+          ],
+          "inline": [],
+          "diff_after_pin": false,
+          "unparsed_summary_note_ids": [],
+          "provenance": "paginated read-only MR, notes, versions and state-events API"
+        }
+      ]
+    },
+    {
+      "project_id": 281,
+      "pin_at": "2026-12-15T12:49:56.069Z",
+      "discovery": {
+        "updated_after": "2026-12-15T12:49:56.069Z",
+        "updated_after_complete": true,
+        "all_open_at_pin_complete": true
+      },
+      "mrs": [
+        {
+          "iid": 452,
+          "created_at": "2026-12-03T06:43:29.931Z",
+          "updated_at": "2026-12-03T07:15:21.173Z",
+          "open_at_pin": true,
+          "eligible": true,
+          "head_sha": "1de475eff7954e240b0c84fe7c66376c766585e4",
+          "summaries": [],
+          "inline": [],
+          "diff_after_pin": false,
+          "unparsed_summary_note_ids": [],
+          "provenance": "paginated read-only MR, notes, versions and state-events API"
+        },
+        {
+          "iid": 453,
+          "created_at": "2026-12-03T08:14:26.860Z",
+          "updated_at": "2026-12-03T08:16:44.926Z",
+          "open_at_pin": true,
+          "eligible": true,
+          "head_sha": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+          "summaries": [
+            {
+              "note_id": 85555,
+              "created_at": "2026-12-03T08:16:45.440Z",
+              "reviewed_sha": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+              "rules_ref": "v0.2.0",
+              "availability": "AVAILABLE",
+              "findings": []
+            }
+          ],
+          "inline": [],
+          "diff_after_pin": false,
+          "unparsed_summary_note_ids": [],
+          "provenance": "paginated read-only MR, notes, versions and state-events API"
+        },
+        {
+          "iid": 458,
+          "created_at": "2026-12-07T04:32:53.207Z",
+          "updated_at": "2026-12-10T10:13:13.331Z",
+          "open_at_pin": true,
+          "eligible": true,
+          "head_sha": "d1e0ed8c9d097dd20daa4d7a87fc60a29541ae15",
+          "summaries": [
+            {
+              "note_id": 87967,
+              "created_at": "2026-12-10T10:13:13.227Z",
+              "reviewed_sha": "d1e0ed8c9d097dd20daa4d7a87fc60a29541ae15",
+              "rules_ref": "v1.3.5",
+              "availability": "AVAILABLE",
+              "findings": []
+            }
+          ],
+          "inline": [],
+          "diff_after_pin": false,
+          "unparsed_summary_note_ids": [],
+          "provenance": "paginated read-only MR, notes, versions and state-events API"
+        },
+        {
+          "iid": 506,
+          "created_at": "2026-12-15T08:51:57.597Z",
+          "updated_at": "2026-12-15T10:04:01.221Z",
+          "open_at_pin": true,
+          "eligible": true,
+          "head_sha": "2474f9343c473d95fa9ae118704e2e0d373e79e0",
+          "summaries": [
+            {
+              "note_id": 90071,
+              "created_at": "2026-12-15T09:56:14.116Z",
+              "reviewed_sha": "2474f9343c473d95fa9ae118704e2e0d373e79e0",
+              "rules_ref": "v1.5.1",
+              "availability": "AVAILABLE",
+              "findings": []
+            }
+          ],
+          "inline": [
+            {
+              "note_id": 90021,
+              "created_at": "2026-12-15T08:57:39.547Z",
+              "reviewed_sha": "dcfd279673aa330b9c360689a53dff2212b855f0",
+              "position_head_sha": "dcfd279673aa330b9c360689a53dff2212b855f0",
+              "rules_ref": "v1.5.1",
+              "resolved": false,
+              "findings": []
+            }
+          ],
+          "diff_after_pin": false,
+          "unparsed_summary_note_ids": [],
+          "provenance": "paginated read-only MR, notes, versions and state-events API"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Findings omitted: coverage-only metadata collection, no TP/FP re-adjudication",
+    "Only historical inline90021 retained; empty inline arrays elsewhere do not claim no inline findings",
+    "Unknown older summary markers retained as IDs, not assigned invented reviewed SHAs",
+    "Open-at-pin reconstructed from updated-after plus currently-open pre-pin MRs and state events"
+  ]
+}
