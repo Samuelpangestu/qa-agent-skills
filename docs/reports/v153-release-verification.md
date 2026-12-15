@@ -30,3 +30,7 @@ GO requires availability100%,precision>=95%,detection>=95%,severity100%,missed<=
 ## Publication read-back
 
 Confluence1315766275 published version24 at2026-12-15T12:22:42.247Z. Independent full published HTML read-back verified canonical scorecard text equals repository scorecard after whitespace normalization; previous history retained. This is evaluator Codex/T3 work, not personal Samuel validation. Tag sync49537233100 also succeeded.
+
+Monitoring binding recovered to `mcp:launch:4d73b50c85ed33fb77374df4e297319ad5491b17cde754acf39426de824eb3bb`,Samuelcodex_60a73c5f/gpt-6.1-sol/medium;server API read-back confirms binding and unchanged next13:14:23.695Z/3600000ms. New thread idle with0items/0runs;future execution not yet proven. See [rebind receipt](../outbox/V153-MONITOR-REBIND-15DEC2026.md). PR109 mergedaf6a206a81c13015095e0cd4b3c2f65251dd19ef after3/3checks.
+
+Confluence1315766275 version25 published2026-12-15T12:26:16.620Z;independent published read-back canonical scorecard text matches repository,including recovered monitor binding status.
