@@ -1,8 +1,8 @@
 ---
 name: ai-review-compliance
 description: Ensure generated code complies with AI review rules (R1-R21) to minimize feedback from AI reviewers. Use when generating new test code, modifying existing test code, or reviewing your own code before commit.
-version: 1.1.0
-last_updated: 2026-12-11
+version: 1.1.1
+last_updated: 2026-12-15
 status: PASS
 validated_date: 2026-12-11
 priority: P0
@@ -49,8 +49,8 @@ Every MR must have an evidence section:
 - Screenshot/report
 
 **Severity:**
-- 🟡 WARNING if evidence is incomplete
-- 🔴 BLOCKER if shared helper changes haven't been executed
+- 🔴 BLOCKER when an affected flow/shared-helper branch lacks execution evidence (R3/R14)
+- 🟢 SUGGESTION when the required registry is unavailable; disclose the limit
 
 ### R4/R5: Execution Tag
 - ✅ Term used: "execution tag" (not "daily tag")
@@ -601,8 +601,8 @@ The `review.py` script includes automated pattern detection for the following ru
 - **Scope**: Only checks exported functions in `.ts` and `.tsx` files
 - **Implementation**: `check_missing_return_type()`
 
-#### R11: Empty Catch Block (TypeScript)
-- **Pattern**: Detects empty `catch {}` blocks
+#### R23: Empty Catch Block (TypeScript)
+- **Pattern**: Detects empty `catch {}` blocks, including multiline and comment-only bodies; R11 remains error matching
 - **Severity**: WARNING
 - **Scope**: Only checks `.ts` and `.tsx` files
 - **Implementation**: `check_empty_catch_typescript()`
@@ -624,12 +624,28 @@ The `review.py` script includes automated pattern detection for the following ru
 
 ### Test Coverage
 
-All pattern detections have been validated with positive and negative tests:
-- **Positive tests**: 10/10 violations detected (100%)
-- **Negative tests**: 0/6 false positives (0%)
-- **Overall accuracy**: 100%
+The historical Phase 2 counts are not a release-wide accuracy claim. Run
+`python3 test/phase3/run_detection_lab.py --output /tmp/detection-lab.json` for the
+bounded 31-obligation lab and `python3 -m unittest discover -s test/phase3 -v` for
+regressions. The legacy empty-catch fixture is mapped to R23 explicitly. Report negative
+fixture findings separately until adjudicated; do not call all of them false positives.
 
-Test files located in `test/phase2/positive/` and `test/phase2/negative/`.
+Only 15 of the 29 base rule labels had partial local emitters in v1.5.1. R1, R2, R3,
+R5, R6, R8, R12, R13, R14, R16, R18, R19, R20, and R21 had no local emitter.
+The parser fixes do not add semantic emitters for those 14 labels. Evidence per scenario,
+authentication propagation, dependency behavior, and capture timing require contextual
+review and offline reproduction under the policy. Passing a local lab does not prove these.
+
+Coverage must union updated activity with all MRs open at pin, require re-review, match
+rules version and head SHA, and report per-project and combined totals. Latest-summary
+coverage and inline coverage are distinct. Use `scripts/review_coverage.py` for normalized
+metadata; it does not acquire source or execute tests. Historical findings stay on their
+reviewed SHA, including note 90021 at dcfd2796.
+
+Non-rule advice receives no TP credit and must be omitted from summary findings. Keep
+supported cosmetic suggestions inline. Resolve aliases and index exports before declaring
+an import broken. Follow the scenario/branch evidence and auth tracing checklist in
+`rules/review-checklist/r01-r21-review-policy.md`.
 
 ### Limitations
 

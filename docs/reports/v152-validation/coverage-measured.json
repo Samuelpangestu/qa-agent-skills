@@ -1,0 +1,476 @@
+{
+  "snapshot_at": "2026-12-15T11:33:45.991822+00:00",
+  "target_rules_ref": "v1.5.1",
+  "projects": {
+    "281": {
+      "pin_at": "2026-12-14T16:27:44.890Z",
+      "counts": {
+        "eligible": 5,
+        "reviewed": 1,
+        "available": 1,
+        "updated_after": 2,
+        "open_at_pin": 4,
+        "overlap": 1,
+        "excluded": 0
+      },
+      "coverage": {
+        "numerator": 1,
+        "denominator": 5,
+        "percent": 20.0
+      },
+      "availability": {
+        "numerator": 1,
+        "denominator": 5,
+        "percent": 20.0
+      },
+      "latest_summary_findings": {
+        "tp": 0,
+        "fp": 0,
+        "pending": 0,
+        "excluded_suggestion_or_non_rule": 0,
+        "adjudicated_precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        },
+        "precision_complete": true
+      },
+      "current_inline_findings": {
+        "tp": 0,
+        "fp": 0,
+        "pending": 0,
+        "excluded_suggestion_or_non_rule": 0,
+        "adjudicated_precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        },
+        "precision_complete": true
+      },
+      "ledger": [
+        {
+          "iid": 452,
+          "head_sha": "1de475eff7954e240b0c84fe7c66376c766585e4",
+          "cohort": {
+            "updated_after": false,
+            "open_at_pin": true
+          },
+          "latest_summary_note_id": null,
+          "latest_summary_reviewed_sha": null,
+          "latest_summary_created_at": null,
+          "latest_summary_rules_ref": null,
+          "reviewed": false,
+          "available": false,
+          "coverage_gaps": [
+            "missing_summary"
+          ],
+          "inline": []
+        },
+        {
+          "iid": 453,
+          "head_sha": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+          "cohort": {
+            "updated_after": false,
+            "open_at_pin": true
+          },
+          "latest_summary_note_id": 85555,
+          "latest_summary_reviewed_sha": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+          "latest_summary_created_at": "2026-12-03T08:16:45.440Z",
+          "latest_summary_rules_ref": "v0.2.0",
+          "reviewed": false,
+          "available": false,
+          "coverage_gaps": [
+            "pre_pin_summary",
+            "wrong_rules_ref"
+          ],
+          "inline": []
+        },
+        {
+          "iid": 454,
+          "head_sha": "4f1bb077db70a5bb3cfdc97d92d186f76a9e8578",
+          "cohort": {
+            "updated_after": true,
+            "open_at_pin": true
+          },
+          "latest_summary_note_id": 89678,
+          "latest_summary_reviewed_sha": "4f1bb077db70a5bb3cfdc97d92d186f76a9e8578",
+          "latest_summary_created_at": "2026-12-15T02:58:23.138Z",
+          "latest_summary_rules_ref": "v1.5.0",
+          "reviewed": false,
+          "available": false,
+          "coverage_gaps": [
+            "wrong_rules_ref"
+          ],
+          "inline": []
+        },
+        {
+          "iid": 458,
+          "head_sha": "d1e0ed8c9d097dd20daa4d7a87fc60a29541ae15",
+          "cohort": {
+            "updated_after": false,
+            "open_at_pin": true
+          },
+          "latest_summary_note_id": 87967,
+          "latest_summary_reviewed_sha": "d1e0ed8c9d097dd20daa4d7a87fc60a29541ae15",
+          "latest_summary_created_at": "2026-12-10T10:13:13.227Z",
+          "latest_summary_rules_ref": "v1.3.5",
+          "reviewed": false,
+          "available": false,
+          "coverage_gaps": [
+            "pre_pin_summary",
+            "wrong_rules_ref"
+          ],
+          "inline": []
+        },
+        {
+          "iid": 506,
+          "head_sha": "2474f9343c473d95fa9ae118704e2e0d373e79e0",
+          "cohort": {
+            "updated_after": true,
+            "open_at_pin": false
+          },
+          "latest_summary_note_id": 90071,
+          "latest_summary_reviewed_sha": "2474f9343c473d95fa9ae118704e2e0d373e79e0",
+          "latest_summary_created_at": "2026-12-15T09:56:14.116Z",
+          "latest_summary_rules_ref": "v1.5.1",
+          "reviewed": true,
+          "available": true,
+          "coverage_gaps": [],
+          "inline": [
+            {
+              "note_id": 90021,
+              "reviewed_sha": "dcfd279673aa330b9c360689a53dff2212b855f0",
+              "created_at": "2026-12-15T08:57:39.547Z",
+              "rules_ref": "v1.5.1",
+              "current_sha": false,
+              "resolved": false,
+              "included_in_current_metrics": false,
+              "findings": {
+                "tp": 0,
+                "fp": 0,
+                "pending": 0,
+                "excluded_suggestion_or_non_rule": 0,
+                "adjudicated_precision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "percent": null
+                },
+                "precision_complete": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "501": {
+      "pin_at": "2026-12-14T16:27:42.320Z",
+      "counts": {
+        "eligible": 13,
+        "reviewed": 10,
+        "available": 10,
+        "updated_after": 13,
+        "open_at_pin": 4,
+        "overlap": 4,
+        "excluded": 0
+      },
+      "coverage": {
+        "numerator": 10,
+        "denominator": 13,
+        "percent": 76.92307692307692
+      },
+      "availability": {
+        "numerator": 10,
+        "denominator": 13,
+        "percent": 76.92307692307692
+      },
+      "latest_summary_findings": {
+        "tp": 0,
+        "fp": 0,
+        "pending": 0,
+        "excluded_suggestion_or_non_rule": 0,
+        "adjudicated_precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        },
+        "precision_complete": true
+      },
+      "current_inline_findings": {
+        "tp": 0,
+        "fp": 0,
+        "pending": 0,
+        "excluded_suggestion_or_non_rule": 0,
+        "adjudicated_precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        },
+        "precision_complete": true
+      },
+      "ledger": [
+        {
+          "iid": 579,
+          "head_sha": "7b398dc091e90b284137fac04c0104f5dae3bf45",
+          "cohort": {
+            "updated_after": true,
+            "open_at_pin": true
+          },
+          "latest_summary_note_id": 88620,
+          "latest_summary_reviewed_sha": "4a43abec6cefa3ed619fc1e02c65a496bb9c55d0",
+          "latest_summary_created_at": "2026-12-11T09:56:08.559Z",
+          "latest_summary_rules_ref": "v1.3.5",
+          "reviewed": false,
+          "available": false,
+          "coverage_gaps": [
+            "pre_pin_summary",
+            "stale_sha",
+            "wrong_rules_ref"
+          ],
+          "inline": []
+        },
+        {
+          "iid": 585,
+          "head_sha": "c00e3a59f4e8c1fed4d1b108bc97288392a8ddb4",
+          "cohort": {
+            "updated_after": true,
+            "open_at_pin": true
+          },
+          "latest_summary_note_id": 89439,
+          "latest_summary_reviewed_sha": "c00e3a59f4e8c1fed4d1b108bc97288392a8ddb4",
+          "latest_summary_created_at": "2026-12-14T09:16:15.354Z",
+          "latest_summary_rules_ref": "v1.5.0",
+          "reviewed": false,
+          "available": false,
+          "coverage_gaps": [
+            "pre_pin_summary",
+            "wrong_rules_ref"
+          ],
+          "inline": []
+        },
+        {
+          "iid": 645,
+          "head_sha": "9c7d513b0f3be53af1acbbeb8d9d57a65dba3fcf",
+          "cohort": {
+            "updated_after": true,
+            "open_at_pin": true
+          },
+          "latest_summary_note_id": 89702,
+          "latest_summary_reviewed_sha": "9c7d513b0f3be53af1acbbeb8d9d57a65dba3fcf",
+          "latest_summary_created_at": "2026-12-15T03:28:10.713Z",
+          "latest_summary_rules_ref": "v1.5.0",
+          "reviewed": false,
+          "available": false,
+          "coverage_gaps": [
+            "wrong_rules_ref"
+          ],
+          "inline": []
+        },
+        {
+          "iid": 647,
+          "head_sha": "8d1b15f2492b447217f6ce2c9e7bffa69e965808",
+          "cohort": {
+            "updated_after": true,
+            "open_at_pin": true
+          },
+          "latest_summary_note_id": 90081,
+          "latest_summary_reviewed_sha": "8d1b15f2492b447217f6ce2c9e7bffa69e965808",
+          "latest_summary_created_at": "2026-12-15T10:08:50.541Z",
+          "latest_summary_rules_ref": "v1.5.1",
+          "reviewed": true,
+          "available": true,
+          "coverage_gaps": [],
+          "inline": []
+        },
+        {
+          "iid": 655,
+          "head_sha": "f9046e0556644f416029897b8ebaacf7e064b0e0",
+          "cohort": {
+            "updated_after": true,
+            "open_at_pin": false
+          },
+          "latest_summary_note_id": 89939,
+          "latest_summary_reviewed_sha": "f9046e0556644f416029897b8ebaacf7e064b0e0",
+          "latest_summary_created_at": "2026-12-15T08:20:58.242Z",
+          "latest_summary_rules_ref": "v1.5.1",
+          "reviewed": true,
+          "available": true,
+          "coverage_gaps": [],
+          "inline": []
+        },
+        {
+          "iid": 656,
+          "head_sha": "3fa4a80eb062c90c47f27060589564a913d82a80",
+          "cohort": {
+            "updated_after": true,
+            "open_at_pin": false
+          },
+          "latest_summary_note_id": 89946,
+          "latest_summary_reviewed_sha": "3fa4a80eb062c90c47f27060589564a913d82a80",
+          "latest_summary_created_at": "2026-12-15T08:24:11.218Z",
+          "latest_summary_rules_ref": "v1.5.1",
+          "reviewed": true,
+          "available": true,
+          "coverage_gaps": [],
+          "inline": []
+        },
+        {
+          "iid": 657,
+          "head_sha": "6e7708dfa29c4007028934db4adf9efb8819cb45",
+          "cohort": {
+            "updated_after": true,
+            "open_at_pin": false
+          },
+          "latest_summary_note_id": 89951,
+          "latest_summary_reviewed_sha": "6e7708dfa29c4007028934db4adf9efb8819cb45",
+          "latest_summary_created_at": "2026-12-15T08:26:08.960Z",
+          "latest_summary_rules_ref": "v1.5.1",
+          "reviewed": true,
+          "available": true,
+          "coverage_gaps": [],
+          "inline": []
+        },
+        {
+          "iid": 658,
+          "head_sha": "425197d4909c929ea00e39078edb8c3cc4df8d45",
+          "cohort": {
+            "updated_after": true,
+            "open_at_pin": false
+          },
+          "latest_summary_note_id": 89962,
+          "latest_summary_reviewed_sha": "425197d4909c929ea00e39078edb8c3cc4df8d45",
+          "latest_summary_created_at": "2026-12-15T08:28:20.875Z",
+          "latest_summary_rules_ref": "v1.5.1",
+          "reviewed": true,
+          "available": true,
+          "coverage_gaps": [],
+          "inline": []
+        },
+        {
+          "iid": 659,
+          "head_sha": "4401f03de640357c05d0a6330afb9ccf61bb0d71",
+          "cohort": {
+            "updated_after": true,
+            "open_at_pin": false
+          },
+          "latest_summary_note_id": 89971,
+          "latest_summary_reviewed_sha": "4401f03de640357c05d0a6330afb9ccf61bb0d71",
+          "latest_summary_created_at": "2026-12-15T08:30:09.835Z",
+          "latest_summary_rules_ref": "v1.5.1",
+          "reviewed": true,
+          "available": true,
+          "coverage_gaps": [],
+          "inline": []
+        },
+        {
+          "iid": 660,
+          "head_sha": "f96ef9b0d83a03061e058f2774cf985a2084f760",
+          "cohort": {
+            "updated_after": true,
+            "open_at_pin": false
+          },
+          "latest_summary_note_id": 89923,
+          "latest_summary_reviewed_sha": "f96ef9b0d83a03061e058f2774cf985a2084f760",
+          "latest_summary_created_at": "2026-12-15T08:14:52.079Z",
+          "latest_summary_rules_ref": "v1.5.1",
+          "reviewed": true,
+          "available": true,
+          "coverage_gaps": [],
+          "inline": []
+        },
+        {
+          "iid": 661,
+          "head_sha": "46232fa98057fc3b5eb655da5bd8479ebe1e51f2",
+          "cohort": {
+            "updated_after": true,
+            "open_at_pin": false
+          },
+          "latest_summary_note_id": 89930,
+          "latest_summary_reviewed_sha": "46232fa98057fc3b5eb655da5bd8479ebe1e51f2",
+          "latest_summary_created_at": "2026-12-15T08:15:32.579Z",
+          "latest_summary_rules_ref": "v1.5.1",
+          "reviewed": true,
+          "available": true,
+          "coverage_gaps": [],
+          "inline": []
+        },
+        {
+          "iid": 662,
+          "head_sha": "a3b43210eadde47987baa012f577f164e0f632c8",
+          "cohort": {
+            "updated_after": true,
+            "open_at_pin": false
+          },
+          "latest_summary_note_id": 89934,
+          "latest_summary_reviewed_sha": "a3b43210eadde47987baa012f577f164e0f632c8",
+          "latest_summary_created_at": "2026-12-15T08:17:05.970Z",
+          "latest_summary_rules_ref": "v1.5.1",
+          "reviewed": true,
+          "available": true,
+          "coverage_gaps": [],
+          "inline": []
+        },
+        {
+          "iid": 663,
+          "head_sha": "6ad98ecc96079691e0bd8a0139a267bf888e2694",
+          "cohort": {
+            "updated_after": true,
+            "open_at_pin": false
+          },
+          "latest_summary_note_id": 90098,
+          "latest_summary_reviewed_sha": "6ad98ecc96079691e0bd8a0139a267bf888e2694",
+          "latest_summary_created_at": "2026-12-15T10:38:03.130Z",
+          "latest_summary_rules_ref": "v1.5.1",
+          "reviewed": true,
+          "available": true,
+          "coverage_gaps": [],
+          "inline": []
+        }
+      ]
+    }
+  },
+  "combined": {
+    "counts": {
+      "eligible": 18,
+      "reviewed": 11,
+      "available": 11,
+      "updated_after": 15,
+      "open_at_pin": 8,
+      "overlap": 5,
+      "excluded": 0
+    },
+    "coverage": {
+      "numerator": 11,
+      "denominator": 18,
+      "percent": 61.111111111111114
+    },
+    "availability": {
+      "numerator": 11,
+      "denominator": 18,
+      "percent": 61.111111111111114
+    },
+    "latest_summary_findings": {
+      "tp": 0,
+      "fp": 0,
+      "pending": 0,
+      "excluded_suggestion_or_non_rule": 0,
+      "adjudicated_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      },
+      "precision_complete": true
+    },
+    "current_inline_findings": {
+      "tp": 0,
+      "fp": 0,
+      "pending": 0,
+      "excluded_suggestion_or_non_rule": 0,
+      "adjudicated_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      },
+      "precision_complete": true
+    }
+  }
+}

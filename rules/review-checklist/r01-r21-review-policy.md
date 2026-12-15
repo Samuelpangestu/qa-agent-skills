@@ -38,6 +38,24 @@ Setiap kali AI reviewer melakukan review MR di repo QA (api-test-automation, web
 - **Aturan:** Perubahan flow/shared helper butuh bukti eksekusi. Baca deskripsi DAN diskusi. Terima teks bila command, scenario/scope, dan hasil jelas. Compile/dry-run TIDAK membuktikan eksekusi live.
 - **Cara patuh:** Jangan infer satu screenshot mencakup semua skenario. Jangan paksa full load tanpa requirement eksplisit. Nyatakan bukti yang hilang secara presisi.
 
+#### Evidence must cover each affected scenario and branch
+
+Build an explicit matrix: changed scenario/TC ID, affected helper branch, execution command,
+result, evidence reference, and tested SHA. Read both MR description and discussions; parse
+Markdown headings/links before deciding evidence is missing. A passing TC does not prove
+another TC or an unexecuted helper branch. If a changed shared flow claims TC.039 and TC.040
+but the attached run proves only TC.039, report the missing TC.040 execution under R3/R14
+BLOCKER. Do not credit compile-only CI as a test run. If evidence cannot be inspected, state
+that limit rather than claiming coverage.
+
+For authentication helpers, trace both cached-token and fresh-login branches through the
+request manager used by the next request. Saving a JWT in a cache alone does not install an
+Authorization header. Verify the dependency version's setter/request behavior and reproduce
+with a local stub before reporting a proven runtime SCOPE-ERROR BLOCKER. For request capture,
+verify that response listeners/snapshots start before the action that triggers the response;
+report R19-FLAKY WARNING only when a missed-response race is reproduced. Do not perform live
+login or expose credential values to establish either case.
+
 ### R4: Validasi Execution Tag
 - **Severity:** BLOCKER (bila kontrak terbukti), SUGGESTION (bila registry tidak tersedia)
 - **Aturan:** Validasi execution tag mengikuti Automation Contract QA Platform. Tag hilang/tidak cocok = BLOCKER bila kontrak terbukti. Bila registry tidak tersedia = SUGGESTION untuk verifikasi kontrak.
@@ -321,3 +339,21 @@ Tidak ada 10 baris literal yang dikutip, dan angka itu berasal dari pemakaian va
 - [ai_mr_api_automation_prompt.md](https://github.com/peruri-qa/api-test-core/blob/main/ai-prompt/mr/ai_mr_api_automation_prompt.md)
 - [ai_mr_web_automation_prompt.md](https://github.com/peruri-qa/web-test-core/blob/main/ai-prompt/mr/ai_mr_web_automation_prompt.md)
 - [ai_mr_k6_performance_prompt.md](https://github.com/peruri-qa/api-test-core/blob/main/ai-prompt/mr/ai_mr_k6_performance_prompt.md)
+
+## Measurement and output discipline
+
+- Enumerate `updated_after` activity, newly created MRs, and every MR open at the pin
+  timestamp. Pin upgrades require re-review of the open cohort, including dormant MRs.
+  Keep diff changes, all developer activity, and all-open re-review denominators separate.
+- Report each project and the deduplicated combined cohort. A current review must match
+  the target rules version and reviewed head SHA. Count latest summaries and inline findings
+  separately; inline-only notes do not establish latest-summary coverage.
+- Bind historical findings to their reviewed SHA. Note 90021 belongs to dcfd2796;
+  unresolved discussion state does not make it a finding on the current head.
+- Precision TP credit requires an adjudicated rule violation. Non-rule recommendations
+  (import-alias preference, folder-title subclaims, framework advice) receive no TP credit
+  and must not appear as summary findings. Keep supported cosmetic rule suggestions inline.
+- Before import findings, resolve repository aliases, directory index exports, and type-only
+  exports. Missing context is not proof of a broken import. State unreviewed/truncated files.
+- Local pattern detection and consumer semantic review are separate measurements. Partial
+  emitters and rules without emitters must be disclosed; loading a rule is not detecting it.

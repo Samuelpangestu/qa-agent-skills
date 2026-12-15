@@ -138,6 +138,12 @@ Conditional rules (R4, R17, R7, R19, R20) are resolved by `severity_table.resolv
 
 ### Findings
 
+{Only supported rule violations. Cosmetic suggestions belong inline; omit non-rule advice.
+Do not count import-alias preferences, folder-scope subclaims, or framework recommendations.
+For evidence, list each affected scenario/branch, its execution reference and tested SHA.
+For auth, trace cached and fresh-token branches into the actual request manager and inspect
+capture/listener ordering before the triggering action; require a reproduction for race claims.}
+
 {List each finding with:}
 - **rule_id:** {rule ID from severity table}
 - **Location:** `file:line`
