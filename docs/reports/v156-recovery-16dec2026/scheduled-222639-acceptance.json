@@ -41,5 +41,17 @@
   "quality_gates_proven": 0,
   "quality_gates_total": 7,
   "confidence_composite": null,
-  "next_run_at": "2026-12-16T16:26:41.770Z"
+  "next_run_at": "2026-12-16T16:26:41.770Z",
+  "post_batch_health_check": {
+    "checked_at": "2026-12-16T15:29:40.316742+00:00",
+    "status": "healthy",
+    "issues": [],
+    "hermes_cron": {
+      "id": "cb12a2a6502d",
+      "last_status": "ok",
+      "last_run_at": "2026-12-16T22:21:18.167322+07:00",
+      "next_run_at": "2026-12-16T22:31:26.172887+07:00",
+      "failure_streak": 0
+    }
+  }
 }
