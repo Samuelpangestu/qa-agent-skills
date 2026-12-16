@@ -1,0 +1,57 @@
+{
+  "verification_at": "2026-12-16T15:28:57.715557+00:00",
+  "scheduled_slot": "2026-12-16T15:26:39.088Z",
+  "actual_request_at": "2026-12-16T15:26:41.734Z",
+  "actual_provider_started_at": "2026-12-16T15:26:42.401Z",
+  "batch_started_at": "2026-12-16T15:26:54.367292+00:00",
+  "batch_completed_at": "2026-12-16T15:27:18.720627+00:00",
+  "run_id": "run:thread:mcp%3Af6e5f97e-1e11-434e-9c62-421e31a2a05f:ordinal:5",
+  "actual_thread_ordinal": 5,
+  "actual_task_run_counter": 26,
+  "legacy_successor_label": "run31 after original-thread run30; new-thread ordinal is5, not31",
+  "scheduled_message_id": "scheduled-task-message:scheduled-task:f406bd99-6826-40b7-8bcd-b5a26bb81291:1797434801665:scheduled",
+  "scheduled_task_id": "scheduled-task:f406bd99-6826-40b7-8bcd-b5a26bb81291",
+  "thread_id": "mcp:f6e5f97e-1e11-434e-9c62-421e31a2a05f",
+  "provider_instance_id": "codex_60a73c5f-cff9-41f3-b120-69d89066fcda",
+  "model": "gpt-6.1-sol",
+  "report_path": "/Users/qainadigital/qa-agent-skills/docs/outbox/SCORECARD-V156-MONITOR-16DEC2026-222639.md",
+  "report_sha256": "24c35f86818284c0118594e7200957b400f44775c1a486a19345cf337a34847b",
+  "report_exists_and_hash_verified": true,
+  "terminal_receipt_checks": {
+    "status_completed": true,
+    "batch_complete_after_persist": true,
+    "audit_not_certified": true,
+    "actual_binding_and_scheduled_message_match": true
+  },
+  "baseline_union": {
+    "baseline10": 10,
+    "all_baseline_members_observed": true,
+    "observed_developer_all_states": 13,
+    "current_open": 12,
+    "current_eligible": 4
+  },
+  "installed_runner_merge": "a21e287852572adef1813fe25b4de681e63218bd",
+  "installed_runner_sha256": "e5ee8397b76366333c0a1170a4917bed5132813b06e5acfd1e73f0af8cf6293d",
+  "fork_actions_success": {
+    "id": 49828353200,
+    "head": "a21e287852572adef1813fe25b4de681e63218bd"
+  },
+  "execution_acceptance": "PASS this actual scheduled occurrence",
+  "quality_verdict": "NO-GO",
+  "quality_gates_proven": 0,
+  "quality_gates_total": 7,
+  "confidence_composite": null,
+  "next_run_at": "2026-12-16T16:26:41.770Z",
+  "post_batch_health_check": {
+    "checked_at": "2026-12-16T15:29:40.316742+00:00",
+    "status": "healthy",
+    "issues": [],
+    "hermes_cron": {
+      "id": "cb12a2a6502d",
+      "last_status": "ok",
+      "last_run_at": "2026-12-16T22:21:18.167322+07:00",
+      "next_run_at": "2026-12-16T22:31:26.172887+07:00",
+      "failure_streak": 0
+    }
+  }
+}
