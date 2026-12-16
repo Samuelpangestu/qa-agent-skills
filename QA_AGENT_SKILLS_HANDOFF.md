@@ -435,4 +435,4 @@ At this checkpoint v1.5.1 is absent upstream and the fork main still resolves to
 - **PR [#120](https://github.com/Samuelpangestu/qa-agent-skills/pull/120) MERGED** at `2026-12-16T02:37:51Z`, merge commit `fac3ad81e17f1aaf1dfb7e8cd0c661db4dbb0041` (merge commit, not squash — keeps the guardrail's 2-parent PR-merge rule satisfied).
 - **CI:** `check-internal-content` pass, `detector-tests` pass, `sync` pass; `mergeStateStatus: CLEAN`.
 - **Confluence sync:** child page `1325826250` — "AI Review Compliance — Ignored Destructured Option Detector (16 Dec 2026)" — created under `1315766275` (v1, `2026-12-16T02:37:20.911Z`), read-back verified (5 sections).
-- **Reportback:** hermes one-shot to Pingu. No release/pin decision, no GO/NO-GO change.
+- **Reportback:** recorded here for Pingu (repo convention). Hermes gateway has no messaging platform configured, so no external-channel delivery was made. No release/pin decision, no GO/NO-GO change.
