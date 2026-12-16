@@ -2,7 +2,15 @@
 
 **Verdict: NO-GO provisional. Komposit <90 untuk keputusan ini; tidak ada klaim komposit lolos atau nilai komposit final yang telah tersertifikasi.**
 
-## Current v1.5.6 adoption (16 December 2026)
+## Current-head v1.5.6 organic adjudication (16 December, supersedes rollout n=0)
+
+**Provisional NO-GO.** Live heads !678 `722ac2a3` / summary90894 and !679 `7bf3951e` / summary90798 both load v1.5.6. Two-summary stratum:60 emitted,53TP/5FP/2advice excluded; precision53/58=91.38%, bounded known-gold detection53/56=94.64%, missed3/56=5.36% including **two missed R3/R14 BLOCKERs**, supported-emission severity52/53=98.11%, hallucinated0/stale0. !678 F05 detected; !679 F03 missed. F04 fallback mismatch is advice, not proven defect. Both AI summaries incorrectly accept evidence freshness and recommend approval with suggestions.
+
+Current-open exact-head coverage3/12=25% (5013/8,2810/4); selected pair availability2/2 does not certify population availability. Full open-at-pin + updated-after union remains unverified. Precision, detection, severity, no-missed-BLOCKER and coverage gates fail or remain uncertified. Controlled7/8 detection stays separate. **Composite and percentage toward confidence N/A**; no defensible numeric composite yet. The >=90 AND all-gates condition is unchanged. Historical69ad9767/90379 closure remains v1.5.5 only; prior n=0 below is the rollout snapshot, not current state.
+
+[Per-finding adjudication and gates](v156-678-679/adjudication.md), [machine ledger](v156-678-679/ledger.json), [current-open snapshot](v156-678-679/current-open-coverage.json). Current repository supplement is not yet mirrored to Confluence; no publication/read-back equivalence is claimed for this supplement.
+
+## Historical v1.5.6 adoption (16 December 2026)
 
 Immutable tag `76bdd906e83bbc4e3e54790de457b03048a3be44` -> main `88d67076cf1d167d5e3e045f6e97f9415c18d620` (#118/#120/#123/#125 included). Origin/fork 133/133 refs identical. Pins501!680 merge2eb5ec64 and281!519 mergedc053e84; 2/2 exact-ref/head summaries90495/90497, six successful jobs, UNAVAILABLE0; main pins read back v1.5.6. Rules main and both core main release/regression pipelines success.
 

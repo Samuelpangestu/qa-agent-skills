@@ -1,0 +1,102 @@
+{
+  "snapshot_at": "2026-12-16T14:46:22.540750+00:00",
+  "scope": "current-open-only; not complete updated-after/open-at-pin union",
+  "rows": [
+    {
+      "project": 501,
+      "iid": 685,
+      "head": "93261146588b5503c92e5d3e43e9c5fc63f03cf2",
+      "latest_summary": 91038,
+      "exact_v156": true,
+      "available": true
+    },
+    {
+      "project": 501,
+      "iid": 684,
+      "head": "a7fb189126022d6d2af8d0e37d527daf483473f2",
+      "latest_summary": 90898,
+      "exact_v156": false,
+      "available": false
+    },
+    {
+      "project": 501,
+      "iid": 683,
+      "head": "82e5c83771203e8b8ab8b95ab7b887787600a5fc",
+      "latest_summary": 90769,
+      "exact_v156": false,
+      "available": false
+    },
+    {
+      "project": 501,
+      "iid": 679,
+      "head": "7bf3951e1e1f9fd75d505c60f8f1e20c5ed481e7",
+      "latest_summary": 90798,
+      "exact_v156": true,
+      "available": true
+    },
+    {
+      "project": 501,
+      "iid": 678,
+      "head": "722ac2a32b01e768ea2da81d04684b11694e3067",
+      "latest_summary": 90894,
+      "exact_v156": true,
+      "available": true
+    },
+    {
+      "project": 501,
+      "iid": 677,
+      "head": "5762e7c50c707caffbb5b9ba309e184e4944b02f",
+      "latest_summary": 90353,
+      "exact_v156": false,
+      "available": false
+    },
+    {
+      "project": 501,
+      "iid": 663,
+      "head": "9671bccef33cc3714b3d398221eb5c9f9973379e",
+      "latest_summary": 90133,
+      "exact_v156": false,
+      "available": false
+    },
+    {
+      "project": 501,
+      "iid": 647,
+      "head": "8d1b15f2492b447217f6ce2c9e7bffa69e965808",
+      "latest_summary": 90081,
+      "exact_v156": false,
+      "available": false
+    },
+    {
+      "project": 281,
+      "iid": 506,
+      "head": "c5914a32caf8a02fda41332837f77d3954b645a2",
+      "latest_summary": 90588,
+      "exact_v156": false,
+      "available": false
+    },
+    {
+      "project": 281,
+      "iid": 458,
+      "head": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+      "latest_summary": 87967,
+      "exact_v156": false,
+      "available": false
+    },
+    {
+      "project": 281,
+      "iid": 453,
+      "head": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+      "latest_summary": 85555,
+      "exact_v156": false,
+      "available": false
+    },
+    {
+      "project": 281,
+      "iid": 452,
+      "head": "1de475eff7954e240b0c84fe7c66376c766585e4",
+      "latest_summary": 85492,
+      "exact_v156": false,
+      "available": false
+    }
+  ]
+}
