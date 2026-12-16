@@ -1,0 +1,30 @@
+[
+  {
+    "id": 91199,
+    "type": null,
+    "body": "restored source branch `chore/pin-qa-rules-v1.5.7`",
+    "author": {
+      "id": 123,
+      "username": "samuel.gonggom",
+      "public_email": "",
+      "name": "Samuel Pangestu G Tobing",
+      "state": "active",
+      "locked": false,
+      "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+      "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+    },
+    "created_at": "2026-12-16T17:02:09.396Z",
+    "updated_at": "2026-12-16T17:02:09.401Z",
+    "system": true,
+    "noteable_id": 19367,
+    "noteable_type": "MergeRequest",
+    "project_id": 281,
+    "resolvable": false,
+    "confidential": false,
+    "internal": false,
+    "imported": false,
+    "imported_from": "none",
+    "noteable_iid": 527,
+    "commands_changes": {}
+  }
+]
