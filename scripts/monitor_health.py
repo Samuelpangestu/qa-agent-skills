@@ -10,6 +10,12 @@ HEARTBEAT = HOME / ".hermes/watchdog/v151-audit-heartbeat.json"
 OUT = HOME / ".hermes/watchdog/v151-monitor-health.json"
 
 
+
+LATEST_RUN_SQL = """SELECT run_id,ordinal,status,requested_at,completed_at
+    FROM orchestration_v2_projection_runs WHERE thread_id=?
+    ORDER BY CASE WHEN status='running' THEN 0 ELSE 1 END, ordinal DESC LIMIT 1"""
+
+
 def age_minutes(value, now):
     return (now - datetime.fromisoformat(value.replace("Z", "+00:00"))).total_seconds() / 60
 
@@ -61,7 +67,7 @@ def main():
         with sqlite3.connect(f"file:{HOME}/.t3/userdata/statev2.sqlite?mode=ro", uri=True, timeout=5) as conn:
             conn.row_factory = sqlite3.Row
             task = dict(conn.execute("SELECT task_id,enabled,thread_id,next_run_at,last_run_at,last_run_status,run_count FROM scheduled_tasks WHERE task_id=?", (TASK,)).fetchone())
-            row = conn.execute("SELECT run_id,ordinal,status,requested_at,completed_at FROM orchestration_v2_projection_runs WHERE thread_id=? ORDER BY ordinal DESC LIMIT 1", (task["thread_id"],)).fetchone()
+            row = conn.execute(LATEST_RUN_SQL, (task["thread_id"],)).fetchone()
             run = dict(row) if row else None
             row = conn.execute("SELECT run_id,ordinal,completed_at FROM orchestration_v2_projection_runs WHERE thread_id=? AND status='completed' ORDER BY ordinal DESC LIMIT 1", (task["thread_id"],)).fetchone()
             completed = dict(row) if row else None

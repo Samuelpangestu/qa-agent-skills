@@ -5,7 +5,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from monitor_health import assess
+from monitor_health import assess, LATEST_RUN_SQL
 
 class MonitorHealthTests(unittest.TestCase):
     def setUp(self):
@@ -25,6 +25,21 @@ class MonitorHealthTests(unittest.TestCase):
                     cron=self.cron, now=self.now, heartbeat=self.heartbeat)
         args.update(kw)
         return assess(**args)
+
+    def test_running_identity_wins_over_queued_successor(self):
+        import sqlite3
+        with sqlite3.connect(":memory:") as conn:
+            conn.row_factory = sqlite3.Row
+            conn.execute("CREATE TABLE orchestration_v2_projection_runs(thread_id,run_id,ordinal,status,requested_at,completed_at)")
+            conn.executemany("INSERT INTO orchestration_v2_projection_runs VALUES(?,?,?,?,?,?)", [
+                ("rebound-thread", "active", 6, "running", self.fresh, None),
+                ("rebound-thread", "successor", 7, "queued", self.fresh, None),
+            ])
+            row = conn.execute(LATEST_RUN_SQL, ("rebound-thread",)).fetchone()
+            self.assertEqual(row["run_id"], "active")
+            conn.execute("UPDATE orchestration_v2_projection_runs SET status='completed' WHERE run_id='active'")
+            row = conn.execute(LATEST_RUN_SQL, ("rebound-thread",)).fetchone()
+            self.assertEqual(row["run_id"], "successor")
 
     def test_rebound_running_without_old_thread_completion(self):
         self.assertEqual(self.check(completed=None), [])
