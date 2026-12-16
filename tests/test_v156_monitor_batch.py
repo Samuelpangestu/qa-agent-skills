@@ -31,7 +31,7 @@ class MonitorBatchTest(unittest.TestCase):
     def test_failure_persists_terminal_report_and_heartbeat(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            with patch.object(monitor, 'ROOT', root), patch.object(monitor, 'HOME', root), patch.object(monitor, 'HEARTBEAT', root/'heartbeat.json'), patch.object(monitor, 'identity', side_effect=RuntimeError('private payload')):
+            with patch.object(monitor, 'ROOT', root), patch.object(monitor, 'HOME', root), patch.object(monitor, 'HEARTBEAT', root/'heartbeat.json'), patch.object(monitor, 'identity', side_effect=RuntimeError('private payload')), patch.object(monitor.sqlite3, 'connect'):
                 self.assertEqual(monitor.main(), 1)
             import json
             hb = json.loads((root/'heartbeat.json').read_text())
