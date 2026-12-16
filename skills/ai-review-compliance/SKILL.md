@@ -2,7 +2,7 @@
 name: ai-review-compliance
 description: Ensure generated code complies with AI review rules (R1-R21) to minimize feedback from AI reviewers. Use when generating new test code, modifying existing test code, or reviewing your own code before commit.
 version: 1.1.1
-last_updated: 2026-12-15
+last_updated: 2026-12-16
 status: PASS
 validated_date: 2026-12-11
 priority: P0
@@ -447,6 +447,25 @@ await expect(async () => {
 // Mismatch between folder and tag!
 ```
 
+### ❌ BAD: Dead Option (declared with default, ignored)
+```typescript
+async function login(options: Options = {}): Promise<void> {
+  const { otpProvider = "mailqa", otpAccount = undefined, otpSubject = "Login Verification" } = options;
+  // all three options are dead: callers cannot override them
+  await getOtpFromEmail(detectMailProvider(email), email, undefined, "Login Verification");
+}
+```
+
+### ✅ GOOD: Every Destructured Option Forwarded
+```typescript
+async function login(options: Options = {}): Promise<void> {
+  const { otpProvider = "mailqa", otpAccount = undefined, otpSubject = "Login Verification" } = options;
+  await getOtpFromEmail(otpProvider, email, otpAccount, otpSubject);
+}
+```
+
+---
+
 ### ✅ GOOD: Execution Tag Matches Contract
 ```typescript
 // ✅ Path: tests/cots/telkom-group/
@@ -509,6 +528,8 @@ Script performs pattern-based checks:
 - Specific `@daily` patterns (R4)
 - Repeated code blocks (R7)
 - Tests with many actions without `test.step()` (SUGGESTION)
+- Ignored destructured options / dead options — option with a default that is never read in
+  the function body (`code.unusedDeclaration`, WARNING; one finding per dead option)
 
 **Note:** This is pattern checking, not comprehensive validation against all R1-R21 rules or Automation Contract.
 
@@ -613,6 +634,21 @@ The `review.py` script includes automated pattern detection for the following ru
 - **Exclusions**: Allows `.first()` with `// first-row-allow` marker
 - **Scope**: Only flags action methods, not visibility checks
 - **Implementation**: `check_first_action_locator()`
+
+#### CODE-QUAL-001 / code.unusedDeclaration: Ignored Destructured Option (TypeScript)
+- **Pattern**: A destructured option with a default (`const { a = d } = options` or a
+  destructured parameter) whose binding is never referenced in the enclosing function body.
+- **Severity**: WARNING — one finding per dead option.
+- **Why literal-only checks miss it**: the replacement may be a derived call
+  (`detectMailProvider(...)` instead of `otpProvider`), a literal equal to the default
+  (`"Login Verification"` instead of `otpSubject`), or a literal `undefined` replacing an
+  option whose default is `undefined` (`otpAccount`). All three are the same dead-option class.
+- **Exclusions (no false positive)**: binding used anywhere in the function body including
+  `${name}` in template literals; name prefixed with `_` (intentionally unused); a name that
+  only appears in an interface declaration outside the function body.
+- **Implementation**: `check_ignored_destructured_option()`.
+- **Fixtures / measurement**: `test/phase3/ignored-option/`,
+  `test/phase3/measure_ignored_option.py` (reconstructed 501!677 fixture: 3/3, 0 FP).
 
 #### R22: English Content Policy (All files)
 - **Pattern**: Detects non-English comments (Spanish, French, German, etc.)

@@ -651,6 +651,207 @@ def check_unused_imports_typescript(content: str, filepath: str) -> List[Finding
     return findings
 
 
+def _mask_usage_sites(content: str) -> str:
+    """Blank comments and plain strings, keep code and template expressions (length-preserving)."""
+    chars = list(content)
+    n = len(content)
+    i = 0
+    while i < n:
+        ch = content[i]
+        if ch == '/' and i + 1 < n and content[i + 1] == '/':
+            end = content.find('\n', i)
+            end = n if end < 0 else end
+            for k in range(i, end):
+                chars[k] = ' '
+            i = end
+            continue
+        if ch == '/' and i + 1 < n and content[i + 1] == '*':
+            end = content.find('*/', i + 2)
+            end = n if end < 0 else end + 2
+            for k in range(i, end):
+                if chars[k] != '\n':
+                    chars[k] = ' '
+            i = end
+            continue
+        if ch in ("'", '"'):
+            quote = ch
+            i += 1
+            while i < n:
+                if content[i] == '\\':
+                    i += 2
+                    continue
+                if content[i] == quote:
+                    i += 1
+                    break
+                if chars[i] != '\n':
+                    chars[i] = ' '
+                i += 1
+            continue
+        if ch == '`':
+            i += 1
+            while i < n:
+                if content[i] == '\\':
+                    i += 2
+                    continue
+                if content[i] == '$' and i + 1 < n and content[i + 1] == '{':
+                    chars[i] = ' '
+                    chars[i + 1] = ' '
+                    i += 2
+                    depth = 1
+                    while i < n and depth:
+                        if content[i] == '{':
+                            depth += 1
+                        elif content[i] == '}':
+                            depth -= 1
+                            if depth == 0:
+                                chars[i] = ' '
+                                i += 1
+                                break
+                        i += 1
+                    continue
+                if content[i] == '`':
+                    i += 1
+                    break
+                if chars[i] != '\n':
+                    chars[i] = ' '
+                i += 1
+            continue
+        i += 1
+    return ''.join(chars)
+
+
+def _balanced_close(code: str, start: int, open_char: str = '{', close_char: str = '}') -> int:
+    depth = 0
+    for i in range(start, len(code)):
+        if code[i] == open_char:
+            depth += 1
+        elif code[i] == close_char:
+            depth -= 1
+            if depth == 0:
+                return i
+    return -1
+
+
+def _enclosing_brace(code: str, pos: int) -> Tuple[int, int]:
+    best = None
+    for i in range(pos):
+        if code[i] == '{':
+            close = _balanced_close(code, i)
+            if close >= pos:
+                best = (i, close)
+    return best if best else (0, len(code))
+
+
+def _following_body_brace(code: str, pos: int) -> Tuple[int, int]:
+    i = code.find('{', pos)
+    while i >= 0:
+        close = _balanced_close(code, i)
+        if close > i:
+            return (i, close)
+        i = code.find('{', i + 1)
+    return (0, len(code))
+
+
+def _split_top_level(text: str) -> List[Tuple[str, int]]:
+    parts = []
+    depth = 0
+    start = 0
+    pairs = {'(': ')', '[': ']', '{': '}'}
+    closers = set(pairs.values())
+    for i, ch in enumerate(text):
+        if ch in pairs:
+            depth += 1
+        elif ch in closers:
+            depth -= 1
+        elif ch == ',' and depth == 0:
+            parts.append((text[start:i], start))
+            start = i + 1
+    parts.append((text[start:], start))
+    return parts
+
+
+def check_ignored_destructured_option(content: str, filepath: str) -> List[Finding]:
+    """CODE-QUAL-001 / code.unusedDeclaration: destructured option with a default that is never referenced.
+
+    A documented option is dead when its binding is declared in a destructuring with a
+    default but never read in the enclosing scope, so the downstream call necessarily
+    uses a literal or a derived value instead. Catches three replacement shapes that a
+    literal-only check misses: a derived call (`detectMailProvider(...)`), a literal
+    equal to the default, and an `undefined` default replaced by a literal `undefined`.
+    """
+    findings = []
+    if not (filepath.endswith('.ts') or filepath.endswith('.tsx')):
+        return findings
+
+    structural = mask_js_literals(content)
+    usage = _mask_usage_sites(content)
+
+    for match in re.finditer(r'\bconst\s*\{|\(\s*\{', structural):
+        open_brace = structural.find('{', match.start())
+        if open_brace < 0:
+            continue
+        close_brace = _balanced_close(structural, open_brace)
+        if close_brace < 0:
+            continue
+
+        block = structural[open_brace + 1:close_brace]
+        parsed = []
+        has_default = False
+        for part_text, part_offset in _split_top_level(block):
+            part = part_text.strip()
+            if not part:
+                continue
+            binding = re.match(
+                r'^\s*([A-Za-z_$][\w$]*)\s*(?::\s*([A-Za-z_$][\w$]*))?\s*(?:=\s*([\s\S]+))?$',
+                part,
+            )
+            if not binding:
+                parsed = []
+                break
+            name = binding.group(2) or binding.group(1)
+            default = binding.group(3)
+            part_start = open_brace + 1 + part_offset
+            leading = len(part_text) - len(part_text.lstrip())
+            parsed.append((name, default, part_start, len(part_text), leading))
+            if default is not None and default.strip():
+                has_default = True
+
+        if not has_default or not parsed:
+            continue
+
+        is_const = structural[match.start():open_brace].strip().startswith('const')
+        if is_const:
+            scope_start, scope_end = _enclosing_brace(structural, match.start())
+        else:
+            scope_start, scope_end = _following_body_brace(structural, close_brace + 1)
+        scope = usage[scope_start:scope_end]
+
+        for name, default, part_start, part_len, leading in parsed:
+            if default is None or not default.strip() or name.startswith('_'):
+                continue
+            if is_const:
+                relative = part_start - scope_start
+                if relative < 0 or relative + part_len > len(scope):
+                    continue
+                usage_code = scope[:relative] + (' ' * part_len) + scope[relative + part_len:]
+            else:
+                usage_code = scope
+            if re.search(r'\b' + re.escape(name) + r'\b', usage_code):
+                continue
+            line = content[:part_start + leading].count('\n') + 1
+            findings.append(Finding(
+                rule_id="code.unusedDeclaration",
+                severity=WARNING,
+                title=f"Ignored destructured option: '{name}'",
+                location=f"{filepath}:{line}",
+                evidence=f"'{name}' declared with a default in destructuring but never referenced in the enclosing scope",
+                impact="Callers cannot override the documented option; the downstream call uses a literal or derived value instead",
+                suggestion=f"Forward '{name}' to the downstream call, or remove it from the options interface",
+            ))
+
+    return findings
+
+
 def check_type_only_reexport(content: str, filepath: str) -> List[Finding]:
     """CODE-QUAL-002: Check for type-only re-exports flagged as runtime exports"""
     findings = []
@@ -1419,6 +1620,7 @@ def review_content(content: str, filepath: str) -> List[Finding]:
     findings.extend(check_first_action_locator(content, filepath))
     findings.extend(check_missing_return_type(content, filepath))
     findings.extend(check_unused_imports_typescript(content, filepath))
+    findings.extend(check_ignored_destructured_option(content, filepath))
     findings.extend(check_breaking_export_removal(content, filepath, is_diff=False))
     findings.extend(check_deep_import_paths(content, filepath))
     findings.extend(check_english_content(content, filepath))

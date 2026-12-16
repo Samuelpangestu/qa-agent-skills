@@ -190,6 +190,26 @@ Tidak ada 10 baris literal yang dikutip, dan angka itu berasal dari pemakaian va
   dan kutip tiap barisnya.
 - Rincian prosedur: [CODE-QUAL-001 §4a/4b](../code-quality/centralized-config.md#4a-magic-string-hanya-bila-literal-berulang).
 
+### Ignored Destructured Option (Dead Option) — CODE-QUAL-001 / code.unusedDeclaration
+- Opsi yang didestrukturisasi **dengan default** wajib dibaca di dalam scope fungsinya
+  (badan fungsi untuk destrukturisasi parameter; scope terdekat untuk `const { ... } = options`).
+- Bila binding opsi tidak pernah direferensikan, opsi itu **mati**: caller tidak dapat
+  meng-override-nya, dan pemanggilan downstream memakai literal atau nilai turunan.
+  Laporkan satu temuan per opsi dengan rule id `code.unusedDeclaration`, severity
+  **WARNING** (mengikuti speed-check consumer; padanan self-check `CODE-QUAL-001`).
+- Deteksi **tidak** dibatasi pada literal yang persis sama dengan default. Ketiga bentuk
+  berikut semuanya dead option dan wajib dilaporkan:
+  1. nilai turunan, mis. `detectMailProvider(resolvedEmail)` menggantikan `otpProvider`;
+  2. literal yang kebetulan sama dengan default, mis. `"Login Verification"` menggantikan `otpSubject`;
+  3. literal `undefined` menggantikan opsi yang default-nya `undefined`, mis. `otpAccount`.
+- Jangan flag bila binding memang dipakai (termasuk di dalam template literal `${name}`),
+  atau bila nama diawali `_` (konvensi "sengaja tidak dipakai"). Deklarasi properti di
+  interface di luar badan fungsi **bukan** pemakaian.
+- Bila seluruh opsi diteruskan ke pemanggilan downstream dan tidak ada opsi mati,
+  **jangan** keluarkan temuan (tidak ada false positive).
+- Checker deterministik: `scripts/review.py` → `check_ignored_destructured_option()`.
+  Fixtures dan ukuran: `test/phase3/ignored-option/`, `test/phase3/measure_ignored_option.py`.
+
 ### Centralized Config Violations
 - Hardcoded credential asli = **R10-CRED / BLOCKER**; hardcoded URL environment = **R10-URL / WARNING**. Konstanta lain = WARNING bila dampak maintainability atau kegagalan spesifik environment terbukti, SUGGESTION untuk kasus minor tanpa dampak terbukti.
 
