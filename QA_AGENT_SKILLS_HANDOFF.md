@@ -543,3 +543,19 @@ R13/R15/R27 regressions pass; MR685 captured summary replay remains 1 WARNING / 
 Live consumer and post-fix organic gates remain UNVERIFIED. Existing read-only glab access reaches 501!685 at 93261146588b5503c92e5d3e43e9c5fc63f03cf2; 281!679 read failed. GITHUB_TOKEN/GITLAB_TOKEN/AI_API_KEY/AI_BASE_URL/AI_MODEL are absent in the process (presence checked, values never printed/stored). The inspected core consumer posts notes/discussions and offers no established safe execution surface in this scope. Samuel/Pingu needs an authorized existing provider-configured execution surface with exact-current binding that avoids the forbidden MR/dummy/pin/core mutations. No credentials requested, external message sent, core edit or developer MR mutation. Parent untracked snapshots were read only.
 
 Evidence: [paired replay](docs/reports/java-r23-r4-paired-16dec2026.json), [ledger](docs/reports/java-r23-r4-ledger-16dec2026.json). Provisional release NO-GO remains; local 8/8 cannot be added to historical consumer 7/8 or projected onto organic quality.
+
+## 16 Dec 2026, 22:5x WIB: close-out message 2237 (thread e037c237 → picked up by f2ee8f00)
+
+**PR#142 merged** (`fix: avoid stale audit alarm from queued callbacks`) — arrived CI-green (3/3) and `mergeStateStatus: CLEAN`; merged as routine in-scope fix via merge commit (not squash, keeps the 2-parent guardrail rule) at `8085fe508ab66c8a586fc13a34e3914bc42cff32`. Post-merge CI re-verified 3/3 SUCCESS (`Main Branch Guardrail`, `Review detector regressions`, `Sync peruri-qa/qa-agent-skills Fork`).
+
+**A1 fork-sync, PR#140 (`27cc4e8f`):** GitHub `peruri-qa/qa-agent-skills` `refs/heads/main` = `8085fe508ab66c8a586fc13a34e3914bc42cff32` (current origin/main). `compare/27cc4e8f...8085fe5` → `ahead_by:5, behind_by:0` — PR#140 confirmed an ancestor of the fork's current main, sync verified, no access blocker on this path. (The SSH remote `peruri-qa@git.inadigital.co.id` is a separate, denied/unrelated remote — not used for this claim.)
+
+**A2 Java polling-catch adjudication:** `test/phase2/negative/test-clean-thread-sleep.java:25` R23 WARNING — verdict **policy-boundary, not TP/FP** (recorded in `docs/reports/java-r23-r4-ledger-16dec2026.json.historical16.adjudication_2237`). The fixture's `// Continue polling` comment states the next action, not a rationale, so R23's SUGGESTION exception text (line 310 of the review policy) is not met — the WARNING is literally correct under the current rule, but the fixture was authored as a "clean" negative example, so there's a rule-text/fixture-labeling gap rather than a detector bug. No rule/severity/detector change made; flagged as a wording-clarification backlog item for Samuel.
+
+**Scheduled task `f406bd99` rebind:** was still bound to exhausted thread `mcp:f6e5f97e-...`; rebound to this thread (`mcp:f2ee8f00-...`) via `schedule_task(bindToCurrentThread=true)`. Schedule/prompt/`enabled=true` unchanged; `nextRunAt` unchanged at 2026-12-16T16:26:41.770Z UTC = 23:26:41 WIB. Immediately before rebind, the task's own last run (ordinal 10, completed 22:52:59 WIB) was already healthy — `batch_complete=true`, heartbeat binding matched, fresh report `docs/outbox/SCORECARD-V156-MONITOR-16DEC2026-225156.md` (sha256 `f33d43786...fcbe86c33`); `audit_complete=false` as expected (organic sample still below the n≥10/≥50 threshold). The next run under the new binding fires at 23:26:41 WIB.
+
+**C organic status: unchanged, no GO claimed.** 5 MR NO-GO (!678/!679/!684/!685/!677 MR-only), !683 GO (13W/3S), !663/!647 n=0, v1.5.6 organic n=0, v1.5.5 closed NO-GO, skills 10/12 PASS/2 HOLD.
+
+**Batas:** no tag/release/pin, no developer MR write, no HariBahagia dispatch, no credentials/OTP/tokens, 281!466 untouched, dummy pattern untouched (none created), branch+PR used (`docs/mr678-closeout-2237-16dec2026`), merged only after green CI.
+
+Outbox: `outbox/pingu-closeout-2237-16dec2026.md`.
