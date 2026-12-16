@@ -99,12 +99,20 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
                                   and "tidak didukung diff/context" in block)
             inferred_tag_contract = ("[SPEED-PATTERN]" in block and re.search(
                 r"bukan dari kebijakan tertulis|only inferred|hanya disimpulkan", block, re.I))
+            ambient_scope_claim = (
+                re.search(r"ReferenceError|scope.error", block, re.I)
+                and any(re.search(rf"`?{re.escape(name)}`?\s+is not defined", block, re.I)
+                        and any(path in block and re.search(
+                            rf"\bdeclare\s+(?:const|let|var)\s+{re.escape(name)}\b", source)
+                                for path, source, _ in sources)
+                        for name in re.findall(r"\bdeclare\s+(?:const|let|var)\s+(\w+)", block))
+                and not re.search(r"reproduc|stack\s*trace|hasil eksekusi|runtime trace", block, re.I))
             if "[TEST-EVIDENCE]" in block and rid not in {"R3", "R14"}:
                 metadata.append(block)
             elif cosmetic:
                 # Cosmetic rule advice belongs inline, outside summary code metrics.
                 continue
-            elif (not rid and hypothetical) or unsupported_oracle or inferred_tag_contract:
+            elif (not rid and hypothetical) or unsupported_oracle or inferred_tag_contract or ambient_scope_claim:
                 excluded_locations.append(block)
             elif rid == "MR-FORMAT":
                 metadata.append(block)

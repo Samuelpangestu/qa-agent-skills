@@ -400,6 +400,10 @@ Tidak ada 10 baris literal yang dikutip, dan angka itu berasal dari pemakaian va
 - Precision TP credit requires an adjudicated rule violation. Non-rule recommendations
   (import-alias preference, folder-title subclaims, framework advice) receive no TP credit
   and must not appear as summary findings. Keep supported cosmetic rule suggestions inline.
+- TypeScript ambient declarations (`declare const/let/var`) describe bindings supplied
+  by a host, loader, test harness or global setup. Their erasure alone does not prove
+  a runtime ReferenceError. Require the actual failing call chain and runtime binding
+  evidence; do not invent a missing import from a standalone type contract.
 - Before import findings, resolve repository aliases, directory index exports, and type-only
   exports. Missing context is not proof of a broken import. State unreviewed/truncated files.
 - Local pattern detection and consumer semantic review are separate measurements. Partial

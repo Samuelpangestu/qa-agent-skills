@@ -178,6 +178,25 @@ class ConsumerOutputTests(unittest.TestCase):
         self.assertTrue(all(not b for b in contract.finding_blocks(result).values()))
         self.assertEqual(inline, [])
 
+    def test_ambient_declaration_alone_is_not_runtime_scope_evidence(self):
+        summary = ("### BLOCKER\n<details><summary>[CODE-QUALITY] Runtime ReferenceError"
+                   " - case.spec.ts:1</summary>declare const db is erased; db is not defined.</details>\n")
+        item = dict(path="case.spec.ts", line=1, title="Runtime ReferenceError",
+                    body="declare const db is erased", severity="blocker")
+        result, inline = self.normalize("declare const db: unknown;", summary, [item])
+        self.assertTrue(all(not b for b in contract.finding_blocks(result).values()))
+        self.assertEqual(inline, [])
+        # A claim with an actual runtime reproduction still needs semantic review.
+        supported = summary.replace("db is not defined", "runtime trace reproduces missing db")
+        result, _ = self.normalize("declare const db: unknown;", supported)
+        self.assertEqual(len(contract.finding_blocks(result)["BLOCKER"]), 1)
+        other_binding = summary.replace("db is not defined", "other is not defined")
+        result, _ = self.normalize("declare const db: unknown; other.query(sql);", other_binding)
+        self.assertEqual(len(contract.finding_blocks(result)["BLOCKER"]), 1)
+        undeclared = summary.replace("declare const db is erased; ", "")
+        result, _ = self.normalize("db.query(sql);", undeclared)
+        self.assertEqual(len(contract.finding_blocks(result)["BLOCKER"]), 1)
+
     def test_existing_unchanged_line_is_not_added_to_review(self):
         result, inline = contract.normalize('', [], [('case.spec.ts', "test('test1', async () => {});", set())], detector, severity, self.guard)
         self.assertEqual(inline, [])
