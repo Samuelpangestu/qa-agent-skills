@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.8] - 2026-12-17
+
+- Include PR #147 typed TypeScript credential literal detection, merged as 7280ac39 after the immutable v1.5.7 tag. Release base: 53ce0da (also includes PR #148).
+- Preserve rule IDs, severity standards and acceptance thresholds. LAB/DUMMY acceptance and organic field confirmation use separate cohorts and denominators.
+- Consumer pins, exact-head live retests, monitor proof and Confluence readback require their own receipts. No v1.5.8 acceptance PASS is asserted by this metadata release.
+
 ## [1.5.7] - 2026-12-16
 
 - Release the merged R13/R15/R27, Java R23/R4, contextual evidence-binding and literal-regex enforcement repairs through c71f71dd. No rule IDs, severity standards or acceptance gates change.
