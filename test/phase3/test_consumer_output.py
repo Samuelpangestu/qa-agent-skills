@@ -105,7 +105,7 @@ class ConsumerOutputTests(unittest.TestCase):
 
     def test_file_scoped_local_finding_does_not_abort_consumer_review(self):
         source = '\n'.join(['await page.click(selector);', 'await page.fill(input, value);',
-                            'await page.press(input, key);'] * 3)
+                            'await page.press(input, key);'] * 3 + ['await page.press(input, key);'])
         self.assertTrue(any(f.rule_id == 'R7' and f.location == 'case.spec.ts'
                             for f in detector.review_content(source, 'case.spec.ts')))
         result, inline = self.normalize(source)

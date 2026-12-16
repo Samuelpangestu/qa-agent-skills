@@ -84,6 +84,48 @@ class DetectionTests(unittest.TestCase):
         self.assertEqual(review.check_duplicate_test_steps(
             "// await page.reload();\nawait page.reload();\n", 'test.ts'), [])
 
+    def test_r29_state_boundaries_and_multiline_prefixes(self):
+        for content in (
+            'if (open) {\nawait button.click();\n} else {\nawait button.click();\n}',
+            'async function a() {\nawait page.reload();\n}\nasync function b() {\nawait page.reload();\n}',
+            'await button.click();\nconst state = await readState();\nawait button.click();',
+            'await expect(value).toEqual(\n first);\nawait expect(value).toEqual(\n second);',
+            'await expect\n .poll(readState).toBe(1);\nawait expect\n .poll(readState).toBe(2);',
+            'await check(parts);\nparts = nextParts;\nawait check(parts);',
+            'await button.click();\nawait page.waitForResponse(url);\nawait button.click();',
+        ):
+            self.assertEqual(review.check_duplicate_test_steps(content, 'test.ts'), [], content)
+        for content in ('await page.reload();\nawait page.reload();',
+                        'await check(value);\n// same state\n\nawait check(value);'):
+            self.assertEqual(len(review.check_duplicate_test_steps(content, 'test.ts')), 1)
+
+    def test_r26_requires_sql_syntax_and_sink(self):
+        negatives = [
+            "expect(selectedLabel, `Expected '${filterKey}' option '${preferredOption}' to be selected`).toBe(preferredOption);",
+            "expect(label, `SELECT option ${option}`).toBe(option);",
+            "console.log(`SELECT * FROM users WHERE id = ${id}`);",
+            "const query = `SELECT * FROM users WHERE id = ${id}`;",
+            "const query = 'SELECT * FROM users WHERE id = ?'; db.execute(query, [id]);",
+            "db.query('SELECT * FROM users WHERE id = ?', [id]);",
+            "db.query('SELECT * FROM users' + ' WHERE active = true');",
+            "// db.query(`SELECT * FROM users WHERE id = ${id}`);",
+            "const q = `SELECT * FROM users WHERE id = ${id}`; q = safe; db.query(q);",
+            "function a() { const q = `SELECT * FROM users WHERE id = ${id}`; } function b() { db.query(q); }",
+        ]
+        positives = [
+            ('test.ts', 'db.query(`SELECT * FROM users WHERE id = ${id}`);'),
+            ('test.ts', 'const q = `DELETE FROM users WHERE id = ${id}`;\ndb.execute(q);'),
+            ('test.ts', "const q = 'SELECT * FROM users WHERE id = ' + id;\ndb.query(q);"),
+            ('test.ts', 'db.query(\n `SELECT * FROM users WHERE id = ${id}`\n);'),
+            ('Test.java', 'String q = "DELETE FROM users WHERE id = " + id;\nstmt.executeUpdate(q);'),
+            ('Test.java', 'conn.prepareStatement("SELECT * FROM users WHERE id = " + id);'),
+        ]
+        for content in negatives:
+            self.assertEqual(review.check_sql_injection(content, 'test.ts'), [], content)
+        for path, content in positives:
+            self.assertEqual([(f.rule_id, f.severity) for f in review.check_sql_injection(content, path)],
+                             [('R26', 'BLOCKER')], content)
+
     def test_line_distance_is_not_assertion_scope_evidence(self):
         content = """import { test, expect } from '@playwright/test';
         test('@e2e submits form', async ({ page }) => {

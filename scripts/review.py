@@ -1323,58 +1323,62 @@ def check_test_data_management(content: str, filepath: str) -> List[Finding]:
 
 
 def check_sql_injection(content: str, filepath: str) -> List[Finding]:
-    """R26: Check for SQL injection vulnerabilities"""
+    """R26: Require dynamic SQL syntax reaching a recognized query sink."""
+    if not filepath.endswith(('.ts', '.tsx', '.js', '.java')):
+        return []
+    code = mask_js_literals(content)
+    sql = re.compile(
+        r'\b(?:SELECT\b[\s\S]*?\bFROM|DELETE\s+FROM|INSERT\s+INTO|'
+        r'UPDATE\s+\w+\s+SET|(?:DROP|CREATE)\s+TABLE)\b', re.I)
+    literals = r"//[^\n]*|/\*[\s\S]*?\*/|\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`"
+
+    def dynamic_sql(expression):
+        strings = [m.group() for m in re.finditer(literals, expression)
+                   if not m.group().startswith('/')]
+        has_sql = any(sql.search(value[1:-1]) for value in strings)
+        dynamic = any(value.startswith('`') and '${' in value for value in strings)
+        outside_strings = re.sub(literals, lambda m: ' ' * len(m.group()), expression)
+        dynamic |= bool(re.search(r'\+\s*[A-Za-z_$]', outside_strings))
+        return has_sql and dynamic
+
     findings = []
-    
-    if not (filepath.endswith('.ts') or filepath.endswith('.tsx') or filepath.endswith('.js') or filepath.endswith('.java')):
-        return findings
-    
-    lines = content.split('\n')
-    
-    for i, line in enumerate(lines, 1):
-        stripped = line.strip()
-        
-        # Skip comment lines
-        if stripped.startswith('//') or stripped.startswith('/*') or stripped.startswith('*'):
+    reported = set()
+    sinks = r'\.\s*(?:query|execute|executeQuery|executeUpdate|prepareStatement|createQuery|raw)\s*\('
+    for sink in re.finditer(sinks, code):
+        parsed = call_arguments(code, sink.end() - 1)
+        if parsed is None or not parsed[1]:
             continue
-        
-        # Pattern 1: String concatenation in SQL queries (TypeScript/JavaScript)
-        if re.search(r'(SELECT|INSERT|UPDATE|DELETE|DROP|CREATE).*\$\{.*\}', line, re.IGNORECASE):
-            findings.append(Finding(
-                rule_id="R26",
-                severity=BLOCKER,
-                title="SQL query uses string interpolation - SQL injection vulnerable",
-                location=f"{filepath}:{i}",
-                evidence=line.strip(),
-                impact="SQL injection vulnerability allows attackers to execute arbitrary SQL commands",
-                suggestion="Use parameterized query or ORM: db.query('SELECT * FROM users WHERE id = ?', [id])"
-            ))
-        
-        # Pattern 2: String concatenation with + operator
-        if re.search(r'(SELECT|INSERT|UPDATE|DELETE|DROP|CREATE).*["\'].*\+.*\w+', line, re.IGNORECASE):
-            findings.append(Finding(
-                rule_id="R26",
-                severity=BLOCKER,
-                title="SQL query uses string concatenation - SQL injection vulnerable",
-                location=f"{filepath}:{i}",
-                evidence=line.strip(),
-                impact="SQL injection vulnerability allows attackers to execute arbitrary SQL commands",
-                suggestion="Use parameterized query or ORM: db.query('SELECT * FROM users WHERE id = ?', [id])"
-            ))
-        
-        # Pattern 3: Java string concatenation in SQL
-        if filepath.endswith('.java'):
-            if re.search(r'(SELECT|INSERT|UPDATE|DELETE).*"\s*\+\s*\w+\s*\+\s*"', line, re.IGNORECASE):
-                findings.append(Finding(
-                    rule_id="R26",
-                    severity=BLOCKER,
-                    title="SQL query uses string concatenation in Java - SQL injection vulnerable",
-                    location=f"{filepath}:{i}",
-                    evidence=line.strip(),
-                    impact="SQL injection vulnerability allows attackers to execute arbitrary SQL commands",
-                    suggestion="Use PreparedStatement: PreparedStatement stmt = conn.prepareStatement('SELECT * FROM users WHERE id = ?');"
-                ))
-    
+        start, end = parsed[1][0]
+        expression = content[start:end]
+        source_start = start
+        variable = expression.strip()
+        if re.fullmatch(r'[A-Za-z_$]\w*', variable):
+            # shortcut: one local assignment, no aliases or control-flow joins.
+            boundary = max(code.rfind('{', 0, sink.start()), code.rfind('}', 0, sink.start()))
+            assignments = list(re.finditer(r'\b' + re.escape(variable) + r'\s*=(?!=)',
+                                            code[boundary + 1:sink.start()]))
+            if not assignments:
+                continue
+            assignment = assignments[-1]
+            source_start = boundary + 1 + assignment.end()
+            source_end = code.find(';', source_start, sink.start())
+            if source_end < 0:
+                continue
+            expression = content[source_start:source_end]
+        if not dynamic_sql(expression):
+            continue
+        source_start += len(expression) - len(expression.lstrip())
+        line = content[:source_start].count('\n') + 1
+        if line in reported:
+            continue
+        reported.add(line)
+        findings.append(Finding(
+            rule_id="R26", severity=BLOCKER,
+            title="Dynamic SQL reaches a query execution sink",
+            location=f"{filepath}:{line}", evidence=expression.strip(),
+            impact="Interpolated or concatenated SQL can execute input as SQL syntax",
+            suggestion="Use a parameterized query or PreparedStatement with bound values",
+        ))
     return findings
 
 
@@ -1552,43 +1556,34 @@ def _check_java_assertion_without_message(content: str, filepath: str) -> List[F
 
 
 def check_duplicate_test_steps(content: str, filepath: str) -> List[Finding]:
-    """R29: Keep independent test callbacks out of each other's duplicate history."""
+    """R29: Compare adjacent complete steps without crossing a state transition."""
     findings = []
     code = mask_js_literals(content)
-    test_ranges = []
-    for match in re.finditer(r'\b(?:test|it)(?:\.(?:only|skip|fixme))?\s*\(', code):
-        parsed = call_arguments(code, match.end() - 1)
-        if parsed is not None:
-            end, args = parsed
-            if len(args) >= 2:
-                test_ranges.append((match.start(), end))
-
-    seen = {}
+    previous = None
     offset = 0
     for line_num, line in enumerate(content.splitlines(keepends=True), 1):
-        stripped = line.strip()
         visible = code[offset:offset + len(line)].strip()
-        owner = next((start for start, end in reversed(test_ranges)
-                      if start <= offset <= end), None)
         offset += len(line)
-        if not visible.startswith('await '):
+        if not visible:
             continue
-        normalized = re.sub(r'\s+', ' ', stripped)
-        key = (owner, normalized)
-        if key in seen:
-            prev_line = seen[key]
+        # shortcut: only complete single-line await statements; semantic reuse needs model review.
+        complete = (visible.startswith('await ') and visible.endswith(';')
+                    and visible.count('(') == visible.count(')')
+                    and visible.count('[') == visible.count(']')
+                    and visible.count('{') == visible.count('}'))
+        if not complete:
+            previous = None
+            continue
+        step = line.strip()
+        if previous and previous[0] == step:
             findings.append(Finding(
-                rule_id="R29",
-                severity=SUGGESTION,
-                title=f"Duplicate test step (also at line {prev_line})",
-                location=f"{filepath}:{line_num}",
-                evidence=stripped[:80],
-                impact="Duplicate steps suggest missed refactoring opportunity",
-                suggestion="Extract to helper function or use test.step() to avoid duplication"
+                rule_id="R29", severity=SUGGESTION,
+                title=f"Consecutive repeated test step (also at line {previous[1]})",
+                location=f"{filepath}:{line_num}", evidence=step[:80],
+                impact="Consecutive identical steps may be redundant; UI effects still require review",
+                suggestion="Verify both steps have the same purpose and state before removing or extracting",
             ))
-        else:
-            seen[key] = line_num
-
+        previous = (step, line_num)
     return findings
 
 
