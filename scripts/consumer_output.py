@@ -1,10 +1,68 @@
 """Consumer contract applied after model filters, before summary/inline publication."""
 
 import html
+import json
+import os
 import re
+from urllib.request import Request, urlopen
 
 MANAGED_RULES = {"R4", "R4-SUGGEST", "R4-CONTRACT", "R4-MISSING", "R17", "R17-VACUOUS", "R23", "R27", "R28"}
 RULE = re.compile(r"(?<![A-Z0-9-])(R[0-9]+(?:-[A-Z]+)?|MR-FORMAT)(?![A-Z0-9-])", re.I)
+
+
+def explicit_static_branch_inventory(sources, detector, read_api=None, environ=None):
+    """Bounded collector: new Java helpers whose author explicitly disclaims execution."""
+    scope = []
+    for path, source, added in sources:
+        if not path.startswith('src/test/java/') or not path.endswith('.java') or path.endswith('Test.java'):
+            continue
+        code = detector.mask_js_literals(source)
+        if not all(n in added for n, text in enumerate(code.splitlines(), 1) if text.strip()):
+            continue
+        if not re.search(r'\bpublic\s+(?:static\s+)?\w+\s+\w+\([^)]*\)\s*\{', code):
+            continue
+        for match in re.finditer(r'\bif\s*\(', code):
+            line = code[:match.start()].count('\n') + 1
+            scope.extend([f'{path}:{line} true branch', f'{path}:{line} false branch'])
+    if not scope:
+        return None
+    env = os.environ if environ is None else environ
+    project, iid, sha = (env.get(k, '') for k in ('CI_PROJECT_ID', 'CI_MERGE_REQUEST_IID', 'CI_COMMIT_SHA'))
+    if not project.isdigit() or not iid.isdigit() or not re.fullmatch(r'[0-9a-f]{40}', sha):
+        return None
+    if read_api is None:
+        token, host = env.get('GITLAB_TOKEN'), env.get('GITLAB_URL', '').rstrip('/')
+        if not token or not host.startswith('https://'):
+            return None
+        def read_api(path):
+            request = Request(host + '/api/v4/' + path, headers={'PRIVATE-TOKEN': token})
+            with urlopen(request, timeout=15) as response:
+                return json.load(response)
+    try:
+        base = f'projects/{project}/merge_requests/{iid}'
+        mr = read_api(base)
+        if mr['sha'] != sha:
+            return None
+        text = mr.get('description') or ''
+        for page in range(1, 21):
+            discussions = read_api(f'{base}/discussions?per_page=100&page={page}')
+            for discussion in discussions:
+                for note in discussion['notes']:
+                    body = note.get('body') or ''
+                    if not note.get('system') and '<!-- ai-mr-review:' not in body:
+                        text += '\n' + body
+            if len(discussions) < 100:
+                break
+        else:
+            return None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    # Any execution claim or external evidence needs semantic inspection, never a guessed empty inventory.
+    if (not re.search(r'source/parser inspection only|compile.only|no application scenario execution is claimed', text, re.I)
+            or re.search(r'https?://|!\[|<img\b|mvn\s+(?:clean\s+)?test|playwright\s+test|speed\s+run|scenario.execution\s*:\s*PASS', text, re.I)):
+        return None
+    return dict(inventory_complete=True, head_sha=sha, branch=mr['source_branch'],
+                impacted_scope=scope, runs=[])
 
 
 def rule_id(finding):
@@ -64,6 +122,16 @@ def ignored_future_advice(text, rid=""):
 
 def normalize(review, inline, sources, detector, severity, guard, mr_context=None):
     """sources: (path, exact-head source, added line numbers), never patch fragments."""
+    aliases = {}
+    for path, _, _ in sources:
+        basename = path.rsplit("/", 1)[-1]
+        aliases.setdefault(basename, []).append(path)
+    for basename, paths in aliases.items():
+        if len(paths) == 1:
+            review = re.sub(r"(?<![/\w])" + re.escape(basename) + r"(?=:\d)",
+                            lambda _: paths[0], review)
+            inline = [{**f, "path": paths[0]} if f.get("path") == basename else f
+                      for f in inline]
     blocks = finding_blocks(review)
     # Carry explicit IDs from summary evidence into inline copies that omitted the field.
     linked_inline = []
@@ -107,12 +175,24 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
                                 for path, source, _ in sources)
                         for name in re.findall(r"\bdeclare\s+(?:const|let|var)\s+(\w+)", block))
                 and not re.search(r"reproduc|stack\s*trace|hasil eksekusi|runtime trace", block, re.I))
+            used_public_fields = False
+            if re.search(r"unused private fields|field.*tidak digunakan", block, re.I):
+                for path, source, _ in sources:
+                    if path not in block or not path.endswith(".java"):
+                        continue
+                    code = detector.mask_js_literals(source)
+                    names = [name for name in re.findall(
+                        r"\bprivate\s+(?:final\s+)?\w+\s+(\w+)\s*=", code)
+                             if re.search(r"`" + re.escape(name) + r"`", block)]
+                    used_public_fields = bool(names) and all(re.search(
+                        r"\bpublic\s+\w+\s+\w+\([^)]*\)\s*\{\s*return\s+"
+                        + re.escape(name) + r"\s*;", code) for name in names)
             if "[TEST-EVIDENCE]" in block and rid not in {"R3", "R14"}:
                 metadata.append(block)
             elif cosmetic:
                 # Cosmetic rule advice belongs inline, outside summary code metrics.
                 continue
-            elif (not rid and hypothetical) or unsupported_oracle or inferred_tag_contract or ambient_scope_claim:
+            elif (not rid and hypothetical) or unsupported_oracle or inferred_tag_contract or ambient_scope_claim or used_public_fields:
                 excluded_locations.append(block)
             elif rid == "MR-FORMAT":
                 metadata.append(block)
@@ -226,6 +306,16 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
             blocks["BLOCKER"].append(
                 '<details><summary>[R3/R14] Execution evidence completeness</summary>\n\n'
                 + html.escape(finding.evidence) + '\n\n' + html.escape(finding.impact) + '\n</details>')
+    inventory = explicit_static_branch_inventory(sources, detector)
+    if inventory:
+        for finding in detector.check_execution_evidence(inventory):
+            # This inspected MR-level obligation has no honest source-line inline anchor.
+            for level in blocks:
+                blocks[level] = [b for b in blocks[level] if not re.search(r'\bR(?:3|14)\b', b)]
+            blocks['BLOCKER'].append('<details><summary>[R3] ' + html.escape(finding.title)
+                                     + '</summary>\n\n`MR evidence`\n\n**Evidence:** '
+                                     + html.escape(finding.evidence) + '\n\n'
+                                     + html.escape(finding.impact) + '\n</details>')
     review = render(review, blocks)
     if metadata:
         review += '\n\n### MR metadata (excluded from code findings)\n\n' + '\n\n'.join(metadata)
