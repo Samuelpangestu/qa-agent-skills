@@ -3,6 +3,7 @@
 PR: https://github.com/Samuelpangestu/qa-agent-skills/pull/135
 Implementation: `5cb382a53f55dde8b380b5cb0171258b97128329`.
 Baseline: fetched `origin/main` at `7be5a219013ecaa1753c141b1c30e473e7013874`.
+Integrated updated `origin/main` at `2620674` after concurrent monitor/adjudication PRs; retained both root handoff entries when resolving append conflict. Detector modules and paired baseline remain unchanged.
 Recommendation: **provisional NO-GO for release**; implementation can be reviewed independently.
 
 R13 exclusion now removes explicitly labelled R13 and narrowly recognized future-only icon-migration advice from summary and inline code findings. Supported rule findings are retained. R15 emits WARNING for page-wide icon-structure actions without uniqueness evidence; it requests verified scope/count/DOM evidence, never an invented accessible name, `first()`, or an asserted runtime failure. Immediate same-block count=1 proof, scoped selectors and visibility reads are negative controls. R27 recognizes generic Java tests with intervening annotations and respects descriptive DisplayName in either annotation order. Prompt wording implements existing policy; no standards changed.

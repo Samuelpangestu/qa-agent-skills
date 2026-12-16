@@ -499,6 +499,16 @@ Report: docs/reports/mr685-629e308a/audit.md. No developer MR mutation, core/rul
 Publication verified by Codex/T3 at 2026-12-16T11:41:08.300389+00:00: PR #131 https://github.com/Samuelpangestu/qa-agent-skills/pull/131 MERGED at 2026-12-16T11:40:08Z; SHA f177c52760b80a1f315e44f5c3fb1e66a87bbeaa fetched on origin/main. Main guardrail FAILED because squash merge has one parent; this was a PR merge, not a direct push. Other CI states are captured in outbox/mr685-629e308a-merge-receipt-16dec2026.json. NO-GO retained. Follow-up receipt PR uses regular merge; no standards/workflow changes.
 
 
+## 16 Dec 2026: v1.5.6 !678/!679 scorecard adjudication
+
+Provisional NO-GO. Current heads722ac2a3/7bf3951e and exact v1.5.6 summaries90894/90798 verified live. The historical !67969ad9767/90379 correction remains v1.5.5 only.
+
+Two-summary precision53/58=91.38%; bounded detection53/56=94.64%; severity52/53=98.11%; missed3/56=5.36%, including two BLOCKERs; hallucinated0/stale0. Current-open coverage3/12=25%; full historical union unverified. Composite / percentage toward confidence N/A, not a certified >=90. All-gates condition remains unmet. Missing execution binding in both MRs; !679 F03 regex missed. !678 F05 detected, catches improved and L02 resolved. !679 F04 is advice, no invented FN.
+
+Canonical detail: docs/reports/v156-678-679/adjudication.md and ledger.json. Update made via docs branch/PR; merge and read-back receipt will be recorded after CI. Pingu delivery is this repository outbox/root handoff, with no claimed external-channel receipt. HB freeze; developer MRs read-only; no credential/tag/pin/release/dummy changes.
+
+
 ## 16 December 2026 — R13/R15/R27 calibration
 
 PR https://github.com/Samuelpangestu/qa-agent-skills/pull/135; implementation5cb382a, baseline7be5a21. [Measured report](docs/reports/r13-r15-r27-measurement-16dec2026.md), [Pingu handoff](outbox/r13-r15-r27-pingu-handoff-16dec2026.md). Paired local !685 removes1 future-advice FP, recovers1 R15 WARNING, retains12 R28. Local controlled6/8→7/8; historical consumer7/8; post-fix consumer8/8 unverified. Historical11/16 cohort remains24 valid R28+2 known R4 defects; earlier10 R29+1 CODE-QUAL-003 FPs stay absent. !678 R290→0,R2837→37. 58 phase3+12 monitor PASS; lab31/31,clean0. Existing link checker exit0 is misleading: printed link failures remain, unchanged files. Provisional NO-GO; no organic gate lift, new standards, tag/pin/release/core/HB/consumer change. Merge/fork verification pending final checks; parent owns regular merge and existing Actions fork1:1 proof. Parent dirty content preserved.
+

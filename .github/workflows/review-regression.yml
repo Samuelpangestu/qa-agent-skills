@@ -18,6 +18,8 @@ jobs:
         run: python -m unittest discover -s test/phase3 -p 'test_*.py' -v
       - name: Check model-free audit monitoring
         run: python -m unittest discover -s test -p test_monitor_health.py -v
+      - name: Check scheduled batch identity and failure evidence
+        run: python -m unittest discover -s tests -p test_v156_monitor_batch.py -v
       - name: Re-run bounded detection lab
         run: |
           python test/phase3/run_detection_lab.py --output /tmp/detection-lab.json
