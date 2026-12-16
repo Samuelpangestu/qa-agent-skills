@@ -1,0 +1,45 @@
+{
+  "project": 501,
+  "mr": 679,
+  "reviewed_sha": "69ad9767e27b5fcab23edc6fc7253e43ac10d704",
+  "rules_ref": "v1.5.5",
+  "summary_note": 90379,
+  "summary_created_at": "2026-12-16T04:07:27.010Z",
+  "inline_notes": [
+    90369,
+    90370,
+    90371,
+    90372,
+    90373,
+    90374,
+    90375,
+    90376,
+    90377,
+    90378
+  ],
+  "eligible": true,
+  "verdict": "NO-GO readiness-only",
+  "findings": {
+    "total": 21,
+    "supported": 12,
+    "false_positive": 9,
+    "limits": "includes cosmetic/advisory; one supported style finding oversevere; not population precision"
+  },
+  "f01": "R3/R14 BLOCKER evidence completeness, not test failure",
+  "workflow_note": 90367,
+  "workflow_note_is_code_finding": false,
+  "r18": "WARNING valid",
+  "f02": "SUGGESTION pending runtime/contract",
+  "new_rule_gap": false,
+  "enforcement_gaps": [
+    "R17",
+    "R29",
+    "R15",
+    "tag",
+    "CODE-QUALITY",
+    "R3/R14"
+  ],
+  "audit_report_sha256": "e54eafb877134fafe33df3425ace02e13fcfed43a5f0dca10c6e921d4f9354ef",
+  "approval_evidence_sha256": "e7580e481490268a194d571bd5d3132f81ed6945bf5ab0ce2db9963c6a99e5d4",
+  "v156_changed": false
+}

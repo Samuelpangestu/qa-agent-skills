@@ -1,0 +1,15 @@
+{
+  "page_id": "1315766275",
+  "version": {
+    "number": 31,
+    "createdAt": "2026-12-16T06:36:58.559Z",
+    "author": {
+      "accountId": "712020:e49a6c94-a63f-441b-bf83-4a28a76c989d",
+      "displayName": "Samuel Pangestu G Tobing"
+    },
+    "message": "v1.5.5 closure: !679 readiness-only; correct historical monitoring eligibility"
+  },
+  "canonical_text_match": true,
+  "scorecard_sha256": "29760cd0ef44cc22cef85e4bc4257f7beae594b4eda7fc05b7b4c6252535ed39",
+  "historical_content_preserved": true
+}
