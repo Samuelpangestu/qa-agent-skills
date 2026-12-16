@@ -39,7 +39,19 @@
         "severity": "WARNING",
         "note": "Catch contains only Continue polling comment; fixture is clean for sleep polling. Not silently counted as confirmed TP or FP; exception/recovery adjudication remains with Samuel/Pingu."
       }
-    ]
+    ],
+    "adjudication_2237": {
+      "path": "test/phase2/negative/test-clean-thread-sleep.java",
+      "line": 25,
+      "rule": "R23",
+      "verdict": "policy_boundary_not_tp_fp",
+      "basis": "r01-r21-review-policy.md line 310: the SUGGESTION exception requires an explicit comment stating why the swallow is intentional (e.g. 'expected to fail'/'intentional swallow' + reason). The fixture's comment '// Continue polling' states the subsequent control-flow action, not a rationale for why swallowing is safe, so the exception text is not met and the detector's WARNING matches the current written rule literally.",
+      "conflict": "Fixture is filed under test/phase2/negative (authored as a 'clean' example), so its intent disagrees with the literal rule text for action-only comments on bounded retry/polling loops. This is a rule-text/fixture-labeling gap, not a detector defect (not FP) and not a confirmed organic true positive (not TP) since it is a static fixture, not production code.",
+      "action_taken": "None — no rule, severity-table, or detector change made under this adjudication; WARNING output is left as-is per current policy text.",
+      "backlog_recommendation": "Clarify R23's exception wording to state whether a bounded timeout/retry loop with an action-describing (non-rationale) comment qualifies for SUGGESTION; this is a flow/standard wording question for Samuel, not a code fix.",
+      "adjudicated_by": "T3 Code (dispatch close-out 2237)",
+      "adjudicated_at": "2026-12-16T15:58:00+07:00"
+    }
   },
   "model": {
     "executed": false,
