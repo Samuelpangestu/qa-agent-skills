@@ -1,0 +1,54 @@
+{
+  "evaluator": "Codex/T3, not Samuel",
+  "project_id": 501,
+  "mr_iid": 678,
+  "author": "farhan.alkautsar",
+  "delta": {
+    "from_sha": "23aa605cae87ac6976bbaf9764886b22b82c638e",
+    "to_sha": "2615b8205776ff4b85733c84b0ff7614faea4c94",
+    "commit_message": "fix(niti): fix error locator calendarHeader",
+    "commit_timestamp_utc": "2026-12-16T07:40:07.000Z",
+    "files_changed": 1,
+    "insertions": 2,
+    "deletions": 8
+  },
+  "verdict": "NO-GO",
+  "reason": "F01 evidence blocker unresolved; delta does not introduce new BLOCKER/WARNING",
+  "delta_findings": {
+    "new_blocker": 0,
+    "new_warning": 0,
+    "new_suggestion": 1,
+    "positive_changes": 1,
+    "notes": "Removed calendarHeader.last() (positive); year/month buttons now scoped to popover (low risk)"
+  },
+  "previous_findings_status": {
+    "F01_blocker_persists": true,
+    "F02_warning_persists": true,
+    "L02_R15_warning_persists": true,
+    "L05_L12_R28_suggestion_persist": true,
+    "L13_R29_FP_unchanged": true
+  },
+  "line_number_shifts": {
+    "filter_ts": "-8/+2 lines; L05-L13 line numbers shifted but findings unchanged"
+  },
+  "evidence_binding": {
+    "F01_rerun_evidence": "NOT PROVIDED — no new screenshot/command/result/SHA after 2615b820",
+    "F01_screenshot_timestamp": "2026-12-16T10:03:48 (before push 12:08:34 WIB)",
+    "F01_push_timestamp": "2026-12-16T12:08:34 WIB (23aa605c)",
+    "F01_delta_push_timestamp": "2026-12-16T14:40:07 WIB (2615b820)"
+  },
+  "workflow_gate_note": {
+    "approval_gate_pending": ["pic:imam.fauzul", "lead:mlutfir"],
+    "approval_gate_status": "NOT RESOLVED — detailed_merge_status: discussions_not_resolved",
+    "ci_pipeline_status": "failed (23aa605c); new pipeline for 2615b820 not yet observed"
+  },
+  "gitlab_mutations": 0,
+  "commits": 0,
+  "pushes": 0,
+  "code_changes": 0,
+  "report": "/Users/qainadigital/qa-agent-skills/outbox/mr678-delta-2615b820-16dec2026.md",
+  "handoff": "/Users/qainadigital/qa-agent-skills/docs/handoff/MR678-DELTA-2615B820-16DEC2026.md",
+  "previous_report": "/Users/qainadigital/qa-agent-skills/outbox/mr678-audit-23aa605c-16dec2026.md",
+  "previous_receipt": "/Users/qainadigital/qa-agent-skills/docs/reports/mr678-23aa605c/receipt.json",
+  "report_sha256": "d9145843b32294a430a2a349392395d303418bff602977c436b2e3c39aaceb8f"
+}
