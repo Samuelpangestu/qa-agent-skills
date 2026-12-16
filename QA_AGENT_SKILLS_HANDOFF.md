@@ -559,3 +559,17 @@ Evidence: [paired replay](docs/reports/java-r23-r4-paired-16dec2026.json), [ledg
 **Batas:** no tag/release/pin, no developer MR write, no HariBahagia dispatch, no credentials/OTP/tokens, 281!466 untouched, dummy pattern untouched (none created), branch+PR used (`docs/mr678-closeout-2237-16dec2026`), merged only after green CI.
 
 Outbox: `outbox/pingu-closeout-2237-16dec2026.md`.
+
+## 16 Dec 2026, 23:26 WIB: scheduled task f406bd99 first run under new binding — organic evidence 501!685 + 281!458 (partial)
+
+Scheduled task fired automatically for the first time since the rebind (now bound to `mcp:f2ee8f00-...`). Mandatory batch ran first (`batch_complete: true`, heartbeat/thread binding matched, fresh report + inventory sha256-verified) — proves the rebind actually works under live firing, not just the manual check from the close-out above.
+
+Two MRs had genuinely new v1.5.6-exact-ref reviews (not tag-only changes): `501!685` @ `93261146` (2 new Playwright specs) and `281!458` @ `d0fefb93` (large API MR: 37 files, 102 new scenarios, 13 BLOCKER/3 WARNING/113 SUGGESTION flagged). `501!678`/`501!679` live heads are unchanged from their already-documented NO-GO audits — no new evidence, nothing re-adjudicated.
+
+Source-verified this cycle: `501!685` 2/2 SUGGESTION TP. `281!458` 13/13 BLOCKER TP (same R26 SQL-string-concatenation pattern repeated across 3 step classes' DB-cleanup helpers — verified exact source lines), 1/3 WARNING TP + 2/3 WARNING likely-FP (R10-URL flagged on literal test-input video URLs, not an environment-config endpoint — the same file correctly uses `{BASE_URL_...}` templating where it actually matters), 2/2 spot-checked SUGGESTION TP. **111 of 281!458's 113 SUGGESTION findings were not individually verified this cycle** — too large to safely rush; flagged as the next dedicated audit target (this single MR could materially move the n≥50 threshold once fully reviewed).
+
+Full detail: `docs/reports/v156-organic-232643-adjudication.md`. Cycle total: 18 findings cross-checked against source (16 TP, 2 likely-FP, 0 hallucination, 0 confirmed-missed BLOCKER in diffs read). **Gate scorecard still 0/7 proven (0%); no GO claimed.** This is incremental organic sample evidence, not a verdict change.
+
+Batas: GET-only, no comment/rerun/merge/close on any developer MR; no tag/pin/release; no credential/OTP/token values read or recorded; 281!466 and HariBahagia untouched.
+
+Outbox: `outbox/v156-organic-232643-16dec2026.md`.
