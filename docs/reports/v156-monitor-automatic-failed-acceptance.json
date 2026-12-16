@@ -1,0 +1,72 @@
+{
+  "checked_at": "2026-12-16T06:29:24.261989+00:00",
+  "task_id": "scheduled-task:f406bd99-6826-40b7-8bcd-b5a26bb81291",
+  "thread_id": "mcp:feb09255-9774-415f-a97e-79d70805be4c",
+  "dispatch": false,
+  "database_read_only": true,
+  "task": {
+    "task_id": "scheduled-task:f406bd99-6826-40b7-8bcd-b5a26bb81291",
+    "enabled": 1,
+    "thread_id": "mcp:feb09255-9774-415f-a97e-79d70805be4c",
+    "next_run_at": "2026-12-16T07:26:24.294Z",
+    "last_run_at": "2026-12-16T06:26:24.221Z",
+    "last_run_status": "succeeded",
+    "run_count": 17
+  },
+  "actual_run": {
+    "run_id": "run:thread:mcp%3Afeb09255-9774-415f-a97e-79d70805be4c:ordinal:20",
+    "ordinal": 20,
+    "status": "completed",
+    "requested_at": "2026-12-16T06:26:24.271Z",
+    "completed_at": "2026-12-16T06:29:05.588Z"
+  },
+  "last_completed_run": {
+    "run_id": "run:thread:mcp%3Afeb09255-9774-415f-a97e-79d70805be4c:ordinal:20",
+    "ordinal": 20,
+    "completed_at": "2026-12-16T06:29:05.588Z"
+  },
+  "hermes_cron": {
+    "id": "cb12a2a6502d",
+    "last_status": "ok",
+    "last_run_at": "2026-12-16T13:26:38.294411+07:00",
+    "next_run_at": "2026-12-16T13:31:38.294411+07:00",
+    "failure_streak": 0
+  },
+  "heartbeat": {
+    "started_at": "2026-12-16T06:26:24+00:00",
+    "completed_at": "2026-12-16T06:27:35+00:00",
+    "status": "completed",
+    "thread_id": "mcp:feb09255-9774-415f-a97e-79d70805be4c",
+    "scheduled_task_id": "scheduled-task:f406bd99-6826-40b7-8bcd-b5a26bb81291",
+    "rules_ref": "v1.5.6",
+    "batch_complete": true,
+    "audit_complete": false,
+    "report_path": "/Users/qainadigital/qa-agent-skills/docs/outbox/SCORECARD-V156-MONITOR-16DEC2026-1327.md",
+    "sha": "88d6707",
+    "release_owner_update": {
+      "v155_closed": true,
+      "v155_live_count": "4/10",
+      "v155_corrections": {
+        "!670": "note 90351 is v155 exact-head (was incorrectly excluded)",
+        "!677_head": "5762e7c5 (updated from 04cb8e65)",
+        "!678_head": "23aa605c (updated from 2707fc42)",
+        "!679_head": "69ad9767 (unchanged)"
+      },
+      "v156_baseline": "n=0 (fresh)",
+      "new_mrs_classification": {
+        "501_!680": "merged v156 pin (exclude)",
+        "501_!681": "closed unmerged dummy, branch 404 (exclude)",
+        "501_!682": "closed unmerged dummy, branch 404 (exclude)",
+        "281_!519": "merged v156 pin (exclude)",
+        "281_!520": "closed unmerged dummy, branch 404 (exclude)",
+        "281_!521": "closed unmerged dummy, branch 404 (exclude)"
+      },
+      "release_owner_thread": "mcp:635158a0-be1f-44d9-8e0d-cfee6a8d75d1",
+      "no_duplicate_publication": true
+    }
+  },
+  "issues": [
+    "audit_heartbeat_stale"
+  ],
+  "status": "degraded"
+}

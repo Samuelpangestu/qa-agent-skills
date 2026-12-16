@@ -1,0 +1,274 @@
+[
+  {
+    "project": 501,
+    "mr": 681,
+    "kind": "positive",
+    "sha": "49ebd912186c1e41f4b474c5c0954c712714bc95",
+    "state": "opened",
+    "pipeline": {
+      "id": 17596,
+      "iid": 1414,
+      "project_id": 501,
+      "sha": "49ebd912186c1e41f4b474c5c0954c712714bc95",
+      "ref": "refs/merge-requests/681/head",
+      "status": "success",
+      "source": "merge_request_event",
+      "created_at": "2026-12-16T06:20:25.562Z",
+      "updated_at": "2026-12-16T06:22:15.135Z",
+      "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17596",
+      "before_sha": "0000000000000000000000000000000000000000",
+      "tag": false,
+      "yaml_errors": null,
+      "user": {
+        "id": 123,
+        "username": "samuel.gonggom",
+        "public_email": "",
+        "name": "Samuel Pangestu G Tobing",
+        "state": "active",
+        "locked": false,
+        "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+        "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+      },
+      "started_at": "2026-12-16T06:20:27.596Z",
+      "finished_at": "2026-12-16T06:22:14.949Z",
+      "committed_at": null,
+      "duration": 107,
+      "queued_duration": 2,
+      "coverage": null,
+      "detailed_status": {
+        "icon": "status_success",
+        "text": "Passed",
+        "label": "passed",
+        "group": "success",
+        "tooltip": "passed",
+        "has_details": true,
+        "details_path": "/qa/inadigital-web-test-automation-playwright/-/pipelines/17596",
+        "illustration": null,
+        "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+      },
+      "archived": false
+    },
+    "jobs": [
+      {
+        "id": 32082,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 32081,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 32080,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ],
+    "summary_note": 90514
+  },
+  {
+    "project": 501,
+    "mr": 682,
+    "kind": "clean",
+    "sha": "c7f7908525e8d263b1af4e08c6131805d7de2b2a",
+    "state": "opened",
+    "pipeline": {
+      "id": 17597,
+      "iid": 1415,
+      "project_id": 501,
+      "sha": "c7f7908525e8d263b1af4e08c6131805d7de2b2a",
+      "ref": "refs/merge-requests/682/head",
+      "status": "success",
+      "source": "merge_request_event",
+      "created_at": "2026-12-16T06:20:28.723Z",
+      "updated_at": "2026-12-16T06:22:17.818Z",
+      "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17597",
+      "before_sha": "0000000000000000000000000000000000000000",
+      "tag": false,
+      "yaml_errors": null,
+      "user": {
+        "id": 123,
+        "username": "samuel.gonggom",
+        "public_email": "",
+        "name": "Samuel Pangestu G Tobing",
+        "state": "active",
+        "locked": false,
+        "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+        "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+      },
+      "started_at": "2026-12-16T06:20:32.233Z",
+      "finished_at": "2026-12-16T06:22:17.801Z",
+      "committed_at": null,
+      "duration": 97,
+      "queued_duration": 3,
+      "coverage": null,
+      "detailed_status": {
+        "icon": "status_success",
+        "text": "Passed",
+        "label": "passed",
+        "group": "success",
+        "tooltip": "passed",
+        "has_details": true,
+        "details_path": "/qa/inadigital-web-test-automation-playwright/-/pipelines/17597",
+        "illustration": null,
+        "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+      },
+      "archived": false
+    },
+    "jobs": [
+      {
+        "id": 32085,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 32084,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 32083,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ],
+    "summary_note": 90506
+  },
+  {
+    "project": 281,
+    "mr": 520,
+    "kind": "positive",
+    "sha": "2b2afeb04176ebb13ceb074ebec75916ae6bcd99",
+    "state": "opened",
+    "pipeline": {
+      "id": 17598,
+      "iid": 771,
+      "project_id": 281,
+      "sha": "2b2afeb04176ebb13ceb074ebec75916ae6bcd99",
+      "ref": "refs/merge-requests/520/head",
+      "status": "success",
+      "source": "merge_request_event",
+      "created_at": "2026-12-16T06:20:29.910Z",
+      "updated_at": "2026-12-16T06:24:21.550Z",
+      "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17598",
+      "before_sha": "0000000000000000000000000000000000000000",
+      "tag": false,
+      "yaml_errors": null,
+      "user": {
+        "id": 123,
+        "username": "samuel.gonggom",
+        "public_email": "",
+        "name": "Samuel Pangestu G Tobing",
+        "state": "active",
+        "locked": false,
+        "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+        "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+      },
+      "started_at": "2026-12-16T06:20:33.967Z",
+      "finished_at": "2026-12-16T06:24:21.525Z",
+      "committed_at": null,
+      "duration": 123,
+      "queued_duration": 4,
+      "coverage": null,
+      "detailed_status": {
+        "icon": "status_success",
+        "text": "Passed",
+        "label": "passed",
+        "group": "success",
+        "tooltip": "passed",
+        "has_details": true,
+        "details_path": "/qa/api-test-automation/-/pipelines/17598",
+        "illustration": null,
+        "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+      },
+      "archived": false
+    },
+    "jobs": [
+      {
+        "id": 32088,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 32087,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 32086,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ],
+    "summary_note": 90524
+  },
+  {
+    "project": 281,
+    "mr": 521,
+    "kind": "clean",
+    "sha": "b0bf6a4d74e791413f68b5ac7c6021e2d27c41f0",
+    "state": "opened",
+    "pipeline": {
+      "id": 17599,
+      "iid": 773,
+      "project_id": 281,
+      "sha": "b0bf6a4d74e791413f68b5ac7c6021e2d27c41f0",
+      "ref": "refs/merge-requests/521/head",
+      "status": "success",
+      "source": "merge_request_event",
+      "created_at": "2026-12-16T06:20:30.295Z",
+      "updated_at": "2026-12-16T06:23:55.976Z",
+      "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17599",
+      "before_sha": "0000000000000000000000000000000000000000",
+      "tag": false,
+      "yaml_errors": null,
+      "user": {
+        "id": 123,
+        "username": "samuel.gonggom",
+        "public_email": "",
+        "name": "Samuel Pangestu G Tobing",
+        "state": "active",
+        "locked": false,
+        "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+        "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+      },
+      "started_at": "2026-12-16T06:20:34.874Z",
+      "finished_at": "2026-12-16T06:23:55.958Z",
+      "committed_at": null,
+      "duration": 91,
+      "queued_duration": 4,
+      "coverage": null,
+      "detailed_status": {
+        "icon": "status_success",
+        "text": "Passed",
+        "label": "passed",
+        "group": "success",
+        "tooltip": "passed",
+        "has_details": true,
+        "details_path": "/qa/api-test-automation/-/pipelines/17599",
+        "illustration": null,
+        "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+      },
+      "archived": false
+    },
+    "jobs": [
+      {
+        "id": 32091,
+        "name": "approval_gate",
+        "status": "success"
+      },
+      {
+        "id": 32090,
+        "name": "static_checks",
+        "status": "success"
+      },
+      {
+        "id": 32089,
+        "name": "ai_code_review",
+        "status": "success"
+      }
+    ],
+    "summary_note": 90517
+  }
+]

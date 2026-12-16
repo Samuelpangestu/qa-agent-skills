@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HOME = Path.home()
-TASK = "scheduled-task:12dec545-a7c1-4bf9-b440-70ec6ed37f7b"
+TASK = "scheduled-task:f406bd99-6826-40b7-8bcd-b5a26bb81291"
 HEARTBEAT = HOME / ".hermes/watchdog/v151-audit-heartbeat.json"
 OUT = HOME / ".hermes/watchdog/v151-monitor-health.json"
 

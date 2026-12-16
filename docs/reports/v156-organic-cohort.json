@@ -1,0 +1,28 @@
+{
+  "rules_ref": "v1.5.6",
+  "tag_object": "76bdd906e83bbc4e3e54790de457b03048a3be44",
+  "target_sha": "88d67076cf1d167d5e3e045f6e97f9415c18d620",
+  "organic_samples": 0,
+  "adjudicated_findings": 0,
+  "precision": null,
+  "recall": null,
+  "severity_accuracy": null,
+  "missed_blocker": null,
+  "composite": null,
+  "verdict": "NO-GO provisional",
+  "pin_at": {
+    "501": "2026-12-16T06:20:18.201Z",
+    "281": "2026-12-16T06:20:19.978Z"
+  },
+  "limits": [
+    "n=0 v1.5.6 organic review samples; baseline open developer inventory has 10 MRs",
+    "No carry-over of controlled pin/dummy or historical v1.5.5 samples",
+    "No matching current-head v1.5.6 summary; unmeasured quality, not clean"
+  ],
+  "baseline_open_developer_mrs": 10,
+  "matching_current_head_v156_summaries": 0,
+  "baseline_snapshot_at": "2026-12-16T06:23:49.103857+00:00",
+  "organic_attempts": 0,
+  "organic_availability": null,
+  "baseline_current_head_coverage": "0/10"
+}

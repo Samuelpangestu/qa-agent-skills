@@ -1,0 +1,179 @@
+[
+  {
+    "repository": "Samuelpangestu/qa-agent-skills",
+    "runs": [
+      {
+        "conclusion": "success",
+        "databaseId": 49733119047,
+        "headBranch": "main",
+        "headSha": "88d67076cf1d167d5e3e045f6e97f9415c18d620",
+        "status": "completed",
+        "url": "https://github.com/Samuelpangestu/qa-agent-skills/actions/runs/49733119047",
+        "workflowName": "Main Branch Guardrail"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49733118828,
+        "headBranch": "main",
+        "headSha": "88d67076cf1d167d5e3e045f6e97f9415c18d620",
+        "status": "completed",
+        "url": "https://github.com/Samuelpangestu/qa-agent-skills/actions/runs/49733118828",
+        "workflowName": "Sync peruri-qa/qa-agent-skills Fork"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49733118819,
+        "headBranch": "main",
+        "headSha": "88d67076cf1d167d5e3e045f6e97f9415c18d620",
+        "status": "completed",
+        "url": "https://github.com/Samuelpangestu/qa-agent-skills/actions/runs/49733118819",
+        "workflowName": "Review detector regressions"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49732290746,
+        "headBranch": "main",
+        "headSha": "b8ac3f6eb368758cba41539a58981726ab0a8742",
+        "status": "completed",
+        "url": "https://github.com/Samuelpangestu/qa-agent-skills/actions/runs/49732290746",
+        "workflowName": "Sync peruri-qa/qa-agent-skills Fork"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49732290738,
+        "headBranch": "main",
+        "headSha": "b8ac3f6eb368758cba41539a58981726ab0a8742",
+        "status": "completed",
+        "url": "https://github.com/Samuelpangestu/qa-agent-skills/actions/runs/49732290738",
+        "workflowName": "Review detector regressions"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49732290741,
+        "headBranch": "main",
+        "headSha": "b8ac3f6eb368758cba41539a58981726ab0a8742",
+        "status": "completed",
+        "url": "https://github.com/Samuelpangestu/qa-agent-skills/actions/runs/49732290741",
+        "workflowName": "Main Branch Guardrail"
+      }
+    ]
+  },
+  {
+    "repository": "peruri-qa/web-test-core",
+    "runs": [
+      {
+        "conclusion": "success",
+        "databaseId": 49543277854,
+        "headBranch": "main",
+        "headSha": "0ccdc9139a1e67970fadd60ebf8b1ce7d983f3df",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/web-test-core/actions/runs/49543277854",
+        "workflowName": "Release and Publish"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49543278001,
+        "headBranch": "main",
+        "headSha": "0ccdc9139a1e67970fadd60ebf8b1ce7d983f3df",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/web-test-core/actions/runs/49543278001",
+        "workflowName": "R10 Regression"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49537623694,
+        "headBranch": "main",
+        "headSha": "5b0329ec0123d4706622602f0efde3a93f0ce4ef",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/web-test-core/actions/runs/49537623694",
+        "workflowName": "R10 Regression"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49537623635,
+        "headBranch": "main",
+        "headSha": "5b0329ec0123d4706622602f0efde3a93f0ce4ef",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/web-test-core/actions/runs/49537623635",
+        "workflowName": "Release and Publish"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49322811262,
+        "headBranch": "main",
+        "headSha": "f6bf8a32cfeeecbadff31c1234c5a187775e4b9f",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/web-test-core/actions/runs/49322811262",
+        "workflowName": "Release and Publish"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 47279918271,
+        "headBranch": "main",
+        "headSha": "78f787964b22c8102e6f488d4073f813a33334d0",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/web-test-core/actions/runs/47279918271",
+        "workflowName": "Release and Publish"
+      }
+    ]
+  },
+  {
+    "repository": "peruri-qa/api-test-core",
+    "runs": [
+      {
+        "conclusion": "success",
+        "databaseId": 49543298721,
+        "headBranch": "main",
+        "headSha": "f5ca71cb52a3d27dda2214c115dcfcfc80398b3d",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/api-test-core/actions/runs/49543298721",
+        "workflowName": "R10 regression"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49543299103,
+        "headBranch": "main",
+        "headSha": "f5ca71cb52a3d27dda2214c115dcfcfc80398b3d",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/api-test-core/actions/runs/49543299103",
+        "workflowName": "Release & Deploy"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49537602559,
+        "headBranch": "main",
+        "headSha": "0500907f6e35489fcf4dc8502e617a14f554dc48",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/api-test-core/actions/runs/49537602559",
+        "workflowName": "Release & Deploy"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49537602260,
+        "headBranch": "main",
+        "headSha": "0500907f6e35489fcf4dc8502e617a14f554dc48",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/api-test-core/actions/runs/49537602260",
+        "workflowName": "R10 regression"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49484359116,
+        "headBranch": "main",
+        "headSha": "23beb0b14c029f11ec9da3c2acb73cdc6217a127",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/api-test-core/actions/runs/49484359116",
+        "workflowName": "Release & Deploy"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49322784456,
+        "headBranch": "main",
+        "headSha": "2c9ab3b4e9cf1c0fb5087fab693c85b4cac1fca1",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/api-test-core/actions/runs/49322784456",
+        "workflowName": "Release & Deploy"
+      }
+    ]
+  }
+]

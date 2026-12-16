@@ -1,0 +1,252 @@
+{
+  "started_at": "2026-12-16T06:30:22.997119+00:00",
+  "completed_at": "2026-12-16T06:30:36.140065+00:00",
+  "run": {
+    "run_id": "run:thread:mcp%3Afeb09255-9774-415f-a97e-79d70805be4c:ordinal:21",
+    "status": "running",
+    "requested_at": "2026-12-16T06:30:16.032Z"
+  },
+  "task": {
+    "task_id": "scheduled-task:f406bd99-6826-40b7-8bcd-b5a26bb81291",
+    "thread_id": "mcp:feb09255-9774-415f-a97e-79d70805be4c",
+    "enabled": 1,
+    "next_run_at": "2026-12-16T07:26:24.294Z"
+  },
+  "rules_ref": "v1.5.6",
+  "sha": "88d67076cf1d167d5e3e045f6e97f9415c18d620",
+  "rows": [
+    {
+      "project": 501,
+      "iid": 679,
+      "live_head": "69ad9767e27b5fcab23edc6fc7253e43ac10d704",
+      "state": "opened",
+      "notes_count": 14,
+      "discussions_count": 14,
+      "rules_reviews": [
+        {
+          "note_id": 90379,
+          "rules_ref": "v1.5.5",
+          "reviewed_sha": "69ad9767e27b5fcab23edc6fc7253e43ac10d704",
+          "created_at": "2026-12-16T04:07:27.010Z",
+          "available": true,
+          "body_sha256": "2eee70a1db2b2884fb1c674019b6034fadb2349d48d44451d4f5b42fbf5a7421"
+        }
+      ],
+      "eligible": false,
+      "v155_exact_head_notes": [
+        90379
+      ],
+      "head_recheck_equal": true,
+      "source": "live paginated GET MR/notes/discussions/head recheck",
+      "observed_at": "2026-12-16T06:30:24.355094+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 678,
+      "live_head": "23aa605cae87ac6976bbaf9764886b22b82c638e",
+      "state": "opened",
+      "notes_count": 19,
+      "discussions_count": 19,
+      "rules_reviews": [
+        {
+          "note_id": 90420,
+          "rules_ref": "v1.5.5",
+          "reviewed_sha": "23aa605cae87ac6976bbaf9764886b22b82c638e",
+          "created_at": "2026-12-16T05:10:45.497Z",
+          "available": true,
+          "body_sha256": "016b2a7535a551cc5fa8e0b3fb11518b64e6edef66a4c823a3c462370e962c92"
+        }
+      ],
+      "eligible": false,
+      "v155_exact_head_notes": [
+        90420
+      ],
+      "head_recheck_equal": true,
+      "source": "live paginated GET MR/notes/discussions/head recheck",
+      "observed_at": "2026-12-16T06:30:25.494270+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 677,
+      "live_head": "5762e7c50c707caffbb5b9ba309e184e4944b02f",
+      "state": "opened",
+      "notes_count": 21,
+      "discussions_count": 17,
+      "rules_reviews": [
+        {
+          "note_id": 90353,
+          "rules_ref": "v1.5.5",
+          "reviewed_sha": "5762e7c50c707caffbb5b9ba309e184e4944b02f",
+          "created_at": "2026-12-16T03:34:03.947Z",
+          "available": true,
+          "body_sha256": "2fd1c69222b1bfe9ecd8db4e44a1c35c224cdee9c4b772d1d781873c1f302dc8"
+        }
+      ],
+      "eligible": false,
+      "v155_exact_head_notes": [
+        90353
+      ],
+      "head_recheck_equal": true,
+      "source": "live paginated GET MR/notes/discussions/head recheck",
+      "observed_at": "2026-12-16T06:30:26.813146+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 670,
+      "live_head": "d630822d193f39c037f144dd1cdaf94509831c6a",
+      "state": "opened",
+      "notes_count": 7,
+      "discussions_count": 7,
+      "rules_reviews": [
+        {
+          "note_id": 90351,
+          "rules_ref": "v1.5.5",
+          "reviewed_sha": "d630822d193f39c037f144dd1cdaf94509831c6a",
+          "created_at": "2026-12-16T03:25:39.495Z",
+          "available": true,
+          "body_sha256": "fe9ff26c672aff92eef3e298c03c46fc2f5f506708eff79c68cc62e8c35219b9"
+        }
+      ],
+      "eligible": false,
+      "v155_exact_head_notes": [
+        90351
+      ],
+      "head_recheck_equal": true,
+      "source": "live paginated GET MR/notes/discussions/head recheck",
+      "observed_at": "2026-12-16T06:30:28.037224+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 663,
+      "live_head": "9671bccef33cc3714b3d398221eb5c9f9973379e",
+      "state": "opened",
+      "notes_count": 8,
+      "discussions_count": 7,
+      "rules_reviews": [
+        {
+          "note_id": 90133,
+          "rules_ref": "v1.5.1",
+          "reviewed_sha": "9671bccef33cc3714b3d398221eb5c9f9973379e",
+          "created_at": "2026-12-15T11:43:00.803Z",
+          "available": true,
+          "body_sha256": "e72fcb5b362ed4ad57305eff382697e3f3312684889d1977fd6a5ccb74d4a8bb"
+        }
+      ],
+      "eligible": false,
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "source": "live paginated GET MR/notes/discussions/head recheck",
+      "observed_at": "2026-12-16T06:30:29.022175+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 647,
+      "live_head": "8d1b15f2492b447217f6ce2c9e7bffa69e965808",
+      "state": "opened",
+      "notes_count": 29,
+      "discussions_count": 28,
+      "rules_reviews": [
+        {
+          "note_id": 90081,
+          "rules_ref": "v1.5.1",
+          "reviewed_sha": "8d1b15f2492b447217f6ce2c9e7bffa69e965808",
+          "created_at": "2026-12-15T10:08:50.541Z",
+          "available": true,
+          "body_sha256": "61da8702c41b972b0ff671cfd4cf6ad79f74de9cedc899d21264b4c75672e77e"
+        }
+      ],
+      "eligible": false,
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "source": "live paginated GET MR/notes/discussions/head recheck",
+      "observed_at": "2026-12-16T06:30:30.267156+00:00"
+    },
+    {
+      "project": 281,
+      "iid": 506,
+      "live_head": "2474f9343c473d95fa9ae118704e2e0d373e79e0",
+      "state": "opened",
+      "notes_count": 16,
+      "discussions_count": 12,
+      "rules_reviews": [
+        {
+          "note_id": 90071,
+          "rules_ref": "v1.5.1",
+          "reviewed_sha": "2474f9343c473d95fa9ae118704e2e0d373e79e0",
+          "created_at": "2026-12-15T09:56:14.116Z",
+          "available": true,
+          "body_sha256": "3a9672b4e944c1755f31d3da8ad03ff96272e9b1f1b2a7641b15675d25657d5a"
+        }
+      ],
+      "eligible": false,
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "source": "live paginated GET MR/notes/discussions/head recheck",
+      "observed_at": "2026-12-16T06:30:32.005675+00:00"
+    },
+    {
+      "project": 281,
+      "iid": 458,
+      "live_head": "d1e0ed8c9d097dd20daa4d7a87fc60a29541ae15",
+      "state": "opened",
+      "notes_count": 21,
+      "discussions_count": 21,
+      "rules_reviews": [
+        {
+          "note_id": 87967,
+          "rules_ref": "v1.3.5",
+          "reviewed_sha": "d1e0ed8c9d097dd20daa4d7a87fc60a29541ae15",
+          "created_at": "2026-12-10T10:13:13.227Z",
+          "available": true,
+          "body_sha256": "44f1919d8f108e0b31d26683b071a4f55a5e46252fd5d526968b50905c3fbf1b"
+        }
+      ],
+      "eligible": false,
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "source": "live paginated GET MR/notes/discussions/head recheck",
+      "observed_at": "2026-12-16T06:30:33.201378+00:00"
+    },
+    {
+      "project": 281,
+      "iid": 453,
+      "live_head": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+      "state": "opened",
+      "notes_count": 6,
+      "discussions_count": 6,
+      "rules_reviews": [
+        {
+          "note_id": 85555,
+          "rules_ref": "v0.2.0",
+          "reviewed_sha": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+          "created_at": "2026-12-03T08:16:45.440Z",
+          "available": true,
+          "body_sha256": "5d86dbbd7ef09ecde2c7df4aa43bb5fd3dc5b2a7c9b707750766959b1d8bc8f4"
+        }
+      ],
+      "eligible": false,
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "source": "live paginated GET MR/notes/discussions/head recheck",
+      "observed_at": "2026-12-16T06:30:35.120258+00:00"
+    },
+    {
+      "project": 281,
+      "iid": 452,
+      "live_head": "1de475eff7954e240b0c84fe7c66376c766585e4",
+      "state": "opened",
+      "notes_count": 9,
+      "discussions_count": 9,
+      "rules_reviews": [],
+      "eligible": false,
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "source": "live paginated GET MR/notes/discussions/head recheck",
+      "observed_at": "2026-12-16T06:30:36.140015+00:00"
+    }
+  ],
+  "excluded": [],
+  "total_open_developer_mrs": 10,
+  "matching_v156": 0,
+  "v155_matching": 4
+}

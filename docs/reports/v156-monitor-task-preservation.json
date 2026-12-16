@@ -1,0 +1,12 @@
+{
+  "scheduled_task_id": "scheduled-task:f406bd99-6826-40b7-8bcd-b5a26bb81291",
+  "bound_thread_id": "mcp:feb09255-9774-415f-a97e-79d70805be4c",
+  "enabled": true,
+  "schedule": {
+    "type": "interval",
+    "everyMs": 3600000
+  },
+  "target_rules_ref": "v1.5.6",
+  "next_run_at": "2026-12-16T07:26:24.294Z",
+  "note": "Same enabled hourly task/thread preserved; run20 failed acceptance, corrective run21 verified healthy; next automatic run not yet observed"
+}

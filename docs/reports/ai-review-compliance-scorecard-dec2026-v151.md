@@ -1,14 +1,38 @@
-# AI Review Compliance Scorecard: v1.5.5 adoption and separate historical cohorts
+# AI Review Compliance Scorecard: v1.5.6 rollout; v1.5.5 closed NO-GO
 
 **Verdict: NO-GO provisional. Komposit <90 untuk keputusan ini; tidak ada klaim komposit lolos atau nilai komposit final yang telah tersertifikasi.**
 
-## Current v1.5.5 adoption and live verification (15 December 2026)
+## Current v1.5.6 adoption (16 December 2026)
+
+Immutable tag `76bdd906e83bbc4e3e54790de457b03048a3be44` -> main `88d67076cf1d167d5e3e045f6e97f9415c18d620` (#118/#120/#123/#125 included). Origin/fork 133/133 refs identical. Pins501!680 merge2eb5ec64 and281!519 mergedc053e84; 2/2 exact-ref/head summaries90495/90497, six successful jobs, UNAVAILABLE0; main pins read back v1.5.6. Rules main and both core main release/regression pipelines success.
+
+Controlled retest501!681/682,281!520/521: 12/12 jobs success; primary detection **7/8 (87.5%)**, web4/4 and Java3/4, below >=95% gate. Java generic @DisplayName test R27 remains missed. Web auxiliary2/2, Java incidentalR17 separate; clean controls0 code findings and0 inline. All4dummy MRs closed, never merged, branches404. No population precision inference.
+
+**Fresh organic sample denominator n=0**, zero adjudicated v1.5.6 reviews/attempts. Live open baseline10 developer MRs, zero matching current-head v1.5.6 summaries (coverage0/10 baseline). Organic availability, precision, recall, severity, missed rate and composite are unmeasured, never assigned100% from empty data. Pin/dummy and v1.5.5 observations cannot enter v1.5.6 samples.
+
+Monitoring f406bd99 targets v1.5.6, same hourly interval and bound thread. Automatic13:26 run20 started on the old prompt just before update and **failed acceptance**: heartbeat truncated271ms before requested_at and acknowledgement did not replace fresh notes/discussions. Its failed evidence is preserved. Corrective run21 requested06:30:16.032Z, live batch06:30:22.997119–06:30:36.140065Z, completed06:30:47.265Z. Every open developer MR was read with paginated notes/discussions and full-head recheck; v1.5.6 zero matching summaries across10 baseline MRs, historical v1.5.5 four. Actual run+fresh bound heartbeat+persisted hashed report independently validated; health **healthy**, issues[]. Next automatic14:26:24.294WIB remains future/unproven. A standalone installed helper now creates real timestamps and live inventory before report/heartbeat; prompt mandates execution. No retroactive PASS for run20. [Monitoring evidence](v156-monitor-verification.json), [catch-up inventory](v156-monitor-catchup-inventory.json).
+
+Health helper task target corrected from disabled legacy12dec545 to activef406bd99; binding/fresh-heartbeat/persisted-report validation unchanged,12/12 tests pass.
+
+[Release verification](v156-release-verification.md), [controlled adjudication](v156-retest-adjudication.md), [fresh cohort](v156-organic-cohort.json), [live baseline inventory](v156-organic-inventory.json).
+
+## v1.5.5 closed NO-GO (Samuel, 16 December 13:00 WIB)
+
+Stop chasing v1.5.5 samples. Final release assessment **NO-GO**; organic audit gates are not certified. New live closure inventory corrects eligibility to **4/10 (40%)**: !67090351, !67790353, !67890420, !67990379, exact v1.5.5/current full head SHA. Historical12:44 snapshot3/10 is retained as history, not silently promoted. !670 password textbox advice depends on unverified DOM: earlier1/1precision/recall is not certified gate evidence.
+
+!678 at23aa605cae87ac6976bbaf9764886b22b82c638e: 58live rows,37R28 factual/advisory TP,1R15TP,1maintainabilityTP,1R24overseverity,12AUTO-CONTFP,5R29FP,1runtime-unverifiedCODE-QUALITY; missedF01R3/R14BLOCKER andF02R17WARNING. Deleted historical note90349 remains incomplete archive. No manufactured aggregate precision.
+
+Fix replay: AUTO-CONT12->0; R29 5->0 with2positive controls retained; R26 false SQL removed with SQL positives retained; R28 ledger37->37. F01/F02 paired replay totals4TP/0FP/0FN/2TN for each prompt version, delta0; single-model unblinded, no causal FN reduction. **R15 audited L02 anchor retention unproven** (0before/0after), separate from full-file4/4 alerts; measurement limitation, not evidence of FN reduction. Historical organic findings remain unchanged.
+
+[Closure and immutable evidence references](v155-closure.md), [closure live inventory](v155-closure-inventory.json), [measured gate receipt](v156-gate-measurement-receipt.json).
+
+## Historical v1.5.5 adoption snapshot (15 December 2026)
 
 Immutable annotated tag `e8435e932339d8713329e117e8c5522b5822b705` -> `48448f020a75bee089770b3bd8b332d697b18e4f` verified 1:1 on origin/GitHub `peruri-qa` fork (125/125 branch/tag refs identical at read-back). Pin `501 !674` merged `13:02:36.470Z` at `190ddd1d53285f328b3664aa9a294d49db989b43`; `281 !516` merged `13:02:44.490Z` at `e09b0fdaa6e395d0ced10b8f700f6e46d18864ec`. Exact-ref/source-SHA summaries `90224`/`90226` and `6/6` jobs verified; both consumer `main` `.gitlab-ci.yml` files verified at `QA_RULES_REF="${QA_RULES_REF:-v1.5.5}"`.
 
 Live controlled dummy retest (`501 !675/!676`, `281 !517/!518`) completed: `12/12` jobs success, `4/4` summaries exact `qa-agent-skills@v1.5.5` (`10 rule card(s), 4 knowledge entrie(s)`) + exact head SHA, controlled availability `6/6` (2 pins + 4 dummies), `UNAVAILABLE=0`. Consumer primary detection `6/8` (`4/4` web, `2/4` Java API) vs strict local detector `5/8` (`4/4` web, `1/4` Java API); web auxiliary `2/2` vs `1/2` local; incidental Java `R17` `1/1`; clean controls `0/2` code FP (`APPROVED`, `[MR-FORMAT]` metadata only). All five v1.5.4 output/normalization defects (`R17` table severity in summary+inline, local/model duplicate coalescing, `R23` handle-or-rethrow repair, unsupported snippet stripping, clean metadata isolation) are verified fixed live. All 4 dummies closed unmerged (`merged_at: null`), all 4 `dummy/*` branches `404`. Pre-existing Java `R27`/`R28` misses and local Java `R23` gap remain open.
 
-Organic v1.5.5 coverage remains **0/7** (web `0/3`: `!647`/`!663`/`!670`; API `0/4`: `!452`/`!453`/`!458`/`!506`); organic precision, severity accuracy, missed-BLOCKER rate, and full round semantic lab remain unmeasured/incomplete. Monitoring continues via `feb09255-9774-415f-a97e-79d70805be4c` (after `4d73b50c` limit failure). **Verdict remains NO-GO** (`finalaudit_complete=false`).
+At that historical adoption snapshot, organic v1.5.5 coverage was **0/7** (web `0/3`: `!647`/`!663`/`!670`; API `0/4`: `!452`/`!453`/`!458`/`!506`); organic precision, severity accuracy, missed-BLOCKER rate, and full round semantic lab remain unmeasured/incomplete. Historical monitoring used `feb09255-9774-415f-a97e-79d70805be4c` (after `4d73b50c` limit failure). **Verdict remains NO-GO** (`finalaudit_complete=false`).
 
 [Release verification](v155-release-verification.md), [controlled retest adjudication](v155-retest-adjudication.md), [adoption and fresh organic receipt](v155-organic-adoption.md), [inventory](v155-organic-inventory.json), [measured coverage](v155-organic-measured.json).
 
@@ -34,7 +58,8 @@ Version cohorts remain separate:
 |v1.5.2|0/6 (5010/2,2810/4), snapshot11:55:55Z|Local31/31; consumer dummy5/8 strict; clean0 code +1 title each|NO-GO historical|
 |v1.5.3|0/6 (5010/2,2810/4), historical12:33:17Z snapshot|Local31/31;30 regressions pass; consumer dummy4/8 strict; clean0 code +1 title each|NO-GO historical|
 |v1.5.4|0/7 (5010/3,2810/4), historical12:52:11Z snapshot|Controlled6/8; clean0code; severity/repairFAIL, see v154 ledger|NO-GO historical|
-|v1.5.5|0/7 (501 0/3, 281 0/4), current organic snapshot|42 regressions + 31/31 lab; live dummy 6/8 primary, 2/2 aux, 1/1 inc R17, 0/2 clean FP; 5 output fixes verified|NO-GO current|
+|v1.5.5|Historical adoption0/7; closure live4/10 exact-head availability|58-row !678 audit, missed BLOCKER/WARNING; R15 retention limitation|Closed NO-GO|
+|v1.5.6|n=0 fresh organic samples; baseline0/10|Controlled7/8 primary, clean0code; pin availability2/2|NO-GO provisional|
 
 At the historical12:33:17Z snapshot, the v1.5.3 eligible cohort was501!647/!663 and281!452/!453/!458/!506. No matching v1.5.3/current-headSHA organic summary was observed. Organic availability has no attempt denominator; precision, semantic recall, severity and missed-finding rates are unmeasured. Empty findings arrays in coverage metadata mean not adjudicated, not zero defects. Pin/dummy attempts never enter organic precision. Full provenance: [v1.5.3 release](v153-release-verification.md), [coverage inventory](v153-organic-inventory.json), [measured coverage](v153-organic-measured.json).
 
@@ -92,4 +117,4 @@ Scope perubahan docs-only melalui branch + PR, merge hanya bila checks hijau, la
 
 Ledger adjudication lengkap dan sumber immutable: [finding audit](../outbox/SCORECARD-V151-FINDING-AUDIT-15DEC2026.md). Lab detail: [lab receipt](../outbox/SCORECARD-V151-LAB-15DEC2026.md). Publication/read-back: [Confluence receipt](../outbox/SCORECARD-V151-CONFLUENCE-15DEC2026.md). Handoff: [v23](../handoff/SCORECARD-V151-V23-15DEC2026.md).
 
-Confluence canonical mirror: https://digitalperuri.atlassian.net/wiki/pages/viewpage.action?pageId=1315766275 (v1.5.5 controlled verification + NO-GO update; publication receipt in v155-confluence-readback.json). Repo scorecard dan bagian canonical scorecard Confluence harus identik. Histori PR #100/#101/#102/#103/#104 bukan validasi pribadi Samuel.
+Confluence canonical mirror: https://digitalperuri.atlassian.net/wiki/pages/viewpage.action?pageId=1315766275 (v1.5.6 rollout and v1.5.5 closure; exact canonical read-back receipt in v156-confluence-receipt.json). Repo scorecard dan bagian canonical scorecard Confluence harus identik. Histori PR #100/#101/#102/#103/#104 bukan validasi pribadi Samuel.

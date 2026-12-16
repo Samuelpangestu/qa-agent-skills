@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-12-16T06:31:25.507767+00:00",
+  "task_id": "scheduled-task:f406bd99-6826-40b7-8bcd-b5a26bb81291",
+  "thread_id": "mcp:feb09255-9774-415f-a97e-79d70805be4c",
+  "dispatch": false,
+  "database_read_only": true,
+  "task": {
+    "task_id": "scheduled-task:f406bd99-6826-40b7-8bcd-b5a26bb81291",
+    "enabled": 1,
+    "thread_id": "mcp:feb09255-9774-415f-a97e-79d70805be4c",
+    "next_run_at": "2026-12-16T07:26:24.294Z",
+    "last_run_at": "2026-12-16T06:26:24.221Z",
+    "last_run_status": "succeeded",
+    "run_count": 17
+  },
+  "actual_run": {
+    "run_id": "run:thread:mcp%3Afeb09255-9774-415f-a97e-79d70805be4c:ordinal:21",
+    "ordinal": 21,
+    "status": "completed",
+    "requested_at": "2026-12-16T06:30:16.032Z",
+    "completed_at": "2026-12-16T06:30:47.265Z"
+  },
+  "last_completed_run": {
+    "run_id": "run:thread:mcp%3Afeb09255-9774-415f-a97e-79d70805be4c:ordinal:21",
+    "ordinal": 21,
+    "completed_at": "2026-12-16T06:30:47.265Z"
+  },
+  "hermes_cron": {
+    "id": "cb12a2a6502d",
+    "last_status": "ok",
+    "last_run_at": "2026-12-16T13:26:38.294411+07:00",
+    "next_run_at": "2026-12-16T13:31:38.294411+07:00",
+    "failure_streak": 0
+  },
+  "heartbeat": {
+    "started_at": "2026-12-16T06:30:22.997119+00:00",
+    "status": "completed",
+    "thread_id": "mcp:feb09255-9774-415f-a97e-79d70805be4c",
+    "scheduled_task_id": "scheduled-task:f406bd99-6826-40b7-8bcd-b5a26bb81291",
+    "rules_ref": "v1.5.6",
+    "sha": "88d67076cf1d167d5e3e045f6e97f9415c18d620",
+    "batch_complete": true,
+    "audit_complete": false,
+    "run_id": "run:thread:mcp%3Afeb09255-9774-415f-a97e-79d70805be4c:ordinal:21",
+    "completed_at": "2026-12-16T06:30:36.140065+00:00",
+    "report_path": "/Users/qainadigital/qa-agent-skills/docs/outbox/SCORECARD-V156-MONITOR-16DEC2026-133036.md",
+    "report_sha256": "ab908a6dea087cc2c676e040dfa16bba7a982238d17c449765ab3747fdf9596d"
+  },
+  "issues": [],
+  "status": "healthy"
+}
