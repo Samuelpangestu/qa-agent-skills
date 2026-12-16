@@ -1,0 +1,346 @@
+{
+  "snapshot_at": "2026-12-16T17:19:50.845981+00:00",
+  "target_rules_ref": "v1.5.8",
+  "source": "paginated live GitLab GET MR and notes; open non-dummy/non-pin",
+  "rows": [
+    {
+      "project": 501,
+      "iid": 685,
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/685",
+      "state": "opened",
+      "branch": "test/perurisession-perurisession-home-003-012",
+      "head_sha": "93261146588b5503c92e5d3e43e9c5fc63f03cf2",
+      "notes_count": 17,
+      "reviews": [
+        {
+          "note_id": 91038,
+          "created_at": "2026-12-16T11:55:49.952Z",
+          "rules_ref": "v1.5.6",
+          "reviewed_sha": "93261146588b5503c92e5d3e43e9c5fc63f03cf2",
+          "available": true
+        }
+      ],
+      "eligible": false,
+      "matched_note_ids": [],
+      "observed_at": "2026-12-16T17:19:41.329260+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 684,
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/684",
+      "state": "opened",
+      "branch": "fix/pertaminaFail01",
+      "head_sha": "a7fb189126022d6d2af8d0e37d527daf483473f2",
+      "notes_count": 7,
+      "reviews": [
+        {
+          "note_id": 90898,
+          "created_at": "2026-12-16T09:30:09.095Z",
+          "rules_ref": "v1.5.5",
+          "reviewed_sha": "a7fb189126022d6d2af8d0e37d527daf483473f2",
+          "available": true
+        }
+      ],
+      "eligible": false,
+      "matched_note_ids": [],
+      "observed_at": "2026-12-16T17:19:42.153144+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 683,
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/683",
+      "state": "opened",
+      "branch": "feat/update-automate",
+      "head_sha": "82e5c83771203e8b8ab8b95ab7b887787600a5fc",
+      "notes_count": 16,
+      "reviews": [
+        {
+          "note_id": 90769,
+          "created_at": "2026-12-16T08:26:25.609Z",
+          "rules_ref": "v1.5.5",
+          "reviewed_sha": "82e5c83771203e8b8ab8b95ab7b887787600a5fc",
+          "available": true
+        }
+      ],
+      "eligible": false,
+      "matched_note_ids": [],
+      "observed_at": "2026-12-16T17:19:43.014234+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 679,
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/679",
+      "state": "opened",
+      "branch": "add/radi-digidoc-neo-p4",
+      "head_sha": "7bf3951e1e1f9fd75d505c60f8f1e20c5ed481e7",
+      "notes_count": 40,
+      "reviews": [
+        {
+          "note_id": 90798,
+          "created_at": "2026-12-16T08:41:38.316Z",
+          "rules_ref": "v1.5.6",
+          "reviewed_sha": "7bf3951e1e1f9fd75d505c60f8f1e20c5ed481e7",
+          "available": true
+        }
+      ],
+      "eligible": false,
+      "matched_note_ids": [],
+      "observed_at": "2026-12-16T17:19:43.960675+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 678,
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/678",
+      "state": "opened",
+      "branch": "feat/peruri-code/niti",
+      "head_sha": "722ac2a32b01e768ea2da81d04684b11694e3067",
+      "notes_count": 28,
+      "reviews": [
+        {
+          "note_id": 90894,
+          "created_at": "2026-12-16T09:28:40.646Z",
+          "rules_ref": "v1.5.6",
+          "reviewed_sha": "722ac2a32b01e768ea2da81d04684b11694e3067",
+          "available": true
+        }
+      ],
+      "eligible": false,
+      "matched_note_ids": [],
+      "observed_at": "2026-12-16T17:19:44.801383+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 677,
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/677",
+      "state": "opened",
+      "branch": "test/cots-windigitalneo-login-540-23bh1h",
+      "head_sha": "5762e7c50c707caffbb5b9ba309e184e4944b02f",
+      "notes_count": 23,
+      "reviews": [
+        {
+          "note_id": 90353,
+          "created_at": "2026-12-16T03:34:03.947Z",
+          "rules_ref": "v1.5.5",
+          "reviewed_sha": "5762e7c50c707caffbb5b9ba309e184e4944b02f",
+          "available": true
+        }
+      ],
+      "eligible": false,
+      "matched_note_ids": [],
+      "observed_at": "2026-12-16T17:19:45.636966+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 663,
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/663",
+      "state": "opened",
+      "branch": "test/cots-windigitalneo-login-988-5vgztr",
+      "head_sha": "9671bccef33cc3714b3d398221eb5c9f9973379e",
+      "notes_count": 10,
+      "reviews": [
+        {
+          "note_id": 90133,
+          "created_at": "2026-12-15T11:43:00.803Z",
+          "rules_ref": "v1.5.1",
+          "reviewed_sha": "9671bccef33cc3714b3d398221eb5c9f9973379e",
+          "available": true
+        }
+      ],
+      "eligible": false,
+      "matched_note_ids": [],
+      "observed_at": "2026-12-16T17:19:46.450209+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 647,
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/647",
+      "state": "opened",
+      "branch": "feat/metel-revamp/login",
+      "head_sha": "8d1b15f2492b447217f6ce2c9e7bffa69e965808",
+      "notes_count": 32,
+      "reviews": [
+        {
+          "note_id": 90081,
+          "created_at": "2026-12-15T10:08:50.541Z",
+          "rules_ref": "v1.5.1",
+          "reviewed_sha": "8d1b15f2492b447217f6ce2c9e7bffa69e965808",
+          "available": true
+        }
+      ],
+      "eligible": false,
+      "matched_note_ids": [],
+      "observed_at": "2026-12-16T17:19:47.293492+00:00"
+    },
+    {
+      "project": 281,
+      "iid": 506,
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/506",
+      "state": "opened",
+      "branch": "feat/peruri-code/core",
+      "head_sha": "c5914a32caf8a02fda41332837f77d3954b645a2",
+      "notes_count": 17,
+      "reviews": [
+        {
+          "note_id": 90588,
+          "created_at": "2026-12-16T07:11:27.620Z",
+          "rules_ref": "v1.5.1",
+          "reviewed_sha": "c5914a32caf8a02fda41332837f77d3954b645a2",
+          "available": true
+        }
+      ],
+      "eligible": false,
+      "matched_note_ids": [],
+      "observed_at": "2026-12-16T17:19:48.309311+00:00"
+    },
+    {
+      "project": 281,
+      "iid": 458,
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/458",
+      "state": "opened",
+      "branch": "feat/KMS/add-test-case-knowledge-authoring-review",
+      "head_sha": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+      "notes_count": 22,
+      "reviews": [
+        {
+          "note_id": 91161,
+          "created_at": "2026-12-16T14:50:29.854Z",
+          "rules_ref": "v1.5.6",
+          "reviewed_sha": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+          "available": true
+        }
+      ],
+      "eligible": false,
+      "matched_note_ids": [],
+      "observed_at": "2026-12-16T17:19:49.099400+00:00"
+    },
+    {
+      "project": 281,
+      "iid": 453,
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/453",
+      "state": "opened",
+      "branch": "feat/LMS/add-test-case-learning-preference-survey",
+      "head_sha": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+      "notes_count": 6,
+      "reviews": [
+        {
+          "note_id": 85555,
+          "created_at": "2026-12-03T08:16:45.440Z",
+          "rules_ref": "v0.2.0",
+          "reviewed_sha": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+          "available": true
+        }
+      ],
+      "eligible": false,
+      "matched_note_ids": [],
+      "observed_at": "2026-12-16T17:19:50.054002+00:00"
+    },
+    {
+      "project": 281,
+      "iid": 452,
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/452",
+      "state": "opened",
+      "branch": "feat/BO/add-test-case-role-management-group-permissions",
+      "head_sha": "1de475eff7954e240b0c84fe7c66376c766585e4",
+      "notes_count": 9,
+      "reviews": [],
+      "eligible": false,
+      "matched_note_ids": [],
+      "observed_at": "2026-12-16T17:19:50.845899+00:00"
+    }
+  ],
+  "excluded": [
+    {
+      "project": 501,
+      "iid": 694,
+      "branch": "chore/pin-qa-rules-v1.5.8",
+      "reason": "dummy/pin/test"
+    },
+    {
+      "project": 501,
+      "iid": 693,
+      "branch": "dummy/v157-clean-retest",
+      "reason": "dummy/pin/test"
+    },
+    {
+      "project": 501,
+      "iid": 692,
+      "branch": "dummy/v157-positive-retest",
+      "reason": "dummy/pin/test"
+    },
+    {
+      "project": 501,
+      "iid": 690,
+      "branch": "dummy/lab-20261216-duplicates-positive",
+      "reason": "dummy/pin/test"
+    },
+    {
+      "project": 501,
+      "iid": 689,
+      "branch": "dummy/lab-20261216-policy-positive",
+      "reason": "dummy/pin/test"
+    },
+    {
+      "project": 501,
+      "iid": 688,
+      "branch": "dummy/lab-20261216-helpers-positive",
+      "reason": "dummy/pin/test"
+    },
+    {
+      "project": 501,
+      "iid": 687,
+      "branch": "dummy/lab-20261216-selection-clean",
+      "reason": "dummy/pin/test"
+    },
+    {
+      "project": 501,
+      "iid": 686,
+      "branch": "dummy/lab-20261216-ancestor-clean",
+      "reason": "dummy/pin/test"
+    },
+    {
+      "project": 281,
+      "iid": 529,
+      "branch": "chore/pin-qa-rules-v1.5.8",
+      "reason": "dummy/pin/test"
+    },
+    {
+      "project": 281,
+      "iid": 528,
+      "branch": "dummy/v157-positive-retest",
+      "reason": "dummy/pin/test"
+    },
+    {
+      "project": 281,
+      "iid": 526,
+      "branch": "dummy/lab-20261216-java-evidence",
+      "reason": "dummy/pin/test"
+    },
+    {
+      "project": 281,
+      "iid": 525,
+      "branch": "dummy/lab-20261216-java-policy",
+      "reason": "dummy/pin/test"
+    },
+    {
+      "project": 281,
+      "iid": 524,
+      "branch": "dummy/lab-20261216-java-name",
+      "reason": "dummy/pin/test"
+    },
+    {
+      "project": 281,
+      "iid": 523,
+      "branch": "dummy/lab-20261216-java-catch",
+      "reason": "dummy/pin/test"
+    },
+    {
+      "project": 281,
+      "iid": 522,
+      "branch": "dummy/lab-20261216-java-clean",
+      "reason": "dummy/pin/test"
+    }
+  ],
+  "total": 12,
+  "eligible": 0,
+  "quality": "unmeasured; matching summaries are availability only"
+}

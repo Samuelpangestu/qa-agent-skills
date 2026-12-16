@@ -1,0 +1,15 @@
+{
+  "merge_sha": "04fedaa15c1840cbaf523ed6c8efa9f275e40b23",
+  "tag": "v1.5.8",
+  "tag_object": "53bdff7fff659acf52999420ac1472f65ccc57d9",
+  "tag_peeled_equal": true,
+  "reviewed_head": "abb64d0cbfd98de14368ba8e0deb3e6f11b78bbb",
+  "ancestry_verified": [
+    147,
+    149,
+    151
+  ],
+  "fork_actions_run": "https://github.com/Samuelpangestu/qa-agent-skills/actions/runs/49857187099",
+  "fork_refs_equal": true,
+  "ref_count": 162
+}
