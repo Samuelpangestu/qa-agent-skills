@@ -885,6 +885,8 @@ def check_tag_path_consistency(content: str, filepath: str) -> List[Finding]:
     # Find the feature folder: the folder just before the .spec.ts file
     feature_folder = path_parts[-2] if len(path_parts) >= 2 else ''
     
+    ancestor_names = {part.lower().replace('-', '').replace('_', '') for part in path_parts[:-1]}
+
     # Normalize folder name for comparison (e.g. 'digidoc-neo' -> 'digidocneo')
     feature_normalized = feature_folder.lower().replace('-', '').replace('_', '')
     
@@ -910,7 +912,7 @@ def check_tag_path_consistency(content: str, filepath: str) -> List[Finding]:
                     project = tag_parts[1].lower().replace('-', '').replace('_', '')
                     
                     # Check if tag project matches feature folder
-                    if project != feature_normalized and feature_normalized:
+                    if project not in ancestor_names and feature_normalized:
                         line_num = content[:match.start()].count('\n') + 1
                         findings.append(Finding(
                             rule_id="AUTO-CONT-001",

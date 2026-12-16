@@ -103,6 +103,12 @@ This review follows rules from `qa-agent-skills/rules/`:
 - Tag hanya di Feature level (harus di Scenario level)
 - Tag format tidak sesuai contract
 
+Tag hierarchy: resolve module/tenant against all ancestor directories, not only the
+leaf feature folder. For `peruri-code/niti/list-product/*.spec.ts`, execution tags
+`@peruriCode-niti-daily-dev` and `@peruriCode-niti-daily-staging` agree with tenant
+`niti`. Do not infer registry keys or declare a contract mismatch from a leaf folder;
+require the actual execution registry/contract as evidence.
+
 ### 6. Environment Configuration (WARNING)
 - **AUTO-CONT-002**: Hardcoded environment URLs
 - Inconsistent ENV variable naming
@@ -118,6 +124,26 @@ This review follows rules from `qa-agent-skills/rules/`:
 - Missing test results untuk code changes
 - Stale test evidence (tidak di-update setelah code change)
 - Insufficient scope (tidak cover impacted scenarios)
+
+### Evidence currentness and assertion completeness
+
+- **R3/R14:** Build an evidence matrix with current head SHA, latest code-push
+  timestamp, run timestamp, command, environment, scenario/helper-branch scope and
+  result. A screenshot before the latest code push does not prove the current head.
+  Review/static-check CI is not scenario execution evidence. If no subsequent run
+  ties the impacted scope to the current head, emit one R3/R14 evidence finding;
+  do not credit “evidence updated” from the presence of an image alone. Preserve
+  unknown timestamps/coverage as unknown; never invent a rerun or execution failure.
+- **R17:** Trace row data through helpers into all/every assertions. Mapping dates
+  and then discarding null/invalid parses can hide invalid rows, even with a
+  nonempty guard. For `[validInRange, invalid]`, a filtered array may pass every
+  predicate. Cite both the lossy helper and consuming assertion, retain raw-row
+  cardinality and require each raw value to parse before checking its range.
+  Do not flag when parse failures throw/assert or cardinality is checked before
+  predicates. This is a WARNING oracle gap, not proof the live application failed.
+- **R29:** Textually repeated actions/assertions across different branches or UI
+  states are not sufficient evidence of redundancy; establish equivalent state
+  and purpose before reporting duplication.
 
 ## Severity Guidelines — DETERMINISTIC
 
