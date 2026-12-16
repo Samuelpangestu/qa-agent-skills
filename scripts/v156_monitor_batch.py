@@ -32,7 +32,7 @@ def write_json(path, data):
 def identity(conn):
     conn.row_factory = sqlite3.Row
     task = dict(conn.execute('SELECT task_id,thread_id,enabled,next_run_at FROM scheduled_tasks WHERE task_id=?', (TASK,)).fetchone())
-    row = conn.execute('SELECT run_id,status,requested_at FROM orchestration_v2_projection_runs WHERE thread_id=? ORDER BY ordinal DESC LIMIT 1', (task['thread_id'],)).fetchone()
+    row = conn.execute("SELECT run_id,status,requested_at FROM orchestration_v2_projection_runs WHERE thread_id=? AND status='running' ORDER BY ordinal DESC LIMIT 1", (task['thread_id'],)).fetchone()
     if not task['enabled'] or not row or row['status'] != 'running':
         raise RuntimeError('bound run is not running')
     return task, dict(row)
@@ -128,6 +128,10 @@ def main():
     data = {}
     try:
         with sqlite3.connect(f'file:{HOME}/.t3/userdata/statev2.sqlite?mode=ro', uri=True) as conn:
+            conn.row_factory = sqlite3.Row
+            binding = conn.execute('SELECT thread_id FROM scheduled_tasks WHERE task_id=?', (TASK,)).fetchone()
+            if binding:
+                hb['thread_id'] = binding['thread_id']
             task, run = identity(conn)
         hb.update(thread_id=task['thread_id'], run_id=run['run_id'])
         if datetime.fromisoformat(started) < datetime.fromisoformat(run['requested_at'].replace('Z', '+00:00')):

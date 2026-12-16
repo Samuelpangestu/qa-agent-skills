@@ -1,0 +1,90 @@
+{
+  "head": "7bf3951e1e1f9fd75d505c60f8f1e20c5ed481e7",
+  "summary": 90798,
+  "notes_count": 40,
+  "discussions_count": 27,
+  "diff_files": [
+    {
+      "new_path": "src/main/fixtures/digidoc-neo/api/renewal/RenewalFlow.ts",
+      "old_path": "src/main/fixtures/digidoc-neo/api/renewal/RenewalFlow.ts",
+      "collapsed": false,
+      "too_large": false
+    },
+    {
+      "new_path": "src/main/fixtures/digidoc-neo/auth/AuthSteps.ts",
+      "old_path": "src/main/fixtures/digidoc-neo/auth/AuthSteps.ts",
+      "collapsed": false,
+      "too_large": false
+    },
+    {
+      "new_path": "src/main/fixtures/digidoc-neo/helpers/EmailHelper.ts",
+      "old_path": "src/main/fixtures/digidoc-neo/helpers/EmailHelper.ts",
+      "collapsed": false,
+      "too_large": false
+    },
+    {
+      "new_path": "src/main/fixtures/digidoc-neo/registration/RegistrationStep.ts",
+      "old_path": "src/main/fixtures/digidoc-neo/registration/RegistrationStep.ts",
+      "collapsed": false,
+      "too_large": false
+    },
+    {
+      "new_path": "src/main/fixtures/digidoc-neo/renewal/RenewalFlow.ts",
+      "old_path": "src/main/fixtures/digidoc-neo/renewal/RenewalFlow.ts",
+      "collapsed": false,
+      "too_large": false
+    },
+    {
+      "new_path": "src/main/fixtures/digidoc-neo/renewal/index.ts",
+      "old_path": "src/main/fixtures/digidoc-neo/renewal/index.ts",
+      "collapsed": false,
+      "too_large": false
+    },
+    {
+      "new_path": "tests/speed/inadigital/cots/automationportal/digidoc-neo/rejected-renewal.spec.ts",
+      "old_path": "tests/speed/inadigital/cots/automationportal/digidoc-neo/rejected-renewal.spec.ts",
+      "collapsed": false,
+      "too_large": false
+    },
+    {
+      "new_path": "tests/speed/inadigital/cots/automationportal/digidoc-neo/signin-document.spec.ts",
+      "old_path": "tests/speed/inadigital/cots/automationportal/digidoc-neo/signin-document.spec.ts",
+      "collapsed": false,
+      "too_large": false
+    }
+  ],
+  "sources": [
+    {
+      "file": "src/main/fixtures/digidoc-neo/api/renewal/RenewalFlow.ts",
+      "sha256": "781c40de8ba1d4dc82ff5260afdd56cd9e4ab89431e8beec293eabd02e8f27a8"
+    },
+    {
+      "file": "src/main/fixtures/digidoc-neo/auth/AuthSteps.ts",
+      "sha256": "7d0373a4b048b20d40291a270ae6d8fefdfa5015ec100467317eac6dfbf94d44"
+    },
+    {
+      "file": "src/main/fixtures/digidoc-neo/helpers/EmailHelper.ts",
+      "sha256": "ad3c4eb705efeb0e0a5a36e113e53b0bf920e15afad5816ff3d5c697f8a1b1c7"
+    },
+    {
+      "file": "src/main/fixtures/digidoc-neo/registration/RegistrationStep.ts",
+      "sha256": "1d71d8c2783ef9cdaabec98ff5d3ebd608862c503692dc6ce03366d8134df7a0"
+    },
+    {
+      "file": "src/main/fixtures/digidoc-neo/renewal/RenewalFlow.ts",
+      "sha256": "16da951247c2638809b8576d7e034b3c2e493fea985232b7737853b59ad38152"
+    },
+    {
+      "file": "src/main/fixtures/digidoc-neo/renewal/index.ts",
+      "sha256": "b6a6c6105e146b524fb84af0edc2f1b42093c2b389904280af50f0481cca6060"
+    },
+    {
+      "file": "tests/speed/inadigital/cots/automationportal/digidoc-neo/rejected-renewal.spec.ts",
+      "sha256": "811b1e457d779de54e61116c39a92271e11be5b0a3108c86e2c9f39fd3c1e9c2"
+    },
+    {
+      "file": "tests/speed/inadigital/cots/automationportal/digidoc-neo/signin-document.spec.ts",
+      "sha256": "629ca68e60cb64ee139609de4973c76d7ee17897ea5f5a82a0ae67111e260924"
+    }
+  ]
+}
