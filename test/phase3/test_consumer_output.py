@@ -1,5 +1,6 @@
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -178,10 +179,125 @@ class ConsumerOutputTests(unittest.TestCase):
         self.assertTrue(all(not b for b in contract.finding_blocks(result).values()))
         self.assertEqual(inline, [])
 
+    def test_ambient_declaration_alone_is_not_runtime_scope_evidence(self):
+        summary = ("### BLOCKER\n<details><summary>[CODE-QUALITY] Runtime ReferenceError"
+                   " - case.spec.ts:1</summary>declare const db is erased; db is not defined.</details>\n")
+        item = dict(path="case.spec.ts", line=1, title="Runtime ReferenceError",
+                    body="declare const db is erased", severity="blocker")
+        result, inline = self.normalize("declare const db: unknown;", summary, [item])
+        self.assertTrue(all(not b for b in contract.finding_blocks(result).values()))
+        self.assertEqual(inline, [])
+        # A claim with an actual runtime reproduction still needs semantic review.
+        supported = summary.replace("db is not defined", "runtime trace reproduces missing db")
+        result, _ = self.normalize("declare const db: unknown;", supported)
+        self.assertEqual(len(contract.finding_blocks(result)["BLOCKER"]), 1)
+        other_binding = summary.replace("db is not defined", "other is not defined")
+        result, _ = self.normalize("declare const db: unknown; other.query(sql);", other_binding)
+        self.assertEqual(len(contract.finding_blocks(result)["BLOCKER"]), 1)
+        undeclared = summary.replace("declare const db is erased; ", "")
+        result, _ = self.normalize("db.query(sql);", undeclared)
+        self.assertEqual(len(contract.finding_blocks(result)["BLOCKER"]), 1)
+
+    def test_unique_basename_coalesces_java_naming_with_detector(self):
+        source = ('class Example {\n@Test\n@DisplayName("@e2e test1")\n'
+                  'public void test1() {\nassertNotNull(value, "present");\n}\n}')
+        summary = ('### SUGGESTION\n<details><summary>[CODE-QUALITY] Nama Method'
+                   ' - Case.java:4</summary>Nama method test1 tidak deskriptif.</details>\n')
+        result, _ = contract.normalize(summary, [],
+            [('src/Case.java', source, set(range(1, 8)))], detector, severity, self.guard)
+        blocks = contract.finding_blocks(result)
+        self.assertEqual(len(blocks['WARNING']), 1)
+        self.assertEqual(blocks['SUGGESTION'], [])
+
+    def test_basename_rule_severity_and_duplicates_use_canonical_source(self):
+        source = 'export const endpoint = "https://api.example.invalid/records";'
+        summary = ('### BLOCKER\n<details><summary>[SECURITY] URL - endpoint.ts:1'
+                   '</summary>Violation R10-URL.</details>\n')
+        result, _ = contract.normalize(summary, [], [('src/endpoint.ts', source, {1})],
+                                       detector, severity, self.guard)
+        blocks = contract.finding_blocks(result)
+        self.assertEqual(blocks['BLOCKER'], [])
+        self.assertEqual(len(blocks['WARNING']), 1)
+        self.assertIn('src/endpoint.ts:1', result)
+        result, _ = contract.normalize(summary, [], [('a/endpoint.ts', '', set()),
+                                       ('b/endpoint.ts', '', set())], detector, severity, self.guard)
+        self.assertNotIn('a/endpoint.ts', result)
+        self.assertNotIn('b/endpoint.ts', result)
+
+    def test_public_getter_read_disproves_unused_private_field_claim(self):
+        source = ('class Example {\nprivate final String endpoint = config;\n'
+                  'public String endpoint() { return endpoint; }\n}')
+        summary = ('### WARNING\n<details><summary>[CODE-QUALITY] Unused Private Fields'
+                   ' - Case.java:2</summary>Field `endpoint` has no callers.</details>\n')
+        result, _ = contract.normalize(summary, [], [('src/Case.java', source, {2, 3})],
+                                       detector, severity, self.guard)
+        self.assertTrue(all(not b for b in contract.finding_blocks(result).values()))
+        commented = source.replace('public String', '// public String')
+        result, _ = contract.normalize(summary, [], [('src/Case.java', commented, {2, 3})],
+                                       detector, severity, self.guard)
+        self.assertEqual(len(contract.finding_blocks(result)['WARNING']), 1)
+
     def test_existing_unchanged_line_is_not_added_to_review(self):
         result, inline = contract.normalize('', [], [('case.spec.ts', "test('test1', async () => {});", set())], detector, severity, self.guard)
         self.assertEqual(inline, [])
         self.assertTrue(all(not b for b in contract.finding_blocks(result).values()))
+
+
+class BranchInventoryTests(unittest.TestCase):
+    def setUp(self):
+        self.sha = 'a' * 40
+        self.env = dict(CI_PROJECT_ID='1', CI_MERGE_REQUEST_IID='2', CI_COMMIT_SHA=self.sha)
+        self.source = ('public class Helper {\npublic int apply(int value) {\n'
+                       'if (value < 0) { return -value; }\nreturn value;\n}\n}')
+        self.sources = [('src/test/java/helpers/Helper.java', self.source, set(range(1, 7)))]
+        self.mr = dict(sha=self.sha, source_branch='test/helper',
+                       description='Evidence inventory: source/parser inspection only; '
+                                   'no application scenario execution is claimed.')
+
+    def collect(self, pages=None, mr=None):
+        pages = [[]] if pages is None else pages
+        def read(path):
+            if '/discussions?' not in path:
+                return self.mr if mr is None else mr
+            return pages[int(path.rsplit('=', 1)[1]) - 1]
+        return contract.explicit_static_branch_inventory(self.sources, detector, read, self.env)
+
+    def test_explicit_static_inventory_identifies_both_missing_helper_branches(self):
+        inventory = self.collect()
+        self.assertEqual(len(inventory['impacted_scope']), 2)
+        findings = detector.check_execution_evidence(inventory)
+        self.assertEqual([(f.rule_id, f.severity) for f in findings], [('R3', 'BLOCKER')])
+        guard = SimpleNamespace(strip_ungrounded_recommendations=lambda text, _: (text, []),
+                                ungrounded_suggestion_reason=lambda *_: None)
+        with patch.object(contract, 'explicit_static_branch_inventory', return_value=inventory):
+            result, inline = contract.normalize('', [], self.sources, detector, severity, guard)
+        self.assertEqual(len(contract.finding_blocks(result)['BLOCKER']), 1)
+        self.assertIn('[R3]', result)
+        self.assertEqual(inline, [])
+
+    def test_later_discussion_page_prevents_false_missing_execution_claim(self):
+        first = [dict(notes=[]) for _ in range(100)]
+        second = [dict(notes=[dict(body='mvn test: PASS on current helper branches')])]
+        self.assertIsNone(self.collect([first, second]))
+
+    def test_ai_run_advice_is_not_author_execution_evidence(self):
+        notes = [dict(notes=[dict(body='<!-- ai-mr-review:test --> Run mvn test.')])]
+        self.assertIsNotNone(self.collect([notes]))
+
+    def test_stale_head_external_evidence_and_uninspected_inventory_are_not_missing(self):
+        self.assertIsNone(self.collect(mr={**self.mr, 'sha': 'b' * 40}))
+        self.assertIsNone(self.collect(mr={**self.mr, 'description': self.mr['description']
+                                           + '\nEvidence: https://reports.example.invalid/run'}))
+        def unavailable(_):
+            raise OSError('unavailable')
+        self.assertIsNone(contract.explicit_static_branch_inventory(
+            self.sources, detector, unavailable, self.env))
+
+    def test_partial_helper_diff_and_comments_do_not_establish_new_branch_scope(self):
+        self.sources = [(self.sources[0][0], self.source, {3})]
+        self.assertIsNone(self.collect())
+        self.sources = [(self.sources[0][0], 'public class Helper {\n// if (value) {}\n}', {1, 2, 3})]
+        self.assertIsNone(self.collect())
 
 
 if __name__ == '__main__':
