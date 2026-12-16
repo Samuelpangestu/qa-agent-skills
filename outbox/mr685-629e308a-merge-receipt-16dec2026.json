@@ -1,0 +1,80 @@
+{
+  "verifier": "Codex/T3",
+  "verified_at_utc": "2026-12-16T11:41:08.300389+00:00",
+  "pr": "https://github.com/Samuelpangestu/qa-agent-skills/pull/131",
+  "merge_sha": "f177c52760b80a1f315e44f5c3fb1e66a87bbeaa",
+  "merged_at": "2026-12-16T11:40:08Z",
+  "merge_present_on_origin_main": true,
+  "pr_checks": [
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-16T11:39:59Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/Samuelpangestu/qa-agent-skills/actions/runs/49787971135/job/153387902007",
+      "name": "check-internal-content",
+      "startedAt": "2026-12-16T11:39:46Z",
+      "status": "COMPLETED",
+      "workflowName": "No Internal Content Check"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-16T11:40:19Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/Samuelpangestu/qa-agent-skills/actions/runs/49787971297/job/153387902408",
+      "name": "detector-tests",
+      "startedAt": "2026-12-16T11:40:07Z",
+      "status": "COMPLETED",
+      "workflowName": "Review detector regressions"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-16T11:40:29Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/Samuelpangestu/qa-agent-skills/actions/runs/49787959407/job/153387860665",
+      "name": "sync",
+      "startedAt": "2026-12-16T11:39:42Z",
+      "status": "COMPLETED",
+      "workflowName": "Sync peruri-qa/qa-agent-skills Fork"
+    }
+  ],
+  "post_merge_ci": [
+    {
+      "conclusion": "",
+      "databaseId": 49788051275,
+      "headSha": "f177c52760b80a1f315e44f5c3fb1e66a87bbeaa",
+      "name": "Sync peruri-qa/qa-agent-skills Fork",
+      "status": "in_progress"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49788051292,
+      "headSha": "f177c52760b80a1f315e44f5c3fb1e66a87bbeaa",
+      "name": "Review detector regressions",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 49788051772,
+      "headSha": "f177c52760b80a1f315e44f5c3fb1e66a87bbeaa",
+      "name": "Main Branch Guardrail",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49778595445,
+      "headSha": "83f548fc976dc22e13e4f866048d24db82a4660c",
+      "name": "Sync peruri-qa/qa-agent-skills Fork",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49778595510,
+      "headSha": "83f548fc976dc22e13e4f866048d24db82a4660c",
+      "name": "Main Branch Guardrail",
+      "status": "completed"
+    }
+  ],
+  "guardrail_failure": "Squash PR merge has one parent; existing guardrail requires two. Actual PR131 merge verified; no direct push occurred. No workflow change.",
+  "audit_verdict": "NO-GO",
+  "developer_mutations": 0
+}
