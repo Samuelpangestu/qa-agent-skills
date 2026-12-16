@@ -1,0 +1,24 @@
+[
+  {
+    "id": 66858,
+    "head_commit_sha": "93261146588b5503c92e5d3e43e9c5fc63f03cf2",
+    "base_commit_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+    "start_commit_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+    "created_at": "2026-12-16T11:53:43.755Z",
+    "merge_request_id": 19328,
+    "state": "collected",
+    "real_size": "2",
+    "patch_id_sha": "a2a8e79a5a57a177ad7cb887bb4b86f4c038c799"
+  },
+  {
+    "id": 66850,
+    "head_commit_sha": "629e308a3b81d4d70ba74050c746d4d273083298",
+    "base_commit_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+    "start_commit_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+    "created_at": "2026-12-16T11:25:38.000Z",
+    "merge_request_id": 19328,
+    "state": "collected",
+    "real_size": "2",
+    "patch_id_sha": "8744f36b020d1a6a48d750391dbf700c2fecdd5b"
+  }
+]

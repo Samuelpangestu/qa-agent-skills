@@ -2,6 +2,19 @@
 
 **Verdict: NO-GO provisional. Komposit <90 untuk keputusan ini; tidak ada klaim komposit lolos atau nilai komposit final yang telah tersertifikasi.**
 
+## Organic adjudication supplement: !685 and !458 (16 December, late batch)
+
+**NO-GO retained.** Exact-head eligible summaries501!685 `93261146588b5503c92e5d3e43e9c5fc63f03cf2`/91038 and281!458 `d0fefb9315ccad3098897fa32cb1f218e3d792f6`/91161 both loaded v1.5.6. The prior !685@629e308a verdict is historical only. This supplement adds two audited head snapshots, not two newly created MRs or a population coverage update.
+
+| MR | Unique latest-summary ledger | New misses | Result |
+|---|---|---|---|
+|501!685@93261146|1 supported R1 suggestion,1 unsupported parent-traversal finding; precision50%|1 R3/R14 evidence-readiness BLOCKER for changed copy action|NO-GO|
+|281!458@d0fefb93|124 supported,4FP,1 duplicate excluded; precision124/128=96.875%;112 cosmetics wrongly in summary|1 R3/R14 readiness BLOCKER,2 R17 WARNING groups,1 R24 WARNING group; historical DRY revalidation gap separate|NO-GO|
+
+Both AI jobs succeeded (selected availability2/2); current-head summary coverage2/2 applies only to this selected batch. Auditor recovered all39 changed files across the pair (38 text plus one binary identity); consumer !458 explicitly omitted six schemas, so its file coverage is at most31/37=83.78%. No release-wide availability/coverage/composite recomputation. Historical/lab denominators remain separate. Bounded recall !6851/2=50%, !458124/128=96.875%; **two newly adjudicated missed BLOCKERs** fail the no-missed-BLOCKER gate. No demonstrated live test failure asserted. Suggestion precision does not excuse output-placement or severity defects. No rule/standard/flow changes are proposed; no developer MR mutations, HB work, retag or pin changes.
+
+[!685 full audit](mr685-93261146/audit.md), [!685 receipt](mr685-93261146/receipt.json), [!458 full audit](mr458-d0fefb93/audit.md), [129-row ledger](mr458-d0fefb93/finding-ledger.md), [!458 receipt](mr458-d0fefb93/receipt.json). Repository supplement only; no Confluence publication/read-back claimed.
+
 ## Unreleased evidence/regex enforcement repair (separate local replay)
 
 Existing R3/R14 binding and R17 literal-regex checks repaired with contextual evaluator, consumer normalization, web/API prompt guidance and regression fixtures. Paired offline replay against `a21e2878`: targeted detection0/3→3/3 (two F01 BLOCKERs and one F03 WARNING); negative controls0FP/6 before and after. Incomplete context cannot PASS; F04 fallback remains advice. Baseline has no context API, so this measures added local capability, not a live model improvement.

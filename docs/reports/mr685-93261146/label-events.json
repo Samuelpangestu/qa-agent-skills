@@ -1,0 +1,28 @@
+[
+  {
+    "id": 1282,
+    "user": {
+      "id": 90,
+      "username": "muhammad.ferdiansyah",
+      "public_email": "muhammad.ferdiansyah@inadigital.co.id",
+      "name": "Muhammad Rizky Ferdiansyah",
+      "state": "active",
+      "locked": false,
+      "avatar_url": "https://secure.gravatar.com/avatar/4285c363fc79d2503777e617291a111b1c7cf97210b34228aae81d7b5921bce1?s=80&d=identicon",
+      "web_url": "https://git.inadigital.co.id/muhammad.ferdiansyah"
+    },
+    "created_at": "2026-12-16T11:25:37.731Z",
+    "resource_type": "MergeRequest",
+    "resource_id": 19328,
+    "label": {
+      "id": 279,
+      "name": "new test",
+      "description": "",
+      "text_color": "#FFFFFF",
+      "description_html": "",
+      "color": "#009966",
+      "archived": false
+    },
+    "action": "add"
+  }
+]

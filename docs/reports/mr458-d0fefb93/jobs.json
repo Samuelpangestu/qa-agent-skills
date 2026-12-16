@@ -1,0 +1,353 @@
+[
+  {
+    "id": 32194,
+    "status": "success",
+    "stage": "review",
+    "name": "approval_gate",
+    "ref": "refs/merge-requests/458/head",
+    "tag": false,
+    "coverage": null,
+    "allow_failure": false,
+    "created_at": "2026-12-16T14:44:22.588Z",
+    "started_at": "2026-12-16T14:44:27.105Z",
+    "finished_at": "2026-12-16T14:44:28.199Z",
+    "erased_at": null,
+    "duration": 1.094477,
+    "queued_duration": 3.95125,
+    "user": {
+      "id": 207,
+      "username": "mlutfir",
+      "public_email": null,
+      "name": "M Lutfi Ramdhani",
+      "state": "active",
+      "locked": false,
+      "avatar_url": "https://secure.gravatar.com/avatar/52bac8b09438ea8145f488042412eaa143fc3add343c52333b3fc8a4e8ff1b1f?s=80&d=identicon",
+      "web_url": "https://git.inadigital.co.id/mlutfir",
+      "created_at": "2025-04-10T06:55:30.397Z",
+      "bio": "",
+      "location": "",
+      "linkedin": "",
+      "twitter": "",
+      "discord": "",
+      "website_url": "",
+      "github": "",
+      "job_title": "",
+      "pronouns": null,
+      "organization": "",
+      "bot": false,
+      "work_information": null,
+      "followers": 0,
+      "following": 0,
+      "local_time": null
+    },
+    "commit": {
+      "id": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+      "short_id": "d0fefb93",
+      "created_at": "2026-12-16T14:44:19.000+00:00",
+      "parent_ids": [
+        "a98bae452b99e99f7151c9e3a190c18d6eb023c9"
+      ],
+      "title": "feat(kms): add knowledge upload and CoE status API tests for API.KMS.090-102",
+      "message": "feat(kms): add knowledge upload and CoE status API tests for API.KMS.090-102\n",
+      "author_name": "Rico Ahmad Fauzy",
+      "author_email": "rico.fauzy@inadigital.co.id",
+      "authored_date": "2026-12-07T10:40:39.000+07:00",
+      "committer_name": "M Lutfi Ramdhani",
+      "committer_email": "muhamad.ramdani@inadigital.co.id",
+      "committed_date": "2026-12-16T14:44:19.000+00:00",
+      "trailers": {},
+      "extended_trailers": {},
+      "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/commit/d0fefb9315ccad3098897fa32cb1f218e3d792f6"
+    },
+    "pipeline": {
+      "id": 17670,
+      "iid": 775,
+      "project_id": 281,
+      "sha": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+      "ref": "refs/merge-requests/458/head",
+      "status": "success",
+      "source": "merge_request_event",
+      "created_at": "2026-12-16T14:44:22.569Z",
+      "updated_at": "2026-12-16T14:50:30.999Z",
+      "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17670"
+    },
+    "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/jobs/32194",
+    "project": {
+      "ci_job_token_scope_enabled": false
+    },
+    "artifacts": [
+      {
+        "file_type": "trace",
+        "size": 2147,
+        "filename": "job.log",
+        "file_format": null
+      }
+    ],
+    "runner": {
+      "id": 107,
+      "description": "",
+      "ip_address": null,
+      "active": true,
+      "paused": false,
+      "is_shared": false,
+      "runner_type": "project_type",
+      "name": null,
+      "online": true,
+      "created_at": "2026-05-11T11:23:50.691Z",
+      "status": "online",
+      "job_execution_status": "idle"
+    },
+    "runner_manager": {
+      "id": 107,
+      "system_id": "s_681eadfac603",
+      "version": "18.11.2",
+      "revision": "68229485",
+      "platform": "linux",
+      "architecture": "amd64",
+      "created_at": "2026-05-11T11:26:49.324Z",
+      "contacted_at": "2026-12-16T15:44:26.025Z",
+      "ip_address": "172.28.2.5",
+      "status": "online",
+      "job_execution_status": "idle"
+    },
+    "artifacts_expire_at": null,
+    "archived": false,
+    "tag_list": [
+      "shell"
+    ]
+  },
+  {
+    "id": 32193,
+    "status": "success",
+    "stage": "review",
+    "name": "static_checks",
+    "ref": "refs/merge-requests/458/head",
+    "tag": false,
+    "coverage": null,
+    "allow_failure": true,
+    "created_at": "2026-12-16T14:44:22.583Z",
+    "started_at": "2026-12-16T14:44:24.391Z",
+    "finished_at": "2026-12-16T14:44:26.128Z",
+    "erased_at": null,
+    "duration": 1.736443,
+    "queued_duration": 1.420556,
+    "user": {
+      "id": 207,
+      "username": "mlutfir",
+      "public_email": null,
+      "name": "M Lutfi Ramdhani",
+      "state": "active",
+      "locked": false,
+      "avatar_url": "https://secure.gravatar.com/avatar/52bac8b09438ea8145f488042412eaa143fc3add343c52333b3fc8a4e8ff1b1f?s=80&d=identicon",
+      "web_url": "https://git.inadigital.co.id/mlutfir",
+      "created_at": "2025-04-10T06:55:30.397Z",
+      "bio": "",
+      "location": "",
+      "linkedin": "",
+      "twitter": "",
+      "discord": "",
+      "website_url": "",
+      "github": "",
+      "job_title": "",
+      "pronouns": null,
+      "organization": "",
+      "bot": false,
+      "work_information": null,
+      "followers": 0,
+      "following": 0,
+      "local_time": null
+    },
+    "commit": {
+      "id": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+      "short_id": "d0fefb93",
+      "created_at": "2026-12-16T14:44:19.000+00:00",
+      "parent_ids": [
+        "a98bae452b99e99f7151c9e3a190c18d6eb023c9"
+      ],
+      "title": "feat(kms): add knowledge upload and CoE status API tests for API.KMS.090-102",
+      "message": "feat(kms): add knowledge upload and CoE status API tests for API.KMS.090-102\n",
+      "author_name": "Rico Ahmad Fauzy",
+      "author_email": "rico.fauzy@inadigital.co.id",
+      "authored_date": "2026-12-07T10:40:39.000+07:00",
+      "committer_name": "M Lutfi Ramdhani",
+      "committer_email": "muhamad.ramdani@inadigital.co.id",
+      "committed_date": "2026-12-16T14:44:19.000+00:00",
+      "trailers": {},
+      "extended_trailers": {},
+      "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/commit/d0fefb9315ccad3098897fa32cb1f218e3d792f6"
+    },
+    "pipeline": {
+      "id": 17670,
+      "iid": 775,
+      "project_id": 281,
+      "sha": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+      "ref": "refs/merge-requests/458/head",
+      "status": "success",
+      "source": "merge_request_event",
+      "created_at": "2026-12-16T14:44:22.569Z",
+      "updated_at": "2026-12-16T14:50:30.999Z",
+      "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17670"
+    },
+    "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/jobs/32193",
+    "project": {
+      "ci_job_token_scope_enabled": false
+    },
+    "artifacts": [
+      {
+        "file_type": "trace",
+        "size": 14458,
+        "filename": "job.log",
+        "file_format": null
+      }
+    ],
+    "runner": {
+      "id": 107,
+      "description": "",
+      "ip_address": null,
+      "active": true,
+      "paused": false,
+      "is_shared": false,
+      "runner_type": "project_type",
+      "name": null,
+      "online": true,
+      "created_at": "2026-05-11T11:23:50.691Z",
+      "status": "online",
+      "job_execution_status": "idle"
+    },
+    "runner_manager": {
+      "id": 107,
+      "system_id": "s_681eadfac603",
+      "version": "18.11.2",
+      "revision": "68229485",
+      "platform": "linux",
+      "architecture": "amd64",
+      "created_at": "2026-05-11T11:26:49.324Z",
+      "contacted_at": "2026-12-16T15:44:26.025Z",
+      "ip_address": "172.28.2.5",
+      "status": "online",
+      "job_execution_status": "idle"
+    },
+    "artifacts_expire_at": null,
+    "archived": false,
+    "tag_list": [
+      "shell"
+    ]
+  },
+  {
+    "id": 32192,
+    "status": "success",
+    "stage": "review",
+    "name": "ai_code_review",
+    "ref": "refs/merge-requests/458/head",
+    "tag": false,
+    "coverage": null,
+    "allow_failure": true,
+    "created_at": "2026-12-16T14:44:22.576Z",
+    "started_at": "2026-12-16T14:44:24.113Z",
+    "finished_at": "2026-12-16T14:50:30.596Z",
+    "erased_at": null,
+    "duration": 366.482638,
+    "queued_duration": 1.104245,
+    "user": {
+      "id": 207,
+      "username": "mlutfir",
+      "public_email": null,
+      "name": "M Lutfi Ramdhani",
+      "state": "active",
+      "locked": false,
+      "avatar_url": "https://secure.gravatar.com/avatar/52bac8b09438ea8145f488042412eaa143fc3add343c52333b3fc8a4e8ff1b1f?s=80&d=identicon",
+      "web_url": "https://git.inadigital.co.id/mlutfir",
+      "created_at": "2025-04-10T06:55:30.397Z",
+      "bio": "",
+      "location": "",
+      "linkedin": "",
+      "twitter": "",
+      "discord": "",
+      "website_url": "",
+      "github": "",
+      "job_title": "",
+      "pronouns": null,
+      "organization": "",
+      "bot": false,
+      "work_information": null,
+      "followers": 0,
+      "following": 0,
+      "local_time": null
+    },
+    "commit": {
+      "id": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+      "short_id": "d0fefb93",
+      "created_at": "2026-12-16T14:44:19.000+00:00",
+      "parent_ids": [
+        "a98bae452b99e99f7151c9e3a190c18d6eb023c9"
+      ],
+      "title": "feat(kms): add knowledge upload and CoE status API tests for API.KMS.090-102",
+      "message": "feat(kms): add knowledge upload and CoE status API tests for API.KMS.090-102\n",
+      "author_name": "Rico Ahmad Fauzy",
+      "author_email": "rico.fauzy@inadigital.co.id",
+      "authored_date": "2026-12-07T10:40:39.000+07:00",
+      "committer_name": "M Lutfi Ramdhani",
+      "committer_email": "muhamad.ramdani@inadigital.co.id",
+      "committed_date": "2026-12-16T14:44:19.000+00:00",
+      "trailers": {},
+      "extended_trailers": {},
+      "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/commit/d0fefb9315ccad3098897fa32cb1f218e3d792f6"
+    },
+    "pipeline": {
+      "id": 17670,
+      "iid": 775,
+      "project_id": 281,
+      "sha": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+      "ref": "refs/merge-requests/458/head",
+      "status": "success",
+      "source": "merge_request_event",
+      "created_at": "2026-12-16T14:44:22.569Z",
+      "updated_at": "2026-12-16T14:50:30.999Z",
+      "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17670"
+    },
+    "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/jobs/32192",
+    "project": {
+      "ci_job_token_scope_enabled": false
+    },
+    "artifacts": [
+      {
+        "file_type": "trace",
+        "size": 7599,
+        "filename": "job.log",
+        "file_format": null
+      }
+    ],
+    "runner": {
+      "id": 107,
+      "description": "",
+      "ip_address": null,
+      "active": true,
+      "paused": false,
+      "is_shared": false,
+      "runner_type": "project_type",
+      "name": null,
+      "online": true,
+      "created_at": "2026-05-11T11:23:50.691Z",
+      "status": "online",
+      "job_execution_status": "idle"
+    },
+    "runner_manager": {
+      "id": 107,
+      "system_id": "s_681eadfac603",
+      "version": "18.11.2",
+      "revision": "68229485",
+      "platform": "linux",
+      "architecture": "amd64",
+      "created_at": "2026-05-11T11:26:49.324Z",
+      "contacted_at": "2026-12-16T15:44:26.025Z",
+      "ip_address": "172.28.2.5",
+      "status": "online",
+      "job_execution_status": "idle"
+    },
+    "artifacts_expire_at": null,
+    "archived": false,
+    "tag_list": [
+      "shell"
+    ]
+  }
+]
