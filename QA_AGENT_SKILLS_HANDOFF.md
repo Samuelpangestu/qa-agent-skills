@@ -620,3 +620,13 @@ v1.5.6 stratum (`!678`/`!679`, 53/58=91.38%, already closed NO-GO) kept as a sep
 Batas: GET-only, no mutation; no credentials/OTP/tokens; 281!466 and HariBahagia untouched; hourly schedule/binding unchanged.
 
 Outbox: `outbox/v158-monitor-013203-17dec2026.md`.
+
+## 17 Dec 2026, 02:32 WIB: scheduled task f406bd99 — v1.5.8 hourly cycle 2, n=0 unchanged
+
+Second hourly fire under v1.5.8 (~1h after the 01:32 run), `f2ee8f00` binding unchanged. Mandatory batch ran clean: `batch_complete: true` (heartbeat authoritative), thread/task binding matched, fresh report+inventory sha256-verified.
+
+Same n=0 result: all 12 open developer MRs at identical heads from the previous cycle, none has a post-pin v1.5.8 review. Gate scorecard unchanged: 0/7 proven (0%), NO-GO insufficient evidence.
+
+Batas: GET-only, no mutation; no credentials/OTP/tokens; 281!466 and HariBahagia untouched; hourly schedule/binding unchanged.
+
+Outbox: `outbox/v158-monitor-023205-17dec2026.md`.
