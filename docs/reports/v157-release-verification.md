@@ -1,11 +1,15 @@
-# v1.5.7 release execution
+# v1.5.7 rollout evidence: tag and pin creation stage
 
-Base origin/main c71f71dd2d46cec7bdcb6f35be6075ab2522a729 verified by fetch. Release uses a branch and PR; tag follows green-check merge and verified main SHA. No direct main push.
+Release PR146 merged with3/3 successful checks; main `6b0abcab0068366f91fa41e0c6a3f7a47cc4c2f2`. Annotated tag `81a2e45e3e1f22cf52d1da15b3b2227fadfd4754` peels to that merge. Tag sync Action [49853236096](https://github.com/Samuelpangestu/qa-agent-skills/actions/runs/49853236096) succeeded, and origin/GitHub fork main+tag+peeled equality is verified. Concurrent unrelated branch differs; all-ref equality is not claimed.
 
-Current stage: metadata and canonical baseline prepared. Subsequent receipts must establish origin/GitHub peruri-qa fork main+tag equality via Actions; 501/281 pin MR summaries at exact source SHA with UNAVAILABLE=0 and green jobs; live four-dummy primary target8/8 plus clean controls; closed unmerged dummies and branch deletion; hourly monitor f406bd99 cadence/binding and actual healthy run/report/heartbeat; Confluence1315766275 exact canonical text readback and published version.
+Consumer pin MRs [501!691](https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/691) and [281!527](https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/527) are open at the immutable heads in v157-pin-receipt.json. All jobs were pending at the first inspection; summary availability unmeasured, no merge performed. Authenticated author verified samuel.gonggom.
 
-Fresh organic n=0, not PASS. [v1.5.6 closure](v156-closure.md), [canonical scorecard](ai-review-compliance-scorecard-dec2026-v151.md). Pingu destination discovered from installed monitoring helper: /Users/qainadigital/.hermes/orchestrator/mailbox/outbox (recipient Pingu). Receipt delivery does not prove recipient has read it. Shared root/consumer local changes preserved; no developer MR mutation; protected281!466 excluded; HB frozen.
+Fresh live baseline:12 open developer MRs;0 exact-v1.5.7/current-head summaries; adjudicated n=0. Coverage0/12; review-attempt availability, precision, detection, severity, missed rate and composite N/A. NO-GO for insufficient samples. No waiting for organic MRs or Samuel is needed to issue this verdict. v1.5.6 closed NO-GO precision53/58=91.38% with2 missed BLOCKERs remains historical and separate. No controlled/organic denominator combination.
 
-## Preparation checks
+Core release and R10 regression runs are green at their recorded tested heads. Current core main commits are newer release-version bumps with no exact-head check-runs; see v157-core-pipelines.json for the comparison. Green historical runs are not promoted to exact-current-head CI. No core changes or reruns.
 
-71 phase3,13 monitor-health and5 scheduled-batch regressions passed. The legacy validator initially failed seven translated skill headings; its standards-heading check now accepts the existing English heading as well as the original Indonesian heading without changing any skill. External link script returned exit0 but its subshell counters falsely report zero links despite printed HTTP000/401 failures for examples/internal/authenticated URLs; **not certified PASS**. The release PR Actions checks remain required; no link-check quality claim is made.
+No developer MR mutation, no individual request to281!466, HB full freeze.2 HOLD remain; R17/R24 WARNING; R10 non-required without Pro/public. Dummy8/8, cleanup, merged pins, monitor healthy batch and Confluence readback are outstanding dependent stages. No PASS projected.
+
+## Validation
+
+Inherited release preparation:71 phase3,13 monitor-health and5 scheduled-batch regressions passed. Repository validator60/68 passed,8 legacy language warnings,0 failed. Link checker output was not certified because it reported zero links despite HTTP000/401 failures. This stage:13 monitor-health and5 scheduled-batch regressions pass again; prepared v157 monitor helper compiles, but has not been installed or executed against a rebound live task. No monitor health claimed from tests.
