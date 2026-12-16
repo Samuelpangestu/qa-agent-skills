@@ -50,6 +50,18 @@ def render(review, blocks):
     return review + "\n\n" + "\n\n".join(sections) + "\n\n" + recommendation
 
 
+def ignored_future_advice(text, rid=""):
+    """R13 is exclusion guidance; icon-migration hypotheticals are not findings."""
+    if rid == "R13":
+        return True
+    if rid:
+        return False
+    return bool(re.search(r'(?:\[PLAYWRIGHT\]|locator)', text, re.I)
+                and re.search(r'(?:ikon|icon|svg)', text, re.I)
+                and re.search(r'(?:masa depan|migrasi library|future|migration|yang bisa berubah)', text, re.I)
+                and not re.search(r'(?:strict.mode|toHaveCount|uniqueness|keunikan|multiple elements)', text, re.I))
+
+
 def normalize(review, inline, sources, detector, severity, guard):
     """sources: (path, exact-head source, added line numbers), never patch fragments."""
     blocks = finding_blocks(review)
@@ -76,6 +88,8 @@ def normalize(review, inline, sources, detector, severity, guard):
                               and has_location(block, f["path"], f.get("line"))}
                 if len(candidates) == 1:
                     rid = candidates.pop()
+            if ignored_future_advice(block, rid):
+                continue
             if rid == "MR-FORMAT":
                 metadata.append(block)
             elif rid in MANAGED_RULES:
@@ -102,7 +116,8 @@ def normalize(review, inline, sources, detector, severity, guard):
     # Detector-owned rules cannot disappear, be relabelled, or gain a guessed repair.
     inline = [{**f, "rule_id": rule_id(f), "severity": severity.get_severity(rule_id(f)).lower()}
               if rule_id(f) in MANAGED_RULES else f
-              for f in inline if rule_id(f) != "MR-FORMAT"]
+              for f in inline if rule_id(f) != "MR-FORMAT"
+              and not ignored_future_advice(f.get("title", "") + " " + f.get("body", ""), rule_id(f))]
     local = []
     for path, content, added in sources:
         for finding in detector.review_content(content, path):

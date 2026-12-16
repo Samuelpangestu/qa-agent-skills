@@ -61,6 +61,13 @@ This review follows rules from `qa-agent-skills/rules/`:
   - Non-unique locators yang bisa match multiple elements
   - XPath yang fragile (prefer data-testid, role, text)
   - Hardcoded wait times (prefer auto-waiting)
+  - Terapkan R13 sebagai exclusion, bukan finding: abaikan advice yang hanya bergantung
+    pada perubahan masa depan (mis. migrasi library ikon), termasuk di summary/inline counts.
+    Jangan menebak accessible name atau DOM pengganti.
+  - R15 menilai keunikan saat ini: action page-wide seperti
+    `page.locator("button:has(svg.icon-copy)").click()` tanpa scope atau bukti count/DOM
+    = WARNING keunikan belum terbukti. Jangan klaim strict-mode failure telah terjadi;
+    minta bukti keunikan atau scope form/dialog yang terverifikasi. CSS/SVG sendiri bukan ban.
   - **R15 detection patterns (WAJIB check):**
     - `.first()` pada action locator (`.click()`, `.fill()`, `.check()`, `.selectOption()`, `.hover()`, `.dblclick()`, `.focus()`, `.press()`, `.type()`, `.tap()`) — selalu WARNING
     - `nth(0)`, `nth(1)` pada action locator — sama seperti `.first()`, WARNING
