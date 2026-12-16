@@ -1,0 +1,87 @@
+--- tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts
+@@ -0,0 +1,31 @@
++import { expect, test } from "@playwright/test";
++import { fakerUtils, resolveUtils } from "@peruri-qa/web-test-core";
++
++const WRONG_PASSWORD_MESSAGE = "Kata sandi salah, silakan hubungi administrator";
++
++test("@speed @negative @critical @peruriSession-peruriSession-daily-dev @create-meet @HOME.003 User Failed to Create Meeting with Wrong Credentials and Sees Exact Error Message", async ({
++  page,
++}) => {
++  const modal = page.locator("#admin-modal");
++  const passwordInput = modal.getByLabel("Kata Sandi Admin");
++  const submitButton = modal.getByRole("button", { name: "Buat Pertemuan Baru" });
++
++  await test.step("Given the Buat Pertemuan Baru modal is displayed", async () => {
++    await page.goto(resolveUtils.resolveUrlParts("{BASE_URL_PERURI_SESSION}"));
++    await page.getByRole("button", { name: "Buat Pertemuan Baru" }).click();
++    await expect(modal).toBeVisible();
++  });
++
++  await test.step("When the user submits a wrong admin password", async () => {
++    await passwordInput.fill(fakerUtils.generatePassword());
++    await submitButton.click();
++  });
++
++  await test.step("Then the exact error message is displayed", async () => {
++    await expect(modal.getByRole("alert")).toHaveText(WRONG_PASSWORD_MESSAGE);
++  });
++
++  await test.step("And Kata Sandi is cleared", async () => {
++    await expect(passwordInput).toHaveValue("");
++  });
++});
+
+--- tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts
+@@ -0,0 +1,51 @@
++import { expect, test } from "@playwright/test";
++import { resolveUtils } from "@peruri-qa/web-test-core";
++
++test("@speed @positive @critical @peruriSession-peruriSession-daily-dev @join-meet @HOME.012 User Successfully Joins Meeting via Direct Meeting Link", async ({
++  page,
++  context,
++  browser,
++}) => {
++  const baseUrl = resolveUtils.resolveUrlParts("{BASE_URL_PERURI_SESSION}");
++  const hostModal = page.locator("#admin-modal");
++  const roomCodeHeading = page.locator("h1").filter({ hasText: /^[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{2}$/ });
++  const guestContext = await browser.newContext();
++  const guestPage = await guestContext.newPage();
++  let directLink = "";
++  let roomSlug = "";
++
++  try {
++    await test.step("Given the user receives a direct meeting link", async () => {
++      await context.grantPermissions(["clipboard-read", "clipboard-write"]);
++      await page.goto(baseUrl);
++      await page.getByRole("button", { name: "Buat Pertemuan Baru" }).click();
++      await hostModal.getByLabel("Kata Sandi Admin").fill(resolveUtils.resolvedValue("{ACCOUNT_PERURI_SESSION_ADMIN_PASSWORD}"));
++      await hostModal.getByRole("button", { name: "Buat Pertemuan Baru" }).click();
++      await expect(roomCodeHeading).toBeVisible();
++      roomSlug = (await roomCodeHeading.textContent())!.trim();
++      await page.locator("button:has(svg.tabler-icon-copy)").click();
++      directLink = await page.evaluate(() => navigator.clipboard.readText());
++      expect(directLink, "tautan langsung berisi kode ruangan").toContain(`/room/${roomSlug}`);
++    });
++
++    await test.step("When the user opens the link while the meeting is active", async () => {
++      await guestPage.goto(directLink);
++      await expect(guestPage).toHaveURL(new RegExp(`/room/${roomSlug}`));
++    });
++
++    await test.step("Then the user is redirected to the Pre-meeting (Lobby) page with meeting details", async () => {
++      await expect(guestPage.getByText("Rapat Sedang Berlangsung")).toBeVisible();
++      await expect(guestPage.getByRole("heading", { name: roomSlug, exact: true })).toBeVisible();
++      await expect(guestPage.getByText(/WIB$/)).toBeVisible();
++      await expect(guestPage.getByRole("textbox", { name: /Nama Peserta/i })).toBeVisible();
++      await expect(guestPage.getByRole("button", { name: "Bergabung Sekarang" })).toBeVisible();
++    });
++
++    await test.step("And the meeting code is not entered manually", async () => {
++      await expect(guestPage.getByRole("button", { name: "Gabung", exact: true })).toBeHidden();
++      await expect(guestPage.getByRole("textbox", { name: /Tautan undangan/i })).toHaveCount(0);
++    });
++  } finally {
++    await guestContext.close();
++  }
++});

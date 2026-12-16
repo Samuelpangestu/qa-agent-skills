@@ -1,0 +1,4 @@
+2026-12-16T11:25:44.522510Z 01O QA rules version: v1.5.6
+2026-12-16T11:25:46.567121Z 01O   → Downloading centralized QA rules fetcher...
+2026-12-16T11:25:52.258351Z 01O QA rules: qa-agent-skills@v1.5.6 (10 rule card(s), 4 knowledge entrie(s))
+2026-12-16T11:25:54.334047Z 01O QA rules: qa-agent-skills@v1.5.6 (10 rule card(s), 4 knowledge entrie(s))
