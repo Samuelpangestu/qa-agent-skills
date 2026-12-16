@@ -1180,10 +1180,9 @@ def check_non_descriptive_test_name(content: str, filepath: str) -> List[Finding
     findings = []
 
     non_descriptive_patterns = [
-        r'test\d+',
+        r'test\d*',
         r'should work\b',
         r'should pass\b',
-        r'test\b',
         r'foo\b',
         r'bar\b',
         r'untitled',
@@ -1195,25 +1194,46 @@ def check_non_descriptive_test_name(content: str, filepath: str) -> List[Finding
         r'wip',
     ]
 
-    test_pattern = re.compile(r"(test|it)\s*\(\s*['\"]([^'\"]+)['\"]", re.IGNORECASE)
+    is_java = filepath.endswith('.java')
+    
+    if is_java:
+        java_test_pattern = re.compile(r'@Test\s+(?:public\s+)?void\s+(\w+)\s*\(', re.MULTILINE)
+        for match in java_test_pattern.finditer(content):
+            method_name = match.group(1)
+            test_name = ' '.join(method_name.lower().split())
+            
+            for pattern in non_descriptive_patterns:
+                if re.fullmatch(pattern, test_name, re.IGNORECASE):
+                    line_num = content[:match.start()].count('\n') + 1
+                    findings.append(Finding(
+                        rule_id="R27",
+                        severity=WARNING,
+                        title=f"Non-descriptive test name: '{method_name}'",
+                        location=f"{filepath}:{line_num}",
+                        evidence=f"@Test void {method_name}()",
+                        impact="Non-descriptive test names make debugging and test reports harder to understand",
+                        suggestion="Use descriptive name: testValidLoginFlow, shouldReturnErrorForInvalidEmail"
+                    ))
+                    break
+    else:
+        test_pattern = re.compile(r"(test|it)\s*\(\s*['\"]([^'\"]+)['\"]", re.IGNORECASE)
+        for match in test_pattern.finditer(content):
+            test_name = re.sub(r'(?<!\S)@[\w:-]+\b', '', match.group(2))
+            test_name = ' '.join(test_name.lower().split())
 
-    for match in test_pattern.finditer(content):
-        test_name = re.sub(r'(?<!\S)@[\w:-]+\b', '', match.group(2))
-        test_name = ' '.join(test_name.lower().split())
-
-        for pattern in non_descriptive_patterns:
-            if re.fullmatch(pattern, test_name, re.IGNORECASE):
-                line_num = content[:match.start()].count('\n') + 1
-                findings.append(Finding(
-                    rule_id="R27",
-                    severity=WARNING,
-                    title=f"Non-descriptive test name: '{match.group(2)}'",
-                    location=f"{filepath}:{line_num}",
-                    evidence=f"test('{match.group(2)}', ...)",
-                    impact="Non-descriptive test names make debugging and test reports harder to understand",
-                    suggestion="Use descriptive name: test('@e2e should show error message for invalid email', ...)"
-                ))
-                break
+            for pattern in non_descriptive_patterns:
+                if re.fullmatch(pattern, test_name, re.IGNORECASE):
+                    line_num = content[:match.start()].count('\n') + 1
+                    findings.append(Finding(
+                        rule_id="R27",
+                        severity=WARNING,
+                        title=f"Non-descriptive test name: '{match.group(2)}'",
+                        location=f"{filepath}:{line_num}",
+                        evidence=f"test('{match.group(2)}', ...)",
+                        impact="Non-descriptive test names make debugging and test reports harder to understand",
+                        suggestion="Use descriptive name: test('@e2e should show error message for invalid email', ...)"
+                    ))
+                    break
 
     return findings
 
@@ -1254,8 +1274,14 @@ def call_arguments(code: str, start: int):
 
 def check_assertion_without_message(content: str, filepath: str) -> List[Finding]:
     """R28: Inspect expect's arguments separately from nested calls and matchers."""
+    is_java = filepath.endswith('.java')
+    
+    if is_java:
+        return _check_java_assertion_without_message(content, filepath)
+    
     if not filepath.endswith(('.ts', '.tsx', '.js')):
         return []
+    
     findings = []
     code = mask_js_literals(content)
     for match in re.finditer(r'\bexpect(?:\.soft)?\s*\(', code):
@@ -1273,6 +1299,52 @@ def check_assertion_without_message(content: str, filepath: str) -> List[Finding
             impact="Assertions without custom messages make failures harder to diagnose",
             suggestion="Add the message as expect's second argument: expect(value, 'Expected result').toBe(expected)",
         ))
+    return findings
+
+
+def _check_java_assertion_without_message(content: str, filepath: str) -> List[Finding]:
+    """R28 for Java: Check JUnit assertions missing custom failure messages."""
+    findings = []
+    java_assertion_methods = [
+        'assertEquals', 'assertTrue', 'assertFalse',
+        'assertNotNull', 'assertNull', 'assertSame', 'assertNotEquals',
+    ]
+    pattern = re.compile(
+        r'\b(' + '|'.join(java_assertion_methods) + r')\s*\('
+    )
+    for match in pattern.finditer(content):
+        method = match.group(1)
+        paren_start = match.end() - 1
+        depth = 0
+        arg_count = 1
+        i = paren_start + 1
+        while i < len(content):
+            ch = content[i]
+            if ch == '(':
+                depth += 1
+            elif ch == ')':
+                if depth == 0:
+                    break
+                depth -= 1
+            elif ch == ',' and depth == 0:
+                arg_count += 1
+            elif ch == '"' or ch == "'":
+                quote = ch
+                i += 1
+                while i < len(content) and content[i] != quote:
+                    if content[i] == '\\':
+                        i += 1
+                    i += 1
+            i += 1
+        has_message = (arg_count >= 3) if method == 'assertEquals' or method == 'assertNotEquals' else (arg_count >= 2)
+        if not has_message:
+            line_num = content[:match.start()].count('\n') + 1
+            findings.append(Finding(
+                rule_id="R28", severity=SUGGESTION, title="Assertion missing custom failure message",
+                location=f"{filepath}:{line_num}", evidence=f"{method}() without message parameter",
+                impact="Assertions without custom messages make failures harder to diagnose",
+                suggestion=f"Add message parameter: {method}(..., \"descriptive message\")",
+            ))
     return findings
 
 
