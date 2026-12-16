@@ -1,0 +1,158 @@
+{
+  "head": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+  "summary": 91161,
+  "notes_count": 22,
+  "discussions_count": 22,
+  "collapsed_recovered": [
+    "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java"
+  ],
+  "sources": [
+    {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "sha256": "b4dfb83a2eee6f1c948462c7e3554b1c9ec18a39af657f9701850cb7b3474db7"
+    },
+    {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "sha256": "8c790bb3ba8a9c2e29c4bca43ee3f16bdd49b447fb0c39feda76a85dad9da52f"
+    },
+    {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "sha256": "5495326060096ab46929348656ba2c3d8d29e5607fbbdcd373d49c04826402d6"
+    },
+    {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java",
+      "sha256": "4d80e48037b072eed7e7a6c202270f6ea3ea5041b9be63bf1a7aa4f08d33e863"
+    },
+    {
+      "file": "src/main/resources/schemas/inagov/kms/coe-status.json",
+      "sha256": "ef5cde223bf47f909d8f8c9afcdbc1a176465eeeb73c3b045476f7f80096140f"
+    },
+    {
+      "file": "src/main/resources/schemas/inagov/kms/knowledge-check-title.json",
+      "sha256": "421a6241df56cb6e4000b2cec63933b11f83e1fecd8b11af17d7c48a809c7ef4"
+    },
+    {
+      "file": "src/main/resources/schemas/inagov/kms/knowledge-detail.json",
+      "sha256": "ac1fd1a5bbf5f15239bd0ae4eb968830223e413374a2e6d1dbf6907b6c79b8c8"
+    },
+    {
+      "file": "src/main/resources/schemas/inagov/kms/knowledge-draft-response.json",
+      "sha256": "8f97951d9052161a2589ceeeb420e6719225cb91eb57a9c746eac5c693b15651"
+    },
+    {
+      "file": "src/main/resources/schemas/inagov/kms/knowledge-history.json",
+      "sha256": "33134637701b93d15c143fe91160c0a6a3e1ee3b21c9433ace0a6928f3d574ce"
+    },
+    {
+      "file": "src/main/resources/schemas/inagov/kms/knowledge-list.json",
+      "sha256": "1e2314c90a6931d39bc715e464e8b9fc58390f5cbf40fb563754cd06e5db8c9d"
+    },
+    {
+      "file": "src/main/resources/schemas/inagov/kms/knowledge-master-programs.json",
+      "sha256": "6989340138f7a4cc90db1438d90ef83289e59091a4518a40eb79187c41e3551b"
+    },
+    {
+      "file": "src/main/resources/schemas/inagov/kms/knowledge-master-substansi.json",
+      "sha256": "a8411ebb8da33f8fe12b8a9ed8efb8216a581eea97c848aeeb92462663e26f18"
+    },
+    {
+      "file": "src/main/resources/schemas/inagov/kms/knowledge-submit-response.json",
+      "sha256": "1cca2b563383609a3c5b0d87e910b276441fe01919bd656ac2e2ba30d26cb6df"
+    },
+    {
+      "file": "src/main/resources/schemas/inagov/kms/knowledge-validate-video.json",
+      "sha256": "bfb153042879fa9ec4e0454c78335bf1bdc94641fedd38946d38316141bb4e20"
+    },
+    {
+      "file": "src/main/resources/schemas/inagov/kms/review-history.json",
+      "sha256": "4471fce8b654517e1f68afe528bbf022cb943a7c62320d17fccb30ec7f993f82"
+    },
+    {
+      "file": "src/main/resources/schemas/inagov/kms/review-submission-detail.json",
+      "sha256": "ed13a1bb9cd7fbd679ff1d9d94ec3609e103952d96ece7df9e4790e958bfdb77"
+    },
+    {
+      "file": "src/main/resources/schemas/inagov/kms/review-submissions.json",
+      "sha256": "c271cfb46cbd95ff80bd4335aa82a9cf0b5c9e7e669479545b379b04d83509f4"
+    },
+    {
+      "file": "src/main/resources/schemas/inagov/kms/upload-cover-response.json",
+      "sha256": "235abf9d1c376f97cd92b2fb8c7c8ce9dded2d64412591c83a9af0ffb163d3e3"
+    },
+    {
+      "file": "src/main/resources/schemas/inagov/kms/upload-document-response.json",
+      "sha256": "44efe6b654d083c723541688f2a874f2773530409154f6e0abe7e8cb96eab005"
+    },
+    {
+      "file": "src/test/resources/features/inagov/api/inagov2026/kms/knowledge-authoring/check-knowledge-title.feature",
+      "sha256": "60f86874e118d5adf9f28ba66d89a416c58edd60e76728666ac22a77c3891de8"
+    },
+    {
+      "file": "src/test/resources/features/inagov/api/inagov2026/kms/knowledge-authoring/save-knowledge-draft.feature",
+      "sha256": "5f49bcee93bb8a53beeb7f7481ebfba301a2b7bdafe47be25051355aa3eaa4e4"
+    },
+    {
+      "file": "src/test/resources/features/inagov/api/inagov2026/kms/knowledge-authoring/submit-knowledge.feature",
+      "sha256": "a8e9c6cde2ae385f63d67d0de72df6c58f01f251d925c60d1b4280fb52d5b7bc"
+    },
+    {
+      "file": "src/test/resources/features/inagov/api/inagov2026/kms/knowledge-review/my-knowledge-history.feature",
+      "sha256": "d8d23e8c76c98988c7a93a66d6f9d3ec6f62cd8394fbfcdca542ca7aa479a7e4"
+    },
+    {
+      "file": "src/test/resources/features/inagov/api/inagov2026/kms/knowledge-review/review-approve.feature",
+      "sha256": "215cc207e0abc893493fd1211fd2a6416c8c1f78989d2136fad6071c35649f85"
+    },
+    {
+      "file": "src/test/resources/features/inagov/api/inagov2026/kms/knowledge-review/review-history.feature",
+      "sha256": "652553488bb6d92847051c323953abaf0e9c146462ab938a64e2b39031c2ec51"
+    },
+    {
+      "file": "src/test/resources/features/inagov/api/inagov2026/kms/knowledge-review/review-reject-revision.feature",
+      "sha256": "35cd71bec153613ae8665f4c8e6eda02c998acbb5471b5750c5568eabf4c0589"
+    },
+    {
+      "file": "src/test/resources/features/inagov/api/inagov2026/kms/knowledge-review/review-submissions.feature",
+      "sha256": "c4c8469f85cbd390a3ea16391b39a0cda56e870c4cb5f246cedfc168398d839e"
+    },
+    {
+      "file": "src/test/resources/features/inagov/api/inagov2026/kms/knowledge-supporting/delete-my-knowledge.feature",
+      "sha256": "f9734826bb688f9be003a1b634cb009f66655b37af9dd81a17404e78ebbfa9b8"
+    },
+    {
+      "file": "src/test/resources/features/inagov/api/inagov2026/kms/knowledge-supporting/get-my-knowledge-detail.feature",
+      "sha256": "69d732fd581c267deda76b68191a1719cac22b1bf5e40eb8eca899f74bd4a5b5"
+    },
+    {
+      "file": "src/test/resources/features/inagov/api/inagov2026/kms/knowledge-supporting/master-program-prioritas.feature",
+      "sha256": "34b33f0d4f9d76fd1e41e2c723b5b21253bcb2853ffe2c77195c5130d7e0ba14"
+    },
+    {
+      "file": "src/test/resources/features/inagov/api/inagov2026/kms/knowledge-supporting/master-substansi-teknis.feature",
+      "sha256": "178a9b3cf178c8fea6f639ef6b71a9423614ecc8d0ef3dbf1d3cbed33ae9ceda"
+    },
+    {
+      "file": "src/test/resources/features/inagov/api/inagov2026/kms/knowledge-supporting/my-knowledge-list.feature",
+      "sha256": "d65ab171eae5f31028ec4f1dc4ab1e92e6d436cd33907902383255321977fb6e"
+    },
+    {
+      "file": "src/test/resources/features/inagov/api/inagov2026/kms/knowledge-supporting/validate-video.feature",
+      "sha256": "a3e5d804fde1c360a81c51b061bae8d9898d1bbbc3ccce7850d0e1336653001c"
+    },
+    {
+      "file": "src/test/resources/features/inagov/api/inagov2026/kms/knowledge-upload/coe-status.feature",
+      "sha256": "6e76102fdb833a760961f0073b178de766c6fbb82618da7706b70f1b4dba8abd"
+    },
+    {
+      "file": "src/test/resources/features/inagov/api/inagov2026/kms/knowledge-upload/upload-cover.feature",
+      "sha256": "51af7922abd139ddd89d533ab5ac829c1561efd332746b256634e2870b7fde0b"
+    },
+    {
+      "file": "src/test/resources/features/inagov/api/inagov2026/kms/knowledge-upload/upload-document.feature",
+      "sha256": "7a8049c78e45f3738513b2f79885a1740c5cab2f01e663e88ba89a17217850b1"
+    }
+  ],
+  "binary_excluded": "sample_pptx.pptx; no rendering or execution"
+}
