@@ -1,0 +1,61 @@
+[
+  {
+    "id": 90900,
+    "body": "minta tolong review dan approval nya mas @syarif.waliyuddin",
+    "system": false,
+    "created_at": "2026-12-16T09:36:29.134Z",
+    "position": null
+  },
+  {
+    "id": 90898,
+    "body": "<!-- ai-mr-review:inadigital-web -->\n## \ud83e\udd16 AI Code Review\n\n`a7fb1891` \u00b7 `fix/pertaminaFail01` \u2192 `main` \u00b7 core `web-test-core@main` \u00b7 `inadigital/inadigital-pro`\n6 file diubah \u00b7 8 peer file \u00b7 8 modul di-import\nQA rules: qa-agent-skills@v1.5.5 (10 rule card(s), 4 knowledge entrie(s))\n\n### Executive Summary\n\n**Perubahan:** Menghapus file test case lama yang redundan di folder `invite-user` dan `login`, serta memperbaiki regex assertion di `RegistrationStep.ts` dan penanganan elemen opsional di `individual-signin.spec.ts` untuk mengatasi kegagalan Jenkins.\n\n**Quick Stats:**\n- Files Changed: 6\n- TypeScript Files: 6 | Feature Files: 0 | Config/Docs: 0\n- Security Issues: 0 | Quality Issues: 0 | Suggestions: 1 (code only)\n\n**MR Hygiene:**\n- Title Format: Valid - Mengikuti conventional commit `fix(scope): description`.\n- Version Impact: tidak relevan (repo tanpa auto-versioning)\n- Test Evidence: Present - Terdapat screenshot dan mention status pass untuk TC terkait.\n- Impacted Scenario Test: Covered - Bukti eksekusi untuk `@TC.PERTAMINA.019` dan `@TC.PERTAMINA.017` sudah dilampirkan.\n\n---\n\n### MR Format & Test Evidence\n\n> **Status:** Valid\n\n**Title & Versioning Check:**\n- Title saat ini: `fix(COTS-pertamina): reduksi TC lama diganti dengan TC baru dan fix Job Jenkins fail`\n- Expected format: `<type>(<scope>): <description>`\n- Predicted version impact: tidak relevan (repo tanpa auto-versioning)\n- Assessment: Format title sudah sesuai conventional commit. Deskripsi MR menjelaskan perubahan dengan cukup jelas dan menyertakan bukti test.\n\n**Test Evidence Check:**\n- PR description mencantumkan hasil test: Ya\n- Test command/status/scope jelas: Partial (ada screenshot dan mention status pass)\n- Hasil test tampak diperbarui setelah update code: Ya\n- Format evidence: Screenshot/Image\n\n**Impacted Scenario Check:**\n- Scenario/project terdampak yang terdeteksi: `@TC.PERTAMINA.019`, `@TC.PERTAMINA.017`, dan skenario invite-user/login yang dihapus.\n- Test yang seharusnya dicantumkan: Bukti pass untuk TC yang dimodifikasi sudah ada. Penghapusan file test tidak memerlukan bukti eksekusi tambahan selama file pengganti sudah tersedia di branch/target.\n\n---\n\n### \ud83d\udd34 BLOCKER\n\n> **Status:** 0 code findings\n\n\n\n### \ud83d\udfe1 WARNING\n\n> **Status:** 0 code findings\n\n\n\n### \ud83d\udfe2 SUGGESTION\n\n> **Status:** 1 code findings\n\n<details>\n<summary><b>[PLAYWRIGHT] Penanganan Elemen Opsional dengan count()</b> - <code>tests/speed/inadigital/cots/automationportal/pertamina/automation-portal/individual-signin.spec.ts:15</code></summary>\n\n**Masalah:**\nPenggunaan `count()` sebelum `textContent()` mengasumsikan elemen `small.label.pull-right.bg-yellow` benar-benar opsional (tidak akan muncul jika nilainya 0). Jika elemen tersebut sebenarnya wajib ada namun mengalami delay rendering, `count()` akan langsung mengembalikan 0 dan melewatkan auto-waiting Playwright, yang berpotensi menyebabkan asersi berikutnya gagal atau salah.\n\n**Cara Fix:**\nJika elemen memang opsional (badge tidak muncul saat 0), tambahkan komentar singkat untuk memperjelas intent agar tidak disalahpahami sebagai anti-pattern. Jika elemen seharusnya selalu ada, pertimbangkan untuk menghapus `count()` dan membiarkan Playwright melakukan auto-wait.\n\n</details>\n\n### Final Recommendation\n\n**Status:** APPROVED WITH SUGGESTIONS\n\n**Reasoning:** See the verified code findings above. MR title advice is metadata and excluded from code finding counts.\n\n\n\n> \ud83d\udccc 1 temuan diposting sebagai komentar inline di baris kode (1 SUGGESTION otomatis di-resolve agar tidak memblokir merge).\n\n<!-- ai-review-sha:a7fb189126022d6d2af8d0e37d527daf483473f2 -->",
+    "system": false,
+    "created_at": "2026-12-16T09:30:09.095Z",
+    "position": null
+  },
+  {
+    "id": 90897,
+    "body": "resolved all threads",
+    "system": true,
+    "created_at": "2026-12-16T09:30:08.900Z",
+    "position": null
+  },
+  {
+    "id": 90896,
+    "body": "<!-- ai-mr-review:inadigital-web -->\n**\ud83d\udfe2 SUGGESTION** \u00b7 Penanganan Elemen Opsional dengan count()\n\nPenggunaan `count()` sebelum `textContent()` mengasumsikan elemen benar-benar opsional. Jika elemen seharusnya selalu ada namun delay rendering, `count()` akan melewatkan auto-waiting Playwright. Tambahkan komentar untuk memperjelas intent jika elemen memang opsional (misal: badge tidak muncul saat 0).\n\n**Evidence:** <code>  const count = await locator.count();</code>",
+    "system": false,
+    "created_at": "2026-12-16T09:30:08.608Z",
+    "position": {
+      "base_sha": "190ddd1d53285f328b3664aa9a294d49db989b43",
+      "start_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+      "head_sha": "a7fb189126022d6d2af8d0e37d527daf483473f2",
+      "old_path": "tests/speed/inadigital/cots/automationportal/pertamina/automation-portal/individual-signin.spec.ts",
+      "new_path": "tests/speed/inadigital/cots/automationportal/pertamina/automation-portal/individual-signin.spec.ts",
+      "position_type": "text",
+      "old_line": null,
+      "new_line": 15,
+      "line_range": null
+    }
+  },
+  {
+    "id": 90895,
+    "body": "<!-- qa-platform:mr-approval-gate {\"reason\":\"missing_approval\",\"label\":\"COTS / Pertamina\",\"prefix\":\"COTS\\u002dpertamina\",\"pending\":[{\"role\":\"pic\",\"usernames\":[\"daffa.haramaini\",\"wafiq.afifah\"],\"names\":[]},{\"role\":\"lead\",\"usernames\":[\"mlutfir\"],\"names\":[]}],\"approved\":[]} -->\n\ud83d\udce6 Punten Pakettt! Ada MR baru nih dari @radiansyah.amir untuk *COTS / Pertamina*!\n\nTolong di-review ya:\n\u2022 Peers: @daffa.haramaini @wafiq.afifah\n\u2022 Lead: @mlutfir",
+    "system": false,
+    "created_at": "2026-12-16T09:28:52.267Z",
+    "position": null
+  },
+  {
+    "id": 90891,
+    "body": "assigned to @radiansyah.amir",
+    "system": true,
+    "created_at": "2026-12-16T09:28:09.714Z",
+    "position": null
+  },
+  {
+    "id": 90890,
+    "body": "requested review from @samuel.gonggom",
+    "system": true,
+    "created_at": "2026-12-16T09:28:09.696Z",
+    "position": null
+  }
+]

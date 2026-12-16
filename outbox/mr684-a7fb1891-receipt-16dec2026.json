@@ -1,0 +1,33 @@
+{
+  "mr": 501,
+  "iid": 684,
+  "head": "a7fb189126022d6d2af8d0e37d527daf483473f2",
+  "verifier": "Codex/T3",
+  "verified_at_utc": "2026-12-16T10:43:42.382862+00:00",
+  "verdict": "NO-GO",
+  "actual_rules_ref": "v1.5.5",
+  "required_rules_ref": "v1.5.6",
+  "required_rules_sha": "88d67076cf1d167d5e3e045f6e97f9415c18d620",
+  "pipeline": 17642,
+  "ai_job": 32163,
+  "notes_read": 7,
+  "diff_files_reviewed": 6,
+  "tp": 1,
+  "fp": 0,
+  "hallucinated": 0,
+  "missed": {
+    "R3/R14": 1
+  },
+  "stale_reviews": 1,
+  "precision_percent": 100,
+  "recall_percent": 50,
+  "missed_percent": 50,
+  "finding_severity_percent": 100,
+  "current_summary_coverage_percent": 0,
+  "lab_detection_percent": null,
+  "composite_percent": null,
+  "developer_mr_mutations": 0,
+  "rule_skill_changes": false,
+  "pr_status": "pending creation",
+  "merge_verification": "pending"
+}

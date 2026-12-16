@@ -474,3 +474,14 @@ Pingu / Samuel: baseline historis Home v2 dipilih; v3 tidak terverifikasi, tidak
 Marker ada tetapi kosong. Aggregator lokal merekam cohort historis 11 skill, 10 DONE/1 PARTIAL peruri, parent v15, TEST-7409 commentId 32565; referensi main 26c21b3 stale. Snapshot ini tidak menggantikan keputusan Samuel terkini: peruri dan qa-skills-testing tetap HOLD. Tidak ada klaim 100%. Blocker SAST/API_Master/5 stale MR/501!546 dan akses repo/package/data/staging tetap caveat historis, belum direvalidasi live.
 
 Outbox final: outbox/home-final-verdict-16dec2026.md. Aggregator luar repo tidak diubah (read-only); sinkronisasi fisik masih terbuka, koreksi semantik dicatat di outbox. Tidak mulai fase berikutnya. Receipt commit/merge tersedia pada PR dokumentasi terkait, versi HOME-FINAL-20261216-v1.
+
+
+## 16 Dec 2026: MR684 @a7fb1891 accuracy audit
+
+# MR684 audit handoff — 16 December 2026
+
+Status: AUDIT COMPLETE; publication pending. Verifier Codex/T3 at 2026-12-16T10:43:42.382862+00:00.
+
+501 !684 @a7fb1891: NO-GO. Job32163 confirms v1.5.5 stale versus v1.5.6; unique count() finding correct R19 SUGGESTION; approval gate correct metadata. Historical precision100% (1/1), FP0, hallucinations0, one missed R3/R14 BLOCKER, recall50%, missed50%, exact-head current-rules coverage0/1. Lab/composite unmeasured. Six diff files inspected; screenshots read back. No developer mutation or rule/skill/core change; no Confluence claim.
+
+Report: docs/reports/mr684-a7fb1891/audit.md. Receipt and source evidence alongside report. Owner actions: align source rules ref and re-review, supply missing affected-scenario/branch execution evidence, obtain approvals. Documentation merge verification pending; follow-up receipt will record actual SHA/checks.
