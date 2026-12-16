@@ -60,4 +60,7 @@ Classified as a **detector improvement + documentation clarification of an exist
 
 ## 5. Handoff
 
-PR and CI status recorded in `QA_AGENT_SKILLS_HANDOFF.md`. No GO/NO-GO release decision and no consumer pin/tag derived from this change.
+- PR [#120](https://github.com/Samuelpangestu/qa-agent-skills/pull/120) — **MERGED** `2026-12-16T02:37:51Z`, merge commit `fac3ad81e17f1aaf1dfb7e8cd0c661db4dbb0041` (merge commit, guardrail-safe).
+- CI: `check-internal-content` pass, `detector-tests` pass, `sync` pass; `mergeStateStatus: CLEAN` at merge.
+- Confluence: child page `1325826250` created under `1315766275` (v1, `2026-12-16T02:37:20.911Z`), read-back verified.
+- Reportback: recorded for Pingu in `QA_AGENT_SKILLS_HANDOFF.md` (this repo's reportback convention). Hermes gateway is running but has no messaging platform configured, so no external-channel delivery was made. No GO/NO-GO release decision and no consumer pin/tag derived from this change.
