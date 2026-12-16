@@ -141,7 +141,7 @@ def check_hardcoded_credentials(content: str, filepath: str) -> List[Finding]:
     findings = []
     credential = re.compile(
         r'''(?<![\w])(?P<key_quote>["']?)(?P<key>password|secret|api[_-]?key|token)'''
-        r'''(?P=key_quote)\s*[:=]\s*(?P<quote>["'])(?P<value>(?:\\.|(?!(?P=quote))[^\\\n])*)(?P=quote)''',
+        r'''(?P=key_quote)\s*(?::\s*string\s*)?[:=]\s*(?P<quote>["'])(?P<value>(?:\\.|(?!(?P=quote))[^\\\n])*)(?P=quote)''',
         re.IGNORECASE,
     )
     for match in credential.finditer(content):
