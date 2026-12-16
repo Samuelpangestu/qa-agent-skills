@@ -1,0 +1,88 @@
+{
+  "mr": "!683",
+  "head": "82e5c837",
+  "previousHead": "88ab02da",
+  "previousAudit": "78ffd55b",
+  "deltaCommits": 1,
+  "date": "2026-12-16",
+  "verdict": "GO",
+  "gate": {
+    "BLOCKER": 0,
+    "WARNING": 13,
+    "SUGGESTION": 3
+  },
+  "findings": {
+    "fixed": [
+      {
+        "id": "M01",
+        "severity": "BLOCKER",
+        "rule": "visibility-assertion-before-click",
+        "file": "create-paraph-upload-success.spec.ts",
+        "status": "FIXED",
+        "evidence": "await expect(profileMenu).toBeVisible({ timeout: 15_000 }) added before await profileMenu.click()"
+      }
+    ],
+    "persist": [
+      {
+        "id": "R15a",
+        "severity": "WARNING",
+        "rule": "getByPlaceholder-fragile",
+        "instances": 5,
+        "files": ["DigidocRegistrationFixtures.ts"],
+        "lines": [178, 179, 180, 201, 202],
+        "status": "PERSIST"
+      },
+      {
+        "id": "R15b",
+        "severity": "WARNING",
+        "rule": "last()-position-dependent",
+        "instances": 3,
+        "files": [
+          "logout-success.spec.ts",
+          "create-paraph-draw-success.spec.ts",
+          "invite-user-by-admin-submit-form-success.spec.ts"
+        ],
+        "lines": [16, 13, 30],
+        "status": "PERSIST"
+      },
+      {
+        "id": "R15c",
+        "severity": "WARNING",
+        "rule": "hasNotText-regex-opaque",
+        "instances": 5,
+        "files": [
+          "create-paraph-upload-success.spec.ts",
+          "regis-internal-non-certificate-wna-success.spec.ts",
+          "regis-internal-non-certificate-wni-success.spec.ts"
+        ],
+        "lines": [14, 34, 66, 33, 63],
+        "status": "PERSIST"
+      },
+      {
+        "id": "R28",
+        "severity": "SUGGESTION",
+        "rule": "css-vs-data-testid",
+        "instances": 3,
+        "files": [
+          "logout-success.spec.ts",
+          "create-paraph-draw-success.spec.ts",
+          "invite-user-by-admin-submit-form-success.spec.ts"
+        ],
+        "lines": [16, 12, 29],
+        "status": "PERSIST"
+      }
+    ],
+    "missed": []
+  },
+  "deltaVsPreviousAudit": {
+    "M01": "FIXED (was BLOCKER at 88ab02da)",
+    "R15": "PERSIST (recounted: 13 instances vs 4 reported previously)",
+    "R28": "PERSIST (recounted: 3 instances vs 1 reported previously)"
+  },
+  "notes": [
+    "Previous audit 78ffd55b wrote audit.md + receipt but no handoff/outbox",
+    "MR head moved from 88ab02da to 82e5c837 after audit 78ffd55b completed",
+    "Commit 82e5c837 fixes only create-paraph-upload-success.spec.ts; other 6 files unchanged",
+    "KOREKSI (16 Dec 2026): Verdict GO dengan 0 BLOCKER, 13 WARNING (BUKAN 0 WARNING), 3 SUGGESTION"
+  ]
+}
