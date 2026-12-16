@@ -465,3 +465,12 @@ R10 (credential security check) tetap non-required di CI. Tidak ada upgrade GitH
 - **Outbox:** `outbox/keputusan-samuel-16dec2026.md`
 
 **Batas:** HB freeze penuh, tanpa kredensial/OTP/token, tanpa write developer MR, tanpa retag/pin/release. Fokus tetap ai-review-compliance sampai scorecard GO.
+
+
+## 16 Dec 2026: Home final verdict (HOME-FINAL-20261216-v1)
+
+Pingu / Samuel: baseline historis Home v2 dipilih; v3 tidak terverifikasi, tidak diklaim clear atau benar-benar stopped. Kedua thread read menghasilkan thread_not_found. Remote main terverifikasi 00827f43b4451f48c181c20ca8585264c7516b38, ancestor Phase 1 26c21b3, tag v1.0.0 72724230f8c726555182ea9bf7e573717f2e0c44.
+
+Marker ada tetapi kosong. Aggregator lokal merekam cohort historis 11 skill, 10 DONE/1 PARTIAL peruri, parent v15, TEST-7409 commentId 32565; referensi main 26c21b3 stale. Snapshot ini tidak menggantikan keputusan Samuel terkini: peruri dan qa-skills-testing tetap HOLD. Tidak ada klaim 100%. Blocker SAST/API_Master/5 stale MR/501!546 dan akses repo/package/data/staging tetap caveat historis, belum direvalidasi live.
+
+Outbox final: outbox/home-final-verdict-16dec2026.md. Aggregator luar repo tidak diubah (read-only); sinkronisasi fisik masih terbuka, koreksi semantik dicatat di outbox. Tidak mulai fase berikutnya. Receipt commit/merge tersedia pada PR dokumentasi terkait, versi HOME-FINAL-20261216-v1.
