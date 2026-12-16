@@ -133,12 +133,20 @@ def main():
             if binding:
                 hb['thread_id'] = binding['thread_id']
             task, run = identity(conn)
+            message = conn.execute("SELECT payload_json FROM orchestration_v2_projection_messages WHERE run_id=? AND role='user' ORDER BY created_at LIMIT 1", (run['run_id'],)).fetchone()
+            scheduled = json.loads(message['payload_json']) if message else {}
+            if scheduled.get('scheduledTaskId') == TASK:
+                stamp = datetime.fromisoformat(run['requested_at'].replace('Z', '+00:00')).astimezone(ZoneInfo('Asia/Jakarta')).strftime('%H%M%S')
+                report = ROOT / 'docs/outbox' / f'SCORECARD-V156-MONITOR-16DEC2026-{stamp}.md'
+                inventory = ROOT / 'docs/reports' / f'v156-monitor-{stamp}.json'
+                hb['scheduled_message_id'] = scheduled['id']
         hb.update(thread_id=task['thread_id'], run_id=run['run_id'])
         if datetime.fromisoformat(started) < datetime.fromisoformat(run['requested_at'].replace('Z', '+00:00')):
             raise RuntimeError('start precedes actual run request')
         write_json(HEARTBEAT, hb)
         data.update(task=task, run=run, **collect())
-        hb['status'] = 'blocked' if data['matching_v156'] or any(not r['head_recheck_equal'] for r in data['rows']) else 'completed'
+        hb['adjudication_required'] = data['matching_v156'] > 0
+        hb['status'] = 'blocked' if any(not r['head_recheck_equal'] for r in data['rows']) else 'completed'
     except Exception as exc:
         hb.update(status='failed', error_type=type(exc).__name__)
         # Never copy provider or CLI payloads containing connection information.
