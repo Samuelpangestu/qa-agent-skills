@@ -436,3 +436,32 @@ At this checkpoint v1.5.1 is absent upstream and the fork main still resolves to
 - **CI:** `check-internal-content` pass, `detector-tests` pass, `sync` pass; `mergeStateStatus: CLEAN`.
 - **Confluence sync:** child page `1325826250` — "AI Review Compliance — Ignored Destructured Option Detector (16 Dec 2026)" — created under `1315766275` (v1, `2026-12-16T02:37:20.911Z`), read-back verified (5 sections).
 - **Reportback:** recorded here for Pingu (repo convention). Hermes gateway has no messaging platform configured, so no external-channel delivery was made. No release/pin decision, no GO/NO-GO change.
+
+## 16 Dec 2026 — Keputusan Samuel (10:24 WIB)
+
+**Sumber:** Pingu inbox 1024 — Samuel: "Pakai rekomendasi kamu semua" untuk tiga keputusan.
+
+### Keputusan 1: 2 HOLD tetap HOLD (bukan PASS)
+
+| Skill | Status | Keputusan | Alasan |
+| --- | --- | --- | --- |
+| qa-web-automation-peruri | HOLD (P0) | **TETAP HOLD** | Menunggu business test via Test Data |
+| qa-skills-testing | HOLD (P1) | **TETAP HOLD** | Menunggu business test via Test Data |
+
+**PENTING:** Samuel TIDAK memvalidasi PASS. Status tetap HOLD sesuai rekomendasi Pingu.
+
+### Keputusan 2: R17/R24 = WARNING disahkan
+
+Severity R17 (vacuous assertions) = WARNING dan R24 (schema validation) = WARNING disahkan sebagai standar deterministik. Sudah terimplementasi di `scripts/severity_table.py` sejak v1.5.0 (13 Des 2026). Tidak ada perubahan kode baru.
+
+### Keputusan 3: R10 non-required
+
+R10 (credential security check) tetap non-required di CI. Tidak ada upgrade GitHub Pro, tidak ada repo publik. Workflow R10 tetap berjalan. Dicatat agar tidak ditanyakan lagi ke Samuel.
+
+### Tindakan
+
+- **Decision record:** `docs/reports/keputusan-samuel-16dec2026.md` (branch `docs/decisions-2026-12-16`)
+- **Confluence:** page 1315766275 updated (v30) — entri keputusan 16 Des 2026
+- **Outbox:** `outbox/keputusan-samuel-16dec2026.md`
+
+**Batas:** HB freeze penuh, tanpa kredensial/OTP/token, tanpa write developer MR, tanpa retag/pin/release. Fokus tetap ai-review-compliance sampai scorecard GO.
