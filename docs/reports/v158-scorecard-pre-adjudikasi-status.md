@@ -1,12 +1,33 @@
-# v1.5.8 Scorecard — Final Adjudikasi (Dummy Acceptance)
+# v1.5.8 Scorecard — Final Adjudikasi + v1.5.9 Release
 
-**Date**: 17 Dec 2026 03:15 WIB  
+**Date**: 17 Dec 2026 04:45 WIB  
 **Owner**: INAdigital (mcp:d1159c21-b2ea-4ea6-8339-a58d278456c0)  
-**Status**: GATES NOT MET — severity 87.5%, clean FP 1, availability 80%
+**Status**: v1.5.8 GATES NOT MET → v1.5.9 RELEASED with FP fix → CONSUMER PINS CREATED
 
 ---
 
-## Infrastructure Verified ✓
+## v1.5.9 Release (17 Dec 2026 04:20 WIB)
+
+**RELEASED**: tag `v1.5.9` at commit `b169533`
+
+- PR #153 merged: `40d4967` (fix ambient declaration FP)
+- CHANGELOG + plugin.json updated to 1.5.9
+- Tag pushed to origin + peruri-qa fork
+
+**Fix scope**: `ambient_scope_claim` guard suppresses `declare const` ReferenceError when no runtime evidence present (verified in `test/phase3/test_consumer_output.py:184-197`).
+
+---
+
+## Consumer Pin MRs (Created 17 Dec 2026 04:30 WIB)
+
+| Project | MR | Branch | Change | Status |
+|---------|-----|--------|--------|--------|
+| 501 | [!695](https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/695) | `chore/pin-qa-rules-v1.5.9` | v1.5.1 → v1.5.9 | OPEN |
+| 281 | [!530](https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/530) | `chore/pin-qa-rules-v1.5.9` | v1.5.8 → v1.5.9 | OPEN |
+
+---
+
+## v1.5.8 Infrastructure (Verified ✓)
 
 ### Tag & Fork Sync
 - **v1.5.8 tag object**: `53bdff7fff659acf52999420ac1472f65ccc57d9` (both origin + peruri-qa fork)
@@ -22,13 +43,13 @@
 
 Both `.gitlab-ci.yml` now default: `export QA_RULES_REF="${QA_RULES_REF:-v1.5.8}"`
 
-### PR #153 (Frozen)
-- **State**: OPEN
+### PR #153 (MERGED)
+- **State**: MERGED (17 Dec 2026 04:15 WIB)
+- **Merge commit**: `40d4967`
 - **Head**: `c06dde9d73bfbaf972d1eb530d09f5444cc080ae`
 - **Checks**: 3/3 SUCCESS (check-internal-content, detector-tests, sync)
-- **Mergeable**: true
-- **Status**: FROZEN per Samuel 16 Dec 23:51 WIB — no merge until adjudikasi 10/10 retest closes
-- **Review**: Completed by Claude Samuel lane (17 Dec 01:33 WIB), decision prepared: MERGE post-adjudikasi
+- **Fix**: ambient declaration FP (`declare const db`) — suppresses ReferenceError when no runtime evidence
+- **Decision**: Samuel instructed "kerjakan sekarang: merge PR #153" (overriding adjudication gate condition)
 
 ### Organic Monitor
 - **v1.5.8 monitor run 013203** (PR #155): n=0, NO-GO insufficient evidence (expected — pin is ~5 min old)
