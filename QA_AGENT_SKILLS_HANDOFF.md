@@ -606,3 +606,17 @@ Same n=0 result: all 12 open developer MRs still at the identical heads from the
 Batas: GET-only, no mutation; no credentials/OTP/tokens; 281!466 and HariBahagia untouched; hourly schedule/binding unchanged.
 
 Outbox: `outbox/v157-monitor-011117-17dec2026.md`.
+
+## 17 Dec 2026, 01:32 WIB: scheduled task f406bd99 — v1.5.8 first run, n=0
+
+Task prompt bumped to v1.5.8 (immutable `04fedaa15c1840cbaf523ed6c8efa9f275e40b23`, tag `53bdff7f...`) by the release-owner process after the v1.5.8 pin (501!694, 281!529, both 3/3 success, ~17:25-17:27 UTC). Binding unchanged (`mcp:f2ee8f00-...`). Mandatory `v158_monitor_batch.py` ran clean: `batch_complete: true` (heartbeat authoritative), thread/task binding matched, fresh report+inventory sha256-verified.
+
+Per this cycle's own instruction, v1.5.7 is treated as superseded before it reached the n≥10 review threshold (it never got past n=0 across its 2 hourly cycles) — no eligibility or GO/NO-GO is carried forward from it; any still-open MR is re-adjudicated under v1.5.8 only when it gets a fresh exact-ref review.
+
+**Result: n=0.** All 12 open developer MRs checked live; none has a post-pin v1.5.8 review yet (pin landed ~5 minutes before this run). Gate scorecard: 0/7 proven (0%), NO-GO insufficient evidence — expected for a freshly pinned rules_ref.
+
+v1.5.6 stratum (`!678`/`!679`, 53/58=91.38%, already closed NO-GO) kept as a separate, unchanged cohort.
+
+Batas: GET-only, no mutation; no credentials/OTP/tokens; 281!466 and HariBahagia untouched; hourly schedule/binding unchanged.
+
+Outbox: `outbox/v158-monitor-013203-17dec2026.md`.
