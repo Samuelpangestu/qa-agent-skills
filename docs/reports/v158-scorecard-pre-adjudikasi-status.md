@@ -36,17 +36,14 @@ Both `.gitlab-ci.yml` now default: `export QA_RULES_REF="${QA_RULES_REF:-v1.5.8}
 
 ---
 
-## Critical Blocker: Adjudikasi 10/10 Retest
+## Awaiting: Adjudikasi 10/10 Retest
 
-**Commit reference**: `3e83b0e2`  
-**GitHub API response**: 404 — "No commit found for SHA: 3e83b0e2"  
-**Checked**: Both `Samuelpangestu/qa-agent-skills` and `peruri-qa/qa-agent-skills`
+**T3 thread**: `mcp:3e83b0e2-0827-4c9d-95aa-8736a57d1d47`  
+**Title**: "Retest 10/10 default v1.5.8 + adjudikasi + cleanup (pengganti 8d678d57/3e4cdbbc)"  
+**Status**: RUNNING (claude-sonnet-5, 24 items as of 01:44 WIB)  
+**Note**: `3e83b0e2` is a T3 thread ID, NOT a git commit. Do not search for it in git.
 
-**Status**: The adjudikasi 10/10 retest results are NOT available. Either:
-1. The commit hash `3e83b0e2` is incorrect, OR
-2. The retest thread has not yet produced/pushed its results
-
-**Impact**: Cannot finalize scorecard without adjudikasi numbers. Per Samuel's gate:
+**Impact**: Cannot finalize scorecard until this thread produces final adjudikasi numbers. Per Samuel's gate:
 - precision >=95%
 - detection >=95%
 - severity 100%
@@ -110,11 +107,10 @@ Once adjudikasi 10/10 retest results are available:
 
 ## Report to Hermes
 
-**Status**: BLOCKED — awaiting adjudikasi 10/10 retest at commit `3e83b0e2`  
-**Blocker**: Commit does not exist on GitHub (404)  
-**Action needed**: Clarify correct commit hash OR wait for retest thread to produce results  
-**Not a limit issue**: This is a data availability blocker, not a provider limit  
-**Recommendation**: Check retest thread status, verify commit hash, or produce adjudikasi results
+**Status**: WAITING — T3 retest thread `3e83b0e2` still running  
+**Thread**: `mcp:3e83b0e2-0827-4c9d-95aa-8736a57d1d47` (claude-sonnet-5, full-access)  
+**Action**: Monitor thread; once it settles with 10/10 adjudikasi numbers, resume scorecard finalization, PR #153 merge, Confluence sync  
+**Correction**: `3e83b0e2` is a T3 thread ID, not a git commit. Previous 404 search was incorrect.
 
 ---
 
