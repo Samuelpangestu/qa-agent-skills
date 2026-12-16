@@ -582,3 +582,17 @@ Audit complete for501!685@93261146588b5503c92e5d3e43e9c5fc63f03cf2 and281!458@d0
 Reports: docs/reports/mr685-93261146/audit.md and docs/reports/mr458-d0fefb93/audit.md; machine receipts and full ledgers adjacent. Prior !685@629e308a is not current. Developer MRs untouched, captured unresolved threads0 each; HB frozen; dirty parent preserved. No standards/flow/product/rule/skill/core/tag/pin changes. Docs PR publication/merge verification pending; follow-up completion receipt will record actual SHA and checks. No dummy cleanup in scope.
 
 This complete audit supersedes the preceding 23:26 spot-check classification: !685 parent-traversal suggestion has no supported present violation (1 TP/1 FP, not2 TP); !458 grouped SQL row duplicates twelve sinks (12 unique BLOCKERs, not13). All110 R9 method rows are individually source-verified in the ledger; two readiness BLOCKERs and the remaining misses are now adjudicated. The 23:26 partial counts remain historical only.
+
+## 17 Dec 2026, 00:11 WIB: scheduled task f406bd99 — v1.5.7 first run, n=0
+
+Task prompt bumped to v1.5.7 (immutable `6b0abcab0068366f91fa41e0c6a3f7a47cc4c2f2`, tag `81a2e45e...`) by another process; binding (`mcp:f2ee8f00-...`) unchanged from the 16 Dec rebind. Ran the mandated `v157_monitor_batch.py` first: `batch_complete: true` (heartbeat authoritative), thread/task binding matched, fresh report+inventory sha256-verified.
+
+Its default `ROOT` points at the shared release worktree `/Users/qainadigital/.t3/worktrees/qa-agent-skills/t3-8b9b17f1-aaf1536079d76176` (branch `release/v157-live-rollout`, HEAD already at origin/main `53ce0da`). That worktree carries other in-progress, uncommitted release-owner files (pin receipts, Confluence drafts, dummy manifests) — left untouched; only this run's two new report files were copied out into a separate clean worktree and committed here, per the existing "don't reset shared roots" rule.
+
+**Result: n=0.** All 12 open developer MRs (`501!685/684/683/679/678/677/663/647`, `281!506/458/453/452`) checked live — none has an exact-v1.5.7-ref review at its current full head yet (v1.5.7 was pinned only ~2 minutes before this run, 17:09:44–47 UTC vs batch at 17:11–17:12 UTC). `adjudication_required: false`. Gate scorecard: 0/7 proven (0%), NO-GO insufficient evidence — expected for a freshly pinned rules_ref, not a regression.
+
+v1.5.6 stratum (`!678`/`!679`) and v1.5.7 kept as separate cohorts per the task's own instruction; no denominators combined.
+
+Batas: GET-only, no comment/rerun/merge/close/dummy/tag/pin mutation this cycle; no credentials/OTP/tokens; 281!466 and HariBahagia untouched; hourly schedule/binding unchanged.
+
+Outbox: `outbox/v157-monitor-001113-17dec2026.md`.
