@@ -1,0 +1,102 @@
+[
+  {
+    "project": 501,
+    "iid": 678,
+    "head": "722ac2a32b01e768ea2da81d04684b11694e3067",
+    "stable": true,
+    "state": "opened",
+    "notes_count": 28,
+    "discussions_count": 27,
+    "reviews": [
+      {
+        "note_id": 90894,
+        "rules_ref": "v1.5.6",
+        "reviewed_sha": "722ac2a32b01e768ea2da81d04684b11694e3067",
+        "created_at": "2026-12-16T09:28:40.646Z",
+        "available": true,
+        "body_sha256": "5baccec2721edc1aa3f791e2d7754c862e2fed8fd4b87c7a9f0ba1cba923caec"
+      }
+    ],
+    "observed_at": "2026-12-16T14:59:39.927267+00:00"
+  },
+  {
+    "project": 501,
+    "iid": 679,
+    "head": "7bf3951e1e1f9fd75d505c60f8f1e20c5ed481e7",
+    "stable": true,
+    "state": "opened",
+    "notes_count": 40,
+    "discussions_count": 27,
+    "reviews": [
+      {
+        "note_id": 90798,
+        "rules_ref": "v1.5.6",
+        "reviewed_sha": "7bf3951e1e1f9fd75d505c60f8f1e20c5ed481e7",
+        "created_at": "2026-12-16T08:41:38.316Z",
+        "available": true,
+        "body_sha256": "d20200e62f272fa978ba2800781f9ba191fccb755055a9e2167cf51f21c0af10"
+      }
+    ],
+    "observed_at": "2026-12-16T14:59:42.126402+00:00"
+  },
+  {
+    "project": 501,
+    "iid": 685,
+    "head": "93261146588b5503c92e5d3e43e9c5fc63f03cf2",
+    "stable": true,
+    "state": "opened",
+    "notes_count": 17,
+    "discussions_count": 14,
+    "reviews": [
+      {
+        "note_id": 91038,
+        "rules_ref": "v1.5.6",
+        "reviewed_sha": "93261146588b5503c92e5d3e43e9c5fc63f03cf2",
+        "created_at": "2026-12-16T11:55:49.952Z",
+        "available": true,
+        "body_sha256": "98f7cfa0b5590fc8535bc7e14220c50c6049519a6fe6c26262d26143bdb3bf58"
+      }
+    ],
+    "observed_at": "2026-12-16T14:59:44.093092+00:00"
+  },
+  {
+    "project": 281,
+    "iid": 458,
+    "head": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+    "stable": true,
+    "state": "opened",
+    "notes_count": 22,
+    "discussions_count": 22,
+    "reviews": [
+      {
+        "note_id": 91161,
+        "rules_ref": "v1.5.6",
+        "reviewed_sha": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+        "created_at": "2026-12-16T14:50:29.854Z",
+        "available": true,
+        "body_sha256": "1098fc2043dddb63c7e60dec0613c8d76fe74b95730e8f3898dc6aaac187574f"
+      }
+    ],
+    "observed_at": "2026-12-16T14:59:46.245689+00:00"
+  },
+  {
+    "project": 501,
+    "iid": 684,
+    "head": "a7fb189126022d6d2af8d0e37d527daf483473f2",
+    "stable": true,
+    "state": "opened",
+    "notes_count": 7,
+    "discussions_count": 7,
+    "reviews": [
+      {
+        "note_id": 90898,
+        "rules_ref": "v1.5.5",
+        "reviewed_sha": "a7fb189126022d6d2af8d0e37d527daf483473f2",
+        "created_at": "2026-12-16T09:30:09.095Z",
+        "available": true,
+        "body_sha256": "45b565ded426f04b48b1cd77a81b9ca42a692e63de97e9f4cc8085d1c07da3cd"
+      }
+    ],
+    "observed_at": "2026-12-16T14:59:49.350344+00:00"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "captured_at_utc": "2026-12-16T16:36:33.563176+00:00",
+  "sha": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+  "base_sha": "dc053e84c34a46b41c384722c6d68ad3537859c7",
+  "api_collapsed_files": [
+    "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java"
+  ],
+  "full_diff_source": "git diff --binary base head",
+  "developer_mr_mutations": 0
+}

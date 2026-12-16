@@ -8,7 +8,8 @@ Usage:
     python3 review.py --help
 
 This script runs a bounded subset of pattern checks for developers before MR.
-Contextual MR review, execution evidence and dependency tracing are separate.
+Execution evidence requires --mr-context with an inspected complete inventory;
+source-only scans do not establish evidence completeness or dependency behavior.
 
 Exit codes:
     0 — no BLOCKER found
@@ -140,7 +141,7 @@ def check_hardcoded_credentials(content: str, filepath: str) -> List[Finding]:
     findings = []
     credential = re.compile(
         r'''(?<![\w])(?P<key_quote>["']?)(?P<key>password|secret|api[_-]?key|token)'''
-        r'''(?P=key_quote)\s*[:=]\s*(?P<quote>["'])(?P<value>(?:\\.|(?!(?P=quote))[^\\\n])*)(?P=quote)''',
+        r'''(?P=key_quote)\s*(?::\s*string\s*)?[:=]\s*(?P<quote>["'])(?P<value>(?:\\.|(?!(?P=quote))[^\\\n])*)(?P=quote)''',
         re.IGNORECASE,
     )
     for match in credential.finditer(content):
@@ -233,6 +234,31 @@ def check_locator_uniqueness(content: str, filepath: str) -> List[Finding]:
             suggestion=f"Use more specific selector: form#login .{class_name} or getByRole('button', {{ name: 'Submit' }})"
         ))
     
+    # Page-wide icon structure supplies no identity or container constraint.
+    # Check executable actions only; a visibility read does not select a target.
+    masked = mask_js_literals(content)
+    pattern = re.compile(
+        r"\b(?P<locator>page\s*\.locator\s*\(\s*(?P<quote>['\"])"
+        r"button:has\(svg\.[\w-]+\)(?P=quote)\s*\))"
+        r"\s*\.(?:click|dblclick|tap|hover|focus|press)\s*\(")
+    for match in pattern.finditer(content):
+        if masked[match.start():match.start() + 4] != 'page':
+            continue
+        locator = match.group('locator')
+        # An explicit count assertion in the same straight-line block proves uniqueness.
+        prefix = content[:match.start()]
+        boundary = max(prefix.rfind('{'), prefix.rfind('}'))
+        proof = re.search(r'expect\(\s*' + re.escape(locator) + r'(?:\s*,[^;]+)?\s*\)\s*\.toHaveCount\(\s*1\s*\)\s*;\s*await\s*$', prefix[boundary + 1:])
+        if proof and masked[boundary + 1 + proof.start():].lstrip().startswith('expect'):
+            continue
+        line = content[:match.start()].count('\n') + 1
+        findings.append(Finding(
+            rule_id="R15", severity=WARNING,
+            title="Page-wide action locator has unverified uniqueness",
+            location=f"{filepath}:{line}", evidence=match.group(0),
+            impact="Uniqueness is unverified; this does not establish an actual strict-mode failure",
+            suggestion="Provide DOM/count evidence of uniqueness or scope to the verified form/dialog; do not guess an accessible name or add first()",
+        ))
     return findings
 
 
@@ -301,7 +327,7 @@ def check_execution_tag(content: str, filepath: str) -> List[Finding]:
             if '@daily' in line and 'Scenario:' in line:
                 findings.append(Finding(
                     rule_id="R4",
-                    severity=WARNING,
+                    severity=SUGGESTION,
                     title="Execution tag may not follow Automation Contract",
                     location=f"{filepath}:{i}",
                     evidence=line.strip(),
@@ -323,12 +349,12 @@ def check_execution_tag(content: str, filepath: str) -> List[Finding]:
             line_num = content[:match.start()].count('\n') + 1
             findings.append(Finding(
                 rule_id="R4",
-                severity=WARNING,
+                severity=SUGGESTION,
                 title="Missing execution tag in test",
                 location=f"{filepath}:{line_num}",
                 evidence=f"Test title: '{test_title}'",
-                impact="Tests should have execution tags (@e2e, @regression, @smoke, etc.) for proper test categorization and filtering",
-                suggestion="Add execution tag to test title: test('@e2e should login successfully', async ({ page }) => { ... })"
+                impact="Execution tag is absent; registry/contract is unavailable, so pipeline impact is unverified",
+                suggestion="Verify the registered execution contract before choosing a tag; do not infer it from the folder"
             ))
     
     return findings
@@ -469,7 +495,7 @@ def check_missing_step_annotation(content: str, filepath: str) -> List[Finding]:
 
 def check_empty_catch_typescript(content: str, filepath: str) -> List[Finding]:
     """R23: Empty catch blocks; R11 is reserved for exact error messages."""
-    if not filepath.endswith(('.ts', '.tsx', '.js')):
+    if not filepath.endswith(('.ts', '.tsx', '.js', '.java')):
         return []
     findings = []
     for match in re.finditer(r'\bcatch\s*(\([^)]*\))?\s*\{\s*\}', mask_js_literals(content)):
@@ -1404,10 +1430,18 @@ def check_non_descriptive_test_name(content: str, filepath: str) -> List[Finding
     is_java = filepath.endswith('.java')
     
     if is_java:
-        java_test_pattern = re.compile(r'@Test\s+(?:public\s+)?void\s+(\w+)\s*\(', re.MULTILINE)
+        java_test_pattern = re.compile(
+            r'(?:@(?:\w+\.)*\w+(?:\s*\(\s*"(?:\\.|[^"\\])*"\s*\))?\s+)*'
+            r'@Test\b(?:\s|/\*.*?\*/|//[^\n]*\n|'
+            r'@(?:\w+\.)*\w+(?:\s*\(\s*"(?:\\.|[^"\\])*"\s*\))?)*'
+            r'(?:public\s+)?void\s+(\w+)\s*\(', re.MULTILINE | re.DOTALL)
         for match in java_test_pattern.finditer(content):
+            if not re.search(r'@Test\b', mask_js_literals(content)[match.start():match.end()]):
+                continue
             method_name = match.group(1)
-            test_name = ' '.join(method_name.lower().split())
+            display = re.search(r'@(?:\w+\.)*DisplayName\(\s*"((?:\\.|[^"\\])*)"\s*\)', match.group())
+            name = display.group(1) if display else method_name
+            test_name = ' '.join(re.sub(r'(?<!\S)@[\w:-]+\b', '', name).lower().split())
             
             for pattern in non_descriptive_patterns:
                 if re.fullmatch(pattern, test_name, re.IGNORECASE):
@@ -1415,7 +1449,7 @@ def check_non_descriptive_test_name(content: str, filepath: str) -> List[Finding
                     findings.append(Finding(
                         rule_id="R27",
                         severity=WARNING,
-                        title=f"Non-descriptive test name: '{method_name}'",
+                        title=f"Non-descriptive test name: '{name}'",
                         location=f"{filepath}:{line_num}",
                         evidence=f"@Test void {method_name}()",
                         impact="Non-descriptive test names make debugging and test reports harder to understand",
@@ -1587,6 +1621,75 @@ def check_duplicate_test_steps(content: str, filepath: str) -> List[Finding]:
     return findings
 
 
+def check_execution_evidence(context: dict) -> List[Finding]:
+    """Evaluate a collector-supplied complete MR evidence inventory, never image presence."""
+    if not isinstance(context, dict) or context.get("inventory_complete") is not True:
+        raise ValueError("Execution evidence inventory is incomplete; no coverage verdict is possible")
+    sha, branch = context["head_sha"], context["branch"]
+    scope, runs = context["impacted_scope"], context["runs"]
+    if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}", sha) or not isinstance(branch, str) or not branch.strip():
+        raise ValueError("Full current head SHA and source branch are required")
+    if not isinstance(scope, list) or not scope or not all(isinstance(x, str) and x.strip() for x in scope):
+        raise ValueError("Explicit impacted scenario/helper-branch scope is required")
+    if not isinstance(runs, list) or not all(isinstance(run, dict) for run in runs):
+        raise ValueError("Runs must be an inspected evidence inventory")
+    covered = set()
+    for run in runs:
+        if (run.get("tested_sha") == sha and run.get("branch") == branch
+                and isinstance(run.get("command"), str) and run["command"].strip()
+                and run.get("result") == "PASS" and run.get("kind") == "scenario_execution"
+                and isinstance(run.get("scope"), list)
+                and all(isinstance(x, str) for x in run["scope"])):
+            covered.update(run["scope"])
+    missing = sorted(set(scope) - covered)
+    if not missing:
+        return []
+    return [Finding(
+        "R3", BLOCKER, "R3/R14 execution evidence is not bound to current impacted scope",
+        "MR evidence", "Missing current-head command/testedSHA/branch/result binding for: " + ", ".join(missing),
+        "Evidence completeness is unproven; this does not demonstrate a failed scenario run",
+        "Provide inspected scenario execution evidence binding command, full tested SHA, branch, result and affected scope",
+    )]
+
+
+def check_unescaped_literal_regex(content: str, filepath: str) -> List[Finding]:
+    """Bounded literal-to-regex check: a string option also passed to a literal-value action."""
+    # shortcut: direct properties at fill/rejectRenewal only; aliases and other sinks need contextual review.
+    if not filepath.endswith((".ts", ".tsx", ".js")):
+        return []
+    code = mask_js_literals(content)
+    findings = []
+    for match in re.finditer(r"\bnew\s+RegExp\s*\(", code):
+        parsed = call_arguments(code, match.end() - 1)
+        if not parsed or not parsed[1]:
+            continue
+        start, end = parsed[1][0]
+        expression = code[start:end].strip()
+        direct = re.fullmatch(r"([A-Za-z_$]\w*)\.([A-Za-z_$]\w*)\s*(?:\?\?\s*x\s*)?", expression)
+        if not direct:
+            continue
+        owner, field = direct.groups()
+        # Require string typing and a second, literal-value use, not an explicit regex API.
+        if not re.search(r"\b" + re.escape(field) + r"\??\s*:\s*string\b", code):
+            continue
+        literal_use = False
+        for action in re.finditer(r"\.(?:fill|rejectRenewal)\s*\(", code):
+            call = call_arguments(code, action.end() - 1)
+            if call and any(re.fullmatch(re.escape(owner + "." + field) + r"\s*(?:\?\?\s*x\s*)?", code[a:b].strip()) for a, b in call[1]):
+                literal_use = True
+                break
+        if not literal_use:
+            continue
+        line = content[:match.start()].count("\n") + 1
+        findings.append(Finding(
+            "R17", WARNING, "Literal string value is interpreted as an unescaped regular expression",
+            f"{filepath}:{line}", content[start:end].strip(),
+            "Regex metacharacters can change the expected literal match or throw SyntaxError, weakening the test oracle",
+            "Escape the literal value before constructing RegExp, or use a literal string comparison",
+        ))
+    return findings
+
+
 def review_file(filepath: str) -> List[Finding]:
     """Run all checks on a single file"""
     try:
@@ -1604,6 +1707,7 @@ def review_content(content: str, filepath: str) -> List[Finding]:
     findings.extend(check_hardcoded_urls(content, filepath))
     findings.extend(check_hardcoded_credentials(content, filepath))
     findings.extend(check_vacuous_assertion(content, filepath))
+    findings.extend(check_unescaped_literal_regex(content, filepath))
     findings.extend(check_locator_uniqueness(content, filepath))
     findings.extend(check_boilerplate_duplication(content, filepath))
     findings.extend(check_execution_tag(content, filepath))
@@ -1733,12 +1837,13 @@ def main():
     parser = argparse.ArgumentParser(description="AI Review Self-Check CLI")
     parser.add_argument("--self", dest="self_check", metavar="PATH", help="Check local files/directory before MR")
     parser.add_argument("--diff", dest="diff_file", metavar="DIFF_FILE", help="Check files listed in a diff/patch file")
+    parser.add_argument("--mr-context", metavar="JSON", help="Inspected complete MR evidence inventory (command/tested SHA/branch/scope)")
     parser.add_argument("--json", action="store_true", help="Output as JSON")
     parser.add_argument("--quiet", "-q", action="store_true", help="Only show summary")
     
     args = parser.parse_args()
     
-    if not args.self_check and not args.diff_file:
+    if not args.self_check and not args.diff_file and not args.mr_context:
         parser.print_help()
         sys.exit(1)
     
@@ -1755,6 +1860,13 @@ def main():
             else:
                 findings.extend(review_path(p))
     
+    if args.mr_context:
+        try:
+            with open(args.mr_context, encoding="utf-8") as evidence_file:
+                findings.extend(check_execution_evidence(json.load(evidence_file)))
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            parser.error(str(error))
+
     # Output
     if args.json:
         print(json.dumps([f.to_dict() for f in findings], indent=2))

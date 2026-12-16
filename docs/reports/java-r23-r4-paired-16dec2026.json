@@ -1,0 +1,570 @@
+{
+  "baseline": {
+    "target": "bc136ffcac13dc7630502462d3b1d9ae90110827",
+    "module_sha256": {
+      "review": "c0eccc396ae1f652be5e47eb8a714897b5fe5d4cd39c747af2d4bd98bdc78093",
+      "severity_table": "f0e13a09a5162925597e5351993d4fbd70ac3c5cc421344ff37ffea04d61421e",
+      "consumer_output": "a4bef228f870b739477f98965f789ccaa2ce61b54af9a53bbcf6d6df34a70797"
+    },
+    "historical": {
+      "files": 16,
+      "files_with_findings": 11,
+      "counts": {
+        "R28": 24,
+        "R4": 2
+      },
+      "adjudicated_anchor_matches": {
+        "R28": 24,
+        "R4": 2
+      },
+      "scans": {
+        "test/phase2/negative/test-clean-assertions.spec.ts": [
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 14
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 15
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 16
+          }
+        ],
+        "test/phase2/negative/test-clean-catch-handling.spec.ts": [
+          {
+            "rule": "R4",
+            "severity": "WARNING",
+            "line": 6
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 17
+          }
+        ],
+        "test/phase2/negative/test-clean-english-content.spec.ts": [],
+        "test/phase2/negative/test-clean-english.spec.ts": [
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 17
+          }
+        ],
+        "test/phase2/negative/test-clean-env-variables.spec.ts": [
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 20
+          }
+        ],
+        "test/phase2/negative/test-clean-first-usage.spec.ts": [
+          {
+            "rule": "R4",
+            "severity": "WARNING",
+            "line": 6
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 11
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 16
+          }
+        ],
+        "test/phase2/negative/test-clean-helper.spec.ts": [
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 16
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 21
+          }
+        ],
+        "test/phase2/negative/test-clean-locators.spec.ts": [
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 14
+          }
+        ],
+        "test/phase2/negative/test-clean-redaction-placeholders.spec.ts": [],
+        "test/phase2/negative/test-clean-return-types.spec.ts": [],
+        "test/phase2/negative/test-clean-step-annotation.java": [],
+        "test/phase2/negative/test-clean-thread-sleep.java": [],
+        "tests/clean-batch-1.spec.ts": [
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 6
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 11
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 17
+          }
+        ],
+        "tests/clean-batch-2.spec.ts": [
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 8
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 14
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 21
+          }
+        ],
+        "tests/clean-batch-3.spec.ts": [
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 7
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 13
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 19
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 20
+          }
+        ],
+        "tests/clean-test-no-violations.spec.ts": [
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 11
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 12
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 18
+          }
+        ]
+      }
+    },
+    "controlled": {
+      "detected": 7,
+      "expected": 8,
+      "normalizer_detected": 7,
+      "rows": [
+        {
+          "project": 501,
+          "rule": "R10-URL",
+          "detected": true,
+          "normalizer_detected": true,
+          "sha256": "d6d32446f54d7a735bcd615cb8e48f095e9b50feaaaf3bf80268a1c812c1a7ac"
+        },
+        {
+          "project": 501,
+          "rule": "R23",
+          "detected": true,
+          "normalizer_detected": true,
+          "sha256": "6808ac2ff22a4f0a0394b06ea735ea8a37834eca9bdec70d492744534def7025"
+        },
+        {
+          "project": 501,
+          "rule": "R28",
+          "detected": true,
+          "normalizer_detected": true,
+          "sha256": "b0db8bcb27886d527d3fd27ded38b4e9fa3781cf8de0335def8891ccc342cd6f"
+        },
+        {
+          "project": 501,
+          "rule": "R27",
+          "detected": true,
+          "normalizer_detected": true,
+          "sha256": "252b648b96a8823bc9e770d1370e511ba0c345a4da57eef16aecd104ae0366c0"
+        },
+        {
+          "project": 281,
+          "rule": "R10-URL",
+          "detected": true,
+          "normalizer_detected": true,
+          "sha256": "41daab557c0222804c93b84bfa5901b944c8247cc642e3a97dca7ca67ce27954"
+        },
+        {
+          "project": 281,
+          "rule": "R23",
+          "detected": false,
+          "normalizer_detected": false,
+          "sha256": "8213ce69991f87d8941e66d2768bf3ac7c387431810d10d65b2e69f5dd090ea6"
+        },
+        {
+          "project": 281,
+          "rule": "R28",
+          "detected": true,
+          "normalizer_detected": true,
+          "sha256": "463a6e9202b5cc5ec8c4bca618d91f7ed58a9e34cb6b2a107dc7dceb1b12a17c"
+        },
+        {
+          "project": 281,
+          "rule": "R27",
+          "detected": true,
+          "normalizer_detected": true,
+          "sha256": "39889e315148da597c2dc1939852f642fac60a2ea2e88fe5bad44f847bfaf7b7"
+        }
+      ],
+      "clean_controls": [
+        {
+          "project": 501,
+          "findings": 0,
+          "normalizer_findings": 0,
+          "sha256": "e464683964cbd4227f5cf7224a50902b45b02f2dfb1586988be836d2db93cac4"
+        },
+        {
+          "project": 281,
+          "findings": 0,
+          "normalizer_findings": 0,
+          "sha256": "b089471be2abc2b18bbd6088289ce4c2088b96704812d3d02d81ef396c7efab1"
+        }
+      ]
+    },
+    "mr685_local_summary_replay": {
+      "counts": {
+        "BLOCKER": 0,
+        "WARNING": 1,
+        "SUGGESTION": 12
+      },
+      "inline_rule_counts": {
+        "R28": 12,
+        "R15": 1
+      },
+      "sources_sha256": {
+        "tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts": "8188dc9644b13f1e195b5fd71c32a6b2e044ea71591c0fd14c7edf489feb1f0b",
+        "tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts": "a833a73f11e2cd199afdf68168ed16d622addc88352ffcee992d96382ee0b114"
+      }
+    },
+    "mr678_audited_anchor_matches": {
+      "R28": 37,
+      "R29": 0
+    }
+  },
+  "changed": {
+    "target": "working-tree",
+    "module_sha256": {
+      "review": "f02b9d81679a6ca3e5cd3a3478b362ae85f3d98100a737614bef5a927030b04e",
+      "severity_table": "e699b9c7d3bbbbd84af6d68d5457c4ad390925f0e8dd840278be0e9836fb8457",
+      "consumer_output": "252f507f29bc737f3e092aac48d9eac27237d438277fdcde5e5550b55976c86d"
+    },
+    "historical": {
+      "files": 16,
+      "files_with_findings": 12,
+      "counts": {
+        "R28": 24,
+        "R4": 2,
+        "R23": 1
+      },
+      "adjudicated_anchor_matches": {
+        "R28": 24
+      },
+      "scans": {
+        "test/phase2/negative/test-clean-assertions.spec.ts": [
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 14
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 15
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 16
+          }
+        ],
+        "test/phase2/negative/test-clean-catch-handling.spec.ts": [
+          {
+            "rule": "R4",
+            "severity": "SUGGESTION",
+            "line": 6
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 17
+          }
+        ],
+        "test/phase2/negative/test-clean-english-content.spec.ts": [],
+        "test/phase2/negative/test-clean-english.spec.ts": [
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 17
+          }
+        ],
+        "test/phase2/negative/test-clean-env-variables.spec.ts": [
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 20
+          }
+        ],
+        "test/phase2/negative/test-clean-first-usage.spec.ts": [
+          {
+            "rule": "R4",
+            "severity": "SUGGESTION",
+            "line": 6
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 11
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 16
+          }
+        ],
+        "test/phase2/negative/test-clean-helper.spec.ts": [
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 16
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 21
+          }
+        ],
+        "test/phase2/negative/test-clean-locators.spec.ts": [
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 14
+          }
+        ],
+        "test/phase2/negative/test-clean-redaction-placeholders.spec.ts": [],
+        "test/phase2/negative/test-clean-return-types.spec.ts": [],
+        "test/phase2/negative/test-clean-step-annotation.java": [],
+        "test/phase2/negative/test-clean-thread-sleep.java": [
+          {
+            "rule": "R23",
+            "severity": "WARNING",
+            "line": 25
+          }
+        ],
+        "tests/clean-batch-1.spec.ts": [
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 6
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 11
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 17
+          }
+        ],
+        "tests/clean-batch-2.spec.ts": [
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 8
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 14
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 21
+          }
+        ],
+        "tests/clean-batch-3.spec.ts": [
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 7
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 13
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 19
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 20
+          }
+        ],
+        "tests/clean-test-no-violations.spec.ts": [
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 11
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 12
+          },
+          {
+            "rule": "R28",
+            "severity": "SUGGESTION",
+            "line": 18
+          }
+        ]
+      }
+    },
+    "controlled": {
+      "detected": 8,
+      "expected": 8,
+      "normalizer_detected": 8,
+      "rows": [
+        {
+          "project": 501,
+          "rule": "R10-URL",
+          "detected": true,
+          "normalizer_detected": true,
+          "sha256": "d6d32446f54d7a735bcd615cb8e48f095e9b50feaaaf3bf80268a1c812c1a7ac"
+        },
+        {
+          "project": 501,
+          "rule": "R23",
+          "detected": true,
+          "normalizer_detected": true,
+          "sha256": "6808ac2ff22a4f0a0394b06ea735ea8a37834eca9bdec70d492744534def7025"
+        },
+        {
+          "project": 501,
+          "rule": "R28",
+          "detected": true,
+          "normalizer_detected": true,
+          "sha256": "b0db8bcb27886d527d3fd27ded38b4e9fa3781cf8de0335def8891ccc342cd6f"
+        },
+        {
+          "project": 501,
+          "rule": "R27",
+          "detected": true,
+          "normalizer_detected": true,
+          "sha256": "252b648b96a8823bc9e770d1370e511ba0c345a4da57eef16aecd104ae0366c0"
+        },
+        {
+          "project": 281,
+          "rule": "R10-URL",
+          "detected": true,
+          "normalizer_detected": true,
+          "sha256": "41daab557c0222804c93b84bfa5901b944c8247cc642e3a97dca7ca67ce27954"
+        },
+        {
+          "project": 281,
+          "rule": "R23",
+          "detected": true,
+          "normalizer_detected": true,
+          "sha256": "8213ce69991f87d8941e66d2768bf3ac7c387431810d10d65b2e69f5dd090ea6"
+        },
+        {
+          "project": 281,
+          "rule": "R28",
+          "detected": true,
+          "normalizer_detected": true,
+          "sha256": "463a6e9202b5cc5ec8c4bca618d91f7ed58a9e34cb6b2a107dc7dceb1b12a17c"
+        },
+        {
+          "project": 281,
+          "rule": "R27",
+          "detected": true,
+          "normalizer_detected": true,
+          "sha256": "39889e315148da597c2dc1939852f642fac60a2ea2e88fe5bad44f847bfaf7b7"
+        }
+      ],
+      "clean_controls": [
+        {
+          "project": 501,
+          "findings": 0,
+          "normalizer_findings": 0,
+          "sha256": "e464683964cbd4227f5cf7224a50902b45b02f2dfb1586988be836d2db93cac4"
+        },
+        {
+          "project": 281,
+          "findings": 0,
+          "normalizer_findings": 0,
+          "sha256": "b089471be2abc2b18bbd6088289ce4c2088b96704812d3d02d81ef396c7efab1"
+        }
+      ]
+    },
+    "mr685_local_summary_replay": {
+      "counts": {
+        "BLOCKER": 0,
+        "WARNING": 1,
+        "SUGGESTION": 12
+      },
+      "inline_rule_counts": {
+        "R28": 12,
+        "R15": 1
+      },
+      "sources_sha256": {
+        "tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts": "8188dc9644b13f1e195b5fd71c32a6b2e044ea71591c0fd14c7edf489feb1f0b",
+        "tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts": "a833a73f11e2cd199afdf68168ed16d622addc88352ffcee992d96382ee0b114"
+      }
+    },
+    "mr678_audited_anchor_matches": {
+      "R28": 37,
+      "R29": 0
+    }
+  },
+  "guard": {
+    "path": "/Users/qainadigital/web-test-core/scripts/ai_review_inline.py",
+    "sha256": "19f74a325b03213f74405acbfa0579bb536466ae4155bf53d9aa78a023477831",
+    "scope": "local read-only import, no live core attestation"
+  },
+  "limits": [
+    "Local static and captured-output replay only; no consumer jobs or organic post-fix observation",
+    "No model execution; prompt efficacy unmeasured",
+    "Controlled 8-target replay does not establish live 8/8 consumer detection",
+    "Historical R4 WARNINGs are compared at their original severity; inspect changed scans for corrected SUGGESTION anchors",
+    "Source snapshots external/read-only; only hashes and counts published"
+  ]
+}

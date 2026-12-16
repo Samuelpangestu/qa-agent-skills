@@ -1,0 +1,882 @@
+[
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 67,
+    "preceding": [
+      "",
+      "    @When(\"client checks knowledge title availability for a new title\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 74,
+    "preceding": [
+      "",
+      "    @When(\"client finds an existing knowledge title for title check\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 106,
+    "preceding": [
+      "",
+      "    @When(\"client checks knowledge title availability for the created existing title\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 111,
+    "preceding": [
+      "",
+      "    @When(\"client checks knowledge title availability for the created existing title in different casing\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 117,
+    "preceding": [
+      "",
+      "    @When(\"client checks knowledge title availability for the created existing title with surrounding spaces\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 123,
+    "preceding": [
+      "",
+      "    @When(\"client checks knowledge title availability for the created existing title excluding its own id\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 133,
+    "preceding": [
+      "",
+      "    @When(\"client checks knowledge title without the title parameter\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 138,
+    "preceding": [
+      "",
+      "    @When(\"client checks knowledge title with an empty title\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 143,
+    "preceding": [
+      "",
+      "    @When(\"client checks knowledge title with a 151-character title\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 148,
+    "preceding": [
+      "",
+      "    @And(\"client verifies knowledge title is available\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 153,
+    "preceding": [
+      "",
+      "    @And(\"client verifies knowledge title is unavailable\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 160,
+    "preceding": [
+      "",
+      "    @When(\"client creates a knowledge draft with generated title only\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 171,
+    "preceding": [
+      "",
+      "    @When(\"client creates a knowledge draft with all optional fields\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 182,
+    "preceding": [
+      "",
+      "    @When(\"client updates the created knowledge draft with valid data\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 197,
+    "preceding": [
+      "",
+      "    @And(\"client verifies the created knowledge draft detail reflects the update\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 222,
+    "preceding": [
+      "",
+      "    @When(\"client sends a knowledge draft with payload variant {string}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 234,
+    "preceding": [
+      "",
+      "    @When(\"client submits a valid document knowledge\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 239,
+    "preceding": [
+      "",
+      "    @When(\"client submits a valid video knowledge\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 244,
+    "preceding": [
+      "",
+      "    @When(\"client submits the created knowledge draft for review\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 261,
+    "preceding": [
+      "",
+      "    @When(\"client submits a valid document knowledge with keyword count {int}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 271,
+    "preceding": [
+      "",
+      "    @When(\"client sends a knowledge submission with payload variant {string}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 281,
+    "preceding": [
+      "",
+      "    @And(\"client verifies knowledge response status is {string}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 293,
+    "preceding": [
+      "",
+      "    @And(\"client verifies knowledge response id matches the created draft\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 304,
+    "preceding": [
+      "",
+      "    @And(\"client verifies knowledge response has an id\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 316,
+    "preceding": [
+      "",
+      "    @And(\"client cleans up created knowledge\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+    "line": 323,
+    "preceding": [
+      "    // Purges created KMS knowledge even when a scenario fails before its explicit cleanup step.",
+      "    @After(value = \"@knowledge-authoring\", order = 20000)"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 86,
+    "preceding": [
+      "",
+      "    @When(\"client creates and submits a reviewable knowledge\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 100,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves the prepared knowledge history as ASN\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 109,
+    "preceding": [
+      "",
+      "    @And(\"client verifies my knowledge history contains the submission action\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 135,
+    "preceding": [
+      "",
+      "    @When(\"client creates a knowledge draft as CoE\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 145,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves the CoE draft history as ASN\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 154,
+    "preceding": [
+      "",
+      "    @And(\"client verifies reviewer identities are masked in my knowledge history\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 182,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves history for a nonexistent knowledge\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 191,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves review submissions with default parameters\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 197,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves review submissions with page 1 and pageSize 10\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 204,
+    "preceding": [
+      "",
+      "    @When(\"client filters review submissions by status {string}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 212,
+    "preceding": [
+      "",
+      "    @When(\"client searches review submissions using a matching keyword\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 228,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves review submissions with pageSize {int}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 235,
+    "preceding": [
+      "",
+      "    @And(\"client verifies every review submission has status {string}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 250,
+    "preceding": [
+      "",
+      "    @And(\"client verifies every review submission matches the search keyword\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 266,
+    "preceding": [
+      "",
+      "    @And(\"client verifies review submission pagination matches page {int} and size {int}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 282,
+    "preceding": [
+      "",
+      "    @When(\"client collects a review submission id\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 296,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves the collected review submission detail\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 304,
+    "preceding": [
+      "",
+      "    @And(\"client verifies review submission detail has required fields\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 337,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves the prepared submission review detail as {string}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 346,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves review submission detail for a nonexistent id\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 355,
+    "preceding": [
+      "",
+      "    @When(\"client submits an approve action on the prepared submission as {string}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 364,
+    "preceding": [
+      "",
+      "    @When(\"client submits an approve action on a nonexistent submission as {string}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 372,
+    "preceding": [
+      "",
+      "    @When(\"client submits a reject action on the prepared submission as {string} with payload variant {string}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 377,
+    "preceding": [
+      "",
+      "    @When(\"client submits a request-revision action on the prepared submission as {string} with payload variant {string}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 391,
+    "preceding": [
+      "",
+      "    @And(\"client verifies review action status is {string}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 403,
+    "preceding": [
+      "",
+      "    @And(\"client verifies review action notes match the submitted notes\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 415,
+    "preceding": [
+      "",
+      "    @And(\"client verifies the prepared submission status as {string} is {string}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 433,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves the prepared submission review history as {string}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 442,
+    "preceding": [
+      "",
+      "    @And(\"client verifies review history contains the submission action\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 464,
+    "preceding": [
+      "",
+      "    @And(\"client verifies review history exposes reviewer identities\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 487,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves review history for a nonexistent submission\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 496,
+    "preceding": [
+      "",
+      "    @And(\"client cleans up review test data\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+    "line": 501,
+    "preceding": [
+      "",
+      "    @After(value = \"@knowledge-review\", order = 20000)"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 90,
+    "preceding": [
+      "",
+      "    @When(\"client validates a supported YouTube video URL\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 96,
+    "preceding": [
+      "",
+      "    @When(\"client validates a supported Google Drive video URL\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 102,
+    "preceding": [
+      "",
+      "    @When(\"client validates a video URL from an unsupported domain\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 107,
+    "preceding": [
+      "",
+      "    @When(\"client validates a malformed video URL\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 112,
+    "preceding": [
+      "",
+      "    @When(\"client validates a video request without the URL field\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 118,
+    "preceding": [
+      "",
+      "    @And(\"client verifies video URL is accepted as a supported source\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 133,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves the priority program master list\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 139,
+    "preceding": [
+      "",
+      "    @When(\"client searches priority programs using a matching keyword\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 154,
+    "preceding": [
+      "",
+      "    @And(\"client verifies every priority program matches the search keyword\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 169,
+    "preceding": [
+      "",
+      "    @When(\"client searches priority programs using an unmatched keyword\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 178,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves the technical substance master list\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 184,
+    "preceding": [
+      "",
+      "    @When(\"client collects a technical substance instansi id\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 197,
+    "preceding": [
+      "",
+      "    @When(\"client filters technical substances by the collected instansi id\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 205,
+    "preceding": [
+      "",
+      "    @And(\"client verifies every technical substance belongs to the collected instansi\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 221,
+    "preceding": [
+      "",
+      "    @When(\"client searches technical substances using a matching keyword\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 240,
+    "preceding": [
+      "",
+      "    @And(\"client verifies every technical substance matches the search keyword\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 248,
+    "preceding": [
+      "",
+      "    @When(\"client filters technical substances by the collected instansi id and the search keyword\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 257,
+    "preceding": [
+      "",
+      "    @And(\"client verifies every technical substance matches both filters\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 277,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves my knowledge with default parameters\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 283,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves my knowledge with page 1 and pageSize 10\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 290,
+    "preceding": [
+      "",
+      "    @When(\"client searches my knowledge using a matching keyword\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 305,
+    "preceding": [
+      "",
+      "    @And(\"client verifies every my knowledge record matches the search keyword\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 320,
+    "preceding": [
+      "",
+      "    @When(\"client filters my knowledge by status {string}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 328,
+    "preceding": [
+      "",
+      "    @And(\"client verifies every my knowledge record has status {string}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 343,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves my knowledge with page {int}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 350,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves my knowledge with pageSize {int}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 357,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves my knowledge with sort_by {string}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 365,
+    "preceding": [
+      "",
+      "    @And(\"client verifies my knowledge pagination matches page {int} and size {int}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 381,
+    "preceding": [
+      "",
+      "    @When(\"client creates a draft for deletion\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 392,
+    "preceding": [
+      "",
+      "    @When(\"client deletes the created draft knowledge\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 400,
+    "preceding": [
+      "",
+      "    @And(\"client verifies the deleted knowledge detail is not found\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 412,
+    "preceding": [
+      "",
+      "    @When(\"client creates and submits a knowledge for deletion\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 425,
+    "preceding": [
+      "",
+      "    @When(\"client attempts to delete the submitted knowledge\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 433,
+    "preceding": [
+      "",
+      "    @And(\"client verifies the submitted knowledge still exists\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 447,
+    "preceding": [
+      "",
+      "    @When(\"client creates another user's knowledge draft\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 460,
+    "preceding": [
+      "",
+      "    @When(\"client attempts to delete another user's knowledge\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 468,
+    "preceding": [
+      "",
+      "    @When(\"client attempts to delete a nonexistent knowledge\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 477,
+    "preceding": [
+      "",
+      "    @When(\"client collects own knowledge id\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 491,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves own knowledge detail\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 499,
+    "preceding": [
+      "",
+      "    @And(\"client verifies own knowledge detail has required fields\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 521,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves another user's knowledge detail\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 529,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves a nonexistent knowledge detail\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 538,
+    "preceding": [
+      "",
+      "    @And(\"client cleans up supporting knowledge test data\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+    "line": 543,
+    "preceding": [
+      "",
+      "    @After(value = \"@knowledge-supporting\", order = 20000)"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java",
+    "line": 37,
+    "preceding": [
+      "",
+      "    @When(\"client uploads cover image {string}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java",
+    "line": 43,
+    "preceding": [
+      "",
+      "    @When(\"client uploads a cover image without a file\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java",
+    "line": 49,
+    "preceding": [
+      "",
+      "    @When(\"client uploads document {string}\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java",
+    "line": 55,
+    "preceding": [
+      "",
+      "    @When(\"client uploads a document without a file\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java",
+    "line": 61,
+    "preceding": [
+      "",
+      "    @And(\"client verifies the uploaded PPTX document was converted to PDF\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java",
+    "line": 78,
+    "preceding": [
+      "",
+      "    @When(\"client retrieves their CoE contributor status\")"
+    ]
+  },
+  {
+    "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java",
+    "line": 84,
+    "preceding": [
+      "",
+      "    @And(\"client verifies CoE contributor status is {string}\")"
+    ]
+  }
+]

@@ -18,11 +18,17 @@ jobs:
         run: python -m unittest discover -s test/phase3 -p 'test_*.py' -v
       - name: Check model-free audit monitoring
         run: python -m unittest discover -s test -p test_monitor_health.py -v
+      - name: Check scheduled batch identity and failure evidence
+        run: python -m unittest discover -s tests -p test_v156_monitor_batch.py -v
       - name: Re-run bounded detection lab
         run: |
           python test/phase3/run_detection_lab.py --output /tmp/detection-lab.json
           python -c "import json; r=json.load(open('/tmp/detection-lab.json')); assert r['positive_detected'] == r['positive_expected']; assert r['negative_control']['actual'] == 0; assert r['r10_regression']['exit_code'] == 0"
+      - name: Replay evidence binding and literal regex regressions
+        run: python test/phase3/measure_evidence_regex.py --baseline a21e287852572adef1813fe25b4de681e63218bd --output /tmp/evidence-regex-replay.json
       - uses: actions/upload-artifact@v4
         with:
           name: bounded-detection-lab
-          path: /tmp/detection-lab.json
+          path: |
+            /tmp/detection-lab.json
+            /tmp/evidence-regex-replay.json

@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.5.8] - 2026-12-17
+
+- Include PR #147 typed TypeScript credential literal detection, merged as 7280ac39 after the immutable v1.5.7 tag. Include PR #149 publication evidence and severity repairs, merged as a35ea70, on top of PR #148.
+- Preserve rule IDs, severity standards and acceptance thresholds. LAB/DUMMY acceptance and organic field confirmation use separate cohorts and denominators.
+- Consumer pins, exact-head live retests, monitor proof and Confluence readback require their own receipts. No v1.5.8 acceptance PASS is asserted by this metadata release.
+
+## [1.5.7] - 2026-12-16
+
+- Release the merged R13/R15/R27, Java R23/R4, contextual evidence-binding and literal-regex enforcement repairs through c71f71dd. No rule IDs, severity standards or acceptance gates change.
+- Accept the existing English standards heading in the legacy repository validator.
+- Correct plugin release metadata to 1.5.7; the existing v1.5.6 tag remains immutable.
+- Close v1.5.6 NO-GO and start a separate v1.5.7 organic baseline at n=0. Controlled local 8/8 is not live consumer or organic certification. Consumer rollout, live retest, monitoring and Confluence readback require separate receipts.
+
 ## [1.5.5] - 2026-12-15
 
 - Do not parse a file-scoped detector location as a line number in consumer normalization. File-scoped advice stays with contextual review; line-scoped findings at added lines still carry through with evidence.

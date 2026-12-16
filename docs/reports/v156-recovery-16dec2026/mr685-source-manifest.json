@@ -1,0 +1,30 @@
+{
+  "head": "93261146588b5503c92e5d3e43e9c5fc63f03cf2",
+  "summary": 91038,
+  "notes_count": 17,
+  "discussions_count": 14,
+  "diff_files": [
+    {
+      "new_path": "tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts",
+      "old_path": "tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts",
+      "collapsed": false,
+      "too_large": false
+    },
+    {
+      "new_path": "tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts",
+      "old_path": "tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts",
+      "collapsed": false,
+      "too_large": false
+    }
+  ],
+  "sources": [
+    {
+      "file": "tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts",
+      "sha256": "452914f99f2e229c6b8005866b7615e1f0d789d195fb8e83613db0944fe45ad7"
+    },
+    {
+      "file": "tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts",
+      "sha256": "fa294ff459a7b8d791a241fd4f41417d7ac4ac9332986604dcdeead7d386d09b"
+    }
+  ]
+}

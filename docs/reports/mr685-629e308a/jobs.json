@@ -1,0 +1,29 @@
+[
+  {
+    "id": 32180,
+    "name": "approval_gate",
+    "status": "failed",
+    "allow_failure": false,
+    "started_at": "2026-12-16T11:25:55.564Z",
+    "finished_at": "2026-12-16T11:25:56.517Z",
+    "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/jobs/32180"
+  },
+  {
+    "id": 32179,
+    "name": "static_checks",
+    "status": "success",
+    "allow_failure": false,
+    "started_at": "2026-12-16T11:25:42.439Z",
+    "finished_at": "2026-12-16T11:25:55.485Z",
+    "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/jobs/32179"
+  },
+  {
+    "id": 32178,
+    "name": "ai_code_review",
+    "status": "success",
+    "allow_failure": true,
+    "started_at": "2026-12-16T11:25:42.180Z",
+    "finished_at": "2026-12-16T11:27:32.585Z",
+    "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/jobs/32178"
+  }
+]

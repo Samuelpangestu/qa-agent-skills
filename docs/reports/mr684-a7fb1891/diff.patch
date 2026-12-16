@@ -1,0 +1,282 @@
+diff --git a/src/main/fixtures/pertamina/registration/RegistrationStep.ts b/src/main/fixtures/pertamina/registration/RegistrationStep.ts
+@@ -373,7 +373,7 @@ export async function clearDocumentNeedProcess(page: Page): Promise<void> {
+         await btnDelete.click();
+         await expect(
+             page.locator('.alert.alert-success')
+-        ).toHaveText('Dokumen telah dihapus dari daftar dokumen perlu diproses.');
++        ).toHaveText(/Dokumen telah dihapus dari daftar dokumen perlu diproses\./);
+         await expect(
+             page.locator('.box-header.with-border')
+                 .filter({hasText: 'Dokumen Perlu Diproses'})
+
+diff --git a/tests/speed/inadigital/cots/automationportal/pertamina/automation-portal/individual-signin.spec.ts b/tests/speed/inadigital/cots/automationportal/pertamina/automation-portal/individual-signin.spec.ts
+@@ -11,11 +11,13 @@ import {
+ import {login} from "@src/main/fixtures/pertamina/auth/AuthSteps";
+ 
+ async function getLabelNumber(page: Page): Promise<number> {
+-    const text = await page.locator('small.label.pull-right.bg-yellow')
+-        .first()
+-        .textContent();
+-
+-    return parseInt(text?.trim() ?? '', 10) || 0;
++  const locator = page.locator('small.label.pull-right.bg-yellow').first();
++  const count = await locator.count();
++  if (count === 0) {
++    return 0;
++  }
++  const text = await locator.textContent({ timeout: 1000 });
++  return parseInt(text?.trim() ?? '', 10) || 0;
+ }
+ 
+ test.describe("COTS Pertamina - Individual signin Workflows", () => {
+
+diff --git a/tests/speed/inadigital/cots/automationportal/pertamina/invite-user/invite-user-internal.spec.ts b/tests/speed/inadigital/cots/automationportal/pertamina/invite-user/invite-user-internal.spec.ts
+@@ -1,73 +0,0 @@
+-import { fakerUtils } from "@peruri-qa/web-test-core";
+-import { test } from "@playwright/test";
+-import { cots } from "@src/main/fixtures";
+-
+-// Configuration for COTS Pertamina Portal Admin Authentication
+-const PERTAMINA_LOGIN_CONFIG = {
+-  url: "{BASE_URL_COTS}/perisai-pertamina",
+-  username: "{ACCOUNT_COTS_PERTAMINA_ADMIN_EMAIL}",
+-  password: "{ACCOUNT_COTS_PERTAMINA_ADMIN_PASSWORD}",
+-  headerText: "Portal Perisai Pertamina",
+-  submitButtonText: "Sign In",
+-} as const;
+-
+-test.describe("COTS Pertamina - Invite User Workflows", () => {
+-  // Automatically authenticate as Admin before each test execution
+-  test.beforeEach(async ({ page }) => {
+-    await cots.login(page, PERTAMINA_LOGIN_CONFIG);
+-  });
+-
+-  test("@speed @positive @critical @cots-pertamina-smoke-staging @invite-user @PERTAMINA.INVITEUSER.INTERNAL.001 @mail-extractor Admin successfully invite user internal WNI", async ({
+-    page,
+-  }) => {
+-    const email = fakerUtils.generate("mailsac");
+-
+-    // 1. Admin triggers internal WNI user invitation & executes onboarding pipeline
+-    await cots.inviteUserByAdmin(page, {
+-      email,
+-      mailType: "mailsac",
+-      citizenship: "WNI",
+-      specimenAction: "with",
+-    });
+-
+-    // 2. Terminate Admin session and assert login page redirection
+-    await cots.logout(page, {
+-      expectedUrl: "{BASE_URL_COTS}/perisai-pertamina",
+-      expectedHeaderText: "Portal Perisai Pertamina",
+-    });
+-
+-    // 3. Verify newly onboarded user login (Executed only if ACCOUNT_CA_EXECUTE_FULL_REGISTRATION is enabled)
+-    await cots.login(page, {
+-      ...PERTAMINA_LOGIN_CONFIG,
+-      username: email,
+-      password: "{ACCOUNT_CA_DEFAULT_PASSWORD}",
+-    });
+-  });
+-
+-  test("@speed @positive @critical @cots-pertamina-smoke-staging @invite-user @PERTAMINA.INVITEUSER.INTERNAL.002 @mail-extractor Admin successfully invite user internal WNA", async ({
+-    page,
+-  }) => {
+-    const email = fakerUtils.generate("mailsac");
+-
+-    // 1. Admin triggers internal WNA user invitation & executes onboarding pipeline
+-    await cots.inviteUserByAdmin(page, {
+-      email,
+-      mailType: "mailsac",
+-      citizenship: "WNA",
+-      specimenAction: "with",
+-    });
+-
+-    // 2. Terminate Admin session and assert login page redirection
+-    await cots.logout(page, {
+-      expectedUrl: "{BASE_URL_COTS}/perisai-pertamina",
+-      expectedHeaderText: "Portal Perisai Pertamina",
+-    });
+-
+-    // 3. Verify newly onboarded user login (Executed only if ACCOUNT_CA_EXECUTE_FULL_REGISTRATION is enabled)
+-    await cots.login(page, {
+-      ...PERTAMINA_LOGIN_CONFIG,
+-      username: email,
+-      password: "{ACCOUNT_CA_DEFAULT_PASSWORD}",
+-    });
+-  });
+-});
+
+diff --git a/tests/speed/inadigital/cots/automationportal/pertamina/invite-user/invite-user-mitra.spec.ts b/tests/speed/inadigital/cots/automationportal/pertamina/invite-user/invite-user-mitra.spec.ts
+@@ -1,75 +0,0 @@
+-import { fakerUtils } from "@peruri-qa/web-test-core";
+-import { test } from "@playwright/test";
+-import { cots } from "@src/main/fixtures";
+-
+-// Configuration for COTS Pertamina Portal Admin Authentication
+-const PERTAMINA_LOGIN_CONFIG = {
+-  url: "{BASE_URL_COTS}/perisai-pertamina",
+-  username: "{ACCOUNT_COTS_PERTAMINA_ADMIN_EMAIL}",
+-  password: "{ACCOUNT_COTS_PERTAMINA_ADMIN_PASSWORD}",
+-  headerText: "Portal Perisai Pertamina",
+-  submitButtonText: "Sign In",
+-} as const;
+-
+-test.describe("COTS Pertamina - Invite User Mitra Workflows", () => {
+-  // Automatically authenticate as Admin before each test execution
+-  test.beforeEach(async ({ page }) => {
+-    await cots.login(page, PERTAMINA_LOGIN_CONFIG);
+-  });
+-
+-  test("@speed @positive @critical @cots-pertamina-smoke-staging @invite-user @PERTAMINA.INVITEUSER.MITRA.001 @mail-extractor Admin successfully invite user mitra WNI", async ({
+-    page,
+-  }) => {
+-    const email = fakerUtils.generate("mailsac");
+-
+-    // 1. Admin triggers Mitra WNI user invitation & executes onboarding pipeline
+-    await cots.inviteUserByAdmin(page, {
+-      email,
+-      mailType: "mailsac",
+-      citizenship: "WNI",
+-      specimenAction: "with",
+-      userType: "mitra",
+-    });
+-
+-    // 2. Terminate Admin session and assert login page redirection
+-    await cots.logout(page, {
+-      expectedUrl: "{BASE_URL_COTS}/perisai-pertamina",
+-      expectedHeaderText: "Portal Perisai Pertamina",
+-    });
+-
+-    // 3. Verify newly onboarded Mitra user login (Executed only if ACCOUNT_CA_EXECUTE_FULL_REGISTRATION is enabled)
+-    await cots.login(page, {
+-      ...PERTAMINA_LOGIN_CONFIG,
+-      username: email,
+-      password: "{ACCOUNT_CA_DEFAULT_PASSWORD}",
+-    });
+-  });
+-
+-  test("@speed @positive @critical @cots-pertamina-smoke-staging @invite-user @PERTAMINA.INVITEUSER.MITRA.002 @mail-extractor Admin successfully invite user mitra WNA", async ({
+-    page,
+-  }) => {
+-    const email = fakerUtils.generate("mailsac");
+-
+-    // 1. Admin triggers Mitra WNA user invitation & executes onboarding pipeline
+-    await cots.inviteUserByAdmin(page, {
+-      email,
+-      mailType: "mailsac",
+-      citizenship: "WNA",
+-      specimenAction: "with",
+-      userType: "mitra",
+-    });
+-
+-    // 2. Terminate Admin session and assert login page redirection
+-    await cots.logout(page, {
+-      expectedUrl: "{BASE_URL_COTS}/perisai-pertamina",
+-      expectedHeaderText: "Portal Perisai Pertamina",
+-    });
+-
+-    // 3. Verify newly onboarded Mitra user login (Executed only if ACCOUNT_CA_EXECUTE_FULL_REGISTRATION is enabled)
+-    await cots.login(page, {
+-      ...PERTAMINA_LOGIN_CONFIG,
+-      username: email,
+-      password: "{ACCOUNT_CA_DEFAULT_PASSWORD}",
+-    });
+-  });
+-});
+
+diff --git a/tests/speed/inadigital/cots/automationportal/pertamina/invite-user/invite-user-pelanggan.spec.ts b/tests/speed/inadigital/cots/automationportal/pertamina/invite-user/invite-user-pelanggan.spec.ts
+@@ -1,75 +0,0 @@
+-import { fakerUtils } from "@peruri-qa/web-test-core";
+-import { test } from "@playwright/test";
+-import { cots } from "@src/main/fixtures";
+-
+-// Configuration for COTS Pertamina Portal Admin Authentication
+-const PERTAMINA_LOGIN_CONFIG = {
+-  url: "{BASE_URL_COTS}/perisai-pertamina",
+-  username: "{ACCOUNT_COTS_PERTAMINA_ADMIN_EMAIL}",
+-  password: "{ACCOUNT_COTS_PERTAMINA_ADMIN_PASSWORD}",
+-  headerText: "Portal Perisai Pertamina",
+-  submitButtonText: "Sign In",
+-} as const;
+-
+-test.describe("COTS Pertamina - Invite User Pelanggan Workflows", () => {
+-  // Automatically authenticate as Admin before each test execution
+-  test.beforeEach(async ({ page }) => {
+-    await cots.login(page, PERTAMINA_LOGIN_CONFIG);
+-  });
+-
+-  test("@speed @positive @critical @cots-pertamina-smoke-staging @invite-user @PERTAMINA.INVITEUSER.PELANGGAN.001 @mail-extractor Admin successfully invite user pelanggan WNI", async ({
+-    page,
+-  }) => {
+-    const email = fakerUtils.generate("mailsac");
+-
+-    // 1. Admin triggers Pelanggan WNI user invitation & executes onboarding pipeline
+-    await cots.inviteUserByAdmin(page, {
+-      email,
+-      mailType: "mailsac",
+-      citizenship: "WNI",
+-      specimenAction: "with",
+-      userType: "pelanggan",
+-    });
+-
+-    // 2. Terminate Admin session and assert login page redirection
+-    await cots.logout(page, {
+-      expectedUrl: "{BASE_URL_COTS}/perisai-pertamina",
+-      expectedHeaderText: "Portal Perisai Pertamina",
+-    });
+-
+-    // 3. Verify newly onboarded Pelanggan user login (Executed only if ACCOUNT_CA_EXECUTE_FULL_REGISTRATION is enabled)
+-    await cots.login(page, {
+-      ...PERTAMINA_LOGIN_CONFIG,
+-      username: email,
+-      password: "{ACCOUNT_CA_DEFAULT_PASSWORD}",
+-    });
+-  });
+-
+-  test("@speed @positive @critical @cots-pertamina-smoke-staging @invite-user @PERTAMINA.INVITEUSER.PELANGGAN.002 @mail-extractor Admin successfully invite user pelanggan WNA", async ({
+-    page,
+-  }) => {
+-    const email = fakerUtils.generate("mailsac");
+-
+-    // 1. Admin triggers Pelanggan WNA user invitation & executes onboarding pipeline
+-    await cots.inviteUserByAdmin(page, {
+-      email,
+-      mailType: "mailsac",
+-      citizenship: "WNA",
+-      specimenAction: "with",
+-      userType: "pelanggan",
+-    });
+-
+-    // 2. Terminate Admin session and assert login page redirection
+-    await cots.logout(page, {
+-      expectedUrl: "{BASE_URL_COTS}/perisai-pertamina",
+-      expectedHeaderText: "Portal Perisai Pertamina",
+-    });
+-
+-    // 3. Verify newly onboarded Pelanggan user login (Executed only if ACCOUNT_CA_EXECUTE_FULL_REGISTRATION is enabled)
+-    await cots.login(page, {
+-      ...PERTAMINA_LOGIN_CONFIG,
+-      username: email,
+-      password: "{ACCOUNT_CA_DEFAULT_PASSWORD}",
+-    });
+-  });
+-});
+
+diff --git a/tests/speed/inadigital/cots/automationportal/pertamina/login/login-success.spec.ts b/tests/speed/inadigital/cots/automationportal/pertamina/login/login-success.spec.ts
+@@ -1,16 +0,0 @@
+-import { expect, test } from "@playwright/test";
+-import { cots } from "@src/main/fixtures";
+-
+-test("@speed @positive @critical @cots-pertamina-smoke-staging @login @PERTAMINA.LOGIN.ADMIN.001 Admin successfully login to portal", async ({
+-  page,
+-}) => {
+-  await cots.login(page, {
+-    url: "{BASE_URL_COTS}/perisai-pertamina",
+-    username: "{ACCOUNT_COTS_PERTAMINA_ADMIN_EMAIL}",
+-    password: "{ACCOUNT_COTS_PERTAMINA_ADMIN_PASSWORD}",
+-    headerText: "Portal Perisai Pertamina",
+-    submitButtonText: "Sign In",
+-  });
+-
+-  await expect(page.getByText(/welcome|selamat datang|dashboard|Home Page/i)).toBeVisible();
+-});

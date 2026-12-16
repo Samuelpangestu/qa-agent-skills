@@ -474,3 +474,125 @@ Pingu / Samuel: baseline historis Home v2 dipilih; v3 tidak terverifikasi, tidak
 Marker ada tetapi kosong. Aggregator lokal merekam cohort historis 11 skill, 10 DONE/1 PARTIAL peruri, parent v15, TEST-7409 commentId 32565; referensi main 26c21b3 stale. Snapshot ini tidak menggantikan keputusan Samuel terkini: peruri dan qa-skills-testing tetap HOLD. Tidak ada klaim 100%. Blocker SAST/API_Master/5 stale MR/501!546 dan akses repo/package/data/staging tetap caveat historis, belum direvalidasi live.
 
 Outbox final: outbox/home-final-verdict-16dec2026.md. Aggregator luar repo tidak diubah (read-only); sinkronisasi fisik masih terbuka, koreksi semantik dicatat di outbox. Tidak mulai fase berikutnya. Receipt commit/merge tersedia pada PR dokumentasi terkait, versi HOME-FINAL-20261216-v1.
+
+
+## 16 Dec 2026: MR684 @a7fb1891 accuracy audit
+
+# MR684 audit handoff — 16 December 2026
+
+Status: AUDIT COMPLETE; publication pending. Verifier Codex/T3 at 2026-12-16T10:43:42.382862+00:00.
+
+501 !684 @a7fb1891: NO-GO. Job32163 confirms v1.5.5 stale versus v1.5.6; unique count() finding correct R19 SUGGESTION; approval gate correct metadata. Historical precision100% (1/1), FP0, hallucinations0, one missed R3/R14 BLOCKER, recall50%, missed50%, exact-head current-rules coverage0/1. Lab/composite unmeasured. Six diff files inspected; screenshots read back. No developer mutation or rule/skill/core change; no Confluence claim.
+
+Report: docs/reports/mr684-a7fb1891/audit.md. Receipt and source evidence alongside report. Owner actions: align source rules ref and re-review, supply missing affected-scenario/branch execution evidence, obtain approvals. Documentation merge verification pending; follow-up receipt will record actual SHA/checks.
+
+
+## 16 Dec 2026: MR685 @629e308a accuracy audit
+
+Codex/T3 verified at 2026-12-16T11:39:05.825756+00:00. Status: AUDIT COMPLETE; report PR publication pending.
+
+501 !685 @629e308a: NO-GO. Job32178 loaded current v1.5.6 (peeled88d6707). Full completed review: 12 correct R28 suggestions; one unsupported future-only locator suggestion; approval gate correct/pending. Precision12/13=92.31%, FP1, hallucinated0, stale0; missed R15 WARNING1, missed7.69%; lab/composite unmeasured. Both scenario runs have evidence; exact-head rerun unverified after tag-only change. No invented missing-execution BLOCKER.
+
+Report: docs/reports/mr685-629e308a/audit.md. No developer MR mutation, core/rule/skill change, Confluence claim, retag, or HariBahagia work. Consumer mapping follow-up remains for existing R13/R15 policy. Merge verification will be recorded with SHA/CI/time when available.
+
+
+Publication verified by Codex/T3 at 2026-12-16T11:41:08.300389+00:00: PR #131 https://github.com/Samuelpangestu/qa-agent-skills/pull/131 MERGED at 2026-12-16T11:40:08Z; SHA f177c52760b80a1f315e44f5c3fb1e66a87bbeaa fetched on origin/main. Main guardrail FAILED because squash merge has one parent; this was a PR merge, not a direct push. Other CI states are captured in outbox/mr685-629e308a-merge-receipt-16dec2026.json. NO-GO retained. Follow-up receipt PR uses regular merge; no standards/workflow changes.
+
+
+## 16 Dec 2026: v1.5.6 !678/!679 scorecard adjudication
+
+Provisional NO-GO. Current heads722ac2a3/7bf3951e and exact v1.5.6 summaries90894/90798 verified live. The historical !67969ad9767/90379 correction remains v1.5.5 only.
+
+Two-summary precision53/58=91.38%; bounded detection53/56=94.64%; severity52/53=98.11%; missed3/56=5.36%, including two BLOCKERs; hallucinated0/stale0. Current-open coverage3/12=25%; full historical union unverified. Composite / percentage toward confidence N/A, not a certified >=90. All-gates condition remains unmet. Missing execution binding in both MRs; !679 F03 regex missed. !678 F05 detected, catches improved and L02 resolved. !679 F04 is advice, no invented FN.
+
+Canonical detail: docs/reports/v156-678-679/adjudication.md and ledger.json. Update made via docs branch/PR; merge and read-back receipt will be recorded after CI. Pingu delivery is this repository outbox/root handoff, with no claimed external-channel receipt. HB freeze; developer MRs read-only; no credential/tag/pin/release/dummy changes.
+
+
+## 16 December 2026 — R13/R15/R27 calibration
+
+PR https://github.com/Samuelpangestu/qa-agent-skills/pull/135; implementation5cb382a, baseline7be5a21. [Measured report](docs/reports/r13-r15-r27-measurement-16dec2026.md), [Pingu handoff](outbox/r13-r15-r27-pingu-handoff-16dec2026.md). Paired local !685 removes1 future-advice FP, recovers1 R15 WARNING, retains12 R28. Local controlled6/8→7/8; historical consumer7/8; post-fix consumer8/8 unverified. Historical11/16 cohort remains24 valid R28+2 known R4 defects; earlier10 R29+1 CODE-QUAL-003 FPs stay absent. !678 R290→0,R2837→37. 58 phase3+12 monitor PASS; lab31/31,clean0. Existing link checker exit0 is misleading: printed link failures remain, unchanged files. Provisional NO-GO; no organic gate lift, new standards, tag/pin/release/core/HB/consumer change. Merge/fork verification pending final checks; parent owns regular merge and existing Actions fork1:1 proof. Parent dirty content preserved.
+
+
+
+## PR135 post-merge verification (16 December 2026)
+
+Exact merge `493869259d5c7208be8253283ebba95c33ef76cd`: all3 Actions success, GitHub origin/fork142/142 refs identical. Current detector7/8 and actual empty-model normalizer7/8; historical consumer7/8 kept separate. Live consumer8/8 UNVERIFIED: offline harness renders prompts, actual inference needs credentials and MR context outside authorization. Java R23 local miss and both R4 unsupported WARNING/context defects remain. 58 regressions pass, lab31/31 and clean control0. Provisional NO-GO before release; no gate pass. No consumer/core/HB/release/pin changes.
+
+[Machine evidence](docs/reports/pr135-postmerge-verification-16dec2026.json); [Pingu recommendation and blocker](outbox/pr135-postmerge-pingu-recommendation-16dec2026.md). Parent owns pending-check watch; child does not watch.
+
+
+## 16 Dec 2026: unreleased evidence/regex enforcement repair
+
+Routine enforcement of existing rules, no standard/flow/severity change. F01 R3/R14 in both !678 and !679 repaired locally; !679 F03 is R17 WARNING, F04 advice only. Four dated TC Pass screenshots belong to !679, not !678.
+
+Measured paired offline consumer-normalization replay:0/3→3/3 targets detected (evidence0/2→2/2, regex0/1→1/1), missed BLOCKER2→0, negative controls0FP/6→0FP/6; after precision3/3 and severity3/3. Baseline lacks optional context API; no model/live rerun or causal prompt improvement claimed.67 phase3 +12 monitor tests passed; existing lab31/31 preserved. Receipt: docs/reports/v156-678-679/remediation-measurement.json.
+
+Historical organic53TP/5FP/3FN stays unchanged, including both missed BLOCKERs. Provisional NO-GO; composite/progress-to-confidence N/A. Unreleased code on docs/code PR only; no tag, pin, release, developer MR, dummy, credential or HB mutation. Consumer callers must supply inspected complete mr_context to use binding evaluation; live adoption unproven. Merge on green CI, then SHA/read-back receipt locally.
+
+
+## Java R23 / R4 implementation receipt — 16 December 2026
+
+Base: `bc136ffcac13dc7630502462d3b1d9ae90110827` (latest origin/main fetched before implementation; includes PR135 and PR137). Existing R4 and R23 standards only; no policy, workflow, release, tag or pin changes.
+
+Paired identical-source replay with the actual local web-test-core guard: detector **7/8 → 8/8**, empty-model-response normalizer **7/8 → 8/8**. Both controlled clean files remain zero in both paths. Fixture hashes and module hashes are in `docs/reports/java-r23-r4-paired-16dec2026.json`; this is local execution, not provider inference or live consumer certification.
+
+Historical 16 files: retain all 24 R28 SUGGESTION anchors, keep 10 R29 and one CODE-QUAL-003 adjudicated alerts absent, correct the two R4 line6 anchors from unsupported WARNING to SUGGESTION. Existing R4-CONTRACT/R4-MISSING aliases remain BLOCKER; unknown registry does not invent a tag. One additional R23 WARNING at test-clean-thread-sleep.java:25 is explicitly unadjudicated: its catch has only a Continue polling comment. The fixture's sleep-specific clean purpose is not a global clean guarantee. Samuel/Pingu should adjudicate the surrounding polling recovery against the existing exception text; no standard change is proposed.
+
+R13/R15/R27 regressions pass; MR685 captured summary replay remains 1 WARNING / 12 SUGGESTION, MR678 retains 37 R28 anchors and zero R29. Validation: 71 phase3, 12 monitor and 5 scheduled-batch tests pass; bounded lab31/31, clean-message control0, R10 exit0; evidence/regex replay TP3/FN0/FP0/TN6.
+
+Live consumer and post-fix organic gates remain UNVERIFIED. Existing read-only glab access reaches 501!685 at 93261146588b5503c92e5d3e43e9c5fc63f03cf2; 281!679 read failed. GITHUB_TOKEN/GITLAB_TOKEN/AI_API_KEY/AI_BASE_URL/AI_MODEL are absent in the process (presence checked, values never printed/stored). The inspected core consumer posts notes/discussions and offers no established safe execution surface in this scope. Samuel/Pingu needs an authorized existing provider-configured execution surface with exact-current binding that avoids the forbidden MR/dummy/pin/core mutations. No credentials requested, external message sent, core edit or developer MR mutation. Parent untracked snapshots were read only.
+
+Evidence: [paired replay](docs/reports/java-r23-r4-paired-16dec2026.json), [ledger](docs/reports/java-r23-r4-ledger-16dec2026.json). Provisional release NO-GO remains; local 8/8 cannot be added to historical consumer 7/8 or projected onto organic quality.
+
+## 16 Dec 2026, 22:5x WIB: close-out message 2237 (thread e037c237 → picked up by f2ee8f00)
+
+**PR#142 merged** (`fix: avoid stale audit alarm from queued callbacks`) — arrived CI-green (3/3) and `mergeStateStatus: CLEAN`; merged as routine in-scope fix via merge commit (not squash, keeps the 2-parent guardrail rule) at `8085fe508ab66c8a586fc13a34e3914bc42cff32`. Post-merge CI re-verified 3/3 SUCCESS (`Main Branch Guardrail`, `Review detector regressions`, `Sync peruri-qa/qa-agent-skills Fork`).
+
+**A1 fork-sync, PR#140 (`27cc4e8f`):** GitHub `peruri-qa/qa-agent-skills` `refs/heads/main` = `8085fe508ab66c8a586fc13a34e3914bc42cff32` (current origin/main). `compare/27cc4e8f...8085fe5` → `ahead_by:5, behind_by:0` — PR#140 confirmed an ancestor of the fork's current main, sync verified, no access blocker on this path. (The SSH remote `peruri-qa@git.inadigital.co.id` is a separate, denied/unrelated remote — not used for this claim.)
+
+**A2 Java polling-catch adjudication:** `test/phase2/negative/test-clean-thread-sleep.java:25` R23 WARNING — verdict **policy-boundary, not TP/FP** (recorded in `docs/reports/java-r23-r4-ledger-16dec2026.json.historical16.adjudication_2237`). The fixture's `// Continue polling` comment states the next action, not a rationale, so R23's SUGGESTION exception text (line 310 of the review policy) is not met — the WARNING is literally correct under the current rule, but the fixture was authored as a "clean" negative example, so there's a rule-text/fixture-labeling gap rather than a detector bug. No rule/severity/detector change made; flagged as a wording-clarification backlog item for Samuel.
+
+**Scheduled task `f406bd99` rebind:** was still bound to exhausted thread `mcp:f6e5f97e-...`; rebound to this thread (`mcp:f2ee8f00-...`) via `schedule_task(bindToCurrentThread=true)`. Schedule/prompt/`enabled=true` unchanged; `nextRunAt` unchanged at 2026-12-16T16:26:41.770Z UTC = 23:26:41 WIB. Immediately before rebind, the task's own last run (ordinal 10, completed 22:52:59 WIB) was already healthy — `batch_complete=true`, heartbeat binding matched, fresh report `docs/outbox/SCORECARD-V156-MONITOR-16DEC2026-225156.md` (sha256 `f33d43786...fcbe86c33`); `audit_complete=false` as expected (organic sample still below the n≥10/≥50 threshold). The next run under the new binding fires at 23:26:41 WIB.
+
+**C organic status: unchanged, no GO claimed.** 5 MR NO-GO (!678/!679/!684/!685/!677 MR-only), !683 GO (13W/3S), !663/!647 n=0, v1.5.6 organic n=0, v1.5.5 closed NO-GO, skills 10/12 PASS/2 HOLD.
+
+**Batas:** no tag/release/pin, no developer MR write, no HariBahagia dispatch, no credentials/OTP/tokens, 281!466 untouched, dummy pattern untouched (none created), branch+PR used (`docs/mr678-closeout-2237-16dec2026`), merged only after green CI.
+
+Outbox: `outbox/pingu-closeout-2237-16dec2026.md`.
+
+## 16 Dec 2026, 23:26 WIB: scheduled task f406bd99 first run under new binding — organic evidence 501!685 + 281!458 (partial)
+
+Scheduled task fired automatically for the first time since the rebind (now bound to `mcp:f2ee8f00-...`). Mandatory batch ran first (`batch_complete: true`, heartbeat/thread binding matched, fresh report + inventory sha256-verified) — proves the rebind actually works under live firing, not just the manual check from the close-out above.
+
+Two MRs had genuinely new v1.5.6-exact-ref reviews (not tag-only changes): `501!685` @ `93261146` (2 new Playwright specs) and `281!458` @ `d0fefb93` (large API MR: 37 files, 102 new scenarios, 13 BLOCKER/3 WARNING/113 SUGGESTION flagged). `501!678`/`501!679` live heads are unchanged from their already-documented NO-GO audits — no new evidence, nothing re-adjudicated.
+
+Source-verified this cycle: `501!685` 2/2 SUGGESTION TP. `281!458` 13/13 BLOCKER TP (same R26 SQL-string-concatenation pattern repeated across 3 step classes' DB-cleanup helpers — verified exact source lines), 1/3 WARNING TP + 2/3 WARNING likely-FP (R10-URL flagged on literal test-input video URLs, not an environment-config endpoint — the same file correctly uses `{BASE_URL_...}` templating where it actually matters), 2/2 spot-checked SUGGESTION TP. **111 of 281!458's 113 SUGGESTION findings were not individually verified this cycle** — too large to safely rush; flagged as the next dedicated audit target (this single MR could materially move the n≥50 threshold once fully reviewed).
+
+Full detail: `docs/reports/v156-organic-232643-adjudication.md`. Cycle total: 18 findings cross-checked against source (16 TP, 2 likely-FP, 0 hallucination, 0 confirmed-missed BLOCKER in diffs read). **Gate scorecard still 0/7 proven (0%); no GO claimed.** This is incremental organic sample evidence, not a verdict change.
+
+Batas: GET-only, no comment/rerun/merge/close on any developer MR; no tag/pin/release; no credential/OTP/token values read or recorded; 281!466 and HariBahagia untouched.
+
+Outbox: `outbox/v156-organic-232643-16dec2026.md`.
+
+
+# Organic v1.5.6 late-batch handoff — 16 December 2026
+
+Audit complete for501!685@93261146588b5503c92e5d3e43e9c5fc63f03cf2 and281!458@d0fefb9315ccad3098897fa32cb1f218e3d792f6. Both NO-GO review compliance. !685 TP1/FP1; !458 TP124/FP4/duplicate1,112 misplaced cosmetic summary rows. New missed evidence-readiness BLOCKER1 each; !458 also R17 WARNING2 and R24 WARNING1, historical DRY revalidation gap separate. Missing evidence is not failed test execution. Latest summaries91038/91161 and all notes/discussions/events captured; full diff recovered (39 files total). Scorecard updated without combining incompatible historical denominators.
+
+Reports: docs/reports/mr685-93261146/audit.md and docs/reports/mr458-d0fefb93/audit.md; machine receipts and full ledgers adjacent. Prior !685@629e308a is not current. Developer MRs untouched, captured unresolved threads0 each; HB frozen; dirty parent preserved. No standards/flow/product/rule/skill/core/tag/pin changes. Docs PR publication/merge verification pending; follow-up completion receipt will record actual SHA and checks. No dummy cleanup in scope.
+
+This complete audit supersedes the preceding 23:26 spot-check classification: !685 parent-traversal suggestion has no supported present violation (1 TP/1 FP, not2 TP); !458 grouped SQL row duplicates twelve sinks (12 unique BLOCKERs, not13). All110 R9 method rows are individually source-verified in the ledger; two readiness BLOCKERs and the remaining misses are now adjudicated. The 23:26 partial counts remain historical only.
+
+## 17 Dec 2026, 00:11 WIB: scheduled task f406bd99 — v1.5.7 first run, n=0
+
+Task prompt bumped to v1.5.7 (immutable `6b0abcab0068366f91fa41e0c6a3f7a47cc4c2f2`, tag `81a2e45e...`) by another process; binding (`mcp:f2ee8f00-...`) unchanged from the 16 Dec rebind. Ran the mandated `v157_monitor_batch.py` first: `batch_complete: true` (heartbeat authoritative), thread/task binding matched, fresh report+inventory sha256-verified.
+
+Its default `ROOT` points at the shared release worktree `/Users/qainadigital/.t3/worktrees/qa-agent-skills/t3-8b9b17f1-aaf1536079d76176` (branch `release/v157-live-rollout`, HEAD already at origin/main `53ce0da`). That worktree carries other in-progress, uncommitted release-owner files (pin receipts, Confluence drafts, dummy manifests) — left untouched; only this run's two new report files were copied out into a separate clean worktree and committed here, per the existing "don't reset shared roots" rule.
+
+**Result: n=0.** All 12 open developer MRs (`501!685/684/683/679/678/677/663/647`, `281!506/458/453/452`) checked live — none has an exact-v1.5.7-ref review at its current full head yet (v1.5.7 was pinned only ~2 minutes before this run, 17:09:44–47 UTC vs batch at 17:11–17:12 UTC). `adjudication_required: false`. Gate scorecard: 0/7 proven (0%), NO-GO insufficient evidence — expected for a freshly pinned rules_ref, not a regression.
+
+v1.5.6 stratum (`!678`/`!679`) and v1.5.7 kept as separate cohorts per the task's own instruction; no denominators combined.
+
+Batas: GET-only, no comment/rerun/merge/close/dummy/tag/pin mutation this cycle; no credentials/OTP/tokens; 281!466 and HariBahagia untouched; hourly schedule/binding unchanged.
+
+Outbox: `outbox/v157-monitor-001113-17dec2026.md`.

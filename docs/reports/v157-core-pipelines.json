@@ -1,0 +1,142 @@
+[
+  {
+    "repository": "peruri-qa/web-test-core",
+    "main": "e0384b6050a957ea3623c6cf4b9a70578d7483e0",
+    "runs": [
+      {
+        "conclusion": "success",
+        "databaseId": 49543277854,
+        "headSha": "0ccdc9139a1e67970fadd60ebf8b1ce7d983f3df",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/web-test-core/actions/runs/49543277854",
+        "workflowName": "Release and Publish"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49543278001,
+        "headSha": "0ccdc9139a1e67970fadd60ebf8b1ce7d983f3df",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/web-test-core/actions/runs/49543278001",
+        "workflowName": "R10 Regression"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49537623694,
+        "headSha": "5b0329ec0123d4706622602f0efde3a93f0ce4ef",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/web-test-core/actions/runs/49537623694",
+        "workflowName": "R10 Regression"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49537623635,
+        "headSha": "5b0329ec0123d4706622602f0efde3a93f0ce4ef",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/web-test-core/actions/runs/49537623635",
+        "workflowName": "Release and Publish"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49322811262,
+        "headSha": "f6bf8a32cfeeecbadff31c1234c5a187775e4b9f",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/web-test-core/actions/runs/49322811262",
+        "workflowName": "Release and Publish"
+      }
+    ],
+    "main_commit": {
+      "sha": "e0384b6050a957ea3623c6cf4b9a70578d7483e0",
+      "message": "chore: bump version to 2.47.5",
+      "date": "2026-12-15T12:47:00Z"
+    },
+    "main_checks": [],
+    "after_tested_head": {
+      "status": "ahead",
+      "ahead_by": 1,
+      "files": [
+        {
+          "filename": "package-lock.json",
+          "status": "modified"
+        },
+        {
+          "filename": "package.json",
+          "status": "modified"
+        }
+      ],
+      "commits": [
+        {
+          "sha": "e0384b6050a957ea3623c6cf4b9a70578d7483e0",
+          "message": "chore: bump version to 2.47.5"
+        }
+      ]
+    }
+  },
+  {
+    "repository": "peruri-qa/api-test-core",
+    "main": "ad7a43fd87970ca88c8e4f20e641c0fd43176dd7",
+    "runs": [
+      {
+        "conclusion": "success",
+        "databaseId": 49543298721,
+        "headSha": "f5ca71cb52a3d27dda2214c115dcfcfc80398b3d",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/api-test-core/actions/runs/49543298721",
+        "workflowName": "R10 regression"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49543299103,
+        "headSha": "f5ca71cb52a3d27dda2214c115dcfcfc80398b3d",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/api-test-core/actions/runs/49543299103",
+        "workflowName": "Release & Deploy"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49537602559,
+        "headSha": "0500907f6e35489fcf4dc8502e617a14f554dc48",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/api-test-core/actions/runs/49537602559",
+        "workflowName": "Release & Deploy"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49537602260,
+        "headSha": "0500907f6e35489fcf4dc8502e617a14f554dc48",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/api-test-core/actions/runs/49537602260",
+        "workflowName": "R10 regression"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49484359116,
+        "headSha": "23beb0b14c029f11ec9da3c2acb73cdc6217a127",
+        "status": "completed",
+        "url": "https://github.com/peruri-qa/api-test-core/actions/runs/49484359116",
+        "workflowName": "Release & Deploy"
+      }
+    ],
+    "main_commit": {
+      "sha": "ad7a43fd87970ca88c8e4f20e641c0fd43176dd7",
+      "message": "chore(release): 2.28.2",
+      "date": "2026-12-15T12:47:06Z"
+    },
+    "main_checks": [],
+    "after_tested_head": {
+      "status": "ahead",
+      "ahead_by": 1,
+      "files": [
+        {
+          "filename": "pom.xml",
+          "status": "modified"
+        }
+      ],
+      "commits": [
+        {
+          "sha": "ad7a43fd87970ca88c8e4f20e641c0fd43176dd7",
+          "message": "chore(release): 2.28.2"
+        }
+      ]
+    }
+  }
+]

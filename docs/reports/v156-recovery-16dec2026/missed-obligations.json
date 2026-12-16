@@ -1,0 +1,47 @@
+[
+  {
+    "project": 501,
+    "iid": 678,
+    "head": "722ac2a32b01e768ea2da81d04684b11694e3067",
+    "rule": "R3/R14",
+    "severity": "BLOCKER",
+    "evidence": "Description has one screenshot, no execution command/tested SHA/affected shared-auth and date/filter branch matrix; all notes/discussions supply no later execution proof.",
+    "limit": "Evidence-completeness failure; not proof tests failed or were never run."
+  },
+  {
+    "project": 501,
+    "iid": 678,
+    "head": "722ac2a32b01e768ea2da81d04684b11694e3067",
+    "rule": "R17",
+    "severity": "WARNING",
+    "evidence": "multiTenantListProductFixtures.ts:112-114 filters null parsed dates before date.spec.ts every(); mixed valid/invalid visible dates can satisfy the retained-subset range check.",
+    "limit": "Pure array logic reproduced locally; no live product defect claimed."
+  },
+  {
+    "project": 501,
+    "iid": 678,
+    "head": "722ac2a32b01e768ea2da81d04684b11694e3067",
+    "rule": "R15",
+    "severity": "WARNING",
+    "evidence": "filter.ts:80-83 pickDayCell returns positional first/last and clickCalendarDay:393 clicks that locator; no explicit in-month uniqueness proof.",
+    "limit": "Policy requirement to prove action-target uniqueness; no strict-mode/runtime failure claimed."
+  },
+  {
+    "project": 501,
+    "iid": 679,
+    "head": "7bf3951e1e1f9fd75d505c60f8f1e20c5ed481e7",
+    "rule": "R3/R14",
+    "severity": "BLOCKER",
+    "evidence": "Description attaches15December pass screenshots; current16December changed shared renewal/email flow has no command/testedSHA/branch matrix in notes/discussions.",
+    "limit": "Credit stated TC passes; do not label them failed or absent."
+  },
+  {
+    "project": 281,
+    "iid": 458,
+    "head": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+    "rule": "R3/R14",
+    "severity": "BLOCKER",
+    "evidence": "Description claims102/102 passes but only screenshot filename7December; no exact-current-SHA execution command or per-branch matrix in notes/discussions for16December changes.",
+    "limit": "No claim102scenarios failed/unexecuted; claimed prior success is credited, exact-current-head coverage unproven."
+  }
+]

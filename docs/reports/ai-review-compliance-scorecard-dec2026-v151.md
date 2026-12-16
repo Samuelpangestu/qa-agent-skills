@@ -1,8 +1,43 @@
-# AI Review Compliance Scorecard: v1.5.6 rollout; v1.5.5 closed NO-GO
+# AI Review Compliance Scorecard: v1.5.7 release; v1.5.6 closed NO-GO
 
 **Verdict: NO-GO provisional. Komposit <90 untuk keputusan ini; tidak ada klaim komposit lolos atau nilai komposit final yang telah tersertifikasi.**
 
-## Current v1.5.6 adoption (16 December 2026)
+## v1.5.7 release baseline
+
+Release PR146 merged at `6b0abcab0068366f91fa41e0c6a3f7a47cc4c2f2` with3/3 checks green. Annotated tag `81a2e45e3e1f22cf52d1da15b3b2227fadfd4754` points to that merge. Tag-triggered fork sync Action49853236096 succeeded; origin/GitHub peruri-qa fork main, tag object and peeled commit match exactly. Unrelated concurrently created branch differed in the all-ref snapshot; no all-ref equality claim. **Fresh organic n=0; NO-GO, all quality gates unmeasured.** Release metadata1.5.7 includes merged R13/R15/R27, Java R23/R4 and contextual evidence/regex repairs. Offline repaired8/8 is a controlled local result only; live dummy target8/8 and consumer availability require independent receipts. No sample invented; >=10 organic reviews then >=50 findings remain collection targets, not achieved milestones.
+
+v1.5.6 is **closed NO-GO**: its !678/!679 stratum remains53/58=91.38% precision with two missed BLOCKERs; the later !685/!458 stratum is separate and adds independently recorded misses. [Closure](v156-closure.md). Historical sections below retain their original denominators.
+
+Gates unchanged: availability100%, precision>=95%, detection>=95%, severity100%, missed<=10% and no missed BLOCKER, coverage>=95%, composite>=90 AND all gates. N/A never PASS. Two HOLD skills remain HOLD; R17/R24 WARNING; R10 non-required without Pro/public; HB full freeze; developer MRs read-only, protected281!466 excluded. Pin MRs501!691 at `8df4e6135f47d4d55bc1dbba33b58ea898688ddc` and281!527 at `0f14f0800218d1ce64ef394ea7b5e85f02e587fd` are open, CI pending. Fresh paginated pre-pin baseline at2026-12-16T17:01:27.490760Z:12 open developer MRs,0 matching current-head v1.5.7 reviews; coverage0/12, organic adjudicated n=0. Organic review-attempt availability and all quality ratios remain N/A, never PASS. Dummies, monitor adoption and Confluence readbacks remain pending. [Tag and fork receipt](v157-release-tag.json), [pin receipts](v157-pin-receipt.json), [fresh baseline](v157-organic-baseline.json), [core pipelines](v157-core-pipelines.json).
+
+## Organic adjudication supplement: !685 and !458 (16 December, late batch)
+
+**NO-GO retained.** Exact-head eligible summaries501!685 `93261146588b5503c92e5d3e43e9c5fc63f03cf2`/91038 and281!458 `d0fefb9315ccad3098897fa32cb1f218e3d792f6`/91161 both loaded v1.5.6. The prior !685@629e308a verdict is historical only. This supplement adds two audited head snapshots, not two newly created MRs or a population coverage update.
+
+| MR | Unique latest-summary ledger | New misses | Result |
+|---|---|---|---|
+|501!685@93261146|1 supported R1 suggestion,1 unsupported parent-traversal finding; precision50%|1 R3/R14 evidence-readiness BLOCKER for changed copy action|NO-GO|
+|281!458@d0fefb93|124 supported,4FP,1 duplicate excluded; precision124/128=96.875%;112 cosmetics wrongly in summary|1 R3/R14 readiness BLOCKER,2 R17 WARNING groups,1 R24 WARNING group; historical DRY revalidation gap separate|NO-GO|
+
+Both AI jobs succeeded (selected availability2/2); current-head summary coverage2/2 applies only to this selected batch. Auditor recovered all39 changed files across the pair (38 text plus one binary identity); consumer !458 explicitly omitted six schemas, so its file coverage is at most31/37=83.78%. No release-wide availability/coverage/composite recomputation. Historical/lab denominators remain separate. Bounded recall !6851/2=50%, !458124/128=96.875%; **two newly adjudicated missed BLOCKERs** fail the no-missed-BLOCKER gate. No demonstrated live test failure asserted. Suggestion precision does not excuse output-placement or severity defects. No rule/standard/flow changes are proposed; no developer MR mutations, HB work, retag or pin changes.
+
+[!685 full audit](mr685-93261146/audit.md), [!685 receipt](mr685-93261146/receipt.json), [!458 full audit](mr458-d0fefb93/audit.md), [129-row ledger](mr458-d0fefb93/finding-ledger.md), [!458 receipt](mr458-d0fefb93/receipt.json). Repository supplement only; no Confluence publication/read-back claimed.
+
+## Unreleased evidence/regex enforcement repair (separate local replay)
+
+Existing R3/R14 binding and R17 literal-regex checks repaired with contextual evaluator, consumer normalization, web/API prompt guidance and regression fixtures. Paired offline replay against `a21e2878`: targeted detection0/3→3/3 (two F01 BLOCKERs and one F03 WARNING); negative controls0FP/6 before and after. Incomplete context cannot PASS; F04 fallback remains advice. Baseline has no context API, so this measures added local capability, not a live model improvement.
+
+**Provisional NO-GO unchanged.** Organic v1.5.6 metrics below retain all three historical misses. No tag/release/pin or consumer MR mutation; optional inspected-context adoption is not proven live. Composite/progress-to-confidence N/A. [Remediation, limits and reproduction](v156-678-679/remediation.md), [paired measurement](v156-678-679/remediation-measurement.json).
+
+## Current-head v1.5.6 organic adjudication (16 December, supersedes rollout n=0)
+
+**Provisional NO-GO.** Live heads !678 `722ac2a3` / summary90894 and !679 `7bf3951e` / summary90798 both load v1.5.6. Two-summary stratum:60 emitted,53TP/5FP/2advice excluded; precision53/58=91.38%, bounded known-gold detection53/56=94.64%, missed3/56=5.36% including **two missed R3/R14 BLOCKERs**, supported-emission severity52/53=98.11%, hallucinated0/stale0. !678 F05 detected; !679 F03 missed. F04 fallback mismatch is advice, not proven defect. Both AI summaries incorrectly accept evidence freshness and recommend approval with suggestions.
+
+Current-open exact-head coverage3/12=25% (5013/8,2810/4); selected pair availability2/2 does not certify population availability. Full open-at-pin + updated-after union remains unverified. Precision, detection, severity, no-missed-BLOCKER and coverage gates fail or remain uncertified. Controlled7/8 detection stays separate. **Composite and percentage toward confidence N/A**; no defensible numeric composite yet. The >=90 AND all-gates condition is unchanged. Historical69ad9767/90379 closure remains v1.5.5 only; prior n=0 below is the rollout snapshot, not current state.
+
+[Per-finding adjudication and gates](v156-678-679/adjudication.md), [machine ledger](v156-678-679/ledger.json), [current-open snapshot](v156-678-679/current-open-coverage.json). Current repository supplement is not yet mirrored to Confluence; no publication/read-back equivalence is claimed for this supplement.
+
+## Historical v1.5.6 adoption (16 December 2026)
 
 Immutable tag `76bdd906e83bbc4e3e54790de457b03048a3be44` -> main `88d67076cf1d167d5e3e045f6e97f9415c18d620` (#118/#120/#123/#125 included). Origin/fork 133/133 refs identical. Pins501!680 merge2eb5ec64 and281!519 mergedc053e84; 2/2 exact-ref/head summaries90495/90497, six successful jobs, UNAVAILABLE0; main pins read back v1.5.6. Rules main and both core main release/regression pipelines success.
 
@@ -120,3 +155,18 @@ Scope perubahan docs-only melalui branch + PR, merge hanya bila checks hijau, la
 Ledger adjudication lengkap dan sumber immutable: [finding audit](../outbox/SCORECARD-V151-FINDING-AUDIT-15DEC2026.md). Lab detail: [lab receipt](../outbox/SCORECARD-V151-LAB-15DEC2026.md). Publication/read-back: [Confluence receipt](../outbox/SCORECARD-V151-CONFLUENCE-15DEC2026.md). Handoff: [v23](../handoff/SCORECARD-V151-V23-15DEC2026.md).
 
 Confluence canonical mirror: https://digitalperuri.atlassian.net/wiki/pages/viewpage.action?pageId=1315766275 (v1.5.6 rollout and v1.5.5 closure; latest exact canonical read-back receipt in v155-mr679-confluence-receipt.json). Repo scorecard dan bagian canonical scorecard Confluence harus identik. Histori PR #100/#101/#102/#103/#104 bukan validasi pribadi Samuel.
+
+
+## Java R23 / R4 implementation receipt — 16 December 2026
+
+Base: `bc136ffcac13dc7630502462d3b1d9ae90110827` (latest origin/main fetched before implementation; includes PR135 and PR137). Existing R4 and R23 standards only; no policy, workflow, release, tag or pin changes.
+
+Paired identical-source replay with the actual local web-test-core guard: detector **7/8 → 8/8**, empty-model-response normalizer **7/8 → 8/8**. Both controlled clean files remain zero in both paths. Fixture hashes and module hashes are in `docs/reports/java-r23-r4-paired-16dec2026.json`; this is local execution, not provider inference or live consumer certification.
+
+Historical 16 files: retain all 24 R28 SUGGESTION anchors, keep 10 R29 and one CODE-QUAL-003 adjudicated alerts absent, correct the two R4 line6 anchors from unsupported WARNING to SUGGESTION. Existing R4-CONTRACT/R4-MISSING aliases remain BLOCKER; unknown registry does not invent a tag. One additional R23 WARNING at test-clean-thread-sleep.java:25 is explicitly unadjudicated: its catch has only a Continue polling comment. The fixture's sleep-specific clean purpose is not a global clean guarantee. Samuel/Pingu should adjudicate the surrounding polling recovery against the existing exception text; no standard change is proposed.
+
+R13/R15/R27 regressions pass; MR685 captured summary replay remains 1 WARNING / 12 SUGGESTION, MR678 retains 37 R28 anchors and zero R29. Validation: 71 phase3, 12 monitor and 5 scheduled-batch tests pass; bounded lab31/31, clean-message control0, R10 exit0; evidence/regex replay TP3/FN0/FP0/TN6.
+
+Live consumer and post-fix organic gates remain UNVERIFIED. Existing read-only glab access reaches 501!685 at 93261146588b5503c92e5d3e43e9c5fc63f03cf2; 281!679 read failed. GITHUB_TOKEN/GITLAB_TOKEN/AI_API_KEY/AI_BASE_URL/AI_MODEL are absent in the process (presence checked, values never printed/stored). The inspected core consumer posts notes/discussions and offers no established safe execution surface in this scope. Samuel/Pingu needs an authorized existing provider-configured execution surface with exact-current binding that avoids the forbidden MR/dummy/pin/core mutations. No credentials requested, external message sent, core edit or developer MR mutation. Parent untracked snapshots were read only.
+
+Evidence: [paired replay](java-r23-r4-paired-16dec2026.json), [ledger](java-r23-r4-ledger-16dec2026.json). Provisional release NO-GO remains; local 8/8 cannot be added to historical consumer 7/8 or projected onto organic quality.

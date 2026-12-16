@@ -3,7 +3,7 @@
 import html
 import re
 
-MANAGED_RULES = {"R17", "R17-VACUOUS", "R23", "R27", "R28"}
+MANAGED_RULES = {"R4", "R4-SUGGEST", "R4-CONTRACT", "R4-MISSING", "R17", "R17-VACUOUS", "R23", "R27", "R28"}
 RULE = re.compile(r"(?<![A-Z0-9-])(R[0-9]+(?:-[A-Z]+)?|MR-FORMAT)(?![A-Z0-9-])", re.I)
 
 
@@ -50,7 +50,19 @@ def render(review, blocks):
     return review + "\n\n" + "\n\n".join(sections) + "\n\n" + recommendation
 
 
-def normalize(review, inline, sources, detector, severity, guard):
+def ignored_future_advice(text, rid=""):
+    """R13 is exclusion guidance; icon-migration hypotheticals are not findings."""
+    if rid == "R13":
+        return True
+    if rid:
+        return False
+    return bool(re.search(r'(?:\[PLAYWRIGHT\]|locator)', text, re.I)
+                and re.search(r'(?:ikon|icon|svg)', text, re.I)
+                and re.search(r'(?:masa depan|migrasi library|future|migration|yang bisa berubah)', text, re.I)
+                and not re.search(r'(?:strict.mode|toHaveCount|uniqueness|keunikan|multiple elements)', text, re.I))
+
+
+def normalize(review, inline, sources, detector, severity, guard, mr_context=None):
     """sources: (path, exact-head source, added line numbers), never patch fragments."""
     blocks = finding_blocks(review)
     # Carry explicit IDs from summary evidence into inline copies that omitted the field.
@@ -65,6 +77,7 @@ def normalize(review, inline, sources, detector, severity, guard):
         linked_inline.append(finding)
     inline = linked_inline
     metadata = []
+    excluded_locations = []
     blocks_to_move = []
     for level in blocks:
         kept = []
@@ -76,7 +89,24 @@ def normalize(review, inline, sources, detector, severity, guard):
                               and has_location(block, f["path"], f.get("line"))}
                 if len(candidates) == 1:
                     rid = candidates.pop()
-            if rid == "MR-FORMAT":
+            if ignored_future_advice(block, rid):
+                continue
+            cosmetic = level == "SUGGESTION" and re.search(
+                r"web-first|toHaveText.*auto-wait|snapshot.*assertion", block, re.I)
+            hypothetical = re.search(
+                r"jika tujuan|if (?:the )?(?:intended|goal)", block, re.I)
+            unsupported_oracle = (not rid and "[TESTING]" in block
+                                  and "tidak didukung diff/context" in block)
+            inferred_tag_contract = ("[SPEED-PATTERN]" in block and re.search(
+                r"bukan dari kebijakan tertulis|only inferred|hanya disimpulkan", block, re.I))
+            if "[TEST-EVIDENCE]" in block and rid not in {"R3", "R14"}:
+                metadata.append(block)
+            elif cosmetic:
+                # Cosmetic rule advice belongs inline, outside summary code metrics.
+                continue
+            elif (not rid and hypothetical) or unsupported_oracle or inferred_tag_contract:
+                excluded_locations.append(block)
+            elif rid == "MR-FORMAT":
                 metadata.append(block)
             elif rid in MANAGED_RULES:
                 level_from_table = severity.get_severity(rid)
@@ -91,6 +121,10 @@ def normalize(review, inline, sources, detector, severity, guard):
                 kept.append(block)
         blocks[level] = kept
 
+    inline = [f for f in inline if not any(
+        f.get("path") and has_location(b, f["path"], f.get("line"))
+        for b in excluded_locations)]
+
     for level, block in blocks_to_move:
         blocks[level].append(block)
 
@@ -102,7 +136,8 @@ def normalize(review, inline, sources, detector, severity, guard):
     # Detector-owned rules cannot disappear, be relabelled, or gain a guessed repair.
     inline = [{**f, "rule_id": rule_id(f), "severity": severity.get_severity(rule_id(f)).lower()}
               if rule_id(f) in MANAGED_RULES else f
-              for f in inline if rule_id(f) != "MR-FORMAT"]
+              for f in inline if rule_id(f) != "MR-FORMAT"
+              and not ignored_future_advice(f.get("title", "") + " " + f.get("body", ""), rule_id(f))]
     local = []
     for path, content, added in sources:
         for finding in detector.review_content(content, path):
@@ -116,12 +151,40 @@ def normalize(review, inline, sources, detector, severity, guard):
             line = int(line_text)
             if line not in added:
                 continue
+            if rid == "R4" and (any(
+                    rule_id(f) in {"R4-CONTRACT", "R4-MISSING"}
+                    and f.get("path") == path and f.get("line") == line for f in inline)
+                    or any(RULE.search(b) and RULE.search(b).group(1).upper() in {"R4-CONTRACT", "R4-MISSING"}
+                           and has_location(b, path, line) for group in blocks.values() for b in group)):
+                continue
             local.append({"rule_id": rid, "path": path, "line": line,
                           "title": f"[{rid}] {finding.title}",
                           "body": finding.impact, "evidence": finding.evidence,
                           "original": content.splitlines()[line - 1], "suggestion": None,
                           "severity": severity.get_severity(rid).lower(),
                           "_policy_severity": severity.get_severity(rid).lower()})
+    for finding in local:
+        if finding["rule_id"] != "R27":
+            continue
+        path, line = finding["path"], finding["line"]
+        content = next(text for name, text, _ in sources if name == path)
+        declaration_end = line
+        if path.endswith(".java"):
+            for number, text in enumerate(content.splitlines()[line - 1:], line):
+                declaration_end = number
+                if re.search(r"\bvoid\s+\w+\s*\(", text) or "{" in text:
+                    break
+        def same_name_finding(text):
+            return (not RULE.search(text) and re.search(
+                r"method naming|nama method|non.descriptive|nama test", text, re.I)
+                and any(has_location(text, path, n) for n in range(line, declaration_end + 1)))
+        for level in blocks:
+            blocks[level] = [b for b in blocks[level] if not same_name_finding(b)]
+        inline = [f for f in inline if not (f.get("path") == path
+                  and line <= f.get("line", 0) <= declaration_end
+                  and same_name_finding(f.get("title", "") + " " + f.get("body", "")
+                                        + " %s:%s" % (path, f.get("line"))))]
+
     for finding in local:
         inline = [f for f in inline if not (rule_id(f) == finding["rule_id"]
                   and f.get("path") == finding["path"] and f.get("line") == finding["line"])]
@@ -138,6 +201,23 @@ def normalize(review, inline, sources, detector, severity, guard):
             + '**Evidence:** <code>' + html.escape(finding["evidence"]) + '</code>\n\n'
             + html.escape(finding["body"]) + '\n\n</details>'
         )
+    # MR evidence is summary-only: it has no honest source-code line for an inline anchor.
+    if mr_context is not None:
+        evidence_findings = detector.check_execution_evidence(mr_context)
+        if evidence_findings:
+            for level in blocks:
+                blocks[level] = [b for b in blocks[level]
+                                 if not (RULE.search(b) and RULE.search(b).group(1).upper() in {"R3", "R14"})]
+            inline = [f for f in inline if rule_id(f) not in {"R3", "R14"}]
+            for label in ("Test Evidence", "Impacted Scenario Test"):
+                review = re.sub(r"(?m)^- " + label + r":.*$",
+                                "- " + label + ": Unverified current-head execution binding", review)
+            review = re.sub(r"(?m)^- Hasil test tampak diperbarui setelah update code:.*$",
+                            "- Hasil test tampak diperbarui setelah update code: Belum terbukti (binding belum lengkap)", review)
+            finding = evidence_findings[0]
+            blocks["BLOCKER"].append(
+                '<details><summary>[R3/R14] Execution evidence completeness</summary>\n\n'
+                + html.escape(finding.evidence) + '\n\n' + html.escape(finding.impact) + '\n</details>')
     review = render(review, blocks)
     if metadata:
         review += '\n\n### MR metadata (excluded from code findings)\n\n' + '\n\n'.join(metadata)
