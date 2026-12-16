@@ -59,6 +59,7 @@ SEVERITY_TABLE: Dict[str, str] = {
     # === SUGGESTION ===
     "R1": SUGGESTION,
     "R2": SUGGESTION,
+    "R4": SUGGESTION,
     "R4-SUGGEST": SUGGESTION,
     "R5": SUGGESTION,
     "R6": SUGGESTION,

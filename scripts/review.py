@@ -327,7 +327,7 @@ def check_execution_tag(content: str, filepath: str) -> List[Finding]:
             if '@daily' in line and 'Scenario:' in line:
                 findings.append(Finding(
                     rule_id="R4",
-                    severity=WARNING,
+                    severity=SUGGESTION,
                     title="Execution tag may not follow Automation Contract",
                     location=f"{filepath}:{i}",
                     evidence=line.strip(),
@@ -349,12 +349,12 @@ def check_execution_tag(content: str, filepath: str) -> List[Finding]:
             line_num = content[:match.start()].count('\n') + 1
             findings.append(Finding(
                 rule_id="R4",
-                severity=WARNING,
+                severity=SUGGESTION,
                 title="Missing execution tag in test",
                 location=f"{filepath}:{line_num}",
                 evidence=f"Test title: '{test_title}'",
-                impact="Tests should have execution tags (@e2e, @regression, @smoke, etc.) for proper test categorization and filtering",
-                suggestion="Add execution tag to test title: test('@e2e should login successfully', async ({ page }) => { ... })"
+                impact="Execution tag is absent; registry/contract is unavailable, so pipeline impact is unverified",
+                suggestion="Verify the registered execution contract before choosing a tag; do not infer it from the folder"
             ))
     
     return findings
@@ -495,7 +495,7 @@ def check_missing_step_annotation(content: str, filepath: str) -> List[Finding]:
 
 def check_empty_catch_typescript(content: str, filepath: str) -> List[Finding]:
     """R23: Empty catch blocks; R11 is reserved for exact error messages."""
-    if not filepath.endswith(('.ts', '.tsx', '.js')):
+    if not filepath.endswith(('.ts', '.tsx', '.js', '.java')):
         return []
     findings = []
     for match in re.finditer(r'\bcatch\s*(\([^)]*\))?\s*\{\s*\}', mask_js_literals(content)):

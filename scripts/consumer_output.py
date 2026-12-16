@@ -3,7 +3,7 @@
 import html
 import re
 
-MANAGED_RULES = {"R17", "R17-VACUOUS", "R23", "R27", "R28"}
+MANAGED_RULES = {"R4", "R4-SUGGEST", "R4-CONTRACT", "R4-MISSING", "R17", "R17-VACUOUS", "R23", "R27", "R28"}
 RULE = re.compile(r"(?<![A-Z0-9-])(R[0-9]+(?:-[A-Z]+)?|MR-FORMAT)(?![A-Z0-9-])", re.I)
 
 
@@ -130,6 +130,12 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
                 continue
             line = int(line_text)
             if line not in added:
+                continue
+            if rid == "R4" and (any(
+                    rule_id(f) in {"R4-CONTRACT", "R4-MISSING"}
+                    and f.get("path") == path and f.get("line") == line for f in inline)
+                    or any(RULE.search(b) and RULE.search(b).group(1).upper() in {"R4-CONTRACT", "R4-MISSING"}
+                           and has_location(b, path, line) for group in blocks.values() for b in group)):
                 continue
             local.append({"rule_id": rid, "path": path, "line": line,
                           "title": f"[{rid}] {finding.title}",

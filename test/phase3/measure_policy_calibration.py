@@ -23,7 +23,7 @@ def module(name, path):
     return result
 
 
-def measure(evidence, target):
+def measure(evidence, target, guard_path=None):
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         hashes = {}
@@ -39,6 +39,8 @@ def measure(evidence, target):
         contract = module('consumer_output', folder / 'consumer_output.py')
         guard = SimpleNamespace(strip_ungrounded_recommendations=lambda text, _: (text, []),
                                 ungrounded_suggestion_reason=lambda *args: None)
+        if guard_path:
+            guard = module('replay_core_guard', guard_path)
         ledger = json.loads((ROOT / 'docs/reports/v152-negative-adjudication.json').read_text())
         paths = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', '471e2c2',
                                          'test/phase2/negative'], cwd=ROOT, text=True).splitlines()
@@ -63,15 +65,22 @@ def measure(evidence, target):
                     fixture = folder / file['file_path']
                     fixture.parent.mkdir(parents=True, exist_ok=True)
                     fixture.write_text(file['content'])
-                    clean.append({'project': item['project'], 'findings': len(detector.review_file(str(fixture)))})
+                    content = file['content']
+                    _, inline = contract.normalize('', [], [(file['file_path'], content, set(range(1, len(content.splitlines()) + 1)))], detector, severity, guard)
+                    clean.append({'project': item['project'], 'findings': len(detector.review_file(str(fixture))),
+                                  'normalizer_findings': len(inline), 'sha256': hashlib.sha256(content.encode()).hexdigest()})
                 continue
             for file, rule in zip(item['files'][:4], rules):
                 fixture = folder / file['file_path']
                 fixture.parent.mkdir(parents=True, exist_ok=True)
                 fixture.write_text(file['content'])
                 findings = detector.review_file(str(fixture))
+                content = file['content']
+                _, inline = contract.normalize('', [], [(file['file_path'], content, set(range(1, len(content.splitlines()) + 1)))], detector, severity, guard)
                 controlled.append({'project': item['project'], 'rule': rule,
-                                   'detected': any(f.rule_id == rule for f in findings)})
+                                   'detected': any(f.rule_id == rule for f in findings),
+                                   'normalizer_detected': any(f['rule_id'] == rule for f in inline),
+                                   'sha256': hashlib.sha256(content.encode()).hexdigest()})
         # Replay the completed !685 summary against the same complete added files.
         audit = evidence / 'docs/reports/mr685-629e308a'
         notes = json.loads((audit / 'notes.json').read_text())
@@ -105,7 +114,7 @@ def measure(evidence, target):
                                'counts': dict(Counter(f['rule'] for rows in historical.values() for f in rows)),
                                'adjudicated_anchor_matches': dict(matches), 'scans': historical},
                 'controlled': {'detected': sum(row['detected'] for row in controlled),
-                               'expected': len(controlled), 'rows': controlled, 'clean_controls': clean},
+                               'expected': len(controlled), 'normalizer_detected': sum(row['normalizer_detected'] for row in controlled), 'rows': controlled, 'clean_controls': clean},
                 'mr685_local_summary_replay': {'counts': counts, 'inline_rule_counts': dict(Counter(f.get('rule_id') for f in inline)),
                                              'sources_sha256': {p: hashlib.sha256(c.encode()).hexdigest() for p,c,_ in sources}},
                 'mr678_audited_anchor_matches': {rule: sum(row['rule'].split(' / ')[0] == rule and row['location'] in locations
@@ -114,14 +123,18 @@ def measure(evidence, target):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
+    parser.add_argument('--baseline', default=BASE)
+    parser.add_argument('--guard-path', type=Path)
     parser.add_argument('--evidence-root', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    result = {stage: measure(args.evidence_root, target) for stage, target in (('baseline', BASE), ('changed', 'working-tree'))}
+    result = {stage: measure(args.evidence_root, target, args.guard_path) for stage, target in (('baseline', args.baseline), ('changed', 'working-tree'))}
+    if args.guard_path:
+        result['guard'] = {'path': str(args.guard_path), 'sha256': hashlib.sha256(args.guard_path.read_bytes()).hexdigest(), 'scope': 'local read-only import, no live core attestation'}
     result['limits'] = ['Local static and captured-output replay only; no consumer jobs or organic post-fix observation',
                         'No model execution; prompt efficacy unmeasured',
                         'Controlled 8-target replay does not establish live 8/8 consumer detection',
-                        'Two R4 severity/context defects remain; R28 valid suggestions are not false positives',
+                        'Historical R4 WARNINGs are compared at their original severity; inspect changed scans for corrected SUGGESTION anchors',
                         'Source snapshots external/read-only; only hashes and counts published']
     args.output.write_text(json.dumps(result, indent=2) + '\n')
     for stage in ('baseline', 'changed'):
