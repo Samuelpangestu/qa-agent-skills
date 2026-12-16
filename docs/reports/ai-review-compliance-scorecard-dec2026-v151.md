@@ -24,6 +24,8 @@ Stop chasing v1.5.5 samples. Final release assessment **NO-GO**; organic audit g
 
 Fix replay: AUTO-CONT12->0; R29 5->0 with2positive controls retained; R26 false SQL removed with SQL positives retained; R28 ledger37->37. F01/F02 paired replay totals4TP/0FP/0FN/2TN for each prompt version, delta0; single-model unblinded, no causal FN reduction. **R15 audited L02 anchor retention unproven** (0before/0after), separate from full-file4/4 alerts; measurement limitation, not evidence of FN reduction. Historical organic findings remain unchanged.
 
+!679 at69ad9767e27b5fcab23edc6fc7253e43ac10d704 is ELIGIBLEv1.5.5 (summary90379,10matching inline positions) and **NO-GO readiness-only**. F01 R3/R14BLOCKER is missing binding of command/testedSHA/branch;15December screenshots show four named TC IDs passing before the16December10:34WIB commit. Not a demonstrated test failure. Note90367 missing_approval PIC/lead pending is workflow status, excluded from code findings. Ledger21=12supported/9FP (one supported style advice oversevere); R18 validWARNING. F02 business-proof remainsSUGGESTION pending runtime/contract validation. No n=1 precision/recall certification. Existing R17/R29/R15/tag/CODE-QUALITY/R3-R14 enforcement gaps, no new rule/skill gap. Monitoring1127 incorrect !679 no-review classification withdrawn; v1.5.6 n=0/tag/pins unchanged. [Audit closure receipt](v155-mr679-closure-receipt.json), [historical correction](../outbox/SCORECARD-V155-MONITOR-16DEC2026-1127.md).
+
 [Closure and immutable evidence references](v155-closure.md), [closure live inventory](v155-closure-inventory.json), [measured gate receipt](v156-gate-measurement-receipt.json).
 
 ## Historical v1.5.5 adoption snapshot (15 December 2026)
@@ -117,4 +119,4 @@ Scope perubahan docs-only melalui branch + PR, merge hanya bila checks hijau, la
 
 Ledger adjudication lengkap dan sumber immutable: [finding audit](../outbox/SCORECARD-V151-FINDING-AUDIT-15DEC2026.md). Lab detail: [lab receipt](../outbox/SCORECARD-V151-LAB-15DEC2026.md). Publication/read-back: [Confluence receipt](../outbox/SCORECARD-V151-CONFLUENCE-15DEC2026.md). Handoff: [v23](../handoff/SCORECARD-V151-V23-15DEC2026.md).
 
-Confluence canonical mirror: https://digitalperuri.atlassian.net/wiki/pages/viewpage.action?pageId=1315766275 (v1.5.6 rollout and v1.5.5 closure; exact canonical read-back receipt in v156-confluence-receipt.json). Repo scorecard dan bagian canonical scorecard Confluence harus identik. Histori PR #100/#101/#102/#103/#104 bukan validasi pribadi Samuel.
+Confluence canonical mirror: https://digitalperuri.atlassian.net/wiki/pages/viewpage.action?pageId=1315766275 (v1.5.6 rollout and v1.5.5 closure; latest exact canonical read-back receipt in v155-mr679-confluence-receipt.json). Repo scorecard dan bagian canonical scorecard Confluence harus identik. Histori PR #100/#101/#102/#103/#104 bukan validasi pribadi Samuel.
