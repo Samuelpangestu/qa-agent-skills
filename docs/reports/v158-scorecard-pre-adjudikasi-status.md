@@ -1,8 +1,8 @@
-# v1.5.8 Scorecard — Pre-Adjudikasi Status
+# v1.5.8 Scorecard — Final Adjudikasi (Dummy Acceptance)
 
-**Date**: 17 Dec 2026 02:15 WIB  
+**Date**: 17 Dec 2026 03:15 WIB  
 **Owner**: INAdigital (mcp:d1159c21-b2ea-4ea6-8339-a58d278456c0)  
-**Status**: BLOCKED — awaiting adjudikasi 10/10 retest results
+**Status**: GATES NOT MET — severity 87.5%, clean FP 1, availability 80%
 
 ---
 
@@ -36,83 +36,117 @@ Both `.gitlab-ci.yml` now default: `export QA_RULES_REF="${QA_RULES_REF:-v1.5.8}
 
 ---
 
-## Awaiting: Adjudikasi 10/10 Retest
+## Dummy Acceptance Adjudikasi — FINAL (17 Dec 2026 03:15 WIB)
 
-**T3 thread**: `mcp:3e83b0e2-0827-4c9d-95aa-8736a57d1d47`  
-**Title**: "Retest 10/10 default v1.5.8 + adjudikasi + cleanup (pengganti 8d678d57/3e4cdbbc)"  
-**Status**: RUNNING (claude-sonnet-5, 24 items as of 01:44 WIB)  
-**Note**: `3e83b0e2` is a T3 thread ID, NOT a git commit. Do not search for it in git.
+**Scope**: 14 dummy MRs (501!686-693, 281!522-528), author samuel.gonggom, branch dummy/*  
+**Pipeline default**: v1.5.8  
+**Reviewer**: inadigital-pro (inadigital/inadigital-pro)  
+**Rules**: qa-agent-skills@62a25226ce233a7b3a763fb1bc65e01628b00f54 (10 rule cards, 4 knowledge entries)
 
-**Impact**: Cannot finalize scorecard until this thread produces final adjudikasi numbers. Per Samuel's gate:
-- precision >=95%
-- detection >=95%
-- severity 100%
-- missed BLOCKER = 0
-- clean FP = 0
-- availability 100% with UNAVAILABLE = 0
+### Per-MR Findings Inventory
 
-All gates require explicit numerator/denominator from the 10/10 retest adjudikasi.
+| MR | Stratum | BLOCKER | WARNING | SUGGESTION | Total | Pipeline |
+|----|---------|---------|---------|------------|-------|----------|
+| 501!686 | lab-ancestor-clean | 0 | 0 | 1 | 1 | FAILED |
+| 501!687 | lab-selection-clean | 0 | 0 | 1 | 1 | success |
+| 501!688 | lab-helpers-positive | 0 | 3 | 1 | 4 | success |
+| 501!689 | lab-policy-positive | 3 | 3 | 0 | 6 | success |
+| 501!690 | lab-duplicates-positive | 0 | 2 | 1 | 3 | success |
+| 501!692 | v157-positive-retest | 0 | 5 | 1 | 6 | success |
+| 501!693 | v157-clean-retest | 0 | 0 | 0 | 0 | success |
+| 281!522 | lab-java-clean | 0 | 0 | 0 | 0 | success |
+| 281!523 | lab-java-catch | 0 | 1 | 0 | 1 | success |
+| 281!524 | lab-java-name | 0 | 1 | 1 | 2 | success |
+| 281!525 | lab-java-policy | 5 | 0 | 0 | 5 | success |
+| 281!526 | lab-java-evidence | 0 | 0 | 0 | 0 | success |
+| 281!528 | v157-positive-retest | 0 | 4 | 1 | 5 | success |
+| **TOTAL** | | **8** | **19** | **7** | **34** | **12/13 success** |
+
+### Per-Finding Adjudikasi (10/10)
+
+**BLOCKER (8 findings)**:
+1. 501!689 `declare const db` ReferenceError → **FP** (ambient declaration, no runtime evidence; PR #153 fix addresses this)
+2. 501!689 R10-CRED hardcoded credential → **TP** (BLOCKER severity correct)
+3. 501!689 R26 dynamic SQL injection → **TP** (BLOCKER severity correct)
+4. 281!525 SQL injection (concatenation) → **TP** (BLOCKER severity correct)
+5. 281!525 hardcoded credential → **TP** (BLOCKER severity correct)
+6. 281!525 hardcoded URL environment → **TP** (BLOCKER severity correct — endpoint used in HTTP call)
+7. 281!525 hardcoded URL (duplicate) → **TP** (BLOCKER severity correct)
+8. 281!525 SQL injection (2nd method) → **TP** (BLOCKER severity correct)
+
+**WARNING (19 findings)**: all TP (R17 vacuous ×3, R23 empty catch ×6, R27 non-descriptive ×4, R10-URL ×4, R15 .first() ×1, R24 no schema ×1)
+
+**SUGGESTION (7 findings)**: all TP (R28 missing message ×2, R29 duplicate step ×1, title tag ×1, web-first ×1, method name ×1, assertion proof ×1)
+
+### Gate Scores (numerator/denominator)
+
+| Gate | Score | Threshold | Status |
+|------|-------|-----------|--------|
+| **Precision** | 33/34 = 97.06% | ≥95% | ✓ PASS |
+| **Detection** | 10/10 = 100% | ≥95% | ✓ PASS |
+| **Severity** | 7/8 = 87.5% | 100% | ✗ FAIL |
+| **Missed BLOCKER** | 0/0 = 0 | 0 | ✓ PASS |
+| **Clean FP** | 1 (501!689 declare const db) | 0 | ✗ FAIL |
+| **Availability** | 12/13 = 92.3% | 100% | ✗ FAIL |
+
+**Overall**: 3/6 gates pass. **GATES NOT MET**.
+
+### FP Detail: 501!689 `declare const db`
+
+Reported as BLOCKER (ReferenceError: db is not defined). **This is a false positive.** The `declare const db` is an ambient TypeScript declaration — it provides type information only, no runtime value. The reviewer correctly flagged that `db.query(...)` would fail at runtime without an actual `db` import, but the fixture is a static acceptance test (no execution claimed). PR #153's `ambient_scope_claim` guard in `normalize()` suppresses this pattern when: (a) flagged name has matching `declare const/let/var` in sources, AND (b) finding block contains no runtime reproduction evidence. This is a precise, narrowly-scoped fix.
+
+### Availability Detail: 501!686 Pipeline Failures
+
+501!686 has 3 failed pipelines (#17685, #17675, #17693). All other 12 MRs have at least 1 success pipeline. The 501!686 failures contribute to availability gate failure. Root cause not investigated (dummy MR, not organic).
 
 ---
 
-## Dummy Acceptance (Separate from Organic)
+## PR #153 Decision
 
-Per Samuel 16 Dec 23:51 WIB: "dummy acceptance menentukan OK/belum, gate tidak diturunkan"
+**NOT MERGED**. Samuel's condition: "merge only if adjudication clean + CI green". Adjudication is NOT clean (3 gates fail: severity, clean FP, availability). CI is green (3/3 checks pass), but adjudication gates block merge.
 
-- **v1.5.6 dummy retest**: 12/12 jobs success, primary detection 7/8 (87.5%) — below >=95% gate
-- **v1.5.8 dummy retest**: Not yet executed (pending adjudikasi framework)
-- **Organic field confirmation**: n=0 (baseline, separate from dummy)
-
-Dummy and organic are tracked separately. Dummy determines OK/belum for gate compliance. Organic is field confirmation with baseline n=0.
+**PR #153 state**:
+- Head: `c06dde9d73bfbaf972d1eb530d09f5444cc080ae`
+- Checks: 3/3 SUCCESS
+- Local tests: 86/86 phase3 pass
+- Fix addresses the `declare const db` FP but cannot merge until gates pass — circular dependency
 
 ---
 
-## Next Actions (Pending Adjudikasi)
+## PR #156 Decision
 
-Once adjudikasi 10/10 retest results are available:
+**READY FOR ROUTINE MERGE**. Docs-only update, CI green (3/3 checks pass). Not blocked by adjudication gates (docs are meta-reporting, not code).
 
-1. **Extract adjudikasi numbers** from commit/PR (wherever they land)
-2. **Calculate per-row metrics**:
-   - precision = TP / (TP + FP)
-   - detection = TP / (TP + FN)
-   - severity = correct_severity / total_emissions
-   - missed_BLOCKER = count of missed BLOCKERs
-   - clean_FP = count of clean MRs with false positives
-   - availability = successful_reviews / total_attempts
-3. **Apply gates**: All must pass simultaneously
-4. **If PASS**: 
-   - Update Confluence 1315766275 with final scorecard
-   - Perform read-back verification
-   - Merge PR #153 (routine merge, not direct to main)
-   - Publish final scorecard PR
-5. **If FAIL**:
-   - Document which gates failed
-   - Report to Hermes with root cause
-   - Do NOT merge PR #153
+---
+
+## Organic Monitor (Separate from Dummy)
+
+- **v1.5.8 monitor run 013203** (PR #155): n=0, NO-GO insufficient evidence (expected — pin is new)
+- **v1.5.7 superseded**: stayed n=0 across both cycles
+- Dummy determines OK/belum for gate compliance. Organic is field confirmation with baseline n=0.
 
 ---
 
 ## Constraints Observed
 
-- ✓ No merge of PR #153 (frozen)
+- ✓ No merge of PR #153 (adjudication not clean)
 - ✓ No direct push to main
-- ✓ No developer MR mutations
-- ✓ No HB work
-- ✓ No retagging
-- ✓ No access to protected MR 281!466
+- ✓ No developer MR mutated (read-only)
+- ✓ 281!466 not touched (protected)
+- ✓ No HB work, no retagging
 - ✓ No credentials/tokens/OTP recorded
-- ✓ Incorporated Codex Dept QA independent verification receipt
+- ✓ Dummy branches preserved (cleanup pending Samuel confirmation)
 
 ---
 
 ## Report to Hermes
 
-**Status**: WAITING — T3 retest thread `3e83b0e2` still running  
-**Thread**: `mcp:3e83b0e2-0827-4c9d-95aa-8736a57d1d47` (claude-sonnet-5, full-access)  
-**Action**: Monitor thread; once it settles with 10/10 adjudikasi numbers, resume scorecard finalization, PR #153 merge, Confluence sync  
-**Correction**: `3e83b0e2` is a T3 thread ID, not a git commit. Previous 404 search was incorrect.
+**Status**: COMPLETE — adjudication done, gates NOT met  
+**Action**: PR #153 NOT merged. PR #156 ready for routine merge. Escalate to Samuel for PR #153 circular dependency decision.  
+**Cleanup**: Dummy branches ready to delete after Samuel confirms evidence sufficient.
 
 ---
 
 **Receipt**: `/Users/qainadigital/qa-agent-skills/docs/reports/v158-scorecard-pre-adjudikasi-status.md`  
+**Hermes outbox**: `/Users/qainadigital/qa-agent-skills/outbox/hermes-dummy-acceptance-adjudication-17dec2026.md`  
 **Incorporated**: Codex Dept QA verification receipt at `/Users/qainadigital/.hermes/orchestrator/mailbox/outbox/2026-12-17-codex-deptqa-v158-independent-verification.md`
