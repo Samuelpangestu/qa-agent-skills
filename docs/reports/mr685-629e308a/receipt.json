@@ -1,0 +1,29 @@
+{
+  "project": 501,
+  "mr": 685,
+  "head": "629e308a3b81d4d70ba74050c746d4d273083298",
+  "verifier": "Codex/T3",
+  "verified_at_utc": "2026-12-16T11:39:05.825756+00:00",
+  "verdict": "NO-GO",
+  "actual_rules_ref": "v1.5.6",
+  "rules_tag_commit": "88d67076cf1d167d5e3e045f6e97f9415c18d620",
+  "pipeline": 17659,
+  "ai_job": 32178,
+  "notes_read": 11,
+  "files_reviewed": 2,
+  "tp": 12,
+  "fp": 1,
+  "hallucinated": 0,
+  "stale": 0,
+  "missed_by_rule": {
+    "R15": 1
+  },
+  "precision_percent": 92.31,
+  "recall_percent": 92.31,
+  "missed_percent": 7.69,
+  "lab_detection_percent": null,
+  "composite_percent": null,
+  "developer_mutations": 0,
+  "rule_skill_changes": false,
+  "publication_status": "ready_for_pr"
+}

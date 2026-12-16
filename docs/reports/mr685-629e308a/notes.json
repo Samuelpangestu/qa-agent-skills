@@ -1,0 +1,112 @@
+[
+  {
+    "id": 91025,
+    "body": "<!-- ai-mr-review:inadigital-web -->\n## \ud83e\udd16 AI Code Review\n\n`629e308a` \u00b7 `test/perurisession-perurisession-home-003-012` \u2192 `main` \u00b7 core `web-test-core@main` \u00b7 `inadigital/inadigital-pro`\n2 file diubah \u00b7 1 peer file \u00b7 0 modul di-import\nQA rules: qa-agent-skills@v1.5.6 (10 rule card(s), 4 knowledge entrie(s))\n\n### Executive Summary\n\n**Perubahan:** Menambahkan 2 spec Speed Playwright untuk skenario negatif (HOME.003) dan positif (HOME.012) pada modul Peruri Session, mencakup validasi error kata sandi dan alur bergabung melalui tautan langsung.\n\n**Quick Stats:**\n- Files Changed: 2\n- TypeScript Files: 2 | Feature Files: 0 | Config/Docs: 0\n- Security Issues: 0 | Quality Issues: 0 | Suggestions: 13 (code only)\n\n**MR Hygiene:**\n- Title Format: Valid - Mengikuti format conventional commit `test(scope): description`.\n- Version Impact: tidak relevan (repo tanpa auto-versioning)\n- Test Evidence: Present - Mencantumkan `speed doctor`, `speed check`, `speed run`, dan screenshot.\n- Impacted Scenario Test: Covered - Bukti eksekusi live untuk kedua scenario sudah disertakan.\n\n---\n\n### MR Format & Test Evidence\n\n> **Status:** Valid\n\n**Title & Versioning Check:**\n- Title saat ini: `test(perurisession-perurisession): add negative create-meet and join-via-direct-link scenarios`\n- Expected format: `<type>(<scope>): <description>`\n- Predicted version impact: tidak relevan (repo tanpa auto-versioning)\n- Assessment: Title sudah sesuai dengan isi diff dan konvensi conventional commit.\n\n**Test Evidence Check:**\n- PR description mencantumkan hasil test: Ya\n- Test command/status/scope jelas: Ya (`speed run --grep \"@HOME.003\"` dan `@HOME.012`)\n- Hasil test tampak diperbarui setelah update code: Ya\n- Format evidence: Command output & Screenshot/Image\n\n**Impacted Scenario Check:**\n- Scenario/project terdampak yang terdeteksi: HOME.003 dan HOME.012 di modul Peruri Session.\n- Test yang seharusnya dicantumkan: Sudah dicantumkan di deskripsi.\n\n---\n\n### \ud83d\udd34 BLOCKER\n\n> **Status:** 0 code findings\n\n\n\n### \ud83d\udfe1 WARNING\n\n> **Status:** 0 code findings\n\n\n\n### \ud83d\udfe2 SUGGESTION\n\n> **Status:** 13 code findings\n\n<details>\n<summary><b>[PLAYWRIGHT] Locator CSS :has(svg) kurang resilien</b> - `tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:26`</summary>\n\n**Masalah:**\nLocator `button:has(svg.tabler-icon-copy)` bergantung pada struktur internal elemen SVG dan class CSS-nya. Jika ikon atau class tersebut berubah di masa depan (misal: migrasi library ikon), test akan gagal meskipun fungsi tombol tetap sama.\n\n**Cara Fix:**\n1. Gunakan locator berbasis role dan nama yang dapat diakses (accessible name) jika tombol memiliki teks/label.\n2. Jika tidak ada teks, persempit scope locator ke container spesifik (misal: header ruang rapat) untuk mengurangi risiko salah klik jika ada tombol salin lain di halaman.\n\n**Code Rekomendasi:**\n> _Contoh kode dihapus karena tidak didukung diff/context. Gunakan kode yang terverifikasi._\n</details>\n\n<details>\n<summary>[R28] Assertion missing custom failure message</summary>\n\n`tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts:16`\n\n**Evidence:** <code>expect has one argument and a matcher</code>\n\nAssertions without custom messages make failures harder to diagnose\n\n</details>\n\n<details>\n<summary>[R28] Assertion missing custom failure message</summary>\n\n`tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts:25`\n\n**Evidence:** <code>expect has one argument and a matcher</code>\n\nAssertions without custom messages make failures harder to diagnose\n\n</details>\n\n<details>\n<summary>[R28] Assertion missing custom failure message</summary>\n\n`tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts:29`\n\n**Evidence:** <code>expect has one argument and a matcher</code>\n\nAssertions without custom messages make failures harder to diagnose\n\n</details>\n\n<details>\n<summary>[R28] Assertion missing custom failure message</summary>\n\n`tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:24`\n\n**Evidence:** <code>expect has one argument and a matcher</code>\n\nAssertions without custom messages make failures harder to diagnose\n\n</details>\n\n<details>\n<summary>[R28] Assertion missing custom failure message</summary>\n\n`tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:33`\n\n**Evidence:** <code>expect has one argument and a matcher</code>\n\nAssertions without custom messages make failures harder to diagnose\n\n</details>\n\n<details>\n<summary>[R28] Assertion missing custom failure message</summary>\n\n`tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:37`\n\n**Evidence:** <code>expect has one argument and a matcher</code>\n\nAssertions without custom messages make failures harder to diagnose\n\n</details>\n\n<details>\n<summary>[R28] Assertion missing custom failure message</summary>\n\n`tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:38`\n\n**Evidence:** <code>expect has one argument and a matcher</code>\n\nAssertions without custom messages make failures harder to diagnose\n\n</details>\n\n<details>\n<summary>[R28] Assertion missing custom failure message</summary>\n\n`tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:39`\n\n**Evidence:** <code>expect has one argument and a matcher</code>\n\nAssertions without custom messages make failures harder to diagnose\n\n</details>\n\n<details>\n<summary>[R28] Assertion missing custom failure message</summary>\n\n`tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:40`\n\n**Evidence:** <code>expect has one argument and a matcher</code>\n\nAssertions without custom messages make failures harder to diagnose\n\n</details>\n\n<details>\n<summary>[R28] Assertion missing custom failure message</summary>\n\n`tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:41`\n\n**Evidence:** <code>expect has one argument and a matcher</code>\n\nAssertions without custom messages make failures harder to diagnose\n\n</details>\n\n<details>\n<summary>[R28] Assertion missing custom failure message</summary>\n\n`tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:45`\n\n**Evidence:** <code>expect has one argument and a matcher</code>\n\nAssertions without custom messages make failures harder to diagnose\n\n</details>\n\n<details>\n<summary>[R28] Assertion missing custom failure message</summary>\n\n`tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:46`\n\n**Evidence:** <code>expect has one argument and a matcher</code>\n\nAssertions without custom messages make failures harder to diagnose\n\n</details>\n\n### Final Recommendation\n\n**Status:** APPROVED WITH SUGGESTIONS\n\n**Reasoning:** See the verified code findings above. MR title advice is metadata and excluded from code finding counts.\n\n\n\n> \ud83d\udccc 3 temuan diposting sebagai komentar inline di baris kode (3 SUGGESTION otomatis di-resolve agar tidak memblokir merge).\n\n<!-- ai-review-sha:629e308a3b81d4d70ba74050c746d4d273083298 -->",
+    "system": false,
+    "created_at": "2026-12-16T11:27:32.291Z",
+    "updated_at": "2026-12-16T11:27:32.291Z"
+  },
+  {
+    "id": 91024,
+    "body": "resolved all threads",
+    "system": true,
+    "created_at": "2026-12-16T11:27:32.072Z",
+    "updated_at": "2026-12-16T11:27:32.076Z"
+  },
+  {
+    "id": 91023,
+    "body": "<!-- ai-mr-review:inadigital-web -->\n**\ud83d\udfe2 SUGGESTION** \u00b7 [R28] Assertion missing custom failure message\n\nAssertions without custom messages make failures harder to diagnose\n\nTemuan yang sama juga di: baris 29, `tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:24`, `tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:33`, `tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:37`, `tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:40`, `tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:45`.\n\n**Evidence:** <code>expect has one argument and a matcher</code>",
+    "system": false,
+    "created_at": "2026-12-16T11:27:31.816Z",
+    "updated_at": "2026-12-16T11:27:32.054Z",
+    "position": {
+      "base_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+      "start_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+      "head_sha": "629e308a3b81d4d70ba74050c746d4d273083298",
+      "old_path": "tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts",
+      "new_path": "tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts",
+      "position_type": "text",
+      "old_line": null,
+      "new_line": 25,
+      "line_range": null
+    }
+  },
+  {
+    "id": 91022,
+    "body": "resolved all threads",
+    "system": true,
+    "created_at": "2026-12-16T11:27:31.579Z",
+    "updated_at": "2026-12-16T11:27:31.582Z"
+  },
+  {
+    "id": 91021,
+    "body": "<!-- ai-mr-review:inadigital-web -->\n**\ud83d\udfe2 SUGGESTION** \u00b7 [R28] Assertion missing custom failure message\n\nAssertions without custom messages make failures harder to diagnose\n\n**Evidence:** <code>expect has one argument and a matcher</code>",
+    "system": false,
+    "created_at": "2026-12-16T11:27:31.321Z",
+    "updated_at": "2026-12-16T11:27:31.563Z",
+    "position": {
+      "base_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+      "start_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+      "head_sha": "629e308a3b81d4d70ba74050c746d4d273083298",
+      "old_path": "tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts",
+      "new_path": "tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts",
+      "position_type": "text",
+      "old_line": null,
+      "new_line": 16,
+      "line_range": null
+    }
+  },
+  {
+    "id": 91020,
+    "body": "resolved all threads",
+    "system": true,
+    "created_at": "2026-12-16T11:27:31.054Z",
+    "updated_at": "2026-12-16T11:27:31.058Z"
+  },
+  {
+    "id": 91019,
+    "body": "<!-- ai-mr-review:inadigital-web -->\n**\ud83d\udfe2 SUGGESTION** \u00b7 Prefer role/label locator over CSS :has(svg)\n\nLocator CSS `:has(svg...)` bergantung pada struktur internal ikon yang bisa berubah. Jika tombol memiliki teks/label yang dapat diakses, gunakan `getByRole('button', { name: /salin|copy/i })` atau persempit scope-nya ke container spesifik untuk meningkatkan ketahanan terhadap perubahan UI.\n\n**Evidence:** <code>      await page.locator(&quot;button:has(svg.tabler-icon-copy)&quot;).click();</code>",
+    "system": false,
+    "created_at": "2026-12-16T11:27:30.699Z",
+    "updated_at": "2026-12-16T11:27:31.039Z",
+    "position": {
+      "base_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+      "start_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+      "head_sha": "629e308a3b81d4d70ba74050c746d4d273083298",
+      "old_path": "tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts",
+      "new_path": "tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts",
+      "position_type": "text",
+      "old_line": null,
+      "new_line": 26,
+      "line_range": null
+    }
+  },
+  {
+    "id": 91018,
+    "body": "changed the description",
+    "system": true,
+    "created_at": "2026-12-16T11:25:57.202Z",
+    "updated_at": "2026-12-16T11:25:57.205Z"
+  },
+  {
+    "id": 91017,
+    "body": "<!-- qa-platform:mr-approval-gate {\"reason\":\"missing_approval\",\"label\":\"Peruri Session\",\"prefix\":\"perurisession\\u002dperurisession\",\"pending\":[{\"role\":\"pic\",\"usernames\":[\"irvan.muhandis\"],\"names\":[]},{\"role\":\"lead\",\"usernames\":[\"mlutfir\"],\"names\":[]}],\"approved\":[]} -->\n\ud83d\udce6 Punten Pakettt! Ada MR baru nih dari @muhammad.ferdiansyah untuk *Peruri Session*!\n\nTolong di-review ya:\n\u2022 Peers: @irvan.muhandis\n\u2022 Lead: @mlutfir",
+    "system": false,
+    "created_at": "2026-12-16T11:25:56.266Z",
+    "updated_at": "2026-12-16T11:25:56.266Z"
+  },
+  {
+    "id": 91016,
+    "body": "assigned to @muhammad.ferdiansyah",
+    "system": true,
+    "created_at": "2026-12-16T11:25:37.762Z",
+    "updated_at": "2026-12-16T11:25:37.767Z"
+  },
+  {
+    "id": 91015,
+    "body": "requested review from @mlutfir",
+    "system": true,
+    "created_at": "2026-12-16T11:25:37.738Z",
+    "updated_at": "2026-12-16T11:25:37.740Z"
+  }
+]

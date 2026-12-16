@@ -485,3 +485,12 @@ Status: AUDIT COMPLETE; publication pending. Verifier Codex/T3 at 2026-12-16T10:
 501 !684 @a7fb1891: NO-GO. Job32163 confirms v1.5.5 stale versus v1.5.6; unique count() finding correct R19 SUGGESTION; approval gate correct metadata. Historical precision100% (1/1), FP0, hallucinations0, one missed R3/R14 BLOCKER, recall50%, missed50%, exact-head current-rules coverage0/1. Lab/composite unmeasured. Six diff files inspected; screenshots read back. No developer mutation or rule/skill/core change; no Confluence claim.
 
 Report: docs/reports/mr684-a7fb1891/audit.md. Receipt and source evidence alongside report. Owner actions: align source rules ref and re-review, supply missing affected-scenario/branch execution evidence, obtain approvals. Documentation merge verification pending; follow-up receipt will record actual SHA/checks.
+
+
+## 16 Dec 2026: MR685 @629e308a accuracy audit
+
+Codex/T3 verified at 2026-12-16T11:39:05.825756+00:00. Status: AUDIT COMPLETE; report PR publication pending.
+
+501 !685 @629e308a: NO-GO. Job32178 loaded current v1.5.6 (peeled88d6707). Full completed review: 12 correct R28 suggestions; one unsupported future-only locator suggestion; approval gate correct/pending. Precision12/13=92.31%, FP1, hallucinated0, stale0; missed R15 WARNING1, missed7.69%; lab/composite unmeasured. Both scenario runs have evidence; exact-head rerun unverified after tag-only change. No invented missing-execution BLOCKER.
+
+Report: docs/reports/mr685-629e308a/audit.md. No developer MR mutation, core/rule/skill change, Confluence claim, retag, or HariBahagia work. Consumer mapping follow-up remains for existing R13/R15 policy. Merge verification will be recorded with SHA/CI/time when available.
