@@ -1,0 +1,719 @@
+[
+  {
+    "id": "7e954088bce2b7f0c3bdfcf7a461009644cea639",
+    "individual_note": true,
+    "resolvable": false,
+    "notes": [
+      {
+        "id": 91015,
+        "type": null,
+        "body": "requested review from @mlutfir",
+        "author": {
+          "id": 90,
+          "username": "muhammad.ferdiansyah",
+          "public_email": "muhammad.ferdiansyah@inadigital.co.id",
+          "name": "Muhammad Rizky Ferdiansyah",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://secure.gravatar.com/avatar/4285c363fc79d2503777e617291a111b1c7cf97210b34228aae81d7b5921bce1?s=80&d=identicon",
+          "web_url": "https://git.inadigital.co.id/muhammad.ferdiansyah"
+        },
+        "created_at": "2026-12-16T11:25:37.738Z",
+        "updated_at": "2026-12-16T11:25:37.740Z",
+        "system": true,
+        "noteable_id": 19328,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "resolvable": false,
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 685,
+        "commands_changes": {}
+      }
+    ]
+  },
+  {
+    "id": "c7bc80992db3512016653bcb80c9559de140adfe",
+    "individual_note": true,
+    "resolvable": false,
+    "notes": [
+      {
+        "id": 91016,
+        "type": null,
+        "body": "assigned to @muhammad.ferdiansyah",
+        "author": {
+          "id": 90,
+          "username": "muhammad.ferdiansyah",
+          "public_email": "muhammad.ferdiansyah@inadigital.co.id",
+          "name": "Muhammad Rizky Ferdiansyah",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://secure.gravatar.com/avatar/4285c363fc79d2503777e617291a111b1c7cf97210b34228aae81d7b5921bce1?s=80&d=identicon",
+          "web_url": "https://git.inadigital.co.id/muhammad.ferdiansyah"
+        },
+        "created_at": "2026-12-16T11:25:37.762Z",
+        "updated_at": "2026-12-16T11:25:37.767Z",
+        "system": true,
+        "noteable_id": 19328,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "resolvable": false,
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 685,
+        "commands_changes": {}
+      }
+    ]
+  },
+  {
+    "id": "b16bb1e69872d518ed7baf146d3aacbafe3bf958",
+    "individual_note": true,
+    "resolvable": false,
+    "notes": [
+      {
+        "id": 91017,
+        "type": null,
+        "body": "<!-- qa-platform:mr-approval-gate {\"reason\":\"missing_approval\",\"label\":\"Peruri Session\",\"prefix\":\"perurisession\\u002dperurisession\",\"pending\":[{\"role\":\"pic\",\"usernames\":[\"irvan.muhandis\"],\"names\":[]},{\"role\":\"lead\",\"usernames\":[\"mlutfir\"],\"names\":[]}],\"approved\":[]} -->\n\ud83d\udce6 Punten Pakettt! Ada MR baru nih dari @muhammad.ferdiansyah untuk *Peruri Session*!\n\nTolong di-review ya:\n\u2022 Peers: @irvan.muhandis\n\u2022 Lead: @mlutfir",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-16T11:25:56.266Z",
+        "updated_at": "2026-12-16T11:25:56.266Z",
+        "system": false,
+        "noteable_id": 19328,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "resolvable": false,
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 685,
+        "commands_changes": {}
+      }
+    ]
+  },
+  {
+    "id": "b4fbba9dbc44fde37eafa46eb16addbac24f3b5b",
+    "individual_note": true,
+    "resolvable": false,
+    "notes": [
+      {
+        "id": 91018,
+        "type": null,
+        "body": "changed the description",
+        "author": {
+          "id": 90,
+          "username": "muhammad.ferdiansyah",
+          "public_email": "muhammad.ferdiansyah@inadigital.co.id",
+          "name": "Muhammad Rizky Ferdiansyah",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://secure.gravatar.com/avatar/4285c363fc79d2503777e617291a111b1c7cf97210b34228aae81d7b5921bce1?s=80&d=identicon",
+          "web_url": "https://git.inadigital.co.id/muhammad.ferdiansyah"
+        },
+        "created_at": "2026-12-16T11:25:57.202Z",
+        "updated_at": "2026-12-16T11:25:57.205Z",
+        "system": true,
+        "noteable_id": 19328,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "resolvable": false,
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 685,
+        "commands_changes": {}
+      }
+    ]
+  },
+  {
+    "id": "4884726626dfac9c95cea6f58a2132da8b9023cf",
+    "individual_note": false,
+    "resolvable": true,
+    "resolved": true,
+    "notes": [
+      {
+        "id": 91019,
+        "type": "DiffNote",
+        "body": "<!-- ai-mr-review:inadigital-web -->\n**\ud83d\udfe2 SUGGESTION** \u00b7 Prefer role/label locator over CSS :has(svg)\n\nLocator CSS `:has(svg...)` bergantung pada struktur internal ikon yang bisa berubah. Jika tombol memiliki teks/label yang dapat diakses, gunakan `getByRole('button', { name: /salin|copy/i })` atau persempit scope-nya ke container spesifik untuk meningkatkan ketahanan terhadap perubahan UI.\n\n**Evidence:** <code>      await page.locator(&quot;button:has(svg.tabler-icon-copy)&quot;).click();</code>",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-16T11:27:30.699Z",
+        "updated_at": "2026-12-16T11:27:31.039Z",
+        "system": false,
+        "noteable_id": 19328,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "commit_id": null,
+        "position": {
+          "base_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+          "start_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+          "head_sha": "629e308a3b81d4d70ba74050c746d4d273083298",
+          "old_path": "tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts",
+          "new_path": "tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts",
+          "position_type": "text",
+          "old_line": null,
+          "new_line": 26,
+          "line_range": null
+        },
+        "resolvable": true,
+        "resolved": true,
+        "resolved_by": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "resolved_at": "2026-12-16T11:27:31.039Z",
+        "suggestions": [],
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 685,
+        "commands_changes": {}
+      },
+      {
+        "id": 91031,
+        "type": "DiffNote",
+        "body": "changed this line in [version 2 of the diff](/qa/inadigital-web-test-automation-playwright/-/merge_requests/685/diffs?diff_id=66858&start_sha=629e308a3b81d4d70ba74050c746d4d273083298#9291a659ac0f2896e352a032aebe843c48a9aea6_26_28)",
+        "author": {
+          "id": 90,
+          "username": "muhammad.ferdiansyah",
+          "public_email": "muhammad.ferdiansyah@inadigital.co.id",
+          "name": "Muhammad Rizky Ferdiansyah",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://secure.gravatar.com/avatar/4285c363fc79d2503777e617291a111b1c7cf97210b34228aae81d7b5921bce1?s=80&d=identicon",
+          "web_url": "https://git.inadigital.co.id/muhammad.ferdiansyah"
+        },
+        "created_at": "2026-12-16T11:53:44.299Z",
+        "updated_at": "2026-12-16T11:53:44.299Z",
+        "system": true,
+        "noteable_id": 19328,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "commit_id": null,
+        "position": {
+          "base_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+          "start_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+          "head_sha": "629e308a3b81d4d70ba74050c746d4d273083298",
+          "old_path": "tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts",
+          "new_path": "tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts",
+          "position_type": "text",
+          "old_line": null,
+          "new_line": 26,
+          "line_range": null
+        },
+        "resolvable": false,
+        "suggestions": [],
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 685,
+        "commands_changes": {}
+      }
+    ]
+  },
+  {
+    "id": "c3d9ab89b7490098dbd0b4c9e166a9e7a0a17917",
+    "individual_note": true,
+    "resolvable": false,
+    "notes": [
+      {
+        "id": 91020,
+        "type": null,
+        "body": "resolved all threads",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-16T11:27:31.054Z",
+        "updated_at": "2026-12-16T11:27:31.058Z",
+        "system": true,
+        "noteable_id": 19328,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "resolvable": false,
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 685,
+        "commands_changes": {}
+      }
+    ]
+  },
+  {
+    "id": "ab4222ce9ea7ebe694130d89cb363aa1c35385b3",
+    "individual_note": false,
+    "resolvable": true,
+    "resolved": true,
+    "notes": [
+      {
+        "id": 91021,
+        "type": "DiffNote",
+        "body": "<!-- ai-mr-review:inadigital-web -->\n**\ud83d\udfe2 SUGGESTION** \u00b7 [R28] Assertion missing custom failure message\n\nAssertions without custom messages make failures harder to diagnose\n\n**Evidence:** <code>expect has one argument and a matcher</code>",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-16T11:27:31.321Z",
+        "updated_at": "2026-12-16T11:27:31.563Z",
+        "system": false,
+        "noteable_id": 19328,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "commit_id": null,
+        "position": {
+          "base_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+          "start_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+          "head_sha": "629e308a3b81d4d70ba74050c746d4d273083298",
+          "old_path": "tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts",
+          "new_path": "tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts",
+          "position_type": "text",
+          "old_line": null,
+          "new_line": 16,
+          "line_range": null
+        },
+        "resolvable": true,
+        "resolved": true,
+        "resolved_by": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "resolved_at": "2026-12-16T11:27:31.563Z",
+        "suggestions": [],
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 685,
+        "commands_changes": {}
+      },
+      {
+        "id": 91032,
+        "type": "DiffNote",
+        "body": "changed this line in [version 2 of the diff](/qa/inadigital-web-test-automation-playwright/-/merge_requests/685/diffs?diff_id=66858&start_sha=629e308a3b81d4d70ba74050c746d4d273083298#2cb19adef7c8e42b03ac0bf867c88ebc07cb6ae0_16_16)",
+        "author": {
+          "id": 90,
+          "username": "muhammad.ferdiansyah",
+          "public_email": "muhammad.ferdiansyah@inadigital.co.id",
+          "name": "Muhammad Rizky Ferdiansyah",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://secure.gravatar.com/avatar/4285c363fc79d2503777e617291a111b1c7cf97210b34228aae81d7b5921bce1?s=80&d=identicon",
+          "web_url": "https://git.inadigital.co.id/muhammad.ferdiansyah"
+        },
+        "created_at": "2026-12-16T11:53:44.541Z",
+        "updated_at": "2026-12-16T11:53:44.541Z",
+        "system": true,
+        "noteable_id": 19328,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "commit_id": null,
+        "position": {
+          "base_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+          "start_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+          "head_sha": "629e308a3b81d4d70ba74050c746d4d273083298",
+          "old_path": "tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts",
+          "new_path": "tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts",
+          "position_type": "text",
+          "old_line": null,
+          "new_line": 16,
+          "line_range": null
+        },
+        "resolvable": false,
+        "suggestions": [],
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 685,
+        "commands_changes": {}
+      }
+    ]
+  },
+  {
+    "id": "0257b197e8d890931cb15a8d70076833586853a3",
+    "individual_note": true,
+    "resolvable": false,
+    "notes": [
+      {
+        "id": 91022,
+        "type": null,
+        "body": "resolved all threads",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-16T11:27:31.579Z",
+        "updated_at": "2026-12-16T11:27:31.582Z",
+        "system": true,
+        "noteable_id": 19328,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "resolvable": false,
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 685,
+        "commands_changes": {}
+      }
+    ]
+  },
+  {
+    "id": "62ae0fba36194182d8de5dd2219545c339da3027",
+    "individual_note": false,
+    "resolvable": true,
+    "resolved": true,
+    "notes": [
+      {
+        "id": 91023,
+        "type": "DiffNote",
+        "body": "<!-- ai-mr-review:inadigital-web -->\n**\ud83d\udfe2 SUGGESTION** \u00b7 [R28] Assertion missing custom failure message\n\nAssertions without custom messages make failures harder to diagnose\n\nTemuan yang sama juga di: baris 29, `tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:24`, `tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:33`, `tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:37`, `tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:40`, `tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts:45`.\n\n**Evidence:** <code>expect has one argument and a matcher</code>",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-16T11:27:31.816Z",
+        "updated_at": "2026-12-16T11:27:32.054Z",
+        "system": false,
+        "noteable_id": 19328,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "commit_id": null,
+        "position": {
+          "base_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+          "start_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+          "head_sha": "629e308a3b81d4d70ba74050c746d4d273083298",
+          "old_path": "tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts",
+          "new_path": "tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts",
+          "position_type": "text",
+          "old_line": null,
+          "new_line": 25,
+          "line_range": null
+        },
+        "resolvable": true,
+        "resolved": true,
+        "resolved_by": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "resolved_at": "2026-12-16T11:27:32.054Z",
+        "suggestions": [],
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 685,
+        "commands_changes": {}
+      },
+      {
+        "id": 91033,
+        "type": "DiffNote",
+        "body": "changed this line in [version 2 of the diff](/qa/inadigital-web-test-automation-playwright/-/merge_requests/685/diffs?diff_id=66858&start_sha=629e308a3b81d4d70ba74050c746d4d273083298#2cb19adef7c8e42b03ac0bf867c88ebc07cb6ae0_25_25)",
+        "author": {
+          "id": 90,
+          "username": "muhammad.ferdiansyah",
+          "public_email": "muhammad.ferdiansyah@inadigital.co.id",
+          "name": "Muhammad Rizky Ferdiansyah",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://secure.gravatar.com/avatar/4285c363fc79d2503777e617291a111b1c7cf97210b34228aae81d7b5921bce1?s=80&d=identicon",
+          "web_url": "https://git.inadigital.co.id/muhammad.ferdiansyah"
+        },
+        "created_at": "2026-12-16T11:53:44.753Z",
+        "updated_at": "2026-12-16T11:53:44.753Z",
+        "system": true,
+        "noteable_id": 19328,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "commit_id": null,
+        "position": {
+          "base_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+          "start_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+          "head_sha": "629e308a3b81d4d70ba74050c746d4d273083298",
+          "old_path": "tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts",
+          "new_path": "tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-failed-create-meeting-wrong-credentials.spec.ts",
+          "position_type": "text",
+          "old_line": null,
+          "new_line": 25,
+          "line_range": null
+        },
+        "resolvable": false,
+        "suggestions": [],
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 685,
+        "commands_changes": {}
+      }
+    ]
+  },
+  {
+    "id": "c250314b9f1c66a1f75c54f92dc85880a0d1a010",
+    "individual_note": true,
+    "resolvable": false,
+    "notes": [
+      {
+        "id": 91024,
+        "type": null,
+        "body": "resolved all threads",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-16T11:27:32.072Z",
+        "updated_at": "2026-12-16T11:27:32.076Z",
+        "system": true,
+        "noteable_id": 19328,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "resolvable": false,
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 685,
+        "commands_changes": {}
+      }
+    ]
+  },
+  {
+    "id": "6a8b4e026359e7412920d1ce1b5d006a16f4a7d3",
+    "individual_note": true,
+    "resolvable": false,
+    "notes": [
+      {
+        "id": 91034,
+        "type": null,
+        "body": "added 1 commit\n\n<ul><li>93261146 - test(perurisession-perurisession): apply AI review suggestions for HOME.003 and HOME.012</li></ul>\n\n[Compare with previous version](/qa/inadigital-web-test-automation-playwright/-/merge_requests/685/diffs?diff_id=66858&start_sha=629e308a3b81d4d70ba74050c746d4d273083298)",
+        "author": {
+          "id": 90,
+          "username": "muhammad.ferdiansyah",
+          "public_email": "muhammad.ferdiansyah@inadigital.co.id",
+          "name": "Muhammad Rizky Ferdiansyah",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://secure.gravatar.com/avatar/4285c363fc79d2503777e617291a111b1c7cf97210b34228aae81d7b5921bce1?s=80&d=identicon",
+          "web_url": "https://git.inadigital.co.id/muhammad.ferdiansyah"
+        },
+        "created_at": "2026-12-16T11:53:44.943Z",
+        "updated_at": "2026-12-16T11:53:44.950Z",
+        "system": true,
+        "noteable_id": 19328,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "resolvable": false,
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 685,
+        "commands_changes": {}
+      }
+    ]
+  },
+  {
+    "id": "ad463cf8ac2da576c99b29d07362124f270f8edd",
+    "individual_note": false,
+    "resolvable": true,
+    "resolved": true,
+    "notes": [
+      {
+        "id": 91036,
+        "type": "DiffNote",
+        "body": "<!-- ai-mr-review:inadigital-web -->\n**\ud83d\udfe2 SUGGESTION** \u00b7 Hindari traversal parent '..' pada locator\n\nPenggunaan `.locator(\"..\")` cukup brittle terhadap perubahan struktur DOM. Disarankan menggunakan locator yang lebih spesifik seperti `data-testid` atau class container jika tersedia.\n\n**Evidence:** <code>      await page.locator(&quot;#room-url-display&quot;).locator(&quot;..&quot;).getByRole(&quot;button&quot;).click();</code>",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-16T11:55:49.361Z",
+        "updated_at": "2026-12-16T11:55:49.689Z",
+        "system": false,
+        "noteable_id": 19328,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "commit_id": null,
+        "position": {
+          "base_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+          "start_sha": "309d7fe172f5653b755c13688c149df6f3172151",
+          "head_sha": "93261146588b5503c92e5d3e43e9c5fc63f03cf2",
+          "old_path": "tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts",
+          "new_path": "tests/speed/inadigital/peruri-session/peruri-session/join-meet/user-successfully-joins-meeting-via-direct-link.spec.ts",
+          "position_type": "text",
+          "old_line": null,
+          "new_line": 28,
+          "line_range": null
+        },
+        "resolvable": true,
+        "resolved": true,
+        "resolved_by": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "resolved_at": "2026-12-16T11:55:49.689Z",
+        "suggestions": [],
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 685,
+        "commands_changes": {}
+      }
+    ]
+  },
+  {
+    "id": "9e465bb7fae2563e0a4e82284b1e203972c97891",
+    "individual_note": true,
+    "resolvable": false,
+    "notes": [
+      {
+        "id": 91037,
+        "type": null,
+        "body": "resolved all threads",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-16T11:55:49.716Z",
+        "updated_at": "2026-12-16T11:55:49.720Z",
+        "system": true,
+        "noteable_id": 19328,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "resolvable": false,
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 685,
+        "commands_changes": {}
+      }
+    ]
+  },
+  {
+    "id": "7fc9622e7ea7c466a19b1e0e486c1c715a55f0da",
+    "individual_note": true,
+    "resolvable": false,
+    "notes": [
+      {
+        "id": 91038,
+        "type": null,
+        "body": "<!-- ai-mr-review:inadigital-web -->\n## \ud83e\udd16 AI Code Review\n\n`93261146` \u00b7 `test/perurisession-perurisession-home-003-012` \u2192 `main` \u00b7 core `web-test-core@main` \u00b7 `inadigital/inadigital-pro`\n2 file diubah \u00b7 1 peer file \u00b7 0 modul di-import\nQA rules: qa-agent-skills@v1.5.6 (10 rule card(s), 4 knowledge entrie(s))\n\n### Executive Summary\n\n**Perubahan:** Menambahkan 2 spec Speed Playwright untuk modul Peruri Session, yaitu HOME.003 (negatif: gagal membuat meeting dengan password salah) dan HOME.012 (positif: bergabung ke meeting via direct link).\n\n**Quick Stats:**\n- Files Changed: 2\n- TypeScript Files: 2 | Feature Files: 0 | Config/Docs: 0\n- Security Issues: 0 | Quality Issues: 0 | Suggestions: 2 (code only)\n\n**MR Hygiene:**\n- Title Format: Valid - Mengikuti format conventional commit `test(scope): description`.\n- Version Impact: tidak relevan (repo tanpa auto-versioning)\n- Test Evidence: Present - Terdapat output `speed doctor`, `speed check`, `speed run`, dan screenshot sebagai bukti eksekusi live.\n- Impacted Scenario Test: Covered - Scenario yang ditambahkan sudah di-test secara live dan lulus.\n\n---\n\n### MR Format & Test Evidence\n\n> **Status:** Valid\n\n**Title & Versioning Check:**\n- Title saat ini: `test(perurisession-perurisession): add negative create-meet and join-via-direct-link scenarios`\n- Expected format: `<type>(<scope>): <description>`\n- Predicted version impact: tidak relevan (repo tanpa auto-versioning)\n- Assessment: Title sudah sesuai dengan conventional commit dan merepresentasikan isi diff dengan baik.\n\n**Test Evidence Check:**\n- PR description mencantumkan hasil test: Ya\n- Test command/status/scope jelas: Ya (`speed doctor`, `speed check`, `speed run` dengan grep tag spesifik)\n- Hasil test tampak diperbarui setelah update code: Ya\n- Format evidence: Command output dan Screenshot/Image\n\n**Impacted Scenario Check:**\n- Scenario/project terdampak yang terdeteksi: `@HOME.003` dan `@HOME.012` di modul `peruri-session`\n- Test yang seharusnya dicantumkan: Sudah dicantumkan di deskripsi PR.\n\n---\n\n### \ud83d\udd34 BLOCKER\n\n> **Status:** 0 code findings\n\n\n\n### \ud83d\udfe1 WARNING\n\n> **Status:** 0 code findings\n\n\n\n### \ud83d\udfe2 SUGGESTION\n\n> **Status:** 2 code findings\n\n<details>\n<summary><b>[CORE-PRINCIPLE] Cleanup data meeting yang dibuat (R1)</b> - `tests/speed/.../user-successfully-joins-meeting-via-direct-link.spec.ts:65`</summary>\n\n**Masalah:**\nTest HOME.012 membuat meeting baru di environment DEV tetapi tidak menutupinya (tidak menekan tombol \"Akhiri\" seperti yang ada di peer context `user-successfully-create-meet.spec.ts`). Hal ini meninggalkan data meeting orphaned di environment bersama yang dapat menumpuk dan mengganggu pengujian lain.\n\n**Cara Fix:**\n1. Tambahkan langkah untuk mengklik tombol \"Akhiri\" pada halaman host sebelum menutup context.\n2. Pastikan cleanup dilakukan di blok `finally` atau di akhir test step agar tetap ter-eksekusi meski ada assertion yang gagal.\n\n</details>\n\n<details>\n<summary><b>[PLAYWRIGHT] Hindari traversal parent '..' pada locator</b> - `tests/speed/.../user-successfully-joins-meeting-via-direct-link.spec.ts:28`</summary>\n\n**Masalah:**\nPenggunaan `.locator(\"..\")` untuk mengambil parent element cukup brittle terhadap perubahan struktur DOM. Jika layout container diubah, locator ini akan gagal atau menargetkan elemen yang salah.\n\n**Cara Fix:**\n1. Gunakan locator yang lebih spesifik seperti `data-testid` atau class container jika tersedia.\n2. Jika memang harus menavigasi parent, pertimbangkan menggunakan XPath secara eksplisit atau perbaiki struktur HTML aplikasi untuk menambahkan hook yang lebih stabil.\n\n</details>\n\n### Final Recommendation\n\n**Status:** APPROVED WITH SUGGESTIONS\n\n**Reasoning:** See the verified code findings above. MR title advice is metadata and excluded from code finding counts.\n\n\n\n> \ud83d\udccc 1 temuan diposting sebagai komentar inline di baris kode (1 SUGGESTION otomatis di-resolve agar tidak memblokir merge).\n\n> \u267b\ufe0f 3 thread dari review sebelumnya dipertahankan, komentar inline hanya untuk baris yang berubah sejak review terakhir; temuan lain ada di ringkasan ini.\n\n<!-- ai-review-sha:93261146588b5503c92e5d3e43e9c5fc63f03cf2 -->",
+        "author": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "created_at": "2026-12-16T11:55:49.952Z",
+        "updated_at": "2026-12-16T11:55:49.952Z",
+        "system": false,
+        "noteable_id": 19328,
+        "noteable_type": "MergeRequest",
+        "project_id": 501,
+        "resolvable": false,
+        "confidential": false,
+        "internal": false,
+        "imported": false,
+        "imported_from": "none",
+        "noteable_iid": 685,
+        "commands_changes": {}
+      }
+    ]
+  }
+]

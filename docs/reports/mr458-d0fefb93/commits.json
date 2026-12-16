@@ -1,0 +1,78 @@
+[
+  {
+    "id": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+    "short_id": "d0fefb93",
+    "created_at": "2026-12-16T14:44:19.000+00:00",
+    "parent_ids": [
+      "a98bae452b99e99f7151c9e3a190c18d6eb023c9"
+    ],
+    "title": "feat(kms): add knowledge upload and CoE status API tests for API.KMS.090-102",
+    "message": "feat(kms): add knowledge upload and CoE status API tests for API.KMS.090-102\n",
+    "author_name": "Rico Ahmad Fauzy",
+    "author_email": "rico.fauzy@inadigital.co.id",
+    "authored_date": "2026-12-07T10:40:39.000+07:00",
+    "committer_name": "M Lutfi Ramdhani",
+    "committer_email": "muhamad.ramdani@inadigital.co.id",
+    "committed_date": "2026-12-16T14:44:19.000+00:00",
+    "trailers": {},
+    "extended_trailers": {},
+    "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/commit/d0fefb9315ccad3098897fa32cb1f218e3d792f6"
+  },
+  {
+    "id": "a98bae452b99e99f7151c9e3a190c18d6eb023c9",
+    "short_id": "a98bae45",
+    "created_at": "2026-12-16T14:44:19.000+00:00",
+    "parent_ids": [
+      "08b78dcb88a553bfd410dbaab6f8d2d1bfbf9e7d"
+    ],
+    "title": "feat(kms): add knowledge review API tests for API.KMS.059-089",
+    "message": "feat(kms): add knowledge review API tests for API.KMS.059-089\n",
+    "author_name": "Rico Ahmad Fauzy",
+    "author_email": "rico.fauzy@inadigital.co.id",
+    "authored_date": "2026-12-07T10:18:41.000+07:00",
+    "committer_name": "M Lutfi Ramdhani",
+    "committer_email": "muhamad.ramdani@inadigital.co.id",
+    "committed_date": "2026-12-16T14:44:19.000+00:00",
+    "trailers": {},
+    "extended_trailers": {},
+    "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/commit/a98bae452b99e99f7151c9e3a190c18d6eb023c9"
+  },
+  {
+    "id": "08b78dcb88a553bfd410dbaab6f8d2d1bfbf9e7d",
+    "short_id": "08b78dcb",
+    "created_at": "2026-12-16T14:44:19.000+00:00",
+    "parent_ids": [
+      "569e9ddf532e27a36500078555fa8cd6de21e973"
+    ],
+    "title": "feat(kms): add knowledge supporting API tests for API.KMS.032-058",
+    "message": "feat(kms): add knowledge supporting API tests for API.KMS.032-058\n",
+    "author_name": "Rico Ahmad Fauzy",
+    "author_email": "rico.fauzy@inadigital.co.id",
+    "authored_date": "2026-12-07T09:56:21.000+07:00",
+    "committer_name": "M Lutfi Ramdhani",
+    "committer_email": "muhamad.ramdani@inadigital.co.id",
+    "committed_date": "2026-12-16T14:44:19.000+00:00",
+    "trailers": {},
+    "extended_trailers": {},
+    "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/commit/08b78dcb88a553bfd410dbaab6f8d2d1bfbf9e7d"
+  },
+  {
+    "id": "569e9ddf532e27a36500078555fa8cd6de21e973",
+    "short_id": "569e9ddf",
+    "created_at": "2026-12-16T14:44:19.000+00:00",
+    "parent_ids": [
+      "dc053e84c34a46b41c384722c6d68ad3537859c7"
+    ],
+    "title": "feat(kms): add knowledge authoring API tests for API.KMS.001-031",
+    "message": "feat(kms): add knowledge authoring API tests for API.KMS.001-031\n",
+    "author_name": "Rico Ahmad Fauzy",
+    "author_email": "rico.fauzy@inadigital.co.id",
+    "authored_date": "2026-12-07T09:25:26.000+07:00",
+    "committer_name": "M Lutfi Ramdhani",
+    "committer_email": "muhamad.ramdani@inadigital.co.id",
+    "committed_date": "2026-12-16T14:44:19.000+00:00",
+    "trailers": {},
+    "extended_trailers": {},
+    "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/commit/569e9ddf532e27a36500078555fa8cd6de21e973"
+  }
+]

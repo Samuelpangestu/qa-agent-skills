@@ -1,0 +1,1558 @@
+[
+  {
+    "tc": "@API.KMS.001",
+    "file": "check-knowledge-title.feature",
+    "line": 5,
+    "scenario": "Scenario: ASN checks a title that does not exist",
+    "helper_steps": [
+      "When client checks knowledge title availability for a new title",
+      "And client verifies knowledge title is available"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.002",
+    "file": "check-knowledge-title.feature",
+    "line": 14,
+    "scenario": "Scenario: ASN checks a title that already exists",
+    "helper_steps": [
+      "When client finds an existing knowledge title for title check",
+      "When client checks knowledge title availability for the created existing title",
+      "And client verifies knowledge title is unavailable"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.003",
+    "file": "check-knowledge-title.feature",
+    "line": 23,
+    "scenario": "Scenario: ASN checks an existing title using different letter casing",
+    "helper_steps": [
+      "When client finds an existing knowledge title for title check",
+      "When client checks knowledge title availability for the created existing title in different casing",
+      "And client verifies knowledge title is unavailable"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.004",
+    "file": "check-knowledge-title.feature",
+    "line": 32,
+    "scenario": "Scenario: ASN checks a title with leading and trailing spaces",
+    "helper_steps": [
+      "When client finds an existing knowledge title for title check",
+      "When client checks knowledge title availability for the created existing title with surrounding spaces",
+      "And client verifies knowledge title is unavailable"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.005",
+    "file": "check-knowledge-title.feature",
+    "line": 41,
+    "scenario": "Scenario: ASN checks the current title while excluding its own knowledge ID",
+    "helper_steps": [
+      "When client finds an existing knowledge title for title check",
+      "When client checks knowledge title availability for the created existing title excluding its own id",
+      "And client verifies knowledge title is available"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.006",
+    "file": "check-knowledge-title.feature",
+    "line": 50,
+    "scenario": "Scenario: ASN checks a title without providing the required title parameter",
+    "helper_steps": [
+      "When client checks knowledge title without the title parameter"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.007",
+    "file": "check-knowledge-title.feature",
+    "line": 61,
+    "scenario": "Scenario: ASN checks a title with an empty value",
+    "helper_steps": [
+      "When client checks knowledge title with an empty title"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.008",
+    "file": "check-knowledge-title.feature",
+    "line": 72,
+    "scenario": "Scenario: ASN checks a title exceeding 150 characters",
+    "helper_steps": [
+      "When client checks knowledge title with a 151-character title"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.101",
+    "file": "coe-status.feature",
+    "line": 5,
+    "scenario": "Scenario: CoE retrieves their CoE status",
+    "helper_steps": [
+      "When client retrieves their CoE contributor status",
+      "And client verifies CoE contributor status is \"true\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.102",
+    "file": "coe-status.feature",
+    "line": 14,
+    "scenario": "Scenario: CoE who is not a CoE contributor retrieves their status",
+    "helper_steps": [
+      "When client retrieves their CoE contributor status",
+      "And client verifies CoE contributor status is \"false\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.052",
+    "file": "delete-my-knowledge.feature",
+    "line": 5,
+    "scenario": "Scenario: ASN deletes their own knowledge in draft status",
+    "helper_steps": [
+      "When client creates a draft for deletion",
+      "When client deletes the created draft knowledge",
+      "And client verifies the deleted knowledge detail is not found",
+      "And client cleans up supporting knowledge test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.053",
+    "file": "delete-my-knowledge.feature",
+    "line": 16,
+    "scenario": "Scenario: ASN attempts to delete their own knowledge that is no longer in draft status",
+    "helper_steps": [
+      "When client creates and submits a knowledge for deletion",
+      "When client attempts to delete the submitted knowledge",
+      "And client verifies the submitted knowledge still exists",
+      "And client cleans up supporting knowledge test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.054",
+    "file": "delete-my-knowledge.feature",
+    "line": 28,
+    "scenario": "Scenario: ASN attempts to delete knowledge belonging to another user",
+    "helper_steps": [
+      "When client creates another user's knowledge draft",
+      "When client attempts to delete another user's knowledge",
+      "And client cleans up supporting knowledge test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.055",
+    "file": "delete-my-knowledge.feature",
+    "line": 38,
+    "scenario": "Scenario: ASN attempts to delete knowledge using an invalid or nonexistent ID",
+    "helper_steps": [
+      "When client attempts to delete a nonexistent knowledge"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.056",
+    "file": "get-my-knowledge-detail.feature",
+    "line": 5,
+    "scenario": "Scenario: ASN retrieves detail of their own knowledge",
+    "helper_steps": [
+      "When client collects own knowledge id",
+      "And client retrieves own knowledge detail",
+      "And client verifies own knowledge detail has required fields"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.057",
+    "file": "get-my-knowledge-detail.feature",
+    "line": 15,
+    "scenario": "Scenario: ASN attempts to retrieve another user's knowledge through the personal knowledge endpoint",
+    "helper_steps": [
+      "When client creates another user's knowledge draft",
+      "When client retrieves another user's knowledge detail",
+      "And client cleans up supporting knowledge test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.058",
+    "file": "get-my-knowledge-detail.feature",
+    "line": 25,
+    "scenario": "Scenario: ASN retrieves detail using an invalid or nonexistent knowledge ID",
+    "helper_steps": [
+      "When client retrieves a nonexistent knowledge detail"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.037",
+    "file": "master-program-prioritas.feature",
+    "line": 5,
+    "scenario": "Scenario: ASN retrieves the priority program master list without filters",
+    "helper_steps": [
+      "When client retrieves the priority program master list"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.038",
+    "file": "master-program-prioritas.feature",
+    "line": 14,
+    "scenario": "Scenario: ASN searches priority programs using a matching keyword",
+    "helper_steps": [
+      "When client searches priority programs using a matching keyword",
+      "And client verifies every priority program matches the search keyword"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.039",
+    "file": "master-program-prioritas.feature",
+    "line": 24,
+    "scenario": "Scenario: ASN searches priority programs using a keyword with no matching records",
+    "helper_steps": [
+      "When client searches priority programs using an unmatched keyword"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.040",
+    "file": "master-substansi-teknis.feature",
+    "line": 5,
+    "scenario": "Scenario: ASN retrieves the technical substance master list without filters",
+    "helper_steps": [
+      "When client retrieves the technical substance master list"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.041",
+    "file": "master-substansi-teknis.feature",
+    "line": 14,
+    "scenario": "Scenario: ASN filters technical substances using a valid institution ID",
+    "helper_steps": [
+      "When client collects a technical substance instansi id",
+      "And client filters technical substances by the collected instansi id",
+      "And client verifies every technical substance belongs to the collected instansi"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.042",
+    "file": "master-substansi-teknis.feature",
+    "line": 25,
+    "scenario": "Scenario: ASN searches technical substances using a matching keyword",
+    "helper_steps": [
+      "When client searches technical substances using a matching keyword",
+      "And client verifies every technical substance matches the search keyword"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.043",
+    "file": "master-substansi-teknis.feature",
+    "line": 35,
+    "scenario": "Scenario: ASN filters by institution and searches using a keyword simultaneously",
+    "helper_steps": [
+      "When client collects a technical substance instansi id",
+      "And client searches technical substances using a matching keyword",
+      "And client filters technical substances by the collected instansi id and the search keyword",
+      "And client verifies every technical substance matches both filters"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.059",
+    "file": "my-knowledge-history.feature",
+    "line": 5,
+    "scenario": "Scenario: ASN retrieves the status history of their own knowledge",
+    "helper_steps": [
+      "When client creates and submits a reviewable knowledge",
+      "When client retrieves the prepared knowledge history as ASN",
+      "And client verifies my knowledge history contains the submission action",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.060",
+    "file": "my-knowledge-history.feature",
+    "line": 18,
+    "scenario": "Scenario: ASN attempts to retrieve another user's knowledge history",
+    "helper_steps": [
+      "When client creates a knowledge draft as CoE",
+      "When client retrieves the CoE draft history as ASN",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.061",
+    "file": "my-knowledge-history.feature",
+    "line": 29,
+    "scenario": "Scenario: ASN verifies that reviewer identities are masked in their knowledge history",
+    "helper_steps": [
+      "When client creates and submits a reviewable knowledge",
+      "When client submits an approve action on the prepared submission as \"CoE\"",
+      "And client verifies review action status is \"terklasifikasi\"",
+      "When client retrieves the prepared knowledge history as ASN",
+      "And client verifies reviewer identities are masked in my knowledge history",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.062",
+    "file": "my-knowledge-history.feature",
+    "line": 44,
+    "scenario": "Scenario: ASN retrieves history for an invalid or nonexistent knowledge ID",
+    "helper_steps": [
+      "When client retrieves history for a nonexistent knowledge"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.044",
+    "file": "my-knowledge-list.feature",
+    "line": 5,
+    "scenario": "Scenario: ASN retrieves their knowledge list using default parameters",
+    "helper_steps": [
+      "When client retrieves my knowledge with default parameters",
+      "And client verifies my knowledge pagination matches page 1 and size 10"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.045",
+    "file": "my-knowledge-list.feature",
+    "line": 15,
+    "scenario": "Scenario: ASN retrieves their knowledge list using valid pagination parameters",
+    "helper_steps": [
+      "When client retrieves my knowledge with page 1 and pageSize 10",
+      "And client verifies my knowledge pagination matches page 1 and size 10"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.046",
+    "file": "my-knowledge-list.feature",
+    "line": 24,
+    "scenario": "Scenario: ASN searches their knowledge list using a matching keyword",
+    "helper_steps": [
+      "When client searches my knowledge using a matching keyword",
+      "And client verifies every my knowledge record matches the search keyword"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.047",
+    "file": "my-knowledge-list.feature",
+    "line": 34,
+    "scenario": "Scenario: ASN filters their knowledge list by draft status",
+    "helper_steps": [
+      "When client filters my knowledge by status \"draft\"",
+      "And client verifies every my knowledge record has status \"draft\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.048",
+    "file": "my-knowledge-list.feature",
+    "line": 44,
+    "scenario": "Scenario: ASN sorts their knowledge list by the supported update timestamp field",
+    "helper_steps": [
+      "When client send a \"GET\" request to \"{BASE_URL_INAGOV_BACKOFFICE}/kms/v1/my-knowledge?sort_by=updated_at\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.049",
+    "file": "my-knowledge-list.feature",
+    "line": 53,
+    "scenario": "Scenario: ASN requests the knowledge list using an invalid page number",
+    "helper_steps": [
+      "When client retrieves my knowledge with page 0",
+      "And client verifies my knowledge pagination matches page 1 and size 10"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.050",
+    "file": "my-knowledge-list.feature",
+    "line": 62,
+    "scenario": "Scenario: ASN requests a page size exceeding the maximum of 100",
+    "helper_steps": [
+      "When client retrieves my knowledge with pageSize 101",
+      "And client verifies my knowledge pagination matches page 1 and size 100"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.051",
+    "file": "my-knowledge-list.feature",
+    "line": 71,
+    "scenario": "Scenario: ASN requests sorting by an unsupported field",
+    "helper_steps": [
+      "When client retrieves my knowledge with sort_by \"invalid_field\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.072",
+    "file": "review-approve.feature",
+    "line": 5,
+    "scenario": "Scenario: CoE approves a submission with status diajukan",
+    "helper_steps": [
+      "When client creates and submits a reviewable knowledge",
+      "When client submits an approve action on the prepared submission as \"CoE\"",
+      "And client verifies review action status is \"terklasifikasi\"",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.073",
+    "file": "review-approve.feature",
+    "line": 16,
+    "scenario": "Scenario: Super Admin approves a submission with status terklasifikasi",
+    "helper_steps": [
+      "When client creates and submits a reviewable knowledge",
+      "When client submits an approve action on the prepared submission as \"CoE\"",
+      "And client verifies review action status is \"terklasifikasi\"",
+      "When client submits an approve action on the prepared submission as \"Super Admin\"",
+      "And client verifies review action status is \"published\"",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.074",
+    "file": "review-approve.feature",
+    "line": 30,
+    "scenario": "Scenario: Super Admin attempts to approve a nonexistent submission",
+    "helper_steps": [
+      "When client submits an approve action on a nonexistent submission as \"Super Admin\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.075",
+    "file": "review-approve.feature",
+    "line": 38,
+    "scenario": "Scenario: ASN attempts to approve a submission",
+    "helper_steps": [
+      "When client creates and submits a reviewable knowledge",
+      "When client submits an approve action on the prepared submission as \"ASN\"",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.076",
+    "file": "review-approve.feature",
+    "line": 49,
+    "scenario": "Scenario: Super Admin attempts to approve a submission that is not in the expected state for the review layer",
+    "helper_steps": [
+      "When client creates and submits a reviewable knowledge",
+      "When client submits an approve action on the prepared submission as \"CoE\"",
+      "When client submits an approve action on the prepared submission as \"Super Admin\"",
+      "When client submits an approve action on the prepared submission as \"Super Admin\"",
+      "And client verifies the prepared submission status as \"Super Admin\" is \"published\"",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.077",
+    "file": "review-history.feature",
+    "line": 5,
+    "scenario": "Scenario: CoE retrieves the full history of a submission",
+    "helper_steps": [
+      "When client creates and submits a reviewable knowledge",
+      "When client submits an approve action on the prepared submission as \"CoE\"",
+      "When client retrieves the prepared submission review history as \"CoE\"",
+      "And client verifies review history contains the submission action",
+      "And client verifies review history exposes reviewer identities",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.078",
+    "file": "review-history.feature",
+    "line": 21,
+    "scenario": "Scenario: ASN attempts to retrieve review history through the reviewer endpoint",
+    "helper_steps": [
+      "When client creates and submits a reviewable knowledge",
+      "When client retrieves the prepared submission review history as \"ASN\"",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.079",
+    "file": "review-history.feature",
+    "line": 32,
+    "scenario": "Scenario: CoE retrieves history for a nonexistent submission",
+    "helper_steps": [
+      "When client retrieves review history for a nonexistent submission"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.080",
+    "file": "review-reject-revision.feature",
+    "line": 5,
+    "scenario": "Scenario: CoE rejects a submission with valid notes",
+    "helper_steps": [
+      "When client creates and submits a reviewable knowledge",
+      "When client submits a reject action on the prepared submission as \"CoE\" with payload variant \"valid\"",
+      "And client verifies review action status is \"ditolak\"",
+      "And client verifies review action notes match the submitted notes",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.081",
+    "file": "review-reject-revision.feature",
+    "line": 17,
+    "scenario": "Scenario: CoE rejects a submission without the notes field",
+    "helper_steps": [
+      "When client creates and submits a reviewable knowledge",
+      "When client submits a reject action on the prepared submission as \"CoE\" with payload variant \"missing-notes\"",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.082",
+    "file": "review-reject-revision.feature",
+    "line": 29,
+    "scenario": "Scenario: CoE rejects a submission with empty notes",
+    "helper_steps": [
+      "When client creates and submits a reviewable knowledge",
+      "When client submits a reject action on the prepared submission as \"CoE\" with payload variant \"empty-notes\"",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.083",
+    "file": "review-reject-revision.feature",
+    "line": 41,
+    "scenario": "Scenario: CoE rejects a submission with notes exceeding 1,000 characters",
+    "helper_steps": [
+      "When client creates and submits a reviewable knowledge",
+      "When client submits a reject action on the prepared submission as \"CoE\" with payload variant \"long-notes\"",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.084",
+    "file": "review-reject-revision.feature",
+    "line": 53,
+    "scenario": "Scenario: ASN attempts to reject a submission",
+    "helper_steps": [
+      "When client creates and submits a reviewable knowledge",
+      "When client submits a reject action on the prepared submission as \"ASN\" with payload variant \"valid\"",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.085",
+    "file": "review-reject-revision.feature",
+    "line": 64,
+    "scenario": "Scenario: CoE requests revision with valid notes",
+    "helper_steps": [
+      "When client creates and submits a reviewable knowledge",
+      "When client submits a request-revision action on the prepared submission as \"CoE\" with payload variant \"valid\"",
+      "And client verifies review action status is \"revisi\"",
+      "And client verifies review action notes match the submitted notes",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.086",
+    "file": "review-reject-revision.feature",
+    "line": 76,
+    "scenario": "Scenario: CoE requests revision without the notes field",
+    "helper_steps": [
+      "When client creates and submits a reviewable knowledge",
+      "When client submits a request-revision action on the prepared submission as \"CoE\" with payload variant \"missing-notes\"",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.087",
+    "file": "review-reject-revision.feature",
+    "line": 88,
+    "scenario": "Scenario: CoE requests revision with empty notes",
+    "helper_steps": [
+      "When client creates and submits a reviewable knowledge",
+      "When client submits a request-revision action on the prepared submission as \"CoE\" with payload variant \"empty-notes\"",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.088",
+    "file": "review-reject-revision.feature",
+    "line": 100,
+    "scenario": "Scenario: CoE requests revision with notes exceeding 1,000 characters",
+    "helper_steps": [
+      "When client creates and submits a reviewable knowledge",
+      "When client submits a request-revision action on the prepared submission as \"CoE\" with payload variant \"long-notes\"",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.089",
+    "file": "review-reject-revision.feature",
+    "line": 112,
+    "scenario": "Scenario: ASN attempts to request a revision",
+    "helper_steps": [
+      "When client creates and submits a reviewable knowledge",
+      "When client submits a request-revision action on the prepared submission as \"ASN\" with payload variant \"valid\"",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.063",
+    "file": "review-submissions.feature",
+    "line": 5,
+    "scenario": "Scenario: CoE reviewer retrieves the review submission list using default parameters",
+    "helper_steps": [
+      "When client retrieves review submissions with default parameters",
+      "And client verifies review submission pagination matches page 1 and size 10"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.064",
+    "file": "review-submissions.feature",
+    "line": 15,
+    "scenario": "Scenario: CoE retrieves submissions using valid pagination parameters",
+    "helper_steps": [
+      "When client retrieves review submissions with page 1 and pageSize 10",
+      "And client verifies review submission pagination matches page 1 and size 10"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.065",
+    "file": "review-submissions.feature",
+    "line": 24,
+    "scenario": "Scenario: CoE filters submissions by status",
+    "helper_steps": [
+      "When client filters review submissions by status \"diajukan\"",
+      "And client verifies every review submission has status \"diajukan\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.066",
+    "file": "review-submissions.feature",
+    "line": 34,
+    "scenario": "Scenario: CoE searches submissions using a matching keyword",
+    "helper_steps": [
+      "When client searches review submissions using a matching keyword",
+      "And client verifies every review submission matches the search keyword"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.067",
+    "file": "review-submissions.feature",
+    "line": 44,
+    "scenario": "Scenario: CoE requests a page size exceeding the maximum of 100",
+    "helper_steps": [
+      "When client retrieves review submissions with pageSize 101",
+      "And client verifies review submission pagination matches page 1 and size 100"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.068",
+    "file": "review-submissions.feature",
+    "line": 53,
+    "scenario": "Scenario: ASN attempts to retrieve the review submission list",
+    "helper_steps": [
+      "When client retrieves review submissions with default parameters"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.069",
+    "file": "review-submissions.feature",
+    "line": 61,
+    "scenario": "Scenario: CoE retrieves the detail of an accessible submission",
+    "helper_steps": [
+      "When client collects a review submission id",
+      "And client retrieves the collected review submission detail",
+      "And client verifies review submission detail has required fields"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.070",
+    "file": "review-submissions.feature",
+    "line": 71,
+    "scenario": "Scenario: ASN attempts to retrieve review submission details",
+    "helper_steps": [
+      "When client creates and submits a reviewable knowledge",
+      "When client retrieves the prepared submission review detail as \"ASN\"",
+      "And client cleans up review test data"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.071",
+    "file": "review-submissions.feature",
+    "line": 82,
+    "scenario": "Scenario: CoE retrieves details using a nonexistent submission ID",
+    "helper_steps": [
+      "When client retrieves review submission detail for a nonexistent id"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.009",
+    "file": "save-knowledge-draft.feature",
+    "line": 5,
+    "scenario": "Scenario: ASN saves a draft with a valid title only",
+    "helper_steps": [
+      "When client creates a knowledge draft with generated title only",
+      "And client verifies knowledge response status is \"draft\"",
+      "And client verifies knowledge response has an id",
+      "And client cleans up created knowledge"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.010",
+    "file": "save-knowledge-draft.feature",
+    "line": 16,
+    "scenario": "Scenario: ASN saves a draft with valid optional fields",
+    "helper_steps": [
+      "When client creates a knowledge draft with all optional fields",
+      "And client verifies knowledge response status is \"draft\"",
+      "And client verifies knowledge response has an id",
+      "And client cleans up created knowledge"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.011",
+    "file": "save-knowledge-draft.feature",
+    "line": 27,
+    "scenario": "Scenario: ASN updates an existing draft with valid data",
+    "helper_steps": [
+      "When client creates a knowledge draft with all optional fields",
+      "When client updates the created knowledge draft with valid data",
+      "And client verifies knowledge response status is \"draft\"",
+      "And client verifies knowledge response id matches the created draft",
+      "And client verifies the created knowledge draft detail reflects the update",
+      "And client cleans up created knowledge"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.012",
+    "file": "save-knowledge-draft.feature",
+    "line": 41,
+    "scenario": "Scenario: ASN saves a draft without the required title",
+    "helper_steps": [
+      "When client sends a knowledge draft with payload variant \"missing-title\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.013",
+    "file": "save-knowledge-draft.feature",
+    "line": 50,
+    "scenario": "Scenario: ASN saves a draft with an empty title",
+    "helper_steps": [
+      "When client sends a knowledge draft with payload variant \"empty-title\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.014",
+    "file": "save-knowledge-draft.feature",
+    "line": 59,
+    "scenario": "Scenario: ASN saves a draft with a title exceeding 150 characters",
+    "helper_steps": [
+      "When client sends a knowledge draft with payload variant \"long-title\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.015",
+    "file": "save-knowledge-draft.feature",
+    "line": 68,
+    "scenario": "Scenario: ASN saves a draft with an unsupported content type",
+    "helper_steps": [
+      "When client sends a knowledge draft with payload variant \"unsupported-content-type\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.016",
+    "file": "submit-knowledge.feature",
+    "line": 5,
+    "scenario": "Scenario: ASN submits valid knowledge with content_type dokumen",
+    "helper_steps": [
+      "When client submits a valid document knowledge",
+      "And client verifies knowledge response status is \"diajukan\"",
+      "And client verifies knowledge response has an id",
+      "And client cleans up created knowledge"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.017",
+    "file": "submit-knowledge.feature",
+    "line": 16,
+    "scenario": "Scenario: ASN submits valid knowledge with content_type video",
+    "helper_steps": [
+      "When client submits a valid video knowledge",
+      "And client verifies knowledge response status is \"diajukan\"",
+      "And client verifies knowledge response has an id",
+      "And client cleans up created knowledge"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.018",
+    "file": "submit-knowledge.feature",
+    "line": 27,
+    "scenario": "Scenario: ASN submits an existing valid draft for review",
+    "helper_steps": [
+      "When client submits the created knowledge draft for review",
+      "And client verifies knowledge response status is \"diajukan\"",
+      "And client verifies knowledge response id matches the created draft",
+      "And client cleans up created knowledge"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.019",
+    "file": "submit-knowledge.feature",
+    "line": 38,
+    "scenario": "Scenario: ASN submits knowledge with one valid keyword",
+    "helper_steps": [
+      "When client submits a valid document knowledge with keyword count 1",
+      "And client verifies knowledge response status is \"diajukan\"",
+      "And client cleans up created knowledge"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.020",
+    "file": "submit-knowledge.feature",
+    "line": 48,
+    "scenario": "Scenario: ASN submits knowledge with five valid keywords",
+    "helper_steps": [
+      "When client submits a valid document knowledge with keyword count 5",
+      "And client verifies knowledge response status is \"diajukan\"",
+      "And client cleans up created knowledge"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.021",
+    "file": "submit-knowledge.feature",
+    "line": 58,
+    "scenario": "Scenario: ASN submits knowledge without content_type",
+    "helper_steps": [
+      "When client sends a knowledge submission with payload variant \"missing-content-type\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.022",
+    "file": "submit-knowledge.feature",
+    "line": 67,
+    "scenario": "Scenario: ASN submits knowledge with an unsupported content_type",
+    "helper_steps": [
+      "When client sends a knowledge submission with payload variant \"unsupported-content-type\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.023",
+    "file": "submit-knowledge.feature",
+    "line": 76,
+    "scenario": "Scenario: ASN submits knowledge without content_url",
+    "helper_steps": [
+      "When client sends a knowledge submission with payload variant \"missing-content-url\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.024",
+    "file": "submit-knowledge.feature",
+    "line": 85,
+    "scenario": "Scenario: ASN submits knowledge with an empty content_url",
+    "helper_steps": [
+      "When client sends a knowledge submission with payload variant \"empty-content-url\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.025",
+    "file": "submit-knowledge.feature",
+    "line": 94,
+    "scenario": "Scenario: ASN submits knowledge without description",
+    "helper_steps": [
+      "When client sends a knowledge submission with payload variant \"missing-description\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.026",
+    "file": "submit-knowledge.feature",
+    "line": 103,
+    "scenario": "Scenario: ASN submits knowledge without keywords",
+    "helper_steps": [
+      "When client sends a knowledge submission with payload variant \"missing-keywords\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.027",
+    "file": "submit-knowledge.feature",
+    "line": 112,
+    "scenario": "Scenario: ASN submits knowledge with more than five keywords",
+    "helper_steps": [
+      "When client sends a knowledge submission with payload variant \"six-keywords\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.028",
+    "file": "submit-knowledge.feature",
+    "line": 121,
+    "scenario": "Scenario: ASN submits knowledge without program_prioritas_id",
+    "helper_steps": [
+      "When client sends a knowledge submission with payload variant \"missing-program-prioritas\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.029",
+    "file": "submit-knowledge.feature",
+    "line": 130,
+    "scenario": "Scenario: ASN submits knowledge without substansi_teknis_id",
+    "helper_steps": [
+      "When client sends a knowledge submission with payload variant \"missing-substansi-teknis\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.030",
+    "file": "submit-knowledge.feature",
+    "line": 139,
+    "scenario": "Scenario: ASN submits knowledge without title",
+    "helper_steps": [
+      "When client sends a knowledge submission with payload variant \"missing-title\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.031",
+    "file": "submit-knowledge.feature",
+    "line": 148,
+    "scenario": "Scenario: ASN submits knowledge with a title exceeding 150 characters",
+    "helper_steps": [
+      "When client sends a knowledge submission with payload variant \"long-title\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.090",
+    "file": "upload-cover.feature",
+    "line": 5,
+    "scenario": "Scenario: ASN uploads a valid JPG cover image within 2 MB",
+    "helper_steps": [
+      "When client uploads cover image \"100kb_image.jpg\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.091",
+    "file": "upload-cover.feature",
+    "line": 14,
+    "scenario": "Scenario: ASN uploads a valid JPEG cover image within 2 MB",
+    "helper_steps": [
+      "When client uploads cover image \"ktp-person.jpeg\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.092",
+    "file": "upload-cover.feature",
+    "line": 23,
+    "scenario": "Scenario: ASN uploads a valid PNG cover image within 2 MB",
+    "helper_steps": [
+      "When client uploads cover image \"signature.png\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.093",
+    "file": "upload-cover.feature",
+    "line": 32,
+    "scenario": "Scenario: ASN uploads a cover image exceeding 2 MB",
+    "helper_steps": [
+      "When client uploads cover image \"5mb_image.jpg\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.094",
+    "file": "upload-cover.feature",
+    "line": 40,
+    "scenario": "Scenario: ASN uploads an unsupported file type as the cover image",
+    "helper_steps": [
+      "When client uploads cover image \"archive.zip\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.095",
+    "file": "upload-cover.feature",
+    "line": 48,
+    "scenario": "Scenario: ASN submits the cover upload request without a file",
+    "helper_steps": [
+      "When client uploads a cover image without a file"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.096",
+    "file": "upload-document.feature",
+    "line": 5,
+    "scenario": "Scenario: ASN uploads a valid PDF document within 10 MB",
+    "helper_steps": [
+      "When client uploads document \"100kb_pdf.pdf\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.097",
+    "file": "upload-document.feature",
+    "line": 15,
+    "scenario": "Scenario: ASN uploads a valid PPTX document within 10 MB",
+    "helper_steps": [
+      "When client uploads document \"sample_pptx.pptx\"",
+      "And client verifies the uploaded PPTX document was converted to PDF"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.098",
+    "file": "upload-document.feature",
+    "line": 24,
+    "scenario": "Scenario: ASN uploads a document exceeding 10 MB",
+    "helper_steps": [
+      "When client uploads document \"12mb_pdf.pdf\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.099",
+    "file": "upload-document.feature",
+    "line": 32,
+    "scenario": "Scenario: ASN uploads an unsupported document file type",
+    "helper_steps": [
+      "When client uploads document \"100kb_image.jpg\""
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.100",
+    "file": "upload-document.feature",
+    "line": 40,
+    "scenario": "Scenario: ASN submits the document upload request without a file",
+    "helper_steps": [
+      "When client uploads a document without a file"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.032",
+    "file": "validate-video.feature",
+    "line": 5,
+    "scenario": "Scenario: ASN validates a supported YouTube URL",
+    "helper_steps": [
+      "When client validates a supported YouTube video URL",
+      "And client verifies video URL is accepted as a supported source"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.033",
+    "file": "validate-video.feature",
+    "line": 14,
+    "scenario": "Scenario: ASN validates a supported Google Drive URL",
+    "helper_steps": [
+      "When client validates a supported Google Drive video URL",
+      "And client verifies video URL is accepted as a supported source"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.034",
+    "file": "validate-video.feature",
+    "line": 23,
+    "scenario": "Scenario: ASN validates a URL from an unsupported domain",
+    "helper_steps": [
+      "When client validates a video URL from an unsupported domain"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.035",
+    "file": "validate-video.feature",
+    "line": 31,
+    "scenario": "Scenario: ASN validates a malformed URL",
+    "helper_steps": [
+      "When client validates a malformed video URL"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  },
+  {
+    "tc": "@API.KMS.036",
+    "file": "validate-video.feature",
+    "line": 39,
+    "scenario": "Scenario: ASN validates a request without the URL field",
+    "helper_steps": [
+      "When client validates a video request without the URL field"
+    ],
+    "command": null,
+    "tested_sha": null,
+    "source_branch_binding": null,
+    "result_claim": "102/102 passed (MR description, historical overview screenshot)",
+    "evidence": "evidence-1.png 7 Dec 2026; overview102 tests/17 suites; individual current branch execution not bound"
+  }
+]

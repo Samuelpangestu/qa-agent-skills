@@ -1,0 +1,59 @@
+[
+  {
+    "id": "93261146588b5503c92e5d3e43e9c5fc63f03cf2",
+    "short_id": "93261146",
+    "created_at": "2026-12-16T18:47:44.000+07:00",
+    "parent_ids": [
+      "629e308a3b81d4d70ba74050c746d4d273083298"
+    ],
+    "title": "test(perurisession-perurisession): apply AI review suggestions for HOME.003 and HOME.012",
+    "message": "test(perurisession-perurisession): apply AI review suggestions for HOME.003 and HOME.012\n\n- Scope copy button locator via #room-url-display parent instead of :has(svg)\n- Add custom failure messages to assertions\n\nCo-Authored-By: Claude Code <[EMAIL_REDACTED]@anthropic.com>\n",
+    "author_name": "HY3-NB-089",
+    "author_email": "muhammad.ferdiansyah@inadigital.co.id",
+    "authored_date": "2026-12-16T18:47:44.000+07:00",
+    "committer_name": "HY3-NB-089",
+    "committer_email": "muhammad.ferdiansyah@inadigital.co.id",
+    "committed_date": "2026-12-16T18:47:44.000+07:00",
+    "trailers": {},
+    "extended_trailers": {},
+    "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/commit/93261146588b5503c92e5d3e43e9c5fc63f03cf2"
+  },
+  {
+    "id": "629e308a3b81d4d70ba74050c746d4d273083298",
+    "short_id": "629e308a",
+    "created_at": "2026-12-16T18:22:49.000+07:00",
+    "parent_ids": [
+      "1f15517d7d64e511d90595f5ea14def4ca1ac735"
+    ],
+    "title": "test(perurisession-perurisession): remove @sevico tag from HOME.003 and HOME.012",
+    "message": "test(perurisession-perurisession): remove @sevico tag from HOME.003 and HOME.012\n\nCo-Authored-By: Claude Code <[EMAIL_REDACTED]@anthropic.com>\n",
+    "author_name": "HY3-NB-089",
+    "author_email": "muhammad.ferdiansyah@inadigital.co.id",
+    "authored_date": "2026-12-16T18:22:49.000+07:00",
+    "committer_name": "HY3-NB-089",
+    "committer_email": "muhammad.ferdiansyah@inadigital.co.id",
+    "committed_date": "2026-12-16T18:22:49.000+07:00",
+    "trailers": {},
+    "extended_trailers": {},
+    "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/commit/629e308a3b81d4d70ba74050c746d4d273083298"
+  },
+  {
+    "id": "1f15517d7d64e511d90595f5ea14def4ca1ac735",
+    "short_id": "1f15517d",
+    "created_at": "2026-12-16T18:16:21.000+07:00",
+    "parent_ids": [
+      "309d7fe172f5653b755c13688c149df6f3172151"
+    ],
+    "title": "test(perurisession-perurisession): add negative create-meet and join-via-direct-link scenarios",
+    "message": "test(perurisession-perurisession): add negative create-meet and join-via-direct-link scenarios\n\n- HOME.003: wrong admin password shows error and clears Kata Sandi\n- HOME.012: guest opens direct meeting link and lands on lobby with meeting details\n\nCo-Authored-By: Claude Code <[EMAIL_REDACTED]@anthropic.com>\n",
+    "author_name": "HY3-NB-089",
+    "author_email": "muhammad.ferdiansyah@inadigital.co.id",
+    "authored_date": "2026-12-16T18:16:21.000+07:00",
+    "committer_name": "HY3-NB-089",
+    "committer_email": "muhammad.ferdiansyah@inadigital.co.id",
+    "committed_date": "2026-12-16T18:16:21.000+07:00",
+    "trailers": {},
+    "extended_trailers": {},
+    "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/commit/1f15517d7d64e511d90595f5ea14def4ca1ac735"
+  }
+]

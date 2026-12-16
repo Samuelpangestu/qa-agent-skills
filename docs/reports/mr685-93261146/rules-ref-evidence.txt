@@ -1,0 +1,10 @@
+2026-12-16T11:53:47.526130Z 01O [32;1mChecking out 93261146 as detached HEAD (ref is refs/merge-requests/685/head)...[0;m
+2026-12-16T11:53:48.447776Z 01O QA rules version: v1.5.6
+2026-12-16T11:53:50.260898Z 01O   → Downloading centralized QA rules fetcher...
+2026-12-16T11:53:57.572836Z 01O QA rules: qa-agent-skills@v1.5.6 (10 rule card(s), 4 knowledge entrie(s))
+2026-12-16T11:53:59.780540Z 01O QA rules: qa-agent-skills@v1.5.6 (10 rule card(s), 4 knowledge entrie(s))
+2026-12-16T11:55:49.265903Z 01O Inline findings: 1 placed, 1 kept in summary only
+
+Immutable v1.5.6 tag: 76bdd906e83bbc4e3e54790de457b03048a3be44; peeled commit: 88d67076cf1d167d5e3e045f6e97f9415c18d620. Job reports named ref and counts, not resolved rules checkout SHA.
+Policy: rules/review-checklist/r01-r21-review-policy.md at v1.5.6; annotation detection: skills/ai-review-compliance/SKILL.md section R9 Missing @Step Annotation. Current main adds evidence-binding clarification; audit does not retroactively claim job loaded main.
+Policy text excerpt normalizes trailing whitespace only; immutable source is v1.5.6 at the peeled commit above.

@@ -1,0 +1,1584 @@
+[
+  {
+    "id": "A001",
+    "verdict": "duplicate",
+    "expected_severity": "BLOCKER",
+    "reason": "Grouped R26 repeats the twelve sinks A002\u2013A013; UUID guard does not exempt R26.",
+    "reported_text": "[SECURITY] SQL Injection via String Concatenation - `KmsKnowledgeAuthoringSteps.java:365`, `KmsKnowledgeReviewSteps.java:540`, `KmsKnowledgeSupportingSteps.java:582`\n\n**Masalah:**\nPenggunaan string concatenation untuk query SQL (`DELETE FROM ... WHERE id = '...'`) melanggar aturan R26. Meskipun `id` divalidasi sebagai UUID via regex, aturan secara eksplisit menyatakan validasi UUID saja tidak cukup dan parameterized query wajib digunakan.\n\n**Dampak:**\n- Pelanggaran standar keamanan (R26 BLOCKER).\n- Risiko inkonsistensi jika validasi regex dilemahkan di masa depan.\n\n**Code Saat Ini:**\n```java\nString escaped = id.replace(\"'\", \"''\");\nDatabaseManager.executeUpdate(\"DELETE FROM kms_review_logs WHERE knowledge_id = '\" + escaped + \"'\");\n```\n\n**Cara Fix:**\nGunakan parameterized query atau ORM query builder yang melakukan auto-escape. Jika `DatabaseManager` tidak mendukung parameterized query, gunakan method escape yang aman dari framework.\n\n**Code Rekomendasi:**\n```java\n// Gunakan parameterized query jika DatabaseManager mendukungnya\nDatabaseManager.executeUpdate(\"DELETE FROM kms_review_logs WHERE knowledge_id = ?\", id);\n```\n\n**Referensi:**\n- Review Policy R26: SQL Injection Prevention in Test Helpers",
+    "source_verified": null
+  },
+  {
+    "id": "A002",
+    "verdict": "correct",
+    "expected_severity": "BLOCKER",
+    "reason": "Literal dynamic SQL reaches executeUpdate; R26 explicitly requires parameters even after UUID validation.",
+    "reported_text": "[R26] Dynamic SQL reaches a query execution sink\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:365`\n\n**Evidence:** \"DELETE FROM kms_review_logs WHERE knowledge_id = '\" + escaped + \"'\"\n\nInterpolated or concatenated SQL can execute input as SQL syntax",
+    "source_verified": null
+  },
+  {
+    "id": "A003",
+    "verdict": "correct",
+    "expected_severity": "BLOCKER",
+    "reason": "Literal dynamic SQL reaches executeUpdate; R26 explicitly requires parameters even after UUID validation.",
+    "reported_text": "[R26] Dynamic SQL reaches a query execution sink\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:366`\n\n**Evidence:** \"DELETE FROM kms_views WHERE knowledge_id = '\" + escaped + \"'\"\n\nInterpolated or concatenated SQL can execute input as SQL syntax",
+    "source_verified": null
+  },
+  {
+    "id": "A004",
+    "verdict": "correct",
+    "expected_severity": "BLOCKER",
+    "reason": "Literal dynamic SQL reaches executeUpdate; R26 explicitly requires parameters even after UUID validation.",
+    "reported_text": "[R26] Dynamic SQL reaches a query execution sink\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:367`\n\n**Evidence:** \"DELETE FROM dwh_kms_knowledge_views WHERE knowledge_id = '\" + escaped + \"'\"\n\nInterpolated or concatenated SQL can execute input as SQL syntax",
+    "source_verified": null
+  },
+  {
+    "id": "A005",
+    "verdict": "correct",
+    "expected_severity": "BLOCKER",
+    "reason": "Literal dynamic SQL reaches executeUpdate; R26 explicitly requires parameters even after UUID validation.",
+    "reported_text": "[R26] Dynamic SQL reaches a query execution sink\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:368`\n\n**Evidence:** \"DELETE FROM kms_knowledge WHERE id = '\" + escaped + \"'\"\n\nInterpolated or concatenated SQL can execute input as SQL syntax",
+    "source_verified": null
+  },
+  {
+    "id": "A006",
+    "verdict": "correct",
+    "expected_severity": "BLOCKER",
+    "reason": "Literal dynamic SQL reaches executeUpdate; R26 explicitly requires parameters even after UUID validation.",
+    "reported_text": "[R26] Dynamic SQL reaches a query execution sink\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:540`\n\n**Evidence:** \"DELETE FROM kms_review_logs WHERE knowledge_id = '\" + escaped + \"'\"\n\nInterpolated or concatenated SQL can execute input as SQL syntax",
+    "source_verified": null
+  },
+  {
+    "id": "A007",
+    "verdict": "correct",
+    "expected_severity": "BLOCKER",
+    "reason": "Literal dynamic SQL reaches executeUpdate; R26 explicitly requires parameters even after UUID validation.",
+    "reported_text": "[R26] Dynamic SQL reaches a query execution sink\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:541`\n\n**Evidence:** \"DELETE FROM kms_views WHERE knowledge_id = '\" + escaped + \"'\"\n\nInterpolated or concatenated SQL can execute input as SQL syntax",
+    "source_verified": null
+  },
+  {
+    "id": "A008",
+    "verdict": "correct",
+    "expected_severity": "BLOCKER",
+    "reason": "Literal dynamic SQL reaches executeUpdate; R26 explicitly requires parameters even after UUID validation.",
+    "reported_text": "[R26] Dynamic SQL reaches a query execution sink\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:542`\n\n**Evidence:** \"DELETE FROM dwh_kms_knowledge_views WHERE knowledge_id = '\" + escaped + \"'\"\n\nInterpolated or concatenated SQL can execute input as SQL syntax",
+    "source_verified": null
+  },
+  {
+    "id": "A009",
+    "verdict": "correct",
+    "expected_severity": "BLOCKER",
+    "reason": "Literal dynamic SQL reaches executeUpdate; R26 explicitly requires parameters even after UUID validation.",
+    "reported_text": "[R26] Dynamic SQL reaches a query execution sink\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:543`\n\n**Evidence:** \"DELETE FROM kms_knowledge WHERE id = '\" + escaped + \"'\"\n\nInterpolated or concatenated SQL can execute input as SQL syntax",
+    "source_verified": null
+  },
+  {
+    "id": "A010",
+    "verdict": "correct",
+    "expected_severity": "BLOCKER",
+    "reason": "Literal dynamic SQL reaches executeUpdate; R26 explicitly requires parameters even after UUID validation.",
+    "reported_text": "[R26] Dynamic SQL reaches a query execution sink\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:582`\n\n**Evidence:** \"DELETE FROM kms_review_logs WHERE knowledge_id = '\" + escaped + \"'\"\n\nInterpolated or concatenated SQL can execute input as SQL syntax",
+    "source_verified": null
+  },
+  {
+    "id": "A011",
+    "verdict": "correct",
+    "expected_severity": "BLOCKER",
+    "reason": "Literal dynamic SQL reaches executeUpdate; R26 explicitly requires parameters even after UUID validation.",
+    "reported_text": "[R26] Dynamic SQL reaches a query execution sink\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:583`\n\n**Evidence:** \"DELETE FROM kms_views WHERE knowledge_id = '\" + escaped + \"'\"\n\nInterpolated or concatenated SQL can execute input as SQL syntax",
+    "source_verified": null
+  },
+  {
+    "id": "A012",
+    "verdict": "correct",
+    "expected_severity": "BLOCKER",
+    "reason": "Literal dynamic SQL reaches executeUpdate; R26 explicitly requires parameters even after UUID validation.",
+    "reported_text": "[R26] Dynamic SQL reaches a query execution sink\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:584`\n\n**Evidence:** \"DELETE FROM dwh_kms_knowledge_views WHERE knowledge_id = '\" + escaped + \"'\"\n\nInterpolated or concatenated SQL can execute input as SQL syntax",
+    "source_verified": null
+  },
+  {
+    "id": "A013",
+    "verdict": "correct",
+    "expected_severity": "BLOCKER",
+    "reason": "Literal dynamic SQL reaches executeUpdate; R26 explicitly requires parameters even after UUID validation.",
+    "reported_text": "[R26] Dynamic SQL reaches a query execution sink\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:585`\n\n**Evidence:** \"DELETE FROM kms_knowledge WHERE id = '\" + escaped + \"'\"\n\nInterpolated or concatenated SQL can execute input as SQL syntax",
+    "source_verified": null
+  },
+  {
+    "id": "A014",
+    "verdict": "FP",
+    "expected_severity": "omit",
+    "reason": "Missing status guard is real, but parsing is intentional reusable behavior; feature status checks and business guards remain. No demonstrated false acceptance or requirement to copy peer implementation. Optional advice receives no TP.",
+    "reported_text": "[CODE-QUALITY] Inconsistent requireLastObject Status Check - `KmsKnowledgeAuthoringSteps.java:558`\n\n**Masalah:**\nMethod `requireLastObject` di `KmsKnowledgeAuthoringSteps` tidak memvalidasi status code response. Ini berbeda dengan implementasi di `KmsKnowledgeReviewSteps` (L729) dan `KmsKnowledgeSupportingSteps` (L777) yang melempar `AssertionError` jika status bukan 200.\n\n**Dampak:**\n- Response error (misal 400/500) akan tetap dipaksa parse sebagai JSON.\n- Menyebabkan assertion failure yang membingungkan di langkah selanjutnya karena field bisnis tidak ada di error response.\n\n**Code Saat Ini:**\n```java\nprivate JsonObject requireLastObject(String action) {\n    Response response = apiClient.getLastResponse();\n    if (response == null) {\n        throw new AssertionError(\"Failed to \" + action + \": no response\");\n    }\n    try {\n        return JsonParser.parseString(response.asString()).getAsJsonObject();\n    // ...\n```\n\n**Cara Fix:**\nSamakan implementasi dengan step class lainnya dengan menambahkan validasi status code sebelum parsing JSON.\n\n**Code Rekomendasi:**\n```java\nprivate JsonObject requireLastObject(String action) {\n    Response response = apiClient.getLastResponse();\n    if (response == null) {\n        throw new AssertionError(\"Failed to \" + action + \": no response\");\n    }\n    if (response.statusCode() != 200) {\n        throw new AssertionError(\"Failed to \" + action + \": \" + describeLastResponse());\n    }\n    try {\n        return JsonParser.parseString(response.asString()).getAsJsonObject();\n    // ...\n```",
+    "source_verified": null
+  },
+  {
+    "id": "A015",
+    "verdict": "FP",
+    "expected_severity": "omit",
+    "reason": "Video URL is payload test data (YouTube fallback / deliberately unsupported Vimeo), not an environment endpoint. R10-URL WARNING does not apply.",
+    "reported_text": "[R10-URL] Hardcoded URL detected\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:66`\n\n**Evidence:** URL: https://www.youtube.com/watch?v=8MunIomhnUo\n\nURLs should come from centralized config (environment variables, config files) to support multiple environments (dev/staging/prod)",
+    "source_verified": null
+  },
+  {
+    "id": "A016",
+    "verdict": "FP",
+    "expected_severity": "omit",
+    "reason": "Video URL is payload test data (YouTube fallback / deliberately unsupported Vimeo), not an environment endpoint. R10-URL WARNING does not apply.",
+    "reported_text": "[R10-URL] Hardcoded URL detected\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:103`\n\n**Evidence:** URL: https://vimeo.com/123456789\n\nURLs should come from centralized config (environment variables, config files) to support multiple environments (dev/staging/prod)",
+    "source_verified": null
+  },
+  {
+    "id": "A017",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "encode returns input unchanged; minor R7/R9 maintainability advice, inline only. No encoding failure claimed.",
+    "reported_text": "[CODE-QUALITY] No-op encode Method - `KmsKnowledgeAuthoringSteps.java:538`\n\n**Saran:**\nMethod `encode(String value)` hanya mengembalikan nilai input tanpa modifikasi (no-op). Komentar menjelaskan alasannya (menghindari double encoding karena request layer sudah menanganinya), namun method ini tetap menambah cognitive load dan pemanggilan yang tidak perlu.\n\n**Current:**\n```java\nprivate String encode(String value) {\n    // The request layer already handles URL encoding; pre-encoding here causes %25xx double encoding.\n    return value;\n}\n```\n\n**Recommended:**\nHapus method `encode` dan panggil nilai string langsung di pemanggilan (misal `checkTitlePath() + \"?title=\" + title`), atau beri nama yang lebih deskriptif jika memang ditujukan sebagai placeholder untuk ekstensi masa depan.\n\n**Benefit:** Mengurangi boilerplate dan meningkatkan keterbacaan kode.",
+    "source_verified": null
+  },
+  {
+    "id": "A018",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "One raw HTTP step among custom steps is minor consistency advice under R7/R9, not broken BDD; inline only.",
+    "reported_text": "[BDD-PATTERN] Abstraksi Step Request - `my-knowledge-list.feature:47`\n\n**Masalah:**\nScenario API.KMS.048 menggunakan raw HTTP step (`client send a \"GET\" request to...`) yang melanggar pola abstraksi BDD di file yang sama. Scenario lain di file ini menggunakan custom step seperti `client retrieves my knowledge with...`.\n\n**Dampak:**\n- Inkonsistensi pola Gherkin dalam satu feature file.\n- URL dan query parameter terekspos di layer feature, mengurangi keterbacaan bisnis.\n\n**Saran:**\nBuat atau gunakan custom step definition yang menerima parameter `sort_by` untuk menjaga konsistensi dengan scenario API.KMS.045 dan API.KMS.046.\n\n**Code Rekomendasi:**\n```gherkin\nWhen client retrieves my knowledge with sort_by \"updated_at\"\n```",
+    "source_verified": null
+  },
+  {
+    "id": "A019",
+    "verdict": "FP",
+    "expected_severity": "omit",
+    "reason": "Status and schema also checked; URL extension/storage path is not a supplied contract. PPTX conversion has explicit completed/file_type checks. Suggested extension cannot prove processing; optional enhancement receives no TP.",
+    "reported_text": "[TESTING] Asersi URL Upload Terlalu Lemah - `upload-cover.feature:11`, `upload-document.feature:11-12`\n\n**Masalah:**\nAsersi pada response URL upload hanya memverifikasi keberadaan string `\"https://\"`. Ini tidak membuktikan bahwa file yang diupload diproses dengan benar atau disimpan dengan ekstensi yang sesuai.\n\n**Dampak:**\n- Test bisa lulus (false positive) jika backend mengembalikan URL valid tapi file gagal diproses/dikonversi.\n- Tidak memvalidasi integritas path object storage.\n\n**Saran:**\nVerifikasi ekstensi file atau nama file di dalam URL (misal: `.jpg`, `.pdf`), atau buat custom step untuk memvalidasi struktur URL object storage secara lebih komprehensif.\n\n**Code Rekomendasi:**\n```gherkin\n# Untuk cover image\nAnd the response body with path \"url\" should contain with \".jpg\"\n\n# Untuk document\nAnd the response body with path \"pdf_url\" should contain with \".pdf\"\n```",
+    "source_verified": null
+  },
+  {
+    "id": "A020",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientChecksKnowledgeTitleForNewTitle' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:67`\n\n**Evidence:** public void clientChecksKnowledgeTitleForNewTitle() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 67,
+      "quote": "public void clientChecksKnowledgeTitleForNewTitle() {",
+      "preceding_annotation": "@When(\"client checks knowledge title availability for a new title\")"
+    }
+  },
+  {
+    "id": "A021",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientFindsExistingKnowledgeTitleForTitleCheck' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:74`\n\n**Evidence:** public void clientFindsExistingKnowledgeTitleForTitleCheck() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 74,
+      "quote": "public void clientFindsExistingKnowledgeTitleForTitleCheck() {",
+      "preceding_annotation": "@When(\"client finds an existing knowledge title for title check\")"
+    }
+  },
+  {
+    "id": "A022",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientChecksKnowledgeTitleForCreatedExistingTitle' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:106`\n\n**Evidence:** public void clientChecksKnowledgeTitleForCreatedExistingTitle() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 106,
+      "quote": "public void clientChecksKnowledgeTitleForCreatedExistingTitle() {",
+      "preceding_annotation": "@When(\"client checks knowledge title availability for the created existing title\")"
+    }
+  },
+  {
+    "id": "A023",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientChecksKnowledgeTitleForCreatedExistingTitleInDifferentCasing' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:111`\n\n**Evidence:** public void clientChecksKnowledgeTitleForCreatedExistingTitleInDifferentCasing() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 111,
+      "quote": "public void clientChecksKnowledgeTitleForCreatedExistingTitleInDifferentCasing() {",
+      "preceding_annotation": "@When(\"client checks knowledge title availability for the created existing title in different casing\")"
+    }
+  },
+  {
+    "id": "A024",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientChecksKnowledgeTitleForCreatedExistingTitleWithSpaces' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:117`\n\n**Evidence:** public void clientChecksKnowledgeTitleForCreatedExistingTitleWithSpaces() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 117,
+      "quote": "public void clientChecksKnowledgeTitleForCreatedExistingTitleWithSpaces() {",
+      "preceding_annotation": "@When(\"client checks knowledge title availability for the created existing title with surrounding spaces\")"
+    }
+  },
+  {
+    "id": "A025",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientChecksKnowledgeTitleForCreatedExistingTitleExcludingItsOwnId' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:123`\n\n**Evidence:** public void clientChecksKnowledgeTitleForCreatedExistingTitleExcludingItsOwnId() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 123,
+      "quote": "public void clientChecksKnowledgeTitleForCreatedExistingTitleExcludingItsOwnId() {",
+      "preceding_annotation": "@When(\"client checks knowledge title availability for the created existing title excluding its own id\")"
+    }
+  },
+  {
+    "id": "A026",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientChecksKnowledgeTitleWithoutTitleParameter' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:133`\n\n**Evidence:** public void clientChecksKnowledgeTitleWithoutTitleParameter() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 133,
+      "quote": "public void clientChecksKnowledgeTitleWithoutTitleParameter() {",
+      "preceding_annotation": "@When(\"client checks knowledge title without the title parameter\")"
+    }
+  },
+  {
+    "id": "A027",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientChecksKnowledgeTitleWithEmptyTitle' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:138`\n\n**Evidence:** public void clientChecksKnowledgeTitleWithEmptyTitle() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 138,
+      "quote": "public void clientChecksKnowledgeTitleWithEmptyTitle() {",
+      "preceding_annotation": "@When(\"client checks knowledge title with an empty title\")"
+    }
+  },
+  {
+    "id": "A028",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientChecksKnowledgeTitleWithLongTitle' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:143`\n\n**Evidence:** public void clientChecksKnowledgeTitleWithLongTitle() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 143,
+      "quote": "public void clientChecksKnowledgeTitleWithLongTitle() {",
+      "preceding_annotation": "@When(\"client checks knowledge title with a 151-character title\")"
+    }
+  },
+  {
+    "id": "A029",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesKnowledgeTitleIsAvailable' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:148`\n\n**Evidence:** public void clientVerifiesKnowledgeTitleIsAvailable() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 148,
+      "quote": "public void clientVerifiesKnowledgeTitleIsAvailable() {",
+      "preceding_annotation": "@And(\"client verifies knowledge title is available\")"
+    }
+  },
+  {
+    "id": "A030",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesKnowledgeTitleIsUnavailable' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:153`\n\n**Evidence:** public void clientVerifiesKnowledgeTitleIsUnavailable() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 153,
+      "quote": "public void clientVerifiesKnowledgeTitleIsUnavailable() {",
+      "preceding_annotation": "@And(\"client verifies knowledge title is unavailable\")"
+    }
+  },
+  {
+    "id": "A031",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientCreatesKnowledgeDraftWithTitleOnly' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:160`\n\n**Evidence:** public void clientCreatesKnowledgeDraftWithTitleOnly() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 160,
+      "quote": "public void clientCreatesKnowledgeDraftWithTitleOnly() {",
+      "preceding_annotation": "@When(\"client creates a knowledge draft with generated title only\")"
+    }
+  },
+  {
+    "id": "A032",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientCreatesKnowledgeDraftWithAllOptionalFields' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:171`\n\n**Evidence:** public void clientCreatesKnowledgeDraftWithAllOptionalFields() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 171,
+      "quote": "public void clientCreatesKnowledgeDraftWithAllOptionalFields() {",
+      "preceding_annotation": "@When(\"client creates a knowledge draft with all optional fields\")"
+    }
+  },
+  {
+    "id": "A033",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientUpdatesCreatedKnowledgeDraftWithValidData' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:182`\n\n**Evidence:** public void clientUpdatesCreatedKnowledgeDraftWithValidData() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 182,
+      "quote": "public void clientUpdatesCreatedKnowledgeDraftWithValidData() {",
+      "preceding_annotation": "@When(\"client updates the created knowledge draft with valid data\")"
+    }
+  },
+  {
+    "id": "A034",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesCreatedKnowledgeDraftDetailReflectsUpdate' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:197`\n\n**Evidence:** public void clientVerifiesCreatedKnowledgeDraftDetailReflectsUpdate() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 197,
+      "quote": "public void clientVerifiesCreatedKnowledgeDraftDetailReflectsUpdate() {",
+      "preceding_annotation": "@And(\"client verifies the created knowledge draft detail reflects the update\")"
+    }
+  },
+  {
+    "id": "A035",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientSendsKnowledgeDraftWithPayloadVariant' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:222`\n\n**Evidence:** public void clientSendsKnowledgeDraftWithPayloadVariant(String variant) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 222,
+      "quote": "public void clientSendsKnowledgeDraftWithPayloadVariant(String variant) {",
+      "preceding_annotation": "@When(\"client sends a knowledge draft with payload variant {string}\")"
+    }
+  },
+  {
+    "id": "A036",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientSubmitsValidDocumentKnowledge' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:234`\n\n**Evidence:** public void clientSubmitsValidDocumentKnowledge() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 234,
+      "quote": "public void clientSubmitsValidDocumentKnowledge() {",
+      "preceding_annotation": "@When(\"client submits a valid document knowledge\")"
+    }
+  },
+  {
+    "id": "A037",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientSubmitsValidVideoKnowledge' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:239`\n\n**Evidence:** public void clientSubmitsValidVideoKnowledge() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 239,
+      "quote": "public void clientSubmitsValidVideoKnowledge() {",
+      "preceding_annotation": "@When(\"client submits a valid video knowledge\")"
+    }
+  },
+  {
+    "id": "A038",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientSubmitsCreatedKnowledgeDraftForReview' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:244`\n\n**Evidence:** public void clientSubmitsCreatedKnowledgeDraftForReview() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 244,
+      "quote": "public void clientSubmitsCreatedKnowledgeDraftForReview() {",
+      "preceding_annotation": "@When(\"client submits the created knowledge draft for review\")"
+    }
+  },
+  {
+    "id": "A039",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientSubmitsValidDocumentKnowledgeWithKeywordCount' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:261`\n\n**Evidence:** public void clientSubmitsValidDocumentKnowledgeWithKeywordCount(int keywordCount) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 261,
+      "quote": "public void clientSubmitsValidDocumentKnowledgeWithKeywordCount(int keywordCount) {",
+      "preceding_annotation": "@When(\"client submits a valid document knowledge with keyword count {int}\")"
+    }
+  },
+  {
+    "id": "A040",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientSendsKnowledgeSubmissionWithPayloadVariant' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:271`\n\n**Evidence:** public void clientSendsKnowledgeSubmissionWithPayloadVariant(String variant) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 271,
+      "quote": "public void clientSendsKnowledgeSubmissionWithPayloadVariant(String variant) {",
+      "preceding_annotation": "@When(\"client sends a knowledge submission with payload variant {string}\")"
+    }
+  },
+  {
+    "id": "A041",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesKnowledgeResponseStatus' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:281`\n\n**Evidence:** public void clientVerifiesKnowledgeResponseStatus(String expected) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 281,
+      "quote": "public void clientVerifiesKnowledgeResponseStatus(String expected) {",
+      "preceding_annotation": "@And(\"client verifies knowledge response status is {string}\")"
+    }
+  },
+  {
+    "id": "A042",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesKnowledgeResponseIdMatchesCreatedDraft' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:293`\n\n**Evidence:** public void clientVerifiesKnowledgeResponseIdMatchesCreatedDraft() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 293,
+      "quote": "public void clientVerifiesKnowledgeResponseIdMatchesCreatedDraft() {",
+      "preceding_annotation": "@And(\"client verifies knowledge response id matches the created draft\")"
+    }
+  },
+  {
+    "id": "A043",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesKnowledgeResponseHasId' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:304`\n\n**Evidence:** public void clientVerifiesKnowledgeResponseHasId() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 304,
+      "quote": "public void clientVerifiesKnowledgeResponseHasId() {",
+      "preceding_annotation": "@And(\"client verifies knowledge response has an id\")"
+    }
+  },
+  {
+    "id": "A044",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientCleansUpCreatedKnowledge' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:316`\n\n**Evidence:** public void clientCleansUpCreatedKnowledge() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 316,
+      "quote": "public void clientCleansUpCreatedKnowledge() {",
+      "preceding_annotation": "@And(\"client cleans up created knowledge\")"
+    }
+  },
+  {
+    "id": "A045",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'cleanupCreatedKnowledgeAfterScenario' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java:323`\n\n**Evidence:** public void cleanupCreatedKnowledgeAfterScenario() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeAuthoringSteps.java",
+      "line": 323,
+      "quote": "public void cleanupCreatedKnowledgeAfterScenario() {",
+      "preceding_annotation": "@After(value = \"@knowledge-authoring\", order = 20000)"
+    }
+  },
+  {
+    "id": "A046",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientCreatesAndSubmitsReviewableKnowledge' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:86`\n\n**Evidence:** public void clientCreatesAndSubmitsReviewableKnowledge() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 86,
+      "quote": "public void clientCreatesAndSubmitsReviewableKnowledge() {",
+      "preceding_annotation": "@When(\"client creates and submits a reviewable knowledge\")"
+    }
+  },
+  {
+    "id": "A047",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesPreparedKnowledgeHistoryAsAsn' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:100`\n\n**Evidence:** public void clientRetrievesPreparedKnowledgeHistoryAsAsn() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 100,
+      "quote": "public void clientRetrievesPreparedKnowledgeHistoryAsAsn() {",
+      "preceding_annotation": "@When(\"client retrieves the prepared knowledge history as ASN\")"
+    }
+  },
+  {
+    "id": "A048",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesMyKnowledgeHistoryContainsSubmissionAction' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:109`\n\n**Evidence:** public void clientVerifiesMyKnowledgeHistoryContainsSubmissionAction() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 109,
+      "quote": "public void clientVerifiesMyKnowledgeHistoryContainsSubmissionAction() {",
+      "preceding_annotation": "@And(\"client verifies my knowledge history contains the submission action\")"
+    }
+  },
+  {
+    "id": "A049",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientCreatesKnowledgeDraftAsCoe' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:135`\n\n**Evidence:** public void clientCreatesKnowledgeDraftAsCoe() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 135,
+      "quote": "public void clientCreatesKnowledgeDraftAsCoe() {",
+      "preceding_annotation": "@When(\"client creates a knowledge draft as CoE\")"
+    }
+  },
+  {
+    "id": "A050",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesCoeDraftHistoryAsAsn' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:145`\n\n**Evidence:** public void clientRetrievesCoeDraftHistoryAsAsn() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 145,
+      "quote": "public void clientRetrievesCoeDraftHistoryAsAsn() {",
+      "preceding_annotation": "@When(\"client retrieves the CoE draft history as ASN\")"
+    }
+  },
+  {
+    "id": "A051",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesReviewerIdentitiesAreMasked' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:154`\n\n**Evidence:** public void clientVerifiesReviewerIdentitiesAreMasked() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 154,
+      "quote": "public void clientVerifiesReviewerIdentitiesAreMasked() {",
+      "preceding_annotation": "@And(\"client verifies reviewer identities are masked in my knowledge history\")"
+    }
+  },
+  {
+    "id": "A052",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesHistoryForNonexistentKnowledge' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:182`\n\n**Evidence:** public void clientRetrievesHistoryForNonexistentKnowledge() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 182,
+      "quote": "public void clientRetrievesHistoryForNonexistentKnowledge() {",
+      "preceding_annotation": "@When(\"client retrieves history for a nonexistent knowledge\")"
+    }
+  },
+  {
+    "id": "A053",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesReviewSubmissionsWithDefaultParameters' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:191`\n\n**Evidence:** public void clientRetrievesReviewSubmissionsWithDefaultParameters() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 191,
+      "quote": "public void clientRetrievesReviewSubmissionsWithDefaultParameters() {",
+      "preceding_annotation": "@When(\"client retrieves review submissions with default parameters\")"
+    }
+  },
+  {
+    "id": "A054",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesReviewSubmissionsWithPage1Size10' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:197`\n\n**Evidence:** public void clientRetrievesReviewSubmissionsWithPage1Size10() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 197,
+      "quote": "public void clientRetrievesReviewSubmissionsWithPage1Size10() {",
+      "preceding_annotation": "@When(\"client retrieves review submissions with page 1 and pageSize 10\")"
+    }
+  },
+  {
+    "id": "A055",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientFiltersReviewSubmissionsByStatus' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:204`\n\n**Evidence:** public void clientFiltersReviewSubmissionsByStatus(String status) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 204,
+      "quote": "public void clientFiltersReviewSubmissionsByStatus(String status) {",
+      "preceding_annotation": "@When(\"client filters review submissions by status {string}\")"
+    }
+  },
+  {
+    "id": "A056",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientSearchesReviewSubmissionsWithMatchingKeyword' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:212`\n\n**Evidence:** public void clientSearchesReviewSubmissionsWithMatchingKeyword() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 212,
+      "quote": "public void clientSearchesReviewSubmissionsWithMatchingKeyword() {",
+      "preceding_annotation": "@When(\"client searches review submissions using a matching keyword\")"
+    }
+  },
+  {
+    "id": "A057",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesReviewSubmissionsWithPageSize' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:228`\n\n**Evidence:** public void clientRetrievesReviewSubmissionsWithPageSize(int pageSize) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 228,
+      "quote": "public void clientRetrievesReviewSubmissionsWithPageSize(int pageSize) {",
+      "preceding_annotation": "@When(\"client retrieves review submissions with pageSize {int}\")"
+    }
+  },
+  {
+    "id": "A058",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesEveryReviewSubmissionHasStatus' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:235`\n\n**Evidence:** public void clientVerifiesEveryReviewSubmissionHasStatus(String status) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 235,
+      "quote": "public void clientVerifiesEveryReviewSubmissionHasStatus(String status) {",
+      "preceding_annotation": "@And(\"client verifies every review submission has status {string}\")"
+    }
+  },
+  {
+    "id": "A059",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesEveryReviewSubmissionMatchesSearchKeyword' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:250`\n\n**Evidence:** public void clientVerifiesEveryReviewSubmissionMatchesSearchKeyword() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 250,
+      "quote": "public void clientVerifiesEveryReviewSubmissionMatchesSearchKeyword() {",
+      "preceding_annotation": "@And(\"client verifies every review submission matches the search keyword\")"
+    }
+  },
+  {
+    "id": "A060",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesReviewSubmissionPagination' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:266`\n\n**Evidence:** public void clientVerifiesReviewSubmissionPagination(int page, int size) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 266,
+      "quote": "public void clientVerifiesReviewSubmissionPagination(int page, int size) {",
+      "preceding_annotation": "@And(\"client verifies review submission pagination matches page {int} and size {int}\")"
+    }
+  },
+  {
+    "id": "A061",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientCollectsReviewSubmissionId' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:282`\n\n**Evidence:** public void clientCollectsReviewSubmissionId() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 282,
+      "quote": "public void clientCollectsReviewSubmissionId() {",
+      "preceding_annotation": "@When(\"client collects a review submission id\")"
+    }
+  },
+  {
+    "id": "A062",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesCollectedReviewSubmissionDetail' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:296`\n\n**Evidence:** public void clientRetrievesCollectedReviewSubmissionDetail() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 296,
+      "quote": "public void clientRetrievesCollectedReviewSubmissionDetail() {",
+      "preceding_annotation": "@When(\"client retrieves the collected review submission detail\")"
+    }
+  },
+  {
+    "id": "A063",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesReviewSubmissionDetailHasRequiredFields' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:304`\n\n**Evidence:** public void clientVerifiesReviewSubmissionDetailHasRequiredFields() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 304,
+      "quote": "public void clientVerifiesReviewSubmissionDetailHasRequiredFields() {",
+      "preceding_annotation": "@And(\"client verifies review submission detail has required fields\")"
+    }
+  },
+  {
+    "id": "A064",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesPreparedSubmissionReviewDetailAs' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:337`\n\n**Evidence:** public void clientRetrievesPreparedSubmissionReviewDetailAs(String role) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 337,
+      "quote": "public void clientRetrievesPreparedSubmissionReviewDetailAs(String role) {",
+      "preceding_annotation": "@When(\"client retrieves the prepared submission review detail as {string}\")"
+    }
+  },
+  {
+    "id": "A065",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesReviewSubmissionDetailForNonexistentId' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:346`\n\n**Evidence:** public void clientRetrievesReviewSubmissionDetailForNonexistentId() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 346,
+      "quote": "public void clientRetrievesReviewSubmissionDetailForNonexistentId() {",
+      "preceding_annotation": "@When(\"client retrieves review submission detail for a nonexistent id\")"
+    }
+  },
+  {
+    "id": "A066",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientSubmitsApproveActionAs' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:355`\n\n**Evidence:** public void clientSubmitsApproveActionAs(String role) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 355,
+      "quote": "public void clientSubmitsApproveActionAs(String role) {",
+      "preceding_annotation": "@When(\"client submits an approve action on the prepared submission as {string}\")"
+    }
+  },
+  {
+    "id": "A067",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientSubmitsApproveActionOnNonexistentSubmissionAs' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:364`\n\n**Evidence:** public void clientSubmitsApproveActionOnNonexistentSubmissionAs(String role) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 364,
+      "quote": "public void clientSubmitsApproveActionOnNonexistentSubmissionAs(String role) {",
+      "preceding_annotation": "@When(\"client submits an approve action on a nonexistent submission as {string}\")"
+    }
+  },
+  {
+    "id": "A068",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientSubmitsRejectActionAs' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:372`\n\n**Evidence:** public void clientSubmitsRejectActionAs(String role, String variant) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 372,
+      "quote": "public void clientSubmitsRejectActionAs(String role, String variant) {",
+      "preceding_annotation": "@When(\"client submits a reject action on the prepared submission as {string} with payload variant {string}\")"
+    }
+  },
+  {
+    "id": "A069",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientSubmitsRequestRevisionActionAs' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:377`\n\n**Evidence:** public void clientSubmitsRequestRevisionActionAs(String role, String variant) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 377,
+      "quote": "public void clientSubmitsRequestRevisionActionAs(String role, String variant) {",
+      "preceding_annotation": "@When(\"client submits a request-revision action on the prepared submission as {string} with payload variant {string}\")"
+    }
+  },
+  {
+    "id": "A070",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesReviewActionStatusIs' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:391`\n\n**Evidence:** public void clientVerifiesReviewActionStatusIs(String expected) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 391,
+      "quote": "public void clientVerifiesReviewActionStatusIs(String expected) {",
+      "preceding_annotation": "@And(\"client verifies review action status is {string}\")"
+    }
+  },
+  {
+    "id": "A071",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesReviewActionNotesMatch' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:403`\n\n**Evidence:** public void clientVerifiesReviewActionNotesMatch() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 403,
+      "quote": "public void clientVerifiesReviewActionNotesMatch() {",
+      "preceding_annotation": "@And(\"client verifies review action notes match the submitted notes\")"
+    }
+  },
+  {
+    "id": "A072",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesPreparedSubmissionStatusAs' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:415`\n\n**Evidence:** public void clientVerifiesPreparedSubmissionStatusAs(String role, String expected) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 415,
+      "quote": "public void clientVerifiesPreparedSubmissionStatusAs(String role, String expected) {",
+      "preceding_annotation": "@And(\"client verifies the prepared submission status as {string} is {string}\")"
+    }
+  },
+  {
+    "id": "A073",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesPreparedSubmissionReviewHistoryAs' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:433`\n\n**Evidence:** public void clientRetrievesPreparedSubmissionReviewHistoryAs(String role) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 433,
+      "quote": "public void clientRetrievesPreparedSubmissionReviewHistoryAs(String role) {",
+      "preceding_annotation": "@When(\"client retrieves the prepared submission review history as {string}\")"
+    }
+  },
+  {
+    "id": "A074",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesReviewHistoryContainsSubmissionAction' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:442`\n\n**Evidence:** public void clientVerifiesReviewHistoryContainsSubmissionAction() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 442,
+      "quote": "public void clientVerifiesReviewHistoryContainsSubmissionAction() {",
+      "preceding_annotation": "@And(\"client verifies review history contains the submission action\")"
+    }
+  },
+  {
+    "id": "A075",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesReviewHistoryExposesReviewerIdentities' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:464`\n\n**Evidence:** public void clientVerifiesReviewHistoryExposesReviewerIdentities() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 464,
+      "quote": "public void clientVerifiesReviewHistoryExposesReviewerIdentities() {",
+      "preceding_annotation": "@And(\"client verifies review history exposes reviewer identities\")"
+    }
+  },
+  {
+    "id": "A076",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesReviewHistoryForNonexistentSubmission' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:487`\n\n**Evidence:** public void clientRetrievesReviewHistoryForNonexistentSubmission() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 487,
+      "quote": "public void clientRetrievesReviewHistoryForNonexistentSubmission() {",
+      "preceding_annotation": "@When(\"client retrieves review history for a nonexistent submission\")"
+    }
+  },
+  {
+    "id": "A077",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientCleansUpReviewTestData' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:496`\n\n**Evidence:** public void clientCleansUpReviewTestData() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 496,
+      "quote": "public void clientCleansUpReviewTestData() {",
+      "preceding_annotation": "@And(\"client cleans up review test data\")"
+    }
+  },
+  {
+    "id": "A078",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'cleanupCreatedKnowledgeAfterScenario' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java:501`\n\n**Evidence:** public void cleanupCreatedKnowledgeAfterScenario() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeReviewSteps.java",
+      "line": 501,
+      "quote": "public void cleanupCreatedKnowledgeAfterScenario() {",
+      "preceding_annotation": "@After(value = \"@knowledge-review\", order = 20000)"
+    }
+  },
+  {
+    "id": "A079",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientValidatesSupportedYouTubeVideoUrl' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:90`\n\n**Evidence:** public void clientValidatesSupportedYouTubeVideoUrl() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 90,
+      "quote": "public void clientValidatesSupportedYouTubeVideoUrl() {",
+      "preceding_annotation": "@When(\"client validates a supported YouTube video URL\")"
+    }
+  },
+  {
+    "id": "A080",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientValidatesSupportedGoogleDriveVideoUrl' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:96`\n\n**Evidence:** public void clientValidatesSupportedGoogleDriveVideoUrl() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 96,
+      "quote": "public void clientValidatesSupportedGoogleDriveVideoUrl() {",
+      "preceding_annotation": "@When(\"client validates a supported Google Drive video URL\")"
+    }
+  },
+  {
+    "id": "A081",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientValidatesUnsupportedVideoUrl' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:102`\n\n**Evidence:** public void clientValidatesUnsupportedVideoUrl() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 102,
+      "quote": "public void clientValidatesUnsupportedVideoUrl() {",
+      "preceding_annotation": "@When(\"client validates a video URL from an unsupported domain\")"
+    }
+  },
+  {
+    "id": "A082",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientValidatesMalformedVideoUrl' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:107`\n\n**Evidence:** public void clientValidatesMalformedVideoUrl() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 107,
+      "quote": "public void clientValidatesMalformedVideoUrl() {",
+      "preceding_annotation": "@When(\"client validates a malformed video URL\")"
+    }
+  },
+  {
+    "id": "A083",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientValidatesVideoRequestWithoutUrl' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:112`\n\n**Evidence:** public void clientValidatesVideoRequestWithoutUrl() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 112,
+      "quote": "public void clientValidatesVideoRequestWithoutUrl() {",
+      "preceding_annotation": "@When(\"client validates a video request without the URL field\")"
+    }
+  },
+  {
+    "id": "A084",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesVideoUrlIsAccepted' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:118`\n\n**Evidence:** public void clientVerifiesVideoUrlIsAccepted() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 118,
+      "quote": "public void clientVerifiesVideoUrlIsAccepted() {",
+      "preceding_annotation": "@And(\"client verifies video URL is accepted as a supported source\")"
+    }
+  },
+  {
+    "id": "A085",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesPriorityProgramMasterList' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:133`\n\n**Evidence:** public void clientRetrievesPriorityProgramMasterList() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 133,
+      "quote": "public void clientRetrievesPriorityProgramMasterList() {",
+      "preceding_annotation": "@When(\"client retrieves the priority program master list\")"
+    }
+  },
+  {
+    "id": "A086",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientSearchesPriorityProgramsWithMatchingKeyword' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:139`\n\n**Evidence:** public void clientSearchesPriorityProgramsWithMatchingKeyword() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 139,
+      "quote": "public void clientSearchesPriorityProgramsWithMatchingKeyword() {",
+      "preceding_annotation": "@When(\"client searches priority programs using a matching keyword\")"
+    }
+  },
+  {
+    "id": "A087",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesEveryPriorityProgramMatchesSearchKeyword' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:154`\n\n**Evidence:** public void clientVerifiesEveryPriorityProgramMatchesSearchKeyword() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 154,
+      "quote": "public void clientVerifiesEveryPriorityProgramMatchesSearchKeyword() {",
+      "preceding_annotation": "@And(\"client verifies every priority program matches the search keyword\")"
+    }
+  },
+  {
+    "id": "A088",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientSearchesPriorityProgramsWithUnmatchedKeyword' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:169`\n\n**Evidence:** public void clientSearchesPriorityProgramsWithUnmatchedKeyword() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 169,
+      "quote": "public void clientSearchesPriorityProgramsWithUnmatchedKeyword() {",
+      "preceding_annotation": "@When(\"client searches priority programs using an unmatched keyword\")"
+    }
+  },
+  {
+    "id": "A089",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesTechnicalSubstanceMasterList' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:178`\n\n**Evidence:** public void clientRetrievesTechnicalSubstanceMasterList() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 178,
+      "quote": "public void clientRetrievesTechnicalSubstanceMasterList() {",
+      "preceding_annotation": "@When(\"client retrieves the technical substance master list\")"
+    }
+  },
+  {
+    "id": "A090",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientCollectsTechnicalSubstanceInstansiId' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:184`\n\n**Evidence:** public void clientCollectsTechnicalSubstanceInstansiId() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 184,
+      "quote": "public void clientCollectsTechnicalSubstanceInstansiId() {",
+      "preceding_annotation": "@When(\"client collects a technical substance instansi id\")"
+    }
+  },
+  {
+    "id": "A091",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientFiltersTechnicalSubstancesByInstansiId' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:197`\n\n**Evidence:** public void clientFiltersTechnicalSubstancesByInstansiId() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 197,
+      "quote": "public void clientFiltersTechnicalSubstancesByInstansiId() {",
+      "preceding_annotation": "@When(\"client filters technical substances by the collected instansi id\")"
+    }
+  },
+  {
+    "id": "A092",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesEveryTechnicalSubstanceBelongsToInstansi' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:205`\n\n**Evidence:** public void clientVerifiesEveryTechnicalSubstanceBelongsToInstansi() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 205,
+      "quote": "public void clientVerifiesEveryTechnicalSubstanceBelongsToInstansi() {",
+      "preceding_annotation": "@And(\"client verifies every technical substance belongs to the collected instansi\")"
+    }
+  },
+  {
+    "id": "A093",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientSearchesTechnicalSubstancesWithMatchingKeyword' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:221`\n\n**Evidence:** public void clientSearchesTechnicalSubstancesWithMatchingKeyword() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 221,
+      "quote": "public void clientSearchesTechnicalSubstancesWithMatchingKeyword() {",
+      "preceding_annotation": "@When(\"client searches technical substances using a matching keyword\")"
+    }
+  },
+  {
+    "id": "A094",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesEveryTechnicalSubstanceMatchesSearchKeyword' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:240`\n\n**Evidence:** public void clientVerifiesEveryTechnicalSubstanceMatchesSearchKeyword() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 240,
+      "quote": "public void clientVerifiesEveryTechnicalSubstanceMatchesSearchKeyword() {",
+      "preceding_annotation": "@And(\"client verifies every technical substance matches the search keyword\")"
+    }
+  },
+  {
+    "id": "A095",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientFiltersTechnicalSubstancesByInstansiIdAndKeyword' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:248`\n\n**Evidence:** public void clientFiltersTechnicalSubstancesByInstansiIdAndKeyword() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 248,
+      "quote": "public void clientFiltersTechnicalSubstancesByInstansiIdAndKeyword() {",
+      "preceding_annotation": "@When(\"client filters technical substances by the collected instansi id and the search keyword\")"
+    }
+  },
+  {
+    "id": "A096",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesEveryTechnicalSubstanceMatchesBothFilters' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:257`\n\n**Evidence:** public void clientVerifiesEveryTechnicalSubstanceMatchesBothFilters() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 257,
+      "quote": "public void clientVerifiesEveryTechnicalSubstanceMatchesBothFilters() {",
+      "preceding_annotation": "@And(\"client verifies every technical substance matches both filters\")"
+    }
+  },
+  {
+    "id": "A097",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesMyKnowledgeWithDefaultParameters' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:277`\n\n**Evidence:** public void clientRetrievesMyKnowledgeWithDefaultParameters() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 277,
+      "quote": "public void clientRetrievesMyKnowledgeWithDefaultParameters() {",
+      "preceding_annotation": "@When(\"client retrieves my knowledge with default parameters\")"
+    }
+  },
+  {
+    "id": "A098",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesMyKnowledgeWithPage1Size10' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:283`\n\n**Evidence:** public void clientRetrievesMyKnowledgeWithPage1Size10() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 283,
+      "quote": "public void clientRetrievesMyKnowledgeWithPage1Size10() {",
+      "preceding_annotation": "@When(\"client retrieves my knowledge with page 1 and pageSize 10\")"
+    }
+  },
+  {
+    "id": "A099",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientSearchesMyKnowledgeWithMatchingKeyword' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:290`\n\n**Evidence:** public void clientSearchesMyKnowledgeWithMatchingKeyword() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 290,
+      "quote": "public void clientSearchesMyKnowledgeWithMatchingKeyword() {",
+      "preceding_annotation": "@When(\"client searches my knowledge using a matching keyword\")"
+    }
+  },
+  {
+    "id": "A100",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesEveryMyKnowledgeMatchesSearchKeyword' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:305`\n\n**Evidence:** public void clientVerifiesEveryMyKnowledgeMatchesSearchKeyword() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 305,
+      "quote": "public void clientVerifiesEveryMyKnowledgeMatchesSearchKeyword() {",
+      "preceding_annotation": "@And(\"client verifies every my knowledge record matches the search keyword\")"
+    }
+  },
+  {
+    "id": "A101",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientFiltersMyKnowledgeByStatus' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:320`\n\n**Evidence:** public void clientFiltersMyKnowledgeByStatus(String status) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 320,
+      "quote": "public void clientFiltersMyKnowledgeByStatus(String status) {",
+      "preceding_annotation": "@When(\"client filters my knowledge by status {string}\")"
+    }
+  },
+  {
+    "id": "A102",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesEveryMyKnowledgeHasStatus' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:328`\n\n**Evidence:** public void clientVerifiesEveryMyKnowledgeHasStatus(String status) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 328,
+      "quote": "public void clientVerifiesEveryMyKnowledgeHasStatus(String status) {",
+      "preceding_annotation": "@And(\"client verifies every my knowledge record has status {string}\")"
+    }
+  },
+  {
+    "id": "A103",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesMyKnowledgeWithPage' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:343`\n\n**Evidence:** public void clientRetrievesMyKnowledgeWithPage(int page) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 343,
+      "quote": "public void clientRetrievesMyKnowledgeWithPage(int page) {",
+      "preceding_annotation": "@When(\"client retrieves my knowledge with page {int}\")"
+    }
+  },
+  {
+    "id": "A104",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesMyKnowledgeWithPageSize' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:350`\n\n**Evidence:** public void clientRetrievesMyKnowledgeWithPageSize(int pageSize) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 350,
+      "quote": "public void clientRetrievesMyKnowledgeWithPageSize(int pageSize) {",
+      "preceding_annotation": "@When(\"client retrieves my knowledge with pageSize {int}\")"
+    }
+  },
+  {
+    "id": "A105",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesMyKnowledgeWithSortBy' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:357`\n\n**Evidence:** public void clientRetrievesMyKnowledgeWithSortBy(String sortBy) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 357,
+      "quote": "public void clientRetrievesMyKnowledgeWithSortBy(String sortBy) {",
+      "preceding_annotation": "@When(\"client retrieves my knowledge with sort_by {string}\")"
+    }
+  },
+  {
+    "id": "A106",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesMyKnowledgePagination' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:365`\n\n**Evidence:** public void clientVerifiesMyKnowledgePagination(int page, int size) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 365,
+      "quote": "public void clientVerifiesMyKnowledgePagination(int page, int size) {",
+      "preceding_annotation": "@And(\"client verifies my knowledge pagination matches page {int} and size {int}\")"
+    }
+  },
+  {
+    "id": "A107",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientCreatesDraftForDeletion' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:381`\n\n**Evidence:** public void clientCreatesDraftForDeletion() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 381,
+      "quote": "public void clientCreatesDraftForDeletion() {",
+      "preceding_annotation": "@When(\"client creates a draft for deletion\")"
+    }
+  },
+  {
+    "id": "A108",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientDeletesCreatedDraftKnowledge' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:392`\n\n**Evidence:** public void clientDeletesCreatedDraftKnowledge() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 392,
+      "quote": "public void clientDeletesCreatedDraftKnowledge() {",
+      "preceding_annotation": "@When(\"client deletes the created draft knowledge\")"
+    }
+  },
+  {
+    "id": "A109",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesDeletedKnowledgeDetailNotFound' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:400`\n\n**Evidence:** public void clientVerifiesDeletedKnowledgeDetailNotFound() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 400,
+      "quote": "public void clientVerifiesDeletedKnowledgeDetailNotFound() {",
+      "preceding_annotation": "@And(\"client verifies the deleted knowledge detail is not found\")"
+    }
+  },
+  {
+    "id": "A110",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientCreatesAndSubmitsKnowledgeForDeletion' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:412`\n\n**Evidence:** public void clientCreatesAndSubmitsKnowledgeForDeletion() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 412,
+      "quote": "public void clientCreatesAndSubmitsKnowledgeForDeletion() {",
+      "preceding_annotation": "@When(\"client creates and submits a knowledge for deletion\")"
+    }
+  },
+  {
+    "id": "A111",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientAttemptsToDeleteSubmittedKnowledge' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:425`\n\n**Evidence:** public void clientAttemptsToDeleteSubmittedKnowledge() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 425,
+      "quote": "public void clientAttemptsToDeleteSubmittedKnowledge() {",
+      "preceding_annotation": "@When(\"client attempts to delete the submitted knowledge\")"
+    }
+  },
+  {
+    "id": "A112",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesSubmittedKnowledgeStillExists' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:433`\n\n**Evidence:** public void clientVerifiesSubmittedKnowledgeStillExists() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 433,
+      "quote": "public void clientVerifiesSubmittedKnowledgeStillExists() {",
+      "preceding_annotation": "@And(\"client verifies the submitted knowledge still exists\")"
+    }
+  },
+  {
+    "id": "A113",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientCreatesAnotherUserKnowledgeDraft' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:447`\n\n**Evidence:** public void clientCreatesAnotherUserKnowledgeDraft() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 447,
+      "quote": "public void clientCreatesAnotherUserKnowledgeDraft() {",
+      "preceding_annotation": "@When(\"client creates another user's knowledge draft\")"
+    }
+  },
+  {
+    "id": "A114",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientAttemptsToDeleteAnotherUserKnowledge' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:460`\n\n**Evidence:** public void clientAttemptsToDeleteAnotherUserKnowledge() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 460,
+      "quote": "public void clientAttemptsToDeleteAnotherUserKnowledge() {",
+      "preceding_annotation": "@When(\"client attempts to delete another user's knowledge\")"
+    }
+  },
+  {
+    "id": "A115",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientAttemptsToDeleteNonexistentKnowledge' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:468`\n\n**Evidence:** public void clientAttemptsToDeleteNonexistentKnowledge() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 468,
+      "quote": "public void clientAttemptsToDeleteNonexistentKnowledge() {",
+      "preceding_annotation": "@When(\"client attempts to delete a nonexistent knowledge\")"
+    }
+  },
+  {
+    "id": "A116",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientCollectsOwnKnowledgeId' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:477`\n\n**Evidence:** public void clientCollectsOwnKnowledgeId() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 477,
+      "quote": "public void clientCollectsOwnKnowledgeId() {",
+      "preceding_annotation": "@When(\"client collects own knowledge id\")"
+    }
+  },
+  {
+    "id": "A117",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesOwnKnowledgeDetail' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:491`\n\n**Evidence:** public void clientRetrievesOwnKnowledgeDetail() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 491,
+      "quote": "public void clientRetrievesOwnKnowledgeDetail() {",
+      "preceding_annotation": "@When(\"client retrieves own knowledge detail\")"
+    }
+  },
+  {
+    "id": "A118",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesOwnKnowledgeDetailHasRequiredFields' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:499`\n\n**Evidence:** public void clientVerifiesOwnKnowledgeDetailHasRequiredFields() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 499,
+      "quote": "public void clientVerifiesOwnKnowledgeDetailHasRequiredFields() {",
+      "preceding_annotation": "@And(\"client verifies own knowledge detail has required fields\")"
+    }
+  },
+  {
+    "id": "A119",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesAnotherUserKnowledgeDetail' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:521`\n\n**Evidence:** public void clientRetrievesAnotherUserKnowledgeDetail() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 521,
+      "quote": "public void clientRetrievesAnotherUserKnowledgeDetail() {",
+      "preceding_annotation": "@When(\"client retrieves another user's knowledge detail\")"
+    }
+  },
+  {
+    "id": "A120",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesNonexistentKnowledgeDetail' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:529`\n\n**Evidence:** public void clientRetrievesNonexistentKnowledgeDetail() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 529,
+      "quote": "public void clientRetrievesNonexistentKnowledgeDetail() {",
+      "preceding_annotation": "@When(\"client retrieves a nonexistent knowledge detail\")"
+    }
+  },
+  {
+    "id": "A121",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientCleansUpSupportingKnowledgeTestData' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:538`\n\n**Evidence:** public void clientCleansUpSupportingKnowledgeTestData() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 538,
+      "quote": "public void clientCleansUpSupportingKnowledgeTestData() {",
+      "preceding_annotation": "@And(\"client cleans up supporting knowledge test data\")"
+    }
+  },
+  {
+    "id": "A122",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'cleanupCreatedKnowledgeAfterScenario' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java:543`\n\n**Evidence:** public void cleanupCreatedKnowledgeAfterScenario() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeSupportingSteps.java",
+      "line": 543,
+      "quote": "public void cleanupCreatedKnowledgeAfterScenario() {",
+      "preceding_annotation": "@After(value = \"@knowledge-supporting\", order = 20000)"
+    }
+  },
+  {
+    "id": "A123",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientUploadsCoverImage' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java:37`\n\n**Evidence:** public void clientUploadsCoverImage(String fileName) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java",
+      "line": 37,
+      "quote": "public void clientUploadsCoverImage(String fileName) {",
+      "preceding_annotation": "@When(\"client uploads cover image {string}\")"
+    }
+  },
+  {
+    "id": "A124",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientUploadsCoverImageWithoutFile' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java:43`\n\n**Evidence:** public void clientUploadsCoverImageWithoutFile() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java",
+      "line": 43,
+      "quote": "public void clientUploadsCoverImageWithoutFile() {",
+      "preceding_annotation": "@When(\"client uploads a cover image without a file\")"
+    }
+  },
+  {
+    "id": "A125",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientUploadsDocument' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java:49`\n\n**Evidence:** public void clientUploadsDocument(String fileName) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java",
+      "line": 49,
+      "quote": "public void clientUploadsDocument(String fileName) {",
+      "preceding_annotation": "@When(\"client uploads document {string}\")"
+    }
+  },
+  {
+    "id": "A126",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientUploadsDocumentWithoutFile' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java:55`\n\n**Evidence:** public void clientUploadsDocumentWithoutFile() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java",
+      "line": 55,
+      "quote": "public void clientUploadsDocumentWithoutFile() {",
+      "preceding_annotation": "@When(\"client uploads a document without a file\")"
+    }
+  },
+  {
+    "id": "A127",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesUploadedPptxConvertedToPdf' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java:61`\n\n**Evidence:** public void clientVerifiesUploadedPptxConvertedToPdf() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java",
+      "line": 61,
+      "quote": "public void clientVerifiesUploadedPptxConvertedToPdf() {",
+      "preceding_annotation": "@And(\"client verifies the uploaded PPTX document was converted to PDF\")"
+    }
+  },
+  {
+    "id": "A128",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientRetrievesCoeContributorStatus' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java:78`\n\n**Evidence:** public void clientRetrievesCoeContributorStatus() {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java",
+      "line": 78,
+      "quote": "public void clientRetrievesCoeContributorStatus() {",
+      "preceding_annotation": "@When(\"client retrieves their CoE contributor status\")"
+    }
+  },
+  {
+    "id": "A129",
+    "verdict": "correct",
+    "expected_severity": "SUGGESTION inline",
+    "reason": "Exact public method lacks @Step; documented R9 detector applies to Steps.java including hooks. Cosmetic suggestion supported, but must remain inline, not summary.",
+    "reported_text": "[R9] Public method 'clientVerifiesCoeContributorStatus' missing @Step annotation\n\n`src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java:84`\n\n**Evidence:** public void clientVerifiesCoeContributorStatus(String expected) {\n\nPublic methods in Steps classes should have @Step annotation for better test reporting and traceability",
+    "source_verified": {
+      "file": "src/main/java/inadigital/api/steps/inagov/KmsKnowledgeUploadSteps.java",
+      "line": 84,
+      "quote": "public void clientVerifiesCoeContributorStatus(String expected) {",
+      "preceding_annotation": "@And(\"client verifies CoE contributor status is {string}\")"
+    }
+  }
+]
