@@ -14,7 +14,9 @@ class CredentialDetectionTest(unittest.TestCase):
         value = "synthetic-" + "not-a-live-secret-937!"
         cases = [json.dumps({"password": value}), f"String password = '{value}';",
                  f"const secret = '{value}';", json.dumps({"api_key": value}),
-                 json.dumps({"token": value}), f"const password = \"escaped\\\"{value}\";"]
+                 json.dumps({"token": value}), f"const password = \"escaped\\\"{value}\";",
+                 f"export const password: string = '{value}';",
+                 f"const apiKey : string = '{value}';"]
         for source in cases:
             with self.subTest(source_type=source.split('=')[0]):
                 found = check_hardcoded_credentials("Feature: fixture\n" + source, "test.feature")
@@ -29,7 +31,11 @@ class CredentialDetectionTest(unittest.TestCase):
                  'String password = System.getenv("TEST_PASSWORD");',
                  'const password = "${settings.password}";',
                  'const notpassword = "synthetic-value";',
-                 '// password = "synthetic-value";', '# password = "synthetic-value";']
+                 '// password = "synthetic-value";', '# password = "synthetic-value";',
+                 'const password: string = process.env.TEST_PASSWORD;',
+                 'type Options = { password: string };',
+                 'const password: string = "{ACCOUNT_PORTAL_PASSWORD}";',
+                 'const password: string = "[PASSWORD_REDACTED]";']
         for value in ["{ACCOUNT_PORTAL_PASSWORD}", "<Password>", "[PASSWORD_QUOTED_REDACTED]",
                       "[TOKEN_REDACTED]", "REDACTED", "***", "<redacted>", "",
                       "wrong-password", "invalid", "expired-token", "dummy-token", "fake-api-key"]:
