@@ -233,6 +233,31 @@ def check_locator_uniqueness(content: str, filepath: str) -> List[Finding]:
             suggestion=f"Use more specific selector: form#login .{class_name} or getByRole('button', {{ name: 'Submit' }})"
         ))
     
+    # Page-wide icon structure supplies no identity or container constraint.
+    # Check executable actions only; a visibility read does not select a target.
+    masked = mask_js_literals(content)
+    pattern = re.compile(
+        r"\b(?P<locator>page\s*\.locator\s*\(\s*(?P<quote>['\"])"
+        r"button:has\(svg\.[\w-]+\)(?P=quote)\s*\))"
+        r"\s*\.(?:click|dblclick|tap|hover|focus|press)\s*\(")
+    for match in pattern.finditer(content):
+        if masked[match.start():match.start() + 4] != 'page':
+            continue
+        locator = match.group('locator')
+        # An explicit count assertion in the same straight-line block proves uniqueness.
+        prefix = content[:match.start()]
+        boundary = max(prefix.rfind('{'), prefix.rfind('}'))
+        proof = re.search(r'expect\(\s*' + re.escape(locator) + r'(?:\s*,[^;]+)?\s*\)\s*\.toHaveCount\(\s*1\s*\)\s*;\s*await\s*$', prefix[boundary + 1:])
+        if proof and masked[boundary + 1 + proof.start():].lstrip().startswith('expect'):
+            continue
+        line = content[:match.start()].count('\n') + 1
+        findings.append(Finding(
+            rule_id="R15", severity=WARNING,
+            title="Page-wide action locator has unverified uniqueness",
+            location=f"{filepath}:{line}", evidence=match.group(0),
+            impact="Uniqueness is unverified; this does not establish an actual strict-mode failure",
+            suggestion="Provide DOM/count evidence of uniqueness or scope to the verified form/dialog; do not guess an accessible name or add first()",
+        ))
     return findings
 
 
@@ -1404,10 +1429,18 @@ def check_non_descriptive_test_name(content: str, filepath: str) -> List[Finding
     is_java = filepath.endswith('.java')
     
     if is_java:
-        java_test_pattern = re.compile(r'@Test\s+(?:public\s+)?void\s+(\w+)\s*\(', re.MULTILINE)
+        java_test_pattern = re.compile(
+            r'(?:@(?:\w+\.)*\w+(?:\s*\(\s*"(?:\\.|[^"\\])*"\s*\))?\s+)*'
+            r'@Test\b(?:\s|/\*.*?\*/|//[^\n]*\n|'
+            r'@(?:\w+\.)*\w+(?:\s*\(\s*"(?:\\.|[^"\\])*"\s*\))?)*'
+            r'(?:public\s+)?void\s+(\w+)\s*\(', re.MULTILINE | re.DOTALL)
         for match in java_test_pattern.finditer(content):
+            if not re.search(r'@Test\b', mask_js_literals(content)[match.start():match.end()]):
+                continue
             method_name = match.group(1)
-            test_name = ' '.join(method_name.lower().split())
+            display = re.search(r'@(?:\w+\.)*DisplayName\(\s*"((?:\\.|[^"\\])*)"\s*\)', match.group())
+            name = display.group(1) if display else method_name
+            test_name = ' '.join(re.sub(r'(?<!\S)@[\w:-]+\b', '', name).lower().split())
             
             for pattern in non_descriptive_patterns:
                 if re.fullmatch(pattern, test_name, re.IGNORECASE):
@@ -1415,7 +1448,7 @@ def check_non_descriptive_test_name(content: str, filepath: str) -> List[Finding
                     findings.append(Finding(
                         rule_id="R27",
                         severity=WARNING,
-                        title=f"Non-descriptive test name: '{method_name}'",
+                        title=f"Non-descriptive test name: '{name}'",
                         location=f"{filepath}:{line_num}",
                         evidence=f"@Test void {method_name}()",
                         impact="Non-descriptive test names make debugging and test reports harder to understand",
