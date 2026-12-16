@@ -1,0 +1,50 @@
+{
+  "rule": "code.unusedDeclaration",
+  "positives": [
+    {
+      "file": "positive/test-ignored-options-677.ts",
+      "expected": 3,
+      "detected": 3,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "file": "positive/test-ignored-option-mixed.ts",
+      "expected": 2,
+      "detected": 2,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "file": "positive/test-ignored-option-parameter-destructure.ts",
+      "expected": 2,
+      "detected": 2,
+      "missed": [],
+      "unexpected": []
+    }
+  ],
+  "negatives": [
+    {
+      "file": "negative/test-options-forwarded-clean.ts",
+      "findings": []
+    },
+    {
+      "file": "negative/test-legitimate-defaults.ts",
+      "findings": []
+    },
+    {
+      "file": "negative/test-underscore-and-used-binding.ts",
+      "findings": []
+    },
+    {
+      "file": "negative/test-plain-object-literal.ts",
+      "findings": []
+    }
+  ],
+  "detected": 7,
+  "expected": 7,
+  "detection_rate": "7/7",
+  "false_positives": 0,
+  "negative_files": 4,
+  "negative_files_flagged": 0
+}

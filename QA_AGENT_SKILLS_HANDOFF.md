@@ -397,3 +397,35 @@ At this checkpoint v1.5.1 is absent upstream and the fork main still resolves to
 - **Consumer Pins:** `501 !674` (`190ddd1d53285f328b3664aa9a294d49db989b43`, summary `90224`) and `281 !516` (`e09b0fdaa6e395d0ced10b8f700f6e46d18864ec`, summary `90226`) merged (`6/6` jobs); both `main` `.gitlab-ci.yml` files verified at `QA_RULES_REF="${QA_RULES_REF:-v1.5.5}"`.
 - **Live Controlled Retest & Cleanup:** `501 !675/!676` and `281 !517/!518` (`12/12` jobs `success`, `qa-agent-skills@v1.5.5`, controlled availability `6/6`, `UNAVAILABLE=0`). Consumer `6/8` primary (`4/4` web, `2/4` API) vs strict local `review.py` `5/8` (`4/4` web, `1/4` API); web aux `2/2` vs `1/2` local; incidental Java `R17` `1/1`; clean `0/2` FP. All 5 PR #113 output/normalization fixes verified live. All 4 dummies closed unmerged (`merged_at: null`), all 4 `dummy/*` branches `404` (`docs/reports/v155-cleanup-receipt.json`). Developer MRs untouched.
 - **Evidence, Confluence & Monitoring:** Full ledger in `docs/reports/v155-retest-adjudication.md` and `docs/reports/v155-release-verification.md`; Confluence `1315766275` published **v29** (`2026-12-15T13:38:04.765Z`, `canonical_text_match: true`, `docs/reports/v155-confluence-readback.json`); outbox/handoff `docs/outbox/V155-RELEASE-15DEC2026.md` & `docs/handoff/V155-RELEASE-15DEC2026.md`; monitoring receipt sent to `feb09255-9774-415f-a97e-79d70805be4c`.
+
+## 16 Dec 2026 — Audit MR 501 !677 (read-only)
+
+**Object:** developer MR `501!677`, author wafiq.afifah, sha `04cb8e658d2e5ee4349b7ae46129eb5c1bfe28ea`, 3 new files, base `190ddd1d` (v1.5.5 pin). GET-only GitLab API; no MR write.
+
+**4 inline AI comments vs diff:** all **BENAR** — benar 4/4, FP 0/4, halusinasi 0/4, stale 0/4; evidence+line accuracy 4/4 at head SHA.
+- 90292 WARNING otpSubject ignored (fixture:87) — true; core `OtpUtils.ts:271` confirms 4th arg = otpSubject.
+- 90293 SUGGESTION redundant URL assertion (spec:10 ↔ fixture:102) — true.
+- 90294/90295 SUGGESTION R28 (fixture:92/97) — true.
+- R28 full coverage 9/9 in summary note (2 inline, 4 cross-referenced, 3 summary-only); 0 R28 missed.
+
+**MISSED violations (confirmed 2):** `otpProvider` ignored (fixture:73→87, uses `detectMailProvider`) and `otpAccount` ignored (fixture:74→87, hardcoded `undefined`) — same class as reported otpSubject. Rule `code.unusedDeclaration` / `CODE-QUALITY`, severity **WARNING** each. Ignored-option class detection 1/3 reported, 2/3 missed. Missed BLOCKER in this diff: 0. Candidate (not counted): missing `// agent-helper:` marker for reusable OTP helper (central prompt line 401).
+
+**Severity calibration:** R28 ×2 SUGGESTION ✓ (2/2, severity_table.py R28=SUGGESTION); URL redundant SUGGESTION ✓ (1/1); otpSubject WARNING is 1 boundary case — tagged `[CODE-QUALITY]` (severity_table.py=SUGGESTION) but dead-option semantics allow WARNING (`code.unusedDeclaration=warning`). Calibrated 3/4, boundary 1/4, wrong 0/4. All numbers measured, no projection.
+
+**Batas:** no merge/code/commit; v1.5.5 pin untouched; 281!466 untouched; no direct-to-main; HB full freeze; no dummy MR created (pattern remains `[TEST][DO NOT MERGE]`/`dummy/*`/samuel.gonggom only); no credentials/OTP.
+
+**Outbox:** `outbox/mr677-audit-16dec2026.md`. Reportback: hermes -z one-shot. No GO/NO-GO release decision derived from this audit.
+
+## 16 Dec 2026 — Ignored Destructured Option Detector (follow-up 2c9f562b)
+
+**Scope:** read-only 501!677 (GET at head `04cb8e658d2e5ee4349b7ae46129eb5c1bfe28ea`); no MR write, no source commit, no pin/tag, 281!466 untouched, HB full freeze, no credentials/OTP.
+
+**Root cause (1/3 reported):** AI review flagged only `otpSubject` because its replacement was the same literal as the default. `otpProvider` was replaced by a derived call (`detectMailProvider(...)`) and `otpAccount` by literal `undefined` (same as its default) — both dead options were missed. No prompt/rule stated the "each destructured option with a default must be read in the function body" invariant, and `review.py` had no deterministic detector (only unused-imports).
+
+**Fix:** `scripts/review.py` → `check_ignored_destructured_option()` (rule `code.unusedDeclaration`, WARNING, per-option line); prompt `prompts/mr-review/web-review-prompt.md`; rule clarification in `rules/review-checklist/r01-r21-review-policy.md`; `skills/ai-review-compliance/SKILL.md` (last_updated 2026-12-16); 7 fixtures in `test/phase3/ignored-option/`; `test_ignored_option.py` (6 tests); `measure_ignored_option.py`.
+
+**Measured (actual, no projection):** reconstructed 501!677 fixture **3/3** at lines 73/74/75; all positives **7/7**; negatives **4/4** clean; **0** FP; missed BLOCKER 0. Regressions: phase3 **48/48**, monitor health **12/12**, bounded lab **31/31** with negative control 0, `r10_regression_exit=0`. Changed rule file: 0 internal-content violations.
+
+**Decision:** detector improvement + clarification of an existing rule (CODE-QUAL-001 / `code.unusedDeclaration`); no new R-rule ID, no severity-table change, no workflow/standard change → **routine merge on green CI**. Pingu informed here; no pre-merge standard decision required.
+
+**Outbox:** `outbox/ignored-option-detection-16dec2026.md` + `outbox/ignored-option-detection-16dec2026.json`. PR link appended after creation. No GO/NO-GO release or pin change.

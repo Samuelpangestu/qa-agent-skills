@@ -40,6 +40,20 @@ This review follows rules from `qa-agent-skills/rules/`:
 - Complex methods (>50 lines, cognitive complexity >15)
 - Magic numbers tanpa constants
 - Unused imports/variables
+- **Dead option / ignored destructured option (CODE-QUAL-001 / `code.unusedDeclaration`, WARNING):**
+  Untuk setiap opsi yang didestrukturisasi **dengan default** (`const { a = d, b = ... } = options`
+  atau destrukturisasi parameter), cek apakah binding-nya benar-benar dibaca di dalam badan
+  fungsi. Binding yang tidak pernah direferensikan = opsi mati; laporkan **satu temuan per opsi**
+  dengan bukti baris deklarasi dan baris pemanggilan downstream. Jangan hanya mencari literal
+  yang sama dengan default — ketiga bentuk ini semua dead option:
+  - nilai turunan menggantikan opsi, mis. `detectMailProvider(resolvedEmail)` sebagai arg 1
+    menggantikan `otpProvider`;
+  - literal yang kebetulan sama dengan default, mis. `"Login Verification"` menggantikan `otpSubject`;
+  - literal `undefined` menggantikan opsi yang default-nya `undefined`, mis. `otpAccount`.
+
+  **Jangan flag** bila binding dipakai (termasuk `${name}` di template literal), bila nama
+  diawali `_` (sengaja tidak dipakai), atau bila kemunculan nama hanya di deklarasi interface
+  di luar badan fungsi. Bila semua opsi diteruskan, jangan keluarkan temuan.
 
 ### 4. Playwright Best Practices (WARNING/SUGGESTION)
 - **Locators:**
