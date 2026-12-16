@@ -1,0 +1,9 @@
+# v1.5.6 rollout and v1.5.5 closure handoff, 16 Dec 2026
+
+Release v1.5.6 target88d67076cf1d167d5e3e045f6e97f9415c18d620, annotated tag76bdd906e83bbc4e3e54790de457b03048a3be44; fork133/133 identical. Consumer501!680 merged2eb5ec64;281!519 mergedc053e84; pin availability2/2,UNAVAILABLE0. Rules+both core main pipelines success. Four controlled MRs501!681/682,281!520/521 closed never merged, source branches404;12/12jobs success; primary7/8, clean0code. Java generic DisplayName R27 remains missed; no false claim of all detection passing.
+
+Monitoring f406 targets v1.5.6, same hourly/thread binding. Automatic13:26run20 failed acceptance; corrected13:30run21 actual live notes/discussions/full-head recheck verified, healthhealthy. Next automatic14:26:24WIB still future/unproven. Permanent installed baseline helper with real timestamps mandated in prompt; health target fixed from disabledlegacy12dec to activef406,12existingtests pass. Broad lifecycle/organic quality certification remains ongoing monitor responsibility.
+
+v1.5.5 closed NO-GO under Samuel13:00decision. Latest closure availability4/10 includes!670note90351, plus!677/678/679; exact heads in receipt. !67858row audit retained; R15 anchor retention unproven. F01/F02 paired replay delta0; no measured FN reduction. v1.5.6 fresh organic sample n=0,10MR open baseline,0matching summaries; organic quality unmeasured,provisionalNO-GO. All original Samuel gates unchanged. HB frozen, developer MRs read-only, no secret values.
+
+Confluence1315766275v30 read-back matches canonical scorecard. [Full release evidence](../reports/v156-release-verification.md), [closure](../reports/v155-closure.md), [monitor proof and limitation](../reports/v156-monitor-verification.json). Final docs PR merge SHA follows in local completion receipt; no additional release/dummy work should be duplicated.

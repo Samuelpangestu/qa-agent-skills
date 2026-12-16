@@ -1,0 +1,5 @@
+{
+  "helper": "/Users/qainadigital/.hermes/scripts/v156_monitor_batch.py",
+  "sha256": "559570a2771c3d5946ca6c36399273c06307b081f9b690b3f970712e3661dce1",
+  "scope": "live open baseline+heartbeat; broader lifecycle still required by scheduled prompt"
+}

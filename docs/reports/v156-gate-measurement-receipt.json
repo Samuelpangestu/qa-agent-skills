@@ -1,0 +1,29 @@
+{
+  "merge_sha": "88d67076cf1d167d5e3e045f6e97f9415c18d620",
+  "pr": 125,
+  "checks_passed": 3,
+  "r29_fp_before": 5,
+  "r29_fp_after": 0,
+  "r29_positive_controls_retained": 2,
+  "r28_ledger_tp_before": 37,
+  "r28_ledger_tp_after": 37,
+  "r15_anchor_retention": "unproven",
+  "prompt_paired_before": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "tn": 2
+  },
+  "prompt_paired_after": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "tn": 2
+  },
+  "prompt_limit": "single-model unblinded; delta zero; no causal FN reduction",
+  "source_hashes": {
+    "mr678-followup-receipt-16dec2026.json": "688c8a34da7069753e5e73938e89f8c67a1bd3bed5642578289f28567193a01b",
+    "mr678-followup-replay-16dec2026.json": "156af785804b34569ed717f3aaa0eb6bf96c5113d8c0f94bca1699ff4f2eef27",
+    "mr678-prompt-measurement-16dec2026.json": "cda8a335c9e52c0991c4811beb19975f866640a480d5d62fe6682597c069d292"
+  }
+}

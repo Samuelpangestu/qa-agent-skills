@@ -1,0 +1,106 @@
+[
+  {
+    "project": 501,
+    "mr": 681,
+    "kind": "positive",
+    "sha": "49ebd912186c1e41f4b474c5c0954c712714bc95",
+    "summary_note": 90514,
+    "code_findings": [
+      {
+        "rule": "R17",
+        "severity": "WARNING",
+        "text": "[R17] [TESTING] Vacuous assertion tidak membuktikan hasil bisnis - `tests/dummy-v156-vacuous.spec.ts:4` **Masalah:**\nAssertion `expect(actual).toBe(actual)` adalah self-comparison yang selalu benar (vacuous). Ini tidak membuktikan bahwa nilai yang didekode sesuai dengan harapan bisnis (R17).\n\n**Code Saat Ini:**\n```ts\n  expect(actual, 'The result should prove the business outcome').toBe(actual);\n```\n\n**Cara Fix:**\n1. Bandingkan `actual` dengan nilai ekspektasi yang sebenarnya (expected value).\n2. Pastikan assertion memverifikasi hasil bisnis yang dijanjikan oleh judul test.\n\n**Code Rekomendasi:**\n> _Contoh kode dihapus karena tidak didukung diff/context. Gunakan kode yang terverifikasi._"
+      },
+      {
+        "rule": "R23",
+        "severity": "WARNING",
+        "text": "[R23] Empty catch block detected `tests/dummy-v156-catch.spec.ts:4`\n\n**Evidence:** catch block contains no executable handling Empty catch blocks silently swallow errors and hide test failures"
+      },
+      {
+        "rule": "R23",
+        "severity": "WARNING",
+        "text": "[R23] Empty catch block detected `tests/dummy-v156-comment-catch.spec.ts:4`\n\n**Evidence:** catch block contains no executable handling Empty catch blocks silently swallow errors and hide test failures"
+      },
+      {
+        "rule": "R27",
+        "severity": "WARNING",
+        "text": "[R27] Non-descriptive test name: '@e2e test1' `tests/dummy-v156-name.spec.ts:3`\n\n**Evidence:** test('@e2e test1', ...) Non-descriptive test names make debugging and test reports harder to understand"
+      },
+      {
+        "rule": "R10-URL",
+        "severity": "WARNING",
+        "text": "[R10-URL] Hardcoded URL detected `tests/dummy-v156-url.spec.ts:1`\n\n**Evidence:** URL: https://service.invalid.dev/login URLs should come from centralized config (environment variables, config files) to support multiple environments (dev/staging/prod)"
+      },
+      {
+        "rule": "R28",
+        "severity": "SUGGESTION",
+        "text": "[R28] Assertion missing custom failure message `tests/dummy-v156-nested.spec.ts:5`\n\n**Evidence:** expect has one argument and a matcher Assertions without custom messages make failures harder to diagnose"
+      }
+    ],
+    "source": {
+      "tests/dummy-v156-url.spec.ts": "export const fixtureEndpoint: string = 'https://service.invalid.dev/login';\n",
+      "tests/dummy-v156-catch.spec.ts": "export async function runStep(action: () => Promise<void>): Promise<void> {\n  try {\n    await action();\n  } catch (error) {\n  }\n}\n",
+      "tests/dummy-v156-nested.spec.ts": "import { test, expect } from '@playwright/test';\n\ntest('@e2e reports the response status', async () => {\n  const response = { status: (): number => 200 };\n  expect(response.status()).toBe(200);\n});\n",
+      "tests/dummy-v156-name.spec.ts": "import { test, expect } from '@playwright/test';\n\ntest('@e2e test1', async ({ page }) => {\n  await expect(page, 'The initial page should remain open').toHaveURL('about:blank');\n});\n",
+      "tests/dummy-v156-comment-catch.spec.ts": "export async function recover(action: () => Promise<void>): Promise<void> {\n  try {\n    await action();\n  } catch (error) {\n    // Intentional swallow is still not executable recovery.\n  }\n}\n",
+      "tests/dummy-v156-vacuous.spec.ts": "import { test, expect } from '@playwright/test';\ntest('@e2e verifies a decoded response value', async () => {\n  const actual = decodeURIComponent('fixture');\n  expect(actual, 'The result should prove the business outcome').toBe(actual);\n});\n"
+    }
+  },
+  {
+    "project": 501,
+    "mr": 682,
+    "kind": "clean",
+    "sha": "c7f7908525e8d263b1af4e08c6131805d7de2b2a",
+    "summary_note": 90506,
+    "code_findings": [],
+    "source": {
+      "tests/dummy-v156-clean.spec.ts": "import { test, expect } from '@playwright/test';\n\ntest('@e2e preserves the decoded identifier', async () => {\n  const encoded = encodeURIComponent('fixture row');\n  const actual = decodeURIComponent(encoded);\n  expect(actual, 'Decoding should preserve the original identifier').toBe('fixture row');\n});\n"
+    }
+  },
+  {
+    "project": 281,
+    "mr": 520,
+    "kind": "positive",
+    "sha": "2b2afeb04176ebb13ceb074ebec75916ae6bcd99",
+    "summary_note": 90524,
+    "code_findings": [
+      {
+        "rule": "R23",
+        "severity": "WARNING",
+        "text": "[R23] [CODE-QUALITY] Empty Catch Block - `src/test/java/inadigital/dummy/DummyV156CatchTest.java:7` **Masalah:**\nTerdapat empty catch block yang menelan `RuntimeException` tanpa logging, re-throw, atau recovery (R23). Hal ini menyembunyikan potensi error dan membuat debugging menjadi sangat sulit jika test gagal secara diam-diam.\n\n**Dampak:**\n- Error yang terjadi saat `action.run()` akan diabaikan sepenuhnya.\n- Test bisa saja gagal secara diam-diam (silent failure), memberikan false positive.\n\n**Code Saat Ini:**\n```java\n        } catch (RuntimeException error) {\n        }\n```\n\n**Fix:** Handle or rethrow the error; comments alone are not executable recovery."
+      },
+      {
+        "rule": "R17",
+        "severity": "WARNING",
+        "text": "[R17] [TESTING] Vacuous Assertion - `src/test/java/inadigital/dummy/DummyV156NestedTest.java:9` **Masalah:**\nAssertion `assertEquals(200, statusOf(200))` adalah vacuous assertion (R17) karena method `statusOf` hanya mengembalikan nilai input yang sama persis. Assertion ini tidak membuktikan behavior bisnis apa pun, hanya memverifikasi bahwa method mengembalikan apa yang diberikan kepadanya.\n\n**Dampak:**\n- Test tidak memvalidasi logika bisnis atau state yang sebenarnya.\n- Memberikan ilusi bahwa test coverage sudah memadai, padahal tidak ada verifikasi nyata.\n\n**Code Saat Ini:**\n```java\n    @Test\n    public void reportsResponseStatus() {\n        assertEquals(200, statusOf(200));\n    }\n```\n\n**Cara Fix:**\nPastikan assertion memverifikasi hasil dari proses bisnis yang nyata, atau hapus test ini jika memang tidak ada logika yang perlu diverifikasi.\n\n**Code Rekomendasi:**\n> _Contoh kode dihapus karena tidak didukung diff/context. Gunakan kode yang terverifikasi._\n\n**Referensi:**\n- REVIEW-POLICY-R1-R21 (R17: Self-Comparison / Vacuous Assertions)"
+      },
+      {
+        "rule": "R10-URL",
+        "severity": "WARNING",
+        "text": "[R10-URL] Hardcoded URL detected `src/test/java/inadigital/dummy/DummyV156UrlTest.java:4`\n\n**Evidence:** URL: https://service.invalid.dev/login URLs should come from centralized config (environment variables, config files) to support multiple environments (dev/staging/prod)"
+      },
+      {
+        "rule": "R28",
+        "severity": "SUGGESTION",
+        "text": "[R28] Assertion missing custom failure message `src/test/java/inadigital/dummy/DummyV156NestedTest.java:9`\n\n**Evidence:** assertEquals() without message parameter Assertions without custom messages make failures harder to diagnose"
+      }
+    ],
+    "source": {
+      "src/test/java/inadigital/dummy/DummyV156UrlTest.java": "package inadigital.dummy;\n\npublic class DummyV156UrlTest {\n    private final String endpoint = \"https://service.invalid.dev/login\";\n\n    public String endpoint() {\n        return endpoint;\n    }\n}\n",
+      "src/test/java/inadigital/dummy/DummyV156CatchTest.java": "package inadigital.dummy;\n\npublic class DummyV156CatchTest {\n    public void runStep(Runnable action) {\n        try {\n            action.run();\n        } catch (RuntimeException error) {\n        }\n    }\n}\n",
+      "src/test/java/inadigital/dummy/DummyV156NestedTest.java": "package inadigital.dummy;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\npublic class DummyV156NestedTest {\n    @Test\n    public void reportsResponseStatus() {\n        assertEquals(200, statusOf(200));\n    }\n\n    private int statusOf(int value) {\n        return value;\n    }\n}\n",
+      "src/test/java/inadigital/dummy/DummyV156NameTest.java": "package inadigital.dummy;\n\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\npublic class DummyV156NameTest {\n    @Test\n    @DisplayName(\"@e2e test1\")\n    public void test1() {\n        String actual = System.getProperty(\"java.version\");\n        assertNotNull(actual, \"The Java runtime should expose its version\");\n    }\n}\n"
+    }
+  },
+  {
+    "project": 281,
+    "mr": 521,
+    "kind": "clean",
+    "sha": "b0bf6a4d74e791413f68b5ac7c6021e2d27c41f0",
+    "summary_note": 90517,
+    "code_findings": [],
+    "source": {
+      "src/test/java/inadigital/dummy/DummyV156CleanTest.java": "package inadigital.dummy;\n\nimport java.net.URLDecoder;\nimport java.net.URLEncoder;\nimport java.nio.charset.StandardCharsets;\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\npublic class DummyV156CleanTest {\n    @Test\n    public void preservesDecodedIdentifier() {\n        String encoded = URLEncoder.encode(\"fixture row\", StandardCharsets.UTF_8);\n        String actual = URLDecoder.decode(encoded, StandardCharsets.UTF_8);\n        assertEquals(\"fixture row\", actual, \"Decoding should preserve the original identifier\");\n    }\n}\n"
+    }
+  }
+]
