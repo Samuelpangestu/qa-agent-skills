@@ -1,0 +1,82 @@
+{
+  "base_sha": "bc136ffcac13dc7630502462d3b1d9ae90110827",
+  "policy": "Existing r01-r21-review-policy.md R4/R23; no standard/flow changes",
+  "local_fixes": [
+    {
+      "path": "src/test/java/inadigital/dummy/DummyV156CatchTest.java",
+      "rule": "R23",
+      "before": "missed",
+      "after": "WARNING",
+      "scope": "controlled local detector and empty-model normalizer replay"
+    },
+    {
+      "path": "test/phase2/negative/test-clean-catch-handling.spec.ts",
+      "line": 6,
+      "rule": "R4",
+      "before": "WARNING without registry/contract",
+      "after": "SUGGESTION",
+      "scope": "local detector and summary/inline regression"
+    },
+    {
+      "path": "test/phase2/negative/test-clean-first-usage.spec.ts",
+      "line": 6,
+      "rule": "R4",
+      "before": "WARNING without registry/contract",
+      "after": "SUGGESTION",
+      "scope": "local detector and summary/inline regression"
+    }
+  ],
+  "historical16": {
+    "R28_retained": 24,
+    "R29_absent": 10,
+    "CODE-QUAL-003_absent": 1,
+    "R4_corrected": 2,
+    "additional_unadjudicated": [
+      {
+        "path": "test/phase2/negative/test-clean-thread-sleep.java",
+        "line": 25,
+        "rule": "R23",
+        "severity": "WARNING",
+        "note": "Catch contains only Continue polling comment; fixture is clean for sleep polling. Not silently counted as confirmed TP or FP; exception/recovery adjudication remains with Samuel/Pingu."
+      }
+    ]
+  },
+  "model": {
+    "executed": false,
+    "current_live_8_of_8": "UNVERIFIED"
+  },
+  "organic": {
+    "post_fix_observation": false,
+    "historical_denominators": "unchanged"
+  },
+  "external_access": {
+    "501!685": {
+      "read_only_access": true,
+      "head_sha": "93261146588b5503c92e5d3e43e9c5fc63f03cf2",
+      "state": "opened"
+    },
+    "281!679": {
+      "read_only_access": false
+    },
+    "environment_required_values_present": {
+      "GITHUB_TOKEN": false,
+      "GITLAB_TOKEN": false,
+      "AI_API_KEY": false,
+      "AI_BASE_URL": false,
+      "AI_MODEL": false
+    },
+    "blocker": "Samuel/Pingu must provide an authorized existing consumer execution surface with provider configuration and exact-current binding that does not require forbidden MR publication/dummy/pin/core mutations. No credentials requested or values recorded."
+  },
+  "validation": {
+    "phase3_tests": 71,
+    "monitor_tests": 12,
+    "scheduled_batch_tests": 5,
+    "bounded_lab": "31/31; clean control 0; R10 exit 0",
+    "evidence_regex": "TP3/FN0/FP0/TN6"
+  },
+  "guard": {
+    "path": "/Users/qainadigital/web-test-core/scripts/ai_review_inline.py",
+    "sha256": "19f74a325b03213f74405acbfa0579bb536466ae4155bf53d9aa78a023477831",
+    "scope": "local read-only import, no live core attestation"
+  }
+}

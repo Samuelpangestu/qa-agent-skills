@@ -68,6 +68,52 @@ class PolicyCalibrationTests(unittest.TestCase):
         self.assertFalse(consumer_output.ignored_future_advice('[R15] Locator SVG uniqueness unverified; future migration irrelevant', 'R15'))
         self.assertFalse(consumer_output.ignored_future_advice('[R23] catch swallows actual error', 'R23'))
 
+    def test_java_empty_catch_and_literal_controls(self):
+        for source in ('try { run(); } catch (Exception e) {}',
+                       'try { run(); } catch (IOException | RuntimeException e) {\n /* ignore */\n}'):
+            found = review.check_empty_catch_typescript(source, 'Case.java')
+            self.assertEqual([(f.rule_id, f.severity) for f in found], [('R23', 'WARNING')])
+        for source in ('// catch (Exception e) {}',
+                       'String example = "catch (Exception e) {}";',
+                       'try { run(); } catch (Exception e) { throw e; }',
+                       'try { run(); } catch (Exception e) { recover(e); }'):
+            self.assertEqual(review.check_empty_catch_typescript(source, 'Case.java'), [])
+
+    def test_r4_existing_context_severities(self):
+        for rid, level in (('R4', 'SUGGESTION'), ('R4-SUGGEST', 'SUGGESTION'),
+                           ('R4-CONTRACT', 'BLOCKER'), ('R4-MISSING', 'BLOCKER')):
+            summary = f'### WARNING\n<details><summary>[{rid}] Execution tag</summary>case.ts:1</details>'
+            item = dict(rule_id=rid, title=f'[{rid}] Execution tag', body='Verify contract',
+                        path='case.ts', line=1, severity='warning')
+            text, inline = consumer_output.normalize(summary, [item], [], review, severity_table, GUARD)
+            self.assertEqual(inline[0]['severity'], level.lower())
+            self.assertEqual(len(consumer_output.finding_blocks(text)[level]), 1)
+
+    def test_r4_contract_alias_is_not_duplicated_as_unknown_registry(self):
+        source = "test('saves record', async () => {});"
+        for items in ([], [dict(rule_id='R4-CONTRACT', title='[R4-CONTRACT] Missing tag',
+                               body='Registered contract requires tag', path='case.ts', line=1)]):
+            text, inline = consumer_output.normalize(
+                '### BLOCKER\n<details><summary>[R4-CONTRACT] Missing tag</summary>case.ts:1</details>',
+                items, [('case.ts', source, {1})], review, severity_table, GUARD)
+            self.assertFalse(any(f['rule_id'] == 'R4' for f in inline))
+            self.assertEqual(len(consumer_output.finding_blocks(text)['BLOCKER']), 1)
+            self.assertFalse(consumer_output.finding_blocks(text)['SUGGESTION'])
+
+    def test_historical_r4_summary_and_inline_are_suggestions(self):
+        for name in ('test-clean-catch-handling.spec.ts', 'test-clean-first-usage.spec.ts'):
+            path = 'test/phase2/negative/' + name
+            source = (ROOT / path).read_text()
+            summary = f'### WARNING\n<details><summary>[R4] Missing tag</summary>{path}:6</details>'
+            item = dict(rule_id='R4', title='[R4] Missing tag', body='Check tags',
+                        path=path, line=6, severity='warning')
+            text, inline = consumer_output.normalize(summary, [item],
+                [(path, source, set(range(1, len(source.splitlines()) + 1)))], review, severity_table, GUARD)
+            r4 = [f for f in inline if f['rule_id'] == 'R4']
+            self.assertEqual([(f['line'], f['severity']) for f in r4], [(6, 'suggestion')])
+            self.assertFalse(any('[R4]' in b for b in consumer_output.finding_blocks(text)['WARNING']))
+            self.assertEqual(sum('[R4]' in b for b in consumer_output.finding_blocks(text)['SUGGESTION']), 1)
+
     def test_historical_adjudicated_alerts(self):
         ledger = json.loads((ROOT / 'docs/reports/v152-negative-adjudication.json').read_text())
         by_file = {}
@@ -80,7 +126,7 @@ class PolicyCalibrationTests(unittest.TestCase):
             actual = {(f.rule_id, int(f.location.rsplit(':', 1)[1]), f.severity)
                       for f in findings if f.location.rsplit(':', 1)[-1].isdigit()}
             for row in rows:
-                key = row['rule'], row['line'], row['severity']
+                key = row['rule'], row['line'], ('SUGGESTION' if row['rule'] == 'R4' else row['severity'])
                 if row['rule'] in removed:
                     self.assertNotIn(key, actual)
                     removed[row['rule']] += 1
@@ -88,7 +134,7 @@ class PolicyCalibrationTests(unittest.TestCase):
                     self.assertIn(key, actual)
                     retained[row['rule']] += 1
         self.assertEqual(removed, {'R29': 10, 'CODE-QUAL-003': 1})
-        # R4 WARNING without registry remains known debt, never counted as TP.
+        # Historical R4 WARNINGs now retain the anchor at the existing SUGGESTION severity.
         self.assertEqual(retained, {'R28': 24, 'R4': 2})
 
 

@@ -35,7 +35,8 @@ class ConsumerOutputTests(unittest.TestCase):
         actual = {(f['rule_id'], f['line'], f['evidence']) for f in inline}
         expected = {(f.rule_id, int(f.location.rsplit(':', 1)[1]), f.evidence) for f in detector.review_content(source, 'case.spec.ts') if f.rule_id in severity.get_all_rules()}
         self.assertEqual(actual, expected)
-        self.assertEqual({f['rule_id'] for f in inline}, {'R27', 'R28'})
+        self.assertEqual({f['rule_id'] for f in inline}, {'R4', 'R27', 'R28'})
+        self.assertEqual(next(f['severity'] for f in inline if f['rule_id'] == 'R4'), 'suggestion')
         for f in inline:
             self.assertIn(f['rule_id'], result)
             self.assertTrue(f['evidence'])
