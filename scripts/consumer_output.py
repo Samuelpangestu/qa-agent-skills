@@ -62,7 +62,7 @@ def ignored_future_advice(text, rid=""):
                 and not re.search(r'(?:strict.mode|toHaveCount|uniqueness|keunikan|multiple elements)', text, re.I))
 
 
-def normalize(review, inline, sources, detector, severity, guard):
+def normalize(review, inline, sources, detector, severity, guard, mr_context=None):
     """sources: (path, exact-head source, added line numbers), never patch fragments."""
     blocks = finding_blocks(review)
     # Carry explicit IDs from summary evidence into inline copies that omitted the field.
@@ -153,6 +153,23 @@ def normalize(review, inline, sources, detector, severity, guard):
             + '**Evidence:** <code>' + html.escape(finding["evidence"]) + '</code>\n\n'
             + html.escape(finding["body"]) + '\n\n</details>'
         )
+    # MR evidence is summary-only: it has no honest source-code line for an inline anchor.
+    if mr_context is not None:
+        evidence_findings = detector.check_execution_evidence(mr_context)
+        if evidence_findings:
+            for level in blocks:
+                blocks[level] = [b for b in blocks[level]
+                                 if not (RULE.search(b) and RULE.search(b).group(1).upper() in {"R3", "R14"})]
+            inline = [f for f in inline if rule_id(f) not in {"R3", "R14"}]
+            for label in ("Test Evidence", "Impacted Scenario Test"):
+                review = re.sub(r"(?m)^- " + label + r":.*$",
+                                "- " + label + ": Unverified current-head execution binding", review)
+            review = re.sub(r"(?m)^- Hasil test tampak diperbarui setelah update code:.*$",
+                            "- Hasil test tampak diperbarui setelah update code: Belum terbukti (binding belum lengkap)", review)
+            finding = evidence_findings[0]
+            blocks["BLOCKER"].append(
+                '<details><summary>[R3/R14] Execution evidence completeness</summary>\n\n'
+                + html.escape(finding.evidence) + '\n\n' + html.escape(finding.impact) + '\n</details>')
     review = render(review, blocks)
     if metadata:
         review += '\n\n### MR metadata (excluded from code findings)\n\n' + '\n\n'.join(metadata)

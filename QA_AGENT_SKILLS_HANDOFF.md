@@ -519,3 +519,12 @@ PR https://github.com/Samuelpangestu/qa-agent-skills/pull/135; implementation5cb
 Exact merge `493869259d5c7208be8253283ebba95c33ef76cd`: all3 Actions success, GitHub origin/fork142/142 refs identical. Current detector7/8 and actual empty-model normalizer7/8; historical consumer7/8 kept separate. Live consumer8/8 UNVERIFIED: offline harness renders prompts, actual inference needs credentials and MR context outside authorization. Java R23 local miss and both R4 unsupported WARNING/context defects remain. 58 regressions pass, lab31/31 and clean control0. Provisional NO-GO before release; no gate pass. No consumer/core/HB/release/pin changes.
 
 [Machine evidence](docs/reports/pr135-postmerge-verification-16dec2026.json); [Pingu recommendation and blocker](outbox/pr135-postmerge-pingu-recommendation-16dec2026.md). Parent owns pending-check watch; child does not watch.
+
+
+## 16 Dec 2026: unreleased evidence/regex enforcement repair
+
+Routine enforcement of existing rules, no standard/flow/severity change. F01 R3/R14 in both !678 and !679 repaired locally; !679 F03 is R17 WARNING, F04 advice only. Four dated TC Pass screenshots belong to !679, not !678.
+
+Measured paired offline consumer-normalization replay:0/3→3/3 targets detected (evidence0/2→2/2, regex0/1→1/1), missed BLOCKER2→0, negative controls0FP/6→0FP/6; after precision3/3 and severity3/3. Baseline lacks optional context API; no model/live rerun or causal prompt improvement claimed.67 phase3 +12 monitor tests passed; existing lab31/31 preserved. Receipt: docs/reports/v156-678-679/remediation-measurement.json.
+
+Historical organic53TP/5FP/3FN stays unchanged, including both missed BLOCKERs. Provisional NO-GO; composite/progress-to-confidence N/A. Unreleased code on docs/code PR only; no tag, pin, release, developer MR, dummy, credential or HB mutation. Consumer callers must supply inspected complete mr_context to use binding evaluation; live adoption unproven. Merge on green CI, then SHA/read-back receipt locally.

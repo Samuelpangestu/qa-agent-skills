@@ -152,6 +152,22 @@ require the actual execution registry/contract as evidence.
   states are not sufficient evidence of redundancy; establish equivalent state
   and purpose before reporting duplication.
 
+### Binding and literal-pattern checks (existing R3/R14 and R17)
+
+- Read description AND discussions before deciding evidence completeness. A screenshot,
+  dated Pass result or four named passing TCs alone cannot bind command, full tested SHA,
+  source branch, result and impacted scenario/helper branch to the reviewed head. Missing
+  binding in inspected sources is one R3/R14 BLOCKER, not a proven failing test. Unreadable
+  sources mean incomplete context, never a fabricated rerun or coverage PASS. Review CI
+  is not scenario execution. A full tested SHA match proves current code; inspect scope
+  rather than blindly requiring reruns after unrelated merges.
+- For a string option used as a literal rejection reason or UI fill, trace its verification
+  into `new RegExp`. Raw metacharacters can throw (`[`) or accept wrong text (`.`). Emit
+  existing R17 WARNING for this oracle gap; R3/R14 is only the execution-evidence issue.
+  Escaped literals and explicitly regex-valued contracts are controls. An unanchored
+  fallback pattern matching a prefixed reason is not a second defect: F04-style string
+  consistency is advice only. Never recommend String.raw as a regex-escaping repair.
+
 ## Severity Guidelines — DETERMINISTIC
 
 **CRITICAL: SEVERITY IS DETERMINISTIC, NOT MODEL-JUDGED.**
