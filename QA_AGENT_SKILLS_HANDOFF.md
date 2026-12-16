@@ -512,3 +512,10 @@ Canonical detail: docs/reports/v156-678-679/adjudication.md and ledger.json. Upd
 
 PR https://github.com/Samuelpangestu/qa-agent-skills/pull/135; implementation5cb382a, baseline7be5a21. [Measured report](docs/reports/r13-r15-r27-measurement-16dec2026.md), [Pingu handoff](outbox/r13-r15-r27-pingu-handoff-16dec2026.md). Paired local !685 removes1 future-advice FP, recovers1 R15 WARNING, retains12 R28. Local controlled6/8→7/8; historical consumer7/8; post-fix consumer8/8 unverified. Historical11/16 cohort remains24 valid R28+2 known R4 defects; earlier10 R29+1 CODE-QUAL-003 FPs stay absent. !678 R290→0,R2837→37. 58 phase3+12 monitor PASS; lab31/31,clean0. Existing link checker exit0 is misleading: printed link failures remain, unchanged files. Provisional NO-GO; no organic gate lift, new standards, tag/pin/release/core/HB/consumer change. Merge/fork verification pending final checks; parent owns regular merge and existing Actions fork1:1 proof. Parent dirty content preserved.
 
+
+
+## PR135 post-merge verification (16 December 2026)
+
+Exact merge `493869259d5c7208be8253283ebba95c33ef76cd`: all3 Actions success, GitHub origin/fork142/142 refs identical. Current detector7/8 and actual empty-model normalizer7/8; historical consumer7/8 kept separate. Live consumer8/8 UNVERIFIED: offline harness renders prompts, actual inference needs credentials and MR context outside authorization. Java R23 local miss and both R4 unsupported WARNING/context defects remain. 58 regressions pass, lab31/31 and clean control0. Provisional NO-GO before release; no gate pass. No consumer/core/HB/release/pin changes.
+
+[Machine evidence](docs/reports/pr135-postmerge-verification-16dec2026.json); [Pingu recommendation and blocker](outbox/pr135-postmerge-pingu-recommendation-16dec2026.md). Parent owns pending-check watch; child does not watch.
