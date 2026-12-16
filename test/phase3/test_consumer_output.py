@@ -114,6 +114,70 @@ class ConsumerOutputTests(unittest.TestCase):
         self.assertTrue(all(isinstance(f['line'], int) for f in inline))
         self.assertNotIn('[R7]', result)
 
+    def test_generic_evidence_advice_is_metadata_but_r3_remains_blocker(self):
+        summary = ("### WARNING\n<details><summary>[TEST-EVIDENCE] Run tests</summary>"
+                   "No affected application flow established.</details>\n"
+                   "### BLOCKER\n<details><summary>[R3] Missing execution</summary>"
+                   "Changed helper branches lack current-head evidence.</details>\n")
+        result, _ = self.normalize(review=summary)
+        blocks = contract.finding_blocks(result)
+        self.assertEqual(len(blocks["BLOCKER"]), 1)
+        self.assertEqual(blocks["WARNING"], [])
+        self.assertIn("[TEST-EVIDENCE]", result.split("### MR metadata")[1])
+
+    def test_cosmetic_framework_advice_stays_inline_only(self):
+        summary = ("### SUGGESTION\n<details><summary>[PLAYWRIGHT] Use web-first assertions"
+                   " - case.spec.ts:1</summary>Prefer auto-waiting.</details>\n")
+        item = dict(path="case.spec.ts", line=1, title="Use web-first assertions",
+                    body="Prefer auto-waiting", severity="suggestion")
+        result, inline = self.normalize(review=summary, inline=[item])
+        self.assertTrue(all(not b for b in contract.finding_blocks(result).values()))
+        self.assertEqual(len(inline), 1)
+
+    def test_hypothetical_business_contract_does_not_become_code_finding(self):
+        summary = ("### WARNING\n<details><summary>[CODE-QUALITY] Potensi bug"
+                   " - case.spec.ts:1</summary>Jika tujuan is subtraction, change the sign.</details>\n")
+        item = dict(path="case.spec.ts", line=1, title="Potential bug",
+                    body="If intended to subtract", severity="warning")
+        result, inline = self.normalize("return balance - adjustment;", summary, [item])
+        self.assertTrue(all(not b for b in contract.finding_blocks(result).values()))
+        self.assertEqual(inline, [])
+
+    def test_unsupported_additional_oracle_is_removed_without_losing_r15(self):
+        summary = ("### SUGGESTION\n<details><summary>[TESTING] Extra oracle"
+                   " - case.spec.ts:2</summary>Contoh kode tidak didukung diff/context.</details>\n")
+        source = "await page.getByRole(\"button\").first().click();\nawait expect(page).toHaveURL(\"/result\");"
+        result, inline = self.normalize(source, summary)
+        self.assertIn("[R15]", result)
+        self.assertNotIn("[TESTING]", result)
+        self.assertTrue(any(f["rule_id"] == "R15" for f in inline))
+
+    def test_java_generic_method_naming_coalesces_with_r27_warning(self):
+        source = ("class Example {\n@Test\n@DisplayName(\"@e2e test1\")\n"
+                  "public void test1() {\nassertNotNull(value, \"present\");\n}\n}")
+        summary = ("### SUGGESTION\n<details><summary>[CODE-QUALITY] Method Naming"
+                   " - case.java:4</summary>Nama method test1 tidak deskriptif.</details>\n")
+        item = dict(path="case.java", line=4, title="Method Naming",
+                    body="Nama method test1", severity="suggestion")
+        result, inline = contract.normalize(summary, [item],
+            [("case.java", source, set(range(1, 8)))], detector, severity, self.guard)
+        blocks = contract.finding_blocks(result)
+        self.assertEqual(len(blocks["WARNING"]), 1)
+        self.assertEqual(blocks["SUGGESTION"], [])
+        self.assertEqual(len(inline), 1)
+        self.assertEqual(inline[0]["rule_id"], "R27")
+        self.assertEqual(inline[0]["severity"], "warning")
+
+    def test_inferred_tag_contract_does_not_survive_as_summary_or_inline(self):
+        summary = ("### SUGGESTION\n<details><summary>[SPEED-PATTERN] Wrong tags"
+                   " - case.spec.ts:1</summary>Pasangan tag hanya disimpulkan dari file lain,"
+                   " bukan dari kebijakan tertulis.</details>\n")
+        item = dict(path="case.spec.ts", line=1, title="Wrong tags",
+                    body="Use inferred tag pair", severity="suggestion")
+        result, inline = self.normalize(review=summary, inline=[item])
+        self.assertTrue(all(not b for b in contract.finding_blocks(result).values()))
+        self.assertEqual(inline, [])
+
     def test_existing_unchanged_line_is_not_added_to_review(self):
         result, inline = contract.normalize('', [], [('case.spec.ts', "test('test1', async () => {});", set())], detector, severity, self.guard)
         self.assertEqual(inline, [])

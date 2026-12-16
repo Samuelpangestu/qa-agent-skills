@@ -77,6 +77,7 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
         linked_inline.append(finding)
     inline = linked_inline
     metadata = []
+    excluded_locations = []
     blocks_to_move = []
     for level in blocks:
         kept = []
@@ -90,7 +91,22 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
                     rid = candidates.pop()
             if ignored_future_advice(block, rid):
                 continue
-            if rid == "MR-FORMAT":
+            cosmetic = level == "SUGGESTION" and re.search(
+                r"web-first|toHaveText.*auto-wait|snapshot.*assertion", block, re.I)
+            hypothetical = re.search(
+                r"jika tujuan|if (?:the )?(?:intended|goal)", block, re.I)
+            unsupported_oracle = (not rid and "[TESTING]" in block
+                                  and "tidak didukung diff/context" in block)
+            inferred_tag_contract = ("[SPEED-PATTERN]" in block and re.search(
+                r"bukan dari kebijakan tertulis|only inferred|hanya disimpulkan", block, re.I))
+            if "[TEST-EVIDENCE]" in block and rid not in {"R3", "R14"}:
+                metadata.append(block)
+            elif cosmetic:
+                # Cosmetic rule advice belongs inline, outside summary code metrics.
+                continue
+            elif (not rid and hypothetical) or unsupported_oracle or inferred_tag_contract:
+                excluded_locations.append(block)
+            elif rid == "MR-FORMAT":
                 metadata.append(block)
             elif rid in MANAGED_RULES:
                 level_from_table = severity.get_severity(rid)
@@ -104,6 +120,10 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
             else:
                 kept.append(block)
         blocks[level] = kept
+
+    inline = [f for f in inline if not any(
+        f.get("path") and has_location(b, f["path"], f.get("line"))
+        for b in excluded_locations)]
 
     for level, block in blocks_to_move:
         blocks[level].append(block)
@@ -143,6 +163,28 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
                           "original": content.splitlines()[line - 1], "suggestion": None,
                           "severity": severity.get_severity(rid).lower(),
                           "_policy_severity": severity.get_severity(rid).lower()})
+    for finding in local:
+        if finding["rule_id"] != "R27":
+            continue
+        path, line = finding["path"], finding["line"]
+        content = next(text for name, text, _ in sources if name == path)
+        declaration_end = line
+        if path.endswith(".java"):
+            for number, text in enumerate(content.splitlines()[line - 1:], line):
+                declaration_end = number
+                if re.search(r"\bvoid\s+\w+\s*\(", text) or "{" in text:
+                    break
+        def same_name_finding(text):
+            return (not RULE.search(text) and re.search(
+                r"method naming|nama method|non.descriptive|nama test", text, re.I)
+                and any(has_location(text, path, n) for n in range(line, declaration_end + 1)))
+        for level in blocks:
+            blocks[level] = [b for b in blocks[level] if not same_name_finding(b)]
+        inline = [f for f in inline if not (f.get("path") == path
+                  and line <= f.get("line", 0) <= declaration_end
+                  and same_name_finding(f.get("title", "") + " " + f.get("body", "")
+                                        + " %s:%s" % (path, f.get("line"))))]
+
     for finding in local:
         inline = [f for f in inline if not (rule_id(f) == finding["rule_id"]
                   and f.get("path") == finding["path"] and f.get("line") == finding["line"])]
