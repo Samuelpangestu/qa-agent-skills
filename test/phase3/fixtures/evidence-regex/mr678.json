@@ -1,0 +1,24 @@
+{
+  "source": "PR134 audit of MR678; normalized inspected description/discussion evidence, not new live execution",
+  "inventory_complete": true,
+  "head_sha": "722ac2a32b01e768ea2da81d04684b11694e3067",
+  "branch": "feat/peruri-code/niti",
+  "impacted_scope": [
+    "TC.NITD.081",
+    "TC.NITD.083",
+    "TC.NITD.086",
+    "TC.NITD.087",
+    "TC.NITD.088",
+    "TC.NITD.089",
+    "TC.NITD.090",
+    "TC.NITD.091"
+  ],
+  "runs": [
+    {
+      "kind": "scenario_execution",
+      "result": "PASS",
+      "scope": [],
+      "evidence": "Description image; scope binding unproven"
+    }
+  ]
+}

@@ -1259,5 +1259,23 @@
     "project501": "3/8",
     "project281": "0/4",
     "union_complete": false
+  },
+  "local_remediation": {
+    "status": "unreleased; offline measured only",
+    "report": "remediation.md",
+    "measurement": "remediation-measurement.json",
+    "positive_before": {
+      "tp": 0,
+      "fn": 3
+    },
+    "positive_after": {
+      "tp": 3,
+      "fn": 0
+    },
+    "negative_controls": 6,
+    "fp_before": 0,
+    "fp_after": 0,
+    "organic_metrics_unchanged": true,
+    "consumer_context_adoption_proven": false
   }
 }

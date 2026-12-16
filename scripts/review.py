@@ -8,7 +8,8 @@ Usage:
     python3 review.py --help
 
 This script runs a bounded subset of pattern checks for developers before MR.
-Contextual MR review, execution evidence and dependency tracing are separate.
+Execution evidence requires --mr-context with an inspected complete inventory;
+source-only scans do not establish evidence completeness or dependency behavior.
 
 Exit codes:
     0 — no BLOCKER found
@@ -1620,6 +1621,75 @@ def check_duplicate_test_steps(content: str, filepath: str) -> List[Finding]:
     return findings
 
 
+def check_execution_evidence(context: dict) -> List[Finding]:
+    """Evaluate a collector-supplied complete MR evidence inventory, never image presence."""
+    if not isinstance(context, dict) or context.get("inventory_complete") is not True:
+        raise ValueError("Execution evidence inventory is incomplete; no coverage verdict is possible")
+    sha, branch = context["head_sha"], context["branch"]
+    scope, runs = context["impacted_scope"], context["runs"]
+    if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}", sha) or not isinstance(branch, str) or not branch.strip():
+        raise ValueError("Full current head SHA and source branch are required")
+    if not isinstance(scope, list) or not scope or not all(isinstance(x, str) and x.strip() for x in scope):
+        raise ValueError("Explicit impacted scenario/helper-branch scope is required")
+    if not isinstance(runs, list) or not all(isinstance(run, dict) for run in runs):
+        raise ValueError("Runs must be an inspected evidence inventory")
+    covered = set()
+    for run in runs:
+        if (run.get("tested_sha") == sha and run.get("branch") == branch
+                and isinstance(run.get("command"), str) and run["command"].strip()
+                and run.get("result") == "PASS" and run.get("kind") == "scenario_execution"
+                and isinstance(run.get("scope"), list)
+                and all(isinstance(x, str) for x in run["scope"])):
+            covered.update(run["scope"])
+    missing = sorted(set(scope) - covered)
+    if not missing:
+        return []
+    return [Finding(
+        "R3", BLOCKER, "R3/R14 execution evidence is not bound to current impacted scope",
+        "MR evidence", "Missing current-head command/testedSHA/branch/result binding for: " + ", ".join(missing),
+        "Evidence completeness is unproven; this does not demonstrate a failed scenario run",
+        "Provide inspected scenario execution evidence binding command, full tested SHA, branch, result and affected scope",
+    )]
+
+
+def check_unescaped_literal_regex(content: str, filepath: str) -> List[Finding]:
+    """Bounded literal-to-regex check: a string option also passed to a literal-value action."""
+    # shortcut: direct properties at fill/rejectRenewal only; aliases and other sinks need contextual review.
+    if not filepath.endswith((".ts", ".tsx", ".js")):
+        return []
+    code = mask_js_literals(content)
+    findings = []
+    for match in re.finditer(r"\bnew\s+RegExp\s*\(", code):
+        parsed = call_arguments(code, match.end() - 1)
+        if not parsed or not parsed[1]:
+            continue
+        start, end = parsed[1][0]
+        expression = code[start:end].strip()
+        direct = re.fullmatch(r"([A-Za-z_$]\w*)\.([A-Za-z_$]\w*)\s*(?:\?\?\s*x\s*)?", expression)
+        if not direct:
+            continue
+        owner, field = direct.groups()
+        # Require string typing and a second, literal-value use, not an explicit regex API.
+        if not re.search(r"\b" + re.escape(field) + r"\??\s*:\s*string\b", code):
+            continue
+        literal_use = False
+        for action in re.finditer(r"\.(?:fill|rejectRenewal)\s*\(", code):
+            call = call_arguments(code, action.end() - 1)
+            if call and any(re.fullmatch(re.escape(owner + "." + field) + r"\s*(?:\?\?\s*x\s*)?", code[a:b].strip()) for a, b in call[1]):
+                literal_use = True
+                break
+        if not literal_use:
+            continue
+        line = content[:match.start()].count("\n") + 1
+        findings.append(Finding(
+            "R17", WARNING, "Literal string value is interpreted as an unescaped regular expression",
+            f"{filepath}:{line}", content[start:end].strip(),
+            "Regex metacharacters can change the expected literal match or throw SyntaxError, weakening the test oracle",
+            "Escape the literal value before constructing RegExp, or use a literal string comparison",
+        ))
+    return findings
+
+
 def review_file(filepath: str) -> List[Finding]:
     """Run all checks on a single file"""
     try:
@@ -1637,6 +1707,7 @@ def review_content(content: str, filepath: str) -> List[Finding]:
     findings.extend(check_hardcoded_urls(content, filepath))
     findings.extend(check_hardcoded_credentials(content, filepath))
     findings.extend(check_vacuous_assertion(content, filepath))
+    findings.extend(check_unescaped_literal_regex(content, filepath))
     findings.extend(check_locator_uniqueness(content, filepath))
     findings.extend(check_boilerplate_duplication(content, filepath))
     findings.extend(check_execution_tag(content, filepath))
@@ -1766,12 +1837,13 @@ def main():
     parser = argparse.ArgumentParser(description="AI Review Self-Check CLI")
     parser.add_argument("--self", dest="self_check", metavar="PATH", help="Check local files/directory before MR")
     parser.add_argument("--diff", dest="diff_file", metavar="DIFF_FILE", help="Check files listed in a diff/patch file")
+    parser.add_argument("--mr-context", metavar="JSON", help="Inspected complete MR evidence inventory (command/tested SHA/branch/scope)")
     parser.add_argument("--json", action="store_true", help="Output as JSON")
     parser.add_argument("--quiet", "-q", action="store_true", help="Only show summary")
     
     args = parser.parse_args()
     
-    if not args.self_check and not args.diff_file:
+    if not args.self_check and not args.diff_file and not args.mr_context:
         parser.print_help()
         sys.exit(1)
     
@@ -1788,6 +1860,13 @@ def main():
             else:
                 findings.extend(review_path(p))
     
+    if args.mr_context:
+        try:
+            with open(args.mr_context, encoding="utf-8") as evidence_file:
+                findings.extend(check_execution_evidence(json.load(evidence_file)))
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            parser.error(str(error))
+
     # Output
     if args.json:
         print(json.dumps([f.to_dict() for f in findings], indent=2))

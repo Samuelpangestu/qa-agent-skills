@@ -1,0 +1,144 @@
+{
+  "stratum": "bounded offline consumer-normalization replay; no model/live rerun",
+  "baseline_sha": "a21e287852572adef1813fe25b4de681e63218bd",
+  "baseline_context_note": "Baseline has no context API; its missing evidence findings remain undetected, not a source-scan proof of clean evidence.",
+  "positives": 3,
+  "negative_controls": 6,
+  "before": {
+    "context_api_supported": false,
+    "counts": {
+      "tp": 0,
+      "fn": 3,
+      "fp": 0,
+      "tn": 6
+    },
+    "cases": [
+      {
+        "case": "678-F01",
+        "expected": true,
+        "detected": false,
+        "outcome": "fn"
+      },
+      {
+        "case": "679-F01",
+        "expected": true,
+        "detected": false,
+        "outcome": "fn"
+      },
+      {
+        "case": "679-F03",
+        "expected": true,
+        "detected": false,
+        "outcome": "fn"
+      },
+      {
+        "case": "bound-text-run",
+        "expected": false,
+        "detected": false,
+        "outcome": "tn"
+      },
+      {
+        "case": "escaped",
+        "expected": false,
+        "detected": false,
+        "outcome": "tn"
+      },
+      {
+        "case": "static-fallback-F04",
+        "expected": false,
+        "detected": false,
+        "outcome": "tn"
+      },
+      {
+        "case": "explicit-regex-contract",
+        "expected": false,
+        "detected": false,
+        "outcome": "tn"
+      },
+      {
+        "case": "comment-string",
+        "expected": false,
+        "detected": false,
+        "outcome": "tn"
+      },
+      {
+        "case": "pattern-api",
+        "expected": false,
+        "detected": false,
+        "outcome": "tn"
+      }
+    ]
+  },
+  "after": {
+    "context_api_supported": true,
+    "counts": {
+      "tp": 3,
+      "fn": 0,
+      "fp": 0,
+      "tn": 6
+    },
+    "cases": [
+      {
+        "case": "678-F01",
+        "expected": true,
+        "detected": true,
+        "outcome": "tp"
+      },
+      {
+        "case": "679-F01",
+        "expected": true,
+        "detected": true,
+        "outcome": "tp"
+      },
+      {
+        "case": "679-F03",
+        "expected": true,
+        "detected": true,
+        "outcome": "tp"
+      },
+      {
+        "case": "bound-text-run",
+        "expected": false,
+        "detected": false,
+        "outcome": "tn"
+      },
+      {
+        "case": "escaped",
+        "expected": false,
+        "detected": false,
+        "outcome": "tn"
+      },
+      {
+        "case": "static-fallback-F04",
+        "expected": false,
+        "detected": false,
+        "outcome": "tn"
+      },
+      {
+        "case": "explicit-regex-contract",
+        "expected": false,
+        "detected": false,
+        "outcome": "tn"
+      },
+      {
+        "case": "comment-string",
+        "expected": false,
+        "detected": false,
+        "outcome": "tn"
+      },
+      {
+        "case": "pattern-api",
+        "expected": false,
+        "detected": false,
+        "outcome": "tn"
+      }
+    ]
+  },
+  "organic_metrics_unchanged": true,
+  "release_or_pin_changed": false,
+  "fixture_sha256": {
+    "test/phase3/fixtures/evidence-regex/literal-regex.ts": "ed5bd7f84b7921f4d9659ef2ce4658f9bca15bc2b7a55f96df7b1eb6791dbfba",
+    "test/phase3/fixtures/evidence-regex/mr679.json": "ff1e8a606bade894068ae82e62db07b2cdf362feba206f6f030e3d37a4b9392a",
+    "test/phase3/fixtures/evidence-regex/mr678.json": "df9cc6ff6dd68f10a0e01f0373ac84c071f8067b1b0d73b7a62ba158053c1b5a"
+  }
+}

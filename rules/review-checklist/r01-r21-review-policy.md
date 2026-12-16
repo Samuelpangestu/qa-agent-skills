@@ -48,6 +48,15 @@ but the attached run proves only TC.039, report the missing TC.040 execution und
 BLOCKER. Do not credit compile-only CI as a test run. If evidence cannot be inspected, state
 that limit rather than claiming coverage.
 
+Evidence presence and evidence binding are different checks. For the current head, bind
+command, full tested SHA, source branch, result and each impacted scenario/helper branch.
+A screenshot or four named TC Pass results from before the code commit do not establish
+that binding. If description and discussions have been inspected and binding is absent,
+report one R3/R14 BLOCKER describing missing evidence, not a failed execution. If sources
+cannot be inspected, state incomplete context; do not fabricate a missing run or PASS.
+Exact full-SHA binding establishes code currentness; do not reject a run merely because
+an unrelated merge/rebase has a newer push timestamp without checking its tested scope.
+
 For authentication helpers, trace both cached-token and fresh-login branches through the
 request manager used by the next request. Saving a JWT in a cache alone does not install an
 Authorization header. Verify the dependency version's setter/request behavior and reproduce
@@ -125,6 +134,14 @@ login or expose credential values to establish either case.
 - **Severity:** WARNING (bila tujuan bisnis skenario tidak terbukti oleh assertion lain), SUGGESTION (bila assertion lain sudah membuktikannya)
 - **Aturan:** Self-comparison/vacuous assertions = WARNING bila tujuan bisnis skenario tidak terbukti oleh assertion lain.
 - **Cara patuh:** Baca seluruh skenario dan helper sebelum menilai. Status code/schema saja tidak selalu membuktikan filter, permission, atau perubahan status.
+
+Literal string values used in test actions must remain literal in verification. If a
+string option is sent as a rejection reason or filled into the UI and then passed raw
+to `new RegExp`, check metacharacters (`[` can throw, `.` changes matching). Report the
+proven oracle/input correctness gap under existing R17 WARNING, not R3/R14 or a claimed
+security exploit. Escaped literal inputs, explicit regex contracts and static patterns
+are controls. Different unanchored fallback strings that still match are advice only,
+not a separate defect or missed finding.
 
 ### R18: Default Page Timeout
 - **Severity:** WARNING

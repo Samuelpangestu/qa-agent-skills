@@ -2,6 +2,12 @@
 
 **Verdict: NO-GO provisional. Komposit <90 untuk keputusan ini; tidak ada klaim komposit lolos atau nilai komposit final yang telah tersertifikasi.**
 
+## Unreleased evidence/regex enforcement repair (separate local replay)
+
+Existing R3/R14 binding and R17 literal-regex checks repaired with contextual evaluator, consumer normalization, web/API prompt guidance and regression fixtures. Paired offline replay against `a21e2878`: targeted detection0/3→3/3 (two F01 BLOCKERs and one F03 WARNING); negative controls0FP/6 before and after. Incomplete context cannot PASS; F04 fallback remains advice. Baseline has no context API, so this measures added local capability, not a live model improvement.
+
+**Provisional NO-GO unchanged.** Organic v1.5.6 metrics below retain all three historical misses. No tag/release/pin or consumer MR mutation; optional inspected-context adoption is not proven live. Composite/progress-to-confidence N/A. [Remediation, limits and reproduction](v156-678-679/remediation.md), [paired measurement](v156-678-679/remediation-measurement.json).
+
 ## Current-head v1.5.6 organic adjudication (16 December, supersedes rollout n=0)
 
 **Provisional NO-GO.** Live heads !678 `722ac2a3` / summary90894 and !679 `7bf3951e` / summary90798 both load v1.5.6. Two-summary stratum:60 emitted,53TP/5FP/2advice excluded; precision53/58=91.38%, bounded known-gold detection53/56=94.64%, missed3/56=5.36% including **two missed R3/R14 BLOCKERs**, supported-emission severity52/53=98.11%, hallucinated0/stale0. !678 F05 detected; !679 F03 missed. F04 fallback mismatch is advice, not proven defect. Both AI summaries incorrectly accept evidence freshness and recommend approval with suggestions.

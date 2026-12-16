@@ -1,0 +1,27 @@
+{
+  "source": "PR134 audit of MR679; normalized inspected description/discussion evidence, not new live execution",
+  "inventory_complete": true,
+  "head_sha": "7bf3951e1e1f9fd75d505c60f8f1e20c5ed481e7",
+  "branch": "add/radi-digidoc-neo-p4",
+  "impacted_scope": [
+    "TC.NEO.013",
+    "TC.NEO.015",
+    "TC.NEO.016",
+    "TC.NEO.017",
+    "helper:WNI-guard",
+    "helper:custom-reason"
+  ],
+  "runs": [
+    {
+      "kind": "scenario_execution",
+      "result": "PASS",
+      "scope": [
+        "TC.NEO.013",
+        "TC.NEO.015",
+        "TC.NEO.016",
+        "TC.NEO.017"
+      ],
+      "evidence": "15 December screenshot/TC Pass claims"
+    }
+  ]
+}
