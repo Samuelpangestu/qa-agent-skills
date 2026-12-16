@@ -1,6 +1,14 @@
-# AI Review Compliance Scorecard: v1.5.6 rollout; v1.5.5 closed NO-GO
+# AI Review Compliance Scorecard: v1.5.7 release; v1.5.6 closed NO-GO
 
 **Verdict: NO-GO provisional. Komposit <90 untuk keputusan ini; tidak ada klaim komposit lolos atau nilai komposit final yang telah tersertifikasi.**
+
+## v1.5.7 release baseline
+
+Authorized release preparation from origin/main `c71f71dd2d46cec7bdcb6f35be6075ab2522a729`. **Fresh organic n=0; NO-GO, all quality gates unmeasured.** Release metadata1.5.7 includes merged R13/R15/R27, Java R23/R4 and contextual evidence/regex repairs. Offline repaired8/8 is a controlled local result only; live dummy target8/8 and consumer availability require independent receipts. No sample invented; >=10 organic reviews then >=50 findings remain collection targets, not achieved milestones.
+
+v1.5.6 is **closed NO-GO**: its !678/!679 stratum remains53/58=91.38% precision with two missed BLOCKERs; the later !685/!458 stratum is separate and adds independently recorded misses. [Closure](v156-closure.md). Historical sections below retain their original denominators.
+
+Gates unchanged: availability100%, precision>=95%, detection>=95%, severity100%, missed<=10% and no missed BLOCKER, coverage>=95%, composite>=90 AND all gates. N/A never PASS. Two HOLD skills remain HOLD; R17/R24 WARNING; R10 non-required without Pro/public; HB full freeze; developer MRs read-only, protected281!466 excluded. Rollout, pin, dummy, monitor and Confluence readbacks are pending; no PASS claimed.
 
 ## Organic adjudication supplement: !685 and !458 (16 December, late batch)
 

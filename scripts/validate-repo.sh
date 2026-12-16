@@ -116,16 +116,16 @@ for skill in "${SKILLS[@]}"; do
 done
 
 echo ""
-echo -e "${BLUE}[5/10]${NC} Checking 'Standar yang Ditegakkan' section..."
+echo -e "${BLUE}[5/10]${NC} Checking standards enforcement section..."
 echo "-----------------------------------"
 
 for skill in "${SKILLS[@]}"; do
     skill_file="skills/$skill/SKILL.md"
     if [ -f "$skill_file" ]; then
-        if grep -q "Standar yang Ditegakkan" "$skill_file"; then
-            check "Skill '$skill' has 'Standar yang Ditegakkan' section" 0
+        if grep -Eq "^## (Standar yang Ditegakkan|Standards Enforced by This Skill)$" "$skill_file"; then
+            check "Skill '$skill' has standards enforcement section" 0
         else
-            check "Skill '$skill' has 'Standar yang Ditegakkan' section" 1
+            check "Skill '$skill' has standards enforcement section" 1
         fi
     fi
 done
