@@ -168,6 +168,16 @@ class ConsumerOutputTests(unittest.TestCase):
         self.assertEqual(inline[0]["rule_id"], "R27")
         self.assertEqual(inline[0]["severity"], "warning")
 
+    def test_inferred_tag_contract_does_not_survive_as_summary_or_inline(self):
+        summary = ("### SUGGESTION\n<details><summary>[SPEED-PATTERN] Wrong tags"
+                   " - case.spec.ts:1</summary>Pasangan tag hanya disimpulkan dari file lain,"
+                   " bukan dari kebijakan tertulis.</details>\n")
+        item = dict(path="case.spec.ts", line=1, title="Wrong tags",
+                    body="Use inferred tag pair", severity="suggestion")
+        result, inline = self.normalize(review=summary, inline=[item])
+        self.assertTrue(all(not b for b in contract.finding_blocks(result).values()))
+        self.assertEqual(inline, [])
+
     def test_existing_unchanged_line_is_not_added_to_review(self):
         result, inline = contract.normalize('', [], [('case.spec.ts', "test('test1', async () => {});", set())], detector, severity, self.guard)
         self.assertEqual(inline, [])
