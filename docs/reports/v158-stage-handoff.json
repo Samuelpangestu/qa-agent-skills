@@ -1,0 +1,180 @@
+{
+  "recipient": "Pingu",
+  "stage": "v158 pin CI handoff",
+  "percent": 40,
+  "worktree": "/Users/qainadigital/.t3/worktrees/qa-agent-skills/t3-e54c44f9-8eaa98059b96aee3",
+  "branch": "t3/complete-v158-release",
+  "done": [
+    "immutable tag once; origin/fork162refs equality",
+    "release receipt before pins",
+    "both pin MRs created one-at-time and linked",
+    "current core pipeline gap recorded",
+    "fresh organic0/12 baseline separate from LAB",
+    "four dummy plan and helper prepared; no dummy created"
+  ],
+  "pins": [
+    {
+      "project": 501,
+      "mr": 694,
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/694",
+      "source_sha": "8c0c2aab45e11f9979c9b881e187488dc64e7557",
+      "branch": "chore/pin-qa-rules-v1.5.8",
+      "created_at": "2026-12-16T17:18:53.965Z",
+      "state": "opened",
+      "pipeline": {
+        "id": 17703,
+        "iid": 1443,
+        "project_id": 501,
+        "sha": "8c0c2aab45e11f9979c9b881e187488dc64e7557",
+        "ref": "refs/merge-requests/694/head",
+        "status": "running",
+        "source": "merge_request_event",
+        "created_at": "2026-12-16T17:18:54.423Z",
+        "updated_at": "2026-12-16T17:18:55.562Z",
+        "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17703",
+        "before_sha": "0000000000000000000000000000000000000000",
+        "tag": false,
+        "yaml_errors": null,
+        "user": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "started_at": "2026-12-16T17:18:55.552Z",
+        "finished_at": null,
+        "committed_at": null,
+        "duration": null,
+        "queued_duration": 1,
+        "coverage": null,
+        "detailed_status": {
+          "icon": "status_running",
+          "text": "Running",
+          "label": "running",
+          "group": "running",
+          "tooltip": "running",
+          "has_details": true,
+          "details_path": "/qa/inadigital-web-test-automation-playwright/-/pipelines/17703",
+          "illustration": null,
+          "favicon": "/assets/ci_favicons/favicon_status_running-9c635b2419a8e1ec991c993061b89cc5aefc0743bb238ecd0c381e7741a70e8c.png"
+        },
+        "archived": false
+      },
+      "jobs": [
+        {
+          "id": 32285,
+          "name": "approval_gate",
+          "status": "pending"
+        },
+        {
+          "id": 32284,
+          "name": "static_checks",
+          "status": "pending"
+        },
+        {
+          "id": 32283,
+          "name": "ai_code_review",
+          "status": "pending"
+        }
+      ],
+      "summary_note": null
+    },
+    {
+      "project": 281,
+      "mr": 529,
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/529",
+      "source_sha": "71258a24de237a8dc17d08e563a9751102fce33c",
+      "branch": "chore/pin-qa-rules-v1.5.8",
+      "created_at": "2026-12-16T17:19:02.227Z",
+      "state": "opened",
+      "pipeline": {
+        "id": 17704,
+        "iid": 788,
+        "project_id": 281,
+        "sha": "71258a24de237a8dc17d08e563a9751102fce33c",
+        "ref": "refs/merge-requests/529/head",
+        "status": "running",
+        "source": "merge_request_event",
+        "created_at": "2026-12-16T17:19:02.680Z",
+        "updated_at": "2026-12-16T17:19:03.836Z",
+        "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17704",
+        "before_sha": "0000000000000000000000000000000000000000",
+        "tag": false,
+        "yaml_errors": null,
+        "user": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "started_at": "2026-12-16T17:19:03.814Z",
+        "finished_at": null,
+        "committed_at": null,
+        "duration": null,
+        "queued_duration": 1,
+        "coverage": null,
+        "detailed_status": {
+          "icon": "status_running",
+          "text": "Running",
+          "label": "running",
+          "group": "running",
+          "tooltip": "running",
+          "has_details": true,
+          "details_path": "/qa/api-test-automation/-/pipelines/17704",
+          "illustration": null,
+          "favicon": "/assets/ci_favicons/favicon_status_running-9c635b2419a8e1ec991c993061b89cc5aefc0743bb238ecd0c381e7741a70e8c.png"
+        },
+        "archived": false
+      },
+      "jobs": [
+        {
+          "id": 32288,
+          "name": "approval_gate",
+          "status": "pending"
+        },
+        {
+          "id": 32287,
+          "name": "static_checks",
+          "status": "pending"
+        },
+        {
+          "id": 32286,
+          "name": "ai_code_review",
+          "status": "pending"
+        }
+      ],
+      "summary_note": null
+    }
+  ],
+  "todo": [
+    "Parent watch pin501!694 and281!529 exactheads; both3jobs plus exact-v158 summary UNAVAILABLE0 then guarded merge and mainreadback",
+    "notify LAB defaultv158 pins live; existing LAB cohort owner only",
+    "create four dummies using helper indexes0..3 one-at-time immediate link; exacthead adjudication and close unmerged deletebranch404",
+    "install prepared v158 monitor helper only afterpins; update existing schedule prompt preserving binding hourlycadence; actualrun freshheartbeat healthy and automaticproof",
+    "final canonical scorecard and Confluence1315766275 equality/pageversion; branchPRgreenmergeverify"
+  ],
+  "helpers": {
+    "downstream": "/private/tmp/v158_downstream_ops.py",
+    "create_dummy": "/private/tmp/v158_create_dummy.py",
+    "prepared_monitor": "/private/tmp/v158_monitor_batch.py"
+  },
+  "blocker": "both pin pipelines awaiting runners: six jobs pending, zero summaries; no provider error",
+  "verdict": "acceptance unmeasured; no GO asserted",
+  "lab_baseline": {
+    "version": "v1.5.6",
+    "availability": "10/10",
+    "precision": "14/19",
+    "detection": "14/17",
+    "severity": "13/14",
+    "missed_BLOCKER": "2/5",
+    "clean_FP": 3
+  }
+}

@@ -1,3 +1,23 @@
+# AI Review Compliance Scorecard: v1.5.8 release, acceptance pending
+
+## Current v1.5.8 release status
+
+Immutable annotated tag `53bdff7fff659acf52999420ac1472f65ccc57d9` peels to `04fedaa15c1840cbaf523ed6c8efa9f275e40b23`. PR150 merged reviewed head `abb64d0cbfd98de14368ba8e0deb3e6f11b78bbb`; ancestry of PR147, PR149 and PR151 verified. Fork Actions [49857187099](https://github.com/Samuelpangestu/qa-agent-skills/actions/runs/49857187099) synchronized origin/fork: all162 branch/tag refs equal. Tag was created once; receipt preceded pin creation.
+
+Pin501!694 source `8c0c2aab45e11f9979c9b881e187488dc64e7557` and281!529 source `71258a24de237a8dc17d08e563a9751102fce33c` are open, three jobs each pending, no exact-v1.5.8 summary yet. Neither merge nor default-main adoption is claimed. v1.5.7 pins501!691 and281!527 remain merged historical evidence.
+
+Fresh pre-adoption snapshot has12 open eligible developer MRs, zero exact-current-head v1.5.8 summaries: coverage0/12. Organic adjudicated n=0; availability by review attempt, precision, detection, severity, missed rate and composite remain N/A. Organic follow-up is separate and does not block authorized controlled acceptance. Samuel accepted LAB as valid acceptance at23:51; final controlled v1.5.8 numbers remain pending from its owner. Baseline LAB v1.5.6 is availability10/10, precision14/19, detection14/17, severity13/14, missed BLOCKER2/5 and3 clean FP; these are not v1.5.8 results. Existing LAB501!686–690 and281!522–526 stay under their owner. Planned four release controls are separate; primary8/8 is the target, not an observed result.
+
+Monitor f406bd99 currently targets v1.5.7; rebind after both v1.5.8 main pin readbacks. Preserve hourly cadence and existing binding. Fresh v1.5.8 healthy report/heartbeat and automatic execution proof remain unproven. Historical automatic failures remain failed.
+
+Current rules-main regression/guardrail/sync runs succeed at04fedaa. Core current main SHAs are web `e0384b6050a957ea3623c6cf4b9a70578d7483e0` and API `ad7a43fd87970ca88c8e4f20e641c0fd43176dd7`; the recent10 Actions runs contain no run at either current SHA. Current core pipeline proof remains a documented gap; older green runs are historical.
+
+Gates unchanged: availability100%, precision>=95%, detection>=95%, severity100%, missed<=10% with no missed BLOCKER, coverage>=95%, composite>=90 AND every gate proven. N/A never PASS. HB freeze,2HOLD,R17/R24 WARNING,R10 non-required; developer MRs read-only;281!466 excluded. Verdict: acceptance UNMEASURED, no GO asserted. Confluence final canonical equality/page-version readback remains pending final evidence.
+
+[Release receipt](v158-release-receipt.json), [fork equality](v158-ref-sync.json), [pin receipt](v158-pin-receipt.json), [organic baseline](v158-organic-baseline.json), [core pipeline evidence](v158-core-pipelines.json).
+
+## Historical v1.5.7 and earlier scorecard
+
 # AI Review Compliance Scorecard: v1.5.7 release; v1.5.6 closed NO-GO
 
 **Verdict: NO-GO provisional. Komposit <90 untuk keputusan ini; tidak ada klaim komposit lolos atau nilai komposit final yang telah tersertifikasi.**
