@@ -16,7 +16,7 @@ async function sendOtp(options: SendOptions = {}): Promise<void> {
     locale = "id-ID",
   } = options;
 
-  const resolved = detectMailProvider("user@example.invalid");
+  const resolved = detectMailProvider("{EMAIL_TOKEN}");
   const message = `locale=${locale}`;
   await sendOtpEmail(provider, "Login Verification", undefined, message);
 }

@@ -9,5 +9,5 @@ async function login(options: LoginOptions = {}): Promise<void> {
     subject = "Login Verification",
   } = options;
 
-  await getOtpFromEmail(provider, "user@example.invalid", account, subject);
+  await getOtpFromEmail(provider, "{EMAIL_TOKEN}", account, subject);
 }
