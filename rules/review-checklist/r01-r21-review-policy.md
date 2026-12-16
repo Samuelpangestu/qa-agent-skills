@@ -40,6 +40,16 @@ Setiap kali AI reviewer melakukan review MR di repo QA (api-test-automation, web
 
 #### Evidence must cover each affected scenario and branch
 
+A LAB/DUMMY label does not waive R3/R14 for a changed shared helper.
+For a new helper with conditional branches, identify both branches as impacted
+scope, inspect description and discussions, and report R3 BLOCKER if no current-head
+scenario execution covers them. Source/parser inspection and parent-SHA inventories
+are not execution evidence. A pure assertion fixture with no changed shared flow
+does not establish this obligation; keep generic run advice in MR metadata.
+Do not infer a business contract from a helper name: a conditional claim such as
+"if negative adjustment should subtract" is not proof of a logic bug.
+
+
 Build an explicit matrix: changed scenario/TC ID, affected helper branch, execution command,
 result, evidence reference, and tested SHA. Read both MR description and discussions; parse
 Markdown headings/links before deciding evidence is missing. A passing TC does not prove
