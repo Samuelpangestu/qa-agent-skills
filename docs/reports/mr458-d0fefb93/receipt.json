@@ -14,7 +14,7 @@
   "developer_mutations": 0,
   "rule_skill_changes": false,
   "hb_changes": false,
-  "publication_status": "prepared",
+  "publication_status": "pr_open_awaiting_checks",
   "lab_detection_percent": null,
   "composite_percent": null,
   "tp": 124,
@@ -32,5 +32,7 @@
   },
   "recall_percent": 96.875,
   "missed_percent": 3.125,
-  "metric_scope": "latest-summary unique obligations; 124 TP / 128 emitted unique findings, 4 new missed groups; historical DRY revalidation gap separate"
+  "metric_scope": "latest-summary unique obligations; 124 TP / 128 emitted unique findings, 4 new missed groups; historical DRY revalidation gap separate",
+  "publication_pr": "https://github.com/Samuelpangestu/qa-agent-skills/pull/145",
+  "hermes_ack": "ACK. Reportback diterima untuk 501!685 dan dan281!458 \u2014 tidak ada dispatch dan tidak ada mutate pekerjaan lain."
 }
