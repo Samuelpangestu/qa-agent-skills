@@ -1,0 +1,1062 @@
+{
+  "task": {
+    "task_id": "scheduled-task:f406bd99-6826-40b7-8bcd-b5a26bb81291",
+    "thread_id": "mcp:f2ee8f00-18e1-459a-9273-a562a83a259d",
+    "enabled": 1,
+    "next_run_at": "2026-12-17T09:32:41.669Z"
+  },
+  "run": {
+    "run_id": "run:thread:mcp%3Af2ee8f00-18e1-459a-9273-a562a83a259d:ordinal:26",
+    "status": "running",
+    "requested_at": "2026-12-17T08:32:41.646Z"
+  },
+  "rows": [
+    {
+      "project": 501,
+      "iid": 715,
+      "live_head": "fe898cf6691cedb2f837399a2aafa8026b68f860",
+      "before_head": "fe898cf6691cedb2f837399a2aafa8026b68f860",
+      "state": "opened",
+      "updated_at": "2026-12-17T08:29:22.499Z",
+      "notes_count": 22,
+      "discussions_count": 16,
+      "lifecycle_events": [],
+      "rules_reviews": [
+        {
+          "note_id": 91769,
+          "rules_ref": "v1.5.10",
+          "reviewed_sha": "fe898cf6691cedb2f837399a2aafa8026b68f860",
+          "created_at": "2026-12-17T06:59:16.731Z",
+          "available": true,
+          "body_sha256": "078e1b1b7cb6bff03e5791b6f94a9ebe73348a2c7f9b8360de5903a72d7e3859"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "reason": "no available exact-ref/full-current-head post-pin v1.5.8 review",
+      "source": "live paginated GET MR/notes/discussions/state events/head recheck",
+      "observed_at": "2026-12-17T08:32:57.314100+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 684,
+      "live_head": "0924e3c374b063365720bb94bbac4edae4758d45",
+      "before_head": "0924e3c374b063365720bb94bbac4edae4758d45",
+      "state": "opened",
+      "updated_at": "2026-12-17T08:24:08.044Z",
+      "notes_count": 13,
+      "discussions_count": 11,
+      "lifecycle_events": [],
+      "rules_reviews": [
+        {
+          "note_id": 91757,
+          "rules_ref": "v1.5.10",
+          "reviewed_sha": "0924e3c374b063365720bb94bbac4edae4758d45",
+          "created_at": "2026-12-17T06:51:41.274Z",
+          "available": true,
+          "body_sha256": "f346a4e62e202542baa28b41cb8a14d3e2f490164a5f3946b67badc949c499be"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "reason": "no available exact-ref/full-current-head post-pin v1.5.8 review",
+      "source": "live paginated GET MR/notes/discussions/state events/head recheck",
+      "observed_at": "2026-12-17T08:32:59.129367+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 683,
+      "live_head": "82e5c83771203e8b8ab8b95ab7b887787600a5fc",
+      "before_head": "82e5c83771203e8b8ab8b95ab7b887787600a5fc",
+      "state": "opened",
+      "updated_at": "2026-12-16T08:26:25.286Z",
+      "notes_count": 16,
+      "discussions_count": 15,
+      "lifecycle_events": [],
+      "rules_reviews": [
+        {
+          "note_id": 90769,
+          "rules_ref": "v1.5.5",
+          "reviewed_sha": "82e5c83771203e8b8ab8b95ab7b887787600a5fc",
+          "created_at": "2026-12-16T08:26:25.609Z",
+          "available": true,
+          "body_sha256": "6e401d70088a888607464111f7123fc1b304abb3e3ef5123a39d111203d91a0f"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "v155_exact_head_notes": [
+        90769
+      ],
+      "head_recheck_equal": true,
+      "reason": "no available exact-ref/full-current-head post-pin v1.5.8 review",
+      "source": "live paginated GET MR/notes/discussions/state events/head recheck",
+      "observed_at": "2026-12-17T08:33:00.978891+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 679,
+      "live_head": "3922b80092c35026269f6847d39e6def0ffc94e1",
+      "before_head": "3922b80092c35026269f6847d39e6def0ffc94e1",
+      "state": "opened",
+      "updated_at": "2026-12-17T04:39:37.333Z",
+      "notes_count": 51,
+      "discussions_count": 33,
+      "lifecycle_events": [],
+      "rules_reviews": [
+        {
+          "note_id": 91699,
+          "rules_ref": "v1.5.10",
+          "reviewed_sha": "3922b80092c35026269f6847d39e6def0ffc94e1",
+          "created_at": "2026-12-17T04:40:09.160Z",
+          "available": true,
+          "body_sha256": "1b8a6187e99d0cb357c1807aa13651a5360e0d82035764b92310a77375de5061"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "reason": "no available exact-ref/full-current-head post-pin v1.5.8 review",
+      "source": "live paginated GET MR/notes/discussions/state events/head recheck",
+      "observed_at": "2026-12-17T08:33:03.415197+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 678,
+      "live_head": "722ac2a32b01e768ea2da81d04684b11694e3067",
+      "before_head": "722ac2a32b01e768ea2da81d04684b11694e3067",
+      "state": "opened",
+      "updated_at": "2026-12-16T09:28:40.053Z",
+      "notes_count": 28,
+      "discussions_count": 27,
+      "lifecycle_events": [
+        {
+          "id": 19106,
+          "user": {
+            "id": 88,
+            "username": "farhan.alkautsar",
+            "public_email": null,
+            "name": "Muhammad Farhan Alkautsar",
+            "state": "active",
+            "locked": false,
+            "avatar_url": "https://secure.gravatar.com/avatar/27b4d518ea0b7c59c322b08557c89f6031dcb24c1aa895003e0002aa82fbb055?s=80&d=identicon",
+            "web_url": "https://git.inadigital.co.id/farhan.alkautsar"
+          },
+          "created_at": "2026-12-16T03:49:58.183Z",
+          "resource_type": "MergeRequest",
+          "resource_id": 19205,
+          "source_commit": null,
+          "source_merge_request_id": null,
+          "state": "closed"
+        },
+        {
+          "id": 19111,
+          "user": {
+            "id": 88,
+            "username": "farhan.alkautsar",
+            "public_email": null,
+            "name": "Muhammad Farhan Alkautsar",
+            "state": "active",
+            "locked": false,
+            "avatar_url": "https://secure.gravatar.com/avatar/27b4d518ea0b7c59c322b08557c89f6031dcb24c1aa895003e0002aa82fbb055?s=80&d=identicon",
+            "web_url": "https://git.inadigital.co.id/farhan.alkautsar"
+          },
+          "created_at": "2026-12-16T04:51:49.055Z",
+          "resource_type": "MergeRequest",
+          "resource_id": 19205,
+          "source_commit": null,
+          "source_merge_request_id": null,
+          "state": "reopened"
+        }
+      ],
+      "rules_reviews": [
+        {
+          "note_id": 90894,
+          "rules_ref": "v1.5.6",
+          "reviewed_sha": "722ac2a32b01e768ea2da81d04684b11694e3067",
+          "created_at": "2026-12-16T09:28:40.646Z",
+          "available": true,
+          "body_sha256": "5baccec2721edc1aa3f791e2d7754c862e2fed8fd4b87c7a9f0ba1cba923caec"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "reason": "no available exact-ref/full-current-head post-pin v1.5.8 review",
+      "source": "live paginated GET MR/notes/discussions/state events/head recheck",
+      "observed_at": "2026-12-17T08:33:05.410051+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 647,
+      "live_head": "8d1b15f2492b447217f6ce2c9e7bffa69e965808",
+      "before_head": "8d1b15f2492b447217f6ce2c9e7bffa69e965808",
+      "state": "opened",
+      "updated_at": "2026-12-17T08:06:07.702Z",
+      "notes_count": 34,
+      "discussions_count": 33,
+      "lifecycle_events": [],
+      "rules_reviews": [
+        {
+          "note_id": 90081,
+          "rules_ref": "v1.5.1",
+          "reviewed_sha": "8d1b15f2492b447217f6ce2c9e7bffa69e965808",
+          "created_at": "2026-12-15T10:08:50.541Z",
+          "available": true,
+          "body_sha256": "61da8702c41b972b0ff671cfd4cf6ad79f74de9cedc899d21264b4c75672e77e"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "reason": "no available exact-ref/full-current-head post-pin v1.5.8 review",
+      "source": "live paginated GET MR/notes/discussions/state events/head recheck",
+      "observed_at": "2026-12-17T08:33:07.431000+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 718,
+      "live_head": "fcda04b342a955552f090c6707e620cdbf83c128",
+      "before_head": "fcda04b342a955552f090c6707e620cdbf83c128",
+      "state": "merged",
+      "updated_at": "2026-12-17T08:12:37.900Z",
+      "notes_count": 4,
+      "discussions_count": 4,
+      "lifecycle_events": [
+        {
+          "id": 19382,
+          "user": {
+            "id": 123,
+            "username": "samuel.gonggom",
+            "public_email": "",
+            "name": "Samuel Pangestu G Tobing",
+            "state": "active",
+            "locked": false,
+            "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+            "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+          },
+          "created_at": "2026-12-17T08:12:37.961Z",
+          "resource_type": "MergeRequest",
+          "resource_id": 19469,
+          "source_commit": null,
+          "source_merge_request_id": null,
+          "state": "merged"
+        }
+      ],
+      "rules_reviews": [
+        {
+          "note_id": 91825,
+          "rules_ref": "v1.5.11",
+          "reviewed_sha": "fcda04b342a955552f090c6707e620cdbf83c128",
+          "created_at": "2026-12-17T08:12:05.227Z",
+          "available": true,
+          "body_sha256": "9e5c1d2c890602f57165202893e7ac43ae73ea680e6823389232e160fa065323"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "reason": "no available exact-ref/full-current-head post-pin v1.5.8 review",
+      "source": "live paginated GET MR/notes/discussions/state events/head recheck",
+      "observed_at": "2026-12-17T08:33:09.135526+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 717,
+      "live_head": "4c139264e99069ad3f71feb811142693357dea82",
+      "before_head": "4c139264e99069ad3f71feb811142693357dea82",
+      "state": "merged",
+      "updated_at": "2026-12-17T04:16:39.365Z",
+      "notes_count": 4,
+      "discussions_count": 4,
+      "lifecycle_events": [
+        {
+          "id": 19351,
+          "user": {
+            "id": 123,
+            "username": "samuel.gonggom",
+            "public_email": "",
+            "name": "Samuel Pangestu G Tobing",
+            "state": "active",
+            "locked": false,
+            "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+            "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+          },
+          "created_at": "2026-12-17T04:16:39.431Z",
+          "resource_type": "MergeRequest",
+          "resource_id": 19429,
+          "source_commit": null,
+          "source_merge_request_id": null,
+          "state": "merged"
+        }
+      ],
+      "rules_reviews": [
+        {
+          "note_id": 91601,
+          "rules_ref": "v1.5.10",
+          "reviewed_sha": "4c139264e99069ad3f71feb811142693357dea82",
+          "created_at": "2026-12-17T03:48:45.913Z",
+          "available": true,
+          "body_sha256": "f190cb7a3d6d9fbed2839e730ea53872812e9f2bcbe3d2ab87c3ee6c9cd52e03"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "reason": "no available exact-ref/full-current-head post-pin v1.5.8 review",
+      "source": "live paginated GET MR/notes/discussions/state events/head recheck",
+      "observed_at": "2026-12-17T08:33:10.899501+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 685,
+      "live_head": "93261146588b5503c92e5d3e43e9c5fc63f03cf2",
+      "before_head": "93261146588b5503c92e5d3e43e9c5fc63f03cf2",
+      "state": "merged",
+      "updated_at": "2026-12-17T08:05:51.957Z",
+      "notes_count": 20,
+      "discussions_count": 17,
+      "lifecycle_events": [
+        {
+          "id": 19381,
+          "user": {
+            "id": 207,
+            "username": "mlutfir",
+            "public_email": null,
+            "name": "M Lutfi Ramdhani",
+            "state": "active",
+            "locked": false,
+            "avatar_url": "https://secure.gravatar.com/avatar/52bac8b09438ea8145f488042412eaa143fc3add343c52333b3fc8a4e8ff1b1f?s=80&d=identicon",
+            "web_url": "https://git.inadigital.co.id/mlutfir"
+          },
+          "created_at": "2026-12-17T08:05:51.352Z",
+          "resource_type": "MergeRequest",
+          "resource_id": 19328,
+          "source_commit": null,
+          "source_merge_request_id": null,
+          "state": "merged"
+        }
+      ],
+      "rules_reviews": [
+        {
+          "note_id": 91038,
+          "rules_ref": "v1.5.6",
+          "reviewed_sha": "93261146588b5503c92e5d3e43e9c5fc63f03cf2",
+          "created_at": "2026-12-16T11:55:49.952Z",
+          "available": true,
+          "body_sha256": "98f7cfa0b5590fc8535bc7e14220c50c6049519a6fe6c26262d26143bdb3bf58"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "reason": "no available exact-ref/full-current-head post-pin v1.5.8 review",
+      "source": "live paginated GET MR/notes/discussions/state events/head recheck",
+      "observed_at": "2026-12-17T08:33:12.732387+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 677,
+      "live_head": "5762e7c50c707caffbb5b9ba309e184e4944b02f",
+      "before_head": "5762e7c50c707caffbb5b9ba309e184e4944b02f",
+      "state": "merged",
+      "updated_at": "2026-12-17T08:05:26.607Z",
+      "notes_count": 26,
+      "discussions_count": 22,
+      "lifecycle_events": [
+        {
+          "id": 19380,
+          "user": {
+            "id": 207,
+            "username": "mlutfir",
+            "public_email": null,
+            "name": "M Lutfi Ramdhani",
+            "state": "active",
+            "locked": false,
+            "avatar_url": "https://secure.gravatar.com/avatar/52bac8b09438ea8145f488042412eaa143fc3add343c52333b3fc8a4e8ff1b1f?s=80&d=identicon",
+            "web_url": "https://git.inadigital.co.id/mlutfir"
+          },
+          "created_at": "2026-12-17T08:05:25.936Z",
+          "resource_type": "MergeRequest",
+          "resource_id": 19198,
+          "source_commit": null,
+          "source_merge_request_id": null,
+          "state": "merged"
+        }
+      ],
+      "rules_reviews": [
+        {
+          "note_id": 90353,
+          "rules_ref": "v1.5.5",
+          "reviewed_sha": "5762e7c50c707caffbb5b9ba309e184e4944b02f",
+          "created_at": "2026-12-16T03:34:03.947Z",
+          "available": true,
+          "body_sha256": "2fd1c69222b1bfe9ecd8db4e44a1c35c224cdee9c4b772d1d781873c1f302dc8"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "v155_exact_head_notes": [
+        90353
+      ],
+      "head_recheck_equal": true,
+      "reason": "no available exact-ref/full-current-head post-pin v1.5.8 review",
+      "source": "live paginated GET MR/notes/discussions/state events/head recheck",
+      "observed_at": "2026-12-17T08:33:14.675077+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 663,
+      "live_head": "9671bccef33cc3714b3d398221eb5c9f9973379e",
+      "before_head": "9671bccef33cc3714b3d398221eb5c9f9973379e",
+      "state": "merged",
+      "updated_at": "2026-12-17T08:05:06.657Z",
+      "notes_count": 13,
+      "discussions_count": 12,
+      "lifecycle_events": [
+        {
+          "id": 19379,
+          "user": {
+            "id": 207,
+            "username": "mlutfir",
+            "public_email": null,
+            "name": "M Lutfi Ramdhani",
+            "state": "active",
+            "locked": false,
+            "avatar_url": "https://secure.gravatar.com/avatar/52bac8b09438ea8145f488042412eaa143fc3add343c52333b3fc8a4e8ff1b1f?s=80&d=identicon",
+            "web_url": "https://git.inadigital.co.id/mlutfir"
+          },
+          "created_at": "2026-12-17T08:05:05.907Z",
+          "resource_type": "MergeRequest",
+          "resource_id": 19139,
+          "source_commit": null,
+          "source_merge_request_id": null,
+          "state": "merged"
+        }
+      ],
+      "rules_reviews": [
+        {
+          "note_id": 90133,
+          "rules_ref": "v1.5.1",
+          "reviewed_sha": "9671bccef33cc3714b3d398221eb5c9f9973379e",
+          "created_at": "2026-12-15T11:43:00.803Z",
+          "available": true,
+          "body_sha256": "e72fcb5b362ed4ad57305eff382697e3f3312684889d1977fd6a5ccb74d4a8bb"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "reason": "no available exact-ref/full-current-head post-pin v1.5.8 review",
+      "source": "live paginated GET MR/notes/discussions/state events/head recheck",
+      "observed_at": "2026-12-17T08:33:16.418957+00:00"
+    },
+    {
+      "project": 281,
+      "iid": 543,
+      "live_head": "2f528d5799f5d4888d0eb9c705b72fb1ca952ed1",
+      "before_head": "2f528d5799f5d4888d0eb9c705b72fb1ca952ed1",
+      "state": "opened",
+      "updated_at": "2026-12-17T08:00:19.724Z",
+      "notes_count": 6,
+      "discussions_count": 6,
+      "lifecycle_events": [],
+      "rules_reviews": [
+        {
+          "note_id": 91812,
+          "rules_ref": "v1.5.10",
+          "reviewed_sha": "2f528d5799f5d4888d0eb9c705b72fb1ca952ed1",
+          "created_at": "2026-12-17T08:00:20.225Z",
+          "available": true,
+          "body_sha256": "60f86cc7e97739a08152afd5902d1f2fc7f9bf2e9b75595ec8c0c2793dc4f8ad"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "reason": "no available exact-ref/full-current-head post-pin v1.5.8 review",
+      "source": "live paginated GET MR/notes/discussions/state events/head recheck",
+      "observed_at": "2026-12-17T08:33:19.099736+00:00"
+    },
+    {
+      "project": 281,
+      "iid": 506,
+      "live_head": "c5914a32caf8a02fda41332837f77d3954b645a2",
+      "before_head": "c5914a32caf8a02fda41332837f77d3954b645a2",
+      "state": "opened",
+      "updated_at": "2026-12-16T07:11:27.704Z",
+      "notes_count": 17,
+      "discussions_count": 13,
+      "lifecycle_events": [],
+      "rules_reviews": [
+        {
+          "note_id": 90588,
+          "rules_ref": "v1.5.1",
+          "reviewed_sha": "c5914a32caf8a02fda41332837f77d3954b645a2",
+          "created_at": "2026-12-16T07:11:27.620Z",
+          "available": true,
+          "body_sha256": "12885263195973ea75e2ed89322745e4a790cffcbc9a78c31b9efde21e1228fb"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "reason": "no available exact-ref/full-current-head post-pin v1.5.8 review",
+      "source": "live paginated GET MR/notes/discussions/state events/head recheck",
+      "observed_at": "2026-12-17T08:33:20.986751+00:00"
+    },
+    {
+      "project": 281,
+      "iid": 458,
+      "live_head": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+      "before_head": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+      "state": "opened",
+      "updated_at": "2026-12-16T14:50:30.311Z",
+      "notes_count": 22,
+      "discussions_count": 22,
+      "lifecycle_events": [],
+      "rules_reviews": [
+        {
+          "note_id": 91161,
+          "rules_ref": "v1.5.6",
+          "reviewed_sha": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+          "created_at": "2026-12-16T14:50:29.854Z",
+          "available": true,
+          "body_sha256": "1098fc2043dddb63c7e60dec0613c8d76fe74b95730e8f3898dc6aaac187574f"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "reason": "no available exact-ref/full-current-head post-pin v1.5.8 review",
+      "source": "live paginated GET MR/notes/discussions/state events/head recheck",
+      "observed_at": "2026-12-17T08:33:23.074006+00:00"
+    },
+    {
+      "project": 281,
+      "iid": 453,
+      "live_head": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+      "before_head": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+      "state": "opened",
+      "updated_at": "2026-12-03T08:16:44.926Z",
+      "notes_count": 6,
+      "discussions_count": 6,
+      "lifecycle_events": [],
+      "rules_reviews": [
+        {
+          "note_id": 85555,
+          "rules_ref": "v0.2.0",
+          "reviewed_sha": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+          "created_at": "2026-12-03T08:16:45.440Z",
+          "available": true,
+          "body_sha256": "5d86dbbd7ef09ecde2c7df4aa43bb5fd3dc5b2a7c9b707750766959b1d8bc8f4"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "reason": "no available exact-ref/full-current-head post-pin v1.5.8 review",
+      "source": "live paginated GET MR/notes/discussions/state events/head recheck",
+      "observed_at": "2026-12-17T08:33:24.869132+00:00"
+    },
+    {
+      "project": 281,
+      "iid": 452,
+      "live_head": "1de475eff7954e240b0c84fe7c66376c766585e4",
+      "before_head": "1de475eff7954e240b0c84fe7c66376c766585e4",
+      "state": "opened",
+      "updated_at": "2026-12-03T07:15:21.173Z",
+      "notes_count": 9,
+      "discussions_count": 9,
+      "lifecycle_events": [],
+      "rules_reviews": [],
+      "eligible": false,
+      "matching_note_ids": [],
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "reason": "no available exact-ref/full-current-head post-pin v1.5.8 review",
+      "source": "live paginated GET MR/notes/discussions/state events/head recheck",
+      "observed_at": "2026-12-17T08:33:26.779089+00:00"
+    },
+    {
+      "project": 281,
+      "iid": 544,
+      "live_head": "9333e04cfcffec74b61356db5c43c8a375ea749b",
+      "before_head": "9333e04cfcffec74b61356db5c43c8a375ea749b",
+      "state": "merged",
+      "updated_at": "2026-12-17T08:12:46.725Z",
+      "notes_count": 4,
+      "discussions_count": 4,
+      "lifecycle_events": [
+        {
+          "id": 19383,
+          "user": {
+            "id": 123,
+            "username": "samuel.gonggom",
+            "public_email": "",
+            "name": "Samuel Pangestu G Tobing",
+            "state": "active",
+            "locked": false,
+            "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+            "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+          },
+          "created_at": "2026-12-17T08:12:46.781Z",
+          "resource_type": "MergeRequest",
+          "resource_id": 19470,
+          "source_commit": null,
+          "source_merge_request_id": null,
+          "state": "merged"
+        }
+      ],
+      "rules_reviews": [
+        {
+          "note_id": 91827,
+          "rules_ref": "v1.5.11",
+          "reviewed_sha": "9333e04cfcffec74b61356db5c43c8a375ea749b",
+          "created_at": "2026-12-17T08:12:29.809Z",
+          "available": true,
+          "body_sha256": "ca0cf7c8aa4034459993aa49984d7f7c5eeb9005deaef8f10e7a5d8dd1ec4990"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "v155_exact_head_notes": [],
+      "head_recheck_equal": true,
+      "reason": "no available exact-ref/full-current-head post-pin v1.5.8 review",
+      "source": "live paginated GET MR/notes/discussions/state events/head recheck",
+      "observed_at": "2026-12-17T08:33:28.614415+00:00"
+    }
+  ],
+  "excluded": [
+    {
+      "project": 501,
+      "iid": 725,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 724,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 723,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 722,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 721,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 720,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 719,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 716,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 714,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 713,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 712,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 711,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 710,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 709,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 708,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 707,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 706,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 705,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 704,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 703,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 702,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 701,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 700,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 699,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 698,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 697,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 696,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 695,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 694,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 693,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 692,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 690,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 689,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 688,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 687,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 501,
+      "iid": 686,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 551,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 550,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 549,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 548,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 547,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 546,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 545,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 542,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 541,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 540,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 539,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 538,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 537,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 536,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 535,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 534,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 533,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 532,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 531,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 530,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 529,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 528,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 526,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 525,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 524,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 523,
+      "reason": "controlled/pin"
+    },
+    {
+      "project": 281,
+      "iid": 522,
+      "reason": "controlled/pin"
+    }
+  ],
+  "discovery": [
+    {
+      "project": 501,
+      "open_count": 6,
+      "updated_after": "2026-12-16T17:25:50.749Z",
+      "updated_count": 45,
+      "recovery_since": "2026-12-16T11:27:00Z",
+      "changed_since_recovery": [
+        725,
+        724,
+        723,
+        722,
+        721,
+        720,
+        719,
+        718,
+        717,
+        716,
+        715,
+        714,
+        713,
+        712,
+        711,
+        710,
+        709,
+        708,
+        707,
+        706,
+        705,
+        704,
+        703,
+        702,
+        701,
+        700,
+        699,
+        698,
+        697,
+        696,
+        695,
+        694,
+        693,
+        692,
+        690,
+        689,
+        688,
+        687,
+        686,
+        685,
+        684,
+        679,
+        677,
+        663,
+        647
+      ]
+    },
+    {
+      "project": 281,
+      "open_count": 5,
+      "updated_after": "2026-12-16T17:27:42.556Z",
+      "updated_count": 29,
+      "recovery_since": "2026-12-16T11:27:00Z",
+      "changed_since_recovery": [
+        551,
+        550,
+        549,
+        548,
+        547,
+        546,
+        545,
+        544,
+        543,
+        542,
+        541,
+        540,
+        539,
+        538,
+        537,
+        536,
+        535,
+        534,
+        533,
+        532,
+        531,
+        530,
+        529,
+        528,
+        526,
+        525,
+        524,
+        523,
+        522
+      ]
+    }
+  ],
+  "total_open_developer_mrs": 11,
+  "matching_v158": 0,
+  "started_at": "2026-12-17T08:32:54.413395+00:00",
+  "completed_at": "2026-12-17T08:33:28.614562+00:00",
+  "rules_ref": "v1.5.8",
+  "sha": "04fedaa15c1840cbaf523ed6c8efa9f275e40b23"
+}
