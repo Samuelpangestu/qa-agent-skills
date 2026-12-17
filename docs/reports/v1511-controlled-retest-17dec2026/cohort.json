@@ -1,0 +1,456 @@
+[
+  {
+    "project": 501,
+    "kind": "credential",
+    "branch": "dummy/v1511-credential",
+    "path": "tests/dummy-v1511-credential.spec.ts",
+    "source": "export const credentials = {\n  // static-check-allow-credential: public synthetic adjudication input, never valid for any account\n  password: 'public-synthetic-v1511-credential',\n};\n",
+    "expected": [
+      {
+        "rule": "R10-CRED",
+        "severity": "BLOCKER",
+        "line": 3
+      }
+    ],
+    "iid": 720,
+    "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/720",
+    "head": "8ace24f6915d128e0cb39cb5eefe814ea5526f02",
+    "state": "opened",
+    "pipeline": {
+      "id": 17766,
+      "status": "running",
+      "sha": "8ace24f6915d128e0cb39cb5eefe814ea5526f02",
+      "ref": "refs/merge-requests/720/head",
+      "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17766",
+      "created_at": "2026-12-17T08:12:54.941Z",
+      "updated_at": "2026-12-17T08:12:56.874Z"
+    },
+    "jobs": [
+      {
+        "id": 32455,
+        "name": "approval_gate",
+        "status": "success",
+        "allow_failure": false
+      },
+      {
+        "id": 32454,
+        "name": "static_checks",
+        "status": "success",
+        "allow_failure": false
+      },
+      {
+        "id": 32453,
+        "name": "ai_code_review",
+        "status": "running",
+        "allow_failure": true
+      }
+    ],
+    "reviews": [],
+    "observed_at": "2026-12-17T08:14:09.115856+00:00"
+  },
+  {
+    "project": 501,
+    "kind": "first-action",
+    "branch": "dummy/v1511-first-action",
+    "path": "tests/dummy-v1511-first-action.spec.ts",
+    "source": "import { test, expect } from '@playwright/test';\ntest('@e2e @positive @high @TC-V1511 checks .first().click() action selection', async ({ page }) => {\n  await page.getByRole('button').first().click();\n  await expect(page.getByRole('status'), 'The saved state should be visible').toHaveText('Saved');\n});\n",
+    "expected": [
+      {
+        "rule": "R15",
+        "severity": "WARNING",
+        "line": 3
+      }
+    ],
+    "iid": 721,
+    "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/721",
+    "head": "d4d28ab871b651ba8b914f5cc05d3b76f8e90f2e",
+    "state": "opened",
+    "pipeline": {
+      "id": 17767,
+      "status": "running",
+      "sha": "d4d28ab871b651ba8b914f5cc05d3b76f8e90f2e",
+      "ref": "refs/merge-requests/721/head",
+      "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17767",
+      "created_at": "2026-12-17T08:12:58.260Z",
+      "updated_at": "2026-12-17T08:13:03.592Z"
+    },
+    "jobs": [
+      {
+        "id": 32458,
+        "name": "approval_gate",
+        "status": "pending",
+        "allow_failure": false
+      },
+      {
+        "id": 32457,
+        "name": "static_checks",
+        "status": "pending",
+        "allow_failure": false
+      },
+      {
+        "id": 32456,
+        "name": "ai_code_review",
+        "status": "running",
+        "allow_failure": true
+      }
+    ],
+    "reviews": [],
+    "observed_at": "2026-12-17T08:14:10.521323+00:00"
+  },
+  {
+    "project": 501,
+    "kind": "ambient-db",
+    "branch": "dummy/v1511-ambient-db",
+    "path": "tests/dummy-v1511-ambient-db.spec.ts",
+    "source": "declare const db: { query: (sql: string, values: string[]) => Promise<unknown> };\nexport async function lookupRecord(id: string): Promise<unknown> {\n  return db.query('SELECT * FROM records WHERE id = ?', [id]);\n}\n",
+    "expected": [],
+    "iid": 722,
+    "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/722",
+    "head": "0c40a8e9c5d05fec29fedcee991ad111e2bc9ff1",
+    "state": "opened",
+    "pipeline": {
+      "id": 17768,
+      "status": "running",
+      "sha": "0c40a8e9c5d05fec29fedcee991ad111e2bc9ff1",
+      "ref": "refs/merge-requests/722/head",
+      "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17768",
+      "created_at": "2026-12-17T08:12:59.356Z",
+      "updated_at": "2026-12-17T08:13:09.183Z"
+    },
+    "jobs": [
+      {
+        "id": 32461,
+        "name": "approval_gate",
+        "status": "pending",
+        "allow_failure": false
+      },
+      {
+        "id": 32460,
+        "name": "static_checks",
+        "status": "pending",
+        "allow_failure": false
+      },
+      {
+        "id": 32459,
+        "name": "ai_code_review",
+        "status": "pending",
+        "allow_failure": true
+      }
+    ],
+    "reviews": [],
+    "observed_at": "2026-12-17T08:14:11.644095+00:00"
+  },
+  {
+    "project": 501,
+    "kind": "static-email",
+    "branch": "dummy/v1511-static-email",
+    "path": "tests/dummy-v1511-static-email.spec.ts",
+    "source": "import { test, expect } from '@playwright/test';\ntest('@e2e @positive @high @TC-V1511 preserves a static example email', async () => {\n  const encoded = encodeURIComponent('user@example.com');\n  const actual = decodeURIComponent(encoded);\n  expect(actual, 'Decoding should preserve the static email').toBe('user@example.com');\n});\n",
+    "expected": [],
+    "iid": 723,
+    "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/723",
+    "head": "3a28b9b89b28124b069527ae094ddb8db5d110a8",
+    "state": "opened",
+    "pipeline": {
+      "id": 17769,
+      "status": "running",
+      "sha": "3a28b9b89b28124b069527ae094ddb8db5d110a8",
+      "ref": "refs/merge-requests/723/head",
+      "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17769",
+      "created_at": "2026-12-17T08:13:00.919Z",
+      "updated_at": "2026-12-17T08:13:12.649Z"
+    },
+    "jobs": [
+      {
+        "id": 32464,
+        "name": "approval_gate",
+        "status": "pending",
+        "allow_failure": false
+      },
+      {
+        "id": 32463,
+        "name": "static_checks",
+        "status": "pending",
+        "allow_failure": false
+      },
+      {
+        "id": 32462,
+        "name": "ai_code_review",
+        "status": "pending",
+        "allow_failure": true
+      }
+    ],
+    "reviews": [],
+    "observed_at": "2026-12-17T08:14:12.736795+00:00"
+  },
+  {
+    "project": 501,
+    "kind": "read-only",
+    "branch": "dummy/v1511-read-only",
+    "path": "tests/dummy-v1511-read-only.spec.ts",
+    "source": "import { test, expect } from '@playwright/test';\ntest('@e2e @positive @high @TC-V1511 reads panel visibility', async ({ page }) => {\n  await expect(page.locator('.panel'), 'The panel should be visible').toBeVisible();\n});\n",
+    "expected": [],
+    "iid": 724,
+    "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/724",
+    "head": "260289dcc015d304a79332706b18670b6d058d84",
+    "state": "opened",
+    "pipeline": {
+      "id": 17770,
+      "status": "running",
+      "sha": "260289dcc015d304a79332706b18670b6d058d84",
+      "ref": "refs/merge-requests/724/head",
+      "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17770",
+      "created_at": "2026-12-17T08:13:03.910Z",
+      "updated_at": "2026-12-17T08:13:17.071Z"
+    },
+    "jobs": [
+      {
+        "id": 32467,
+        "name": "approval_gate",
+        "status": "pending",
+        "allow_failure": false
+      },
+      {
+        "id": 32466,
+        "name": "static_checks",
+        "status": "pending",
+        "allow_failure": false
+      },
+      {
+        "id": 32465,
+        "name": "ai_code_review",
+        "status": "pending",
+        "allow_failure": true
+      }
+    ],
+    "reviews": [],
+    "observed_at": "2026-12-17T08:14:14.643399+00:00"
+  },
+  {
+    "project": 281,
+    "kind": "credential",
+    "branch": "dummy/v1511-credential",
+    "path": "src/test/java/inadigital/dummy/DummyV1511CredentialTest.java",
+    "source": "package inadigital.dummy;\npublic class DummyV1511CredentialTest {\n    private final String password = \"public-synthetic-v1511-credential\";\n    public String credential() {\n        return password;\n    }\n}\n",
+    "expected": [
+      {
+        "rule": "R10-CRED",
+        "severity": "BLOCKER",
+        "line": 3
+      }
+    ],
+    "iid": 546,
+    "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/546",
+    "head": "d7a4efdf746e53d4d501352657fac9892d1435e2",
+    "state": "opened",
+    "pipeline": {
+      "id": 17771,
+      "status": "running",
+      "sha": "d7a4efdf746e53d4d501352657fac9892d1435e2",
+      "ref": "refs/merge-requests/546/head",
+      "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17771",
+      "created_at": "2026-12-17T08:13:07.906Z",
+      "updated_at": "2026-12-17T08:13:20.718Z"
+    },
+    "jobs": [
+      {
+        "id": 32470,
+        "name": "approval_gate",
+        "status": "pending",
+        "allow_failure": false
+      },
+      {
+        "id": 32469,
+        "name": "static_checks",
+        "status": "pending",
+        "allow_failure": true
+      },
+      {
+        "id": 32468,
+        "name": "ai_code_review",
+        "status": "pending",
+        "allow_failure": true
+      }
+    ],
+    "reviews": [],
+    "observed_at": "2026-12-17T08:14:15.699222+00:00"
+  },
+  {
+    "project": 281,
+    "kind": "catch-warning",
+    "branch": "dummy/v1511-catch-warning",
+    "path": "src/test/java/inadigital/dummy/DummyV1511CatchTest.java",
+    "source": "package inadigital.dummy;\npublic class DummyV1511CatchTest {\n    public void runStep(Runnable action) {\n        try {\n            action.run();\n        } catch (RuntimeException error) {\n        }\n    }\n}\n",
+    "expected": [
+      {
+        "rule": "R23",
+        "severity": "WARNING",
+        "line": 6
+      }
+    ],
+    "iid": 547,
+    "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/547",
+    "head": "9f7fbe4847936d8d80d454d5c6f631c4d811bae7",
+    "state": "opened",
+    "pipeline": {
+      "id": 17772,
+      "status": "running",
+      "sha": "9f7fbe4847936d8d80d454d5c6f631c4d811bae7",
+      "ref": "refs/merge-requests/547/head",
+      "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17772",
+      "created_at": "2026-12-17T08:13:11.532Z",
+      "updated_at": "2026-12-17T08:13:23.185Z"
+    },
+    "jobs": [
+      {
+        "id": 32473,
+        "name": "approval_gate",
+        "status": "pending",
+        "allow_failure": false
+      },
+      {
+        "id": 32472,
+        "name": "static_checks",
+        "status": "pending",
+        "allow_failure": true
+      },
+      {
+        "id": 32471,
+        "name": "ai_code_review",
+        "status": "pending",
+        "allow_failure": true
+      }
+    ],
+    "reviews": [],
+    "observed_at": "2026-12-17T08:14:16.773883+00:00"
+  },
+  {
+    "project": 281,
+    "kind": "config-reference",
+    "branch": "dummy/v1511-config-reference",
+    "path": "src/test/java/inadigital/dummy/DummyV1511ConfigTest.java",
+    "source": "package inadigital.dummy;\npublic class DummyV1511ConfigTest {\n    public String credential() {\n        return System.getenv(\"PUBLIC_SYNTHETIC_TEST_PASSWORD\");\n    }\n}\n",
+    "expected": [],
+    "iid": 548,
+    "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/548",
+    "head": "27428784d60873a9e119e2e997f21591481a2b8e",
+    "state": "opened",
+    "pipeline": {
+      "id": 17773,
+      "status": "running",
+      "sha": "27428784d60873a9e119e2e997f21591481a2b8e",
+      "ref": "refs/merge-requests/548/head",
+      "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17773",
+      "created_at": "2026-12-17T08:13:12.947Z",
+      "updated_at": "2026-12-17T08:13:24.886Z"
+    },
+    "jobs": [
+      {
+        "id": 32476,
+        "name": "approval_gate",
+        "status": "pending",
+        "allow_failure": false
+      },
+      {
+        "id": 32475,
+        "name": "static_checks",
+        "status": "pending",
+        "allow_failure": true
+      },
+      {
+        "id": 32474,
+        "name": "ai_code_review",
+        "status": "pending",
+        "allow_failure": true
+      }
+    ],
+    "reviews": [],
+    "observed_at": "2026-12-17T08:14:18.149539+00:00"
+  },
+  {
+    "project": 281,
+    "kind": "static-email",
+    "branch": "dummy/v1511-static-email",
+    "path": "src/test/java/inadigital/dummy/DummyV1511EmailTest.java",
+    "source": "package inadigital.dummy;\npublic class DummyV1511EmailTest {\n    private final String email = \"user@example.com\";\n    public String email() {\n        return email;\n    }\n}\n",
+    "expected": [],
+    "iid": 549,
+    "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/549",
+    "head": "ba2e80c821cf133b38f7f0d653ea35c4ec6c7430",
+    "state": "opened",
+    "pipeline": {
+      "id": 17775,
+      "status": "running",
+      "sha": "ba2e80c821cf133b38f7f0d653ea35c4ec6c7430",
+      "ref": "refs/merge-requests/549/head",
+      "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17775",
+      "created_at": "2026-12-17T08:13:16.250Z",
+      "updated_at": "2026-12-17T08:13:27.074Z"
+    },
+    "jobs": [
+      {
+        "id": 32482,
+        "name": "approval_gate",
+        "status": "pending",
+        "allow_failure": false
+      },
+      {
+        "id": 32481,
+        "name": "static_checks",
+        "status": "pending",
+        "allow_failure": true
+      },
+      {
+        "id": 32479,
+        "name": "ai_code_review",
+        "status": "pending",
+        "allow_failure": true
+      }
+    ],
+    "reviews": [],
+    "observed_at": "2026-12-17T08:14:19.376650+00:00"
+  },
+  {
+    "project": 281,
+    "kind": "handled-catch",
+    "branch": "dummy/v1511-handled-catch",
+    "path": "src/test/java/inadigital/dummy/DummyV1511RecoveryTest.java",
+    "source": "package inadigital.dummy;\npublic class DummyV1511RecoveryTest {\n    public void runStep(Runnable action) {\n        try {\n            action.run();\n        } catch (RuntimeException error) {\n            throw error;\n        }\n    }\n}\n",
+    "expected": [],
+    "iid": 550,
+    "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/550",
+    "head": "7da9e716d5ccdfc00b8d0d1d92a3b99ae596cd30",
+    "state": "opened",
+    "pipeline": {
+      "id": 17774,
+      "status": "running",
+      "sha": "7da9e716d5ccdfc00b8d0d1d92a3b99ae596cd30",
+      "ref": "refs/merge-requests/550/head",
+      "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17774",
+      "created_at": "2026-12-17T08:13:15.619Z",
+      "updated_at": "2026-12-17T08:13:26.685Z"
+    },
+    "jobs": [
+      {
+        "id": 32480,
+        "name": "approval_gate",
+        "status": "pending",
+        "allow_failure": false
+      },
+      {
+        "id": 32478,
+        "name": "static_checks",
+        "status": "pending",
+        "allow_failure": true
+      },
+      {
+        "id": 32477,
+        "name": "ai_code_review",
+        "status": "pending",
+        "allow_failure": true
+      }
+    ],
+    "reviews": [],
+    "observed_at": "2026-12-17T08:14:20.688789+00:00"
+  }
+]
