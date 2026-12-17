@@ -662,3 +662,13 @@ Sixth hourly fire under v1.5.8, `f2ee8f00` binding unchanged. Mandatory batch ra
 Batas: GET-only, no mutation; no credentials/OTP/tokens; 281!466 and HariBahagia untouched; hourly schedule/binding unchanged.
 
 Outbox: `outbox/v158-monitor-063213-17dec2026.md`.
+
+## 17 Dec 2026, 07:32 WIB: scheduled task f406bd99 — v1.5.8 hourly cycle 7, n=0 unchanged
+
+Seventh hourly fire under v1.5.8, `f2ee8f00` binding unchanged. Mandatory batch ran clean: `batch_complete: true` (heartbeat authoritative), thread/task binding matched, fresh report+inventory sha256-verified. Same n=0 result, identical heads to prior cycles. Gate scorecard unchanged: 0/7 proven (0%), NO-GO insufficient evidence.
+
+Observed in passing (not this task's scope): a `v1.5.9` release and pin already landed (`281!530` merged `b6aafedc`, `501!696` merged `f8d89c31`, both `.gitlab-ci.yml` confirmed `QA_RULES_REF=v1.5.9`). Its own controlled-dummy adjudication (`docs/reports/v158-scorecard-pre-adjudikasi-status/ADJUDIKASI-FINAL.md`, PR#156) found **2/6 gates FAIL** (detection 93.75% < 95%, 1 missed BLOCKER — R10-CRED on a `page.fill()`-based credential literal in `501!699`) — explicitly **not PASS**. This is the separate controlled-acceptance stratum, not organic; not acted on here since this task's mandate is v1.5.8 organic monitoring until its own prompt is bumped.
+
+Batas: GET-only, no mutation; no credentials/OTP/tokens; 281!466 and HariBahagia untouched; hourly schedule/binding unchanged.
+
+Outbox: `outbox/v158-monitor-073214-17dec2026.md`.
