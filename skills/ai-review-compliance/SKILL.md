@@ -109,6 +109,15 @@ Every MR must have an evidence section:
 - ❌ Don't force ACCOUNT_ for device ID or non-account data
 - ✅ Check env/Sheets/core getter mechanism before requesting new key
 
+**R10-CRED: Hardcoded Credentials (BLOCKER)**
+- 🔴 BLOCKER for literal credential values in source code (password, secret, api_key, token)
+- ✅ Use environment variables, config resolvers, or secret management
+- ✅ Placeholder values like `{ACCOUNT_PORTAL_PASSWORD}` are NOT credentials
+- ✅ Gateway redaction markers like `[PASSWORD_QUOTED_REDACTED]`, `REDACTED`, `***`, `<redacted>` are NOT credentials — they are exempt
+- ❌ Comment marker `static-check-allow-credential` is for static analysis tools ONLY, NOT for AI review exemption
+- ❌ Do NOT treat files with `static-check-allow-credential` as safe if they contain real credential values
+- ✅ AI review must detect real hardcoded credentials regardless of static-check markers
+
 ### R11: Exact Error Message
 **SUGGESTION** — author chooses exact vs substring according to contract.
 
@@ -146,6 +155,12 @@ When rerunning:
 
 ✅ Read entire scenario and helpers before judging
 ❌ Status code/schema alone doesn't necessarily prove filter/permission/status change behavior
+
+**Anti-FP rules (v1.5.13):**
+- A test with ANY `expect()`, `assert()`, or `.should()` call is NOT vacuous. Only flag tests with ZERO assertion calls.
+- `expect(value).toBeGreaterThan(0)` is a meaningful assertion — do NOT flag as R17.
+- `assertNotNull(x)`, `assertTrue(x > 0)`, `assertFalse(x.isEmpty())` are meaningful — do NOT flag.
+- Only flag: test body has no `expect`/`assert`/`.should`/`assertNotNull`/`assertTrue`/`assertFalse` at all.
 
 ### R18: Default Timeout in Helpers
 **WARNING** for every change to default page timeout mid-helper.

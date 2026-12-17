@@ -176,23 +176,23 @@ def check_hardcoded_credentials(content: str, filepath: str) -> List[Finding]:
 
 
 def check_vacuous_assertion(content: str, filepath: str) -> List[Finding]:
-    """R17: Check for tests without meaningful assertions"""
+    """R17: Check for tests without meaningful assertions.
+    
+    A test is vacuous if it has NO assertion calls at all (expect, assert, should).
+    Tests with meaningful assertions (toBeGreaterThan, toEqual, toBe, etc.) are NOT vacuous.
+    """
     findings = []
     
-    # Find test functions - match test/it with name and async function
-    # Handles both: test('name', async ({ page }) => { and test('name', async () => {
     test_pattern = re.compile(r'(test|it)\s*\([^,]+,\s*async\s*\([^)]*\)\s*=>\s*\{', re.IGNORECASE)
     
     for match in test_pattern.finditer(content):
-        # Find the end of this test function (simplified: next 50 lines)
         start = match.end()
         end = content.find('\n});', start)
         if end == -1:
-            end = start + 2000  # Fallback
+            end = start + 2000
         
         test_body = content[start:end]
         
-        # Check for assertions
         has_assertion = (
             'expect(' in test_body or
             'await expect(' in test_body or
@@ -644,7 +644,11 @@ def check_missing_return_type(content: str, filepath: str) -> List[Finding]:
 
 
 def check_unused_imports_typescript(content: str, filepath: str) -> List[Finding]:
-    """CODE-QUAL-001: Check for unused imports in TypeScript files"""
+    """CODE-QUAL-001: Check for unused imports in TypeScript files.
+    
+    Framework imports like 'expect', 'test', 'describe' from test frameworks are NOT unused
+    if they are used in assertions or test definitions. Count actual usage in code.
+    """
     findings = []
     
     if not (filepath.endswith('.ts') or filepath.endswith('.tsx')):
@@ -658,12 +662,10 @@ def check_unused_imports_typescript(content: str, filepath: str) -> List[Finding
         if stripped.startswith('//') or stripped.startswith('/*') or stripped.startswith('*'):
             continue
         
-        # Match named imports: import { X, Y } from '...'
         named_import_match = re.search(r'import\s+(?:type\s+)?{([^}]+)}\s+from', line)
         if named_import_match:
             imports = [imp.strip() for imp in named_import_match.group(1).split(',')]
             
-            # Remove this import line from content for usage counting
             content_without_import = '\n'.join(lines[:i-1] + lines[i:])
             
             for imp in imports:
@@ -674,7 +676,6 @@ def check_unused_imports_typescript(content: str, filepath: str) -> List[Finding
                 if not clean_imp:
                     continue
                 
-                # Count usage in code (excluding import line)
                 import_pattern = re.compile(r'\b' + re.escape(clean_imp) + r'\b')
                 usage_count = len(import_pattern.findall(content_without_import))
                 
@@ -689,7 +690,6 @@ def check_unused_imports_typescript(content: str, filepath: str) -> List[Finding
                         suggestion=f"Remove unused import: '{clean_imp}'"
                     ))
         
-        # Match default imports: import X from '...'
         default_import_match = re.search(r'import\s+(\w+)\s+from\s+[\'"]', line)
         if default_import_match and not named_import_match:
             default_imp = default_import_match.group(1)
@@ -697,10 +697,8 @@ def check_unused_imports_typescript(content: str, filepath: str) -> List[Finding
             if default_imp in ['type', 'React']:
                 continue
             
-            # Remove this import line from content for usage counting
             content_without_import = '\n'.join(lines[:i-1] + lines[i:])
             
-            # Count usage in code (excluding import line)
             import_pattern = re.compile(r'\b' + re.escape(default_imp) + r'\b')
             usage_count = len(import_pattern.findall(content_without_import))
             
