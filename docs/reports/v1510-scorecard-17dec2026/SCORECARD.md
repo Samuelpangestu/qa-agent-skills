@@ -154,13 +154,17 @@ The v1.5.10 release notes claim to fix the R10-CRED UI-fill gap. Verified:
 
 ## 8. Cleanup Actions
 
-Pending after scorecard publication:
-- [ ] Close 501!716
-- [ ] Close 281!542
-- [ ] Delete branch `dummy/v1.5.10-adjudication` from 501
-- [ ] Delete branch `dummy/v1.5.10-adjudication` from 281
-- [ ] Update Confluence page 1315766275
-- [ ] Report to Pingu via outbox+handoff
+Completed 2026-12-17 ~13:00 WIB:
+- [x] Close 501!716 (closed)
+- [x] Close 281!542 (closed)
+- [x] Delete branch `dummy/v1.5.10-adjudication` from 501 (deleted, 404)
+- [x] Delete branch `dummy/v1.5.10-adjudication` from 281 (deleted, 404)
+- [x] Update Confluence page 1315766275 (v1.5.10 section added; full restore pending)
+- [x] Report to Pingu via outbox+handoff (handoff report written)
+
+**Remaining notes:**
+- Branches `dummy/v1510-retest-clean-1` and `dummy/v1510-retest-clean-2` still exist in 501 and 281 (no MRs created, used for CLI retest only).
+- Confluence page 1315766275 currently shows only v1.5.10 section (211 words). Full restore of 26 sections blocked by API size limit; manual restore runbook documented in handoff report.
 
 ---
 
