@@ -748,3 +748,11 @@ Observed in passing (not this task's scope): release-owner thread has closed a v
 Batas: GET-only, no mutation; no credentials/OTP/tokens; 281!466 and HariBahagia untouched; hourly schedule/binding unchanged.
 
 Outbox: `outbox/v158-monitor-153241-17dec2026.md`.
+
+## 17 Dec 2026, 16:32 WIB: scheduled task f406bd99 — v1.5.8 hourly cycle 16, n=0 unchanged
+
+Sixteenth hourly fire under v1.5.8, `f2ee8f00` binding unchanged. Mandatory batch ran clean on the first attempt: `batch_complete: true` (heartbeat authoritative), thread/task binding matched, fresh report+inventory sha256-verified. Same n=0 result, identical heads to prior cycles. Gate scorecard unchanged: 0/7 proven (0%), NO-GO insufficient evidence.
+
+Batas: GET-only, no mutation; no credentials/OTP/tokens; 281!466 and HariBahagia untouched; hourly schedule/binding unchanged.
+
+Outbox: `outbox/v158-monitor-163244-17dec2026.md`.
