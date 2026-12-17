@@ -36,6 +36,11 @@ BLOCKER = "BLOCKER"
 WARNING = "WARNING"
 SUGGESTION = "SUGGESTION"
 
+# Playwright methods that mutate/interact with an element, as opposed to reading it
+# (toBeVisible, innerText, count, ...). Shared by the R15 action-locator checks.
+ACTION_METHODS = ['click', 'fill', 'check', 'uncheck', 'selectOption', 'press', 'type',
+                   'hover', 'focus', 'dblclick', 'tap', 'dragTo']
+
 
 class Finding:
     def __init__(self, rule_id: str, severity: str, title: str, location: str, evidence: str, impact: str, suggestion: str):
@@ -136,8 +141,20 @@ def check_hardcoded_urls(content: str, filepath: str) -> List[Finding]:
     return findings
 
 
+def _credential_value_is_exempt(value: str) -> bool:
+    """Config references, gateway redactions and deliberate invalid auth data
+    are not evidence of a literal credential."""
+    if not value or '${' in value or re.fullmatch(r'\{[A-Z][A-Z0-9_]*\}|<[\w]+>', value):
+        return True
+    if re.fullmatch(r'\[?(?:[A-Z_]*REDACTED)\]?|\*{3}|<redacted>', value, re.IGNORECASE):
+        return True
+    if value.lower() in {'wrong-password', 'invalid', 'expired-token', 'dummy-token', 'fake-api-key', 'placeholder'}:
+        return True
+    return False
+
+
 def check_hardcoded_credentials(content: str, filepath: str) -> List[Finding]:
-    """R10-CRED: Scan assignments and JSON keys without exposing values."""
+    """R10-CRED: Scan assignments, JSON keys and UI .fill() calls without exposing values."""
     findings = []
     credential = re.compile(
         r'''(?<![\w])(?P<key_quote>["']?)(?P<key>password|secret|api[_-]?key|token)'''
@@ -149,13 +166,7 @@ def check_hardcoded_credentials(content: str, filepath: str) -> List[Finding]:
         line_start = content.rfind('\n', 0, match.start()) + 1
         if content[line_start:match.start()].lstrip().startswith(('//', '#', '*')):
             continue
-        # Config references, gateway redactions and deliberate invalid auth data
-        # are not evidence of a literal credential.
-        if not value or '${' in value or re.fullmatch(r'\{[A-Z][A-Z0-9_]*\}|<[\w]+>', value):
-            continue
-        if re.fullmatch(r'\[?(?:[A-Z_]*REDACTED)\]?|\*{3}|<redacted>', value, re.IGNORECASE):
-            continue
-        if value.lower() in {'wrong-password', 'invalid', 'expired-token', 'dummy-token', 'fake-api-key', 'placeholder'}:
+        if _credential_value_is_exempt(value):
             continue
         line_num = content[:match.start()].count('\n') + 1
         findings.append(Finding(
@@ -164,6 +175,35 @@ def check_hardcoded_credentials(content: str, filepath: str) -> List[Finding]:
             title="Hardcoded credential",
             location=f"{filepath}:{line_num}",
             evidence=f"{match.group('key')}: non-empty literal in original source (value withheld)",
+            impact="Credentials must come from environment variables or secure secret management",
+            suggestion="Use the existing credential resolver or environment lookup",
+        ))
+
+    # UI-fill pattern: page.fill('#password', 'literal') / locator.fill('literal') into a
+    # credential-named field is as much a hardcoded credential as a `const password = "..."`
+    # assignment; the regex above only matches key:value/key= assignment shapes and misses it.
+    fill_credential = re.compile(
+        r'''\.fill\s*\(\s*(?P<lq>["'])(?P<locator>(?:\\.|(?!(?P=lq))[^\\\n])*)(?P=lq)'''
+        r'''\s*,\s*(?P<vq>["'])(?P<value>(?:\\.|(?!(?P=vq))[^\\\n])*)(?P=vq)\s*\)''',
+        re.IGNORECASE,
+    )
+    credential_locator = re.compile(r'password|secret|token|api[_-]?key', re.IGNORECASE)
+    for match in fill_credential.finditer(content):
+        if not credential_locator.search(match.group('locator')):
+            continue
+        value = match.group('value')
+        line_start = content.rfind('\n', 0, match.start()) + 1
+        if content[line_start:match.start()].lstrip().startswith(('//', '#', '*')):
+            continue
+        if _credential_value_is_exempt(value):
+            continue
+        line_num = content[:match.start()].count('\n') + 1
+        findings.append(Finding(
+            rule_id="R10-CRED",
+            severity=BLOCKER,
+            title="Hardcoded credential",
+            location=f"{filepath}:{line_num}",
+            evidence="fill(): non-empty literal filled into a credential-named field in original source (value withheld)",
             impact="Credentials must come from environment variables or secure secret management",
             suggestion="Use the existing credential resolver or environment lookup",
         ))
@@ -210,20 +250,51 @@ def check_vacuous_assertion(content: str, filepath: str) -> List[Finding]:
     return findings
 
 
+def _locator_chain_has_action(content: str, lines: List[str], match_end: int, line_idx: int) -> bool:
+    """True when a generic-class locator call is chained to, or later used by, an action method.
+
+    A locator read only for assertions/snapshots (toBeVisible, innerText, count, ...) is not
+    an action locator and must not be flagged by the generic-class R15 check — only the
+    specific `.first()`/`.nth()` action-locator patterns are always-WARNING regardless of
+    this chain check (see check_first_action_locator).
+    """
+    action_alternation = '|'.join(re.escape(m) for m in ACTION_METHODS)
+    statement_end = content.find(';', match_end)
+    statement_end = len(content) if statement_end == -1 else statement_end
+    chain_tail = content[match_end:statement_end]
+    if re.search(rf'\.(?:{action_alternation})\s*\(', chain_tail):
+        return True
+
+    line = lines[line_idx] if 0 <= line_idx < len(lines) else ''
+    var_match = re.search(r'(?:const|let|var)\s+(\w+)\s*=', line)
+    if not var_match:
+        return False
+    var_name = var_match.group(1)
+    context_end = min(len(lines), line_idx + 15)
+    for j in range(line_idx, context_end):
+        if re.search(rf'\b{re.escape(var_name)}\s*\.(?:{action_alternation})\s*\(', lines[j]):
+            return True
+    return False
+
+
 def check_locator_uniqueness(content: str, filepath: str) -> List[Finding]:
     """R15: Check for locators that may not be unique"""
     findings = []
-    
+
     # Pattern for generic class selectors without specificity
     generic_class_pattern = re.compile(r'\.locator\s*\(\s*[\'"]\.([a-zA-Z-]+)[\'"]\s*\)')
-    
+    lines = content.split('\n')
+
     for match in generic_class_pattern.finditer(content):
         class_name = match.group(1)
         # Skip if it's clearly unique (id, specific name)
         if 'id' in class_name.lower() or len(class_name) > 20:
             continue
-        
+
         line_num = content[:match.start()].count('\n') + 1
+        if not _locator_chain_has_action(content, lines, match.end(), line_num - 1):
+            continue
+
         findings.append(Finding(
             rule_id="R15",
             severity=WARNING,
@@ -517,8 +588,8 @@ def check_first_action_locator(content: str, filepath: str) -> List[Finding]:
         return findings
     
     lines = content.split('\n')
-    action_methods = ['click', 'fill', 'check', 'uncheck', 'selectOption', 'press', 'type', 'hover', 'focus', 'dblclick', 'tap', 'dragTo']
-    
+    action_methods = ACTION_METHODS
+
     for i, line in enumerate(lines, 1):
         if '.first()' not in line:
             continue
