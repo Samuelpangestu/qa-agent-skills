@@ -672,3 +672,13 @@ Observed in passing (not this task's scope): a `v1.5.9` release and pin already 
 Batas: GET-only, no mutation; no credentials/OTP/tokens; 281!466 and HariBahagia untouched; hourly schedule/binding unchanged.
 
 Outbox: `outbox/v158-monitor-073214-17dec2026.md`.
+
+## 17 Dec 2026, 08:32 WIB: scheduled task f406bd99 — v1.5.8 hourly cycle 8, n=0 unchanged
+
+Eighth hourly fire under v1.5.8, `f2ee8f00` binding unchanged. Mandatory batch ran clean: `batch_complete: true` (heartbeat authoritative), thread/task binding matched, fresh report+inventory sha256-verified. Same n=0 result, identical heads to prior cycles. Gate scorecard unchanged: 0/7 proven (0%), NO-GO insufficient evidence.
+
+Observed in passing (not this task's scope): PR#162 merged (`c10dd40`), fixing the two gaps the v1.5.9 controlled-dummy adjudication found (R10-CRED UI-fill detection gap, R15 non-action mis-flag) — the release-owner thread is iterating on v1.5.9, separate from this task's v1.5.8 organic mandate.
+
+Batas: GET-only, no mutation; no credentials/OTP/tokens; 281!466 and HariBahagia untouched; hourly schedule/binding unchanged.
+
+Outbox: `outbox/v158-monitor-083216-17dec2026.md`.
