@@ -50,6 +50,39 @@ class CredentialDetectionTest(unittest.TestCase):
         self.assertEqual(found[0].rule_id, "R10-URL")
         self.assertEqual(found[0].severity, get_severity("R10-URL"))
 
+    def test_fill_credential_in_positive_login_scenario_is_blocker(self):
+        # Ground-truth shape from 501!700: literal password via page.fill(), not assignment.
+        content = (
+            "test('logs in', async ({ page }) => {\n"
+            "  await page.goto('/login');\n"
+            "  await page.fill('#username', 'admin');\n"
+            "  await page.fill('#password', 'hardcoded_password_123');\n"
+            "  await page.click('#submit');\n"
+            "});\n"
+        )
+        found = check_hardcoded_credentials(content, "policy.spec.ts")
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0].rule_id, "R10-CRED")
+        self.assertEqual(found[0].severity, get_severity("R10-CRED"))
+        self.assertEqual(found[0].location, "policy.spec.ts:4")
+        self.assertNotIn("hardcoded_password_123", json.dumps(found[0].to_dict()))
+
+    def test_fill_credential_negative_controls_are_clean(self):
+        cases = [
+            "await page.fill('#password', process.env.TEST_PASSWORD);",
+            "await page.fill('#password', '{ACCOUNT_PASSWORD}');",
+            "await page.fill('#password', 'wrong-password');",
+            "await page.fill('#password', 'invalid');",
+            "await page.fill('#password', '');",
+            # Non-credential field: literal value in a username field is not a secret.
+            "await page.fill('#username', 'admin');",
+            # Commented-out fill must not be scanned.
+            "// await page.fill('#password', 'hardcoded_password_123');",
+        ]
+        for source in cases:
+            with self.subTest(source=source):
+                self.assertEqual(check_hardcoded_credentials(source, "clean.spec.ts"), [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -5,7 +5,7 @@ category: review-checklist
 severity: INFO
 domains: api, web, performance
 public: true
-last_updated: 2026-12-03
+last_updated: 2026-12-17
 source: ai_mr_api_automation_prompt.md, ai_mr_web_automation_prompt.md, ai_mr_k6_performance_prompt.md
 ---
 
@@ -106,6 +106,7 @@ login or expose credential values to establish either case.
 - **Cara patuh:** Jangan tuntut ACCOUNT_ untuk device ID/non-account data.
 - **R10-CRED: BLOCKER** untuk nilai credential literal di source asli, termasuk key JSON berquote (`"password": ...`) dalam docstring Gherkin. **R10-URL: WARNING** untuk URL environment yang di-hardcode. Naming tetap SUGGESTION.
 - Precheck yang memeriksa diff asli sebelum redaksi boleh menjadi bukti credential: laporkan path, baris, nama field, dan jenis literal; jangan tampilkan nilainya. Marker redaksi gateway sendiri bukan bukti. Placeholder `{ACCOUNT_*}`, lookup env, dan nilai invalid untuk uji autentikasi negatif bukan credential.
+- **UI fill credential (WAJIB check, bukan hanya assignment):** `page.fill(<locator>, '<literal>')` atau `locator.fill('<literal>')` ke field yang namanya mengandung `password`/`secret`/`token`/`api[_-]?key`, pada skenario login/isi-form **positif** (bukan negative-auth, bukan placeholder `{ACCOUNT_*}`, bukan `process.env.*`, bukan marker redaksi, bukan nilai dummy invalid seperti `wrong-password`/`invalid`/`expired-token`/`dummy-token`/`fake-api-key`) adalah **R10-CRED BLOCKER**, setara dengan assignment literal pada contoh R10-CRED di atas. Jangan berhenti di `R10-URL` WARNING saja bila field credential di baris lain pada diff yang sama juga diisi literal — keduanya harus dilaporkan terpisah. Field non-credential (mis. `#username` berisi `'admin'`) tetap bukan credential kecuali nama field itu sendiri mengandung kata kunci credential di atas.
 
 ### R11: Error Matching
 - **Severity:** SUGGESTION
@@ -134,6 +135,8 @@ login or expose credential values to establish either case.
   3. Hardcoded element ID yang tidak dinamis: `#element-123` yang seharusnya dihasilkan dari data — SUGGESTION untuk pakai dynamic locator.
   4. Locator chain tanpa scope narrowing: `page.locator('.item').locator('.action')` tanpa `.filter()` atau `[data-testid]` — SUGGESTION untuk memperkecil scope.
   5. `nth(0)`, `nth(1)` pada action locator — sama seperti `.first()`, selalu WARNING.
+- **Jangan substitusi temuan:** menemukan satu instance R15 yang valid di file yang sama (mis. locator generic non-action, atau `.first()` pada baris lain yang exempt) **tidak membebaskan** reviewer dari kewajiban memeriksa SETIAP occurrence `.first()`/`.nth()` pada action locator di diff — evaluasi tiap occurrence secara independen, bukan berhenti setelah temuan pertama.
+- **Locator non-aksi dikecualikan dari generic-class check:** locator kelas generik (`page.locator('.foo')`) yang HANYA dipakai untuk assertion/read (`toBeVisible`, `toHaveText`, `toHaveCount`, `innerText`, `textContent`, `count`, `isVisible`, dll.) dan tidak pernah di-chain ke atau ditugaskan ke variabel yang dipakai aksi (`click`, `fill`, `check`, `selectOption`, `hover`, `press`, `type`, `tap`, `dblclick`, `focus`, `dragTo`) **bukan target R15 generic-class**. Jangan laporkan locator read-only ini sebagai pengganti instance `.first()`/`.nth()` pada action locator yang wajib di-flag.
 
 ### R16: Helper Implementation Tidak Tersedia
 - **Severity:** SUGGESTION
@@ -400,10 +403,6 @@ Tidak ada 10 baris literal yang dikutip, dan angka itu berasal dari pemakaian va
 - Precision TP credit requires an adjudicated rule violation. Non-rule recommendations
   (import-alias preference, folder-title subclaims, framework advice) receive no TP credit
   and must not appear as summary findings. Keep supported cosmetic rule suggestions inline.
-- TypeScript ambient declarations (`declare const/let/var`) describe bindings supplied
-  by a host, loader, test harness or global setup. Their erasure alone does not prove
-  a runtime ReferenceError. Require the actual failing call chain and runtime binding
-  evidence; do not invent a missing import from a standalone type contract.
 - Before import findings, resolve repository aliases, directory index exports, and type-only
   exports. Missing context is not proof of a broken import. State unreviewed/truncated files.
 - Local pattern detection and consumer semantic review are separate measurements. Partial
