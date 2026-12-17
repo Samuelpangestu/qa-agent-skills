@@ -1,0 +1,27 @@
+{
+  "scope": "2/5 281 reviews collected; three clean controls pending",
+  "rows": [
+    {
+      "project": 281,
+      "iid": 546,
+      "head": "d7a4efdf746e53d4d501352657fac9892d1435e2",
+      "summary_note": 91885,
+      "classification": "TP",
+      "rule": "R10-CRED",
+      "severity": "BLOCKER",
+      "false_positives": 0,
+      "hallucinations": 0
+    },
+    {
+      "project": 281,
+      "iid": 547,
+      "head": "9f7fbe4847936d8d80d454d5c6f631c4d811bae7",
+      "summary_note": 91892,
+      "classification": "TP",
+      "rule": "R23",
+      "severity": "WARNING",
+      "false_positives": 0,
+      "hallucinations": 0
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "scope": "501 only; global gates pending 281",
+  "availability": "5/5",
+  "precision": "2/2",
+  "detection": "2/2",
+  "severity": "2/2",
+  "missed_blockers": "0/1 seeded blocker",
+  "clean_fp": "0/3 clean MRs",
+  "metadata": "MR-FORMAT title suggestions excluded from code findings; summary and inline duplicates counted once",
+  "rows": [
+    {
+      "project": 501,
+      "iid": 720,
+      "head": "8ace24f6915d128e0cb39cb5eefe814ea5526f02",
+      "summary_note": 91859,
+      "classification": "TP",
+      "rule": "R10-CRED",
+      "severity": "BLOCKER",
+      "false_positives": 0,
+      "hallucinations": 0
+    },
+    {
+      "project": 501,
+      "iid": 721,
+      "head": "d4d28ab871b651ba8b914f5cc05d3b76f8e90f2e",
+      "summary_note": 91849,
+      "classification": "TP",
+      "rule": "R15",
+      "severity": "WARNING",
+      "false_positives": 0,
+      "hallucinations": 0
+    },
+    {
+      "project": 501,
+      "iid": 722,
+      "head": "0c40a8e9c5d05fec29fedcee991ad111e2bc9ff1",
+      "summary_note": 91866,
+      "classification": "clean",
+      "rule": null,
+      "severity": null,
+      "false_positives": 0,
+      "hallucinations": 0
+    },
+    {
+      "project": 501,
+      "iid": 723,
+      "head": "3a28b9b89b28124b069527ae094ddb8db5d110a8",
+      "summary_note": 91872,
+      "classification": "clean",
+      "rule": null,
+      "severity": null,
+      "false_positives": 0,
+      "hallucinations": 0
+    },
+    {
+      "project": 501,
+      "iid": 724,
+      "head": "260289dcc015d304a79332706b18670b6d058d84",
+      "summary_note": 91878,
+      "classification": "clean",
+      "rule": null,
+      "severity": null,
+      "false_positives": 0,
+      "hallucinations": 0
+    }
+  ]
+}

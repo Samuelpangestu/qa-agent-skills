@@ -1,0 +1,82 @@
+[
+  {
+    "project": 501,
+    "iid": 720,
+    "state": "closed",
+    "merged_at": null,
+    "branch": "dummy/v1511-credential",
+    "branch_get_status": 404
+  },
+  {
+    "project": 501,
+    "iid": 721,
+    "state": "closed",
+    "merged_at": null,
+    "branch": "dummy/v1511-first-action",
+    "branch_get_status": 404
+  },
+  {
+    "project": 501,
+    "iid": 722,
+    "state": "closed",
+    "merged_at": null,
+    "branch": "dummy/v1511-ambient-db",
+    "branch_get_status": 404
+  },
+  {
+    "project": 501,
+    "iid": 723,
+    "state": "closed",
+    "merged_at": null,
+    "branch": "dummy/v1511-static-email",
+    "branch_get_status": 404
+  },
+  {
+    "project": 501,
+    "iid": 724,
+    "state": "closed",
+    "merged_at": null,
+    "branch": "dummy/v1511-read-only",
+    "branch_get_status": 404
+  },
+  {
+    "project": 281,
+    "iid": 546,
+    "state": "closed",
+    "merged_at": null,
+    "branch": "dummy/v1511-credential",
+    "branch_get_status": 404
+  },
+  {
+    "project": 281,
+    "iid": 547,
+    "state": "closed",
+    "merged_at": null,
+    "branch": "dummy/v1511-catch-warning",
+    "branch_get_status": 404
+  },
+  {
+    "project": 281,
+    "iid": 548,
+    "state": "closed",
+    "merged_at": null,
+    "branch": "dummy/v1511-config-reference",
+    "branch_get_status": 404
+  },
+  {
+    "project": 281,
+    "iid": 549,
+    "state": "closed",
+    "merged_at": null,
+    "branch": "dummy/v1511-static-email",
+    "branch_get_status": 404
+  },
+  {
+    "project": 281,
+    "iid": 550,
+    "state": "closed",
+    "merged_at": null,
+    "branch": "dummy/v1511-handled-catch",
+    "branch_get_status": 404
+  }
+]

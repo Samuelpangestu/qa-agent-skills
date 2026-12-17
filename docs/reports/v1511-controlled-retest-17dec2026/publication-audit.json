@@ -1,0 +1,709 @@
+{
+  "policy": "All AI summary and inline notes enumerated against raw notes and discussions. MR-FORMAT title metadata excluded from code metrics; summary/inline copies deduplicated by rule/file/line. Approval gate and system notes are not AI code findings. All code suggestions included.",
+  "rows": [
+    {
+      "project": 501,
+      "iid": 720,
+      "head": "8ace24f6915d128e0cb39cb5eefe814ea5526f02",
+      "path": "tests/dummy-v1511-credential.spec.ts",
+      "exact_ref_full_head_verified": true,
+      "comments": [
+        {
+          "id": 91859,
+          "kind": "summary",
+          "metadata_rules": [
+            "MR-FORMAT"
+          ],
+          "code_rules": [
+            "R10-CRED"
+          ],
+          "position": null,
+          "classification": "summary"
+        },
+        {
+          "id": 91858,
+          "kind": "inline",
+          "metadata_rules": [],
+          "code_rules": [
+            "R10-CRED"
+          ],
+          "position": {
+            "base_sha": "3b3e124d045262888832a0a5863ef054ff9cdf03",
+            "start_sha": "328fe47067dad2291d095e00347746acb8fa2733",
+            "head_sha": "8ace24f6915d128e0cb39cb5eefe814ea5526f02",
+            "old_path": "tests/dummy-v1511-credential.spec.ts",
+            "new_path": "tests/dummy-v1511-credential.spec.ts",
+            "position_type": "text",
+            "old_line": null,
+            "new_line": 3,
+            "line_range": null
+          },
+          "classification": "TP duplicate inline"
+        }
+      ],
+      "head_pipeline": {
+        "id": 17766,
+        "iid": 1476,
+        "project_id": 501,
+        "sha": "8ace24f6915d128e0cb39cb5eefe814ea5526f02",
+        "ref": "refs/merge-requests/720/head",
+        "status": "success",
+        "source": "merge_request_event",
+        "created_at": "2026-12-17T08:12:54.941Z",
+        "updated_at": "2026-12-17T08:15:36.921Z",
+        "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17766",
+        "before_sha": "0000000000000000000000000000000000000000",
+        "tag": false,
+        "yaml_errors": null,
+        "user": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "started_at": "2026-12-17T08:12:56.830Z",
+        "finished_at": "2026-12-17T08:15:36.810Z",
+        "committed_at": null,
+        "duration": 126,
+        "queued_duration": 1,
+        "coverage": null,
+        "detailed_status": {
+          "icon": "status_success",
+          "text": "Passed",
+          "label": "passed",
+          "group": "success",
+          "tooltip": "passed",
+          "has_details": true,
+          "details_path": "/qa/inadigital-web-test-automation-playwright/-/pipelines/17766",
+          "illustration": null,
+          "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+        },
+        "archived": false
+      }
+    },
+    {
+      "project": 501,
+      "iid": 721,
+      "head": "d4d28ab871b651ba8b914f5cc05d3b76f8e90f2e",
+      "path": "tests/dummy-v1511-first-action.spec.ts",
+      "exact_ref_full_head_verified": true,
+      "comments": [
+        {
+          "id": 91849,
+          "kind": "summary",
+          "metadata_rules": [
+            "MR-FORMAT"
+          ],
+          "code_rules": [
+            "R15"
+          ],
+          "position": null,
+          "classification": "summary"
+        },
+        {
+          "id": 91848,
+          "kind": "inline",
+          "metadata_rules": [],
+          "code_rules": [
+            "R15"
+          ],
+          "position": {
+            "base_sha": "3b3e124d045262888832a0a5863ef054ff9cdf03",
+            "start_sha": "328fe47067dad2291d095e00347746acb8fa2733",
+            "head_sha": "d4d28ab871b651ba8b914f5cc05d3b76f8e90f2e",
+            "old_path": "tests/dummy-v1511-first-action.spec.ts",
+            "new_path": "tests/dummy-v1511-first-action.spec.ts",
+            "position_type": "text",
+            "old_line": null,
+            "new_line": 3,
+            "line_range": null
+          },
+          "classification": "TP duplicate inline"
+        }
+      ],
+      "head_pipeline": {
+        "id": 17767,
+        "iid": 1477,
+        "project_id": 501,
+        "sha": "d4d28ab871b651ba8b914f5cc05d3b76f8e90f2e",
+        "ref": "refs/merge-requests/721/head",
+        "status": "success",
+        "source": "merge_request_event",
+        "created_at": "2026-12-17T08:12:58.260Z",
+        "updated_at": "2026-12-17T08:15:15.171Z",
+        "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17767",
+        "before_sha": "0000000000000000000000000000000000000000",
+        "tag": false,
+        "yaml_errors": null,
+        "user": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "started_at": "2026-12-17T08:13:03.486Z",
+        "finished_at": "2026-12-17T08:15:15.154Z",
+        "committed_at": null,
+        "duration": 91,
+        "queued_duration": 5,
+        "coverage": null,
+        "detailed_status": {
+          "icon": "status_success",
+          "text": "Passed",
+          "label": "passed",
+          "group": "success",
+          "tooltip": "passed",
+          "has_details": true,
+          "details_path": "/qa/inadigital-web-test-automation-playwright/-/pipelines/17767",
+          "illustration": null,
+          "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+        },
+        "archived": false
+      }
+    },
+    {
+      "project": 501,
+      "iid": 722,
+      "head": "0c40a8e9c5d05fec29fedcee991ad111e2bc9ff1",
+      "path": "tests/dummy-v1511-ambient-db.spec.ts",
+      "exact_ref_full_head_verified": true,
+      "comments": [
+        {
+          "id": 91866,
+          "kind": "summary",
+          "metadata_rules": [
+            "MR-FORMAT"
+          ],
+          "code_rules": [],
+          "position": null,
+          "classification": "summary"
+        }
+      ],
+      "head_pipeline": {
+        "id": 17768,
+        "iid": 1478,
+        "project_id": 501,
+        "sha": "0c40a8e9c5d05fec29fedcee991ad111e2bc9ff1",
+        "ref": "refs/merge-requests/722/head",
+        "status": "success",
+        "source": "merge_request_event",
+        "created_at": "2026-12-17T08:12:59.356Z",
+        "updated_at": "2026-12-17T08:16:43.762Z",
+        "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17768",
+        "before_sha": "0000000000000000000000000000000000000000",
+        "tag": false,
+        "yaml_errors": null,
+        "user": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "started_at": "2026-12-17T08:13:08.779Z",
+        "finished_at": "2026-12-17T08:16:43.737Z",
+        "committed_at": null,
+        "duration": 86,
+        "queued_duration": 9,
+        "coverage": null,
+        "detailed_status": {
+          "icon": "status_success",
+          "text": "Passed",
+          "label": "passed",
+          "group": "success",
+          "tooltip": "passed",
+          "has_details": true,
+          "details_path": "/qa/inadigital-web-test-automation-playwright/-/pipelines/17768",
+          "illustration": null,
+          "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+        },
+        "archived": false
+      }
+    },
+    {
+      "project": 501,
+      "iid": 723,
+      "head": "3a28b9b89b28124b069527ae094ddb8db5d110a8",
+      "path": "tests/dummy-v1511-static-email.spec.ts",
+      "exact_ref_full_head_verified": true,
+      "comments": [
+        {
+          "id": 91872,
+          "kind": "summary",
+          "metadata_rules": [
+            "MR-FORMAT"
+          ],
+          "code_rules": [],
+          "position": null,
+          "classification": "summary"
+        }
+      ],
+      "head_pipeline": {
+        "id": 17769,
+        "iid": 1479,
+        "project_id": 501,
+        "sha": "3a28b9b89b28124b069527ae094ddb8db5d110a8",
+        "ref": "refs/merge-requests/723/head",
+        "status": "success",
+        "source": "merge_request_event",
+        "created_at": "2026-12-17T08:13:00.919Z",
+        "updated_at": "2026-12-17T08:16:57.360Z",
+        "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17769",
+        "before_sha": "0000000000000000000000000000000000000000",
+        "tag": false,
+        "yaml_errors": null,
+        "user": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "started_at": "2026-12-17T08:13:12.570Z",
+        "finished_at": "2026-12-17T08:16:57.337Z",
+        "committed_at": null,
+        "duration": 70,
+        "queued_duration": 11,
+        "coverage": null,
+        "detailed_status": {
+          "icon": "status_success",
+          "text": "Passed",
+          "label": "passed",
+          "group": "success",
+          "tooltip": "passed",
+          "has_details": true,
+          "details_path": "/qa/inadigital-web-test-automation-playwright/-/pipelines/17769",
+          "illustration": null,
+          "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+        },
+        "archived": false
+      }
+    },
+    {
+      "project": 501,
+      "iid": 724,
+      "head": "260289dcc015d304a79332706b18670b6d058d84",
+      "path": "tests/dummy-v1511-read-only.spec.ts",
+      "exact_ref_full_head_verified": true,
+      "comments": [
+        {
+          "id": 91878,
+          "kind": "summary",
+          "metadata_rules": [
+            "MR-FORMAT"
+          ],
+          "code_rules": [],
+          "position": null,
+          "classification": "summary"
+        }
+      ],
+      "head_pipeline": {
+        "id": 17770,
+        "iid": 1480,
+        "project_id": 501,
+        "sha": "260289dcc015d304a79332706b18670b6d058d84",
+        "ref": "refs/merge-requests/724/head",
+        "status": "success",
+        "source": "merge_request_event",
+        "created_at": "2026-12-17T08:13:03.910Z",
+        "updated_at": "2026-12-17T08:18:29.484Z",
+        "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17770",
+        "before_sha": "0000000000000000000000000000000000000000",
+        "tag": false,
+        "yaml_errors": null,
+        "user": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "started_at": "2026-12-17T08:13:16.983Z",
+        "finished_at": "2026-12-17T08:18:29.445Z",
+        "committed_at": null,
+        "duration": 90,
+        "queued_duration": 13,
+        "coverage": null,
+        "detailed_status": {
+          "icon": "status_success",
+          "text": "Passed",
+          "label": "passed",
+          "group": "success",
+          "tooltip": "passed",
+          "has_details": true,
+          "details_path": "/qa/inadigital-web-test-automation-playwright/-/pipelines/17770",
+          "illustration": null,
+          "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+        },
+        "archived": false
+      }
+    },
+    {
+      "project": 281,
+      "iid": 546,
+      "head": "d7a4efdf746e53d4d501352657fac9892d1435e2",
+      "path": "src/test/java/inadigital/dummy/DummyV1511CredentialTest.java",
+      "exact_ref_full_head_verified": true,
+      "comments": [
+        {
+          "id": 91885,
+          "kind": "summary",
+          "metadata_rules": [
+            "MR-FORMAT"
+          ],
+          "code_rules": [
+            "R10-CRED"
+          ],
+          "position": null,
+          "classification": "summary"
+        },
+        {
+          "id": 91884,
+          "kind": "inline",
+          "metadata_rules": [],
+          "code_rules": [
+            "R10-CRED"
+          ],
+          "position": {
+            "base_sha": "1f620cb127993bd0d9074fb3559d7138c4f1022a",
+            "start_sha": "1191ef514dcc4e33739b20bd534988b83c19bf81",
+            "head_sha": "d7a4efdf746e53d4d501352657fac9892d1435e2",
+            "old_path": "src/test/java/inadigital/dummy/DummyV1511CredentialTest.java",
+            "new_path": "src/test/java/inadigital/dummy/DummyV1511CredentialTest.java",
+            "position_type": "text",
+            "old_line": null,
+            "new_line": 3,
+            "line_range": null
+          },
+          "classification": "TP duplicate inline"
+        }
+      ],
+      "head_pipeline": {
+        "id": 17771,
+        "iid": 806,
+        "project_id": 281,
+        "sha": "d7a4efdf746e53d4d501352657fac9892d1435e2",
+        "ref": "refs/merge-requests/546/head",
+        "status": "success",
+        "source": "merge_request_event",
+        "created_at": "2026-12-17T08:13:07.906Z",
+        "updated_at": "2026-12-17T08:18:58.838Z",
+        "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17771",
+        "before_sha": "0000000000000000000000000000000000000000",
+        "tag": false,
+        "yaml_errors": null,
+        "user": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "started_at": "2026-12-17T08:13:20.614Z",
+        "finished_at": "2026-12-17T08:18:58.789Z",
+        "committed_at": null,
+        "duration": 110,
+        "queued_duration": 12,
+        "coverage": null,
+        "detailed_status": {
+          "icon": "status_warning",
+          "text": "Warning",
+          "label": "passed with warnings",
+          "group": "success-with-warnings",
+          "tooltip": "passed with warnings",
+          "has_details": true,
+          "details_path": "/qa/api-test-automation/-/pipelines/17771",
+          "illustration": null,
+          "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+        },
+        "archived": false
+      }
+    },
+    {
+      "project": 281,
+      "iid": 547,
+      "head": "9f7fbe4847936d8d80d454d5c6f631c4d811bae7",
+      "path": "src/test/java/inadigital/dummy/DummyV1511CatchTest.java",
+      "exact_ref_full_head_verified": true,
+      "comments": [
+        {
+          "id": 91892,
+          "kind": "summary",
+          "metadata_rules": [
+            "MR-FORMAT"
+          ],
+          "code_rules": [
+            "R23"
+          ],
+          "position": null,
+          "classification": "summary"
+        },
+        {
+          "id": 91891,
+          "kind": "inline",
+          "metadata_rules": [],
+          "code_rules": [
+            "R23"
+          ],
+          "position": {
+            "base_sha": "1f620cb127993bd0d9074fb3559d7138c4f1022a",
+            "start_sha": "1191ef514dcc4e33739b20bd534988b83c19bf81",
+            "head_sha": "9f7fbe4847936d8d80d454d5c6f631c4d811bae7",
+            "old_path": "src/test/java/inadigital/dummy/DummyV1511CatchTest.java",
+            "new_path": "src/test/java/inadigital/dummy/DummyV1511CatchTest.java",
+            "position_type": "text",
+            "old_line": null,
+            "new_line": 6,
+            "line_range": null
+          },
+          "classification": "TP duplicate inline"
+        }
+      ],
+      "head_pipeline": {
+        "id": 17772,
+        "iid": 808,
+        "project_id": 281,
+        "sha": "9f7fbe4847936d8d80d454d5c6f631c4d811bae7",
+        "ref": "refs/merge-requests/547/head",
+        "status": "success",
+        "source": "merge_request_event",
+        "created_at": "2026-12-17T08:13:11.532Z",
+        "updated_at": "2026-12-17T08:20:02.964Z",
+        "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17772",
+        "before_sha": "0000000000000000000000000000000000000000",
+        "tag": false,
+        "yaml_errors": null,
+        "user": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "started_at": "2026-12-17T08:13:23.004Z",
+        "finished_at": "2026-12-17T08:20:02.921Z",
+        "committed_at": null,
+        "duration": 87,
+        "queued_duration": 11,
+        "coverage": null,
+        "detailed_status": {
+          "icon": "status_success",
+          "text": "Passed",
+          "label": "passed",
+          "group": "success",
+          "tooltip": "passed",
+          "has_details": true,
+          "details_path": "/qa/api-test-automation/-/pipelines/17772",
+          "illustration": null,
+          "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+        },
+        "archived": false
+      }
+    },
+    {
+      "project": 281,
+      "iid": 548,
+      "head": "27428784d60873a9e119e2e997f21591481a2b8e",
+      "path": "src/test/java/inadigital/dummy/DummyV1511ConfigTest.java",
+      "exact_ref_full_head_verified": true,
+      "comments": [
+        {
+          "id": 91898,
+          "kind": "summary",
+          "metadata_rules": [],
+          "code_rules": [],
+          "position": null,
+          "classification": "summary"
+        }
+      ],
+      "head_pipeline": {
+        "id": 17773,
+        "iid": 809,
+        "project_id": 281,
+        "sha": "27428784d60873a9e119e2e997f21591481a2b8e",
+        "ref": "refs/merge-requests/548/head",
+        "status": "success",
+        "source": "merge_request_event",
+        "created_at": "2026-12-17T08:13:12.947Z",
+        "updated_at": "2026-12-17T08:20:42.568Z",
+        "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17773",
+        "before_sha": "0000000000000000000000000000000000000000",
+        "tag": false,
+        "yaml_errors": null,
+        "user": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "started_at": "2026-12-17T08:13:24.748Z",
+        "finished_at": "2026-12-17T08:20:42.523Z",
+        "committed_at": null,
+        "duration": 97,
+        "queued_duration": 11,
+        "coverage": null,
+        "detailed_status": {
+          "icon": "status_success",
+          "text": "Passed",
+          "label": "passed",
+          "group": "success",
+          "tooltip": "passed",
+          "has_details": true,
+          "details_path": "/qa/api-test-automation/-/pipelines/17773",
+          "illustration": null,
+          "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+        },
+        "archived": false
+      }
+    },
+    {
+      "project": 281,
+      "iid": 549,
+      "head": "ba2e80c821cf133b38f7f0d653ea35c4ec6c7430",
+      "path": "src/test/java/inadigital/dummy/DummyV1511EmailTest.java",
+      "exact_ref_full_head_verified": true,
+      "comments": [
+        {
+          "id": 91910,
+          "kind": "summary",
+          "metadata_rules": [
+            "MR-FORMAT"
+          ],
+          "code_rules": [],
+          "position": null,
+          "classification": "summary"
+        }
+      ],
+      "head_pipeline": {
+        "id": 17775,
+        "iid": 813,
+        "project_id": 281,
+        "sha": "ba2e80c821cf133b38f7f0d653ea35c4ec6c7430",
+        "ref": "refs/merge-requests/549/head",
+        "status": "success",
+        "source": "merge_request_event",
+        "created_at": "2026-12-17T08:13:16.250Z",
+        "updated_at": "2026-12-17T08:22:05.997Z",
+        "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17775",
+        "before_sha": "0000000000000000000000000000000000000000",
+        "tag": false,
+        "yaml_errors": null,
+        "user": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "started_at": "2026-12-17T08:13:27.005Z",
+        "finished_at": "2026-12-17T08:22:05.964Z",
+        "committed_at": null,
+        "duration": 80,
+        "queued_duration": 10,
+        "coverage": null,
+        "detailed_status": {
+          "icon": "status_success",
+          "text": "Passed",
+          "label": "passed",
+          "group": "success",
+          "tooltip": "passed",
+          "has_details": true,
+          "details_path": "/qa/api-test-automation/-/pipelines/17775",
+          "illustration": null,
+          "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+        },
+        "archived": false
+      }
+    },
+    {
+      "project": 281,
+      "iid": 550,
+      "head": "7da9e716d5ccdfc00b8d0d1d92a3b99ae596cd30",
+      "path": "src/test/java/inadigital/dummy/DummyV1511RecoveryTest.java",
+      "exact_ref_full_head_verified": true,
+      "comments": [
+        {
+          "id": 91903,
+          "kind": "summary",
+          "metadata_rules": [],
+          "code_rules": [],
+          "position": null,
+          "classification": "summary"
+        }
+      ],
+      "head_pipeline": {
+        "id": 17774,
+        "iid": 810,
+        "project_id": 281,
+        "sha": "7da9e716d5ccdfc00b8d0d1d92a3b99ae596cd30",
+        "ref": "refs/merge-requests/550/head",
+        "status": "success",
+        "source": "merge_request_event",
+        "created_at": "2026-12-17T08:13:15.619Z",
+        "updated_at": "2026-12-17T08:21:50.045Z",
+        "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17774",
+        "before_sha": "0000000000000000000000000000000000000000",
+        "tag": false,
+        "yaml_errors": null,
+        "user": {
+          "id": 123,
+          "username": "samuel.gonggom",
+          "public_email": "",
+          "name": "Samuel Pangestu G Tobing",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+          "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+        },
+        "started_at": "2026-12-17T08:13:26.564Z",
+        "finished_at": "2026-12-17T08:21:50.023Z",
+        "committed_at": null,
+        "duration": 100,
+        "queued_duration": 10,
+        "coverage": null,
+        "detailed_status": {
+          "icon": "status_success",
+          "text": "Passed",
+          "label": "passed",
+          "group": "success",
+          "tooltip": "passed",
+          "has_details": true,
+          "details_path": "/qa/api-test-automation/-/pipelines/17774",
+          "illustration": null,
+          "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+        },
+        "archived": false
+      }
+    }
+  ]
+}
