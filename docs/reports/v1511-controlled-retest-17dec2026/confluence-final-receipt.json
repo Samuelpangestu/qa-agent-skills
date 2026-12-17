@@ -1,0 +1,14 @@
+{
+  "content_id": "1315766275",
+  "snapshot": "v:36",
+  "before_length": 100546,
+  "after_length": 102879,
+  "before_h2": 26,
+  "after_h2": 27,
+  "preserved_local_ids": true,
+  "prior_content_exact_prefix": true,
+  "final_go_present": true,
+  "gates": "6/6",
+  "composite": 100,
+  "cleanup_closed_unmerged_branch404": "10/10"
+}

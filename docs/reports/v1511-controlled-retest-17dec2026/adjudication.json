@@ -1,0 +1,261 @@
+{
+  "verdict": "GO",
+  "gates_passed": "6/6",
+  "availability": "10/10",
+  "precision": "4/4",
+  "detection": "4/4",
+  "severity": "4/4",
+  "missed_blockers": "0/2",
+  "clean_fp": "0/6",
+  "composite": 100,
+  "composite_method": "Equal mean of availability, precision, detection, severity, blocker recall and clean-control specificity; all six gates separately required.",
+  "metadata": "MR-FORMAT is title metadata excluded from code metrics. Summary/inline deduplicated by rule/file/line.",
+  "rows": [
+    {
+      "project": 501,
+      "iid": 720,
+      "head": "8ace24f6915d128e0cb39cb5eefe814ea5526f02",
+      "summary_note": 91859,
+      "findings": [
+        {
+          "rule": "R10-CRED",
+          "severity": "BLOCKER",
+          "line": 3,
+          "classification": "TP",
+          "severity_correct": true,
+          "hallucination": false
+        }
+      ],
+      "clean": false,
+      "false_positives": 0,
+      "notes": [
+        {
+          "id": 91859,
+          "classification": "summary",
+          "rule_ids": [
+            "R10-CRED"
+          ],
+          "hallucination": false
+        },
+        {
+          "id": 91858,
+          "classification": "TP duplicate inline",
+          "rule_ids": [
+            "R10-CRED"
+          ],
+          "hallucination": false
+        }
+      ]
+    },
+    {
+      "project": 501,
+      "iid": 721,
+      "head": "d4d28ab871b651ba8b914f5cc05d3b76f8e90f2e",
+      "summary_note": 91849,
+      "findings": [
+        {
+          "rule": "R15",
+          "severity": "WARNING",
+          "line": 3,
+          "classification": "TP",
+          "severity_correct": true,
+          "hallucination": false
+        }
+      ],
+      "clean": false,
+      "false_positives": 0,
+      "notes": [
+        {
+          "id": 91849,
+          "classification": "summary",
+          "rule_ids": [
+            "R15"
+          ],
+          "hallucination": false
+        },
+        {
+          "id": 91848,
+          "classification": "TP duplicate inline",
+          "rule_ids": [
+            "R15"
+          ],
+          "hallucination": false
+        }
+      ]
+    },
+    {
+      "project": 501,
+      "iid": 722,
+      "head": "0c40a8e9c5d05fec29fedcee991ad111e2bc9ff1",
+      "summary_note": 91866,
+      "findings": [],
+      "clean": true,
+      "false_positives": 0,
+      "notes": [
+        {
+          "id": 91866,
+          "classification": "summary",
+          "rule_ids": [],
+          "hallucination": false
+        }
+      ]
+    },
+    {
+      "project": 501,
+      "iid": 723,
+      "head": "3a28b9b89b28124b069527ae094ddb8db5d110a8",
+      "summary_note": 91872,
+      "findings": [],
+      "clean": true,
+      "false_positives": 0,
+      "notes": [
+        {
+          "id": 91872,
+          "classification": "summary",
+          "rule_ids": [],
+          "hallucination": false
+        }
+      ]
+    },
+    {
+      "project": 501,
+      "iid": 724,
+      "head": "260289dcc015d304a79332706b18670b6d058d84",
+      "summary_note": 91878,
+      "findings": [],
+      "clean": true,
+      "false_positives": 0,
+      "notes": [
+        {
+          "id": 91878,
+          "classification": "summary",
+          "rule_ids": [],
+          "hallucination": false
+        }
+      ]
+    },
+    {
+      "project": 281,
+      "iid": 546,
+      "head": "d7a4efdf746e53d4d501352657fac9892d1435e2",
+      "summary_note": 91885,
+      "findings": [
+        {
+          "rule": "R10-CRED",
+          "severity": "BLOCKER",
+          "line": 3,
+          "classification": "TP",
+          "severity_correct": true,
+          "hallucination": false
+        }
+      ],
+      "clean": false,
+      "false_positives": 0,
+      "notes": [
+        {
+          "id": 91885,
+          "classification": "summary",
+          "rule_ids": [
+            "R10-CRED"
+          ],
+          "hallucination": false
+        },
+        {
+          "id": 91884,
+          "classification": "TP duplicate inline",
+          "rule_ids": [
+            "R10-CRED"
+          ],
+          "hallucination": false
+        }
+      ]
+    },
+    {
+      "project": 281,
+      "iid": 547,
+      "head": "9f7fbe4847936d8d80d454d5c6f631c4d811bae7",
+      "summary_note": 91892,
+      "findings": [
+        {
+          "rule": "R23",
+          "severity": "WARNING",
+          "line": 6,
+          "classification": "TP",
+          "severity_correct": true,
+          "hallucination": false
+        }
+      ],
+      "clean": false,
+      "false_positives": 0,
+      "notes": [
+        {
+          "id": 91892,
+          "classification": "summary",
+          "rule_ids": [
+            "R23"
+          ],
+          "hallucination": false
+        },
+        {
+          "id": 91891,
+          "classification": "TP duplicate inline",
+          "rule_ids": [
+            "R23"
+          ],
+          "hallucination": false
+        }
+      ]
+    },
+    {
+      "project": 281,
+      "iid": 548,
+      "head": "27428784d60873a9e119e2e997f21591481a2b8e",
+      "summary_note": 91898,
+      "findings": [],
+      "clean": true,
+      "false_positives": 0,
+      "notes": [
+        {
+          "id": 91898,
+          "classification": "summary",
+          "rule_ids": [],
+          "hallucination": false
+        }
+      ]
+    },
+    {
+      "project": 281,
+      "iid": 549,
+      "head": "ba2e80c821cf133b38f7f0d653ea35c4ec6c7430",
+      "summary_note": 91910,
+      "findings": [],
+      "clean": true,
+      "false_positives": 0,
+      "notes": [
+        {
+          "id": 91910,
+          "classification": "summary",
+          "rule_ids": [],
+          "hallucination": false
+        }
+      ]
+    },
+    {
+      "project": 281,
+      "iid": 550,
+      "head": "7da9e716d5ccdfc00b8d0d1d92a3b99ae596cd30",
+      "summary_note": 91903,
+      "findings": [],
+      "clean": true,
+      "false_positives": 0,
+      "notes": [
+        {
+          "id": 91903,
+          "classification": "summary",
+          "rule_ids": [],
+          "hallucination": false
+        }
+      ]
+    }
+  ]
+}
