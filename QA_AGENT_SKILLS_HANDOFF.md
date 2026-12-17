@@ -728,3 +728,13 @@ Thirteenth hourly fire under v1.5.8, `f2ee8f00` binding unchanged. Mandatory bat
 Batas: GET-only, no mutation; no credentials/OTP/tokens; 281!466 and HariBahagia untouched; hourly schedule/binding unchanged.
 
 Outbox: `outbox/v158-monitor-133235-17dec2026.md`.
+
+## 17 Dec 2026, 14:32 WIB: scheduled task f406bd99 — v1.5.8 hourly cycle 14, n=0 unchanged
+
+Fourteenth hourly fire under v1.5.8, `f2ee8f00` binding unchanged. Mandatory batch ran clean on the first attempt: `batch_complete: true` (heartbeat authoritative), thread/task binding matched, fresh report+inventory sha256-verified. Same n=0 result, identical heads to prior cycles. Gate scorecard unchanged: 0/7 proven (0%), NO-GO insufficient evidence.
+
+Observed in passing (not this task's scope): another v1.5.10 release PR merged on main (#171).
+
+Batas: GET-only, no mutation; no credentials/OTP/tokens; 281!466 and HariBahagia untouched; hourly schedule/binding unchanged.
+
+Outbox: `outbox/v158-monitor-143238-17dec2026.md`.
