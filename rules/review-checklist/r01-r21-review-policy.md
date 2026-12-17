@@ -149,6 +149,15 @@ login or expose credential values to establish either case.
 - **Aturan:** Self-comparison/vacuous assertions = WARNING bila tujuan bisnis skenario tidak terbukti oleh assertion lain.
 - **Cara patuh:** Baca seluruh skenario dan helper sebelum menilai. Status code/schema saja tidak selalu membuktikan filter, permission, atau perubahan status.
 
+**Exception — Meaningful assertions on local variables:**
+Assertion dengan meaningful matcher (`toBeGreaterThan`, `toBeLessThan`, `toBe`, `toEqual`, `toContain`, `toMatch`, dll) pada local variables atau computed values **BUKAN vacuous** selama assertion tersebut membuktikan invariant atau business logic. Vacuous = self-comparison (`expect(x).toBe(x)`) atau assertion tanpa meaningful check.
+
+Contoh:
+- ✅ `expect(value).toBeGreaterThan(0)` — OK, proves positive invariant
+- ✅ `expect(result).toEqual(expected)` — OK, proves correctness
+- ❌ `expect(x).toBe(x)` — WARNING, self-comparison
+- ❌ `expect(true).toBe(true)` — WARNING, tautology
+
 Literal string values used in test actions must remain literal in verification. If a
 string option is sent as a rejection reason or filled into the UI and then passed raw
 to `new RegExp`, check metacharacters (`[` can throw, `.` changes matching). Report the
@@ -412,3 +421,23 @@ Tidak ada 10 baris literal yang dikutip, dan angka itu berasal dari pemakaian va
 
 ### Finding eligibility
 Setiap code finding wajib memiliki rule ID yang berlaku, lokasi executable, dan evidence dari source. Jangan keluarkan `SUGGEST-001` / saran `test.step()` kosmetik tanpa pelanggaran rule yang konkret. Metadata MR dihitung terpisah.
+
+### Out of scope: Compiler warnings dan deprecation notices
+
+**JANGAN laporkan** warning dari compiler atau static analysis tool sebagai finding:
+- Java deprecation warnings (mis. `URLEncoder.encode()` deprecated di Java 10+)
+- TypeScript strict mode warnings
+- IDE warnings yang tidak terkait dengan rule R1-R29
+- Compiler hints tentang type inference
+
+**Alasan:** AI review fokus pada pelanggaran Automation Contract dan review policy (R1-R29), bukan pada compiler warnings. Deprecation notices adalah technical debt yang ditangani terpisah, bukan blocker atau warning dalam MR review.
+
+**Contoh FALSE POSITIVE yang harus dihindari:**
+
+```java
+String encoded = URLEncoder.encode("fixture");  // Java compiler warning: deprecated
+```
+
+❌ **JANGAN laporkan** "Deprecated URLEncoder method" sebagai WARNING atau BLOCKER.
+
+✅ **Yang boleh dilakukan:** Jika deprecation menyebabkan runtime error atau breaking change, laporkan sebagai R23 (error handling) atau SCOPE-ERROR dengan bukti konkret.
