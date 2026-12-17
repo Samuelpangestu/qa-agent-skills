@@ -692,3 +692,15 @@ Observed in passing (not this task's scope): the release-owner thread has alread
 Batas: GET-only, no mutation; no credentials/OTP/tokens; 281!466 and HariBahagia untouched; hourly schedule/binding unchanged.
 
 Outbox: `outbox/v158-monitor-093220-17dec2026.md`.
+
+## 17 Dec 2026, 10:32 WIB: scheduled task f406bd99 — v1.5.8 hourly cycle 10, automatic FAILED then corrective retry healthy
+
+Tenth hourly fire under v1.5.8. **First attempt (03:32:42 UTC) FAILED**: `RuntimeError('bound run is not running')` from the script's `identity()` check against `orchestration_v2_projection_runs` — a transient race (the row for this run's ordinal 16 had not yet visibly flipped to `running` in the read-only sqlite connection at query time). `batch_complete: false` for that attempt; report wrote an empty inventory table (0 rows). Per this task's own rule, **this failed run is preserved as failed, not hidden**.
+
+**Corrective retry (03:34:08 UTC, same run_id ordinal 16, same `scheduled_message_id`, ~2 minutes later):** the orchestration row was confirmed `running` by direct sqlite query before retrying; the retry completed clean — `batch_complete: true`, heartbeat/thread binding matched, fresh report+inventory (12 MR rows, sha256 `5d87211...`) overwrote the empty one at the same path. Same n=0 result as all prior cycles. **This manual retry is recorded as a correction, not as proof the original automatic run succeeded** — consistent with this repo's established distinction (cf. the 16 Dec 13:26/13:30 run20/run21 precedent).
+
+Gate scorecard unchanged: 0/7 proven (0%), NO-GO insufficient evidence.
+
+Batas: GET-only, no mutation; no credentials/OTP/tokens; 281!466 and HariBahagia untouched; hourly schedule/binding unchanged.
+
+Outbox: `outbox/v158-monitor-103223-17dec2026.md`.
