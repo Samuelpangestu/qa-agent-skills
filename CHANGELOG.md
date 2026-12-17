@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.10] - 2026-12-17
+
+- PR #162 merged as c10dd40: close R10-CRED UI-fill gap (`.fill()` credential detector) and R15 non-action mis-flag (generic-class locator now only fires on action chains).
+- Consumer pin required: 501 (web) + 281 (API) must pin to v1.5.10 rules head.
+- v1.5.9 tag remains immutable. No rule IDs, severity standards or acceptance gates change.
+
 ## [1.5.8] - 2026-12-17
 
 - Include PR #147 typed TypeScript credential literal detection, merged as 7280ac39 after the immutable v1.5.7 tag. Include PR #149 publication evidence and severity repairs, merged as a35ea70, on top of PR #148.
