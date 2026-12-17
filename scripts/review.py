@@ -67,41 +67,6 @@ class Finding:
         return f"[{self.severity}] {self.rule_id}: {self.title}\n  Location: {self.location}\n  Evidence: {self.evidence}\n  Impact: {self.impact}\n  Suggestion: {self.suggestion}\n"
 
 
-def check_test_step_usage(content: str, filepath: str) -> List[Finding]:
-    """SUGGESTION: Check for tests with many steps that could use test.step()"""
-    findings = []
-    
-    test_pattern = re.compile(r'(test|it)\s*\([^,]+,\s*async\s*\([^)]*\)\s*=>\s*\{', re.IGNORECASE)
-    
-    for match in test_pattern.finditer(content):
-        start = match.end()
-        end = content.find('\n});', start)
-        if end == -1:
-            end = start + 2000
-        
-        test_body = content[start:end]
-        action_count = test_body.count('await page.') + test_body.count('await page\n')
-        
-        # Only flag if 5+ actions AND no test.step() AND not a simple linear flow
-        if action_count >= 5 and 'test.step(' not in test_body:
-            # Check if there are multiple logical sections (indicated by comments or blank lines)
-            has_sections = test_body.count('//') > 2 or test_body.count('\n\n') > 3
-            
-            if has_sections:
-                line_num = content[:match.start()].count('\n') + 1
-                findings.append(Finding(
-                    rule_id="SUGGEST-001",
-                    severity=SUGGESTION,
-                    title="Consider using test.step() for better readability",
-                    location=f"{filepath}:{line_num}",
-                    evidence=f"Test has {action_count} page actions with multiple sections but no test.step() grouping",
-                    impact="Tests with many actions and logical sections are harder to read and debug without step grouping",
-                    suggestion="Group related actions with test.step('description', async () => { ... })"
-                ))
-    
-    return findings
-
-
 def check_hardcoded_urls(content: str, filepath: str) -> List[Finding]:
     """R10: Check for hardcoded URLs, credentials, timeouts"""
     findings = []
@@ -284,8 +249,11 @@ def check_locator_uniqueness(content: str, filepath: str) -> List[Finding]:
     # Pattern for generic class selectors without specificity
     generic_class_pattern = re.compile(r'\.locator\s*\(\s*[\'"]\.([a-zA-Z-]+)[\'"]\s*\)')
     lines = content.split('\n')
+    code = _mask_usage_sites(content)
 
     for match in generic_class_pattern.finditer(content):
+        if code[match.start():match.start() + 8] != '.locator':
+            continue
         class_name = match.group(1)
         # Skip if it's clearly unique (id, specific name)
         if 'id' in class_name.lower() or len(class_name) > 20:
@@ -588,20 +556,22 @@ def check_first_action_locator(content: str, filepath: str) -> List[Finding]:
         return findings
     
     lines = content.split('\n')
+    code_lines = _mask_usage_sites(content).split('\n')
     action_methods = ACTION_METHODS
 
-    for i, line in enumerate(lines, 1):
+    for i, line in enumerate(code_lines, 1):
         if '.first()' not in line:
             continue
         
-        stripped = line.strip()
+        stripped = lines[i-1].strip()
         if stripped.startswith('//') or stripped.startswith('/*') or stripped.startswith('*'):
             continue
         
         # Single-line pattern: .first().action()
         for method in action_methods:
             if re.search(rf'\.first\(\)\s*\.{re.escape(method)}\s*\(', line):
-                if i > 0 and ('// first-row-allow' in lines[i-1] or '// first-row-allow' in line):
+                if ('// first-row-allow' in lines[i-1] or
+                    (i >= 2 and '// first-row-allow' in lines[i-2])):
                     continue
                 findings.append(Finding(
                     rule_id="R15",
@@ -624,7 +594,7 @@ def check_first_action_locator(content: str, filepath: str) -> List[Finding]:
                 continue
             context_end = min(len(lines), i + 15)
             for j in range(i, context_end):
-                ctx_line = lines[j].strip()
+                ctx_line = code_lines[j].strip()
                 if ctx_line.startswith('//'):
                     continue
                 for method in action_methods:
@@ -634,7 +604,7 @@ def check_first_action_locator(content: str, filepath: str) -> List[Finding]:
                             severity=WARNING,
                             title=f"Action locator '{var_name}' uses .first() then .{method}() on line {j+1} - may not be unique",
                             location=f"{filepath}:{i}",
-                            evidence=f"line {i}: {stripped}\nline {j+1}: {ctx_line}",
+                            evidence=f"line {i}: {stripped}\nline {j+1}: {lines[j].strip()}",
                             impact="Using .first() on action locators may interact with wrong element if multiple match. Locator should be unique or scoped.",
                             suggestion="Use more specific selector or scope to container"
                         ))
@@ -1379,6 +1349,13 @@ def check_test_data_management(content: str, filepath: str) -> List[Finding]:
         # Pattern 1: Hardcoded email addresses (not from env/fixture)
         if re.search(r'[\'"][a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}[\'"]', line):
             # Skip if it's from env or fixture
+            emails = re.findall(r'[\'"]([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})[\'"]', line)
+            # Reserved example domains are static input data, not tenant configuration.
+            domains = [email.rsplit('@', 1)[1].lower() for email in emails]
+            if domains and all(domain in {'example.com', 'example.org', 'example.net'} or
+                               any(domain.endswith('.' + root) for root in ('example.com', 'example.org', 'example.net'))
+                               for domain in domains):
+                continue
             if 'process.env' not in line and 'fixture' not in line.lower() and 'test-data' not in line.lower():
                 findings.append(Finding(
                     rule_id="R25",
@@ -1783,7 +1760,6 @@ def review_content(content: str, filepath: str) -> List[Finding]:
     findings.extend(check_boilerplate_duplication(content, filepath))
     findings.extend(check_execution_tag(content, filepath))
     findings.extend(check_non_english_comments(content, filepath))
-    findings.extend(check_test_step_usage(content, filepath))
     
     # New checks for R4/R9/R11/R15/R22
     findings.extend(check_thread_sleep_java(content, filepath))

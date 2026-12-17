@@ -8,6 +8,62 @@ import review
 
 
 class DetectionTests(unittest.TestCase):
+    def test_v1511_r15_ignores_pattern_text_but_keeps_actions(self):
+        source = """test('first().click() and .first().click()', async ({ page }) => {
+            const prose = ".first().click()";
+            // await page.locator('.row').first().click();
+            /* await page.locator('.row').first().fill('x'); */
+            await expect(page.locator('#radix-_r_0_'), 'Panel visible').toBeVisible();
+            await page.locator('.row').first().click();
+            const selected = page.locator('.row').first();
+            const message = 'selected.fill()';
+            await selected.fill(value);
+        });"""
+        findings = review.check_first_action_locator(source, 'sample.spec.ts')
+        self.assertEqual([(f.severity, f.location) for f in findings],
+                         [('WARNING', 'sample.spec.ts:6'), ('WARNING', 'sample.spec.ts:7')])
+        for method in review.ACTION_METHODS:
+            self.assertEqual(len(review.check_first_action_locator(
+                f"await page.locator('.row').first().{method}();", 'sample.ts')), 1)
+        self.assertEqual(review.check_first_action_locator(
+            "// first-row-allow: deterministic snapshot\nawait rows.first().click();", 'sample.ts'), [])
+
+    def test_v1511_negative_fixture(self):
+        content = (Path(__file__).parent / 'fixtures/v1511-negative-controls.ts').read_text()
+        self.assertEqual(review.review_content(content, 'negative-controls.ts'), [])
+
+    def test_v1511_static_email_and_real_configuration(self):
+        for email in ('user@example.com', 'user@sub.example.org', 'user@example.net',
+                      '[EMAIL_REDACTED]@example.com', '[EMAIL_REDACTED]'):
+            self.assertEqual(review.check_test_data_management(f'const email = "{email}";', 'sample.ts'), [])
+        for email in ('user@tenant.co.id', 'user@example.com.evil.test', 'user@notexample.com'):
+            self.assertEqual([(f.rule_id, f.severity) for f in review.check_test_data_management(
+                f'const email = "{email}";', 'sample.ts')], [('R25', 'WARNING')])
+        self.assertEqual(len(review.check_hardcoded_credentials(
+            'const password = "public-synthetic-v1511";', 'sample.ts')), 1)
+        self.assertEqual(len(review.check_hardcoded_credentials(
+            'await page.fill("#password", "public-synthetic-v1511");', 'sample.ts')), 1)
+        self.assertEqual(len(review.check_hardcoded_credentials(
+            'String password = "public-synthetic-v1511";', 'Sample.java')), 1)
+
+    def test_v1511_no_unruled_step_style_or_ambient_db_findings(self):
+        source = """declare const db: { query: (sql: string) => Promise<unknown> };
+        test('@e2e edits the record', async ({ page }) => {
+        // one
+        await page.a();
+        // two
+        await page.b();
+        // three
+        await page.c();
+        await page.d();
+        await page.e();
+        await page.f();
+        await expect(page, 'Record should be saved').toHaveURL('/saved');
+        });"""
+        findings = review.review_content(source, 'sample.spec.ts')
+        self.assertEqual([f.rule_id for f in findings if f.rule_id in
+                          ('SUGGEST-001', 'code.unusedDeclaration', 'R26')], [])
+
     def test_url_suffix_and_no_final_newline(self):
         for tld in ('dev', 'technology', 'co.id', 'io'):
             self.assertEqual(len(review.check_hardcoded_urls(

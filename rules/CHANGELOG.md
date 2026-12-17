@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.11 — 2026-12-17
+
+- R15 ignores pattern text in titles, strings and comments while preserving executable action detection.
+- R25 excludes reserved example-domain static email inputs; real tenant data and credential gates remain enforced.
+- Remove unruled cosmetic test.step() findings; add negative and recall regression controls.
+
 ## 2026-12-15 — Review evidence and measurement clarification
 
 - Existing R3/R14 evidence must cover each changed scenario and shared-helper branch.

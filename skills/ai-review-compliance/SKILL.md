@@ -527,7 +527,7 @@ Script performs pattern-based checks:
 - Generic class locators that may not be unique (R15)
 - Specific `@daily` patterns (R4)
 - Repeated code blocks (R7)
-- Tests with many actions without `test.step()` (SUGGESTION)
+- Cosmetic `test.step()` grouping alone is not a rule finding.
 - Ignored destructured options / dead options — option with a default that is never read in
   the function body (`code.unusedDeclaration`, WARNING; one finding per dead option)
 
@@ -589,7 +589,7 @@ BLOCKER: 0, WARNING: 1, SUGGESTION: 0
 ```text
 BLOCKER: 0, WARNING: 0, SUGGESTION: 2
 SUGGESTION: R7 — login helper repeated 2x, could be extracted to function (minor)
-SUGGESTION: R9 — use test.step() for step grouping (cosmetic)
+SUGGESTION: R9 — only report concrete readability impact backed by source, not cosmetic step grouping.
 ```
 
 **Negative review (code needs fixes):**
