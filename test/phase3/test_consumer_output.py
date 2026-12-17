@@ -20,6 +20,13 @@ class ConsumerOutputTests(unittest.TestCase):
     def normalize(self, source='', review='', inline=None):
         return contract.normalize(review, inline or [], [('case.spec.ts', source, set(range(1, len(source.splitlines()) + 1)))], detector, severity, self.guard)
 
+    def test_v1511_unruled_step_advice_is_not_published(self):
+        summary = '### SUGGESTION\n<details><summary>[SUGGEST-001] Use test.step()</summary>case.spec.ts:1</details>\n'
+        finding = dict(path='case.spec.ts', line=1, title='[SUGGEST-001] Use test.step()', body='Group steps', severity='suggestion')
+        result, inline = self.normalize('// clean', review=summary, inline=[finding])
+        self.assertEqual(contract.finding_blocks(result)['SUGGESTION'], [])
+        self.assertEqual(inline, [])
+
     def test_r17_uses_table_for_summary_and_inline(self):
         text = '### 🟢 SUGGESTION\n<details><summary>[R17] Vacuous assertion</summary>case.spec.ts:1</details>\n'
         finding = dict(rule_id='R17', path='case.spec.ts', line=1, title='[R17] Vacuous', body='Check the business result', severity='suggestion')

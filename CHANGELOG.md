@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.11 — 2026-12-17
+
+- R15 ignores pattern text in titles, strings and comments while preserving executable action detection.
+- R25 excludes reserved example-domain static email inputs; real tenant data and credential gates remain enforced.
+- Remove unruled cosmetic test.step() findings; add negative and recall regression controls.
+
 ## [1.5.10] - 2026-12-17
 
 - PR #162 merged as c10dd40: close R10-CRED UI-fill gap (`.fill()` credential detector) and R15 non-action mis-flag (generic-class locator now only fires on action chains).

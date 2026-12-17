@@ -110,6 +110,8 @@ def render(review, blocks):
 
 def ignored_future_advice(text, rid=""):
     """R13 is exclusion guidance; icon-migration hypotheticals are not findings."""
+    if re.search(r'SUGGEST-001|test\.step\s*\(', text, re.I) and not rid:
+        return True
     if rid == "R13":
         return True
     if rid:

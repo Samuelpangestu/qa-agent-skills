@@ -122,6 +122,7 @@ login or expose credential values to establish either case.
 - **Aturan:** Abaikan kegagalan null-config hipotetis yang bergantung pada perubahan kode di masa depan sampai kegagalan aktual terjadi.
 
 ### R15: Locator Unik
+- **Source executable saja:** `.first().click()` dalam title test, string, template teks, atau komentar bukan aksi locator. Laporkan lokasi ekspresi executable, bukan judul yang menyebut pola tersebut. ID Radix read-only tidak membuktikan aksi atau kegagalan uniqueness.
 - **Severity:** WARNING (bila keunikan belum terbukti)
 - **Aturan:** Locator yang belum terbukti unik = WARNING.
 - **Cara patuh:** Saran harus membuktikan keunikan atau mempersempit scope ke form/dialog yang benar. Jangan otomatis tambah `first()` sebagai solusi. Bedakan "belum verifikasi" dari "klaim strict-mode error".
@@ -337,6 +338,7 @@ Tidak ada 10 baris literal yang dikutip, dan angka itu berasal dari pemakaian va
 - **Exception:** Test yang memang tidak butuh schema validation (mis. test untuk error response dengan dynamic error message) = SUGGESTION, bukan WARNING.
 
 ### R25: Test Data Management
+- **Batas scope:** Email pada domain reserved `example.com`, `example.org`, `example.net` (termasuk subdomain) dan marker gateway `[EMAIL_REDACTED]` adalah data statis, bukan credential/config tenant. Jangan laporkan R25 hanya karena bentuk email. Domain nyata/environment-specific tetap diperiksa; R10-CRED untuk password/token/API key tetap BLOCKER.
 - **Severity:** WARNING
 - **Aturan:** Test data yang di-hardcode langsung di test code (bukan dari fixture, factory, atau environment variable) = WARNING bila data tersebut seharusnya dinamis atau reusable.
 - **Cara patuh:**
@@ -407,3 +409,6 @@ Tidak ada 10 baris literal yang dikutip, dan angka itu berasal dari pemakaian va
   exports. Missing context is not proof of a broken import. State unreviewed/truncated files.
 - Local pattern detection and consumer semantic review are separate measurements. Partial
   emitters and rules without emitters must be disclosed; loading a rule is not detecting it.
+
+### Finding eligibility
+Setiap code finding wajib memiliki rule ID yang berlaku, lokasi executable, dan evidence dari source. Jangan keluarkan `SUGGEST-001` / saran `test.step()` kosmetik tanpa pelanggaran rule yang konkret. Metadata MR dihitung terpisah.
