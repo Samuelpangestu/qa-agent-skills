@@ -157,6 +157,45 @@ Placeholder: {ACCOUNT_DEV_PORTAL_USERNAME}  # env prefix tidak boleh di placehol
 | Magic numbers/strings | SUGGESTION |
 | ENV naming tidak konsisten | WARNING |
 
+### 6. Unused Import Verification
+
+**WAJIB sebelum melaporkan unused import:**
+
+Jangan hanya memeriksa apakah identifier muncul di luar baris import. Anda harus memverifikasi bahwa identifier tersebut **benar-benar tidak digunakan** di seluruh file.
+
+**Cara verifikasi yang benar:**
+1. Cari semua kemunculan identifier di file (selain di baris import itu sendiri)
+2. Periksa apakah identifier digunakan sebagai:
+   - Function call: `expect(...)`, `test(...)`, `describe(...)`
+   - Type annotation: `const x: SomeType = ...`
+   - Decorator: `@SomeDecorator`
+   - JSX element: `<SomeComponent />`
+   - Property access: `SomeModule.someFunction()`
+
+**Contoh FALSE POSITIVE yang harus dihindari:**
+
+```typescript
+import { test, expect } from '@playwright/test';
+
+test('example', async ({ page }) => {
+  expect(value).toBeGreaterThan(0);  // ← expect DIGUNAKAN di sini
+});
+```
+
+❌ **JANGAN laporkan** "Unused import: 'expect'" karena `expect` jelas digunakan pada baris 5.
+
+✅ **Hanya laporkan unused import jika:**
+- Identifier tidak muncul sama sekali di luar baris import
+- Identifier hanya muncul di komentar atau string literal
+- Identifier di-import tapi tidak ada satupun fungsi/method yang memanggilnya
+
+**Common framework imports yang sering salah di-flag:**
+- `expect` dari test frameworks (Playwright, Jest, Vitest) — digunakan untuk assertions
+- `test`, `describe`, `it` — digunakan untuk test definitions
+- `beforeEach`, `afterEach`, `beforeAll`, `afterAll` — digunakan untuk test hooks
+- React hooks: `useState`, `useEffect`, dll — digunakan di component body
+- Utility functions yang mungkin hanya dipakai di test tertentu
+
 ## Referensi
 
 - [R10: ENV Prefix](r01-r21-review-policy.md#r10-env-prefix)

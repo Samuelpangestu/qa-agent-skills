@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.12 — 2026-12-17
+
+- R17 clarifies meaningful assertions on local variables are not vacuous (fixes FP on `expect(value).toBeGreaterThan(0)` patterns).
+- CODE-QUAL-001 adds explicit verification procedure for unused imports to prevent false positives on framework imports (test, expect, hooks).
+- Adds out-of-scope guidance: compiler warnings and deprecation notices are not review findings unless they cause runtime errors.
+
 ## v1.5.11 — 2026-12-17
 
 - R15 ignores pattern text in titles, strings and comments while preserving executable action detection.
