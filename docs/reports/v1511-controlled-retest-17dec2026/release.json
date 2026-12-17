@@ -1,0 +1,15 @@
+{
+  "pr": "https://github.com/Samuelpangestu/qa-agent-skills/pull/174",
+  "head": "e8636014fbcb9c306d51daa84f0ae6855ac9e09a",
+  "merge_sha": "8214febc337098a561cb5191c54ddb8babbcb932",
+  "tag_refs": {
+    "Samuelpangestu/qa-agent-skills": "8214febc337098a561cb5191c54ddb8babbcb932",
+    "peruri-qa/qa-agent-skills": "8214febc337098a561cb5191c54ddb8babbcb932"
+  },
+  "gitlab_remote_mirror": {
+    "remote": "peruri-qa",
+    "configured_path": "peruri-qa/qa-agent-skills",
+    "status": "blocked",
+    "reason": "Configured SSH remote project not found or access denied; authenticated GitLab API tag lookup likewise unavailable. Consumers use verified GitHub fork tag."
+  }
+}
