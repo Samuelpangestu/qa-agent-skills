@@ -284,6 +284,12 @@ Tidak ada 10 baris literal yang dikutip, dan angka itu berasal dari pemakaian va
 - Marker harus di baris yang sama atau baris sebelumnya dari pattern yang di-izinkan.
 - Reviewer **TIDAK** perlu flag pattern yang punya marker, tapi tetap bisa SUGGESTION untuk verifikasi.
 
+**PENTING: `static-check-allow-credential` BUKAN exemption marker untuk AI review.**
+- Marker `static-check-allow-credential` HANYA untuk static check tools (mis. ESLint, SonarQube).
+- AI review TIDAK boleh menganggap file aman hanya karena ada marker ini.
+- File dengan hardcoded password/apiKey tetap BLOCKER R10-CRED walau ada marker `static-check-allow-credential`.
+- Nilai credential yang sudah di-redact (mis. `[PASSWORD_QUOTED_REDACTED]`, `REDACTED`, `***`) tetap exempt sesuai rule R10-CRED.
+
 ### R22: English Content for Repo Documentation
 - **Severity:** SUGGESTION
 - **Rule:** Repository content (README, SKILL.md, docs/, comments) should be in English when possible to improve accessibility and maintainability.
