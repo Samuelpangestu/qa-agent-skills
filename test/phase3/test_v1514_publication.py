@@ -45,6 +45,24 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual([(f['rule_id'], f['severity']) for f in inline], [('R10-CRED', 'blocker')])
         self.assertNotIn('Catatan:', result)
 
+    def test_newline_claim_is_checked_against_exact_source(self):
+        title = '[STATIC-CHECK] Missing Newline at End of File'
+        summary = '### SUGGESTION\n<details><summary>' + title + ' - case.spec.ts:1</summary>Missing newline.</details>'
+        result, inline = self.normalize('export const value = 1;\n', summary, title)
+        self.assertEqual(inline, [])
+        self.assertFalse(any(contract.finding_blocks(result).values()))
+        result, _ = self.normalize('export const value = 1;', summary, title)
+        self.assertEqual(len(contract.finding_blocks(result)['SUGGESTION']), 1)
+
+    def test_redundant_rethrow_advice_does_not_hide_empty_catch(self):
+        title = '[CODE-QUALITY] Redundant Try-Catch Block'
+        summary = '### SUGGESTION\n<details><summary>' + title + ' - case.spec.ts:1</summary>Rethrow is redundant.</details>'
+        result, inline = self.normalize('try { run(); } catch (error) { throw error; }', summary, title)
+        self.assertEqual(inline, [])
+        self.assertFalse(any(contract.finding_blocks(result).values()))
+        result, inline = self.normalize('try { run(); } catch (error) {}', summary, title)
+        self.assertEqual([(f['rule_id'], f['severity']) for f in inline], [('R23', 'warning')])
+
 
 if __name__ == '__main__':
     unittest.main()

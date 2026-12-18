@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.15 — 2026-12-18
+
+- Check missing-EOF-newline claims against exact-head source and omit disproved claims from summary and inline findings.
+- Omit unruled redundant-rethrow advice while preserving R23 empty-catch detection.
+- These two additional false positives arrived late in the frozen v1.5.13 cohort, after v1.5.14 was released. Neither version is certified by that cohort; fresh live acceptance remains required.
+
 ## v1.5.14 — 2026-12-18
 
 - Exclude speculative ambient-declaration runtime advice unless the current failure has execution evidence; retain failures for other undeclared bindings.
