@@ -1,0 +1,360 @@
+
+> @peruri-qa/web-test-core@2.47.5 test
+> node tests/release-workflow-whatsapp.test.js && node tests/speed-check-helper-assertion.test.js && node tests/speed-check-missing-expect-helper.test.js && node tests/speed-check-excessive-nth.test.js && node tests/speed-check-env-naming.test.js && node tests/speed-check-conditional-assertion.test.js && node tests/speed-check-ignored-probe-timeout.test.js && node tests/speed-check-unused-and-polarity.test.js && node tests/speed-check-duplicate-assertion.test.js && node tests/speed-check-json-report.test.js && node tests/speed-check-namespace-helper.test.js && node tests/video-mode-env-override.test.js && node tests/yopmail-select-matching-message.test.js && node tests/totp-utils.test.js && node tests/backward-compatibility-otp.test.js && node tests/gmail-oauth-scenarios.test.js && python3 tests/test_ai_review_config.py && python3 tests/test_ai_review_large_mr.py && python3 tests/test_ai_review_large_binary_files.py && python3 tests/test_ai_review_status_and_redaction.py && python3 tests/test_ai_review_helper_assertions.py && python3 tests/test_ai_review_env_and_severity_sync.py && python3 tests/test_ai_review_loosen_severity.py && python3 tests/test_ai_review_incremental.py && python3 tests/test_ai_review_inline.py && python3 tests/test_static_analysis_speed_check.py
+
+speed-check-excessive-nth.test.js passed
+speed-check-env-naming.test.js passed
+speed-check-conditional-assertion.test.js passed
+speed-check-ignored-probe-timeout: ok
+speed-check-unused-and-polarity.test.js passed
+speed-check-duplicate-assertion.test.js passed
+speed-check-json-report.test.js passed
+speed-check-namespace-helper.test.js passed
+yopmail-select-matching-message.test.js passed
+totp-utils.test.js passed
+[2026-12-18T14:20:54.832Z] [INFO] No ENV specified or invalid. Using DEV as default.
+Testing backward compatibility: deriveOTPAccount...
+✓ deriveOTPAccount backward compatibility verified
+Testing new function: deriveAccount...
+✓ deriveAccount works correctly
+Testing backward compatibility: detectOTPProvider...
+✓ detectOTPProvider backward compatibility verified
+Testing new function: detectMailProvider...
+✓ detectMailProvider works correctly
+Testing exports...
+✓ All functions exported correctly
+Testing MailqaExtractor backward compatibility...
+✓ MailqaExtractor namespace includes all expected methods
+
+✅ All backward compatibility tests passed!
+
+Testing extractFromEmail backward compatibility...
+✓ extractFromEmail exists
+✓ Function accepts 5 parameters (minimum)
+✓ All namespace methods exist
+
+✅ All extractFromEmail backward compatibility tests passed!
+
+[2026-12-18T14:20:56.707Z] [INFO] No ENV specified or invalid. Using DEV as default.
+Testing Gmail OAuth scenarios...
+
+Scenario 1: Empty message list
+✓ Returns null for empty message list
+
+Scenario 2: Subject filtering
+✓ Filters by subject correctly
+
+Scenario 3: Recipient filtering
+✓ Filters by recipient correctly
+
+Scenario 4: Time-based filtering
+✓ Filters by receivedSince correctly
+
+Scenario 5: Newest message selection
+✓ Selects newest eligible message
+
+Scenario 6: Custom regex pattern extraction
+✓ Custom regex pattern extraction works
+
+Scenario 7: HTML content extraction
+✓ Extracts from HTML content when text is empty
+
+Scenario 8: Text preferred over HTML
+✓ Prefers text content over HTML
+
+Scenario 9: Required scopes
+✓ Returns expected OAuth scopes
+
+Scenario 10: No subject filter (any subject)
+✓ Works with no subject filter
+
+✅ All Gmail OAuth scenario tests passed!
+
+AI review provider (primary): primary
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: bad-model
+Attempt 1/1: Using model 'bad-model'
+Model failed: bad-model: timeout
+AI provider failed: primary primary: All AI models failed: bad-model: timeout
+AI review provider (fallback): openrouter
+AI review base URL: https://fallback.example/v1/chat/completions
+AI review model chain: deepseek/deepseek-v4-flash
+Attempt 1/1: Using model 'deepseek/deepseek-v4-flash'
+Success with model: deepseek/deepseek-v4-flash
+AI review provider (primary): inadigital
+AI review base URL: https://apig-ai.example/v1/chat/completions
+AI review model chain: inadigital-flash
+Attempt 1/1: Using model 'inadigital-flash'
+Model failed: inadigital-flash: inadigital-flash returned empty review content
+AI provider failed: primary inadigital: All AI models failed: inadigital-flash: inadigital-flash returned empty review content
+AI review provider (fallback): openrouter
+AI review base URL: https://openrouter.example/v1/chat/completions
+AI review model chain: deepseek/deepseek-v4-flash
+Attempt 1/1: Using model 'deepseek/deepseek-v4-flash'
+Success with model: deepseek/deepseek-v4-flash
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: thinking-model, answer-model
+Attempt 1/2: Using model 'thinking-model'
+Model failed: thinking-model: reasoning-only response
+Retrying 'thinking-model' with reasoning disabled...
+Model failed: thinking-model: thinking-model returned empty review content
+Attempt 2/2: Using model 'answer-model'
+Success with model: answer-model
+Ignoring reasoning-only response (11 chars) with empty content
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: deepseek/deepseek-v4-flash
+Attempt 1/1: Using model 'deepseek/deepseek-v4-flash'
+Model failed: deepseek/deepseek-v4-flash: reasoning-only response
+Retrying 'deepseek/deepseek-v4-flash' with reasoning disabled...
+Success with model: deepseek/deepseek-v4-flash
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: m
+Attempt 1/1: Using model 'm'
+Success with model: m
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: m
+Attempt 1/1: Using model 'm'
+Success with model: m
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: m
+Attempt 1/1: Using model 'm'
+Success with model: m
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: m
+⚠️  Ignoring invalid AI_TEMPERATURE='abc'; using 0.2
+Attempt 1/1: Using model 'm'
+Success with model: m
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: m
+Attempt 1/1: Using model 'm'
+Success with model: m
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: m
+Attempt 1/1: Using model 'm'
+Model failed: m: HTTP 400 - {"error": "Unsupported parameter: temperature"}
+Retrying 'm' without temperature...
+Success with model: m
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: deepseek/deepseek-v4-flash
+Attempt 1/1: Using model 'deepseek/deepseek-v4-flash'
+Success with model: deepseek/deepseek-v4-flash
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: deepseek/deepseek-v4-flash
+Attempt 1/1: Using model 'deepseek/deepseek-v4-flash'
+Success with model: deepseek/deepseek-v4-flash
+AI review hit the output limit; asking for a compact rewrite
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: deepseek/deepseek-v4-flash
+Attempt 1/1: Using model 'deepseek/deepseek-v4-flash'
+Success with model: deepseek/deepseek-v4-flash
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: deepseek/deepseek-v4-flash
+Attempt 1/1: Using model 'deepseek/deepseek-v4-flash'
+Success with model: deepseek/deepseek-v4-flash
+AI review hit the output limit; asking for a compact rewrite
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: deepseek/deepseek-v4-flash
+Attempt 1/1: Using model 'deepseek/deepseek-v4-flash'
+Success with model: deepseek/deepseek-v4-flash
+AI review provider (primary): p
+AI review base URL: http://127.0.0.1:54178/trickle/chat/completions
+AI review model chain: m
+Attempt 1/1: Using model 'm'
+Model failed: m: no complete response within 0.5s
+AI provider failed: primary p: All AI models failed: m: no complete response within 0.5s
+AI review provider (primary): p
+AI review base URL: http://127.0.0.1:54178/ok/chat/completions
+AI review model chain: m
+Attempt 1/1: Using model 'm'
+Success with model: m
+Prompt is 797837 chars, over the 240000-char input budget; reviewing the diff in 4 parts
+Reviewing part 1/4 (54 files, 211157 chars, 0s elapsed)
+⚠️  Review part 1/4 failed: part 1 down
+Reviewing part 2/4 (14 files, 215748 chars, 0s elapsed)
+⚠️  Review part 2/4 failed: part 2 down
+Reviewing part 3/4 (14 files, 215753 chars, 0s elapsed)
+⚠️  Review part 3/4 failed: part 3 down
+Reviewing part 4/4 (17 files, 148176 chars, 0s elapsed)
+⚠️  Review part 4/4 failed: part 4 down
+Prompt is 797837 chars, over the 240000-char input budget; reviewing the diff in 4 parts
+Reviewing part 1/4 (54 files, 211157 chars, 0s elapsed)
+Reviewing part 2/4 (14 files, 215748 chars, 0s elapsed)
+⚠️  Review part 2/4 failed: part 2 down
+Reviewing part 3/4 (14 files, 215753 chars, 0s elapsed)
+Reviewing part 4/4 (17 files, 148176 chars, 0s elapsed)
+Writing the review summary (0s elapsed)
+Prompt is 797837 chars, over the 240000-char input budget; reviewing the diff in 4 parts
+Reviewing part 1/4 (54 files, 211157 chars, 0s elapsed)
+Reviewing part 2/4 (14 files, 215748 chars, 1000s elapsed)
+⏱️  Skipping inline follow-up for part 2/4: over the review budget
+⏱️  Skipping part 3/4: 2000s spent, over the 1800s review budget
+⏱️  Skipping part 4/4: 2000s spent, over the 1800s review budget
+⏱️  Skipping the summary call: 2000s spent, over the 1800s review budget
+Prompt is 797837 chars, over the 240000-char input budget; reviewing the diff in 4 parts
+Reviewing part 1/4 (54 files, 211157 chars, 0s elapsed)
+Reviewing part 2/4 (14 files, 215748 chars, 0s elapsed)
+Reviewing part 3/4 (14 files, 215753 chars, 0s elapsed)
+Reviewing part 4/4 (17 files, 148176 chars, 0s elapsed)
+Writing the review summary (0s elapsed)
+Prompt is 797837 chars, over the 240000-char input budget; reviewing the diff in 4 parts
+Reviewing part 1/4 (54 files, 211157 chars, 0s elapsed)
+Reviewing part 2/4 (14 files, 215748 chars, 0s elapsed)
+Reviewing part 3/4 (14 files, 215753 chars, 0s elapsed)
+Reviewing part 4/4 (17 files, 148176 chars, 0s elapsed)
+Writing the review summary (0s elapsed)
+Prompt is 797837 chars, over the 240000-char input budget; reviewing the diff in 4 parts
+Reviewing part 1/4 (54 files, 211157 chars, 0s elapsed)
+Reviewing part 2/4 (14 files, 215748 chars, 700s elapsed)
+Reviewing part 3/4 (14 files, 215753 chars, 1400s elapsed)
+⏱️  Skipping part 4/4: 2100s spent, over the 1800s review budget
+⏱️  Skipping the summary call: 2100s spent, over the 1800s review budget
+Prompt is 797837 chars, over the 240000-char input budget; reviewing the diff in 4 parts
+Reviewing part 1/4 (54 files, 211157 chars, 0s elapsed)
+Reviewing part 2/4 (14 files, 215748 chars, 0s elapsed)
+Reviewing part 3/4 (14 files, 215753 chars, 0s elapsed)
+Reviewing part 4/4 (17 files, 148176 chars, 0s elapsed)
+Writing the review summary (0s elapsed)
+⚠️  Review summary call failed: summary down
+Prompt is 797837 chars, over the 240000-char input budget; reviewing the diff in 4 parts
+Reviewing part 1/4 (54 files, 211157 chars, 0s elapsed)
+Reviewing part 2/4 (14 files, 215748 chars, 100s elapsed)
+Reviewing part 3/4 (14 files, 215753 chars, 200s elapsed)
+Reviewing part 4/4 (17 files, 148176 chars, 300s elapsed)
+Writing the review summary (400s elapsed)
+Merged inline finding into one comment: Hapus manual null check -> Redundant null check untuk required env var
+Merged inline finding into one comment: Hapus manual null check -> Redundant null check untuk required env var
+⚠️  Could not diff a..b (x); reviewing every line
+Starting AI review for MR !7
+Files changed: 1
+Analyzing with configured AI provider...
+Main review yielded no inline findings; requesting them separately...
+⚠️  Inline findings follow-up failed (summary still posted): All AI review providers failed: primary: AI_PROVIDER is empty
+Threads: 3 existing, 2 kept, 1 to replace (push since aaaaaaaa)
+Posting new MR note before removing the previous review...
+AI review completed
+Starting AI review for MR !7
+Files changed: 1
+Analyzing with configured AI provider...
+Main review yielded no inline findings; requesting them separately...
+⚠️  Inline findings follow-up failed (summary still posted): All AI review providers failed: primary: AI_PROVIDER is empty
+Threads: 2 existing, 1 kept, 1 to replace (full refresh)
+Posting new MR note before removing the previous review...
+AI review completed
+Ambiguous original text for p.json:45 (3 matches); summary only
+Re-anchored p.json:38 -> 45 (matched original text)
+Re-anchored s.json:42 -> 58 (matched original text)
+Dropped intent-question inline finding: Perubahan tag environment tidak terdokumentasi
+Dropped intent-question inline finding: Inkonsistensi credential
+Capped 4 repeated inline finding(s): Assertion tidak membuktikan langkah Then
+Re-anchored s.json:42 -> 58 (matched original text)
+Re-anchored s.json:42 -> 58 (matched original text)
+Re-anchored s.json:42 -> 58 (matched original text)
+Dropped suggestion for x.ts:2: references undefined name 'MAX_VALUE'
+Re-anchored src/a.ts:99 -> 12 (matched original text)
+⚠️  Ignoring malformed ai-inline-findings block: Expecting value: line 1 column 2 (char 1)
+Main review yielded no inline findings; requesting them separately...
+Main review yielded no inline findings; requesting them separately...
+⚠️  Inline findings follow-up failed (summary still posted): down
+Inline findings: 2 placed, 0 kept in summary only
+⚠️  Inline review not posted (summary still complete): 422
+Inline findings: 2 placed, 0 kept in summary only
+Inline findings: 2 placed, 0 kept in summary only
+Re-anchored src/a.ts:10 -> 12 (matched original text)
+Inline findings: 2 placed, 1 kept in summary only
+Starting AI review for MR !7
+Files changed: 1
+Analyzing with configured AI provider...
+Hid ungrounded Code Rekomendasi: nilai `.tipe-target-dropdown`
+Posting new MR note before removing the previous review...
+AI review completed
+Inline findings: 2 placed, 0 kept in summary only
+Inline findings: 2 placed, 0 kept in summary only
+🚀 Running speed check...
+
+missing assertion
+
+
+[2026-12-18T14:20:55.450Z] [WARN] BASE_URL_MAILDROP not set, using default: https://api.maildrop.cc
+[2026-12-18T14:20:55.451Z] [WARN] BASE_URL_MAILSAC not set, using default: https://mailsac.com/api
+[2026-12-18T14:20:55.451Z] [WARN] API_KEY_MAILSAC not set, mailsac requests may fail
+/Users/qainadigital/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+...........................................
+----------------------------------------------------------------------
+Ran 43 tests in 2.006s
+
+OK
+/Users/qainadigital/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.084s
+
+OK
+/Users/qainadigital/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+OK
+/Users/qainadigital/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.003s
+
+OK
+/Users/qainadigital/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.843s
+
+OK
+/Users/qainadigital/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+OK
+/Users/qainadigital/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.068s
+
+OK
+/Users/qainadigital/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+................
+----------------------------------------------------------------------
+Ran 16 tests in 0.702s
+
+OK
+......................................./Users/qainadigital/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+............
+----------------------------------------------------------------------
+Ran 51 tests in 0.982s
+
+OK
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.205s
+
+OK

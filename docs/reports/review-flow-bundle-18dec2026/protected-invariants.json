@@ -1,0 +1,9 @@
+{
+  "unchanged_detectors": [
+    "check_vacuous_assertion",
+    "check_execution_tag",
+    "check_thread_sleep_java"
+  ],
+  "severity_table_sha256": "e699b9c7d3bbbbd84af6d68d5457c4ad390925f0e8dd840278be0e9836fb8457",
+  "no_v1519_mutation": true
+}

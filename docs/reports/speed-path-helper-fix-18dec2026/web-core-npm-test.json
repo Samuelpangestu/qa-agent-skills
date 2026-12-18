@@ -1,0 +1,8 @@
+{
+  "command": "npm test",
+  "cwd": "/private/tmp/web-core-speed-path",
+  "exit_code": 0,
+  "seconds": 71.43,
+  "stdout_lines": 288,
+  "stderr_lines": 71
+}

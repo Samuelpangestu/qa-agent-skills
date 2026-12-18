@@ -1,0 +1,77 @@
+{
+  "scope": "SPEED-PATH only; helper/fixture applicable rules preserved",
+  "new_regression_methods": {
+    "passed": 6,
+    "failed": 0
+  },
+  "phase3": {
+    "passed": 121,
+    "failed": 0,
+    "existing_methods": 115,
+    "new_methods": 6
+  },
+  "monitor_health": {
+    "passed": 13,
+    "failed": 0
+  },
+  "monitor_batch": {
+    "passed": 5,
+    "failed": 0
+  },
+  "web_core_python": {
+    "discovered": 197,
+    "exit_code": 0
+  },
+  "bounded_lab": {
+    "positive_detected": 31,
+    "positive_expected": 31,
+    "negative_control_findings": 0,
+    "negative_fixtures_with_any_findings": 12,
+    "negative_fixture_count": 16,
+    "note": "Not all findings on historical negative fixtures are adjudicated FPs."
+  },
+  "evidence_regex": {
+    "tp": 3,
+    "fn": 0,
+    "fp": 0,
+    "tn": 6
+  },
+  "before_support_speed_path": 5,
+  "after_support_speed_path": 0,
+  "api_core": {
+    "inspected_main": "ad7a43fd87970ca88c8e4f20e641c0fd43176dd7",
+    "change": "none: shared detector fetched by immutable rules ref; no own Speedpath naming rule"
+  },
+  "hold": "R17/R4 parse example text in fixture baseline too; out-of-scope detector gap escalated Pingu; no merge pending confirmation",
+  "immutable_refs": "No v1.5.19 artifact, consumer pin or release tag change",
+  "web_core_npm_ci_and_prepare_build": {
+    "exit_code": 0,
+    "packages_added": 275,
+    "core_version": "2.47.5"
+  },
+  "baseline_qa_sha": "3adec98f5e6c1922a7f743215bdeab78e86baf7f",
+  "baseline_web_core_sha": "e0384b6",
+  "fixed_detector_sha256": "98ea78f68f64b7231bce661fd006bd6271a6f32496487444c10c18946d2b7fbe",
+  "web_core_npm_test": {
+    "command": "npm test",
+    "cwd": "/private/tmp/web-core-speed-path",
+    "exit_code": 0,
+    "seconds": 71.43,
+    "stdout_lines": 288,
+    "stderr_lines": 71
+  },
+  "core_pr": {
+    "url": "https://github.com/peruri-qa/web-test-core/pull/128",
+    "sha": "ceea9691786988894456eaf6f26e1a671f912f55",
+    "checks_success": 2,
+    "checks_skipped": 1,
+    "checks_pending": 0,
+    "checks_failed": 0,
+    "draft": true
+  },
+  "qa_pr": {
+    "url": "https://github.com/Samuelpangestu/qa-agent-skills/pull/201",
+    "draft": true,
+    "checks": "final documentation head pending"
+  }
+}

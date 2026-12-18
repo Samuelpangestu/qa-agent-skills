@@ -1,7 +1,7 @@
 ---
 name: qa-web-automation-peruri
 description: Generate Playwright test code for Peruri's internal framework with predefined structure and conventions.
-version: 1.0.1
+version: 1.0.2
 last_updated: 2026-12-18
 status: Verified locally — business login 1/1; controlled MR acceptance 2/2
 priority: P0
@@ -90,6 +90,16 @@ A successful `speed doctor` does not prove the matching browser binary exists or
 **Review/report:** provide the requested assessment; don't run or publish just to get a pass.
 
 ### 3. Speed File Structure
+
+The scenario structure below applies to test entrypoints. Helpers, page objects,
+fixture definitions, data factories and configuration files may keep their
+repository support-file paths and `.ts` names; do not rename them to `.spec.ts`
+or move them into scenario folders just to satisfy `SPEED-PATH`. A helper-only
+export is not a scenario, including an existing helper with a `.spec.ts` suffix.
+Continue reviewing support files for applicable code rules, trace their imports,
+and verify affected scenarios and helper/fixture branches after changes. Path
+scope detection belongs to `ai-review-compliance`; this skill defines authoring
+layout. No severity changes are implied.
 
 **Path:** `tests/speed/<project>/<module>/<submodule>/<feature>/<scenario-name>.spec.ts`
 
@@ -184,6 +194,13 @@ test('@speed @positive @high @cots-pertamina-smoke-staging @login TC-LOGIN-001 L
 - Use stable semantic locators: test ID, role/name, label, then scoped stable CSS; XPath is last resort
 
 ### 7. Code Quality
+
+- Prefer `await expect(locator).toHaveCount(...)` / `toHaveText(...)` over asserting
+  a captured locator count/text value. R19 is advisory unless flakiness is proven;
+  ordinary arrays/data counts are outside this locator rule. Keep intentional
+  completed-payment/processing snapshot evidence and final web assertions.
+- Preserve required `DO NOT MERGE` markers on owned review dummies in both title
+  drafts and metadata advice. Draft/label state does not replace the marker.
 
 - Every test must have at least one meaningful `expect(...)`
 - Don't commit `test.only`

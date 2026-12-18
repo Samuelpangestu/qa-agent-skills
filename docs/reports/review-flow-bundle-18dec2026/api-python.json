@@ -1,0 +1,16 @@
+{
+  "name": "api-python",
+  "exit_code": 0,
+  "seconds": 2.021,
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_*.py",
+    "-v"
+  ]
+}

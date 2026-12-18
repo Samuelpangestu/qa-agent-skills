@@ -1,6 +1,6 @@
 {
   "name": "qa-agent-skills",
-  "version": "1.5.19",
+  "version": "1.5.20",
   "description": "Koleksi skill AI agent untuk QA: web automation, test management, test planning, UAT, dan reporting",
   "author": {
     "name": "Samuel Pangestu",
@@ -72,7 +72,7 @@
     },
     {
       "name": "qa-skills-testing",
-      "description": "Validasi dan testing skill QA agent — loop MR test per rule, positif/negatif/edge, verifikasi compliance, dan generate test report",
+      "description": "Validasi dan testing skill QA agent \u2014 loop MR test per rule, positif/negatif/edge, verifikasi compliance, dan generate test report",
       "path": "skills/qa-skills-testing/SKILL.md",
       "category": "testing",
       "version": "1.1.0"
@@ -86,7 +86,7 @@
     },
     {
       "name": "qatm-content-generator",
-      "description": "Generate TC_Master dan API_Master dari PRD lengkap — output QATM-compliant spreadsheet-ready content",
+      "description": "Generate TC_Master dan API_Master dari PRD lengkap \u2014 output QATM-compliant spreadsheet-ready content",
       "path": "skills/qatm-content-generator/SKILL.md",
       "category": "generator",
       "version": "1.0.0"
