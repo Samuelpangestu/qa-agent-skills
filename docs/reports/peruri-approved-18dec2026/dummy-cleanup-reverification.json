@@ -1,0 +1,18 @@
+[
+  {
+    "project": 501,
+    "iid": 766,
+    "state": "closed",
+    "mergedAt": null,
+    "branchAbsent404": true,
+    "action": "read-only verification; no new dummy or cleanup mutation"
+  },
+  {
+    "project": 281,
+    "iid": 592,
+    "state": "closed",
+    "mergedAt": null,
+    "branchAbsent404": true,
+    "action": "read-only verification; no new dummy or cleanup mutation"
+  }
+]

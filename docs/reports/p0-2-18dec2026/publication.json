@@ -31,5 +31,7 @@
   },
   "finalHeadChecks": "not yet measured after receipt commit",
   "handoff": "outbox/p0-2-business-gap-18dec2026.md",
-  "inbox": "docs/inbox/P0-2-BUSINESS-GAP-18DEC2026.md"
+  "inbox": "docs/inbox/P0-2-BUSINESS-GAP-18DEC2026.md",
+  "historicalSnapshot": true,
+  "supersededBy": "../peruri-approved-18dec2026/publication.json"
 }
