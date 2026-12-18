@@ -20,7 +20,7 @@ Skill/docs implication: add explicit matching-browser prerequisite and distingui
 
 Measured inventory: 12 `skills/*/SKILL.md` files, not 13. Corrected current skill selection count and removed duplicated qa-application-review row from TEST-RESULTS. Kept PARTIAL status and historical changelog/report as historical records.
 
-Seven existing fixtures individually scanned with `python3 scripts/review.py --self <fixture>` in 1,244 ms: 6 planted document violations, 1 synthetic control, zero findings for every fixture. Thus document-gap detection is **0/6** for this code-pattern scanner; this is a coverage limitation, not six passing validations. No new document detector or review policy was introduced. Raw outputs: fixture-scan.json. Added fixture README describing each intended gap, overlapping defects and illustrative MR numbers.
+Seven existing fixtures individually scanned with `python3 scripts/review.py --self <fixture>` in 1,244 ms: 6 planted document violations, 1 synthetic control, zero findings for every fixture. Thus document-gap detection is **0/6** for this code-pattern scanner; this is a coverage limitation, not six passing validations. No new document detector or review policy was introduced. Skill-document self-check returned 0 BLOCKER, 0 WARNING, 5 SUGGESTION on unchanged example/comment content; these suggestions are not new document-gap detection. Raw outputs: fixture-scan.json. Added fixture README describing each intended gap, overlapping defects and illustrative MR numbers.
 
 Concrete remaining gaps:
 
