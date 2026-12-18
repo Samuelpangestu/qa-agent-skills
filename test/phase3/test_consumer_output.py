@@ -250,6 +250,36 @@ class ConsumerOutputTests(unittest.TestCase):
         self.assertTrue(all(not b for b in contract.finding_blocks(result).values()))
 
 
+    def test_explicit_r23_redundant_rethrow_is_not_swallowing(self):
+        for declaration in ('RuntimeException error', 'error'):
+            for prefix in ('[R23]', '[CODE-QUALITY]'):
+                source = 'try { work(); } catch (' + declaration + ') { /* preserved */ throw error; }'
+                summary = ('### WARNING\n<details><summary>' + prefix
+                           + ' Redundant Try-Catch - src/Case.java:1</summary>Redundant try-catch.</details>')
+                item = dict(path='src/Case.java', line=1, title=prefix + ' Redundant Try-Catch',
+                            body='Redundant try-catch', severity='warning')
+                result, inline = contract.normalize(summary, [item],
+                    [('src/Case.java', source, {1})], detector, severity, self.guard)
+                self.assertTrue(all(not b for b in contract.finding_blocks(result).values()))
+                self.assertEqual(inline, [])
+
+    def test_rethrow_filter_preserves_other_catch_defects_and_unverified_source(self):
+        summary = ('### WARNING\n<details><summary>[R23] Redundant Try-Catch'
+                   ' - src/Case.java:1</summary>Redundant try-catch.</details>')
+        for source in ('try { work(); } catch (RuntimeException error) {}',
+                       'try { work(); } catch (RuntimeException error) { throw different; }',
+                       'try { work(); } catch (RuntimeException error) { recover(); throw error; }', ''):
+            result, _ = contract.normalize(summary, [], [('src/Case.java', source, {1})],
+                                            detector, severity, self.guard)
+            self.assertTrue(contract.finding_blocks(result)['WARNING'])
+        source = ('try { work(); } catch (RuntimeException error) { throw error; }\n'
+                  'try { next(); } catch (RuntimeException error) {}')
+        result, inline = contract.normalize(summary, [], [('src/Case.java', source, {1, 2})],
+                                            detector, severity, self.guard)
+        self.assertEqual(len(contract.finding_blocks(result)['WARNING']), 1)
+        self.assertEqual([(f['rule_id'], f['line']) for f in inline], [('R23', 2)])
+
+
 class BranchInventoryTests(unittest.TestCase):
     def setUp(self):
         self.sha = 'a' * 40

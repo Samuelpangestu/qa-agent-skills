@@ -124,6 +124,27 @@ def ignored_future_advice(text, rid=""):
                 and not re.search(r'(?:strict.mode|toHaveCount|uniqueness|keunikan|multiple elements)', text, re.I))
 
 
+def rethrow_only_advice(text, rid, sources, detector):
+    """A proven rethrow is executable handling, even when the model calls it R23."""
+    if rid not in {"", "R23"} or not re.search(r"redundan|redundant", text, re.I):
+        return False
+    for path, source, _ in sources:
+        locations = [int(n) for n in re.findall(re.escape(path) + r":(\d+)", text)]
+        if not locations:
+            continue
+        code = detector.mask_js_literals(source)
+        pattern = r"\bcatch\s*\(\s*(?:[\w.$<>|\[\]?]+\s+)*(\w+)\s*\)\s*\{\s*throw\s+\1\s*;\s*\}"
+        for match in re.finditer(pattern, code):
+            # A summary may anchor the try line; the inline may anchor the catch.
+            tries = list(re.finditer(r"\btry\s*\{", code[:match.start()]))
+            start = tries[-1].start() if tries else match.start()
+            first = code[:start].count('\n') + 1
+            last = code[:match.end()].count('\n') + 1
+            if any(first <= line <= last for line in locations):
+                return True
+    return False
+
+
 def normalize(review, inline, sources, detector, severity, guard, mr_context=None):
     """sources: (path, exact-head source, added line numbers), never patch fragments."""
     context_notes = CONTEXT_NOTE.findall(review)
@@ -186,8 +207,10 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
                                      or (re.search(r"fixture", block, re.I)
                                          and re.search(r"suffix|penamaan class|class naming", block, re.I)
                                          and re.search(r"@Test|anotasi test|test annotation", block, re.I))))
-            redundant_rethrow_advice = (not rid and re.search(r"redundan|redundant", block, re.I)
-                                       and re.search(r"try.catch|rethrow|throw\s+\w+", block, re.I))
+            redundant_rethrow_advice = (
+                rethrow_only_advice(block, rid, sources, detector)
+                or (not rid and re.search(r"redundan|redundant", block, re.I)
+                    and re.search(r"try.catch|rethrow|throw\s+\w+", block, re.I)))
             disproved_newline_claim = (not rid and re.search(r"missing newline|tidak.*diakhiri.*newline", block, re.I)
                                        and any(path in block and source.endswith('\n') for path, source, _ in sources))
             used_public_fields = False
@@ -230,7 +253,10 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
                 kept.append(block)
         blocks[level] = kept
 
-    inline = [f for f in inline if not any(
+    inline = [f for f in inline if not rethrow_only_advice(
+        f.get("title", "") + " " + f.get("body", "")
+        + " %s:%s" % (f.get("path", ""), f.get("line", "")),
+        rule_id(f), sources, detector) and not any(
         f.get("path") and has_location(b, f["path"], f.get("line"))
         for b in excluded_locations)]
 

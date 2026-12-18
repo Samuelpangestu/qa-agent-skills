@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.19 — 2026-12-18
+
+- Verify rethrow-only catch bodies before publishing model-assigned R23 redundant-catch advice; preserve actual swallowing findings.
+- Add source-bound summary and inline regressions, including mixed rethrow/empty catches.
+- Live v1.5.18 remains NO-GO4/6; a fresh pinned controlled cohort is required for acceptance.
+
 ## v1.5.18 — 2026-12-18
 
 - Recognize explanatory review notes by their label prefix, independent of closing punctuation, parentheses or bold/italic formatting. Preserve the note text as context and keep finding counts tied to actual findings.
