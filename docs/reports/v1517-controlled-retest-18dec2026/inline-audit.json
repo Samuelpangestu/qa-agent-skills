@@ -1,0 +1,42 @@
+[
+  {
+    "project": 501,
+    "iid": 749,
+    "note_id": 92320,
+    "line": 3,
+    "same_semantic_finding": true,
+    "catch_brace_anchor_alias": false
+  },
+  {
+    "project": 501,
+    "iid": 750,
+    "note_id": 92323,
+    "line": 3,
+    "same_semantic_finding": true,
+    "catch_brace_anchor_alias": false
+  },
+  {
+    "project": 281,
+    "iid": 575,
+    "note_id": 92334,
+    "line": 3,
+    "same_semantic_finding": true,
+    "catch_brace_anchor_alias": false
+  },
+  {
+    "project": 281,
+    "iid": 576,
+    "note_id": 92339,
+    "line": 7,
+    "same_semantic_finding": true,
+    "catch_brace_anchor_alias": true
+  },
+  {
+    "project": 281,
+    "iid": 577,
+    "note_id": 92343,
+    "line": 4,
+    "same_semantic_finding": true,
+    "catch_brace_anchor_alias": false
+  }
+]
