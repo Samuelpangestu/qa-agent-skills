@@ -119,4 +119,21 @@ class FlowBundleTests(unittest.TestCase):
         self.assertEqual(inline, [])
         self.assertFalse(any(contract.finding_blocks(text).values()))
 
+    def test_ci_overlap_does_not_become_r28_code_finding(self):
+        summary = '### SUGGESTION\n<details><summary>[R28] [MAINTAINABILITY] Overlap dengan MR !595 pada .gitlab-ci.yml - .gitlab-ci.yml:65</summary>Pastikan tidak ada konflik merge.</details>\n'
+        item = dict(rule_id='R28', path='.gitlab-ci.yml', line=65, title='Overlap dengan MR !595', body='Rebase .gitlab-ci.yml to avoid merge conflict.', severity='suggestion')
+        text, inline = self.normalize('// clean', summary, [item])
+        self.assertFalse(any(contract.finding_blocks(text).values()))
+        self.assertEqual(inline, [])
+        self.assertIn('MR metadata', text)
+        self.assertIn('MR-CONTEXT', text)
+
+    def test_overlap_context_does_not_hide_real_assertion_rule(self):
+        text, inline = self.normalize('expect(actual).toBe(expected);', '### SUGGESTION\n<details><summary>[R28] Overlap with MR !2 - case.ts:1</summary>Resolve merge conflict.</details>\n')
+        self.assertEqual([f['rule_id'] for f in inline], ['R28'])
+        self.assertEqual(len(contract.finding_blocks(text)['SUGGESTION']), 1)
+
+    def test_overlap_word_alone_does_not_reclassify_source_finding(self):
+        self.assertFalse(contract.mr_overlap_advice('R28 assertion message overlaps another message in case.ts:1'))
+
 if __name__ == '__main__': unittest.main()
