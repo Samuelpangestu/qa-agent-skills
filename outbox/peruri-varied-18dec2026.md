@@ -1,5 +1,9 @@
-# Peruri varied review round — for Samuel validation
+# Peruri varied MR measurements — awaiting Samuel validation
 
-Four owned dummyMRs, five reviewed source revisions; trigger/review5/5. Initial4MRs: TP4/5seeds, unique precision4/5, raw publication precision4/7; two duplicates, R19 missed, unsupported API leakWARNING, R15 inline severity mismatch. Code summary initial totals1B3W3S. Docs-only zero, final compliant webzero. Metadata-only update no new review observed26.44seconds; no permanent no-trigger claim.
+PR: https://github.com/Samuelpangestu/qa-agent-skills/pull/200 (draft, not merged). Confluence: https://digitalperuri.atlassian.net/wiki/spaces/TEST/pages/1315143769 v15, full published read-back verified preserving prior visible text/local IDs.
 
-Cleanup4/4closedunmerged +4branch404. No HB/developer/protected/release/detector/severity change. Flow/standard findings escalated Pingu; report draft, no finalPASS or merge pending Samuel confirmation. Full table and per-comment evidence: docs/reports/peruri-varied-18dec2026/REPORT.md. Confluence publication receipt follows.
+Four own dummy MRs web501!768/769,API281!593/594; five source revisions reviewed, all exactSHA/v1.5.19; initial4MRtrigger4/4, allrevisiontrigger5/5. Initial4MRs rawcode1B3W3S; TP4/5seeds, uniqueprecision4/5(80%), rawpublication4/7(57.14%); two duplicate summaryentries, one unsupported APIWARNING, R19S missed, R15inlineS vs expectedW. Correct policyIDs4/7rawentries. Source-text hallucinations0; unsupported causal claims2(code leak/metadataCI). Localdetector4TP1FP1FN distinct from LLM0incrementalTP. Metadata corrections separate. Scope not freshly registry-verified; gateQAlead bypass.
+
+Actual runtime web2passed/Speeddoctor+checkpass; APIfailedexpected200actual404 thenfixed2passed. Docs-only and finalwebcode0/0/0. Metadata-onlyedit: no newpipeline/review observed26.44seconds, bounded claim. Conflictflagsfalse4/4. Cleanup4/4closedunmerged+4branchGET404, author/title/branch/ownershipchecked; allwatchesstopped.
+
+Flow/standard findings already escalatedPingu; no detector/severity/core/standard/skillfix or merge before Samuel decision. HBfreeze/developerMR/281!466/v1.5.19/protectedPR/test-code-v1.4.4 untouched. Full perMR/percomment table + immutableGT + logs at docs/reports/peruri-varied-18dec2026/REPORT.md. No finalPASS/GO.

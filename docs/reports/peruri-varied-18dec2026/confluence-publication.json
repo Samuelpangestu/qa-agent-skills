@@ -1,0 +1,34 @@
+{
+  "content_id": "1315143769",
+  "url": "https://digitalperuri.atlassian.net/wiki/spaces/TEST/pages/1315143769",
+  "version": {
+    "number": 15,
+    "createdAt": "2026-12-18T14:09:50.137Z",
+    "author": {
+      "accountId": "712020:e49a6c94-a63f-441b-bf83-4a28a76c989d",
+      "displayName": "Samuel Pangestu G Tobing"
+    },
+    "message": "Varied controlled web/API MR measurements; awaiting Samuel validation, draftPR200"
+  },
+  "published_at": "2026-12-18T14:09:51.593299+00:00",
+  "marker": "Peruri varied web/API MR round 18 December 2026 \u2014 awaiting Samuel validation",
+  "published_readback": true,
+  "prior_visible_text_exact_prefix": true,
+  "prior_local_ids_preserved": true,
+  "metrics_readback": {
+    "Initial MR triggers/reviews": "4/4",
+    "All reviewed source revisions": "5/5",
+    "Seed detection": "4/5 (80%)",
+    "Unique code precision": "4/5 (80%)",
+    "Raw publication precision": "4/7 (57.14%)",
+    "Duplicate summary entries": "2",
+    "Unsupported unique WARNING": "1",
+    "Missed R19 SUGGESTION": "1",
+    "Canonical TP severity": "4/4",
+    "Inline TP severity": "3/4",
+    "Missed BLOCKER": "0/1",
+    "Owned cleanup closed unmerged + branch404": "4/4"
+  },
+  "pr": "https://github.com/Samuelpangestu/qa-agent-skills/pull/200",
+  "status": "awaiting Samuel validation; draft not merged"
+}

@@ -94,3 +94,7 @@ Cleanup verified author123, TEST/DO NOT MERGE title, dummy branch and round owne
 ## Escalation / publication
 
 Pingu notified through mailbox outbox of review flow/standard defects. No detector/severity/core/skill change or routine merge proceeds on those findings before Samuel confirmation. Documentation report is for validation; Confluence receipt/PR link follow in publication.json.
+
+Publication: [draft PR200](https://github.com/Samuelpangestu/qa-agent-skills/pull/200), [Confluence1315143769 v15](https://digitalperuri.atlassian.net/wiki/spaces/TEST/pages/1315143769), published full read-back verified; prior visible text and local IDs preserved. Not merged. All four dummy watches stopped. Receipt: publication.json / confluence-publication.json.
+
+Rule-ID accuracy (initial summary entries):4/7 exact expected policy IDs; two duplicate category IDs and one unsupported CODE-QUALITY category. Source-text hallucinations0; two unsupported causal claims distinguished from reproduced defects. Final web revision adds one unsupported scope-replacement metadata suggestion, no code findings.
