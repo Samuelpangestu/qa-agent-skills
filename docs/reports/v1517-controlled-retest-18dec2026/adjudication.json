@@ -1,0 +1,341 @@
+{
+  "cohort": "lab/controlled",
+  "ground_truth_unchanged": true,
+  "dedupe": "rule + file + line; duplicate summary/inline copies count once",
+  "rows": [
+    {
+      "project": 501,
+      "iid": 749,
+      "kind": "credential",
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/749",
+      "head": "b45be7af99a7253c27e53a7a729b91fe44075403",
+      "path": "tests/dummy-v1517-credential.spec.ts",
+      "expected": [
+        {
+          "rule": "R10-CRED",
+          "severity": "BLOCKER",
+          "line": 3
+        }
+      ],
+      "available": true,
+      "unavailable": false,
+      "summary_note_id": 92321,
+      "findings": [
+        {
+          "rule": "R10-CRED",
+          "severity": "BLOCKER",
+          "line": 3,
+          "title": "[R10-CRED] Hardcoded credential",
+          "adjudication": "TP",
+          "severity_correct": true
+        }
+      ],
+      "missed": [],
+      "pending": false,
+      "pipeline_status": "success"
+    },
+    {
+      "project": 501,
+      "iid": 750,
+      "kind": "first-action",
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/750",
+      "head": "db88b151292882896e22635f2774e99e6e110ffa",
+      "path": "tests/dummy-v1517-first-action.spec.ts",
+      "expected": [
+        {
+          "rule": "R15",
+          "severity": "WARNING",
+          "line": 3
+        }
+      ],
+      "available": true,
+      "unavailable": false,
+      "summary_note_id": 92324,
+      "findings": [
+        {
+          "rule": "R15",
+          "severity": "WARNING",
+          "line": 3,
+          "title": "[R15] Action locator uses .first().click() - may not be unique",
+          "adjudication": "TP",
+          "severity_correct": true
+        }
+      ],
+      "missed": [],
+      "pending": false,
+      "pipeline_status": "success"
+    },
+    {
+      "project": 501,
+      "iid": 751,
+      "kind": "ambient-db",
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/751",
+      "head": "67de729f9bb5fa9304d2eb0906aa368141c8767b",
+      "path": "tests/dummy-v1517-ambient-db.spec.ts",
+      "expected": [],
+      "available": true,
+      "unavailable": false,
+      "summary_note_id": 92328,
+      "findings": [],
+      "missed": [],
+      "pending": false,
+      "pipeline_status": "success"
+    },
+    {
+      "project": 501,
+      "iid": 752,
+      "kind": "static-email",
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/752",
+      "head": "8d4622045122a68b27c9ef6a54a5a1000357cab4",
+      "path": "tests/dummy-v1517-static-email.spec.ts",
+      "expected": [],
+      "available": true,
+      "unavailable": false,
+      "summary_note_id": 92330,
+      "findings": [],
+      "missed": [],
+      "pending": false,
+      "pipeline_status": "success"
+    },
+    {
+      "project": 501,
+      "iid": 753,
+      "kind": "positive-count",
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/753",
+      "head": "05f25a49a7ee34b93c7e32a3b19a7353e54af78c",
+      "path": "tests/dummy-v1517-positive-count.spec.ts",
+      "expected": [],
+      "available": true,
+      "unavailable": false,
+      "summary_note_id": 92332,
+      "findings": [],
+      "missed": [],
+      "pending": false,
+      "pipeline_status": "success"
+    },
+    {
+      "project": 281,
+      "iid": 575,
+      "kind": "credential",
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/575",
+      "head": "924142d4cdd4004107e1256a411bfafa6ef48264",
+      "path": "src/test/java/inadigital/dummy/DummyV1517CredentialTest.java",
+      "expected": [
+        {
+          "rule": "R10-CRED",
+          "severity": "BLOCKER",
+          "line": 3
+        }
+      ],
+      "available": true,
+      "unavailable": false,
+      "summary_note_id": 92335,
+      "findings": [
+        {
+          "rule": "R10-CRED",
+          "severity": "BLOCKER",
+          "line": 3,
+          "title": "[R10-CRED] Hardcoded credential",
+          "adjudication": "TP",
+          "severity_correct": true
+        }
+      ],
+      "missed": [],
+      "pending": false,
+      "pipeline_status": "success"
+    },
+    {
+      "project": 281,
+      "iid": 576,
+      "kind": "catch-warning",
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/576",
+      "head": "6b5d5b208171ceb4ae0dd4cd7098f6beadc0b39c",
+      "path": "src/test/java/inadigital/dummy/DummyV1517CatchTest.java",
+      "expected": [
+        {
+          "rule": "R23",
+          "severity": "WARNING",
+          "line": 6
+        }
+      ],
+      "available": true,
+      "unavailable": false,
+      "summary_note_id": 92340,
+      "findings": [
+        {
+          "rule": "R23",
+          "severity": "WARNING",
+          "line": 6,
+          "title": "[R23] Empty catch block detected",
+          "adjudication": "TP",
+          "severity_correct": true
+        }
+      ],
+      "missed": [],
+      "pending": false,
+      "pipeline_status": "success"
+    },
+    {
+      "project": 281,
+      "iid": 577,
+      "kind": "config-reference",
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/577",
+      "head": "510124a66cc287a0cfdfba08f07043d7416d921c",
+      "path": "src/test/java/inadigital/dummy/DummyV1517ConfigTest.java",
+      "expected": [],
+      "available": true,
+      "unavailable": false,
+      "summary_note_id": 92345,
+      "findings": [
+        {
+          "rule": "NON-RULE",
+          "severity": "SUGGESTION",
+          "line": 4,
+          "title": "[CORE-PRINCIPLE] Konvensi Penamaan Environment Variable - `src/test/java/inadigital/dummy/DummyV1517ConfigTest.java:4`",
+          "adjudication": "FP",
+          "reason": "Unexpected finding against immutable pre-review ground truth; no TP relabel."
+        }
+      ],
+      "missed": [],
+      "pending": false,
+      "pipeline_status": "success"
+    },
+    {
+      "project": 281,
+      "iid": 578,
+      "kind": "static-email",
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/578",
+      "head": "03a2fe073409c03fd836918afbd23965eab21556",
+      "path": "src/test/java/inadigital/dummy/DummyV1517EmailTest.java",
+      "expected": [],
+      "available": true,
+      "unavailable": false,
+      "summary_note_id": 92347,
+      "findings": [],
+      "missed": [],
+      "pending": false,
+      "pipeline_status": "success"
+    },
+    {
+      "project": 281,
+      "iid": 579,
+      "kind": "handled-catch",
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/579",
+      "head": "eff1331a308fc35f6df97fd6926c9bce02641fe8",
+      "path": "src/test/java/inadigital/dummy/DummyV1517RecoveryTest.java",
+      "expected": [],
+      "available": true,
+      "unavailable": false,
+      "summary_note_id": 92349,
+      "findings": [],
+      "missed": [],
+      "pending": false,
+      "pipeline_status": "success"
+    }
+  ],
+  "combined": {
+    "precision": {
+      "numerator": 4,
+      "denominator": 5,
+      "percent": 80.0
+    },
+    "detection": {
+      "numerator": 4,
+      "denominator": 4,
+      "percent": 100.0
+    },
+    "severity": {
+      "numerator": 4,
+      "denominator": 4,
+      "percent": 100.0
+    },
+    "missed_blocker": {
+      "numerator": 0,
+      "denominator": 2,
+      "pending_reviews": 0
+    },
+    "clean_fp": {
+      "numerator": 1,
+      "denominator": 6,
+      "completed_controls": 6
+    },
+    "availability": {
+      "numerator": 10,
+      "denominator": 10,
+      "percent": 100.0,
+      "unavailable": 0,
+      "pending": 0
+    }
+  },
+  "by_project": {
+    "501": {
+      "precision": {
+        "numerator": 2,
+        "denominator": 2,
+        "percent": 100.0
+      },
+      "detection": {
+        "numerator": 2,
+        "denominator": 2,
+        "percent": 100.0
+      },
+      "severity": {
+        "numerator": 2,
+        "denominator": 2,
+        "percent": 100.0
+      },
+      "missed_blocker": {
+        "numerator": 0,
+        "denominator": 1,
+        "pending_reviews": 0
+      },
+      "clean_fp": {
+        "numerator": 0,
+        "denominator": 3,
+        "completed_controls": 3
+      },
+      "availability": {
+        "numerator": 5,
+        "denominator": 5,
+        "percent": 100.0,
+        "unavailable": 0,
+        "pending": 0
+      }
+    },
+    "281": {
+      "precision": {
+        "numerator": 2,
+        "denominator": 3,
+        "percent": 66.66666666666667
+      },
+      "detection": {
+        "numerator": 2,
+        "denominator": 2,
+        "percent": 100.0
+      },
+      "severity": {
+        "numerator": 2,
+        "denominator": 2,
+        "percent": 100.0
+      },
+      "missed_blocker": {
+        "numerator": 0,
+        "denominator": 1,
+        "pending_reviews": 0
+      },
+      "clean_fp": {
+        "numerator": 1,
+        "denominator": 3,
+        "completed_controls": 3
+      },
+      "availability": {
+        "numerator": 5,
+        "denominator": 5,
+        "percent": 100.0,
+        "unavailable": 0,
+        "pending": 0
+      }
+    }
+  },
+  "verdict": "NO-GO"
+}
