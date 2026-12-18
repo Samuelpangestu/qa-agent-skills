@@ -1,0 +1,245 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "project": 501,
+      "iid": 755,
+      "severity": "BLOCKER",
+      "displayed": 1,
+      "actual": 1,
+      "matches": true
+    },
+    {
+      "project": 501,
+      "iid": 755,
+      "severity": "WARNING",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 501,
+      "iid": 755,
+      "severity": "SUGGESTION",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 501,
+      "iid": 756,
+      "severity": "BLOCKER",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 501,
+      "iid": 756,
+      "severity": "WARNING",
+      "displayed": 1,
+      "actual": 1,
+      "matches": true
+    },
+    {
+      "project": 501,
+      "iid": 756,
+      "severity": "SUGGESTION",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 501,
+      "iid": 757,
+      "severity": "BLOCKER",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 501,
+      "iid": 757,
+      "severity": "WARNING",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 501,
+      "iid": 757,
+      "severity": "SUGGESTION",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 501,
+      "iid": 758,
+      "severity": "BLOCKER",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 501,
+      "iid": 758,
+      "severity": "WARNING",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 501,
+      "iid": 758,
+      "severity": "SUGGESTION",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 501,
+      "iid": 759,
+      "severity": "BLOCKER",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 501,
+      "iid": 759,
+      "severity": "WARNING",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 501,
+      "iid": 759,
+      "severity": "SUGGESTION",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 281,
+      "iid": 581,
+      "severity": "BLOCKER",
+      "displayed": 1,
+      "actual": 1,
+      "matches": true
+    },
+    {
+      "project": 281,
+      "iid": 581,
+      "severity": "WARNING",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 281,
+      "iid": 581,
+      "severity": "SUGGESTION",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 281,
+      "iid": 582,
+      "severity": "BLOCKER",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 281,
+      "iid": 582,
+      "severity": "WARNING",
+      "displayed": 1,
+      "actual": 1,
+      "matches": true
+    },
+    {
+      "project": 281,
+      "iid": 582,
+      "severity": "SUGGESTION",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 281,
+      "iid": 583,
+      "severity": "BLOCKER",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 281,
+      "iid": 583,
+      "severity": "WARNING",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 281,
+      "iid": 583,
+      "severity": "SUGGESTION",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 281,
+      "iid": 584,
+      "severity": "BLOCKER",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 281,
+      "iid": 584,
+      "severity": "WARNING",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 281,
+      "iid": 584,
+      "severity": "SUGGESTION",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 281,
+      "iid": 585,
+      "severity": "BLOCKER",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    },
+    {
+      "project": 281,
+      "iid": 585,
+      "severity": "WARNING",
+      "displayed": 1,
+      "actual": 1,
+      "matches": true
+    },
+    {
+      "project": 281,
+      "iid": 585,
+      "severity": "SUGGESTION",
+      "displayed": 0,
+      "actual": 0,
+      "matches": true
+    }
+  ]
+}

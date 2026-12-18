@@ -1,0 +1,16 @@
+[
+  {
+    "repository": "Samuelpangestu/qa-agent-skills",
+    "refs": [
+      "46a96fc42b9b027922b274bcdd4a9237b05b2750\trefs/heads/main",
+      "46a96fc42b9b027922b274bcdd4a9237b05b2750\trefs/tags/v1.5.18"
+    ]
+  },
+  {
+    "repository": "peruri-qa/qa-agent-skills",
+    "refs": [
+      "46a96fc42b9b027922b274bcdd4a9237b05b2750\trefs/heads/main",
+      "46a96fc42b9b027922b274bcdd4a9237b05b2750\trefs/tags/v1.5.18"
+    ]
+  }
+]

@@ -1,0 +1,257 @@
+{
+  "pipelines_success": 10,
+  "jobs_success": 29,
+  "jobs_total": 30,
+  "expected_seed_failure": [
+    {
+      "project": 281,
+      "iid": 581,
+      "job_id": 32758,
+      "name": "static_checks",
+      "status": "failed",
+      "allow_failure": true
+    }
+  ],
+  "jobs": [
+    {
+      "project": 501,
+      "iid": 755,
+      "job_id": 32744,
+      "name": "approval_gate",
+      "status": "success",
+      "allow_failure": false
+    },
+    {
+      "project": 501,
+      "iid": 755,
+      "job_id": 32743,
+      "name": "static_checks",
+      "status": "success",
+      "allow_failure": false
+    },
+    {
+      "project": 501,
+      "iid": 755,
+      "job_id": 32742,
+      "name": "ai_code_review",
+      "status": "success",
+      "allow_failure": true
+    },
+    {
+      "project": 501,
+      "iid": 756,
+      "job_id": 32747,
+      "name": "approval_gate",
+      "status": "success",
+      "allow_failure": false
+    },
+    {
+      "project": 501,
+      "iid": 756,
+      "job_id": 32746,
+      "name": "static_checks",
+      "status": "success",
+      "allow_failure": false
+    },
+    {
+      "project": 501,
+      "iid": 756,
+      "job_id": 32745,
+      "name": "ai_code_review",
+      "status": "success",
+      "allow_failure": true
+    },
+    {
+      "project": 501,
+      "iid": 757,
+      "job_id": 32750,
+      "name": "approval_gate",
+      "status": "success",
+      "allow_failure": false
+    },
+    {
+      "project": 501,
+      "iid": 757,
+      "job_id": 32749,
+      "name": "static_checks",
+      "status": "success",
+      "allow_failure": false
+    },
+    {
+      "project": 501,
+      "iid": 757,
+      "job_id": 32748,
+      "name": "ai_code_review",
+      "status": "success",
+      "allow_failure": true
+    },
+    {
+      "project": 501,
+      "iid": 758,
+      "job_id": 32753,
+      "name": "approval_gate",
+      "status": "success",
+      "allow_failure": false
+    },
+    {
+      "project": 501,
+      "iid": 758,
+      "job_id": 32752,
+      "name": "static_checks",
+      "status": "success",
+      "allow_failure": false
+    },
+    {
+      "project": 501,
+      "iid": 758,
+      "job_id": 32751,
+      "name": "ai_code_review",
+      "status": "success",
+      "allow_failure": true
+    },
+    {
+      "project": 501,
+      "iid": 759,
+      "job_id": 32756,
+      "name": "approval_gate",
+      "status": "success",
+      "allow_failure": false
+    },
+    {
+      "project": 501,
+      "iid": 759,
+      "job_id": 32755,
+      "name": "static_checks",
+      "status": "success",
+      "allow_failure": false
+    },
+    {
+      "project": 501,
+      "iid": 759,
+      "job_id": 32754,
+      "name": "ai_code_review",
+      "status": "success",
+      "allow_failure": true
+    },
+    {
+      "project": 281,
+      "iid": 581,
+      "job_id": 32759,
+      "name": "approval_gate",
+      "status": "success",
+      "allow_failure": false
+    },
+    {
+      "project": 281,
+      "iid": 581,
+      "job_id": 32758,
+      "name": "static_checks",
+      "status": "failed",
+      "allow_failure": true
+    },
+    {
+      "project": 281,
+      "iid": 581,
+      "job_id": 32757,
+      "name": "ai_code_review",
+      "status": "success",
+      "allow_failure": true
+    },
+    {
+      "project": 281,
+      "iid": 582,
+      "job_id": 32764,
+      "name": "approval_gate",
+      "status": "success",
+      "allow_failure": false
+    },
+    {
+      "project": 281,
+      "iid": 582,
+      "job_id": 32762,
+      "name": "static_checks",
+      "status": "success",
+      "allow_failure": true
+    },
+    {
+      "project": 281,
+      "iid": 582,
+      "job_id": 32760,
+      "name": "ai_code_review",
+      "status": "success",
+      "allow_failure": true
+    },
+    {
+      "project": 281,
+      "iid": 583,
+      "job_id": 32765,
+      "name": "approval_gate",
+      "status": "success",
+      "allow_failure": false
+    },
+    {
+      "project": 281,
+      "iid": 583,
+      "job_id": 32763,
+      "name": "static_checks",
+      "status": "success",
+      "allow_failure": true
+    },
+    {
+      "project": 281,
+      "iid": 583,
+      "job_id": 32761,
+      "name": "ai_code_review",
+      "status": "success",
+      "allow_failure": true
+    },
+    {
+      "project": 281,
+      "iid": 584,
+      "job_id": 32768,
+      "name": "approval_gate",
+      "status": "success",
+      "allow_failure": false
+    },
+    {
+      "project": 281,
+      "iid": 584,
+      "job_id": 32767,
+      "name": "static_checks",
+      "status": "success",
+      "allow_failure": true
+    },
+    {
+      "project": 281,
+      "iid": 584,
+      "job_id": 32766,
+      "name": "ai_code_review",
+      "status": "success",
+      "allow_failure": true
+    },
+    {
+      "project": 281,
+      "iid": 585,
+      "job_id": 32771,
+      "name": "approval_gate",
+      "status": "success",
+      "allow_failure": false
+    },
+    {
+      "project": 281,
+      "iid": 585,
+      "job_id": 32770,
+      "name": "static_checks",
+      "status": "success",
+      "allow_failure": true
+    },
+    {
+      "project": 281,
+      "iid": 585,
+      "job_id": 32769,
+      "name": "ai_code_review",
+      "status": "success",
+      "allow_failure": true
+    }
+  ]
+}

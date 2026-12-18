@@ -1,0 +1,18 @@
+[
+  {
+    "project": 281,
+    "iid": 582,
+    "head": "d723926a19d17d3de3e1b46bf16f10f5553dc3f3",
+    "pipeline": "success",
+    "jobs_passed": 3,
+    "result": "R23 WARNING TP"
+  },
+  {
+    "project": 281,
+    "iid": 583,
+    "head": "bbc43c6c8316d1292957c324d750a515058c4545",
+    "pipeline": "success",
+    "jobs_passed": 3,
+    "result": "clean TN"
+  }
+]
