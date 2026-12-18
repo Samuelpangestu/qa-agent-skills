@@ -1,0 +1,8 @@
+{
+  "written_at": "2026-12-18T14:02:37.275928+00:00",
+  "expected": [],
+  "metadata_expected": "No B/W; registered scope retained. Source added to same docs MR with command/results in description.",
+  "files": {
+    "tests/speed/inadigital/review-lab/local/orders/order-validation.spec.ts": "import { test, expect } from '@playwright/test';\ntest('@speed @negative @medium @review-lab-local-smoke-staging @orders DUMMY-VAR-W2 Rejects empty order reference', async ({ page }) => {\n  await page.setContent(`<label>Order reference<input aria-label=\"Order reference\"></label><button onclick=\"document.querySelector('[role=alert]').textContent=document.querySelector('input').value?'':'Order reference is required'\">Submit</button><p role=\"alert\"></p>`);\n  await page.getByRole('button', { name: 'Submit', exact: true }).click();\n  await expect(page.getByRole('alert'), 'Blank reference is rejected').toHaveText('Order reference is required');\n});\n"
+  }
+}

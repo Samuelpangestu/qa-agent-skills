@@ -1,0 +1,12 @@
+{
+  "command": [
+    "mvn",
+    "-q",
+    "-Dtest=OrderContractTest,OrderAuthorizationTest",
+    "test"
+  ],
+  "exit_code": 0,
+  "seconds": 2.043,
+  "stdout": "",
+  "stderr": ""
+}

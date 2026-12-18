@@ -1,0 +1,14 @@
+{
+  "project": 281,
+  "iid": 593,
+  "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/593",
+  "state": "closed",
+  "merged_at": null,
+  "branch": "dummy/peruri-varied-20261218-api-auth-cleanup",
+  "branch404": true,
+  "verification_stdout": "HTTP/2.0 404 Not Found\nCache-Control: no-cache\nContent-Length: 34\nContent-Type: application/json\nDate: Fri, 18 Dec 2026 14:04:29 GMT\nNel: {\"max_age\": 0}\nServer: nginx\nStrict-Transport-Security: max-age=63072000\nVary: Origin\nX-Content-Type-Options: nosniff\nX-Frame-Options: SAMEORIGIN\nX-Gitlab-Meta: {\"correlation_id\":\"01MA4QFWFJEHYJX6C00QNSTBSX\",\"version\":\"1\"}\nX-Request-Id: 01MA4QFWFJEHYJX6C00QNSTBSX\nX-Runtime: 0.045764\n\n{\"message\":\"404 Branch Not Found\"}",
+  "verification_stderr": "glab: 404 Branch Not Found (HTTP 404)\n          \n   ERROR  \n          \n  Silenterror.                                                                                                        \n\n",
+  "merge_status_before_cleanup": "discussions_not_resolved",
+  "has_conflicts": false,
+  "sha": "97b3a096adb5ec376db57e89a4d3dfee206c35dc"
+}

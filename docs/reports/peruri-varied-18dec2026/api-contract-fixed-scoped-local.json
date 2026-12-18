@@ -1,0 +1,13 @@
+{
+  "command": [
+    "python3",
+    "/Users/qainadigital/qa-agent-skills/scripts/review.py",
+    "--self",
+    "/private/tmp/peruri-varied-18dec2026/scoped/api-contract-fixed",
+    "--json"
+  ],
+  "exit_code": 0,
+  "seconds": 0.069,
+  "stdout": "[]\n",
+  "stderr": ""
+}

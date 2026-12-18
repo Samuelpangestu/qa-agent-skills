@@ -1,0 +1,13 @@
+{
+  "command": [
+    "python3",
+    "/Users/qainadigital/qa-agent-skills/scripts/review.py",
+    "--self",
+    "/private/tmp/peruri-varied-18dec2026/scoped/web-multifile",
+    "--json"
+  ],
+  "exit_code": 0,
+  "seconds": 0.067,
+  "stdout": "[\n  {\n    \"rule\": \"R15\",\n    \"severity\": \"WARNING\",\n    \"title\": \"Action locator uses .first().click() - may not be unique\",\n    \"location\": \"/private/tmp/peruri-varied-18dec2026/scoped/web-multifile/tests/speed/inadigital/review-lab/local/orders/cancel-order.spec.ts:5\",\n    \"evidence\": \"await page.getByRole('button', { name: 'Cancel', exact: true }).first().click();\",\n    \"impact\": \"Using .first() on action locators may interact with wrong element if multiple match. Locator should be unique or scoped.\",\n    \"suggestion\": \"Use more specific selector or scope to container: page.locator('form#login .submit-button').click() or getByRole('button', { name: 'Submit' }).click()\"\n  },\n  {\n    \"rule\": \"SPEED-PATH\",\n    \"severity\": \"WARNING\",\n    \"title\": \"File path does not follow Speed lane structure\",\n    \"location\": \"/private/tmp/peruri-varied-18dec2026/scoped/web-multifile/tests/speed/inadigital/review-lab/local/orders/order-fixture.ts\",\n    \"evidence\": \"Current path: /private/tmp/peruri-varied-18dec2026/scoped/web-multifile/tests/speed/inadigital/review-lab/local/orders/order-fixture.ts\",\n    \"impact\": \"Speed lane tests must follow structure: tests/speed/<project>/<module>/<submodule>/<feature>/<scenario>.spec.ts\",\n    \"suggestion\": \"Move file to: tests/speed/<project>/<module>/<submodule>/<feature>/<scenario>.spec.ts\"\n  }\n]\n",
+  "stderr": ""
+}

@@ -1,0 +1,27 @@
+{
+  "id": "97b3a096adb5ec376db57e89a4d3dfee206c35dc",
+  "short_id": "97b3a096",
+  "created_at": "2026-12-18T20:59:38.000+07:00",
+  "parent_ids": [
+    "5356ef9ac6bfb77b4a465519bc602052e01535c4"
+  ],
+  "title": "test(review-lab): exercise api-auth-cleanup",
+  "message": "test(review-lab): exercise api-auth-cleanup",
+  "author_name": "Samuel Pangestu G Tobing",
+  "author_email": "samuel.gonggom@inadigital.co.id",
+  "authored_date": "2026-12-18T20:59:38.000+07:00",
+  "committer_name": "Samuel Pangestu G Tobing",
+  "committer_email": "samuel.gonggom@inadigital.co.id",
+  "committed_date": "2026-12-18T20:59:38.000+07:00",
+  "trailers": {},
+  "extended_trailers": {},
+  "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/commit/97b3a096adb5ec376db57e89a4d3dfee206c35dc",
+  "stats": {
+    "additions": 25,
+    "deletions": 0,
+    "total": 25
+  },
+  "status": null,
+  "project_id": 281,
+  "last_pipeline": null
+}
