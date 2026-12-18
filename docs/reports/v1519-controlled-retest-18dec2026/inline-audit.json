@@ -1,0 +1,34 @@
+[
+  {
+    "project": 501,
+    "iid": 761,
+    "note_id": 92511,
+    "line": 3,
+    "same_semantic_finding": true,
+    "catch_brace_anchor_alias": false
+  },
+  {
+    "project": 501,
+    "iid": 762,
+    "note_id": 92514,
+    "line": 3,
+    "same_semantic_finding": true,
+    "catch_brace_anchor_alias": false
+  },
+  {
+    "project": 281,
+    "iid": 587,
+    "note_id": 92523,
+    "line": 3,
+    "same_semantic_finding": true,
+    "catch_brace_anchor_alias": false
+  },
+  {
+    "project": 281,
+    "iid": 588,
+    "note_id": 92526,
+    "line": 6,
+    "same_semantic_finding": true,
+    "catch_brace_anchor_alias": false
+  }
+]

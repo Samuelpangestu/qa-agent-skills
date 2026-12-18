@@ -1,0 +1,11 @@
+{
+  "ab3cfca0fb96afd8989481931822293f2bf34334": {
+    "metadata": "ab3cfca0fb96afd8989481931822293f2bf34334\n5d36825322287ccde1925fab0810adc6c302f943\n8ad31955fc8a3b5817e61e0c9c9efcd2d24bb103 4baa2a0b1e2c0ecc03e4a49e0c37197885852f33\nMerge pull request #164 from Samuelpangestu/release/v1.5.10",
+    "plugin": "{\n  \"name\": \"qa-agent-skills\",\n  \"version\": \"1.5.8\",\n  \"description\": \"Koleksi skill AI agent untuk QA: web automation, test management, test planning, UAT, dan reporting\",\n  \"auth"
+  },
+  "4baa2a0b1e2c0ecc03e4a49e0c37197885852f33": {
+    "metadata": "4baa2a0b1e2c0ecc03e4a49e0c37197885852f33\nf8499565ceff5c3e9c19e5687b9c0b6f921eb859\nc10dd40e901cc99f9215f15ee0dbbe458fbc2718\nrelease: v1.5.10 \u2014 R10-CRED UI-fill + R15 non-action fix (PR #162)",
+    "plugin": "{\n  \"name\": \"qa-agent-skills\",\n  \"version\": \"1.5.8\",\n  \"description\": \"Koleksi skill AI agent untuk QA: web automation, test management, test planning, UAT, dan reporting\",\n  \"auth"
+  },
+  "changed_paths": "QA_AGENT_SKILLS_HANDOFF.md\ndocs/outbox/SCORECARD-V158-MONITOR-17DEC2026-083216.md\ndocs/reports/v158-monitor-083216.json\noutbox/v158-monitor-083216-17dec2026.md"
+}

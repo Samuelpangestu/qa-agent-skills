@@ -1,0 +1,7 @@
+{
+  "pr": "https://github.com/Samuelpangestu/qa-agent-skills/pull/194",
+  "base": "main",
+  "merge_sha": "6b78f2d4fdfb09fbf21e26e592d5d56839dcc819",
+  "head_sha": "4a76e878c018649f8deaf1048a29c10bd4b090cc",
+  "checks": "3/3passed"
+}

@@ -1,0 +1,20 @@
+{
+  "branches_and_tags_equal": true,
+  "origin_ref_count": 217,
+  "fork_ref_count": 217,
+  "mismatches": {},
+  "historical_mirror_reconciliation": {
+    "ref": "refs/tags/v1.5.10",
+    "prior_fork": "4baa2a0b1e2c0ecc03e4a49e0c37197885852f33",
+    "canonical_origin": "ab3cfca0fb96afd8989481931822293f2bf34334",
+    "origin_unchanged": true,
+    "lease_checked": true,
+    "code_identical": true,
+    "docs_only_paths": [
+      "QA_AGENT_SKILLS_HANDOFF.md",
+      "docs/outbox/SCORECARD-V158-MONITOR-17DEC2026-083216.md",
+      "docs/reports/v158-monitor-083216.json",
+      "outbox/v158-monitor-083216-17dec2026.md"
+    ]
+  }
+}

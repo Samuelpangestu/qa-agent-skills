@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "origin": {
+      "refs/heads/main": "6b78f2d4fdfb09fbf21e26e592d5d56839dcc819",
+      "refs/tags/v1.5.19": "6b78f2d4fdfb09fbf21e26e592d5d56839dcc819"
+    },
+    "https://github.com/peruri-qa/qa-agent-skills.git": {
+      "refs/heads/main": "6b78f2d4fdfb09fbf21e26e592d5d56839dcc819",
+      "refs/tags/v1.5.19": "6b78f2d4fdfb09fbf21e26e592d5d56839dcc819"
+    }
+  },
+  "existing_tags_moved": false
+}

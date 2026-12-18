@@ -1,0 +1,25 @@
+{
+  "content_id": "1315766275",
+  "version": {
+    "number": 43,
+    "createdAt": "2026-12-18T08:18:44.491Z",
+    "author": {
+      "accountId": "712020:e49a6c94-a63f-441b-bf83-4a28a76c989d",
+      "displayName": "Samuel Pangestu G Tobing"
+    },
+    "message": "v1.5.19 controlled GO; 6/6 gates and count audit"
+  },
+  "verdict": "GO",
+  "gates_passed": "6/6",
+  "metrics": {
+    "precision": "4/4",
+    "detection": "4/4",
+    "severity": "4/4",
+    "missed_blocker": "0/2",
+    "clean_fp": "0/6",
+    "availability": "10/10"
+  },
+  "publication_counts_consistent": true,
+  "marker_readback": true,
+  "prior_local_ids_preserved": true
+}
