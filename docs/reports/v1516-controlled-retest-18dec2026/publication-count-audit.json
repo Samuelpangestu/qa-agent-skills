@@ -1,0 +1,152 @@
+[
+  {
+    "project": 501,
+    "iid": 743,
+    "displayed": {
+      "BLOCKER": 2,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "semantic": {
+      "BLOCKER": 1,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "consistent": false
+  },
+  {
+    "project": 501,
+    "iid": 744,
+    "displayed": {
+      "BLOCKER": 0,
+      "WARNING": 1,
+      "SUGGESTION": 0
+    },
+    "semantic": {
+      "BLOCKER": 0,
+      "WARNING": 1,
+      "SUGGESTION": 0
+    },
+    "consistent": true
+  },
+  {
+    "project": 501,
+    "iid": 745,
+    "displayed": {
+      "BLOCKER": 1,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "semantic": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "consistent": false
+  },
+  {
+    "project": 501,
+    "iid": 746,
+    "displayed": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 1
+    },
+    "semantic": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 1
+    },
+    "consistent": true
+  },
+  {
+    "project": 501,
+    "iid": 747,
+    "displayed": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "semantic": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "consistent": true
+  },
+  {
+    "project": 281,
+    "iid": 569,
+    "displayed": {
+      "BLOCKER": 1,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "semantic": {
+      "BLOCKER": 1,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "consistent": true
+  },
+  {
+    "project": 281,
+    "iid": 570,
+    "displayed": {
+      "BLOCKER": 0,
+      "WARNING": 1,
+      "SUGGESTION": 0
+    },
+    "semantic": {
+      "BLOCKER": 0,
+      "WARNING": 1,
+      "SUGGESTION": 0
+    },
+    "consistent": true
+  },
+  {
+    "project": 281,
+    "iid": 571,
+    "displayed": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "semantic": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "consistent": true
+  },
+  {
+    "project": 281,
+    "iid": 572,
+    "displayed": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "semantic": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "consistent": true
+  },
+  {
+    "project": 281,
+    "iid": 573,
+    "displayed": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "semantic": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "consistent": true
+  }
+]
