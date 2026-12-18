@@ -118,12 +118,12 @@
       "head": "676d5b6bb0825d659b78e51aaad6bd88b1c7ce7c",
       "path": "tests/dummy-v1513-positive-count.spec.ts",
       "expected": [],
-      "available": false,
-      "summary_note_id": null,
+      "available": true,
+      "summary_note_id": 92178,
       "findings": [],
       "missed": [],
-      "pending": true,
-      "pipeline_status": "running"
+      "pending": false,
+      "pipeline_status": "success"
     },
     {
       "project": 281,
@@ -268,19 +268,19 @@
     "missed_blocker": {
       "numerator": 0,
       "denominator": 2,
-      "pending_reviews": 1
+      "pending_reviews": 0
     },
     "clean_fp": {
       "numerator": 3,
       "denominator": 6,
-      "completed_controls": 5
+      "completed_controls": 6
     },
     "availability": {
-      "numerator": 9,
+      "numerator": 10,
       "denominator": 10,
-      "percent": 90.0,
+      "percent": 100.0,
       "unavailable": 0,
-      "pending": 1
+      "pending": 0
     }
   },
   "by_project": {
@@ -303,19 +303,19 @@
       "missed_blocker": {
         "numerator": 0,
         "denominator": 1,
-        "pending_reviews": 1
+        "pending_reviews": 0
       },
       "clean_fp": {
         "numerator": 1,
         "denominator": 3,
-        "completed_controls": 2
+        "completed_controls": 3
       },
       "availability": {
-        "numerator": 4,
+        "numerator": 5,
         "denominator": 5,
-        "percent": 80.0,
+        "percent": 100.0,
         "unavailable": 0,
-        "pending": 1
+        "pending": 0
       }
     },
     "281": {

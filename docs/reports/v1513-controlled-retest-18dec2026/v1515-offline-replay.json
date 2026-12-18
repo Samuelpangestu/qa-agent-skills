@@ -1,0 +1,128 @@
+[
+  {
+    "project": 501,
+    "iid": 730,
+    "after_counts": {
+      "BLOCKER": 1,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "expected": {
+      "BLOCKER": 1,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    }
+  },
+  {
+    "project": 501,
+    "iid": 731,
+    "after_counts": {
+      "BLOCKER": 0,
+      "WARNING": 1,
+      "SUGGESTION": 0
+    },
+    "expected": {
+      "BLOCKER": 0,
+      "WARNING": 1,
+      "SUGGESTION": 0
+    }
+  },
+  {
+    "project": 501,
+    "iid": 732,
+    "after_counts": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "expected": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    }
+  },
+  {
+    "project": 501,
+    "iid": 733,
+    "after_counts": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "expected": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    }
+  },
+  {
+    "project": 281,
+    "iid": 556,
+    "after_counts": {
+      "BLOCKER": 1,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "expected": {
+      "BLOCKER": 1,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    }
+  },
+  {
+    "project": 281,
+    "iid": 557,
+    "after_counts": {
+      "BLOCKER": 0,
+      "WARNING": 1,
+      "SUGGESTION": 0
+    },
+    "expected": {
+      "BLOCKER": 0,
+      "WARNING": 1,
+      "SUGGESTION": 0
+    }
+  },
+  {
+    "project": 281,
+    "iid": 558,
+    "after_counts": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "expected": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    }
+  },
+  {
+    "project": 281,
+    "iid": 559,
+    "after_counts": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "expected": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    }
+  },
+  {
+    "project": 281,
+    "iid": 560,
+    "after_counts": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "expected": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    }
+  }
+]
