@@ -1,0 +1,16 @@
+{
+  "name": "qa-phase3",
+  "exit_code": 0,
+  "seconds": 0.299,
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "test/phase3",
+    "-p",
+    "test_*.py",
+    "-v"
+  ]
+}

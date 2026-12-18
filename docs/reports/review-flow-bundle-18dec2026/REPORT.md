@@ -1,0 +1,7 @@
+# Approved review-flow bundle — 18 December2026
+
+Samuel21:21 authorized dedupe/policyIDs, suppression of unreproduced hypothetical warnings, DO NOT MERGE protection, SPEED-PATH helper/fixture scope, and R19. Supersedes prior merge hold for approved items; R17/R4 example-text findings remain explicitly outofscope, unchanged. Severity table byte-identical. PR200 unchanged.
+
+Local final phase3140/140 (115old+6Speed+19bundle), APIcore195/195 and webcore197/197 Python suites exit0; lab31/31positives, cleannegativecontrol0; evidencereplay3TP0FN0FP6TN. Source-proven aliases coalesce only with matching file,line,and rulemeaning; unrelated same-line advice not aliased. Both metadata paths and pre-existing metadata cannot recommend removing DO NOT MERGE. Hypothetical warning with invented policylabel is excluded; actual reproduction-backed reports and independently source-proven findings remain. R19 locator snapshot SUGGESTION includes direct and variable/alias reads, excludes arrays/unassertedreads/examples/cross-test assertions, honors documented completed-processing exception.
+
+Coreweb/API prompts carry corresponding contract; no severity/detectorother change. New immutable v1.5.20 will be created only after green merge to retest changed detector; existingv1.5.19 artifact/pins remain unmodified. Controlled web/API MRgroundtruth+runtime before review, percomment adjudication, cleanup, Confluence and forkparity receipts follow. Not a finalPASS/GO claim.

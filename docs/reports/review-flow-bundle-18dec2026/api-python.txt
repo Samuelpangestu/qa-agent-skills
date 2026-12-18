@@ -1,0 +1,416 @@
+AI review provider (primary): primary
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: bad-model
+Attempt 1/1: Using model 'bad-model'
+Model failed: bad-model: timeout
+AI provider failed: primary primary: All AI models failed: bad-model: timeout
+AI review provider (fallback): openrouter
+AI review base URL: https://fallback.example/v1/chat/completions
+AI review model chain: deepseek/deepseek-v4-flash
+Attempt 1/1: Using model 'deepseek/deepseek-v4-flash'
+Success with model: deepseek/deepseek-v4-flash
+AI review provider (primary): inadigital
+AI review base URL: https://apig-ai.example/v1/chat/completions
+AI review model chain: inadigital-flash
+Attempt 1/1: Using model 'inadigital-flash'
+Model failed: inadigital-flash: inadigital-flash returned empty review content
+AI provider failed: primary inadigital: All AI models failed: inadigital-flash: inadigital-flash returned empty review content
+AI review provider (fallback): openrouter
+AI review base URL: https://openrouter.example/v1/chat/completions
+AI review model chain: deepseek/deepseek-v4-flash
+Attempt 1/1: Using model 'deepseek/deepseek-v4-flash'
+Success with model: deepseek/deepseek-v4-flash
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: thinking-model, answer-model
+Attempt 1/2: Using model 'thinking-model'
+Model failed: thinking-model: reasoning-only response
+Retrying 'thinking-model' with reasoning disabled...
+Model failed: thinking-model: thinking-model returned empty review content
+Attempt 2/2: Using model 'answer-model'
+Success with model: answer-model
+Ignoring reasoning-only response (11 chars) with empty content
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: deepseek/deepseek-v4-flash
+Attempt 1/1: Using model 'deepseek/deepseek-v4-flash'
+Model failed: deepseek/deepseek-v4-flash: reasoning-only response
+Retrying 'deepseek/deepseek-v4-flash' with reasoning disabled...
+Success with model: deepseek/deepseek-v4-flash
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: m
+Attempt 1/1: Using model 'm'
+Success with model: m
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: m
+Attempt 1/1: Using model 'm'
+Success with model: m
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: m
+Attempt 1/1: Using model 'm'
+Success with model: m
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: m
+⚠️  Ignoring invalid AI_TEMPERATURE='abc'; using 0.2
+Attempt 1/1: Using model 'm'
+Success with model: m
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: m
+Attempt 1/1: Using model 'm'
+Success with model: m
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: m
+Attempt 1/1: Using model 'm'
+Model failed: m: HTTP 400 - {"error": "Unsupported parameter: temperature"}
+Retrying 'm' without temperature...
+Success with model: m
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: deepseek/deepseek-v4-flash
+Attempt 1/1: Using model 'deepseek/deepseek-v4-flash'
+Success with model: deepseek/deepseek-v4-flash
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: deepseek/deepseek-v4-flash
+Attempt 1/1: Using model 'deepseek/deepseek-v4-flash'
+Success with model: deepseek/deepseek-v4-flash
+AI review hit the output limit; asking for a compact rewrite
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: deepseek/deepseek-v4-flash
+Attempt 1/1: Using model 'deepseek/deepseek-v4-flash'
+Success with model: deepseek/deepseek-v4-flash
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: deepseek/deepseek-v4-flash
+Attempt 1/1: Using model 'deepseek/deepseek-v4-flash'
+Success with model: deepseek/deepseek-v4-flash
+AI review hit the output limit; asking for a compact rewrite
+AI review provider (primary): openrouter
+AI review base URL: https://primary.example/v1/chat/completions
+AI review model chain: deepseek/deepseek-v4-flash
+Attempt 1/1: Using model 'deepseek/deepseek-v4-flash'
+Success with model: deepseek/deepseek-v4-flash
+AI review provider (primary): p
+AI review base URL: http://127.0.0.1:61512/trickle/chat/completions
+AI review model chain: m
+Attempt 1/1: Using model 'm'
+Model failed: m: no complete response within 0.5s
+AI provider failed: primary p: All AI models failed: m: no complete response within 0.5s
+AI review provider (primary): p
+AI review base URL: http://127.0.0.1:61512/ok/chat/completions
+AI review model chain: m
+Attempt 1/1: Using model 'm'
+Success with model: m
+⚠️  Could not diff a..b (x); reviewing every line
+Starting AI review for MR !7
+Files changed: 1
+Analyzing with configured AI provider...
+Main review yielded no inline findings; requesting them separately...
+⚠️  Inline findings follow-up failed (summary still posted): All AI review providers failed: primary: AI_PROVIDER is empty
+Threads: 3 existing, 2 kept, 1 to replace (push since aaaaaaaa)
+Posting new MR note before removing the previous review...
+AI review completed
+Starting AI review for MR !7
+Files changed: 1
+Analyzing with configured AI provider...
+Main review yielded no inline findings; requesting them separately...
+⚠️  Inline findings follow-up failed (summary still posted): All AI review providers failed: primary: AI_PROVIDER is empty
+Threads: 2 existing, 1 kept, 1 to replace (full refresh)
+Posting new MR note before removing the previous review...
+AI review completed
+Ambiguous original text for p.json:45 (3 matches); summary only
+Re-anchored p.json:38 -> 45 (matched original text)
+Re-anchored s.json:42 -> 58 (matched original text)
+Dropped intent-question inline finding: Perubahan tag environment tidak terdokumentasi
+Dropped intent-question inline finding: Inkonsistensi credential
+Capped 3 repeated inline finding(s): Missing combined run-suite tag
+Re-anchored s.json:42 -> 58 (matched original text)
+Re-anchored s.json:42 -> 58 (matched original text)
+Re-anchored s.json:42 -> 58 (matched original text)
+Dropped suggestion for x.ts:2: references undefined name 'MAX_VALUE'
+Re-anchored src/a.ts:99 -> 12 (matched original text)
+⚠️  Ignoring malformed ai-inline-findings block: Expecting value: line 1 column 2 (char 1)
+Main review yielded no inline findings; requesting them separately...
+Main review yielded no inline findings; requesting them separately...
+⚠️  Inline findings follow-up failed (summary still posted): down
+Inline findings: 2 placed, 0 kept in summary only
+⚠️  Inline review not posted (summary still complete): 422
+Inline findings: 2 placed, 0 kept in summary only
+Inline findings: 2 placed, 0 kept in summary only
+Re-anchored src/a.ts:10 -> 12 (matched original text)
+Inline findings: 2 placed, 1 kept in summary only
+Starting AI review for MR !7
+Files changed: 1
+Analyzing with configured AI provider...
+Hid ungrounded Code Rekomendasi: nilai `{sectionId1}`
+Posting new MR note before removing the previous review...
+AI review completed
+Inline findings: 2 placed, 0 kept in summary only
+Inline findings: 2 placed, 0 kept in summary only
+Prompt is 797837 chars, over the 240000-char input budget; reviewing the diff in 4 parts
+Reviewing part 1/4 (54 files, 211157 chars, 0s elapsed)
+⚠️  Review part 1/4 failed: part 1 down
+Reviewing part 2/4 (14 files, 215748 chars, 0s elapsed)
+⚠️  Review part 2/4 failed: part 2 down
+Reviewing part 3/4 (14 files, 215753 chars, 0s elapsed)
+⚠️  Review part 3/4 failed: part 3 down
+Reviewing part 4/4 (17 files, 148176 chars, 0s elapsed)
+⚠️  Review part 4/4 failed: part 4 down
+Prompt is 797837 chars, over the 240000-char input budget; reviewing the diff in 4 parts
+Reviewing part 1/4 (54 files, 211157 chars, 0s elapsed)
+Reviewing part 2/4 (14 files, 215748 chars, 0s elapsed)
+⚠️  Review part 2/4 failed: part 2 down
+Reviewing part 3/4 (14 files, 215753 chars, 0s elapsed)
+Reviewing part 4/4 (17 files, 148176 chars, 0s elapsed)
+Writing the review summary (0s elapsed)
+Prompt is 797837 chars, over the 240000-char input budget; reviewing the diff in 4 parts
+Reviewing part 1/4 (54 files, 211157 chars, 0s elapsed)
+Reviewing part 2/4 (14 files, 215748 chars, 1000s elapsed)
+⏱️  Skipping inline follow-up for part 2/4: over the review budget
+⏱️  Skipping part 3/4: 2000s spent, over the 1800s review budget
+⏱️  Skipping part 4/4: 2000s spent, over the 1800s review budget
+⏱️  Skipping the summary call: 2000s spent, over the 1800s review budget
+Prompt is 797837 chars, over the 240000-char input budget; reviewing the diff in 4 parts
+Reviewing part 1/4 (54 files, 211157 chars, 0s elapsed)
+Reviewing part 2/4 (14 files, 215748 chars, 0s elapsed)
+Reviewing part 3/4 (14 files, 215753 chars, 0s elapsed)
+Reviewing part 4/4 (17 files, 148176 chars, 0s elapsed)
+Writing the review summary (0s elapsed)
+Prompt is 797837 chars, over the 240000-char input budget; reviewing the diff in 4 parts
+Reviewing part 1/4 (54 files, 211157 chars, 0s elapsed)
+Reviewing part 2/4 (14 files, 215748 chars, 0s elapsed)
+Reviewing part 3/4 (14 files, 215753 chars, 0s elapsed)
+Reviewing part 4/4 (17 files, 148176 chars, 0s elapsed)
+Writing the review summary (0s elapsed)
+Prompt is 797837 chars, over the 240000-char input budget; reviewing the diff in 4 parts
+Reviewing part 1/4 (54 files, 211157 chars, 0s elapsed)
+Reviewing part 2/4 (14 files, 215748 chars, 700s elapsed)
+Reviewing part 3/4 (14 files, 215753 chars, 1400s elapsed)
+⏱️  Skipping part 4/4: 2100s spent, over the 1800s review budget
+⏱️  Skipping the summary call: 2100s spent, over the 1800s review budget
+Prompt is 797837 chars, over the 240000-char input budget; reviewing the diff in 4 parts
+Reviewing part 1/4 (54 files, 211157 chars, 0s elapsed)
+Reviewing part 2/4 (14 files, 215748 chars, 0s elapsed)
+Reviewing part 3/4 (14 files, 215753 chars, 0s elapsed)
+Reviewing part 4/4 (17 files, 148176 chars, 0s elapsed)
+Writing the review summary (0s elapsed)
+⚠️  Review summary call failed: summary down
+Prompt is 797837 chars, over the 240000-char input budget; reviewing the diff in 4 parts
+Reviewing part 1/4 (54 files, 211157 chars, 0s elapsed)
+Reviewing part 2/4 (14 files, 215748 chars, 100s elapsed)
+Reviewing part 3/4 (14 files, 215753 chars, 200s elapsed)
+Reviewing part 4/4 (17 files, 148176 chars, 300s elapsed)
+Writing the review summary (400s elapsed)
+Merged inline finding into one comment: Hapus manual null check -> Redundant null check untuk required env var
+Merged inline finding into one comment: Hapus manual null check -> Redundant null check untuk required env var
+
+/Users/qainadigital/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+test_accepts_openai_multipart_message_content (test_ai_review_config.AIReviewConfigTest) ... ok
+test_non_openrouter_provider_never_gets_reasoning_field (test_ai_review_config.AIReviewConfigTest) ... ok
+test_reasoning_field_omitted_by_default (test_ai_review_config.AIReviewConfigTest) ... ok
+test_reasoning_only_response_falls_back_instead_of_posting_reasoning (test_ai_review_config.AIReviewConfigTest) ... ok
+test_reasoning_only_response_from_every_model_fails (test_ai_review_config.AIReviewConfigTest) ... ok
+test_review_prompt_starts_at_executive_summary (test_ai_review_config.AIReviewConfigTest) ... ok
+test_single_model_reasoning_only_retries_same_model_without_reasoning (test_ai_review_config.AIReviewConfigTest) ... ok
+test_static_precheck_does_not_flag_draft_title (test_ai_review_config.DraftTitleTest) ... ok
+test_strips_draft_and_wip_prefixes_only (test_ai_review_config.DraftTitleTest) ... ok
+test_ignores_unrelated_tags_and_paths (test_ai_review_config.FeatureContractAliasTest) ... ok
+test_marks_camel_case_contract_key_as_path_compatible (test_ai_review_config.FeatureContractAliasTest) ... ok
+test_discussion_block_is_a_final_check_without_upload_links_like_api_392 (test_ai_review_config.PriorDecisionsTest) ... ok
+test_evidence_rules_forbid_intent_questions (test_ai_review_config.PriorDecisionsTest) ... ok
+test_versioning_note_follows_default_and_env (test_ai_review_config.RepoPolicyTest) ... ok
+test_prior_discussions_format_and_budget (test_ai_review_config.ReviewContextFormattingTest) ... ok
+test_unreviewed_files_prompt_and_summary (test_ai_review_config.ReviewContextFormattingTest) ... ok
+test_accepts_combined_tag_on_scenario (test_ai_review_config.ScenarioTagContractTest) ... ok
+test_accepts_unchanged_combined_tag_on_changed_scenario (test_ai_review_config.ScenarioTagContractTest) ... ok
+test_deleted_scenario_does_not_report_unchanged_following_scenario (test_ai_review_config.ScenarioTagContractTest) ... ok
+test_duplicate_title_does_not_report_unchanged_legacy_scenario (test_ai_review_config.ScenarioTagContractTest) ... ok
+test_requires_combined_tag_on_scenario_not_feature (test_ai_review_config.ScenarioTagContractTest) ... ok
+test_step_only_change_reports_exact_untagged_scenario (test_ai_review_config.ScenarioTagContractTest) ... ok
+test_tag_only_change_is_assigned_to_following_scenario (test_ai_review_config.ScenarioTagContractTest) ... ok
+test_low_default_temperature_and_env_override (test_ai_review_config.TemperatureTest) ... ok
+test_provider_rejecting_temperature_is_retried_without_it (test_ai_review_config.TemperatureTest) ... ok
+test_expected_failure_or_skip_in_diff_is_not_proof_of_a_pass (test_ai_review_config.TestEvidenceFactsTest) ... ok
+test_generator_run_attempts_count_as_live_execution_like_mr_318 (test_ai_review_config.TestEvidenceFactsTest) ... ok
+test_screenshots_and_commands_in_discussion_like_mr_321 (test_ai_review_config.TestEvidenceFactsTest) ... ok
+test_static_checks_alone_are_not_execution_evidence (test_ai_review_config.TestEvidenceFactsTest) ... ok
+test_business_status_field_is_a_real_check_not_a_status_code_like_api_412 (test_ai_review_config.ThenStepChecklistTest) ... ok
+test_checked_out_file_of_another_revision_falls_back_to_the_patch (test_ai_review_config.ThenStepChecklistTest) ... ok
+test_checklist_intro_caps_the_finding_at_warning (test_ai_review_config.ThenStepChecklistTest) ... ok
+test_complete_review_is_requested_once (test_ai_review_config.ThenStepChecklistTest) ... ok
+test_feature_lists_only_status_only_or_then_less_scenarios (test_ai_review_config.ThenStepChecklistTest) ... ok
+test_feature_status_only_check_hidden_by_follow_up_actions_like_api_392 (test_ai_review_config.ThenStepChecklistTest) ... ok
+test_new_file_patch_shows_the_whole_file_so_its_last_scenario_counts (test_ai_review_config.ThenStepChecklistTest) ... ok
+test_prompt_does_not_treat_dummy_negative_auth_token_as_credential (test_ai_review_config.ThenStepChecklistTest) ... ok
+test_prompt_requires_proof_for_blocker_and_leaves_open_questions_alone (test_ai_review_config.ThenStepChecklistTest) ... ok
+test_renamed_feature_reads_unchanged_then_steps_from_checked_out_file_like_api_412 (test_ai_review_config.ThenStepChecklistTest) ... ok
+test_renamed_feature_without_checkout_uses_context_lines_and_skips_cut_off_scenarios (test_ai_review_config.ThenStepChecklistTest) ... ok
+test_review_still_truncated_after_retry_gets_a_visible_notice (test_ai_review_config.ThenStepChecklistTest) ... ok
+test_spec_then_steps_listed_with_joined_assertions_like_mr_318 (test_ai_review_config.ThenStepChecklistTest) ... ok
+test_spec_without_steps_header_and_other_files_are_skipped (test_ai_review_config.ThenStepChecklistTest) ... ok
+test_truncated_review_is_rewritten_compactly_once (test_ai_review_config.ThenStepChecklistTest) ... ok
+test_call_kept_alive_with_trickled_bytes_is_cut_at_the_deadline_like_api_412 (test_ai_review_config.WallClockTimeoutTest) ... ok
+test_complete_response_is_read_and_parsed (test_ai_review_config.WallClockTimeoutTest) ... ok
+test_review_call_fails_over_instead_of_hanging (test_ai_review_config.WallClockTimeoutTest) ... ok
+test_drops_env_blocker_when_env_example_defines_the_key (test_ai_review_env_and_severity_sync.DisprovedEnvFindingTest) ... ok
+test_keeps_it_when_cited_line_is_no_env_lookup (test_ai_review_env_and_severity_sync.DisprovedEnvFindingTest) ... ok
+test_keeps_it_when_env_example_lacks_the_key (test_ai_review_env_and_severity_sync.DisprovedEnvFindingTest) ... ok
+test_keeps_it_without_env_example_in_the_diff (test_ai_review_env_and_severity_sync.DisprovedEnvFindingTest) ... ok
+test_availability_and_fix_text_do_not_cap_a_warning (test_ai_review_env_and_severity_sync.SeveritySyncTest) ... ok
+test_contract_speculation_is_still_capped (test_ai_review_env_and_severity_sync.SeveritySyncTest) ... ok
+test_inline_copy_follows_a_capped_summary_by_location (test_ai_review_env_and_severity_sync.SeveritySyncTest) ... ok
+test_numeric_separator_is_not_an_unseen_name (test_ai_review_env_and_severity_sync.SeveritySyncTest) ... ok
+test_helpers_parse_discussions_and_compare (test_ai_review_incremental.GitLabFlowTest) ... ok
+test_review_keeps_resolved_threads_and_replaces_only_touched_ones (test_ai_review_incremental.GitLabFlowTest) ... ok
+test_same_commit_rerun_refreshes_open_threads (test_ai_review_incremental.GitLabFlowTest) ... ok
+test_current_mr_files_none_keeps_backward_compatible (test_ai_review_incremental.PlanCleanupTest) ... ok
+test_deleted_or_renamed_file_drops_its_threads (test_ai_review_incremental.PlanCleanupTest) ... ok
+test_empty_push_keeps_everything (test_ai_review_incremental.PlanCleanupTest) ... ok
+test_file_not_in_current_mr_diff_drops_its_threads (test_ai_review_incremental.PlanCleanupTest) ... ok
+test_push_keeps_untouched_open_threads_and_drops_touched_ones (test_ai_review_incremental.PlanCleanupTest) ... ok
+test_refresh_or_unknown_diff_replaces_every_open_thread (test_ai_review_incremental.PlanCleanupTest) ... ok
+test_resolved_and_replied_threads_always_stay (test_ai_review_incremental.PlanCleanupTest) ... ok
+test_same_file_and_title_is_not_posted_again_even_when_resolved (test_ai_review_incremental.RepeatedFindingTest) ... ok
+test_note_text (test_ai_review_incremental.RestrictCommentableTest) ... ok
+test_only_lines_the_push_added_stay (test_ai_review_incremental.RestrictCommentableTest) ... ok
+test_marker_header_and_missing (test_ai_review_incremental.ShaTest) ... ok
+test_same_commit_compares_short_and_full (test_ai_review_incremental.ShaTest) ... ok
+test_removed_and_inserted_lines_are_touched (test_ai_review_incremental.TouchedLinesTest) ... ok
+test_ambiguous_original_is_not_reanchored_like_mr_407 (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_anchor_drops_unmatched_and_strips_risky_suggestions (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_anchor_reanchors_by_original_text_like_mr_407 (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_annotate_patch_prefixes_new_side_line_numbers (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_assertion_vacuous_inline_warning_stays_warning (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_assertion_vacuous_is_warning_not_advisory (test_ai_review_inline.AIReviewInlineTest)
+R17 revised 26 Nov: vacuous assertions are WARNING, not downgraded to SUGGESTION. ... ok
+test_blocking_severities_default_and_overrides (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_checklist_blocker_moves_assertion_to_suggestion (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_commentable_lines_tracks_new_side (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_empty_suggestion_never_rendered_like_mr_302 (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_followup_prompt_contains_limit_summary_and_diff (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_followup_prompt_includes_extra_context_before_diff (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_format_body_renders_platform_suggestion_fence (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_grounded_suggestions_are_kept (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_has_inline_block (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_inline_settings_from_env (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_intent_question_inline_findings_are_dropped_like_api_392 (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_known_red_quarantine_requests_and_ungrounded_reviewer_tags_are_dropped_like_api_412 (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_one_finding_repeated_per_line_posts_twice_and_names_the_rest_like_api_412 (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_original_with_copied_prefix_or_marker_still_matches (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_parse_followup_accepts_block_or_trailing_bare_array (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_policy_breaking_summary_blocks_are_removed_and_statuses_recounted (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_prompt_documents_inline_block (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_prompt_limits_suggestions_and_checks_then_and_scope (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_recommendation_reasons_from_real_reviews (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_resolve_path_variants (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_select_drops_only_the_ungrounded_suggestion (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_select_orders_by_severity_and_rejects_lines_outside_diff (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_select_places_finding_written_with_abbreviated_path (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_select_respects_limit (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_speed_check_warning_findings_are_capped_like_mr_335 (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_speed_warning_cap_needs_matching_evidence_not_just_a_title (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_split_malformed_block_is_removed_and_ignored (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_split_strips_block_and_parses_valid_findings (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_split_strips_echoed_instruction_heading (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_split_without_block_returns_review_unchanged (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_summary_warnings_about_description_or_unseen_contracts_are_capped_like_api_392 (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_ungrounded_suggestions_from_real_reviews_are_rejected (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_ungrounded_summary_recommendations_are_hidden_like_mr_318 (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_unproven_inline_findings_become_advisory (test_ai_review_inline.AIReviewInlineTest) ... ok
+test_credential_precheck_honors_the_shared_allow_comment (test_ai_review_inline.PostingFlowTest) ... ok
+test_followup_call_used_and_failures_are_swallowed (test_ai_review_inline.PostingFlowTest) ... ok
+test_github_failed_review_keeps_old_comments (test_ai_review_inline.PostingFlowTest) ... ok
+test_github_posts_single_review_and_replaces_old_inline_comments (test_ai_review_inline.PostingFlowTest) ... ok
+test_github_unreviewable_and_prior_discussions (test_ai_review_inline.PostingFlowTest) ... ok
+test_gitlab_auto_resolves_only_advisory_findings (test_ai_review_inline.PostingFlowTest) ... ok
+test_gitlab_fetches_raw_diffs_and_lists_unreviewable (test_ai_review_inline.PostingFlowTest) ... ok
+test_gitlab_posts_discussions_on_added_lines_only (test_ai_review_inline.PostingFlowTest) ... ok
+test_gitlab_prior_discussions_skip_ai_and_system_notes (test_ai_review_inline.PostingFlowTest) ... ok
+test_gitlab_review_adds_evidence_and_then_sections_and_hides_invented_code (test_ai_review_inline.PostingFlowTest) ... ok
+test_posting_returns_counts (test_ai_review_inline.PostingFlowTest) ... ok
+test_summary_note_counts (test_ai_review_inline.PostingFlowTest) ... ok
+test_binary_change_paths_skip_text_deleted_and_renamed_files (test_ai_review_large_binary_files.LargeBinaryFileTest) ... ok
+test_file_used_by_a_test_is_not_marked_unused (test_ai_review_large_binary_files.LargeBinaryFileTest) ... ok
+test_missing_warning_section_is_inserted_before_final_recommendation (test_ai_review_large_binary_files.LargeBinaryFileTest) ... ok
+test_mr_399_large_files_become_one_warning (test_ai_review_large_binary_files.LargeBinaryFileTest) ... ok
+test_threshold_from_environment (test_ai_review_large_binary_files.LargeBinaryFileTest) ... ok
+test_warning_is_added_next_to_model_findings_and_keeps_needs_changes (test_ai_review_large_binary_files.LargeBinaryFileTest) ... ok
+test_all_parts_failing_raises (test_ai_review_large_mr.LargeMrReviewTest) ... ok
+test_extract_finding_blocks_keeps_plain_bullets_and_skips_empty_sections (test_ai_review_large_mr.LargeMrReviewTest) ... ok
+test_failed_part_is_reported_and_other_parts_kept (test_ai_review_large_mr.LargeMrReviewTest) ... ok
+test_inline_follow_up_is_skipped_after_the_time_budget (test_ai_review_large_mr.LargeMrReviewTest) ... ok
+test_low_signal_files_are_trimmed_and_listed (test_ai_review_large_mr.LargeMrReviewTest) ... ok
+test_merged_findings_are_capped_with_a_count (test_ai_review_large_mr.LargeMrReviewTest) ... ok
+test_mr_412_sized_diff_fits_every_call_and_keeps_all_findings (test_ai_review_large_mr.LargeMrReviewTest) ... ok
+test_one_root_cause_reported_by_several_parts_merges_its_locations_like_api_412 (test_ai_review_large_mr.LargeMrReviewTest) ... ok
+test_part_without_inline_block_asks_for_it_separately (test_ai_review_large_mr.LargeMrReviewTest) ... ok
+test_parts_after_the_time_budget_are_skipped_and_reported (test_ai_review_large_mr.LargeMrReviewTest) ... ok
+test_small_diff_is_one_unchanged_call (test_ai_review_large_mr.LargeMrReviewTest) ... ok
+test_summary_failure_still_posts_findings_with_computed_status (test_ai_review_large_mr.LargeMrReviewTest) ... ok
+test_time_budget_comes_from_the_environment (test_ai_review_large_mr.LargeMrReviewTest) ... ok
+test_gitlab_and_github_diff_text_is_unchanged (test_ai_review_large_mr.ReviewerDiffFormatTest) ... ok
+test_real_problems_keep_their_severity (test_ai_review_loosen_severity.AdvisoryTitleTest) ... ok
+test_style_and_guess_titles_are_advisory (test_ai_review_loosen_severity.AdvisoryTitleTest) ... ok
+test_summary_keeps_a_real_warning (test_ai_review_loosen_severity.AdvisoryTitleTest) ... ok
+test_summary_moves_advisory_warnings_and_blockers_to_suggestion (test_ai_review_loosen_severity.AdvisoryTitleTest) ... ok
+test_only_a_different_known_head_counts (test_ai_review_loosen_severity.HeadMovedTest) ... ok
+test_inline_blocker_on_a_tagged_line_becomes_suggestion (test_ai_review_loosen_severity.InferredTagBlockerTest) ... ok
+test_scenario_that_has_a_combined_tag_moves_to_suggestion (test_ai_review_loosen_severity.InferredTagBlockerTest) ... ok
+test_scenario_without_any_combined_tag_keeps_the_blocker (test_ai_review_loosen_severity.InferredTagBlockerTest) ... ok
+test_unrelated_blocker_is_untouched (test_ai_review_loosen_severity.InferredTagBlockerTest) ... ok
+test_advisory_inline_warning_is_demoted_and_auto_resolved (test_ai_review_loosen_severity.InlineSelectionTest) ... ok
+test_one_shared_generic_word_is_not_the_same_issue (test_ai_review_loosen_severity.InlineSelectionTest) ... ok
+test_plain_suggestion_stays_in_the_summary_when_disabled (test_ai_review_loosen_severity.InlineSelectionTest) ... ok
+test_the_one_with_a_suggestion_wins_even_when_it_comes_second (test_ai_review_loosen_severity.InlineSelectionTest) ... ok
+test_two_comments_for_one_issue_become_one (test_ai_review_loosen_severity.InlineSelectionTest) ... ok
+test_drops_marker_finding_when_real_line_is_a_placeholder (test_ai_review_status_and_redaction.DropRedactedSecretFindingsTest) ... ok
+test_env_lookup_and_abbreviated_path_count_as_safe (test_ai_review_status_and_redaction.DropRedactedSecretFindingsTest) ... ok
+test_findings_without_marker_are_untouched (test_ai_review_status_and_redaction.DropRedactedSecretFindingsTest) ... ok
+test_inline_finding_repeating_a_dropped_one_is_matched (test_ai_review_status_and_redaction.DropRedactedSecretFindingsTest) ... ok
+test_keeps_count_when_other_blockers_remain (test_ai_review_status_and_redaction.DropRedactedSecretFindingsTest) ... ok
+test_keeps_finding_when_cited_line_is_not_in_the_diff (test_ai_review_status_and_redaction.DropRedactedSecretFindingsTest) ... ok
+test_keeps_marker_finding_when_real_line_is_a_literal (test_ai_review_status_and_redaction.DropRedactedSecretFindingsTest) ... ok
+test_approved_with_a_warning_is_lifted (test_ai_review_status_and_redaction.ReconcileFinalStatusTest) ... ok
+test_blocker_lifts_status_to_needs_changes (test_ai_review_status_and_redaction.ReconcileFinalStatusTest) ... ok
+test_consistent_review_is_unchanged (test_ai_review_status_and_redaction.ReconcileFinalStatusTest) ... ok
+test_dropping_the_only_blocker_gives_approved_with_suggestions (test_ai_review_status_and_redaction.ReconcileFinalStatusTest) ... ok
+test_no_findings_gives_approved (test_ai_review_status_and_redaction.ReconcileFinalStatusTest) ... ok
+test_plain_blocker_bullets_keep_needs_changes (test_ai_review_status_and_redaction.ReconcileFinalStatusTest) ... ok
+test_review_without_sections_is_unchanged (test_ai_review_status_and_redaction.ReconcileFinalStatusTest) ... ok
+test_new_pin_fails_explicitly_when_contract_is_unavailable (test_consumer_contract.ConsumerContractTests) ... ok
+test_normalization_keeps_rule_and_evidence (test_consumer_contract.ConsumerContractTests) ... ok
+test_old_pin_keeps_existing_contract (test_consumer_contract.ConsumerContractTests) ... ok
+test_same_ref_and_exact_source_reach_normalizer (test_consumer_contract.ConsumerContractTests) ... ok
+test_table_severity_survives_later_advisory_filter (test_consumer_contract.ConsumerContractTests) ... ok
+test_unsupported_summary_example_leaves_no_invented_identifier (test_consumer_contract.ConsumerContractTests) ... ok
+test_allow_comment_applies_to_context_but_not_another_hunk (test_r10_credential_precheck.CredentialPrecheckTest) ... ok
+test_config_redaction_invalid_auth_and_comments_are_clean (test_r10_credential_precheck.CredentialPrecheckTest) ... ok
+test_consumer_domain_has_ten_cards_including_full_policy (test_r10_credential_precheck.CredentialPrecheckTest) ... ok
+test_quoted_json_is_detected_without_exposing_the_literal (test_r10_credential_precheck.CredentialPrecheckTest) ... ok
+test_bare_kind_without_a_system_is_flagged (test_static_analysis_env_vars.EnvVarNamingTest) ... ok
+test_descriptive_names_pass (test_static_analysis_env_vars.EnvVarNamingTest) ... ok
+test_dynamic_prefix_comments_and_non_added_lines_are_ignored (test_static_analysis_env_vars.EnvVarNamingTest) ... ok
+test_env_example_entries_are_checked (test_static_analysis_env_vars.EnvVarNamingTest) ... ok
+test_hardcoded_environment_in_the_name_is_flagged (test_static_analysis_env_vars.EnvVarNamingTest) ... ok
+test_review_prompt_lists_env_var_naming_as_warning (test_static_analysis_env_vars.EnvVarNamingTest) ... ok
+test_x_prefix_is_dropped_when_a_system_is_already_present (test_static_analysis_env_vars.EnvVarNamingTest) ... ok
+test_x_prefixed_name_in_java_is_a_warning_with_a_recommendation (test_static_analysis_env_vars.EnvVarNamingTest) ... ok
+test_null_check_after_get_env_variable_warns (test_static_analysis_polarity_env_guard.DeadEnvGuardTest) ... ok
+test_optional_getter_far_checks_and_comments_pass (test_static_analysis_polarity_env_guard.DeadEnvGuardTest) ... ok
+test_changed_tag_line_on_unchanged_title_warns (test_static_analysis_polarity_env_guard.ScenarioPolarityTest) ... ok
+test_consistent_ambiguous_and_untouched_scenarios_pass (test_static_analysis_polarity_env_guard.ScenarioPolarityTest) ... ok
+test_negative_tag_on_success_title_warns (test_static_analysis_polarity_env_guard.ScenarioPolarityTest) ... ok
+test_positive_tag_on_failure_title_warns (test_static_analysis_polarity_env_guard.ScenarioPolarityTest) ... ok
+
+----------------------------------------------------------------------
+Ran 195 tests in 1.627s
+
+OK

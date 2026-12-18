@@ -1,0 +1,1087 @@
+{
+  "target_sha": "7c85d15473c69eceaec818da0457278b4498276b",
+  "target": "working-tree",
+  "working_tree_detector_sha256": "f395e08ee31b4a7e1c053ff78d6e08538d64b415154a5a13444fc10010143c76",
+  "mapping_correction": "Legacy empty-catch fixture R11 is expected as R23 on patched code; same file and line",
+  "denominator_unit": "unique expected file/rule/line, deduplicated; None = one file-level obligation",
+  "limits": [
+    "bounded deterministic local lab, not complete semantic consumer lab",
+    "R24 positives establish detector syntax only; schema existence is not validated by local checker",
+    "R4 positive is syntax coverage, not proven contract severity"
+  ],
+  "positive_detected": 31,
+  "positive_expected": 31,
+  "positive_manifest": [
+    {
+      "file": "test/phase2/positive/test-r10-hardcoded-credentials.spec.ts",
+      "rule": "R10-CRED",
+      "line": 13,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r10-hardcoded-url.spec.ts",
+      "rule": "R10-URL",
+      "line": 8,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r11-empty-catch.spec.ts",
+      "rule": "R23",
+      "line": 11,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r15-first-action.spec.ts",
+      "rule": "R15",
+      "line": 10,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r15-generic-locator.spec.ts",
+      "rule": "R15",
+      "line": 13,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r17-vacuous-assertion.spec.ts",
+      "rule": "R17",
+      "line": 6,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r22-non-english.spec.ts",
+      "rule": "R22",
+      "line": 8,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r22-non-english.spec.ts",
+      "rule": "R22",
+      "line": 12,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r22-non-english.spec.ts",
+      "rule": "R22",
+      "line": 17,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r23-error-handling.spec.ts",
+      "rule": "R23",
+      "line": 7,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r24-schema-validation.spec.ts",
+      "rule": "R24",
+      "line": 3,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r25-test-data.spec.ts",
+      "rule": "R25",
+      "line": 7,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r25-test-data.spec.ts",
+      "rule": "R25",
+      "line": 8,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r26-sql-injection.ts",
+      "rule": "R26",
+      "line": 4,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r26-sql-injection.ts",
+      "rule": "R26",
+      "line": 10,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r4-missing-execution-tag.spec.ts",
+      "rule": "R4",
+      "line": 7,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r4-thread-sleep.java",
+      "rule": "R4",
+      "line": 13,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r7-boilerplate-duplication.spec.ts",
+      "rule": "R7",
+      "line": null,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r9-missing-return-type.spec.ts",
+      "rule": "R9",
+      "line": 7,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r9-missing-return-type.spec.ts",
+      "rule": "R9",
+      "line": 14,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r9-missing-step-Steps.java",
+      "rule": "R9",
+      "line": 8,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase2/positive/test-r9-missing-step-Steps.java",
+      "rule": "R9",
+      "line": 12,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase3/fp-fn-audit-dec2026/positive/test-r15-multiline-first-action.ts",
+      "rule": "R15",
+      "line": 4,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "test/phase3/fp-fn-audit-dec2026/positive/test-r23-trycatch-no-rethrow.ts",
+      "rule": "R23",
+      "line": 4,
+      "detected": true,
+      "kind": "existing-primary"
+    },
+    {
+      "file": "synthetic/basic-r27.ts",
+      "rule": "R27",
+      "line": null,
+      "detected": true,
+      "kind": "basic"
+    },
+    {
+      "file": "synthetic/basic-r28.ts",
+      "rule": "R28",
+      "line": null,
+      "detected": true,
+      "kind": "basic"
+    },
+    {
+      "file": "synthetic/basic-r29.ts",
+      "rule": "R29",
+      "line": null,
+      "detected": true,
+      "kind": "basic"
+    },
+    {
+      "file": "synthetic/challenge-r27-tagged.ts",
+      "rule": "R27",
+      "line": null,
+      "detected": true,
+      "kind": "challenge"
+    },
+    {
+      "file": "synthetic/challenge-r28-nested.ts",
+      "rule": "R28",
+      "line": null,
+      "detected": true,
+      "kind": "challenge"
+    },
+    {
+      "file": "synthetic/challenge-r23-multiline.ts",
+      "rule": "R23",
+      "line": null,
+      "detected": true,
+      "kind": "challenge"
+    },
+    {
+      "file": "synthetic/challenge-r10-url-tld.ts",
+      "rule": "R10-URL",
+      "line": null,
+      "detected": true,
+      "kind": "challenge"
+    }
+  ],
+  "negative_fixture_scans": [
+    {
+      "file": "test/phase2/negative/test-clean-assertions.spec.ts",
+      "finding_count": 3
+    },
+    {
+      "file": "test/phase2/negative/test-clean-catch-handling.spec.ts",
+      "finding_count": 2
+    },
+    {
+      "file": "test/phase2/negative/test-clean-english-content.spec.ts",
+      "finding_count": 0
+    },
+    {
+      "file": "test/phase2/negative/test-clean-english.spec.ts",
+      "finding_count": 1
+    },
+    {
+      "file": "test/phase2/negative/test-clean-env-variables.spec.ts",
+      "finding_count": 1
+    },
+    {
+      "file": "test/phase2/negative/test-clean-first-usage.spec.ts",
+      "finding_count": 3
+    },
+    {
+      "file": "test/phase2/negative/test-clean-helper.spec.ts",
+      "finding_count": 2
+    },
+    {
+      "file": "test/phase2/negative/test-clean-locators.spec.ts",
+      "finding_count": 1
+    },
+    {
+      "file": "test/phase2/negative/test-clean-redaction-placeholders.spec.ts",
+      "finding_count": 0
+    },
+    {
+      "file": "test/phase2/negative/test-clean-return-types.spec.ts",
+      "finding_count": 0
+    },
+    {
+      "file": "test/phase2/negative/test-clean-step-annotation.java",
+      "finding_count": 0
+    },
+    {
+      "file": "test/phase2/negative/test-clean-thread-sleep.java",
+      "finding_count": 1
+    },
+    {
+      "file": "tests/clean-batch-1.spec.ts",
+      "finding_count": 3
+    },
+    {
+      "file": "tests/clean-batch-2.spec.ts",
+      "finding_count": 3
+    },
+    {
+      "file": "tests/clean-batch-3.spec.ts",
+      "finding_count": 4
+    },
+    {
+      "file": "tests/clean-test-no-violations.spec.ts",
+      "finding_count": 3
+    }
+  ],
+  "negative_control": {
+    "file": "synthetic/clean-r28-message.ts",
+    "expected": 0,
+    "actual": 0,
+    "rules": []
+  },
+  "detector_inventory": {
+    "check_hardcoded_urls": [
+      "R10-URL"
+    ],
+    "check_hardcoded_credentials": [
+      "R10-CRED"
+    ],
+    "check_vacuous_assertion": [
+      "R17"
+    ],
+    "check_locator_uniqueness": [
+      "R15"
+    ],
+    "check_boilerplate_duplication": [
+      "R7"
+    ],
+    "check_speed_path_structure": [
+      "SPEED-PATH"
+    ],
+    "check_execution_tag": [
+      "R4"
+    ],
+    "check_non_english_comments": [
+      "R22"
+    ],
+    "check_thread_sleep_java": [
+      "R4"
+    ],
+    "check_missing_step_annotation": [
+      "R9"
+    ],
+    "check_empty_catch_typescript": [
+      "R23"
+    ],
+    "check_first_action_locator": [
+      "R15"
+    ],
+    "check_missing_return_type": [
+      "R9"
+    ],
+    "check_unused_imports_typescript": [
+      "CODE-QUAL-001"
+    ],
+    "check_ignored_destructured_option": [
+      "code.unusedDeclaration"
+    ],
+    "check_type_only_reexport": [],
+    "check_tag_path_consistency": [
+      "AUTO-CONT-001"
+    ],
+    "check_breaking_export_removal": [
+      "QA-PRD-003"
+    ],
+    "check_deep_import_paths": [
+      "CODE-QUAL-002"
+    ],
+    "check_english_content": [
+      "R22"
+    ],
+    "check_test_manager_metrics": [
+      "TM-001",
+      "TM-002",
+      "TM-003",
+      "TM-004",
+      "TM-005"
+    ],
+    "check_error_handling": [
+      "R23"
+    ],
+    "check_schema_validation": [
+      "R24"
+    ],
+    "check_test_data_management": [
+      "R25"
+    ],
+    "check_sql_injection": [
+      "R26"
+    ],
+    "check_non_descriptive_test_name": [
+      "R27"
+    ],
+    "check_assertion_without_message": [
+      "R28"
+    ],
+    "check_duplicate_test_steps": [
+      "R29"
+    ],
+    "check_execution_evidence": [],
+    "check_unescaped_literal_regex": [],
+    "check_snapshot_assertions": []
+  },
+  "scans": [
+    {
+      "file": "test/phase2/positive/test-r10-hardcoded-credentials.spec.ts",
+      "findings": [
+        {
+          "rule": "R10-CRED",
+          "severity": "BLOCKER",
+          "location": "test/phase2/positive/test-r10-hardcoded-credentials.spec.ts:13"
+        },
+        {
+          "rule": "R17",
+          "severity": "WARNING",
+          "location": "test/phase2/positive/test-r10-hardcoded-credentials.spec.ts:6"
+        },
+        {
+          "rule": "R4",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r10-hardcoded-credentials.spec.ts:6"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/positive/test-r10-hardcoded-url.spec.ts",
+      "findings": [
+        {
+          "rule": "R10-URL",
+          "severity": "WARNING",
+          "location": "test/phase2/positive/test-r10-hardcoded-url.spec.ts:8"
+        },
+        {
+          "rule": "R10-CRED",
+          "severity": "BLOCKER",
+          "location": "test/phase2/positive/test-r10-hardcoded-url.spec.ts:11"
+        },
+        {
+          "rule": "R17",
+          "severity": "WARNING",
+          "location": "test/phase2/positive/test-r10-hardcoded-url.spec.ts:6"
+        },
+        {
+          "rule": "R4",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r10-hardcoded-url.spec.ts:6"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/positive/test-r11-empty-catch.spec.ts",
+      "findings": [
+        {
+          "rule": "R4",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r11-empty-catch.spec.ts:6"
+        },
+        {
+          "rule": "R23",
+          "severity": "WARNING",
+          "location": "test/phase2/positive/test-r11-empty-catch.spec.ts:11"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r11-empty-catch.spec.ts:14"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/positive/test-r15-first-action.spec.ts",
+      "findings": [
+        {
+          "rule": "R15",
+          "severity": "WARNING",
+          "location": "test/phase2/positive/test-r15-first-action.spec.ts:10"
+        },
+        {
+          "rule": "R4",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r15-first-action.spec.ts:6"
+        },
+        {
+          "rule": "R15",
+          "severity": "WARNING",
+          "location": "test/phase2/positive/test-r15-first-action.spec.ts:10"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r15-first-action.spec.ts:12"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/positive/test-r15-generic-locator.spec.ts",
+      "findings": [
+        {
+          "rule": "R17",
+          "severity": "WARNING",
+          "location": "test/phase2/positive/test-r15-generic-locator.spec.ts:6"
+        },
+        {
+          "rule": "R15",
+          "severity": "WARNING",
+          "location": "test/phase2/positive/test-r15-generic-locator.spec.ts:13"
+        },
+        {
+          "rule": "R4",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r15-generic-locator.spec.ts:6"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/positive/test-r17-vacuous-assertion.spec.ts",
+      "findings": [
+        {
+          "rule": "R17",
+          "severity": "WARNING",
+          "location": "test/phase2/positive/test-r17-vacuous-assertion.spec.ts:6"
+        },
+        {
+          "rule": "R4",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r17-vacuous-assertion.spec.ts:6"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/positive/test-r22-non-english.spec.ts",
+      "findings": [
+        {
+          "rule": "R22",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r22-non-english.spec.ts:8"
+        },
+        {
+          "rule": "R22",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r22-non-english.spec.ts:12"
+        },
+        {
+          "rule": "R22",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r22-non-english.spec.ts:17"
+        },
+        {
+          "rule": "R22",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r22-non-english.spec.ts:8"
+        },
+        {
+          "rule": "R22",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r22-non-english.spec.ts:12"
+        },
+        {
+          "rule": "R22",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r22-non-english.spec.ts:17"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r22-non-english.spec.ts:20"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/positive/test-r23-error-handling.spec.ts",
+      "findings": [
+        {
+          "rule": "R23",
+          "severity": "WARNING",
+          "location": "test/phase2/positive/test-r23-error-handling.spec.ts:7"
+        },
+        {
+          "rule": "R24",
+          "severity": "WARNING",
+          "location": "test/phase2/positive/test-r23-error-handling.spec.ts:3"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r23-error-handling.spec.ts:6"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/positive/test-r24-schema-validation.spec.ts",
+      "findings": [
+        {
+          "rule": "R24",
+          "severity": "WARNING",
+          "location": "test/phase2/positive/test-r24-schema-validation.spec.ts:3"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r24-schema-validation.spec.ts:6"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r24-schema-validation.spec.ts:8"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/positive/test-r25-test-data.spec.ts",
+      "findings": [
+        {
+          "rule": "R25",
+          "severity": "WARNING",
+          "location": "test/phase2/positive/test-r25-test-data.spec.ts:7"
+        },
+        {
+          "rule": "R25",
+          "severity": "WARNING",
+          "location": "test/phase2/positive/test-r25-test-data.spec.ts:8"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r25-test-data.spec.ts:12"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/positive/test-r26-sql-injection.ts",
+      "findings": [
+        {
+          "rule": "R9",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r26-sql-injection.ts:2"
+        },
+        {
+          "rule": "R9",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r26-sql-injection.ts:8"
+        },
+        {
+          "rule": "R26",
+          "severity": "BLOCKER",
+          "location": "test/phase2/positive/test-r26-sql-injection.ts:4"
+        },
+        {
+          "rule": "R26",
+          "severity": "BLOCKER",
+          "location": "test/phase2/positive/test-r26-sql-injection.ts:10"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/positive/test-r4-missing-execution-tag.spec.ts",
+      "findings": [
+        {
+          "rule": "R4",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r4-missing-execution-tag.spec.ts:7"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r4-missing-execution-tag.spec.ts:14"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/positive/test-r4-thread-sleep.java",
+      "findings": [
+        {
+          "rule": "R4",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r4-thread-sleep.java:13"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/positive/test-r7-boilerplate-duplication.spec.ts",
+      "findings": [
+        {
+          "rule": "R7",
+          "severity": "WARNING",
+          "location": "test/phase2/positive/test-r7-boilerplate-duplication.spec.ts"
+        },
+        {
+          "rule": "R4",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r7-boilerplate-duplication.spec.ts:6"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r7-boilerplate-duplication.spec.ts:12"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r7-boilerplate-duplication.spec.ts:19"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r7-boilerplate-duplication.spec.ts:26"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/positive/test-r9-missing-return-type.spec.ts",
+      "findings": [
+        {
+          "rule": "R9",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r9-missing-return-type.spec.ts:7"
+        },
+        {
+          "rule": "R9",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r9-missing-return-type.spec.ts:14"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/positive/test-r9-missing-step-Steps.java",
+      "findings": [
+        {
+          "rule": "R9",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r9-missing-step-Steps.java:8"
+        },
+        {
+          "rule": "R9",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/positive/test-r9-missing-step-Steps.java:12"
+        }
+      ]
+    },
+    {
+      "file": "test/phase3/fp-fn-audit-dec2026/positive/test-r15-multiline-first-action.ts",
+      "findings": [
+        {
+          "rule": "R17",
+          "severity": "WARNING",
+          "location": "test/phase3/fp-fn-audit-dec2026/positive/test-r15-multiline-first-action.ts:3"
+        },
+        {
+          "rule": "R15",
+          "severity": "WARNING",
+          "location": "test/phase3/fp-fn-audit-dec2026/positive/test-r15-multiline-first-action.ts:4"
+        },
+        {
+          "rule": "R4",
+          "severity": "SUGGESTION",
+          "location": "test/phase3/fp-fn-audit-dec2026/positive/test-r15-multiline-first-action.ts:3"
+        },
+        {
+          "rule": "R15",
+          "severity": "WARNING",
+          "location": "test/phase3/fp-fn-audit-dec2026/positive/test-r15-multiline-first-action.ts:4"
+        },
+        {
+          "rule": "CODE-QUAL-001",
+          "severity": "SUGGESTION",
+          "location": "test/phase3/fp-fn-audit-dec2026/positive/test-r15-multiline-first-action.ts:1"
+        }
+      ]
+    },
+    {
+      "file": "test/phase3/fp-fn-audit-dec2026/positive/test-r23-trycatch-no-rethrow.ts",
+      "findings": [
+        {
+          "rule": "R4",
+          "severity": "SUGGESTION",
+          "location": "test/phase3/fp-fn-audit-dec2026/positive/test-r23-trycatch-no-rethrow.ts:3"
+        },
+        {
+          "rule": "R23",
+          "severity": "WARNING",
+          "location": "test/phase3/fp-fn-audit-dec2026/positive/test-r23-trycatch-no-rethrow.ts:4"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase3/fp-fn-audit-dec2026/positive/test-r23-trycatch-no-rethrow.ts:6"
+        }
+      ]
+    },
+    {
+      "file": "synthetic/basic-r27.ts",
+      "findings": [
+        {
+          "rule": "R17",
+          "severity": "WARNING",
+          "location": "synthetic/basic-r27.ts:1"
+        },
+        {
+          "rule": "R4",
+          "severity": "SUGGESTION",
+          "location": "synthetic/basic-r27.ts:1"
+        },
+        {
+          "rule": "R27",
+          "severity": "WARNING",
+          "location": "synthetic/basic-r27.ts:1"
+        }
+      ]
+    },
+    {
+      "file": "synthetic/basic-r28.ts",
+      "findings": [
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "synthetic/basic-r28.ts:1"
+        }
+      ]
+    },
+    {
+      "file": "synthetic/basic-r29.ts",
+      "findings": [
+        {
+          "rule": "R29",
+          "severity": "SUGGESTION",
+          "location": "synthetic/basic-r29.ts:2"
+        }
+      ]
+    },
+    {
+      "file": "synthetic/challenge-r27-tagged.ts",
+      "findings": [
+        {
+          "rule": "R17",
+          "severity": "WARNING",
+          "location": "synthetic/challenge-r27-tagged.ts:1"
+        },
+        {
+          "rule": "R27",
+          "severity": "WARNING",
+          "location": "synthetic/challenge-r27-tagged.ts:1"
+        }
+      ]
+    },
+    {
+      "file": "synthetic/challenge-r28-nested.ts",
+      "findings": [
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "synthetic/challenge-r28-nested.ts:1"
+        }
+      ]
+    },
+    {
+      "file": "synthetic/challenge-r23-multiline.ts",
+      "findings": [
+        {
+          "rule": "R23",
+          "severity": "WARNING",
+          "location": "synthetic/challenge-r23-multiline.ts:3"
+        }
+      ]
+    },
+    {
+      "file": "synthetic/challenge-r10-url-tld.ts",
+      "findings": [
+        {
+          "rule": "R10-URL",
+          "severity": "WARNING",
+          "location": "synthetic/challenge-r10-url-tld.ts:1"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/negative/test-clean-assertions.spec.ts",
+      "findings": [
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/negative/test-clean-assertions.spec.ts:14"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/negative/test-clean-assertions.spec.ts:15"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/negative/test-clean-assertions.spec.ts:16"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/negative/test-clean-catch-handling.spec.ts",
+      "findings": [
+        {
+          "rule": "R4",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/negative/test-clean-catch-handling.spec.ts:6"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/negative/test-clean-catch-handling.spec.ts:17"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/negative/test-clean-english-content.spec.ts",
+      "findings": []
+    },
+    {
+      "file": "test/phase2/negative/test-clean-english.spec.ts",
+      "findings": [
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/negative/test-clean-english.spec.ts:17"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/negative/test-clean-env-variables.spec.ts",
+      "findings": [
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/negative/test-clean-env-variables.spec.ts:20"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/negative/test-clean-first-usage.spec.ts",
+      "findings": [
+        {
+          "rule": "R4",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/negative/test-clean-first-usage.spec.ts:6"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/negative/test-clean-first-usage.spec.ts:11"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/negative/test-clean-first-usage.spec.ts:16"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/negative/test-clean-helper.spec.ts",
+      "findings": [
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/negative/test-clean-helper.spec.ts:16"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/negative/test-clean-helper.spec.ts:21"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/negative/test-clean-locators.spec.ts",
+      "findings": [
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "test/phase2/negative/test-clean-locators.spec.ts:14"
+        }
+      ]
+    },
+    {
+      "file": "test/phase2/negative/test-clean-redaction-placeholders.spec.ts",
+      "findings": []
+    },
+    {
+      "file": "test/phase2/negative/test-clean-return-types.spec.ts",
+      "findings": []
+    },
+    {
+      "file": "test/phase2/negative/test-clean-step-annotation.java",
+      "findings": []
+    },
+    {
+      "file": "test/phase2/negative/test-clean-thread-sleep.java",
+      "findings": [
+        {
+          "rule": "R23",
+          "severity": "WARNING",
+          "location": "test/phase2/negative/test-clean-thread-sleep.java:25"
+        }
+      ]
+    },
+    {
+      "file": "tests/clean-batch-1.spec.ts",
+      "findings": [
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "tests/clean-batch-1.spec.ts:6"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "tests/clean-batch-1.spec.ts:11"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "tests/clean-batch-1.spec.ts:17"
+        }
+      ]
+    },
+    {
+      "file": "tests/clean-batch-2.spec.ts",
+      "findings": [
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "tests/clean-batch-2.spec.ts:8"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "tests/clean-batch-2.spec.ts:14"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "tests/clean-batch-2.spec.ts:21"
+        }
+      ]
+    },
+    {
+      "file": "tests/clean-batch-3.spec.ts",
+      "findings": [
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "tests/clean-batch-3.spec.ts:7"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "tests/clean-batch-3.spec.ts:13"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "tests/clean-batch-3.spec.ts:19"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "tests/clean-batch-3.spec.ts:20"
+        }
+      ]
+    },
+    {
+      "file": "tests/clean-test-no-violations.spec.ts",
+      "findings": [
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "tests/clean-test-no-violations.spec.ts:11"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "tests/clean-test-no-violations.spec.ts:12"
+        },
+        {
+          "rule": "R28",
+          "severity": "SUGGESTION",
+          "location": "tests/clean-test-no-violations.spec.ts:18"
+        }
+      ]
+    },
+    {
+      "file": "synthetic/clean-r28-message.ts",
+      "findings": []
+    }
+  ],
+  "r10_regression": {
+    "exit_code": 0,
+    "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\n"
+  }
+}

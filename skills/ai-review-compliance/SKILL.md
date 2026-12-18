@@ -29,6 +29,22 @@ This skill ensures generated code complies with AI review rules (R1-R21) to mini
 
 ## AI Review Rules (R1-R21)
 
+### Review publication contract
+
+- A model category such as PLAYWRIGHT or MAINTAINABILITY is not a policy rule.
+  Coalesce it with an exact source-proven policy finding only when rule meaning,
+  file and line agree; summary and inline share the policy ID and table severity.
+- A conditional failure warning needs concrete reproduction evidence. Do not
+  count hypothetical startup/resource failures as reproduced defects. Preserve
+  independently source-proven findings and reports with reproduction evidence.
+- MR metadata must preserve required `DO NOT MERGE` markers on owned dummy MRs.
+  Never recommend removing/replacing the marker with Draft or a label.
+- R19 snapshot assertions on Playwright locator count/text are SUGGESTION unless
+  a race is reproduced. Array/data counts are not locator snapshots. Intentional
+  payment/processing snapshots require the documented marker, completed-process
+  evidence and final web assertion; do not silently discard valid R19 advice as
+  cosmetic advice. The bounded local emitter does not establish runtime races.
+
 ### Speed path scope (SPEED-PATH)
 
 Apply the Speed scenario path and `.spec.ts` naming check to files that define

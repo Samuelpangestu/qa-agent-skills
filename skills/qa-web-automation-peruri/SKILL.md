@@ -195,6 +195,13 @@ test('@speed @positive @high @cots-pertamina-smoke-staging @login TC-LOGIN-001 L
 
 ### 7. Code Quality
 
+- Prefer `await expect(locator).toHaveCount(...)` / `toHaveText(...)` over asserting
+  a captured locator count/text value. R19 is advisory unless flakiness is proven;
+  ordinary arrays/data counts are outside this locator rule. Keep intentional
+  completed-payment/processing snapshot evidence and final web assertions.
+- Preserve required `DO NOT MERGE` markers on owned review dummies in both title
+  drafts and metadata advice. Draft/label state does not replace the marker.
+
 - Every test must have at least one meaningful `expect(...)`
 - Don't commit `test.only`
 - Don't use `waitForTimeout` — use Playwright auto-waiting and web-first assertions

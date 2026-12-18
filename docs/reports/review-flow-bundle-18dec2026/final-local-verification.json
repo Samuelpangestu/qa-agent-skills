@@ -1,0 +1,23 @@
+{
+  "phase3_tests": 140,
+  "failed": 0,
+  "new_bundle_tests": 19,
+  "speed_scope_tests": 6,
+  "existing_tests": 115,
+  "api_core_python_tests": 195,
+  "web_core_python_tests": 197,
+  "api_core_python_exit": 0,
+  "web_core_python_exit": 0,
+  "lab_positive": "31/31",
+  "lab_negative_control": 0,
+  "lab_negative_fixtures_with_findings": "12/16 (not all adjudicated FP)",
+  "evidence_replay": {
+    "tp": 3,
+    "fn": 0,
+    "fp": 0,
+    "tn": 6
+  },
+  "status": "live retest pending",
+  "new_rules_ref": "v1.5.20 (to be created after green merge)",
+  "prior_v1519_tag_immutable": true
+}
