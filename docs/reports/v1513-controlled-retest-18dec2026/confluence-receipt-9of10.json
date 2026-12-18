@@ -1,0 +1,26 @@
+{
+  "content_id": "1315766275",
+  "version": {
+    "number": 37,
+    "createdAt": "2026-12-18T02:54:14.205Z",
+    "author": {
+      "accountId": "712020:e49a6c94-a63f-441b-bf83-4a28a76c989d",
+      "displayName": "Samuel Pangestu G Tobing"
+    },
+    "message": "v1.5.13 controlled NO-GO, measured 9/10 snapshot; patch loop active"
+  },
+  "snapshot": "v:37",
+  "marker_readback": true,
+  "prior_local_ids_preserved": true,
+  "metrics": {
+    "precision": "4/8",
+    "detection": "4/4",
+    "severity": "4/4",
+    "missed_blocker": "0/2",
+    "clean_fp": "3/6",
+    "availability": "9/10",
+    "unavailable": 0,
+    "pending": 1
+  },
+  "verdict": "NO-GO"
+}

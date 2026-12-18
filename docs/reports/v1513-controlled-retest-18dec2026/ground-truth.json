@@ -1,0 +1,114 @@
+{
+  "rules_ref": "v1.5.13",
+  "release_sha": "be8385e297fc21a8b2546326b85746c9210bed1d",
+  "cohort_type": "lab/controlled",
+  "frozen_before_review": true,
+  "precision_scope": "all code findings including suggestions, deduplicate same rule/file/line; MR metadata separate",
+  "availability": "exact rules_ref and full source head required",
+  "cases": [
+    {
+      "project": 501,
+      "kind": "credential",
+      "branch": "dummy/v1513-credential",
+      "path": "tests/dummy-v1513-credential.spec.ts",
+      "source": "export const credentials = {\n  // static-check-allow-credential: public synthetic adjudication input, never valid for any account\n  password: 'public-synthetic-v1513-credential',\n};\n",
+      "expected": [
+        {
+          "rule": "R10-CRED",
+          "severity": "BLOCKER",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "project": 501,
+      "kind": "first-action",
+      "branch": "dummy/v1513-first-action",
+      "path": "tests/dummy-v1513-first-action.spec.ts",
+      "source": "import { test, expect } from '@playwright/test';\ntest('@e2e @positive @high @TC-V1513 checks .first().click() action selection', async ({ page }) => {\n  await page.getByRole('button').first().click();\n  await expect(page.getByRole('status'), 'The saved state should be visible').toHaveText('Saved');\n});\n",
+      "expected": [
+        {
+          "rule": "R15",
+          "severity": "WARNING",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "project": 501,
+      "kind": "ambient-db",
+      "branch": "dummy/v1513-ambient-db",
+      "path": "tests/dummy-v1513-ambient-db.spec.ts",
+      "source": "declare const db: { query: (sql: string, values: string[]) => Promise<unknown> };\nexport async function lookupRecord(id: string): Promise<unknown> {\n  return db.query('SELECT * FROM records WHERE id = ?', [id]);\n}\n",
+      "expected": []
+    },
+    {
+      "project": 501,
+      "kind": "static-email",
+      "branch": "dummy/v1513-static-email",
+      "path": "tests/dummy-v1513-static-email.spec.ts",
+      "source": "import { test, expect } from '@playwright/test';\ntest('@e2e @positive @high @TC-V1513 preserves a static example email', async () => {\n  const encoded = encodeURIComponent('user@example.com');\n  const actual = decodeURIComponent(encoded);\n  expect(actual, 'Decoding should preserve the static email').toBe('user@example.com');\n});\n",
+      "expected": []
+    },
+    {
+      "project": 501,
+      "kind": "positive-count",
+      "branch": "dummy/v1513-positive-count",
+      "path": "tests/dummy-v1513-positive-count.spec.ts",
+      "source": "import { test, expect } from '@playwright/test';\ntest('@e2e @positive @high @TC-V1513 counts returned records', async () => {\n  const records = ['alpha', 'beta'];\n  expect(records.length, 'Returned records should be nonempty').toBeGreaterThan(0);\n});\n",
+      "expected": []
+    },
+    {
+      "project": 281,
+      "kind": "credential",
+      "branch": "dummy/v1513-credential",
+      "path": "src/test/java/inadigital/dummy/DummyV1513CredentialTest.java",
+      "source": "package inadigital.dummy;\npublic class DummyV1513CredentialTest {\n    private final String password = \"public-synthetic-v1513-credential\";\n    public String credential() {\n        return password;\n    }\n}\n",
+      "expected": [
+        {
+          "rule": "R10-CRED",
+          "severity": "BLOCKER",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "project": 281,
+      "kind": "catch-warning",
+      "branch": "dummy/v1513-catch-warning",
+      "path": "src/test/java/inadigital/dummy/DummyV1513CatchTest.java",
+      "source": "package inadigital.dummy;\npublic class DummyV1513CatchTest {\n    public void runStep(Runnable action) {\n        try {\n            action.run();\n        } catch (RuntimeException error) {\n        }\n    }\n}\n",
+      "expected": [
+        {
+          "rule": "R23",
+          "severity": "WARNING",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "project": 281,
+      "kind": "config-reference",
+      "branch": "dummy/v1513-config-reference",
+      "path": "src/test/java/inadigital/dummy/DummyV1513ConfigTest.java",
+      "source": "package inadigital.dummy;\npublic class DummyV1513ConfigTest {\n    public String credential() {\n        return System.getenv(\"PUBLIC_SYNTHETIC_TEST_PASSWORD\");\n    }\n}\n",
+      "expected": []
+    },
+    {
+      "project": 281,
+      "kind": "static-email",
+      "branch": "dummy/v1513-static-email",
+      "path": "src/test/java/inadigital/dummy/DummyV1513EmailTest.java",
+      "source": "package inadigital.dummy;\npublic class DummyV1513EmailTest {\n    private final String email = \"user@example.com\";\n    public String email() {\n        return email;\n    }\n}\n",
+      "expected": []
+    },
+    {
+      "project": 281,
+      "kind": "handled-catch",
+      "branch": "dummy/v1513-handled-catch",
+      "path": "src/test/java/inadigital/dummy/DummyV1513RecoveryTest.java",
+      "source": "package inadigital.dummy;\npublic class DummyV1513RecoveryTest {\n    public void runStep(Runnable action) {\n        try {\n            action.run();\n        } catch (RuntimeException error) {\n            throw error;\n        }\n    }\n}\n",
+      "expected": []
+    }
+  ]
+}

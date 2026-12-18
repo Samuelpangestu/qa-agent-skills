@@ -1,0 +1,18 @@
+[
+  {
+    "project": 501,
+    "iid": 728,
+    "state": "closed",
+    "merged_at": null,
+    "branch404": true,
+    "title_normalized_before_close": true
+  },
+  {
+    "project": 281,
+    "iid": 554,
+    "state": "closed",
+    "merged_at": null,
+    "branch404": true,
+    "title_normalized_before_close": true
+  }
+]

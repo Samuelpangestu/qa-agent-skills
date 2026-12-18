@@ -1,0 +1,30 @@
+[
+  {
+    "id": 92110,
+    "type": null,
+    "body": "<p>changed title from <code class=\"idiff\">dummy: v1.5.13 retest fixtures</code> to <code class=\"idiff\"><span class=\"idiff left right addition\">[TEST][DO NOT MERGE] </span>dummy: v1.5.13 retest fixtures</code></p>",
+    "author": {
+      "id": 123,
+      "username": "samuel.gonggom",
+      "public_email": "",
+      "name": "Samuel Pangestu G Tobing",
+      "state": "active",
+      "locked": false,
+      "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+      "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+    },
+    "created_at": "2026-12-18T02:39:43.657Z",
+    "updated_at": "2026-12-18T02:39:43.660Z",
+    "system": true,
+    "noteable_id": 19515,
+    "noteable_type": "MergeRequest",
+    "project_id": 501,
+    "resolvable": false,
+    "confidential": false,
+    "internal": false,
+    "imported": false,
+    "imported_from": "none",
+    "noteable_iid": 728,
+    "commands_changes": {}
+  }
+]
