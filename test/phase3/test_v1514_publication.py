@@ -15,7 +15,7 @@ class PublicationTests(unittest.TestCase):
         guard = SimpleNamespace(strip_ungrounded_recommendations=lambda text, _: (text, []),
                                 ungrounded_suggestion_reason=lambda *args: None)
         item = dict(path=path, line=1, title=title, body=title, severity='suggestion')
-        return contract.normalize(summary, [item], [(path, source, set(range(1, len(source.splitlines()) + 1)))],
+        return contract.normalize(summary, [item] if title else [], [(path, source, set(range(1, len(source.splitlines()) + 1)))],
                                   review, severity_table, guard)
 
     def test_ambient_hypothetical_wording_is_excluded_without_runtime_evidence(self):
@@ -72,6 +72,22 @@ class PublicationTests(unittest.TestCase):
         self.assertFalse(any(contract.finding_blocks(result).values()))
         result, inline = self.normalize('public class CaseTest {void run() {try {work();} catch (Exception e) {}}}\n', summary, title, 'Case.java')
         self.assertEqual([(f['rule_id'], f['severity']) for f in inline], [('R23', 'warning')])
+
+    def test_exemption_note_wording_does_not_inflate_finding_counts(self):
+        for note in (
+            'Catatan: Nilai marker redaksi secara eksplisit dikecualikan.',
+            'Catatan: Marker [PASSWORD_QUOTED_REDACTED] adalah redaksi gateway dan secara eksplisit dikecualikan dari aturan R10-CRED BLOCKER.',
+            'Note: Gateway redaction markers are explicitly exempt from R10-CRED.',
+            'Note: Exempt gateway redaction marker, not a literal credential.',
+        ):
+            with self.subTest(note=note):
+                summary = '### BLOCKER\n*(' + note + ')*\n'
+                result, inline = self.normalize("export const password = 'public-synthetic-credential';", summary, '')
+                self.assertEqual(len(contract.finding_blocks(result)['BLOCKER']), 1)
+                self.assertEqual([(f['rule_id'], f['severity']) for f in inline], [('R10-CRED', 'blocker')])
+        # Actual non-details model findings are still retained.
+        summary = '### WARNING\n[R15] case.spec.ts:1 Action locator is not unique.\n'
+        self.assertEqual(len(contract.finding_blocks(summary)['WARNING']), 1)
 
 
 if __name__ == '__main__':

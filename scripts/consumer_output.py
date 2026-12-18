@@ -84,7 +84,9 @@ def finding_blocks(review):
         rest = re.sub(r"<details\b[^>]*>.*?</details>", "", body, flags=re.I | re.S)
         lines = [line for line in rest.splitlines() if line.strip() and line.strip() != "---"
                  and "**Status:**" not in line
-                 and not re.match(r"^\*?\(Catatan:.*marker redaksi.*dikecualikan", line, re.I)
+                 and not (re.match(r"^\*?\((?:Catatan|Note):", line, re.I)
+                          and re.search(r"redaksi|redact|gateway", line, re.I)
+                          and re.search(r"dikecualikan|exempt", line, re.I))
                  and not re.match(r"^[>\s*-]*(?:Tidak ada|No (?:findings?|issues?|blockers?|warnings?|suggestions?))\b", line, re.I)]
         result[match.group(1)].extend(details + (["\n".join(lines)] if lines else []))
     return result
