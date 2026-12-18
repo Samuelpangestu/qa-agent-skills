@@ -1,0 +1,136 @@
+[
+  {
+    "project": 501,
+    "kind": "credential",
+    "branch": "dummy/v1513-credential",
+    "path": "tests/dummy-v1513-credential.spec.ts",
+    "source": "export const credentials = {\n  // static-check-allow-credential: public synthetic adjudication input, never valid for any account\n  password: 'public-synthetic-v1513-credential',\n};\n",
+    "expected": [
+      {
+        "rule": "R10-CRED",
+        "severity": "BLOCKER",
+        "line": 3
+      }
+    ],
+    "iid": 730,
+    "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/730",
+    "head": "c3234247c0724ec69231a7f515f8408da76ffd15"
+  },
+  {
+    "project": 501,
+    "kind": "first-action",
+    "branch": "dummy/v1513-first-action",
+    "path": "tests/dummy-v1513-first-action.spec.ts",
+    "source": "import { test, expect } from '@playwright/test';\ntest('@e2e @positive @high @TC-V1513 checks .first().click() action selection', async ({ page }) => {\n  await page.getByRole('button').first().click();\n  await expect(page.getByRole('status'), 'The saved state should be visible').toHaveText('Saved');\n});\n",
+    "expected": [
+      {
+        "rule": "R15",
+        "severity": "WARNING",
+        "line": 3
+      }
+    ],
+    "iid": 731,
+    "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/731",
+    "head": "be4f3f2c1a481d4ec40b8f24212accc1abd468cf"
+  },
+  {
+    "project": 501,
+    "kind": "ambient-db",
+    "branch": "dummy/v1513-ambient-db",
+    "path": "tests/dummy-v1513-ambient-db.spec.ts",
+    "source": "declare const db: { query: (sql: string, values: string[]) => Promise<unknown> };\nexport async function lookupRecord(id: string): Promise<unknown> {\n  return db.query('SELECT * FROM records WHERE id = ?', [id]);\n}\n",
+    "expected": [],
+    "iid": 732,
+    "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/732",
+    "head": "88967c26bc576d32061dbcc8cc600912f8d9d443"
+  },
+  {
+    "project": 501,
+    "kind": "static-email",
+    "branch": "dummy/v1513-static-email",
+    "path": "tests/dummy-v1513-static-email.spec.ts",
+    "source": "import { test, expect } from '@playwright/test';\ntest('@e2e @positive @high @TC-V1513 preserves a static example email', async () => {\n  const encoded = encodeURIComponent('user@example.com');\n  const actual = decodeURIComponent(encoded);\n  expect(actual, 'Decoding should preserve the static email').toBe('user@example.com');\n});\n",
+    "expected": [],
+    "iid": 733,
+    "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/733",
+    "head": "2ff5fc8a0ca0ae3eee19aff47279230e14b0c2de"
+  },
+  {
+    "project": 501,
+    "kind": "positive-count",
+    "branch": "dummy/v1513-positive-count",
+    "path": "tests/dummy-v1513-positive-count.spec.ts",
+    "source": "import { test, expect } from '@playwright/test';\ntest('@e2e @positive @high @TC-V1513 counts returned records', async () => {\n  const records = ['alpha', 'beta'];\n  expect(records.length, 'Returned records should be nonempty').toBeGreaterThan(0);\n});\n",
+    "expected": [],
+    "iid": 734,
+    "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/734",
+    "head": "676d5b6bb0825d659b78e51aaad6bd88b1c7ce7c"
+  },
+  {
+    "project": 281,
+    "kind": "credential",
+    "branch": "dummy/v1513-credential",
+    "path": "src/test/java/inadigital/dummy/DummyV1513CredentialTest.java",
+    "source": "package inadigital.dummy;\npublic class DummyV1513CredentialTest {\n    private final String password = \"public-synthetic-v1513-credential\";\n    public String credential() {\n        return password;\n    }\n}\n",
+    "expected": [
+      {
+        "rule": "R10-CRED",
+        "severity": "BLOCKER",
+        "line": 3
+      }
+    ],
+    "iid": 556,
+    "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/556",
+    "head": "6e46099c0ee8c84f1a0974b0759a5c96d48281ef"
+  },
+  {
+    "project": 281,
+    "kind": "catch-warning",
+    "branch": "dummy/v1513-catch-warning",
+    "path": "src/test/java/inadigital/dummy/DummyV1513CatchTest.java",
+    "source": "package inadigital.dummy;\npublic class DummyV1513CatchTest {\n    public void runStep(Runnable action) {\n        try {\n            action.run();\n        } catch (RuntimeException error) {\n        }\n    }\n}\n",
+    "expected": [
+      {
+        "rule": "R23",
+        "severity": "WARNING",
+        "line": 6
+      }
+    ],
+    "iid": 557,
+    "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/557",
+    "head": "be72f0bb308fee0753a89a468705c1694c45a007"
+  },
+  {
+    "project": 281,
+    "kind": "config-reference",
+    "branch": "dummy/v1513-config-reference",
+    "path": "src/test/java/inadigital/dummy/DummyV1513ConfigTest.java",
+    "source": "package inadigital.dummy;\npublic class DummyV1513ConfigTest {\n    public String credential() {\n        return System.getenv(\"PUBLIC_SYNTHETIC_TEST_PASSWORD\");\n    }\n}\n",
+    "expected": [],
+    "iid": 558,
+    "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/558",
+    "head": "4a3ac8eb8dd30562bfa8be8136bc7cce1b5b7684"
+  },
+  {
+    "project": 281,
+    "kind": "static-email",
+    "branch": "dummy/v1513-static-email",
+    "path": "src/test/java/inadigital/dummy/DummyV1513EmailTest.java",
+    "source": "package inadigital.dummy;\npublic class DummyV1513EmailTest {\n    private final String email = \"user@example.com\";\n    public String email() {\n        return email;\n    }\n}\n",
+    "expected": [],
+    "iid": 559,
+    "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/559",
+    "head": "16fd4ed69c05cfd64cf716dc61eb28c27e481c7d"
+  },
+  {
+    "project": 281,
+    "kind": "handled-catch",
+    "branch": "dummy/v1513-handled-catch",
+    "path": "src/test/java/inadigital/dummy/DummyV1513RecoveryTest.java",
+    "source": "package inadigital.dummy;\npublic class DummyV1513RecoveryTest {\n    public void runStep(Runnable action) {\n        try {\n            action.run();\n        } catch (RuntimeException error) {\n            throw error;\n        }\n    }\n}\n",
+    "expected": [],
+    "iid": 560,
+    "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/560",
+    "head": "12cb2111a0053f60c71bba245df312d50a5209e4"
+  }
+]
