@@ -1,0 +1,6 @@
+{
+  "pageId": "1315143769",
+  "blocked": true,
+  "error": "MCP server did not respond to initialize (exited=1). stderr: [4639] Using callback port derived from the server URL: 38677\n[4639] Discovering OAuth server configuration...\n[4639] [4639] Connecting to remote server: https://mcp.atlassian.com/v2/mcp\n[4639] Using transport strategy: http-first\n[4639] C",
+  "status": "sync/readback unavailable; do not claim success"
+}

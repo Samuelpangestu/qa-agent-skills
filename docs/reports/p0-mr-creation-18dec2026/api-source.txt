@@ -1,0 +1,41 @@
+package inadigital.dummy;
+
+import com.sun.net.httpserver.HttpServer;
+import java.io.IOException;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class ControlledP0MrContractTest {
+    @Test
+    public void returnsControlledGreetingContract() throws IOException, InterruptedException, java.net.URISyntaxException {
+        HttpServer server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
+        server.createContext("/greeting", exchange -> {
+            byte[] body = "{\"message\":\"Hello, controlled visitor\"}".getBytes(StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().set("Content-Type", "application/json");
+            exchange.sendResponseHeaders(200, body.length);
+            try (var output = exchange.getResponseBody()) {
+                output.write(body);
+            }
+        });
+        server.start();
+        try {
+            URI endpoint = new URI("http", null, server.getAddress().getAddress().getHostAddress(), server.getAddress().getPort(), "/greeting", null, null);
+            HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
+            HttpRequest request = HttpRequest.newBuilder(endpoint).timeout(Duration.ofSeconds(5)).GET().build();
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, response.statusCode(), "Controlled endpoint returns success");
+            assertEquals("application/json", response.headers().firstValue("Content-Type").orElse(""), "Controlled endpoint returns JSON");
+            assertEquals("{\"message\":\"Hello, controlled visitor\"}", response.body(), "Controlled endpoint returns the greeting contract");
+        } finally {
+            server.stop(0);
+        }
+    }
+}

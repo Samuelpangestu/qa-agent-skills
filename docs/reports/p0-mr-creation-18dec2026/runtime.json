@@ -1,0 +1,38 @@
+{
+  "web": {
+    "command": "npm run speed -- run tests/speed/testing/modul-testing/submodul-testing/contract/controlled-greeting.spec.ts",
+    "stats": {
+      "startTime": "2026-12-18T09:42:12.365Z",
+      "duration": 2359.51,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "speedCheck": {
+      "files": 1,
+      "exitCode": 0
+    },
+    "selfCheck": {
+      "blocker": 0,
+      "warning": 0,
+      "suggestion": 0
+    }
+  },
+  "api": {
+    "command": "mvn -B -o -Dtest=ControlledP0MrContractTest test",
+    "sandbox": "isolated JDK17/JUnit5 pom; consumer POM/source left untouched",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "testDurationSeconds": "0.436",
+    "mavenDurationSeconds": 2.612,
+    "selfCheck": {
+      "blocker": 0,
+      "warning": 0,
+      "suggestion": 0
+    }
+  },
+  "limits": "isolated controlled contracts; no business coverage or full consumer regression claim"
+}

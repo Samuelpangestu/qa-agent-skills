@@ -1,0 +1,21 @@
+{
+  "pr": "https://github.com/Samuelpangestu/qa-agent-skills/pull/198",
+  "status": "draft/unmerged; convention issue escalated, not auto-merged",
+  "acceptance": "2/2 controlled MR meet 0 BLOCKER/WARNING including metadata",
+  "confluence": {
+    "pageId": "1315143769",
+    "url": "https://digitalperuri.atlassian.net/wiki/spaces/TEST/pages/1315143769",
+    "before": "v:11",
+    "priorProgressReadbackMatched": true,
+    "blocked": false,
+    "error": "MCP server did not respond to tools/call",
+    "status": "final sync verified after timeout; skill remains PARTIAL/HOLD",
+    "after": "v:12",
+    "readbackMatched": true,
+    "readbackStatus": "successful fresh full-page read"
+  },
+  "consumerCleanup": "2/2 closed unmerged; own branches404",
+  "previousP0": "PR197 open/draft; business navigation blocker and skills-testing procedure HOLD preserved",
+  "outbox": "outbox/p0-mr-creation-final-18dec2026.md",
+  "inbox": "docs/inbox/P0-MR-CREATION-FINAL-18DEC2026.md"
+}
