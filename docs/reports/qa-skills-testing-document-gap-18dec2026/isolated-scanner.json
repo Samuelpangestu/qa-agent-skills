@@ -1,0 +1,62 @@
+[
+  {
+    "path": "test/phase2/qa-skills-testing/isolated/checklist-control.md",
+    "exit_code": 0,
+    "findings": []
+  },
+  {
+    "path": "test/phase2/qa-skills-testing/isolated/checklist-gap.md",
+    "exit_code": 0,
+    "findings": []
+  },
+  {
+    "path": "test/phase2/qa-skills-testing/isolated/criteria-control.md",
+    "exit_code": 0,
+    "findings": []
+  },
+  {
+    "path": "test/phase2/qa-skills-testing/isolated/criteria-gap.md",
+    "exit_code": 0,
+    "findings": []
+  },
+  {
+    "path": "test/phase2/qa-skills-testing/isolated/evidence-control.md",
+    "exit_code": 0,
+    "findings": []
+  },
+  {
+    "path": "test/phase2/qa-skills-testing/isolated/evidence-gap.md",
+    "exit_code": 0,
+    "findings": []
+  },
+  {
+    "path": "test/phase2/qa-skills-testing/isolated/methodology-control.md",
+    "exit_code": 0,
+    "findings": []
+  },
+  {
+    "path": "test/phase2/qa-skills-testing/isolated/methodology-gap.md",
+    "exit_code": 0,
+    "findings": []
+  },
+  {
+    "path": "test/phase2/qa-skills-testing/isolated/scope-control.md",
+    "exit_code": 0,
+    "findings": []
+  },
+  {
+    "path": "test/phase2/qa-skills-testing/isolated/scope-gap.md",
+    "exit_code": 0,
+    "findings": []
+  },
+  {
+    "path": "test/phase2/qa-skills-testing/isolated/workflow-control.md",
+    "exit_code": 0,
+    "findings": []
+  },
+  {
+    "path": "test/phase2/qa-skills-testing/isolated/workflow-gap.md",
+    "exit_code": 0,
+    "findings": []
+  }
+]

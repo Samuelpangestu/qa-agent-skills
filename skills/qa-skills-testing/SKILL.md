@@ -52,6 +52,27 @@ This skill covers:
 6. **Document Results** — Update checklist and create testing reports
 7. **Verify Detection** — Ensure AI review detects violations (for loop tests)
 
+## Document-gap validation criteria
+
+Approved by Samuel, 18 December 2026 20:38 WIB. Evaluate document structure separately from execution evidence. This rubric is a skill-guided document audit; the code-pattern scanner is not a document validator.
+
+| Gap | Structural requirement | Missing-condition finding |
+|-----|------------------------|---------------------------|
+| methodology | Testing Methodology describes how output is checked | No substantive method |
+| workflow | Workflow Documentation lists ordered actions and recording | No ordered workflow |
+| scope | Scope maps in-scope skills/rules to test cases and exclusions | No scope/coverage mapping |
+| evidence | Test Evidence identifies the evidence record and its verification state | No evidence record |
+| criteria | Success Criteria gives a measurable detection/control target | No measurable target |
+| checklist | Checklist Update maps a test case to its recorded outcome | No checklist mapping |
+
+For each gap, compare an isolated missing-section fixture against its complete control. Keep every other section byte-identical, record the absent section, source line anchors, outcome and control outcome. Empty headings and placeholders do not satisfy a structural requirement. A six-fixture structural audit is not general document-detector accuracy.
+
+Execution verification is a separate result: inspect original referenced run/review records, exact tested revision, command/scope, outcomes and checklist updates before marking VERIFIED. Synthetic links, illustrative MR numbers, checkmarks and uninspected claims remain UNVERIFIED even when all structural requirements pass. Missing evidence structure is a gap; declared synthetic evidence is structurally present but execution UNVERIFIED. Do not infer genuine execution from a populated heading.
+
+The old control with MR !551–!554/checkmarks/generic checklist is structurally complete but execution UNVERIFIED. Its generic checklist text is a historical control convention, not evidence of an actual checklist update. Use the new isolated controls for the explicit mapping requirement above. Preserve PARTIAL until original execution evidence is verified; structural 6/6 alone never grants final PASS.
+
+Fixtures and audit: `test/phase2/qa-skills-testing/isolated/README.md`.
+
 ## Testing Methodology
 
 ### 1. Testing per Skill
