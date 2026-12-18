@@ -1,0 +1,27 @@
+{
+  "content_id": "1315766275",
+  "version": {
+    "number": 38,
+    "createdAt": "2026-12-18T03:01:48.110Z",
+    "author": {
+      "accountId": "712020:e49a6c94-a63f-441b-bf83-4a28a76c989d",
+      "displayName": "Samuel Pangestu G Tobing"
+    },
+    "message": "Final v1.5.13 controlled NO-GO:10/10 available,4TP4FP,4/6 gates"
+  },
+  "snapshot": "v:38",
+  "marker_readback": true,
+  "prior_local_ids_preserved": true,
+  "metrics": {
+    "precision": "4/8",
+    "detection": "4/4",
+    "severity": "4/4",
+    "missed_blocker": "0/2",
+    "clean_fp": "3/6",
+    "availability": "10/10",
+    "unavailable": 0,
+    "pending": 0
+  },
+  "verdict": "NO-GO",
+  "gates_passed": "4/6"
+}

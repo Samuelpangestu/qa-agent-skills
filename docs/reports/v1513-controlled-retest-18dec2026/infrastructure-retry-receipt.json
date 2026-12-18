@@ -1,0 +1,7 @@
+{
+  "734_old_job": 32562,
+  "old_job_force_cancel_status": "canceled",
+  "736_static_failed_job": 32591,
+  "736_static_failure": "fatal: bad object refs/pipelines/17821 during checkout; no test code ran",
+  "736_static_retry_job": 32596
+}

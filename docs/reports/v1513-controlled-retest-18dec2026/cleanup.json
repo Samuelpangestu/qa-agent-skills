@@ -1,0 +1,72 @@
+[
+  {
+    "project": 501,
+    "iid": 730,
+    "state": "closed",
+    "merged_at": null,
+    "branch404": true
+  },
+  {
+    "project": 501,
+    "iid": 731,
+    "state": "closed",
+    "merged_at": null,
+    "branch404": true
+  },
+  {
+    "project": 501,
+    "iid": 732,
+    "state": "closed",
+    "merged_at": null,
+    "branch404": true
+  },
+  {
+    "project": 501,
+    "iid": 733,
+    "state": "closed",
+    "merged_at": null,
+    "branch404": true
+  },
+  {
+    "project": 281,
+    "iid": 556,
+    "state": "closed",
+    "merged_at": null,
+    "branch404": true
+  },
+  {
+    "project": 281,
+    "iid": 557,
+    "state": "closed",
+    "merged_at": null,
+    "branch404": true
+  },
+  {
+    "project": 281,
+    "iid": 558,
+    "state": "closed",
+    "merged_at": null,
+    "branch404": true
+  },
+  {
+    "project": 281,
+    "iid": 559,
+    "state": "closed",
+    "merged_at": null,
+    "branch404": true
+  },
+  {
+    "project": 281,
+    "iid": 560,
+    "state": "closed",
+    "merged_at": null,
+    "branch404": true
+  },
+  {
+    "project": 501,
+    "iid": 734,
+    "state": "closed",
+    "merged_at": null,
+    "branch404": true
+  }
+]
