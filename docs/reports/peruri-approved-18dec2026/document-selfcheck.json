@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "baseline",
+    "exitCode": 0,
+    "BLOCKER": 0,
+    "WARNING": 4,
+    "SUGGESTION": 4
+  },
+  {
+    "kind": "updated",
+    "exitCode": 0,
+    "BLOCKER": 0,
+    "WARNING": 4,
+    "SUGGESTION": 4
+  }
+]

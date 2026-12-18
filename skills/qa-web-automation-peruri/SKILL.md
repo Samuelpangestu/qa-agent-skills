@@ -3,7 +3,7 @@ name: qa-web-automation-peruri
 description: Generate Playwright test code for Peruri's internal framework with predefined structure and conventions.
 version: 1.0.1
 last_updated: 2026-12-18
-status: PARTIAL — controlled MR acceptance verified; business access blocked
+status: Verified locally — business login 1/1; controlled MR acceptance 2/2
 priority: P0
 ---
 
@@ -574,8 +574,10 @@ This skill is adapted from INADigital internal sources:
 
 This skill has no equivalent in trending GitHub repositories — it's specific to INADigital/QA Platform.
 
-## Current Measured Evidence — 18 December 2026
+## Current Measured Evidence (18 December 2026)
 
-The older 12 December section is historical. Fresh local doctor/selected-spec checks passed on Playwright1.60.0/core2.46.0. Test Data read returned HTTP200 and24 rows. COTS.DEPLOY.001 business login was attempted live: 0 passed,1 failed,0 skipped; runner27.095s, navigation timed out at20s before credentials were filled. Business status remains BLOCKED until infrastructure/Test Data evidence proves access.
+The older 12 December section is historical. Fresh local doctor/selected-spec checks passed on Playwright1.60.0/core2.46.0. Test Data read returned HTTP200 and24 rows. COTS.DEPLOY.001 business login was attempted live: 0 passed,1 failed,0 skipped; runner27.095s, navigation timed out at20s before credentials were filled. A fresh approved preflight at19:43 WIB resolved DNS, established TCP in40ms and received HTTP301. The unchanged case then passed at19:44 WIB:1 passed,0 failed,0 skipped, runner7.438s. This verifies that one business login locally; it does not establish full regression coverage.
 
 Controlled creator acceptance: web501!766 and API281!592 each returned0 AI-review BLOCKER/WARNING with exact-head v1.5.19 binding. Code B/W/S was0/0/0 for both; web additionally had1 metadata suggestion, which remains recorded and is not applied. Both owned dummy MRs were closed unmerged and their branches deleted. The API case uses its consumer's Java lane; it does not make this Playwright skill an API generator. Evidence: [PR198 report](../../docs/reports/p0-mr-creation-18dec2026/report.md). No further dummy is needed solely to remove that advisory.
+
+Approved completion evidence: [business login and source binding](../../docs/reports/peruri-approved-18dec2026/business-login-pass.json). Samuel approved execution and merge at19:35–19:39 WIB; qa-skills-testing and organic monitoring remain parked.

@@ -1,3 +1,5 @@
+> Historical initial P0-2 audit. Peruri completion supersedes its blocker in [approved completion](../peruri-approved-18dec2026/report.md). qa-skills-testing is parked under Samuel19:38 scope; its original fixture evidence is archived in commit143d173 and is not an active change in this PR.
+
 # P0-2 business execution and qa-skills-testing gap audit
 
 Date: 18 December 2026. Outcome: PARTIAL; no global PASS or Samuel validation claimed. This branch requires Pingu/Samuel confirmation before merge because procedure/standard findings were discovered.

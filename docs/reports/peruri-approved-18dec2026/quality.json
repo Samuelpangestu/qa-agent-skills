@@ -1,0 +1,12 @@
+[
+  {
+    "name": "doctor",
+    "exitCode": 0,
+    "durationMs": 749
+  },
+  {
+    "name": "selected-spec-check",
+    "exitCode": 0,
+    "durationMs": 195
+  }
+]
