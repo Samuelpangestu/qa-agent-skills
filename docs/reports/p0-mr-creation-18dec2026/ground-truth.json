@@ -1,0 +1,46 @@
+{
+  "frozenAt": "2026-12-18T09:41:52.101950+00:00",
+  "frozenBeforeReview": true,
+  "rulesRef": "v1.5.19",
+  "guidelineBaseline": "PR196 0c8aee6, read only",
+  "target": "0 BLOCKER and 0 WARNING per MR including metadata; suggestions reported separately",
+  "groundTruth": "No planted violations. Loopback HTTP stub, synthetic UI and dummy identities explicitly controlled. Source/runtimes not evidence of business coverage. API follows consumer Java/JUnit lane; peruri Speed guide only applies to web.",
+  "configEvidence": {
+    "source": "QA Platform config table, BEGIN READ ONLY",
+    "id": 55,
+    "project": "Testing",
+    "module": "Modul Testing",
+    "submodule": "Submodul Testing",
+    "active": true
+  },
+  "cases": [
+    {
+      "project": 501,
+      "branch": "dummy/p0-mr-creation-18dec2026-web",
+      "path": "tests/speed/testing/modul-testing/submodul-testing/contract/controlled-greeting.spec.ts",
+      "sourceSha256": "051bf5fd722a1f8832dc7b53e40b12fca29b94316b500216f5311b6618f64e12",
+      "expectedCodeFindings": [],
+      "expectedMetadataBlockerWarning": 0,
+      "scope": "Modul Testing-Submodul Testing",
+      "controlled": true,
+      "syntheticIdentity": "DUMMY-P0-MR-WEB-001",
+      "label": "new test",
+      "assigneeId": 123,
+      "intent": "isolated local greeting contract; no registered business TC or environment claim"
+    },
+    {
+      "project": 281,
+      "branch": "dummy/p0-mr-creation-18dec2026-api",
+      "path": "src/test/java/inadigital/dummy/ControlledP0MrContractTest.java",
+      "sourceSha256": "8f4cab72745564083ece077b2314403f352f69208510faade940a9e3e5f82179",
+      "expectedCodeFindings": [],
+      "expectedMetadataBlockerWarning": 0,
+      "scope": "Modul Testing-Submodul Testing",
+      "controlled": true,
+      "syntheticIdentity": "ControlledP0MrContractTest",
+      "label": "New Test",
+      "assigneeId": 123,
+      "intent": "isolated local greeting contract; no registered business TC or environment claim"
+    }
+  ]
+}
