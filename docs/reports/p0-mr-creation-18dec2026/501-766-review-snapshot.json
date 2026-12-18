@@ -1,0 +1,376 @@
+{
+  "capturedAt": "2026-12-18T09:56:38.189063+00:00",
+  "mr": {
+    "id": 19629,
+    "iid": 766,
+    "project_id": 501,
+    "title": "test(Modul Testing-Submodul Testing): TEST controlled web greeting (DO NOT MERGE)",
+    "description": "## Summary\nControlled synthetic MR-creation acceptance, Samuel 18 Dec 2026 16:29 WIB. TEST / DO NOT MERGE. No Jira ID supplied; no ticket invented.\n\n## Changes\n- One isolated local web greeting contract, no business calls or accounts.\n- Live QA Platform Config row 55: Testing / Modul Testing / Submodul Testing (active); read-only query before authoring.\n- Ground truth frozen BEFORE review in qa-agent-skills commit 2d6dede: expected 0 BLOCKER/WARNING for code and MR metadata; no planted violations.\n- Source SHA256: 051bf5fd722a1f8832dc7b53e40b12fca29b94316b500216f5311b6618f64e12. Controlled synthetic identity; not a registered business test case. API follows consumer Java/JUnit lane; Speed guide applies only to web.\n\n## Test Result\nCommand: `npm run speed -- run tests/speed/testing/modul-testing/submodul-testing/contract/controlled-greeting.spec.ts`.\nResult: 1 passed, 0 failed, 0 skipped (2.4s), full spec. Selected speed check PASS, 1 file.\nSame source bytes executed. Local review.py self-check: 0 BLOCKER, 0 WARNING, 0 SUGGESTION. Evidence: qa-agent-skills docs/reports/p0-mr-creation-18dec2026/runtime.json. No business coverage or full regression PASS claimed.\n\n## Screenshots\nNot applicable: no product UI changed. Web uses local page.setContent; API uses an ephemeral loopback HTTP stub. Runtime evidence above. No business screenshots/credentials.\n\n## Review and cleanup\nControlled / DO NOT MERGE; self-assigned; one change-category label plus controlled marker. Human approvals not requested for this lab MR, which must be closed unmerged after AI review is captured. Cleanup only this thread's recorded dummy; no developer or previous dummy mutations.",
+    "state": "opened",
+    "created_at": "2026-12-18T09:43:34.341Z",
+    "updated_at": "2026-12-18T09:45:13.964Z",
+    "merged_by": null,
+    "merge_user": null,
+    "merged_at": null,
+    "closed_by": null,
+    "closed_at": null,
+    "target_branch": "main",
+    "source_branch": "dummy/p0-mr-creation-18dec2026-web",
+    "user_notes_count": 2,
+    "upvotes": 0,
+    "downvotes": 0,
+    "author": {
+      "id": 123,
+      "username": "samuel.gonggom",
+      "public_email": "",
+      "name": "Samuel Pangestu G Tobing",
+      "state": "active",
+      "locked": false,
+      "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+      "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+    },
+    "assignees": [
+      {
+        "id": 123,
+        "username": "samuel.gonggom",
+        "public_email": "",
+        "name": "Samuel Pangestu G Tobing",
+        "state": "active",
+        "locked": false,
+        "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+        "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+      }
+    ],
+    "assignee": {
+      "id": 123,
+      "username": "samuel.gonggom",
+      "public_email": "",
+      "name": "Samuel Pangestu G Tobing",
+      "state": "active",
+      "locked": false,
+      "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+      "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+    },
+    "reviewers": [],
+    "source_project_id": 501,
+    "target_project_id": 501,
+    "labels": [
+      "controlled",
+      "new test"
+    ],
+    "draft": false,
+    "imported": false,
+    "imported_from": "none",
+    "work_in_progress": false,
+    "milestone": null,
+    "merge_when_pipeline_succeeds": false,
+    "merge_status": "can_be_merged",
+    "detailed_merge_status": "mergeable",
+    "merge_after": null,
+    "sha": "144c64ebd6a62cff0de0f2f6eff9c79bf5f279ff",
+    "merge_commit_sha": null,
+    "squash_commit_sha": null,
+    "discussion_locked": null,
+    "should_remove_source_branch": null,
+    "force_remove_source_branch": false,
+    "prepared_at": "2026-12-18T09:43:35.673Z",
+    "reference": "!766",
+    "references": {
+      "short": "!766",
+      "relative": "!766",
+      "full": "qa/inadigital-web-test-automation-playwright!766"
+    },
+    "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/766",
+    "time_stats": {
+      "time_estimate": 0,
+      "total_time_spent": 0,
+      "human_time_estimate": null,
+      "human_total_time_spent": null
+    },
+    "squash": true,
+    "squash_on_merge": true,
+    "task_completion_status": {
+      "count": 0,
+      "completed_count": 0
+    },
+    "has_conflicts": false,
+    "blocking_discussions_resolved": true,
+    "subscribed": true,
+    "changes_count": "1",
+    "latest_build_started_at": "2026-12-18T09:43:36.729Z",
+    "latest_build_finished_at": "2026-12-18T09:45:14.491Z",
+    "first_deployed_to_production_at": null,
+    "pipeline": {
+      "id": 17917,
+      "iid": 1537,
+      "project_id": 501,
+      "sha": "144c64ebd6a62cff0de0f2f6eff9c79bf5f279ff",
+      "ref": "refs/merge-requests/766/head",
+      "status": "success",
+      "source": "merge_request_event",
+      "created_at": "2026-12-18T09:43:34.928Z",
+      "updated_at": "2026-12-18T09:45:14.521Z",
+      "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17917"
+    },
+    "head_pipeline": {
+      "id": 17917,
+      "iid": 1537,
+      "project_id": 501,
+      "sha": "144c64ebd6a62cff0de0f2f6eff9c79bf5f279ff",
+      "ref": "refs/merge-requests/766/head",
+      "status": "success",
+      "source": "merge_request_event",
+      "created_at": "2026-12-18T09:43:34.928Z",
+      "updated_at": "2026-12-18T09:45:14.521Z",
+      "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17917",
+      "before_sha": "0000000000000000000000000000000000000000",
+      "tag": false,
+      "yaml_errors": null,
+      "user": {
+        "id": 123,
+        "username": "samuel.gonggom",
+        "public_email": "",
+        "name": "Samuel Pangestu G Tobing",
+        "state": "active",
+        "locked": false,
+        "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+        "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+      },
+      "started_at": "2026-12-18T09:43:36.729Z",
+      "finished_at": "2026-12-18T09:45:14.491Z",
+      "committed_at": null,
+      "duration": 97,
+      "queued_duration": 1,
+      "coverage": null,
+      "detailed_status": {
+        "icon": "status_success",
+        "text": "Passed",
+        "label": "passed",
+        "group": "success",
+        "tooltip": "passed",
+        "has_details": true,
+        "details_path": "/qa/inadigital-web-test-automation-playwright/-/pipelines/17917",
+        "illustration": null,
+        "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+      },
+      "archived": false
+    },
+    "diff_refs": {
+      "base_sha": "9077f157c8f902b34756d67e1ef598973f5df35f",
+      "head_sha": "144c64ebd6a62cff0de0f2f6eff9c79bf5f279ff",
+      "start_sha": "9077f157c8f902b34756d67e1ef598973f5df35f"
+    },
+    "merge_error": null,
+    "first_contribution": false,
+    "user": {
+      "can_merge": true
+    }
+  },
+  "notes": [
+    {
+      "id": 92605,
+      "type": null,
+      "body": "<!-- ai-mr-review:inadigital-web -->\n## \ud83e\udd16 AI Code Review\n\n`144c64eb` \u00b7 `dummy/p0-mr-creation-18dec2026-web` \u2192 `main` \u00b7 core `web-test-core@main` \u00b7 `inadigital/inadigital-pro`\n1 file diubah \u00b7 0 peer file \u00b7 0 modul di-import\nQA rules: qa-agent-skills@v1.5.19 (10 rule card(s), 4 knowledge entrie(s))\n\n### Executive Summary\n\n**Perubahan:** Menambahkan satu file test speed sintetis untuk memverifikasi kontrak greeting web menggunakan `page.setContent` dan Playwright role-based locators.\n\n**Quick Stats:**\n- Files Changed: 1\n- TypeScript Files: 1 | Feature Files: 0 | Config/Docs: 0\n- Security Issues: 0 | Quality Issues: 0 | Suggestions: 0 (code only)\n\n**MR Hygiene:**\n- Title Format: Valid (dengan catatan minor) - Mengikuti format conventional commit, namun scope bisa menggunakan kebab-case.\n- Version Impact: tidak relevan (repo tanpa auto-versioning)\n- Test Evidence: Present - Deskripsi mencantumkan command `npm run speed` dan hasil 1 passed.\n- Impacted Scenario Test: Covered - Test bersifat isolated dan tidak menyentuh shared helper.\n\n---\n\n### MR Format & Test Evidence\n\n> **Status:** Valid\n\n**Title & Versioning Check:**\n- Title saat ini: `test(Modul Testing-Submodul Testing): TEST controlled web greeting (DO NOT MERGE)`\n- Expected format: `<type>(<scope>): <description>`\n- Predicted version impact: tidak relevan (repo tanpa auto-versioning)\n- Assessment: Title sudah mengikuti struktur dasar conventional commit. Karena repo tidak menggunakan auto-versioning, format ini aman dan tidak akan memblokir pipeline. Sebagai saran minor, scope bisa ditulis dalam lowercase kebab-case agar lebih konsisten dengan konvensi umum.\n\n**Test Evidence Check:**\n- PR description mencantumkan hasil test: Ya\n- Test command/status/scope jelas: Ya (`npm run speed -- run ...`, 1 passed)\n- Hasil test tampak diperbarui setelah update code: Ya\n- Format evidence: Command output\n\n**Impacted Scenario Check:**\n- Scenario/project terdampak yang terdeteksi: Tidak ada (test isolated/sintetis)\n- Test yang seharusnya dicantumkan: Sudah sesuai untuk synthetic contract test.\n\n---\n\n### \ud83d\udd34 BLOCKER\n\n> **Status:** 0 code findings\n\n\n\n### \ud83d\udfe1 WARNING\n\n> **Status:** 0 code findings\n\n\n\n### \ud83d\udfe2 SUGGESTION\n\n> **Status:** 0 code findings\n\n\n\n### Final Recommendation\n\n**Status:** APPROVED\n\n**Reasoning:** See the verified code findings above. MR title advice is metadata and excluded from code finding counts.\n\n\n\n### MR metadata (excluded from code findings)\n\n<details>\n<summary><b>[MR-FORMAT] Konvensi Penamaan Scope pada Title</b> - Metadata MR</summary>\n\n**Masalah:**\nScope pada title MR menggunakan spasi dan huruf kapital (`Modul Testing-Submodul Testing`). Meskipun repo ini tidak menggunakan auto-versioning sehingga tidak akan memblokir pipeline, penggunaan lowercase kebab-case lebih konsisten dengan konvensi conventional commit dan struktur folder.\n\n**Cara Fix:**\n1. Ubah scope menjadi lowercase kebab-case.\n2. Hilangkan penanda `(DO NOT MERGE)` dari title jika ingin mempertahankan format title yang bersih, atau pindahkan status tersebut ke deskripsi PR.\n\n**Code Rekomendasi:**\n```text\ntest(modul-testing-submodul-testing): controlled web greeting\n```\n</details>\n\n<!-- ai-review-sha:144c64ebd6a62cff0de0f2f6eff9c79bf5f279ff -->",
+      "author": {
+        "id": 123,
+        "username": "samuel.gonggom",
+        "public_email": "",
+        "name": "Samuel Pangestu G Tobing",
+        "state": "active",
+        "locked": false,
+        "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+        "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+      },
+      "created_at": "2026-12-18T09:45:13.905Z",
+      "updated_at": "2026-12-18T09:45:13.905Z",
+      "system": false,
+      "noteable_id": 19629,
+      "noteable_type": "MergeRequest",
+      "project_id": 501,
+      "resolvable": false,
+      "confidential": false,
+      "internal": false,
+      "imported": false,
+      "imported_from": "none",
+      "noteable_iid": 766,
+      "commands_changes": {}
+    },
+    {
+      "id": 92604,
+      "type": null,
+      "body": "<!-- qa-platform:mr-approval-gate {\"reason\":\"author_is_qa_lead\",\"label\":null,\"prefix\":null,\"pending\":[],\"approved\":[]} -->\n\ud83d\udc51 MR dari QA Team Lead nih, approval nggak wajib. Gaskan merge kalau udah siap! \ud83d\ude80",
+      "author": {
+        "id": 123,
+        "username": "samuel.gonggom",
+        "public_email": "",
+        "name": "Samuel Pangestu G Tobing",
+        "state": "active",
+        "locked": false,
+        "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+        "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+      },
+      "created_at": "2026-12-18T09:43:53.395Z",
+      "updated_at": "2026-12-18T09:43:53.395Z",
+      "system": false,
+      "noteable_id": 19629,
+      "noteable_type": "MergeRequest",
+      "project_id": 501,
+      "resolvable": false,
+      "confidential": false,
+      "internal": false,
+      "imported": false,
+      "imported_from": "none",
+      "noteable_iid": 766,
+      "commands_changes": {}
+    },
+    {
+      "id": 92602,
+      "type": null,
+      "body": "assigned to @samuel.gonggom",
+      "author": {
+        "id": 123,
+        "username": "samuel.gonggom",
+        "public_email": "",
+        "name": "Samuel Pangestu G Tobing",
+        "state": "active",
+        "locked": false,
+        "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+        "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+      },
+      "created_at": "2026-12-18T09:43:34.449Z",
+      "updated_at": "2026-12-18T09:43:34.456Z",
+      "system": true,
+      "noteable_id": 19629,
+      "noteable_type": "MergeRequest",
+      "project_id": 501,
+      "resolvable": false,
+      "confidential": false,
+      "internal": false,
+      "imported": false,
+      "imported_from": "none",
+      "noteable_iid": 766,
+      "commands_changes": {}
+    }
+  ],
+  "pipelines": [
+    {
+      "id": 17917,
+      "iid": 1537,
+      "project_id": 501,
+      "sha": "144c64ebd6a62cff0de0f2f6eff9c79bf5f279ff",
+      "ref": "refs/merge-requests/766/head",
+      "status": "success",
+      "source": "merge_request_event",
+      "created_at": "2026-12-18T09:43:34.928Z",
+      "updated_at": "2026-12-18T09:45:14.521Z",
+      "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17917"
+    }
+  ],
+  "discussions": [
+    {
+      "id": "55c773b80973acc2068455554c110439a62e9a73",
+      "individual_note": true,
+      "resolvable": false,
+      "notes": [
+        {
+          "id": 92602,
+          "type": null,
+          "body": "assigned to @samuel.gonggom",
+          "author": {
+            "id": 123,
+            "username": "samuel.gonggom",
+            "public_email": "",
+            "name": "Samuel Pangestu G Tobing",
+            "state": "active",
+            "locked": false,
+            "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+            "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+          },
+          "created_at": "2026-12-18T09:43:34.449Z",
+          "updated_at": "2026-12-18T09:43:34.456Z",
+          "system": true,
+          "noteable_id": 19629,
+          "noteable_type": "MergeRequest",
+          "project_id": 501,
+          "resolvable": false,
+          "confidential": false,
+          "internal": false,
+          "imported": false,
+          "imported_from": "none",
+          "noteable_iid": 766,
+          "commands_changes": {}
+        }
+      ]
+    },
+    {
+      "id": "b045e00f63091170a843788994f153eb5619c8af",
+      "individual_note": true,
+      "resolvable": false,
+      "notes": [
+        {
+          "id": 92604,
+          "type": null,
+          "body": "<!-- qa-platform:mr-approval-gate {\"reason\":\"author_is_qa_lead\",\"label\":null,\"prefix\":null,\"pending\":[],\"approved\":[]} -->\n\ud83d\udc51 MR dari QA Team Lead nih, approval nggak wajib. Gaskan merge kalau udah siap! \ud83d\ude80",
+          "author": {
+            "id": 123,
+            "username": "samuel.gonggom",
+            "public_email": "",
+            "name": "Samuel Pangestu G Tobing",
+            "state": "active",
+            "locked": false,
+            "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+            "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+          },
+          "created_at": "2026-12-18T09:43:53.395Z",
+          "updated_at": "2026-12-18T09:43:53.395Z",
+          "system": false,
+          "noteable_id": 19629,
+          "noteable_type": "MergeRequest",
+          "project_id": 501,
+          "resolvable": false,
+          "confidential": false,
+          "internal": false,
+          "imported": false,
+          "imported_from": "none",
+          "noteable_iid": 766,
+          "commands_changes": {}
+        }
+      ]
+    },
+    {
+      "id": "6efc75273f07891accc7bf82a62d4331357cff21",
+      "individual_note": true,
+      "resolvable": false,
+      "notes": [
+        {
+          "id": 92605,
+          "type": null,
+          "body": "<!-- ai-mr-review:inadigital-web -->\n## \ud83e\udd16 AI Code Review\n\n`144c64eb` \u00b7 `dummy/p0-mr-creation-18dec2026-web` \u2192 `main` \u00b7 core `web-test-core@main` \u00b7 `inadigital/inadigital-pro`\n1 file diubah \u00b7 0 peer file \u00b7 0 modul di-import\nQA rules: qa-agent-skills@v1.5.19 (10 rule card(s), 4 knowledge entrie(s))\n\n### Executive Summary\n\n**Perubahan:** Menambahkan satu file test speed sintetis untuk memverifikasi kontrak greeting web menggunakan `page.setContent` dan Playwright role-based locators.\n\n**Quick Stats:**\n- Files Changed: 1\n- TypeScript Files: 1 | Feature Files: 0 | Config/Docs: 0\n- Security Issues: 0 | Quality Issues: 0 | Suggestions: 0 (code only)\n\n**MR Hygiene:**\n- Title Format: Valid (dengan catatan minor) - Mengikuti format conventional commit, namun scope bisa menggunakan kebab-case.\n- Version Impact: tidak relevan (repo tanpa auto-versioning)\n- Test Evidence: Present - Deskripsi mencantumkan command `npm run speed` dan hasil 1 passed.\n- Impacted Scenario Test: Covered - Test bersifat isolated dan tidak menyentuh shared helper.\n\n---\n\n### MR Format & Test Evidence\n\n> **Status:** Valid\n\n**Title & Versioning Check:**\n- Title saat ini: `test(Modul Testing-Submodul Testing): TEST controlled web greeting (DO NOT MERGE)`\n- Expected format: `<type>(<scope>): <description>`\n- Predicted version impact: tidak relevan (repo tanpa auto-versioning)\n- Assessment: Title sudah mengikuti struktur dasar conventional commit. Karena repo tidak menggunakan auto-versioning, format ini aman dan tidak akan memblokir pipeline. Sebagai saran minor, scope bisa ditulis dalam lowercase kebab-case agar lebih konsisten dengan konvensi umum.\n\n**Test Evidence Check:**\n- PR description mencantumkan hasil test: Ya\n- Test command/status/scope jelas: Ya (`npm run speed -- run ...`, 1 passed)\n- Hasil test tampak diperbarui setelah update code: Ya\n- Format evidence: Command output\n\n**Impacted Scenario Check:**\n- Scenario/project terdampak yang terdeteksi: Tidak ada (test isolated/sintetis)\n- Test yang seharusnya dicantumkan: Sudah sesuai untuk synthetic contract test.\n\n---\n\n### \ud83d\udd34 BLOCKER\n\n> **Status:** 0 code findings\n\n\n\n### \ud83d\udfe1 WARNING\n\n> **Status:** 0 code findings\n\n\n\n### \ud83d\udfe2 SUGGESTION\n\n> **Status:** 0 code findings\n\n\n\n### Final Recommendation\n\n**Status:** APPROVED\n\n**Reasoning:** See the verified code findings above. MR title advice is metadata and excluded from code finding counts.\n\n\n\n### MR metadata (excluded from code findings)\n\n<details>\n<summary><b>[MR-FORMAT] Konvensi Penamaan Scope pada Title</b> - Metadata MR</summary>\n\n**Masalah:**\nScope pada title MR menggunakan spasi dan huruf kapital (`Modul Testing-Submodul Testing`). Meskipun repo ini tidak menggunakan auto-versioning sehingga tidak akan memblokir pipeline, penggunaan lowercase kebab-case lebih konsisten dengan konvensi conventional commit dan struktur folder.\n\n**Cara Fix:**\n1. Ubah scope menjadi lowercase kebab-case.\n2. Hilangkan penanda `(DO NOT MERGE)` dari title jika ingin mempertahankan format title yang bersih, atau pindahkan status tersebut ke deskripsi PR.\n\n**Code Rekomendasi:**\n```text\ntest(modul-testing-submodul-testing): controlled web greeting\n```\n</details>\n\n<!-- ai-review-sha:144c64ebd6a62cff0de0f2f6eff9c79bf5f279ff -->",
+          "author": {
+            "id": 123,
+            "username": "samuel.gonggom",
+            "public_email": "",
+            "name": "Samuel Pangestu G Tobing",
+            "state": "active",
+            "locked": false,
+            "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+            "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+          },
+          "created_at": "2026-12-18T09:45:13.905Z",
+          "updated_at": "2026-12-18T09:45:13.905Z",
+          "system": false,
+          "noteable_id": 19629,
+          "noteable_type": "MergeRequest",
+          "project_id": 501,
+          "resolvable": false,
+          "confidential": false,
+          "internal": false,
+          "imported": false,
+          "imported_from": "none",
+          "noteable_iid": 766,
+          "commands_changes": {}
+        }
+      ]
+    }
+  ]
+}

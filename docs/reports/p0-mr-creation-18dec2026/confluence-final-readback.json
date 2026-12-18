@@ -1,0 +1,12 @@
+{
+  "pageId": "1315143769",
+  "url": "https://digitalperuri.atlassian.net/wiki/spaces/TEST/pages/1315143769",
+  "before": "v:11",
+  "priorProgressReadbackMatched": true,
+  "blocked": false,
+  "error": "MCP server did not respond to tools/call",
+  "status": "final sync verified after timeout; skill remains PARTIAL/HOLD",
+  "after": "v:12",
+  "readbackMatched": true,
+  "readbackStatus": "successful fresh full-page read"
+}
