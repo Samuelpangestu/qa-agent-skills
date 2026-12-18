@@ -1,0 +1,18 @@
+{
+  "title": "feat(COTS-Migrasi CA W2): add signing test scenario",
+  "description": "## Summary\nAdd new test scenario for CA W2 signing flow in COTS module.\nJIRA: TEST-456\n\n## Changes\n- Added login-success.spec.ts for COTS Migrasi CA W2\n- Updated test data configuration\n- Added new test case TC-SIGN-001\n\n## Test Result\nCommand: npm run test -- tests/speed/inadigital/cots/migrasi-ca-w2/signing.spec.ts\nStatus: PASSED (3/3 tests)\nScope: COTS Migrasi CA W2 signing flow\n\n## Screenshots\n- test-results/signing-success.png\n- test-results/signing-confirmation.png",
+  "labels": ["New Test"],
+  "assignee": "qa-engineer-1",
+  "test_evidence": {
+    "command": "npm run test -- tests/speed/inadigital/cots/migrasi-ca-w2/signing.spec.ts",
+    "status": "PASSED",
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  "screenshots": [
+    "test-results/signing-success.png",
+    "test-results/signing-confirmation.png"
+  ],
+  "expected_severity": "PASS"
+}

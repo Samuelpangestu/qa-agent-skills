@@ -1,0 +1,19 @@
+{
+  "title": "feat(COTS-Migrasi CA): add test",
+  "description": "## Summary\nAdd test for COTS Migrasi CA\n\n## Changes\n- Added new test\n\n## Test Result\nPassed\n\n## Screenshots\nAttached",
+  "labels": ["New Test"],
+  "assignee": "qa-engineer-1",
+  "test_evidence": {
+    "command": "npm run test",
+    "status": "PASSED"
+  },
+  "screenshots": ["screenshot.png"],
+  "expected_severity": "BLOCKER",
+  "expected_violations": [
+    {
+      "rule": "module-submodule",
+      "severity": "BLOCKER",
+      "message": "Module-Submodule 'COTS-Migrasi CA' is ambiguous. Matches multiple submodules (W2, W3). Use more specific format."
+    }
+  ]
+}

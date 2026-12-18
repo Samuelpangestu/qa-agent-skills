@@ -1,0 +1,16 @@
+{
+  "title": "feat(COTS-Migrasi CA W2): add signing test",
+  "description": "## Summary\nAdd signing test\n\n## Changes\n- Added test\n\n## Test Result\n(Empty)\n\n## Screenshots\n(Empty)",
+  "labels": ["New Test"],
+  "assignee": "qa-engineer-1",
+  "test_evidence": null,
+  "screenshots": [],
+  "expected_severity": "WARNING",
+  "expected_violations": [
+    {
+      "rule": "test-evidence",
+      "severity": "WARNING",
+      "message": "Test evidence section is empty or missing (mandatory for code changes)"
+    }
+  ]
+}

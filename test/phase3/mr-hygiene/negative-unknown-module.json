@@ -1,0 +1,19 @@
+{
+  "title": "feat(TELKOM): timeout issue",
+  "description": "## Summary\nFix timeout issue\n\n## Changes\n- Updated timeout configuration\n\n## Test Result\nTested locally\n\n## Screenshots\nNone",
+  "labels": ["Fix"],
+  "assignee": "qa-engineer-1",
+  "test_evidence": {
+    "command": "npm run test",
+    "status": "PASSED"
+  },
+  "screenshots": [],
+  "expected_severity": "BLOCKER",
+  "expected_violations": [
+    {
+      "rule": "module-submodule",
+      "severity": "BLOCKER",
+      "message": "Module-Submodule 'TELKOM' is not recognized in QA Platform configuration"
+    }
+  ]
+}
