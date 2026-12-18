@@ -450,3 +450,5 @@ String encoded = URLEncoder.encode("fixture");  // Java compiler warning: deprec
 ❌ **JANGAN laporkan** "Deprecated URLEncoder method" sebagai WARNING atau BLOCKER.
 
 ✅ **Yang boleh dilakukan:** Jika deprecation menyebabkan runtime error atau breaking change, laporkan sebagai R23 (error handling) atau SCOPE-ERROR dengan bukti konkret.
+
+- R23 requires swallowed errors or absent executable handling. A catch that immediately rethrows the caught exception is executable handling; redundant-try/catch advice does not become R23 merely because the model assigns that ID. Verify the exact source body; preserve empty/comment-only catches and other proven swallowing paths.
