@@ -181,6 +181,10 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
             spec_file_advice = (not rid and re.search(r"\[CODE-QUALITY\]", block, re.I)
                                 and re.search(r"\.spec\.ts", block)
                                 and re.search(r"tanpa (?:definisi |blok )?test|tidak.*(?:blok|definisi).*test|no test (?:definition|block)", block, re.I))
+            redundant_rethrow_advice = (not rid and re.search(r"redundan|redundant", block, re.I)
+                                       and re.search(r"try.catch|rethrow|throw\s+\w+", block, re.I))
+            disproved_newline_claim = (not rid and re.search(r"missing newline|tidak.*diakhiri.*newline", block, re.I)
+                                       and any(path in block and source.endswith('\n') for path, source, _ in sources))
             used_public_fields = False
             if re.search(r"unused private fields|field.*tidak digunakan", block, re.I):
                 for path, source, _ in sources:
@@ -198,7 +202,7 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
             elif cosmetic:
                 # Cosmetic rule advice belongs inline, outside summary code metrics.
                 continue
-            elif (not rid and hypothetical) or unsupported_oracle or inferred_tag_contract or ambient_scope_claim or used_public_fields or spec_file_advice:
+            elif (not rid and hypothetical) or unsupported_oracle or inferred_tag_contract or ambient_scope_claim or used_public_fields or spec_file_advice or redundant_rethrow_advice or disproved_newline_claim:
                 excluded_locations.append(block)
             elif rid == "MR-FORMAT":
                 metadata.append(block)
