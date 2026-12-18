@@ -1,0 +1,12 @@
+
+> ina-digital-web-automation-playwright@1.0.0 speed
+> web-test-speed doctor
+
+Speed doctor
+[OK] Node.js: v22.19.0
+[OK] npm: 10.9.3
+[OK] Playwright: Version 1.60.0
+[OK] @peruri-qa/web-test-core: 2.46.0
+[OK] Speed config: playwright.speed.config.ts found
+[OK] Speed folder: tests/speed found
+Speed doctor passed.
