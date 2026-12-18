@@ -1,0 +1,98 @@
+[
+  {
+    "project": 501,
+    "iid": 743,
+    "summary_counts": {
+      "BLOCKER": 1,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "inline_count": 1,
+    "r5_context_retained": false,
+    "notes_retained": true
+  },
+  {
+    "project": 501,
+    "iid": 744,
+    "summary_counts": {
+      "BLOCKER": 0,
+      "WARNING": 1,
+      "SUGGESTION": 0
+    },
+    "inline_count": 1,
+    "r5_context_retained": false,
+    "notes_retained": false
+  },
+  {
+    "project": 501,
+    "iid": 745,
+    "summary_counts": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "inline_count": 0,
+    "r5_context_retained": false,
+    "notes_retained": true
+  },
+  {
+    "project": 501,
+    "iid": 746,
+    "summary_counts": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "inline_count": 0,
+    "r5_context_retained": true,
+    "notes_retained": false
+  },
+  {
+    "project": 501,
+    "iid": 747,
+    "summary_counts": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "inline_count": 0,
+    "r5_context_retained": false,
+    "notes_retained": false
+  },
+  {
+    "project": 281,
+    "iid": 569,
+    "summary_counts": {
+      "BLOCKER": 1,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "inline_count": 1,
+    "r5_context_retained": false,
+    "notes_retained": false
+  },
+  {
+    "project": 281,
+    "iid": 570,
+    "summary_counts": {
+      "BLOCKER": 0,
+      "WARNING": 1,
+      "SUGGESTION": 0
+    },
+    "inline_count": 1,
+    "r5_context_retained": false,
+    "notes_retained": false
+  },
+  {
+    "project": 281,
+    "iid": 571,
+    "summary_counts": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "inline_count": 0,
+    "r5_context_retained": false,
+    "notes_retained": false
+  }
+]
