@@ -88,6 +88,16 @@ class PublicationTests(unittest.TestCase):
                 self.assertEqual(len(contract.finding_blocks(result)['BLOCKER']), 1)
                 self.assertEqual([(f['rule_id'], f['severity']) for f in inline], [('R10-CRED', 'blocker')])
                 self.assertIn(note, result)
+        for note in (
+            '*(Catatan: Marker gateway dikecualikan dari R10-CRED).**',
+            '**Catatan:** Marker gateway bukan credential.',
+            '**Note**: Exempt redaction marker.',
+            'Note: This is explanatory context, not a code finding.',
+        ):
+            summary = '### BLOCKER\n' + note + '\n'
+            result, inline = self.normalize("export const password = 'public-synthetic-credential';", summary, '')
+            self.assertEqual(len(contract.finding_blocks(result)['BLOCKER']), 1)
+            self.assertIn(note, result)
         # Actual non-details model findings are still retained.
         summary = '### WARNING\n[R15] case.spec.ts:1 Action locator is not unique.\n'
         self.assertEqual(len(contract.finding_blocks(summary)['WARNING']), 1)

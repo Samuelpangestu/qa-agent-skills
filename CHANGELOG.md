@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.18 — 2026-12-18
+
+- Recognize explanatory review notes by their label prefix, independent of closing punctuation, parentheses or bold/italic formatting. Preserve the note text as context and keep finding counts tied to actual findings.
+- Add the live v1.5.17 punctuation variant and formatting controls; preserve literal credential and non-note finding recall.
+- Existing cohort outcomes and release tags remain immutable; post-pin live verification remains required.
+
 ## v1.5.17 — 2026-12-18
 
 - Preserve parenthesized explanatory notes in a separate review-context section instead of counting them as code findings.
