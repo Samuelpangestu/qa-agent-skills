@@ -59,5 +59,19 @@
     "seconds": 71.43,
     "stdout_lines": 288,
     "stderr_lines": 71
+  },
+  "core_pr": {
+    "url": "https://github.com/peruri-qa/web-test-core/pull/128",
+    "sha": "ceea9691786988894456eaf6f26e1a671f912f55",
+    "checks_success": 2,
+    "checks_skipped": 1,
+    "checks_pending": 0,
+    "checks_failed": 0,
+    "draft": true
+  },
+  "qa_pr": {
+    "url": "https://github.com/Samuelpangestu/qa-agent-skills/pull/201",
+    "draft": true,
+    "checks": "final documentation head pending"
   }
 }

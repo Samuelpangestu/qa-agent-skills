@@ -13,3 +13,7 @@ Flow/standard escalation: baseline and fixed replay both emit R17/R4 from commen
 PR/check/Confluence links and publication status follow. No GitLab dummy required; regression fixtures only, no remote cleanup or developer/HB/protected changes.
 
 Web core npmci/preparebuild exit0 (275packages); npmtest exit0,71.43seconds. Full output: web-core-npm-test-output.txt. No live model call or new consumer pin/tag; prompt efficacy remains unmeasured.
+
+PRs: https://github.com/Samuelpangestu/qa-agent-skills/pull/201 and https://github.com/peruri-qa/web-test-core/pull/128. Both draft; merge held for independent baseline R17/R4 example-text gap, Pingu notified. CorePR128 atceea969: pr-checks/r10-regression success; AI review skipped on draft (not an LLM efficacy pass).
+
+Confluence published proposed scope with full read-back: Peruri1315143769v16 and parent1315242094v44. Prior visible text/local IDs preserved; confluence-readback.json. No live pinned rollout or final skillvalidation claim.
