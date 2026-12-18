@@ -11,8 +11,7 @@ import severity_table
 
 
 class PublicationTests(unittest.TestCase):
-    def normalize(self, source, summary, title):
-        path = 'case.spec.ts'
+    def normalize(self, source, summary, title, path='case.spec.ts'):
         guard = SimpleNamespace(strip_ungrounded_recommendations=lambda text, _: (text, []),
                                 ungrounded_suggestion_reason=lambda *args: None)
         item = dict(path=path, line=1, title=title, body=title, severity='suggestion')
@@ -61,6 +60,17 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(inline, [])
         self.assertFalse(any(contract.finding_blocks(result).values()))
         result, inline = self.normalize('try { run(); } catch (error) {}', summary, title)
+        self.assertEqual([(f['rule_id'], f['severity']) for f in inline], [('R23', 'warning')])
+
+    def test_java_fixture_suffix_advice_is_not_a_rule_violation(self):
+        title = '[CODE-QUALITY] Penamaan Class Tidak Sesuai Konten'
+        summary = ('### SUGGESTION\n<details><summary>' + title + ' - Case.java:1</summary>'
+                   'Class memiliki suffix Test tetapi tidak memiliki anotasi test (@Test). '
+                   'Ganti nama menjadi Fixture.</details>')
+        result, inline = self.normalize('public class CaseTest {}\n', summary, title, 'Case.java')
+        self.assertEqual(inline, [])
+        self.assertFalse(any(contract.finding_blocks(result).values()))
+        result, inline = self.normalize('public class CaseTest {void run() {try {work();} catch (Exception e) {}}}\n', summary, title, 'Case.java')
         self.assertEqual([(f['rule_id'], f['severity']) for f in inline], [('R23', 'warning')])
 
 
