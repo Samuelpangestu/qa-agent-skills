@@ -1,0 +1,50 @@
+"""Replay the publication defects seen in the frozen v1.5.13 controlled cohort."""
+import sys
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
+import consumer_output as contract
+import review
+import severity_table
+
+
+class PublicationTests(unittest.TestCase):
+    def normalize(self, source, summary, title):
+        path = 'case.spec.ts'
+        guard = SimpleNamespace(strip_ungrounded_recommendations=lambda text, _: (text, []),
+                                ungrounded_suggestion_reason=lambda *args: None)
+        item = dict(path=path, line=1, title=title, body=title, severity='suggestion')
+        return contract.normalize(summary, [item], [(path, source, set(range(1, len(source.splitlines()) + 1)))],
+                                  review, severity_table, guard)
+
+    def test_ambient_hypothetical_wording_is_excluded_without_runtime_evidence(self):
+        title = '[CODE-QUALITY] Ambient Declaration di File Spec'
+        summary = ('### SUGGESTION\n<details><summary>' + title + ' - case.spec.ts:1</summary>'
+                   'Penggunaan `declare const db` mengasumsikan variabel global. '
+                   'Hal ini dapat menyebabkan ReferenceError jika db tidak di-inject.</details>')
+        source = 'declare const db: unknown;'
+        result, inline = self.normalize(source, summary, title)
+        self.assertEqual(inline, [])
+        self.assertFalse(any(contract.finding_blocks(result).values()))
+        # Proven current runtime failures still require review, even with ambient types.
+        result, inline = self.normalize(source, summary.replace('jika db tidak di-inject', 'runtime trace reproduced'), title)
+        self.assertTrue(inline)
+        self.assertTrue(contract.finding_blocks(result)['SUGGESTION'])
+
+    def test_spec_advice_does_not_hide_literal_credential_blocker(self):
+        title = '[CODE-QUALITY] File .spec.ts tanpa definisi test'
+        summary = ('### BLOCKER\n*(Catatan: Nilai marker redaksi secara eksplisit dikecualikan.)*\n'
+                   '### SUGGESTION\n<details><summary>' + title + ' - case.spec.ts:1</summary>'
+                   'Use a fixture filename instead.</details>')
+        result, inline = self.normalize("export const credentials = {password: 'public-synthetic-v1514-credential'};", summary, title)
+        blocks = contract.finding_blocks(result)
+        self.assertEqual(len(blocks['BLOCKER']), 1)
+        self.assertEqual(blocks['SUGGESTION'], [])
+        self.assertEqual([(f['rule_id'], f['severity']) for f in inline], [('R10-CRED', 'blocker')])
+        self.assertNotIn('Catatan:', result)
+
+
+if __name__ == '__main__':
+    unittest.main()

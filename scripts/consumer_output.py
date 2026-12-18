@@ -84,6 +84,7 @@ def finding_blocks(review):
         rest = re.sub(r"<details\b[^>]*>.*?</details>", "", body, flags=re.I | re.S)
         lines = [line for line in rest.splitlines() if line.strip() and line.strip() != "---"
                  and "**Status:**" not in line
+                 and not re.match(r"^\*?\(Catatan:.*marker redaksi.*dikecualikan", line, re.I)
                  and not re.match(r"^[>\s*-]*(?:Tidak ada|No (?:findings?|issues?|blockers?|warnings?|suggestions?))\b", line, re.I)]
         result[match.group(1)].extend(details + (["\n".join(lines)] if lines else []))
     return result
@@ -171,12 +172,15 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
                 r"bukan dari kebijakan tertulis|only inferred|hanya disimpulkan", block, re.I))
             ambient_scope_claim = (
                 re.search(r"ReferenceError|scope.error", block, re.I)
-                and any(re.search(rf"`?{re.escape(name)}`?\s+is not defined", block, re.I)
+                and any(all(missing == name for missing in re.findall(r"\b(\w+)`?\s+is not defined", block))
                         and any(path in block and re.search(
                             rf"\bdeclare\s+(?:const|let|var)\s+{re.escape(name)}\b", source)
                                 for path, source, _ in sources)
                         for name in re.findall(r"\bdeclare\s+(?:const|let|var)\s+(\w+)", block))
                 and not re.search(r"reproduc|stack\s*trace|hasil eksekusi|runtime trace", block, re.I))
+            spec_file_advice = (not rid and re.search(r"\[CODE-QUALITY\]", block, re.I)
+                                and re.search(r"\.spec\.ts", block)
+                                and re.search(r"tanpa (?:definisi |blok )?test|tidak.*(?:blok|definisi).*test|no test (?:definition|block)", block, re.I))
             used_public_fields = False
             if re.search(r"unused private fields|field.*tidak digunakan", block, re.I):
                 for path, source, _ in sources:
@@ -194,7 +198,7 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
             elif cosmetic:
                 # Cosmetic rule advice belongs inline, outside summary code metrics.
                 continue
-            elif (not rid and hypothetical) or unsupported_oracle or inferred_tag_contract or ambient_scope_claim or used_public_fields:
+            elif (not rid and hypothetical) or unsupported_oracle or inferred_tag_contract or ambient_scope_claim or used_public_fields or spec_file_advice:
                 excluded_locations.append(block)
             elif rid == "MR-FORMAT":
                 metadata.append(block)

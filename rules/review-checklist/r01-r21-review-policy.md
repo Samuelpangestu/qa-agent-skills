@@ -420,6 +420,8 @@ Tidak ada 10 baris literal yang dikutip, dan angka itu berasal dari pemakaian va
 - Precision TP credit requires an adjudicated rule violation. Non-rule recommendations
   (import-alias preference, folder-title subclaims, framework advice) receive no TP credit
   and must not appear as summary findings. Keep supported cosmetic rule suggestions inline.
+- A `.spec.ts` extension on a helper-only export is not itself a rule violation. Do not publish generic CODE-QUALITY advice to rename it or add a dummy test. Preserve independently proven credential, syntax, and runtime failures.
+- An ambient `declare const` alone does not prove a missing runtime binding. Do not report hypothetical ReferenceError advice without a current execution trace or reproduction. A different undeclared identifier remains reviewable.
 - Before import findings, resolve repository aliases, directory index exports, and type-only
   exports. Missing context is not proof of a broken import. State unreviewed/truncated files.
 - Local pattern detection and consumer semantic review are separate measurements. Partial

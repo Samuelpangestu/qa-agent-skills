@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.5.14 — 2026-12-18
+
+- Exclude speculative ambient-declaration runtime advice unless the current failure has execution evidence; retain failures for other undeclared bindings.
+- Exclude unruled file-extension advice about helper exports in `.spec.ts` files from summary and inline findings. Actual credential and execution findings remain enforced.
+- Do not count a gateway-redaction explanatory note as an additional code finding.
+- Add publication regressions from the frozen v1.5.13 controlled cohort. That cohort is NO-GO; this release requires a fresh consumer retest.
+
 ## v1.5.12 — 2026-12-17
 
 - R17 clarifies meaningful assertions on local variables are not vacuous (fixes FP on `expect(value).toBeGreaterThan(0)` patterns).
