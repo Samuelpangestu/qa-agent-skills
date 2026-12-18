@@ -1,0 +1,18 @@
+[
+  {
+    "project": 501,
+    "iid": 766,
+    "head": "144c64ebd6a62cff0de0f2f6eff9c79bf5f279ff",
+    "sourceSha256": "051bf5fd722a1f8832dc7b53e40b12fca29b94316b500216f5311b6618f64e12",
+    "matchesFrozenSource": true,
+    "apiExitCode": 0
+  },
+  {
+    "project": 281,
+    "iid": 592,
+    "head": "50fad37a8a58d84aa63e1ecfe4ec05289013957d",
+    "sourceSha256": "8f4cab72745564083ece077b2314403f352f69208510faade940a9e3e5f82179",
+    "matchesFrozenSource": true,
+    "apiExitCode": 0
+  }
+]

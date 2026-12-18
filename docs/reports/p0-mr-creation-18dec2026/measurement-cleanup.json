@@ -1,0 +1,96 @@
+[
+  {
+    "project": 501,
+    "iid": 766,
+    "head": "144c64ebd6a62cff0de0f2f6eff9c79bf5f279ff",
+    "rulesRefVerified": true,
+    "reviewNoteId": 92605,
+    "reviewCreatedAt": "2026-12-18T09:45:13.905Z",
+    "code": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "metadata": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 1
+    },
+    "metadataBasis": "manual full-note inspection: web scope-casing/DO NOT MERGE title advice is one MR-FORMAT suggestion; API has no metadata finding",
+    "pipeline": {
+      "id": 17917,
+      "iid": 1537,
+      "project_id": 501,
+      "sha": "144c64ebd6a62cff0de0f2f6eff9c79bf5f279ff",
+      "ref": "refs/merge-requests/766/head",
+      "status": "success",
+      "source": "merge_request_event",
+      "created_at": "2026-12-18T09:43:34.928Z",
+      "updated_at": "2026-12-18T09:45:14.521Z",
+      "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/pipelines/17917"
+    },
+    "approvalGate": "human approval state separate from AI code/metadata findings; no merge requested",
+    "acceptance": "MET for this controlled MR only",
+    "cleanup": {
+      "ownershipChecks": {
+        "authorMatchesControlledCreator": true,
+        "titleHasTestMarker": true,
+        "branchHasDummy": true,
+        "recordedCreatedByThisThread": true,
+        "headUnchanged": true
+      },
+      "state": "closed",
+      "mergedAt": null,
+      "branchDeleteVerified404": true,
+      "verifiedAt": "2026-12-18T09:57:42.112780+00:00"
+    },
+    "reviewLatencySeconds": 99.564
+  },
+  {
+    "project": 281,
+    "iid": 592,
+    "head": "50fad37a8a58d84aa63e1ecfe4ec05289013957d",
+    "rulesRefVerified": true,
+    "reviewNoteId": 92607,
+    "reviewCreatedAt": "2026-12-18T09:45:28.117Z",
+    "code": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "metadata": {
+      "BLOCKER": 0,
+      "WARNING": 0,
+      "SUGGESTION": 0
+    },
+    "metadataBasis": "manual full-note inspection: web scope-casing/DO NOT MERGE title advice is one MR-FORMAT suggestion; API has no metadata finding",
+    "pipeline": {
+      "id": 17918,
+      "iid": 879,
+      "project_id": 281,
+      "sha": "50fad37a8a58d84aa63e1ecfe4ec05289013957d",
+      "ref": "refs/merge-requests/592/head",
+      "status": "success",
+      "source": "merge_request_event",
+      "created_at": "2026-12-18T09:43:37.820Z",
+      "updated_at": "2026-12-18T09:45:28.627Z",
+      "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/pipelines/17918"
+    },
+    "approvalGate": "human approval state separate from AI code/metadata findings; no merge requested",
+    "acceptance": "MET for this controlled MR only",
+    "cleanup": {
+      "ownershipChecks": {
+        "authorMatchesControlledCreator": true,
+        "titleHasTestMarker": true,
+        "branchHasDummy": true,
+        "recordedCreatedByThisThread": true,
+        "headUnchanged": true
+      },
+      "state": "closed",
+      "mergedAt": null,
+      "branchDeleteVerified404": true,
+      "verifiedAt": "2026-12-18T09:57:49.713341+00:00"
+    },
+    "reviewLatencySeconds": 112.216
+  }
+]
