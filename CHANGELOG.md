@@ -2,7 +2,8 @@
 
 ## v1.5.17 — 2026-12-18
 
-- Do not count parenthesized gateway-redaction exemption notes as code findings, regardless of phrase order or Indonesian/English wording.
+- Preserve parenthesized explanatory notes in a separate review-context section instead of counting them as code findings.
+- Retain R5 unavailable-registry verification advice as MR context at SUGGESTION severity. Proven tag defects remain code findings.
 - Retain actual non-details model findings and literal credential BLOCKERs. Add regressions for the live v1.5.16 count mismatch and wording variants.
 - Prior tags remain immutable; fresh consumer verification is required.
 
