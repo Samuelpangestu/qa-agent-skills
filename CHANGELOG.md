@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.16 — 2026-12-18
+
+- Extend the existing unruled fixture-filename advice exclusion to Java `Test` class suffixes without test annotations. Naming a synthetic helper `Test` is not itself a policy violation.
+- Preserve independent credential, error-handling and execution findings. Add a Java naming regression with R23 recall.
+- The immutable v1.5.15 cohort remains NO-GO after a new Java naming false positive; fresh post-pin live acceptance is required.
+
 ## v1.5.15 — 2026-12-18
 
 - Check missing-EOF-newline claims against exact-head source and omit disproved claims from summary and inline findings.
