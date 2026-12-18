@@ -1,0 +1,37 @@
+{
+  "pr": "https://github.com/Samuelpangestu/qa-agent-skills/pull/197",
+  "branch": "test/p0-2-business-gap-18dec2026",
+  "status": "DRAFT; DO NOT MERGE pending Pingu/Samuel procedure confirmation",
+  "implementationHead": "143d173718271db5139a6d815bcc8b9b8d5a3fd1",
+  "confluence": [
+    {
+      "pageId": "1315799042",
+      "before": "v:10",
+      "after": "v:11",
+      "readbackMatched": true,
+      "url": "https://digitalperuri.atlassian.net/wiki/spaces/TEST/pages/1315799042"
+    },
+    {
+      "pageId": "1315143769",
+      "before": "v:9",
+      "after": "v:10",
+      "readbackMatched": true,
+      "url": "https://digitalperuri.atlassian.net/wiki/spaces/TEST/pages/1315143769"
+    }
+  ],
+  "gitlabMirrorRead": {
+    "command": "glab api --hostname git.inadigital.co.id projects/peruri-qa%2Fqa-agent-skills",
+    "result": "404 Project Not Found; GitHub PR used; no mirror writes"
+  },
+  "checksAtImplementationHead": {
+    "passed": 2,
+    "pending": 1,
+    "failed": 0,
+    "unresolvedThreads": 0
+  },
+  "finalHeadChecks": "not yet measured after receipt commit",
+  "handoff": "outbox/p0-2-business-gap-18dec2026.md",
+  "inbox": "docs/inbox/P0-2-BUSINESS-GAP-18DEC2026.md",
+  "historicalSnapshot": true,
+  "supersededBy": "../peruri-approved-18dec2026/publication.json"
+}

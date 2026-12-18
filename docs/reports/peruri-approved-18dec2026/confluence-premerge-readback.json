@@ -1,0 +1,16 @@
+[
+  {
+    "pageId": "1315143769",
+    "stage": "verified",
+    "before": "v:12",
+    "after": "v:13",
+    "readbackMatched": true
+  },
+  {
+    "pageId": "1315242094",
+    "stage": "verified",
+    "before": "v:41",
+    "after": "v:42",
+    "readbackMatched": true
+  }
+]

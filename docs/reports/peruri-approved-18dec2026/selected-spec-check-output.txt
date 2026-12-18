@@ -1,0 +1,6 @@
+
+> ina-digital-web-automation-playwright@1.0.0 speed
+> web-test-speed check tests/speed/inadigital/cots/peruri-deploy/login/login-success.spec.ts
+
+
+✅ Speed check passed: 1 file(s)
