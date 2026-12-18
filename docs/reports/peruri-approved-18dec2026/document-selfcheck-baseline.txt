@@ -61,4 +61,3 @@
   Evidence: Comment contains non-English text: —
   Impact: Repository content should be in English for better accessibility and maintainability
   Suggestion: Translate comment to English. Exception: domain-specific terms, user quotes, or templates that must remain in original language
-
