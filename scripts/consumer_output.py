@@ -140,6 +140,13 @@ def marker_removal_advice(text):
     return bool(re.search(r'remove|replace|omit|avoid|hapus|lepas|hilangkan|ganti|hindari|lebih baik gunakan|(?:use|gunakan).{0,30}(?:draft|label)', text, re.I))
 
 
+def mr_overlap_advice(text):
+    """Cross-MR overlap/merge coordination is metadata, never an assertion rule."""
+    return bool(re.search(r'overlap|konflik merge|merge conflict|saling menimpa', text, re.I)
+                and re.search(r'\bMR\b|merge request', text, re.I)
+                and re.search(r'!\d+|\.gitlab-ci\.yml', text))
+
+
 def preserve_dummy_marker(review):
     """Do not let existing model metadata bypass the metadata collection below."""
     sections = re.split(r'(?=^###\s)', review, flags=re.M)
@@ -248,6 +255,10 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
         for block in blocks[level]:
             match = RULE.search(block)
             rid = match.group(1).upper() if match else ""
+            if mr_overlap_advice(block):
+                metadata.append(re.sub(r'\[R\d+(?:-[A-Z]+)?\]', '[MR-CONTEXT]', block))
+                excluded_locations.append(block)
+                continue
             if marker_removal_advice(block):
                 continue
             if not rid:
@@ -335,7 +346,12 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
     for level, block in blocks_to_move:
         blocks[level].append(block)
 
-    for finding in inline:
+    for index, finding in enumerate(inline):
+        if mr_overlap_advice(finding.get('title', '') + ' ' + finding.get('body', '')):
+            title = re.sub(r'\[R\d+(?:-[A-Z]+)?\]', '', finding.get('title', 'MR overlap'))
+            metadata.append('<details><summary>[MR-CONTEXT] ' + html.escape(title)
+                            + '</summary>\n\n' + html.escape(finding.get('body', '')) + '\n</details>')
+            inline[index] = finding = {**finding, 'rule_id': 'MR-FORMAT'}
         if rule_id(finding) == "MR-FORMAT" and not metadata:
             metadata.append('<details><summary>' + html.escape(finding.get("title", "[MR-FORMAT] Title"))
                             + '</summary>\n\n' + html.escape(finding.get("body", "")) + '\n</details>')
