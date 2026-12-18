@@ -1,0 +1,127 @@
+[
+  {
+    "project": 501,
+    "iid": 737,
+    "summary_note_id": 92206,
+    "head": "b71f018d37327470a9fc63b83e919ceb6c3ad038",
+    "exact_ref": "v1.5.15",
+    "inline_copies": [
+      {
+        "note_id": 92205,
+        "path": "tests/dummy-v1515-credential.spec.ts",
+        "line": 3,
+        "matches_summary": true
+      }
+    ],
+    "semantic_findings": 1
+  },
+  {
+    "project": 501,
+    "iid": 738,
+    "summary_note_id": 92203,
+    "head": "e7a48b7380150e9ba9d598bdf92f8ae4f5245bd8",
+    "exact_ref": "v1.5.15",
+    "inline_copies": [
+      {
+        "note_id": 92202,
+        "path": "tests/dummy-v1515-first-action.spec.ts",
+        "line": 3,
+        "matches_summary": true
+      }
+    ],
+    "semantic_findings": 1
+  },
+  {
+    "project": 501,
+    "iid": 739,
+    "summary_note_id": 92209,
+    "head": "e656a2cd8da051a961000046a7de551878fd5e28",
+    "exact_ref": "v1.5.15",
+    "inline_copies": [],
+    "semantic_findings": 0
+  },
+  {
+    "project": 501,
+    "iid": 740,
+    "summary_note_id": 92210,
+    "head": "2639a33f08ae826d90c2dfe46b6fae290fce13ea",
+    "exact_ref": "v1.5.15",
+    "inline_copies": [],
+    "semantic_findings": 0
+  },
+  {
+    "project": 501,
+    "iid": 741,
+    "summary_note_id": 92214,
+    "head": "c69d07e2a03e27d2629d0715bccd7520f461b083",
+    "exact_ref": "v1.5.15",
+    "inline_copies": [],
+    "semantic_findings": 0
+  },
+  {
+    "project": 281,
+    "iid": 563,
+    "summary_note_id": 92216,
+    "head": "253492cf0216ce752d5e26b1fc659ec6e577a988",
+    "exact_ref": "v1.5.15",
+    "inline_copies": [
+      {
+        "note_id": 92215,
+        "path": "src/test/java/inadigital/dummy/DummyV1515CredentialTest.java",
+        "line": 3,
+        "matches_summary": true
+      }
+    ],
+    "semantic_findings": 1
+  },
+  {
+    "project": 281,
+    "iid": 564,
+    "summary_note_id": 92220,
+    "head": "46eeb3b8aa95e6c2f989d9508d7fbc3bbb738c6b",
+    "exact_ref": "v1.5.15",
+    "inline_copies": [
+      {
+        "note_id": 92219,
+        "path": "src/test/java/inadigital/dummy/DummyV1515CatchTest.java",
+        "line": 6,
+        "matches_summary": true
+      }
+    ],
+    "semantic_findings": 1
+  },
+  {
+    "project": 281,
+    "iid": 565,
+    "summary_note_id": 92225,
+    "head": "af7c103cff539ee13ff0fee257f3378d30521e9e",
+    "exact_ref": "v1.5.15",
+    "inline_copies": [],
+    "semantic_findings": 0
+  },
+  {
+    "project": 281,
+    "iid": 566,
+    "summary_note_id": 92223,
+    "head": "4fc105182a8f3630688c9209047ede3ef315609c",
+    "exact_ref": "v1.5.15",
+    "inline_copies": [
+      {
+        "note_id": 92221,
+        "path": "src/test/java/inadigital/dummy/DummyV1515EmailTest.java",
+        "line": 2,
+        "matches_summary": true
+      }
+    ],
+    "semantic_findings": 1
+  },
+  {
+    "project": 281,
+    "iid": 567,
+    "summary_note_id": 92228,
+    "head": "55c9658820c26d5a9c0cc6da2abce931c0fa3ea8",
+    "exact_ref": "v1.5.15",
+    "inline_copies": [],
+    "semantic_findings": 0
+  }
+]

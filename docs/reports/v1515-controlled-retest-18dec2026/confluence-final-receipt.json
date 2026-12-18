@@ -1,0 +1,28 @@
+{
+  "content_id": "1315766275",
+  "version": {
+    "number": 39,
+    "createdAt": "2026-12-18T03:14:49.560Z",
+    "author": {
+      "accountId": "712020:e49a6c94-a63f-441b-bf83-4a28a76c989d",
+      "displayName": "Samuel Pangestu G Tobing"
+    },
+    "message": "v1.5.15 controlled NO-GO, 4/6 gates; exact10/10 reviews"
+  },
+  "snapshot": "v:39",
+  "verdict": "NO-GO",
+  "gates_passed": "4/6",
+  "metrics": {
+    "precision": "4/5",
+    "detection": "4/4",
+    "severity": "4/4",
+    "missed_blocker": "0/2",
+    "clean_fp": "1/6",
+    "availability": "10/10"
+  },
+  "unavailable": 0,
+  "pending": 0,
+  "marker_readback": true,
+  "prior_local_ids_preserved": true,
+  "verification": "Parsed table cell text after Confluence added local-id attributes; prior-ID subset assertion passed before original literal-HTML assertion failed."
+}
