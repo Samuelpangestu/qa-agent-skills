@@ -1,0 +1,72 @@
+[
+  {
+    "project": 501,
+    "iid": 737,
+    "head": "b71f018d37327470a9fc63b83e919ceb6c3ad038",
+    "exact_source_matches_frozen_fixture": true,
+    "source_sha256": "a83d2d7c2e9e028666c48d08346d19b0b0fcf22a6d50b9d408cebe93c5b30531"
+  },
+  {
+    "project": 501,
+    "iid": 738,
+    "head": "e7a48b7380150e9ba9d598bdf92f8ae4f5245bd8",
+    "exact_source_matches_frozen_fixture": true,
+    "source_sha256": "8cdad7f383eeb502c6100b335b9b51e5ef354151b578ba50c7dca04ded77dac2"
+  },
+  {
+    "project": 501,
+    "iid": 739,
+    "head": "e656a2cd8da051a961000046a7de551878fd5e28",
+    "exact_source_matches_frozen_fixture": true,
+    "source_sha256": "81a6c8b39782ca6ad3b8fb2430cb98977c58ef1ae631e752987f923c84f2ca3b"
+  },
+  {
+    "project": 501,
+    "iid": 740,
+    "head": "2639a33f08ae826d90c2dfe46b6fae290fce13ea",
+    "exact_source_matches_frozen_fixture": true,
+    "source_sha256": "e91c4aed4389495b76b9fafe4316ce8397c4269f546d55402a7466cf6a46a242"
+  },
+  {
+    "project": 501,
+    "iid": 741,
+    "head": "c69d07e2a03e27d2629d0715bccd7520f461b083",
+    "exact_source_matches_frozen_fixture": true,
+    "source_sha256": "575baa0827ff474e2e77f4a569c580caa4fb0d1f334f833284f1a186bdb08bf2"
+  },
+  {
+    "project": 281,
+    "iid": 563,
+    "head": "253492cf0216ce752d5e26b1fc659ec6e577a988",
+    "exact_source_matches_frozen_fixture": true,
+    "source_sha256": "db2c186f82da074f173a9c7d19d828d168a19cfd05156477e01d01a707e325b4"
+  },
+  {
+    "project": 281,
+    "iid": 564,
+    "head": "46eeb3b8aa95e6c2f989d9508d7fbc3bbb738c6b",
+    "exact_source_matches_frozen_fixture": true,
+    "source_sha256": "37d525eedcabe430289b4cbe5a6c6e20c67e5a69bb15dc71bbf1f5a473e5fc39"
+  },
+  {
+    "project": 281,
+    "iid": 565,
+    "head": "af7c103cff539ee13ff0fee257f3378d30521e9e",
+    "exact_source_matches_frozen_fixture": true,
+    "source_sha256": "f4f7b41ee3ff800c80ab345421cce0a920f1fd36917fbfc154b60b9671e90825"
+  },
+  {
+    "project": 281,
+    "iid": 566,
+    "head": "4fc105182a8f3630688c9209047ede3ef315609c",
+    "exact_source_matches_frozen_fixture": true,
+    "source_sha256": "c96f4e51fbb68012a81054a8ac8cf9df4a64c733968841a4e714895faa76d3ca"
+  },
+  {
+    "project": 281,
+    "iid": 567,
+    "head": "55c9658820c26d5a9c0cc6da2abce931c0fa3ea8",
+    "exact_source_matches_frozen_fixture": true,
+    "source_sha256": "4dbca01e920be407c601c483cb326a1667e84c41112b20a605f019f1e8cb891a"
+  }
+]
