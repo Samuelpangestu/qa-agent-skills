@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-18T12:43:54.188Z",
+  "source": "live configured Test Data service-account read and endpoint network preflight",
+  "httpStatus": 200,
+  "rows": 24,
+  "sheet": "COTS-PERURIDEPLOY",
+  "targetRef": "BASE_URL_PROD_COTS + /deploy",
+  "dns": {
+    "ok": true,
+    "addressCount": 2,
+    "durationMs": 26,
+    "privateAddress": false
+  },
+  "tcp": {
+    "ok": true,
+    "durationMs": 40
+  },
+  "proxyConfigured": false,
+  "httpPreflight": {
+    "status": 301,
+    "durationMs": 174
+  },
+  "totalDurationMs": 884,
+  "ownerLookup": {
+    "source": "QA Platform read-only Config row68",
+    "module": "COTS",
+    "submodule": "Peruri Deploy",
+    "pic": "Daffa",
+    "lead": "Lutfi"
+  },
+  "meaning": "network and first HTTP hop reachable; redirect and business login not yet verified"
+}

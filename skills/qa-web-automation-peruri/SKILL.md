@@ -1,9 +1,9 @@
 ---
 name: qa-web-automation-peruri
 description: Generate Playwright test code for Peruri's internal framework with predefined structure and conventions.
-version: 1.0.0
-last_updated: 2026-12-13
-status: Not validated by Samuel
+version: 1.0.1
+last_updated: 2026-12-18
+status: PARTIAL — controlled MR acceptance verified; business access blocked
 priority: P0
 ---
 
@@ -53,6 +53,14 @@ npm install
 ```
 
 The `.npmrc` must contain the GitHub Packages registry config for `@peruri-qa` scope.
+
+Install the browser matching the repository's Playwright version before a browser run:
+
+```bash
+npx playwright install chromium
+```
+
+A successful `speed doctor` does not prove the matching browser binary exists or that the business endpoint is reachable. Read the actual browser result. Keep reports in a dedicated run directory; preserve existing reports, untracked content and other agents' artifacts.
 
 ## Required Input
 
@@ -159,6 +167,14 @@ test('@speed @positive @high @cots-pertamina-smoke-staging @login TC-LOGIN-001 L
 
 ❌ Deprecated: `GMAIL_*_USERNAME`, `<ROLE>_<PROJECT>_USERNAME`
 
+### 5a. Resolve Test Data and Access Before Business Execution
+
+- Read credentials and the target URL from the existing internal Test Data sheet or approved resolver; use the configured service account/session. Never ask Samuel or another person for account values, and never print or commit them.
+- Confirm the exact module, environment, role and registered case from the inspected spec and sheet. Do not substitute a different environment or invent missing keys to make a run pass.
+- Load sheet values into the test process without overwriting a shared `.env`. Publish only key references and sanitized evidence.
+- Check DNS, TCP/TLS reachability and the repository's existing runner/network route before submitting a login. If navigation times out, preserve the failed run, diagnose access, and escalate through the infra/Test Data owner outbox with key references, source revision, timing and observed failure. Do not repeat the same blocked URL without evidence of changed access.
+- Until access is repaired, report business validation as BLOCKED and continue independent authorized work. A local dummy, a sheet HTTP200, or a green quality check is not a business PASS.
+
 ### 6. Helpers and Configuration
 
 - Reuse existing login/OTP helpers in the repo — don't duplicate in specs
@@ -176,11 +192,14 @@ test('@speed @positive @high @cots-pertamina-smoke-staging @login TC-LOGIN-001 L
 
 ### 8. Verification
 
-Run the following checks:
+Run the following checks against the inspected repository revision and selected scope:
 
 ```bash
 # 0. Install dependencies (required after clone)
 npm install
+
+# 0a. Install the matching browser
+npx playwright install chromium
 
 # 1. Check prerequisites
 npm run speed -- doctor
@@ -199,6 +218,9 @@ Verification rules:
 - Read actual results and failure evidence
 - Fix proven script defects, then repeat full verification after last source edit
 - Previous passes don't verify later revisions
+- Record selected-spec check results separately from repo-wide findings; historical counts are not fresh measurements
+- Count tests from the report, not the CLI exit code alone; some runners accept zero selected tests
+- Distinguish pre-navigation/browser failures from authentication failures and assertion failures
 
 **Dummy test for environment verification:**
 
@@ -258,7 +280,7 @@ For Speed spec examples, see [`examples/qa-web-automation-peruri/login-success.s
 - This skill is an agent guide, not an automatic QA Platform worker
 - This skill doesn't provide automatic repair guards, hosted browsers, or Platform reporting
 - This skill doesn't authorize merges or deployments
-- This skill doesn't provide credentials or access to test environments — users must provide them through test data sheets
+- This skill reads existing approved Test Data references; it does not create accounts or grant network access
 - This skill doesn't guarantee test passes — test passes depend on application quality and test data
 - This skill is specific to INADigital Playwright repositories using Speed lane — for other projects, use `qa-web-automation`
 
@@ -282,7 +304,7 @@ For Speed spec examples, see [`examples/qa-web-automation-peruri/login-success.s
 
 **If context is insufficient:**
 - Ask user for unclear requirements
-- Ask user for unavailable test data
+- Resolve unavailable test data through the existing Test Data/infra owner and record a blocker; do not request credentials from the user
 - Mark fields as `[Needs confirmation]` — don't fabricate
 
 ## Purpose of Each Field (in Speed Tests)
@@ -465,8 +487,8 @@ Remaining: none
 |------------|-------------|
 | INADigital-specific | Only for INADigital Playwright repositories with Speed lane — other projects use `qa-web-automation` |
 | Requires internal access | INADigital repository, package `@peruri-qa/web-test-core`, test data sheet, staging access |
-| Doesn't provide credentials | Users must provide through test data sheet |
-| Cannot be tested via MR loop | qa-skills-testing cannot loop-test this skill because it requires internal repository |
+| Doesn't provide credentials | Resolve existing internal Test Data references; escalate access blockers to the responsible owner |
+| Controlled acceptance needs internal access | An owned dummy MR can verify creator output with a live reviewer; business validation still requires reachable endpoints and Test Data |
 | Agent guide, not worker | Doesn't provide automatic repair guards, hosted browsers, or Platform reporting |
 
 ### Mapping to Templates & References
@@ -530,6 +552,12 @@ Before creating an MR, this skill MUST ensure the MR draft complies with the sha
 
 **Never auto-create MR without human approval.**
 
+### Controlled Acceptance and Safety
+
+Before live review, freeze the intended result and source identity. Generate a new owned dummy, label it controlled, execute its full isolated case, and record exact-head AI code findings and MR metadata separately. Count BLOCKER/WARNING across both when assessing the creator-output target; report suggestions honestly. Controlled evidence does not establish organic or business coverage.
+
+Preserve the shared guideline's Module-Submodule convention and the TEST / DO NOT MERGE title safety marker. Samuel confirmed on 18 December 2026 19:35–19:39 WIB that the web review's lowercase-scope/remove-marker suggestion must not alter this convention. Existing task approval authorizes the explicitly requested disposable MR; it is not authorization to merge that dummy. Before cleanup, verify controlled creator identity, title marker, dummy branch and this thread's creation manifest; close only the owned dummy unmerged, then verify its branch deletion.
+
 ### Source of Truth
 All MR rules come from [`references/mr-guideline.md`](../../references/mr-guideline.md) — do not duplicate rules here.
 
@@ -545,3 +573,9 @@ This skill is adapted from INADigital internal sources:
 - **MR Guideline:** [`references/mr-guideline.md`](../../references/mr-guideline.md) — single source of truth for MR hygiene
 
 This skill has no equivalent in trending GitHub repositories — it's specific to INADigital/QA Platform.
+
+## Current Measured Evidence — 18 December 2026
+
+The older 12 December section is historical. Fresh local doctor/selected-spec checks passed on Playwright1.60.0/core2.46.0. Test Data read returned HTTP200 and24 rows. COTS.DEPLOY.001 business login was attempted live: 0 passed,1 failed,0 skipped; runner27.095s, navigation timed out at20s before credentials were filled. Business status remains BLOCKED until infrastructure/Test Data evidence proves access.
+
+Controlled creator acceptance: web501!766 and API281!592 each returned0 AI-review BLOCKER/WARNING with exact-head v1.5.19 binding. Code B/W/S was0/0/0 for both; web additionally had1 metadata suggestion, which remains recorded and is not applied. Both owned dummy MRs were closed unmerged and their branches deleted. The API case uses its consumer's Java lane; it does not make this Playwright skill an API generator. Evidence: [PR198 report](../../docs/reports/p0-mr-creation-18dec2026/report.md). No further dummy is needed solely to remove that advisory.

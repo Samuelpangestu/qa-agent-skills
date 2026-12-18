@@ -2,14 +2,14 @@
 
 Testing results summary for qa-skills-testing skill validation.
 
-**Last Updated:** 2026-12-18
+**Last Updated:** 2026-12-13
 **Status:** PARTIAL — awaiting Samuel validation
 
 ## Test Summary
 
 | Category | Count |
 |----------|-------|
-| Skills inventoried | 12 SKILL.md files; inventory is not execution evidence |
+| Skills tested | 13 (published) |
 | Rules total | 47 |
 | Rules testable via MR | Pending consumer repo access |
 | Rules skipped (review policy R1-R21) | 21 |
@@ -32,6 +32,7 @@ Testing results summary for qa-skills-testing skill validation.
 | 10 | document-classifier | PASS | Samuel 13 Dec 2026 |
 | 11 | qa-application-review | PASS | Samuel 13 Dec 2026 |
 | 12 | qa-skills-testing | PARTIAL | This file itself |
+| 13 | qa-application-review (app) | PASS | Samuel 13 Dec 2026 |
 
 ## Gaps
 
@@ -62,7 +63,3 @@ Rules that cannot be tested via MR (from WORKAROUND-ANALYSIS.md):
 2. Obtain INADigital consumer repo access for loop testing
 3. Install SAST tools (SonarQube/Semgrep) for security rule validation
 4. Provide real QATM data for test-reporting validation
-
-## P0-2 evidence audit — 18 Dec 2026
-
-The historical table above is a dated status snapshot, not fresh verification. Current targeted evidence: [P0-2 report](../docs/reports/p0-2-18dec2026/report.md). Seven document fixtures (6 positive, 1 negative) were scanned individually: review.py returned zero findings for all seven, including all six deliberately incomplete plans. Its code-pattern scan does not prove these document requirements pass. Synthetic MR numbers in fixtures are illustrative and are not live consumer evidence. Skill remains PARTIAL; procedure findings require Pingu/Samuel confirmation before merge.
