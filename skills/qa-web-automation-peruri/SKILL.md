@@ -511,6 +511,28 @@ Speed doctor passed.
 
 **Status:** PARTIAL — toolchain verified live. Skill docs updated with gaps found. Not validated by Samuel.
 
+## MR Compliance (Shared Guideline)
+
+Before creating an MR, this skill MUST ensure the MR draft complies with the shared MR guideline at [`references/mr-guideline.md`](../../references/mr-guideline.md).
+
+### What This Skill Checks
+1. **Title format:** Conventional commit format with valid Module-Submodule
+2. **Label:** Exactly one label (New Test / Improvement / Fix)
+3. **Assignee:** Self-assigned to MR creator
+4. **Description template:** Complete with Summary, Changes, Test Result, Screenshots
+5. **Test evidence:** Mandatory for code changes
+6. **Screenshots:** Mandatory for UI changes
+
+### AI-Generated MR Workflow
+1. Generate draft MR (title, label, assignee, description, evidence)
+2. Show draft to human for review
+3. Create MR in GitLab ONLY after human approval
+
+**Never auto-create MR without human approval.**
+
+### Source of Truth
+All MR rules come from [`references/mr-guideline.md`](../../references/mr-guideline.md) — do not duplicate rules here.
+
 ## References
 
 This skill is adapted from INADigital internal sources:
@@ -520,5 +542,6 @@ This skill is adapted from INADigital internal sources:
 - `docs/AI_SPEED_AGENT_LATEST.md` in `qa-automation-agent` repo
 - `docs/AI_SPEED_AGENT_TECHNICAL_REFERENCE.md` in `qa-automation-agent` repo
 - `AGENTS.md` in `qa-automation-agent` repo
+- **MR Guideline:** [`references/mr-guideline.md`](../../references/mr-guideline.md) — single source of truth for MR hygiene
 
 This skill has no equivalent in trending GitHub repositories — it's specific to INADigital/QA Platform.

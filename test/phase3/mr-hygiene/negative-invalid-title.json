@@ -1,0 +1,41 @@
+{
+  "title": "add test",
+  "description": "",
+  "labels": [],
+  "assignee": null,
+  "test_evidence": null,
+  "screenshots": [],
+  "expected_severity": "BLOCKER",
+  "expected_violations": [
+    {
+      "rule": "title-format",
+      "severity": "BLOCKER",
+      "message": "Title does not follow conventional commit format. Expected: <type>(<scope>): <description>"
+    },
+    {
+      "rule": "module-submodule",
+      "severity": "BLOCKER",
+      "message": "Title lacks Module-Submodule scope"
+    },
+    {
+      "rule": "description-template",
+      "severity": "WARNING",
+      "message": "Description is empty. Required sections: Summary, Changes, Test Result, Screenshots"
+    },
+    {
+      "rule": "label",
+      "severity": "WARNING",
+      "message": "No label applied. Required: exactly one of New Test / Improvement / Fix"
+    },
+    {
+      "rule": "assignee",
+      "severity": "WARNING",
+      "message": "MR is not self-assigned"
+    },
+    {
+      "rule": "test-evidence",
+      "severity": "WARNING",
+      "message": "Test evidence is missing (mandatory for code changes)"
+    }
+  ]
+}

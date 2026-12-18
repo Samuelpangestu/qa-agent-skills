@@ -217,10 +217,38 @@ Example: string type uses `minimum` to limit length.
 ✅ Test can start, then ReferenceError when undefined variable is executed
 ✅ Explain failure stage precisely
 
+## MR Hygiene Checks (Deterministic)
+
+This skill also checks MR-level hygiene per the shared guideline at [`references/mr-guideline.md`](../../references/mr-guideline.md).
+
+### BLOCKER-Level MR Checks
+- **Title format:** Must follow `<type>(<scope>): <description>` conventional commit format
+- **Module-Submodule:** Scope must be a known Module-Submodule from QA Platform config (not ambiguous, not partial)
+- **Type vs change:** `feat` for new features (MINOR), `fix` for bug fixes (PATCH), `BREAKING CHANGE`/`!:` for MAJOR. Wrong type = wrong version bump = BLOCKER
+
+### WARNING-Level MR Checks
+- **Label:** Exactly one label applied (New Test / Improvement / Fix)
+- **Assignee:** MR must be self-assigned
+- **Description template:** Must include Summary (with JIRA ID), Changes, Test Result, Screenshots sections
+- **Test evidence:** Mandatory for code changes (command + status + scope + screenshot)
+- **Screenshots:** Mandatory for UI changes
+- **Comment hygiene:** Assignee must NOT resolve reviewer comments
+
+### How to Check
+1. Read MR title → validate conventional commit format
+2. Read MR scope → cross-reference with QA Platform config for Module-Submodule validity
+3. Read MR description → check template completeness and test evidence
+4. Read MR labels → exactly one of New Test / Improvement / Fix
+5. Read MR assignee → must be MR creator
+6. If any check fails → report severity per above
+
+**Source of truth:** [`references/mr-guideline.md`](../../references/mr-guideline.md) — do not duplicate rules here.
+
 ## Gap Disclosure
 
 **What this skill CAN enforce:**
 - Code-level rules (R1-R21, CODE-QUAL-*, AUTO-CONT-*) via MR AI review and `review.py` self-check
+- MR hygiene rules (title, label, assignee, description, evidence) via deterministic checks
 - Pattern-based checks: hardcoded URLs, vacuous assertions, generic locators, boilerplate
 
 **What this skill CANNOT enforce:**

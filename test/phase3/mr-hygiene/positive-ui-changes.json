@@ -1,0 +1,13 @@
+{
+  "title": "feat(COTS-Migrasi CA W2): add signing test",
+  "description": "## Summary\nAdd signing test\n\n## Changes\n- Added test\n\n## Test Result\nPassed\n\n## Screenshots\nAttached",
+  "labels": ["New Test"],
+  "assignee": "qa-engineer-1",
+  "test_evidence": {
+    "command": "npm run test",
+    "status": "PASSED"
+  },
+  "screenshots": ["ui-change.png"],
+  "ui_changes": true,
+  "expected_severity": "PASS"
+}
