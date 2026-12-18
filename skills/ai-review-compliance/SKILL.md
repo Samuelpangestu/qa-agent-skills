@@ -1,8 +1,8 @@
 ---
 name: ai-review-compliance
 description: Ensure generated code complies with AI review rules (R1-R21) to minimize feedback from AI reviewers. Use when generating new test code, modifying existing test code, or reviewing your own code before commit.
-version: 1.1.1
-last_updated: 2026-12-16
+version: 1.1.2
+last_updated: 2026-12-18
 status: PASS
 validated_date: 2026-12-11
 priority: P0
@@ -28,6 +28,22 @@ This skill ensures generated code complies with AI review rules (R1-R21) to mini
 - When you need to validate other skills — use `qa-skills-testing`
 
 ## AI Review Rules (R1-R21)
+
+### Speed path scope (SPEED-PATH)
+
+Apply the Speed scenario path and `.spec.ts` naming check to files that define
+Speed test scenarios. Imported helpers, page objects, fixture definitions,
+data factories and configuration files do not need a scenario filename or the
+five-segment scenario directory structure. An exported helper alone is not a
+scenario, even when its existing filename ends in `.spec.ts`. Comments and
+example strings are not executable test declarations.
+
+Keep these support files in review for applicable credential, error-handling
+and code-quality rules. Do not skip their entire review to avoid a path finding.
+For shared helper/fixture changes, inspect imports and require execution evidence
+for affected scenarios and branches under R3/R14. The detector owns this scope
+check; `qa-web-automation-peruri` owns the authoring layout guidance. Existing
+SPEED-PATH severity is unchanged.
 
 ### R1: Shared Data Mutation
 **SUGGESTION** for tests that modify shared data in QA.

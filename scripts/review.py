@@ -28,7 +28,7 @@ import re
 import sys
 from pathlib import Path
 from urllib.parse import urlsplit
-from typing import Dict, List, Tuple
+from typing import Dict, List, Tuple, Optional
 
 
 # Severity levels
@@ -334,8 +334,19 @@ def check_boilerplate_duplication(content: str, filepath: str) -> List[Finding]:
     return findings
 
 
-def check_speed_path_structure(filepath: str) -> List[Finding]:
-    """Speed Lane: Check if file path follows Speed structure"""
+def check_speed_path_structure(filepath: str, content: Optional[str] = None) -> List[Finding]:
+    """Check Speed test entrypoints, without applying spec paths to support files."""
+    if content is None:
+        if not filepath.endswith('.spec.ts'):
+            return []
+    else:
+        # Fixtures may export an extended `test`, and helpers may even retain a
+        # .spec.ts suffix. Neither defines a scenario merely by its filename.
+        # Mask prose so documentation/examples cannot turn helpers into specs.
+        code = mask_js_literals(content)
+        if not re.search(r'(?<![\w$.])(?:test|it)(?:\.(?:only|skip|fixme))?\s*\(\s*'
+                         r'(?:x|[A-Za-z_$][\w$]*)\s*,', code):
+            return []
     findings = []
     
     # Speed path pattern: tests/speed/<project>/<module>/<submodule>/<feature>/<scenario>.spec.ts
@@ -1786,7 +1797,7 @@ def review_content(content: str, filepath: str) -> List[Finding]:
     
     # Speed lane specific checks
     if 'qa-web-automation-peruri' in filepath or '/speed/' in filepath:
-        findings.extend(check_speed_path_structure(filepath))
+        findings.extend(check_speed_path_structure(filepath, content))
     
     # Test manager specific checks
     if 'test-manager' in filepath:
