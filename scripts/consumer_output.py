@@ -8,6 +8,7 @@ from urllib.request import Request, urlopen
 
 MANAGED_RULES = {"R4", "R4-SUGGEST", "R4-CONTRACT", "R4-MISSING", "R17", "R17-VACUOUS", "R23", "R27", "R28"}
 RULE = re.compile(r"(?<![A-Z0-9-])(R[0-9]+(?:-[A-Z]+)?|MR-FORMAT)(?![A-Z0-9-])", re.I)
+CONTEXT_NOTE = re.compile(r"^\s*[*_]*\(?\s*(?:Catatan|Note)[*_]*\s*:[*_]*[^\n]*", re.M | re.I)
 
 
 def explicit_static_branch_inventory(sources, detector, read_api=None, environ=None):
@@ -84,7 +85,7 @@ def finding_blocks(review):
         rest = re.sub(r"<details\b[^>]*>.*?</details>", "", body, flags=re.I | re.S)
         lines = [line for line in rest.splitlines() if line.strip() and line.strip() != "---"
                  and "**Status:**" not in line
-                 and not re.match(r"^\*?\((?:Catatan|Note):.*\)\*?$", line, re.I)
+                 and not CONTEXT_NOTE.match(line)
                  and not re.match(r"^[>\s*-]*(?:Tidak ada|No (?:findings?|issues?|blockers?|warnings?|suggestions?))\b", line, re.I)]
         result[match.group(1)].extend(details + (["\n".join(lines)] if lines else []))
     return result
@@ -125,7 +126,7 @@ def ignored_future_advice(text, rid=""):
 
 def normalize(review, inline, sources, detector, severity, guard, mr_context=None):
     """sources: (path, exact-head source, added line numbers), never patch fragments."""
-    context_notes = re.findall(r"^\*?\((?:Catatan|Note):.*\)\*?$", review, re.M | re.I)
+    context_notes = CONTEXT_NOTE.findall(review)
     aliases = {}
     for path, _, _ in sources:
         basename = path.rsplit("/", 1)[-1]
