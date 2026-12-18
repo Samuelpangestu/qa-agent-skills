@@ -44,7 +44,7 @@ This skill covers:
 
 ## Workflow
 
-1. **Select Skill to Test** — From the 13 available skills
+1. **Select Skill to Test** — From the 12 available skills
 2. **Generate Output** — Use skill to produce documents/specs/code
 3. **Verify Structure** — Check completeness and correctness of output
 4. **Verify Compliance** — Check if output complies with relevant rules
