@@ -823,3 +823,48 @@ Controlled objective remains2/2 zero AI-review BLOCKER/WARNING, both code0/0/0 B
 Confluence premerge full read-back matched: skill1315143769 v13; parent1315242094 v42. Local doctor749ms PASS; selected check195ms PASS1file. Document scanner baseline/updated both0B/4W/4S, no introduced findings; whitespace/JSON/new links pass.
 
 Evidence: docs/reports/peruri-approved-18dec2026/. PRs https://github.com/Samuelpangestu/qa-agent-skills/pull/197 and https://github.com/Samuelpangestu/qa-agent-skills/pull/198. Final publication state will be delivered in outbox+handoff+inbox, with no polling after delivery.
+
+
+# qa-skills-testing document-gap: BLOCKED on criteria decision
+
+Measured 18 December 2026: scanner main 21e45159865b137f79b52084b2c35c535e86bec6, fixtures archived at 143d173. Seven fixtures rescanned individually: detection **0/6**, control **0 findings**, summed subprocess time **1.180849s**. Raw per-fixture output: docs/reports/qa-skills-testing-document-gap-18dec2026/fixture-scan.json. Historical baseline 1.244s is preserved; no improved detection claimed. Status PARTIAL.
+
+## Decision for Pingu / Samuel
+
+The 19:35 approval covers old PR197 procedure proposals; this report does not request that approval again or modify PR197/198. The current task explicitly requires stopping for a document-criteria change.
+
+The six fixture labels describe methodology, workflow, scope/coverage, evidence, success criteria and checklist gaps, but are overlapping defects rather than isolated tests. The structural control contains invented MR !551–!554/checkmarks and a generic checklist claim. These cannot establish execution, traceability or real checklist updates. A detector that accepts those strings proves structure only. A detector that demands genuine execution evidence must mark the control unverified; calling it globally clean would fabricate validation.
+
+Concrete proposed boundary for confirmation: evaluate structural completeness separately from execution-evidence verification; report six per-gap outcomes with source anchors, and classify the existing control as structurally complete but execution UNVERIFIED. Preserve PARTIAL unless genuine referenced evidence is verified. Confirm whether to implement this boundary and create isolated per-gap controls before claiming 6/6. No new criteria, severity or detector implemented pending that decision.
+
+## Publication and protected scope
+
+Dedicated docs branch/PR only; no routine merge because criteria decision remains open. Confluence page 1315799042 read-back is attempted separately; no page update or sync claimed. GitLab fork discovery via `glab api --hostname git.inadigital.co.id projects/peruri-qa%2Fqa-agent-skills` returned HTTP404: identity/access unresolved; refs 1:1 UNVERIFIED, no mirror push attempted.
+
+No authorized independent backlog exists inside the one-skill scope after this criteria blocker; organic remains parked. No standby or polling job created. HB, nested repositories, developer MRs, protected refs/releases/artifacts and PR197/198 unchanged. Temporary extracted fixtures removed automatically. qa-web-automation-peruri final PASS remains subject to Samuel validation.
+
+Delivery: repository outbox + handoff + docs/inbox and Hermes mailbox copies; file delivery is not proof Pingu read it or external chat delivery.
+
+Fresh Confluence full read succeeded: page1315799042, snapshot v:11, PARTIAL; receipt and raw body archived alongside fixture-scan.json. No write performed.
+
+
+# qa-skills-testing: approved structural criteria and isolated controls
+
+Samuel approved the criteria boundary at 20:38 WIB on 18 December 2026. This report supersedes the earlier criteria blocker (preserved in historical-blocker.md). PR: https://github.com/Samuelpangestu/qa-agent-skills/pull/199.
+
+Implemented the six-row document rubric in the skill, separate execution verification and explicit classification of the old synthetic control as structurally complete / execution UNVERIFIED. Added 12 synthetic fixtures forming six isolated gap/control pairs. Each gap equals its control with exactly one substantive section deleted; hashes and source anchors are in isolated-audit.json.
+
+## Measured results and limits
+
+- Author skill-guided structural audit: 6/6 intended missing sections identified; 0/6 control structural false alarms. This is an authored, bounded rubric audit, not an independent reviewer/model validation or automated detector recall measurement.
+- Unchanged scripts/review.py on all 12 isolated fixtures: 0/6 gap detection, zero findings on six controls. Raw outputs in isolated-scanner.json. Automated document detection remains an explicit limitation; severity/detector untouched as instructed.
+- Original execution evidence VERIFIED: 0. All six controls execution UNVERIFIED; old illustrative !551–!554 control also execution UNVERIFIED. Skill status stays PARTIAL until original evidence is verified.
+- Historical overlapping seven-fixture run: 0/6, zero control findings, 1.180849s (fixture-scan.json). This result has not been relabeled as 6/6 automated detection.
+
+Validation: exact single-section deletion for each pair; inspection of substantive contents and control anchors; 12 individual code-scanner runs; git diff --check. No independent provider review claimed.
+
+## Publication
+
+Merge authorized after current-head checks green. Confluence page1315799042 must advance beyond v11 with the results above and retain PARTIAL. Fork discovery via glab API on git.inadigital.co.id returned 404/empty project search because that URL was the wrong host: .github/workflows/sync-peruri-qa-fork.yml identifies the real fork as https://github.com/peruri-qa/qa-agent-skills.git. GitLab glab API cannot serve a GitHub fork; use git ls-remote to compare its complete heads/tags map against origin after sync. No GitLab mirror created or remote rewritten.
+
+HB, nested consumer repos, developer MRs, PR197/198, severity/detector and v1.5.19 artifacts unchanged. No consumer dummy created. Organic parked. File handoff is not proof recipient read it. Final merge/Confluence/ref-parity receipts will be delivered through mailbox outbox+handoff+inbox.
