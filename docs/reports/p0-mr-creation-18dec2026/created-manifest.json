@@ -1,0 +1,26 @@
+[
+  {
+    "project": 501,
+    "iid": 766,
+    "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/766",
+    "branch": "dummy/p0-mr-creation-18dec2026-web",
+    "head": "144c64ebd6a62cff0de0f2f6eff9c79bf5f279ff",
+    "author": 123,
+    "createdAt": "2026-12-18T09:43:34.341Z",
+    "groundTruthCommit": "2d6dede",
+    "createdByThisThread": true,
+    "controlled": true
+  },
+  {
+    "project": 281,
+    "iid": 592,
+    "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/592",
+    "branch": "dummy/p0-mr-creation-18dec2026-api",
+    "head": "50fad37a8a58d84aa63e1ecfe4ec05289013957d",
+    "author": 123,
+    "createdAt": "2026-12-18T09:43:35.901Z",
+    "groundTruthCommit": "2d6dede",
+    "createdByThisThread": true,
+    "controlled": true
+  }
+]
