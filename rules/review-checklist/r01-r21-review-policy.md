@@ -84,6 +84,7 @@ login or expose credential values to establish either case.
 - **Severity:** SUGGESTION
 - **Aturan:** Execution tag lengkap dengan registry tidak tersedia = SUGGESTION untuk verifikasi kontrak. Jangan invent contract key dari nama folder.
 - **Cara patuh:** Hormati penjelasan reviewer/author. Hanya tag yang benar-benar hilang yang bisa mendukung blocker missing-tag; inspeksi skenario yang berubah dan tag-nya.
+- **Penempatan:** Bila satu-satunya gap adalah registry tidak tersedia, pertahankan saran verifikasi sebagai konteks MR (SUGGESTION), bukan pelanggaran kode atau inline pada tag yang belum terbukti salah. Missing tag atau mismatch yang terbukti tetap menjadi temuan kode sesuai rule dan severity-nya.
 
 ### R6: VU Sizing & Performance Parameters
 - **Severity:** SUGGESTION

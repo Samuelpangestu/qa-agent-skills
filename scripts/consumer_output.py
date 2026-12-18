@@ -84,7 +84,7 @@ def finding_blocks(review):
         rest = re.sub(r"<details\b[^>]*>.*?</details>", "", body, flags=re.I | re.S)
         lines = [line for line in rest.splitlines() if line.strip() and line.strip() != "---"
                  and "**Status:**" not in line
-                 and not re.match(r"^\*?\(Catatan:.*marker redaksi.*dikecualikan", line, re.I)
+                 and not re.match(r"^\*?\((?:Catatan|Note):.*\)\*?$", line, re.I)
                  and not re.match(r"^[>\s*-]*(?:Tidak ada|No (?:findings?|issues?|blockers?|warnings?|suggestions?))\b", line, re.I)]
         result[match.group(1)].extend(details + (["\n".join(lines)] if lines else []))
     return result
@@ -125,6 +125,7 @@ def ignored_future_advice(text, rid=""):
 
 def normalize(review, inline, sources, detector, severity, guard, mr_context=None):
     """sources: (path, exact-head source, added line numbers), never patch fragments."""
+    context_notes = re.findall(r"^\*?\((?:Catatan|Note):.*\)\*?$", review, re.M | re.I)
     aliases = {}
     for path, _, _ in sources:
         basename = path.rsplit("/", 1)[-1]
@@ -200,7 +201,13 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
                     used_public_fields = bool(names) and all(re.search(
                         r"\bpublic\s+\w+\s+\w+\([^)]*\)\s*\{\s*return\s+"
                         + re.escape(name) + r"\s*;", code) for name in names)
-            if "[TEST-EVIDENCE]" in block and rid not in {"R3", "R14"}:
+            registry_context = (rid == "R5"
+                                and re.search(r"registry.*(?:tidak tersedia|unavailable|not available)", block, re.I)
+                                and not re.search(r"missing.*tag|tag.*hilang|mismatch|tidak cocok", block, re.I))
+            if registry_context:
+                metadata.append(re.sub(r"(<summary[^>]*>)", r"\1[R5] SUGGESTION · ", block, count=1))
+                excluded_locations.append(block)
+            elif "[TEST-EVIDENCE]" in block and rid not in {"R3", "R14"}:
                 metadata.append(block)
             elif cosmetic:
                 # Cosmetic rule advice belongs inline, outside summary code metrics.
@@ -330,6 +337,8 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
                                      + html.escape(finding.evidence) + '\n\n'
                                      + html.escape(finding.impact) + '\n</details>')
     review = render(review, blocks)
+    if context_notes:
+        review += '\n\n### Review context (not code findings)\n\n' + '\n\n'.join(context_notes)
     if metadata:
         review += '\n\n### MR metadata (excluded from code findings)\n\n' + '\n\n'.join(metadata)
     review = re.sub(r'(?m)^([*-]?\s*(?:\*\*)?(?:Code )?Findings(?:\*\*)?:\s*)\d+',

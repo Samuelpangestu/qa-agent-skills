@@ -15,7 +15,7 @@ class PublicationTests(unittest.TestCase):
         guard = SimpleNamespace(strip_ungrounded_recommendations=lambda text, _: (text, []),
                                 ungrounded_suggestion_reason=lambda *args: None)
         item = dict(path=path, line=1, title=title, body=title, severity='suggestion')
-        return contract.normalize(summary, [item], [(path, source, set(range(1, len(source.splitlines()) + 1)))],
+        return contract.normalize(summary, [item] if title else [], [(path, source, set(range(1, len(source.splitlines()) + 1)))],
                                   review, severity_table, guard)
 
     def test_ambient_hypothetical_wording_is_excluded_without_runtime_evidence(self):
@@ -42,7 +42,8 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(len(blocks['BLOCKER']), 1)
         self.assertEqual(blocks['SUGGESTION'], [])
         self.assertEqual([(f['rule_id'], f['severity']) for f in inline], [('R10-CRED', 'blocker')])
-        self.assertNotIn('Catatan:', result)
+        self.assertIn('Review context (not code findings)', result)
+        self.assertIn('Catatan:', result)
 
     def test_newline_claim_is_checked_against_exact_source(self):
         title = '[STATIC-CHECK] Missing Newline at End of File'
@@ -72,6 +73,39 @@ class PublicationTests(unittest.TestCase):
         self.assertFalse(any(contract.finding_blocks(result).values()))
         result, inline = self.normalize('public class CaseTest {void run() {try {work();} catch (Exception e) {}}}\n', summary, title, 'Case.java')
         self.assertEqual([(f['rule_id'], f['severity']) for f in inline], [('R23', 'warning')])
+
+    def test_exemption_note_wording_does_not_inflate_finding_counts(self):
+        for note in (
+            'Catatan: Nilai marker redaksi secara eksplisit dikecualikan.',
+            'Catatan: Marker [PASSWORD_QUOTED_REDACTED] adalah redaksi gateway dan secara eksplisit dikecualikan dari aturan R10-CRED BLOCKER.',
+            'Note: Gateway redaction markers are explicitly exempt from R10-CRED.',
+            'Note: Exempt gateway redaction marker, not a literal credential.',
+            'Catatan: Query menggunakan parameterized query sehingga aman dari SQL injection (R26). Ambient declaration valid dan tidak dilaporkan sebagai ReferenceError.',
+        ):
+            with self.subTest(note=note):
+                summary = '### BLOCKER\n*(' + note + ')*\n'
+                result, inline = self.normalize("export const password = 'public-synthetic-credential';", summary, '')
+                self.assertEqual(len(contract.finding_blocks(result)['BLOCKER']), 1)
+                self.assertEqual([(f['rule_id'], f['severity']) for f in inline], [('R10-CRED', 'blocker')])
+                self.assertIn(note, result)
+        # Actual non-details model findings are still retained.
+        summary = '### WARNING\n[R15] case.spec.ts:1 Action locator is not unique.\n'
+        self.assertEqual(len(contract.finding_blocks(summary)['WARNING']), 1)
+
+    def test_r5_unavailable_registry_advice_is_preserved_as_mr_context(self):
+        title = '[TESTING] Verifikasi Execution Tag'
+        summary = ('### SUGGESTION\n<details><summary>' + title + ' - case.spec.ts:1</summary>'
+                   'Registry kontrak tidak tersedia. Sesuai aturan R5, verifikasi kontrak.</details>')
+        result, inline = self.normalize('// clean fixture\n', summary, title)
+        self.assertFalse(any(contract.finding_blocks(result).values()))
+        self.assertEqual(inline, [])
+        self.assertIn('Registry kontrak tidak tersedia', result.split('### MR metadata')[1])
+        self.assertIn('[R5] SUGGESTION', result.split('### MR metadata')[1])
+        for body in ('[R4-MISSING] Missing execution tag with proven contract.',
+                     '[R5] Registry unavailable but proven tag mismatch.'):
+            summary = '### SUGGESTION\n<details><summary>' + body + '</summary>case.spec.ts:1</details>'
+            result, _ = self.normalize('// source\n', summary, body)
+            self.assertTrue(any(contract.finding_blocks(result).values()))
 
 
 if __name__ == '__main__':
