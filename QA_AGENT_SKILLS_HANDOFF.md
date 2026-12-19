@@ -880,6 +880,37 @@ Evidence accepted by Samuel: v1.5.21 retest triggered AI review on 4/4 controlle
 Source: [PR200](https://github.com/Samuelpangestu/qa-agent-skills/pull/200), [varied evidence](docs/reports/peruri-varied-18dec2026/REPORT.md). No detector, severity or behaviour changes.
 
 
+## P1 document scanner draft — 19 December 2026
+
+# Document scanner measurement — 19 December 2026
+
+Status: PARTIAL/HOLD; draft implementation, STOP-MERGE for rubric interpretation confirmation by Samuel through Pingu.
+
+Actual subprocess execution detected 6/6 frozen isolated missing sections, with 0/6 paired control false positives. Controls represent **one distinct control repeated in six pairs**, not six independent clean documents. Ground truth frozen before measurement in d514e48; all 12 source hashes unchanged. Per-requirement source anchors and raw commands/stdout/exit/duration are in execution.json. Missing-section anchors identify document start; the independent review supplies paired control section anchors.
+
+The new explicit command is `python3 scripts/document_scanner.py <plan.md>`. It is a bounded English Markdown template scanner with lexical content checks, not general semantic validation. Existing code scanner scripts/review.py and severity remain unchanged. Exit 1 means structural gaps; exit 0 means structure present, never original execution verified. Empty/TBD/TODO/N/A/placeholder and fenced-heading controls, filename independence and frozen fixture/hash checks pass in two unittest methods (multiple subcases).
+
+Claude QA / claude-opus-5-5 independently inspected all 12 source documents without running scanner: 6/6 intended omissions, 0/6 paired false alarms, all execution UNVERIFIED. Actual executed model confirmed by T3. This differs from parent Codex / gpt-6.1-sol. Reviewer notes section-scoped versus document-wide content ambiguity: evidence-gap still references its record in checklist, methodology-gap still describes actions in workflow. The implementation currently interprets the named sections literally. No rubric/flow change is made. STOP-MERGE pending Samuel confirmation of that interpretation; frozen labels are not changed after measurement.
+
+Synthetic control execution stays 0/6 VERIFIED; old !551–!554 remain UNVERIFIED. Actual scanner execution is bound to scanner and source hashes and does not certify a consumer run. Previously verified business COTS.DEPLOY.001 1/1 is historical separate evidence, not re-executed here. Final skill PASS requires Samuel validation. No organic denominator is blended.
+
+Next: publish draft PR and Confluence read-back with HOLD; merge SHA/base-main and postmerge fork verification cannot be produced before the interpretation hold resolves. Continue independent routine backlog while held.
+
+Publication: draft PR205 https://github.com/Samuelpangestu/qa-agent-skills/pull/205; Confluence qa-skills-testing v15 and parent v49 read back successfully (confluence-receipt.json). Legacy autonomy trigger no longer targets aea5769e; current configured target mcp:252feb38-aea4-4e5f-97d1-069b0e34910b. No cron edit needed for the requested stale-target condition. Shared MR guideline references confirmed in both skills; QA Platform configuration remains source of Module-Submodule and DO NOT MERGE marker is preserved.
+
+Local broader validation: 143 phase3 detector tests PASS; 22 review-flow guideline/marker tests PASS; 2 document scanner methods PASS. CI now includes document scanner regression step. Head c389ba0 prior to receipt-only publication.
+
+
+# Backlog reconciliation — 19 December 2026
+
+Consumer main pins confirmed v1.5.21 in 2/2 repositories, through concurrent changes not attributed to our MRs. Own superseded 501!774 /281!598 closed UNMERGED with state readback; branches retained. Both MR pipelines success (17943/17944), both review job traces report v1.5.21. Main file commits db7735ab9cfecf790563fc34e7c5fc46ee9b26bf /010a49c0b220ef06a4a01925e535598b6b2e3ba3. Reconciliation JSON records provenance and outcomes.
+
+Organic read-only audit: 13 candidates, 0 eligible exact-current-head v1.5.21 reviews, 0 adjudicated findings; 74 GET requests, stable heads, no individual281!466 request. Target10 eligible MRs/50 findings remains unmet; quality unmeasured. Four pin MRs excluded from organic denominator.
+
+R17/R4 PR206 merged after3/3checks at8ea1ecb511b790136c7b24d523cacbd4f4ac9ae4, head d4528a25d4fcc2d1e3fd0448fa786871285b03bd verified ancestor origin/main. Scanner PR205 remains draft STOP-MERGE pending section-scoped rubric interpretation confirmation. No final PASS.
+
+Postmerge PR206 fork comparison: 233/233 advertised heads/tags refs identical, diff0; both main refs8ea1ecb511b790136c7b24d523cacbd4f4ac9ae4 at2026-12-19T03:36:46Z. This snapshot precedes subsequent receipt-only pushes.
+
 ## 19 Dec 2026 — authorized backlog continuation
 
 
@@ -905,3 +936,8 @@ Baseline actual audit: 13 organic candidates, zero available exact-current-head 
 Organic quality and accuracy remain unmeasured. Target >=10 eligible organic MRs / >=50 adjudicated findings is unmet. Controlled findings are never added to organic denominator. No final skill PASS; Samuel validation remains required.
 
 Fresh audit completed 2026-12-19T03:44:27.369850+00:00: 13 candidates, 0 eligible MRs, 0 eligible reviews, 0 adjudicated findings. All 13 head/state rereads stable: True.
+
+
+## Samuel decision — 19 December 2026 10:53 WIB
+
+Section-scoped literal interpretation approved; prior rubric STOP-MERGE resolved. PR205 may merge after refreshed3/3green checks. Status remains PARTIAL/HOLD pending Samuel final validation. Frozen labels/fixtures unchanged.

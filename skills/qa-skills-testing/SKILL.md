@@ -65,6 +65,10 @@ Approved by Samuel, 18 December 2026 20:38 WIB. Evaluate document structure sepa
 | criteria | Success Criteria gives a measurable detection/control target | No measurable target |
 | checklist | Checklist Update maps a test case to its recorded outcome | No checklist mapping |
 
+Samuel confirmed on 19 December 2026 10:53 WIB: apply these requirements literally within each named section (section-scoped). Content in another section does not satisfy a missing required section.
+
+Run the bounded document scanner with `python3 scripts/document_scanner.py <plan.md>`; JSON reports per-requirement source anchors and a separate execution verification result. Exit 1 indicates structural gaps, exit 0 indicates no structural gaps under the supported template; neither certifies original execution.
+
 For each gap, compare an isolated missing-section fixture against its complete control. Keep every other section byte-identical, record the absent section, source line anchors, outcome and control outcome. Empty headings and placeholders do not satisfy a structural requirement. A six-fixture structural audit is not general document-detector accuracy.
 
 Execution verification is a separate result: inspect original referenced run/review records, exact tested revision, command/scope, outcomes and checklist updates before marking VERIFIED. Synthetic links, illustrative MR numbers, checkmarks and uninspected claims remain UNVERIFIED even when all structural requirements pass. Missing evidence structure is a gap; declared synthetic evidence is structurally present but execution UNVERIFIED. Do not infer genuine execution from a populated heading.
