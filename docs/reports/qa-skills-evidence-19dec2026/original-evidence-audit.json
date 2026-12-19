@@ -1,0 +1,10 @@
+{
+  "original_business_records_verified": 1,
+  "business_cases_verified": 1,
+  "test_duration_ms": 1845,
+  "runner_duration_ms": 7437.999,
+  "raw_stats_match_published_summary": true,
+  "scope": "existing COTS.DEPLOY.001 evidence only; not qa-skills-testing synthetic control execution",
+  "synthetic_controls_execution_verified": 0,
+  "new_live_runs": 0
+}

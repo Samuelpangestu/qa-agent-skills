@@ -1,0 +1,12 @@
+{
+  "kind": "read-only verification of archived genuine business execution; not new live run or qa-skills-testing control execution",
+  "source_revision": "46d888c5a497b1e32829f2a0c04733d5d79e24e3",
+  "spec": "tests/speed/inadigital/cots/peruri-deploy/login/login-success.spec.ts",
+  "expected_spec_sha256": "b31c6621420feaa7bb24ca503f0374dcc9b3e961cbde2390d46e0408a856fcc5",
+  "observed_spec_sha256": "b31c6621420feaa7bb24ca503f0374dcc9b3e961cbde2390d46e0408a856fcc5",
+  "source_hash_matches": true,
+  "original_record_path": "/private/tmp/peruri-business-approved-18dec2026/result.json",
+  "original_record_sha256": "8ddde5da171a42f33f1c7a759d1c9aae2a46fefce5925e7fa2c28e636609381f",
+  "archived_record_path": "docs/reports/peruri-approved-18dec2026/business-login-pass.json",
+  "caveat": "This evidence belongs to Peruri COTS.DEPLOY.001; cannot be substituted for six synthetic document controls or global qa-skills-testing PASS."
+}
