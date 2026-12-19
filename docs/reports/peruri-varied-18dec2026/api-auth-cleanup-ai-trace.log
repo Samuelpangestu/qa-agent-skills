@@ -1,0 +1,58 @@
+2026-12-18T14:00:49.547828Z 00O [0KRunning with gitlab-runner 18.11.2 (68229485)[0;m
+2026-12-18T14:00:49.547843Z 00O [0K  on qa-k6-[MASKED]-1 7FpgMrejU, system ID: s_681eadfac603[0;m
+2026-12-18T14:00:49.547876Z 00O section_start:1797602449:prepare_executor
+2026-12-18T14:00:49.547877Z 00O+[0K[0K[36;1mPreparing the "shell" executor[0;m[0;m
+2026-12-18T14:00:49.547955Z 00O [0KUsing Shell (bash) executor...[0;m
+2026-12-18T14:00:49.547958Z 00O section_end:1797602449:prepare_executor
+2026-12-18T14:00:49.547958Z 00O+[0Ksection_start:1797602449:prepare_script
+2026-12-18T14:00:49.548109Z 00O+[0K[0K[36;1mPreparing environment[0;m[0;m
+2026-12-18T14:00:49.556821Z 01O Running on qa-k6-[MASKED]-1...
+2026-12-18T14:00:49.558540Z 00O section_end:1797602449:prepare_script
+2026-12-18T14:00:49.558543Z 00O+[0Ksection_start:1797602449:get_sources
+2026-12-18T14:00:49.559022Z 00O+[0K[0K[36;1mGetting source from Git repository[0;m[0;m
+2026-12-18T14:00:49.591516Z 01O [32;1mGitaly correlation ID: 01MA4Q95W7VPVX555SAB8TXCAB[0;m
+2026-12-18T14:00:49.597040Z 01O [32;1mFetching changes with git depth set to 20...[0;m
+2026-12-18T14:00:49.598485Z 01O Reinitialized existing Git repository in /home/gitlab-runner/builds/7FpgMrejU/0/qa/api-test-automation/.git/
+2026-12-18T14:00:49.855247Z 01O [32;1mChecking out 97b3a096 as detached HEAD (ref is refs/merge-requests/593/head)...[0;m
+2026-12-18T14:00:49.865872Z 01O Removing .ai-review/
+2026-12-18T14:00:49.868451Z 01O [32;1mSkipping Git submodules setup[0;m
+2026-12-18T14:00:49.868902Z 00O section_end:1797602449:get_sources
+2026-12-18T14:00:49.868905Z 00O+[0Ksection_start:1797602449:step_script
+2026-12-18T14:00:49.871991Z 00O+[0K[0K[36;1mExecuting "step_script" stage of the job script[0;m[0;m
+2026-12-18T14:00:49.891537Z 01O [32;1m$ python3 -m pip install --quiet --break-system-packages requests urllib3[0;m
+2026-12-18T14:00:50.210928Z 01E WARNING: Skipping /usr/lib/python3.12/dist-packages/dotenv_cli-3.2.2.dist-info due to invalid metadata entry 'name'
+2026-12-18T14:00:50.459503Z 01E WARNING: Skipping /usr/lib/python3.12/dist-packages/dotenv_cli-3.2.2.dist-info due to invalid metadata entry 'name'
+2026-12-18T14:00:50.506145Z 01O [32;1m$ if [ -z "$GITLAB_TOKEN" ] || [ -z "$GITHUB_TOKEN" ] || \ # collapsed multi-line command[0;m
+2026-12-18T14:00:50.507786Z 01O Downloading centralized AI review resources from api-test-core (main)...
+2026-12-18T14:00:50.507791Z 01O QA rules version: v1.5.19
+2026-12-18T14:00:50.507795Z 01O   → Downloading AI review prompt...
+2026-12-18T14:00:50.946697Z 01O   → Downloading AI review script...
+2026-12-18T14:00:51.365037Z 01O   → Downloading AI review config...
+2026-12-18T14:00:51.991476Z 01O   → Downloading inline review helper (inline comments + suggestions)...
+2026-12-18T14:00:52.404579Z 01O   → Downloading centralized QA rules fetcher...
+2026-12-18T14:00:52.881999Z 01O ✅ Resources downloaded successfully
+2026-12-18T14:00:52.882009Z 01O 
+2026-12-18T14:00:53.016426Z 01O Starting AI review for MR !593
+2026-12-18T14:00:53.309955Z 01O Files changed: 2
+2026-12-18T14:00:53.409951Z 01O Loading AI review prompt from: /home/gitlab-runner/builds/7FpgMrejU/0/qa/api-test-automation/.ai-review/ai_mr_api_automation_prompt.md
+2026-12-18T14:00:54.834985Z 01O QA rules: qa-agent-skills@v1.5.19 (10 rule card(s), 4 knowledge entrie(s))
+2026-12-18T14:00:56.107283Z 01O Analyzing with configured AI provider...
+2026-12-18T14:00:56.107476Z 01O Loading AI review prompt from: /home/gitlab-runner/builds/7FpgMrejU/0/qa/api-test-automation/.ai-review/ai_mr_api_automation_prompt.md
+2026-12-18T14:00:56.859919Z 01O QA rules: qa-agent-skills@v1.5.19 (10 rule card(s), 4 knowledge entrie(s))
+2026-12-18T14:00:56.860246Z 01O AI review provider (primary): [MASKED]
+2026-12-18T14:00:56.860258Z 01O AI review base URL: [MASKED]/chat/completions
+2026-12-18T14:00:56.860262Z 01O AI review model chain: [MASKED]
+2026-12-18T14:00:56.860267Z 01O Attempt 1/1: Using model '[MASKED]'
+2026-12-18T14:02:27.589920Z 01O Success with model: [MASKED]
+2026-12-18T14:02:27.591712Z 01O Hid ungrounded Code Rekomendasi: nama `ORDER_WAIT_MS`
+2026-12-18T14:02:28.295727Z 01O Threads: 0 existing, 0 kept, 0 to replace (full refresh)
+2026-12-18T14:02:28.296160Z 01O Merged inline finding into one comment: [R4] Hardcoded Thread.sleep() without polling loop -> Hardcoded Thread.sleep tanpa konstanta
+2026-12-18T14:02:28.296305Z 01O Inline findings: 3 placed, 0 kept in summary only
+2026-12-18T14:02:29.126523Z 01O Posting new MR note before removing the previous review...
+2026-12-18T14:02:29.294411Z 01O AI review completed
+2026-12-18T14:02:29.311309Z 00O section_end:1797602549:step_script
+2026-12-18T14:02:29.311316Z 00O+[0Ksection_start:1797602549:cleanup_file_variables
+2026-12-18T14:02:29.312083Z 00O+[0K[0K[36;1mCleaning up project directory and file based variables[0;m[0;m
+2026-12-18T14:02:29.330237Z 00O section_end:1797602549:cleanup_file_variables
+2026-12-18T14:02:29.330242Z 00O+[0K
+2026-12-18T14:02:29.330327Z 00O [32;1mJob succeeded[0;m

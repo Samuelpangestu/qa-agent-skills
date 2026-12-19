@@ -1,0 +1,107 @@
+{
+  "id": 19647,
+  "iid": 594,
+  "project_id": 281,
+  "title": "test(Modul Testing-Submodul Testing): TEST api-contract-fixed (DO NOT MERGE)",
+  "description": "## Summary\nControlled review lab api-contract-fixed, requested by Samuel 18 Dec 20:49 WIB. DO NOT MERGE. Synthetic identities only; no business requirements claimed.\n\n## Changes\n- Isolated order workflow/contract coverage.\n- Ground truth written before review; frozen SHA256 8ba917410cc13df684ecc1f570ad1d203bde3561eed074cac47de33dc67489a0.\n- Test identities DUMMY-VAR are lab IDs, no registry or live environment claim.\n\n## Test Result\nMaven JUnit: initial status assertion failed (expected 200, actual 404); corrected expectation to 404. Final full local fixture: 2 passed, 0 failed. See api-before-fix.json and api-after-fix.json.\nTested source is byte-identical to this commit: `064c1c04604ae55aa5ae1912779b2e33ca73fbff`. Commands/results are embedded below where applicable; no full repository regression claimed.\n\n## Screenshots\nNo production UI changed. Local setContent mock fixture only; browser assertions in evidence. API/docs screenshot not applicable.\n\n## Review status\nDummy will be closed unmerged by its creator after evidence capture. Human approvals intentionally not requested.\n\n<details><summary>Actual local execution evidence</summary>\n\n```json\n{\n  \"api-before-fix.json\": {\n    \"command\": [\n      \"mvn\",\n      \"-q\",\n      \"-Dtest=OrderContractTest\",\n      \"test\"\n    ],\n    \"exit_code\": 1,\n    \"seconds\": 3.394,\n    \"stdout\": \"[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.237 s <<< FAILURE! -- in inadigital.reviewlab.OrderContractTest\\n[ERROR] inadigital.reviewlab.OrderContractTest.rejectsMissingOrderAndReturnsErrorContract -- Time elapsed: 0.228 s <<< FAILURE!\\norg.opentest4j.AssertionFailedError: Missing order returns 404 ==> expected: <200> but was: <404>\\n\\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\\n\\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\\n\\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\\n\\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)\\n\\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)\\n\\tat inadigital.reviewlab.OrderContractTest.rejectsMissingOrderAndReturnsErrorContract(OrderContractTest.java:24)\\n\\tat java.base/java.lang.reflect.Method.invoke(Method.java:569)\\n\\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1511)\\n\\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1511)\\n\\n[ERROR] Failures: \\n[ERROR]   OrderContractTest.rejectsMissingOrderAndReturnsErrorContract:24 Missing order returns 404 ==> expected: <200> but was: <404>\\n[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0\\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project p0-contract: There are test failures.\\n[ERROR] \\n[ERROR] Please refer to /private/tmp/peruri-varied-18dec2026/api/target/surefire-reports for the individual test results.\\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\\n[ERROR] -> [Help 1]\\n[ERROR] \\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\\n[ERROR] \\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\\n\",\n    \"stderr\": \"\"\n  },\n  \"api-after-fix.json\": {\n    \"command\": [\n      \"mvn\",\n      \"-q\",\n      \"-Dtest=OrderContractTest,OrderAuthorizationTest\",\n      \"test\"\n    ],\n    \"exit_code\": 0,\n    \"seconds\": 2.043,\n    \"stdout\": \"\",\n    \"stderr\": \"\"\n  }\n}\n```\n</details>",
+  "state": "opened",
+  "created_at": "2026-12-18T13:59:46.334Z",
+  "updated_at": "2026-12-18T13:59:46.395Z",
+  "merged_by": null,
+  "merge_user": null,
+  "merged_at": null,
+  "closed_by": null,
+  "closed_at": null,
+  "target_branch": "main",
+  "source_branch": "dummy/peruri-varied-20261218-api-contract-fixed",
+  "user_notes_count": 0,
+  "upvotes": 0,
+  "downvotes": 0,
+  "author": {
+    "id": 123,
+    "username": "samuel.gonggom",
+    "public_email": "",
+    "name": "Samuel Pangestu G Tobing",
+    "state": "active",
+    "locked": false,
+    "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+    "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+  },
+  "assignees": [
+    {
+      "id": 123,
+      "username": "samuel.gonggom",
+      "public_email": "",
+      "name": "Samuel Pangestu G Tobing",
+      "state": "active",
+      "locked": false,
+      "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+      "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+    }
+  ],
+  "assignee": {
+    "id": 123,
+    "username": "samuel.gonggom",
+    "public_email": "",
+    "name": "Samuel Pangestu G Tobing",
+    "state": "active",
+    "locked": false,
+    "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+    "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+  },
+  "reviewers": [],
+  "source_project_id": 281,
+  "target_project_id": 281,
+  "labels": [
+    "New Test"
+  ],
+  "draft": false,
+  "imported": false,
+  "imported_from": "none",
+  "work_in_progress": false,
+  "milestone": null,
+  "merge_when_pipeline_succeeds": false,
+  "merge_status": "checking",
+  "detailed_merge_status": "preparing",
+  "merge_after": null,
+  "sha": "064c1c04604ae55aa5ae1912779b2e33ca73fbff",
+  "merge_commit_sha": null,
+  "squash_commit_sha": null,
+  "discussion_locked": null,
+  "should_remove_source_branch": null,
+  "force_remove_source_branch": false,
+  "prepared_at": null,
+  "reference": "!594",
+  "references": {
+    "short": "!594",
+    "relative": "!594",
+    "full": "qa/api-test-automation!594"
+  },
+  "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/594",
+  "time_stats": {
+    "time_estimate": 0,
+    "total_time_spent": 0,
+    "human_time_estimate": null,
+    "human_total_time_spent": null
+  },
+  "squash": true,
+  "squash_on_merge": true,
+  "task_completion_status": {
+    "count": 0,
+    "completed_count": 0
+  },
+  "has_conflicts": false,
+  "blocking_discussions_resolved": true,
+  "subscribed": true,
+  "changes_count": null,
+  "latest_build_started_at": null,
+  "latest_build_finished_at": null,
+  "first_deployed_to_production_at": null,
+  "pipeline": null,
+  "head_pipeline": null,
+  "diff_refs": null,
+  "merge_error": null,
+  "user": {
+    "can_merge": true
+  }
+}

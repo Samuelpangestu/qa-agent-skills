@@ -1,0 +1,40 @@
+[
+  {
+    "suite": {
+      "{http://www.w3.org/2001/XMLSchema-instance}noNamespaceSchemaLocation": "https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd",
+      "version": "3.0",
+      "name": "inadigital.reviewlab.OrderContractTest",
+      "time": "0.158",
+      "tests": "1",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0"
+    },
+    "cases": [
+      {
+        "name": "rejectsMissingOrderAndReturnsErrorContract",
+        "classname": "inadigital.reviewlab.OrderContractTest",
+        "time": "0.157"
+      }
+    ]
+  },
+  {
+    "suite": {
+      "{http://www.w3.org/2001/XMLSchema-instance}noNamespaceSchemaLocation": "https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd",
+      "version": "3.0",
+      "name": "inadigital.reviewlab.OrderAuthorizationTest",
+      "time": "0.033",
+      "tests": "1",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0"
+    },
+    "cases": [
+      {
+        "name": "buildsAuthorizationAndRunsCleanup",
+        "classname": "inadigital.reviewlab.OrderAuthorizationTest",
+        "time": "0.024"
+      }
+    ]
+  }
+]

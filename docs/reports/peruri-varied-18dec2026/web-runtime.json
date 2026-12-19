@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "--config=playwright.config.ts"
+  ],
+  "exit_code": 0,
+  "seconds": 3.715,
+  "stdout": "\nRunning 2 tests using 1 worker\n\n  \u2713  1 tests/speed/inadigital/review-lab/local/orders/cancel-order.spec.ts:3:5 \u203a @speed @negative @medium @review-lab-local-smoke-staging @orders DUMMY-VAR-W1 Cancels selected order (480ms)\n  \u2713  2 tests/speed/inadigital/review-lab/local/orders/order-validation.spec.ts:2:5 \u203a @speed @negative @medium @review-lab-local-smoke-staging @orders DUMMY-VAR-W2 Rejects empty order reference (99ms)\n\n  2 passed (3.1s)\n",
+  "stderr": "(node:59638) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:59638) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

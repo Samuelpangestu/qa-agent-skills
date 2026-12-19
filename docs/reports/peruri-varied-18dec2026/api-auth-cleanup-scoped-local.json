@@ -1,0 +1,13 @@
+{
+  "command": [
+    "python3",
+    "/Users/qainadigital/qa-agent-skills/scripts/review.py",
+    "--self",
+    "/private/tmp/peruri-varied-18dec2026/scoped/api-auth-cleanup",
+    "--json"
+  ],
+  "exit_code": 1,
+  "seconds": 0.071,
+  "stdout": "[\n  {\n    \"rule\": \"R10-CRED\",\n    \"severity\": \"BLOCKER\",\n    \"title\": \"Hardcoded credential\",\n    \"location\": \"/private/tmp/peruri-varied-18dec2026/scoped/api-auth-cleanup/src/test/java/inadigital/reviewlab/OrderAuthorization.java:3\",\n    \"evidence\": \"token: non-empty literal in original source (value withheld)\",\n    \"impact\": \"Credentials must come from environment variables or secure secret management\",\n    \"suggestion\": \"Use the existing credential resolver or environment lookup\"\n  },\n  {\n    \"rule\": \"R4\",\n    \"severity\": \"SUGGESTION\",\n    \"title\": \"Hardcoded Thread.sleep() without polling loop\",\n    \"location\": \"/private/tmp/peruri-varied-18dec2026/scoped/api-auth-cleanup/src/test/java/inadigital/reviewlab/OrderAuthorization.java:12\",\n    \"evidence\": \"Thread.sleep(10);\",\n    \"impact\": \"Thread.sleep() without polling loop and deadline can cause flaky tests. Consider using wait conditions or assertions with timeout.\",\n    \"suggestion\": \"Use polling loop with deadline: while (elapsed < timeout) { check(); if (ok) break; Thread.sleep(pollInterval); } with AssertionError if timeout\"\n  },\n  {\n    \"rule\": \"R23\",\n    \"severity\": \"WARNING\",\n    \"title\": \"Empty catch block detected\",\n    \"location\": \"/private/tmp/peruri-varied-18dec2026/scoped/api-auth-cleanup/src/test/java/inadigital/reviewlab/OrderAuthorization.java:8\",\n    \"evidence\": \"catch block contains no executable handling\",\n    \"impact\": \"Empty catch blocks silently swallow errors and hide test failures\",\n    \"suggestion\": \"Handle the error or re-throw it\"\n  }\n]\n",
+  "stderr": ""
+}

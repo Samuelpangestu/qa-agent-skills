@@ -1,0 +1,27 @@
+{
+  "id": "8bd4e4f5ee734b119a17f31db01e9ef5b3e5f563",
+  "short_id": "8bd4e4f5",
+  "created_at": "2026-12-18T20:59:27.000+07:00",
+  "parent_ids": [
+    "9077f157c8f902b34756d67e1ef598973f5df35f"
+  ],
+  "title": "test(review-lab): exercise web-docs",
+  "message": "test(review-lab): exercise web-docs",
+  "author_name": "Samuel Pangestu G Tobing",
+  "author_email": "samuel.gonggom@inadigital.co.id",
+  "authored_date": "2026-12-18T20:59:27.000+07:00",
+  "committer_name": "Samuel Pangestu G Tobing",
+  "committer_email": "samuel.gonggom@inadigital.co.id",
+  "committed_date": "2026-12-18T20:59:27.000+07:00",
+  "trailers": {},
+  "extended_trailers": {},
+  "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/commit/8bd4e4f5ee734b119a17f31db01e9ef5b3e5f563",
+  "stats": {
+    "additions": 3,
+    "deletions": 0,
+    "total": 3
+  },
+  "status": null,
+  "project_id": 501,
+  "last_pipeline": null
+}

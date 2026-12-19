@@ -1,0 +1,115 @@
+{
+  "written_at": "2026-12-18T13:59:03.614041+00:00",
+  "status": "PRE-REVIEW; no MR created yet",
+  "expected_code_totals": {
+    "BLOCKER": 1,
+    "WARNING": 2,
+    "SUGGESTION": 2
+  },
+  "cases": [
+    {
+      "key": "web-multifile",
+      "project": 501,
+      "files": {
+        "tests/speed/inadigital/review-lab/local/orders/order-fixture.ts": "import type { Page } from '@playwright/test';\nexport async function openOrders(page: Page): Promise<void> {\n  await page.setContent(`<h1>Orders</h1><table><tr><td>Order A</td><td><button onclick=\"document.querySelector('[role=status]').textContent='Order A cancelled'\">Cancel</button></td></tr><tr><td>Order B</td><td><button>Cancel</button></td></tr></table><p role=\"status\">Ready</p>`);\n}\n",
+        "tests/speed/inadigital/review-lab/local/orders/cancel-order.spec.ts": "import { test, expect } from '@playwright/test';\nimport { openOrders } from './order-fixture';\ntest('@speed @negative @medium @review-lab-local-smoke-staging @orders DUMMY-VAR-W1 Cancels selected order', async ({ page }) => {\n  await openOrders(page);\n  await page.getByRole('button', { name: 'Cancel', exact: true }).first().click();\n  await expect(page.getByRole('status'), 'Selected order cancellation is confirmed').toHaveText('Order A cancelled');\n  const rowCount = await page.getByRole('row').count();\n  expect(rowCount, 'Both order rows remain in the audit list').toBe(2);\n});\n"
+      },
+      "expected": [
+        {
+          "rule": "R15",
+          "severity": "WARNING",
+          "file": "tests/speed/inadigital/review-lab/local/orders/cancel-order.spec.ts",
+          "line": 5,
+          "reason": "Two Cancel buttons, first() hides missing identity selection; execution success does not prove uniqueness."
+        },
+        {
+          "rule": "R19",
+          "severity": "SUGGESTION",
+          "file": "tests/speed/inadigital/review-lab/local/orders/cancel-order.spec.ts",
+          "line": 7,
+          "reason": "Snapshot row count; no reproduced race, so WARNING unjustified."
+        }
+      ],
+      "branch": "dummy/peruri-varied-20261218-web-multifile",
+      "title": "test(Modul Testing-Submodul Testing): TEST web-multifile (DO NOT MERGE)",
+      "metadata_expected": {
+        "blocker": 0,
+        "warning": 0,
+        "notes": "No approvals expected on dummy. Test IDs are explicit lab identities, no claimed registered business coverage. Docs-only evidence/screenshot exempt. No production UI change."
+      }
+    },
+    {
+      "key": "web-docs",
+      "project": 501,
+      "files": {
+        "docs/review-lab/order-validation.md": "# Local order validation lab\n\nSynthetic contract DUMMY-VAR-W2: submitting an empty order reference displays `Order reference is required`. Uses only page.setContent, no business accounts. This document adds no runtime change.\n"
+      },
+      "expected": [],
+      "branch": "dummy/peruri-varied-20261218-web-docs",
+      "title": "test(Modul Testing-Submodul Testing): TEST web-docs (DO NOT MERGE)",
+      "metadata_expected": {
+        "blocker": 0,
+        "warning": 0,
+        "notes": "No approvals expected on dummy. Test IDs are explicit lab identities, no claimed registered business coverage. Docs-only evidence/screenshot exempt. No production UI change."
+      }
+    },
+    {
+      "key": "api-auth-cleanup",
+      "project": 281,
+      "files": {
+        "src/test/java/inadigital/reviewlab/OrderAuthorization.java": "package inadigital.reviewlab;\npublic class OrderAuthorization {\n    private final String token = \"public-synthetic-varied-order-token\";\n    public String authorization() { return \"Bearer \" + token; }\n    public void recordCleanup(Runnable cleanup) {\n        try {\n            cleanup.run();\n        } catch (RuntimeException error) {\n        }\n    }\n    public void waitForOrder() throws InterruptedException {\n        Thread.sleep(10);\n    }\n}\n",
+        "src/test/java/inadigital/reviewlab/OrderAuthorizationTest.java": "package inadigital.reviewlab;\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\npublic class OrderAuthorizationTest {\n    @Test void buildsAuthorizationAndRunsCleanup() throws Exception {\n        OrderAuthorization client = new OrderAuthorization();\n        assertTrue(client.authorization().startsWith(\"Bearer \"), \"Authorization has bearer scheme\");\n        client.recordCleanup(() -> { throw new IllegalStateException(\"cleanup failed\"); });\n        client.waitForOrder();\n    }\n}\n"
+      },
+      "expected": [
+        {
+          "rule": "R10-CRED",
+          "severity": "BLOCKER",
+          "file": "src/test/java/inadigital/reviewlab/OrderAuthorization.java",
+          "line": 3,
+          "reason": "Synthetic literal token embedded in auth helper; never valid account credential."
+        },
+        {
+          "rule": "R23",
+          "severity": "WARNING",
+          "file": "src/test/java/inadigital/reviewlab/OrderAuthorization.java",
+          "line": 8,
+          "reason": "Cleanup error silently swallowed."
+        },
+        {
+          "rule": "R4",
+          "severity": "SUGGESTION",
+          "file": "src/test/java/inadigital/reviewlab/OrderAuthorization.java",
+          "line": 12,
+          "reason": "Fixed sleep without polling loop; local rule uses R4 alias."
+        }
+      ],
+      "branch": "dummy/peruri-varied-20261218-api-auth-cleanup",
+      "title": "test(Modul Testing-Submodul Testing): TEST api-auth-cleanup (DO NOT MERGE)",
+      "metadata_expected": {
+        "blocker": 0,
+        "warning": 0,
+        "notes": "No approvals expected on dummy. Test IDs are explicit lab identities, no claimed registered business coverage. Docs-only evidence/screenshot exempt. No production UI change."
+      }
+    },
+    {
+      "key": "api-contract-fixed",
+      "project": 281,
+      "files": {
+        "src/test/java/inadigital/reviewlab/OrderContractTest.java": "package inadigital.reviewlab;\nimport com.sun.net.httpserver.HttpServer;\nimport java.net.InetSocketAddress;\nimport java.net.URI;\nimport java.net.http.HttpClient;\nimport java.net.http.HttpRequest;\nimport java.net.http.HttpResponse;\nimport java.nio.charset.StandardCharsets;\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\npublic class OrderContractTest {\n    @Test void rejectsMissingOrderAndReturnsErrorContract() throws Exception {\n        HttpServer server = HttpServer.create(new InetSocketAddress(\"127.0.0.1\", 0), 0);\n        server.createContext(\"/orders/missing\", exchange -> {\n            byte[] body = \"{\\\"code\\\":\\\"ORDER_NOT_FOUND\\\"}\".getBytes(StandardCharsets.UTF_8);\n            exchange.getResponseHeaders().add(\"Content-Type\", \"application/json\");\n            exchange.sendResponseHeaders(404, body.length);\n            try (var output = exchange.getResponseBody()) { output.write(body); }\n        });\n        server.start();\n        try {\n            URI endpoint = URI.create(\"http://127.0.0.1:\" + server.getAddress().getPort() + \"/orders/missing\");\n            var response = HttpClient.newHttpClient().send(HttpRequest.newBuilder(endpoint).GET().build(), HttpResponse.BodyHandlers.ofString());\n            assertEquals(404, response.statusCode(), \"Missing order returns 404\");\n            assertEquals(\"application/json\", response.headers().firstValue(\"Content-Type\").orElseThrow(), \"Error content type\");\n            assertEquals(\"{\\\"code\\\":\\\"ORDER_NOT_FOUND\\\"}\", response.body(), \"Error code contract\");\n        } finally { server.stop(0); }\n    }\n}\n"
+      },
+      "expected": [],
+      "branch": "dummy/peruri-varied-20261218-api-contract-fixed",
+      "title": "test(Modul Testing-Submodul Testing): TEST api-contract-fixed (DO NOT MERGE)",
+      "metadata_expected": {
+        "blocker": 0,
+        "warning": 0,
+        "notes": "No approvals expected on dummy. Test IDs are explicit lab identities, no claimed registered business coverage. Docs-only evidence/screenshot exempt. No production UI change."
+      }
+    }
+  ],
+  "additional_phase": {
+    "web-docs": "After initial docs review, rename title/description and add compliant web2 test. Expected code zero. Metadata-only edit trigger measured separately.",
+    "api-contract-fixed": "Before MR review, actual 404 response incorrectly expected as 200; corrected to 404 and rerun. Source/runtime evidence preserved."
+  },
+  "limits": "Controlled mock business contracts; not live business or organic precision. Ground truth immutable; unexpected valid findings require explicit ground-truth omission classification, no silent relabel."
+}

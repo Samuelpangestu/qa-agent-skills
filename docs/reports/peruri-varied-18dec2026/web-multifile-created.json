@@ -1,0 +1,107 @@
+{
+  "id": 19644,
+  "iid": 768,
+  "project_id": 501,
+  "title": "test(Modul Testing-Submodul Testing): TEST web-multifile (DO NOT MERGE)",
+  "description": "## Summary\nControlled review lab web-multifile, requested by Samuel 18 Dec 20:49 WIB. DO NOT MERGE. Synthetic identities only; no business requirements claimed.\n\n## Changes\n- Isolated order workflow/contract coverage.\n- Ground truth written before review; frozen SHA256 8ba917410cc13df684ecc1f570ad1d203bde3561eed074cac47de33dc67489a0.\n- Test identities DUMMY-VAR are lab IDs, no registry or live environment claim.\n\n## Test Result\nLocal Playwright chromium: 2 passed, 0 failed. See web-runtime.json.\nTested source is byte-identical to this commit: `800c94dbc4aebab5cea8b3377ae2e6e777382159`. Commands/results are embedded below where applicable; no full repository regression claimed.\n\n## Screenshots\nNo production UI changed. Local setContent mock fixture only; browser assertions in evidence. API/docs screenshot not applicable.\n\n## Review status\nDummy will be closed unmerged by its creator after evidence capture. Human approvals intentionally not requested.\n\n<details><summary>Actual local execution evidence</summary>\n\n```json\n{\n  \"web-runtime.json\": {\n    \"command\": [\n      \"node\",\n      \"node_modules/@playwright/test/cli.js\",\n      \"test\",\n      \"--config=playwright.config.ts\"\n    ],\n    \"exit_code\": 0,\n    \"seconds\": 3.715,\n    \"stdout\": \"\\nRunning 2 tests using 1 worker\\n\\n  \\u2713  1 tests/speed/inadigital/review-lab/local/orders/cancel-order.spec.ts:3:5 \\u203a @speed @negative @medium @review-lab-local-smoke-staging @orders DUMMY-VAR-W1 Cancels selected order (480ms)\\n  \\u2713  2 tests/speed/inadigital/review-lab/local/orders/order-validation.spec.ts:2:5 \\u203a @speed @negative @medium @review-lab-local-smoke-staging @orders DUMMY-VAR-W2 Rejects empty order reference (99ms)\\n\\n  2 passed (3.1s)\\n\",\n    \"stderr\": \"(node:59638) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\\n(Use `node --trace-warnings ...` to show where the warning was created)\\n(node:59638) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\\n(Use `node --trace-warnings ...` to show where the warning was created)\\n\"\n  }\n}\n```\n</details>",
+  "state": "opened",
+  "created_at": "2026-12-18T13:59:14.691Z",
+  "updated_at": "2026-12-18T13:59:14.747Z",
+  "merged_by": null,
+  "merge_user": null,
+  "merged_at": null,
+  "closed_by": null,
+  "closed_at": null,
+  "target_branch": "main",
+  "source_branch": "dummy/peruri-varied-20261218-web-multifile",
+  "user_notes_count": 0,
+  "upvotes": 0,
+  "downvotes": 0,
+  "author": {
+    "id": 123,
+    "username": "samuel.gonggom",
+    "public_email": "",
+    "name": "Samuel Pangestu G Tobing",
+    "state": "active",
+    "locked": false,
+    "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+    "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+  },
+  "assignees": [
+    {
+      "id": 123,
+      "username": "samuel.gonggom",
+      "public_email": "",
+      "name": "Samuel Pangestu G Tobing",
+      "state": "active",
+      "locked": false,
+      "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+      "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+    }
+  ],
+  "assignee": {
+    "id": 123,
+    "username": "samuel.gonggom",
+    "public_email": "",
+    "name": "Samuel Pangestu G Tobing",
+    "state": "active",
+    "locked": false,
+    "avatar_url": "https://git.inadigital.co.id/uploads/-/system/user/avatar/123/avatar.png",
+    "web_url": "https://git.inadigital.co.id/samuel.gonggom"
+  },
+  "reviewers": [],
+  "source_project_id": 501,
+  "target_project_id": 501,
+  "labels": [
+    "New Test"
+  ],
+  "draft": false,
+  "imported": false,
+  "imported_from": "none",
+  "work_in_progress": false,
+  "milestone": null,
+  "merge_when_pipeline_succeeds": false,
+  "merge_status": "checking",
+  "detailed_merge_status": "preparing",
+  "merge_after": null,
+  "sha": "800c94dbc4aebab5cea8b3377ae2e6e777382159",
+  "merge_commit_sha": null,
+  "squash_commit_sha": null,
+  "discussion_locked": null,
+  "should_remove_source_branch": null,
+  "force_remove_source_branch": false,
+  "prepared_at": null,
+  "reference": "!768",
+  "references": {
+    "short": "!768",
+    "relative": "!768",
+    "full": "qa/inadigital-web-test-automation-playwright!768"
+  },
+  "web_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/768",
+  "time_stats": {
+    "time_estimate": 0,
+    "total_time_spent": 0,
+    "human_time_estimate": null,
+    "human_total_time_spent": null
+  },
+  "squash": true,
+  "squash_on_merge": true,
+  "task_completion_status": {
+    "count": 0,
+    "completed_count": 0
+  },
+  "has_conflicts": false,
+  "blocking_discussions_resolved": true,
+  "subscribed": true,
+  "changes_count": null,
+  "latest_build_started_at": null,
+  "latest_build_finished_at": null,
+  "first_deployed_to_production_at": null,
+  "pipeline": null,
+  "head_pipeline": null,
+  "diff_refs": null,
+  "merge_error": null,
+  "user": {
+    "can_merge": true
+  }
+}

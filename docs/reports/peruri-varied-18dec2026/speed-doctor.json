@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "/Users/qainadigital/WebstormProjects/inadigital-web-test-automation-playwright/node_modules/@peruri-qa/web-test-core/dist/cli/speed.js",
+    "doctor"
+  ],
+  "exit_code": 0,
+  "seconds": 2.697,
+  "stdout": "Speed doctor\n[OK] Node.js: v22.19.0\n[OK] npm: 10.9.3\n[OK] Playwright: Version 1.60.0\n[OK] @peruri-qa/web-test-core: 2.46.0\n[OK] Speed config: playwright.speed.config.ts found\n[OK] Speed folder: tests/speed found\nSpeed doctor passed.\n",
+  "stderr": ""
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "key": "web-multifile",
+    "project": 501,
+    "iid": 768,
+    "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/768",
+    "sha": "800c94dbc4aebab5cea8b3377ae2e6e777382159",
+    "branch": "dummy/peruri-varied-20261218-web-multifile",
+    "created_by_this_round": true
+  },
+  {
+    "key": "web-docs",
+    "project": 501,
+    "iid": 769,
+    "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/769",
+    "sha": "8bd4e4f5ee734b119a17f31db01e9ef5b3e5f563",
+    "branch": "dummy/peruri-varied-20261218-web-docs",
+    "created_by_this_round": true
+  },
+  {
+    "key": "api-auth-cleanup",
+    "project": 281,
+    "iid": 593,
+    "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/593",
+    "sha": "97b3a096adb5ec376db57e89a4d3dfee206c35dc",
+    "branch": "dummy/peruri-varied-20261218-api-auth-cleanup",
+    "created_by_this_round": true
+  },
+  {
+    "key": "api-contract-fixed",
+    "project": 281,
+    "iid": 594,
+    "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/594",
+    "sha": "064c1c04604ae55aa5ae1912779b2e33ca73fbff",
+    "branch": "dummy/peruri-varied-20261218-api-contract-fixed",
+    "created_by_this_round": true
+  }
+]

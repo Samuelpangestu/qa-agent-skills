@@ -1,0 +1,27 @@
+{
+  "id": "064c1c04604ae55aa5ae1912779b2e33ca73fbff",
+  "short_id": "064c1c04",
+  "created_at": "2026-12-18T20:59:45.000+07:00",
+  "parent_ids": [
+    "5356ef9ac6bfb77b4a465519bc602052e01535c4"
+  ],
+  "title": "test(review-lab): exercise api-contract-fixed",
+  "message": "test(review-lab): exercise api-contract-fixed",
+  "author_name": "Samuel Pangestu G Tobing",
+  "author_email": "samuel.gonggom@inadigital.co.id",
+  "authored_date": "2026-12-18T20:59:45.000+07:00",
+  "committer_name": "Samuel Pangestu G Tobing",
+  "committer_email": "samuel.gonggom@inadigital.co.id",
+  "committed_date": "2026-12-18T20:59:45.000+07:00",
+  "trailers": {},
+  "extended_trailers": {},
+  "web_url": "https://git.inadigital.co.id/qa/api-test-automation/-/commit/064c1c04604ae55aa5ae1912779b2e33ca73fbff",
+  "stats": {
+    "additions": 29,
+    "deletions": 0,
+    "total": 29
+  },
+  "status": null,
+  "project_id": 281,
+  "last_pipeline": null
+}

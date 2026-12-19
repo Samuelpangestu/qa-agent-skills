@@ -1,0 +1,1 @@
+Completed measurement and cleanup4/4. Five reviewed revisions exact SHA/v1.5.19. Awaiting Samuel validation; no standard/detector/severity changes or merge on flow findings. See REPORT.md and publication.json.
