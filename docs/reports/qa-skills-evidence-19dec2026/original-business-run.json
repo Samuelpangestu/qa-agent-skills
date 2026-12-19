@@ -1,0 +1,131 @@
+{
+  "config": {
+    "configFile": "/Users/qainadigital/WebstormProjects/inadigital-web-test-automation-playwright/playwright.speed.config.ts",
+    "rootDir": "/Users/qainadigital/WebstormProjects/inadigital-web-test-automation-playwright/tests/speed",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 90000,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/peruri-business-approved-18dec2026/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coi-serial",
+        "name": "coi-serial",
+        "testDir": "/Users/qainadigital/WebstormProjects/inadigital-web-test-automation-playwright/tests/speed/inadigital/inagov/inagov2026/coi",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/tmp/peruri-business-approved-18dec2026/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "speed",
+        "name": "speed",
+        "testDir": "/Users/qainadigital/WebstormProjects/inadigital-web-test-automation-playwright/tests/speed",
+        "testIgnore": [
+          "**/inagov2026/coi/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.60.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "inadigital/cots/peruri-deploy/login/login-success.spec.ts",
+      "file": "inadigital/cots/peruri-deploy/login/login-success.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "@speed @positive @critical @cots-peruriDeploy-smoke-prod @login @COTS.DEPLOY.001 User successfully login to Peruri Deploy Portal",
+          "ok": true,
+          "tags": [
+            "speed",
+            "positive",
+            "critical",
+            "cots-peruriDeploy-smoke-prod",
+            "login",
+            "COTS.DEPLOY.001"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "speed",
+              "projectName": "speed",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1845,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T12:44:34.083Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "74408b7eb0e244159956-5e52175032c621a3f4b1",
+          "file": "inadigital/cots/peruri-deploy/login/login-success.spec.ts",
+          "line": 12,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T12:44:30.087Z",
+    "duration": 7437.999,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

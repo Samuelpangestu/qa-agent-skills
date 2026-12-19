@@ -1,0 +1,175 @@
+{
+  "source_commit": "2a511cf16f3b530fc9eb28e59b3879e7eaec0845",
+  "scanner_sha256": "f395e08ee31b4a7e1c053ff78d6e08538d64b415154a5a13444fc10010143c76",
+  "kind": "actual local code-scanner subprocess execution; not document validation or synthetic control execution",
+  "records": [
+    {
+      "file": "test/phase2/qa-skills-testing/isolated/checklist-control.md",
+      "sha256": "39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/review.py",
+        "--self",
+        "test/phase2/qa-skills-testing/isolated/checklist-control.md"
+      ],
+      "exit": 0,
+      "duration_seconds": 1.759905667,
+      "stdout": "\u2705 No issues found. Code is compliant with AI review rules.\n\n",
+      "stderr": ""
+    },
+    {
+      "file": "test/phase2/qa-skills-testing/isolated/checklist-gap.md",
+      "sha256": "5db6aee4a9beb907be65e9aecd0ab18d70047c147f82bc885988a4a794b59c14",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/review.py",
+        "--self",
+        "test/phase2/qa-skills-testing/isolated/checklist-gap.md"
+      ],
+      "exit": 0,
+      "duration_seconds": 0.43688837499999966,
+      "stdout": "\u2705 No issues found. Code is compliant with AI review rules.\n\n",
+      "stderr": ""
+    },
+    {
+      "file": "test/phase2/qa-skills-testing/isolated/criteria-control.md",
+      "sha256": "39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/review.py",
+        "--self",
+        "test/phase2/qa-skills-testing/isolated/criteria-control.md"
+      ],
+      "exit": 0,
+      "duration_seconds": 0.9364321249999996,
+      "stdout": "\u2705 No issues found. Code is compliant with AI review rules.\n\n",
+      "stderr": ""
+    },
+    {
+      "file": "test/phase2/qa-skills-testing/isolated/criteria-gap.md",
+      "sha256": "5ce69fafcba1c6800ba9406d3cecb46479799af09c46154ff7a6e8aef67900d9",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/review.py",
+        "--self",
+        "test/phase2/qa-skills-testing/isolated/criteria-gap.md"
+      ],
+      "exit": 0,
+      "duration_seconds": 0.20714054199999987,
+      "stdout": "\u2705 No issues found. Code is compliant with AI review rules.\n\n",
+      "stderr": ""
+    },
+    {
+      "file": "test/phase2/qa-skills-testing/isolated/evidence-control.md",
+      "sha256": "39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/review.py",
+        "--self",
+        "test/phase2/qa-skills-testing/isolated/evidence-control.md"
+      ],
+      "exit": 0,
+      "duration_seconds": 0.2296212500000001,
+      "stdout": "\u2705 No issues found. Code is compliant with AI review rules.\n\n",
+      "stderr": ""
+    },
+    {
+      "file": "test/phase2/qa-skills-testing/isolated/evidence-gap.md",
+      "sha256": "07d847cf9a21de94916eb8dfc6c4d2db7d938d2bcb667a9eea0815bd10a0b4d6",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/review.py",
+        "--self",
+        "test/phase2/qa-skills-testing/isolated/evidence-gap.md"
+      ],
+      "exit": 0,
+      "duration_seconds": 0.2303155840000004,
+      "stdout": "\u2705 No issues found. Code is compliant with AI review rules.\n\n",
+      "stderr": ""
+    },
+    {
+      "file": "test/phase2/qa-skills-testing/isolated/methodology-control.md",
+      "sha256": "39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/review.py",
+        "--self",
+        "test/phase2/qa-skills-testing/isolated/methodology-control.md"
+      ],
+      "exit": 0,
+      "duration_seconds": 0.23062604100000073,
+      "stdout": "\u2705 No issues found. Code is compliant with AI review rules.\n\n",
+      "stderr": ""
+    },
+    {
+      "file": "test/phase2/qa-skills-testing/isolated/methodology-gap.md",
+      "sha256": "584fb2a4b8be83cfa0d7e8b53e38c3f632a1f17581e42ff23aa36a9c8bdce41c",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/review.py",
+        "--self",
+        "test/phase2/qa-skills-testing/isolated/methodology-gap.md"
+      ],
+      "exit": 0,
+      "duration_seconds": 0.18730795899999997,
+      "stdout": "\u2705 No issues found. Code is compliant with AI review rules.\n\n",
+      "stderr": ""
+    },
+    {
+      "file": "test/phase2/qa-skills-testing/isolated/scope-control.md",
+      "sha256": "39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/review.py",
+        "--self",
+        "test/phase2/qa-skills-testing/isolated/scope-control.md"
+      ],
+      "exit": 0,
+      "duration_seconds": 0.22541366599999968,
+      "stdout": "\u2705 No issues found. Code is compliant with AI review rules.\n\n",
+      "stderr": ""
+    },
+    {
+      "file": "test/phase2/qa-skills-testing/isolated/scope-gap.md",
+      "sha256": "93a7a0eb522da1f96faba255809a744f40f57ae23c6478efd20d38b0cad6c1e2",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/review.py",
+        "--self",
+        "test/phase2/qa-skills-testing/isolated/scope-gap.md"
+      ],
+      "exit": 0,
+      "duration_seconds": 0.26159149999999975,
+      "stdout": "\u2705 No issues found. Code is compliant with AI review rules.\n\n",
+      "stderr": ""
+    },
+    {
+      "file": "test/phase2/qa-skills-testing/isolated/workflow-control.md",
+      "sha256": "39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/review.py",
+        "--self",
+        "test/phase2/qa-skills-testing/isolated/workflow-control.md"
+      ],
+      "exit": 0,
+      "duration_seconds": 0.29266945799999977,
+      "stdout": "\u2705 No issues found. Code is compliant with AI review rules.\n\n",
+      "stderr": ""
+    },
+    {
+      "file": "test/phase2/qa-skills-testing/isolated/workflow-gap.md",
+      "sha256": "a7a801849037d36fb8543aac02f379a92cfc94523d01fcb44a3a724225290674",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/review.py",
+        "--self",
+        "test/phase2/qa-skills-testing/isolated/workflow-gap.md"
+      ],
+      "exit": 0,
+      "duration_seconds": 0.2728749170000002,
+      "stdout": "\u2705 No issues found. Code is compliant with AI review rules.\n\n",
+      "stderr": ""
+    }
+  ]
+}
