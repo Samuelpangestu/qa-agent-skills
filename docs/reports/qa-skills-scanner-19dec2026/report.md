@@ -13,3 +13,5 @@ Synthetic control execution stays 0/6 VERIFIED; old !551–!554 remain UNVERIFIE
 Next: publish draft PR and Confluence read-back with HOLD; merge SHA/base-main and postmerge fork verification cannot be produced before the interpretation hold resolves. Continue independent routine backlog while held.
 
 Publication: draft PR205 https://github.com/Samuelpangestu/qa-agent-skills/pull/205; Confluence qa-skills-testing v15 and parent v49 read back successfully (confluence-receipt.json). Legacy autonomy trigger no longer targets aea5769e; current configured target mcp:252feb38-aea4-4e5f-97d1-069b0e34910b. No cron edit needed for the requested stale-target condition. Shared MR guideline references confirmed in both skills; QA Platform configuration remains source of Module-Submodule and DO NOT MERGE marker is preserved.
+
+Local broader validation: 143 phase3 detector tests PASS; 22 review-flow guideline/marker tests PASS; 2 document scanner methods PASS. CI now includes document scanner regression step. Head c389ba0 prior to receipt-only publication.
