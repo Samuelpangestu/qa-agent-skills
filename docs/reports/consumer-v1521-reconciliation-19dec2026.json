@@ -1,0 +1,24 @@
+[
+  {
+    "project": 501,
+    "iid": 774,
+    "state": "closed",
+    "merged_at": null,
+    "main_commit": "db7735ab9cfecf790563fc34e7c5fc46ee9b26bf",
+    "main_pin": "v1.5.21",
+    "pipeline": 17943,
+    "pipeline_status": "success",
+    "reason": "Owned duplicate pin MR superseded by concurrent main update; closed unmerged; branch retained"
+  },
+  {
+    "project": 281,
+    "iid": 598,
+    "state": "closed",
+    "merged_at": null,
+    "main_commit": "010a49c0b220ef06a4a01925e535598b6b2e3ba3",
+    "main_pin": "v1.5.21",
+    "pipeline": 17944,
+    "pipeline_status": "success",
+    "reason": "Owned duplicate pin MR superseded by concurrent main update; closed unmerged; branch retained"
+  }
+]
