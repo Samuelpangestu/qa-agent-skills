@@ -1,0 +1,542 @@
+{
+  "started_at": "2026-12-19T03:34:24.035907+00:00",
+  "snapshot_at": "2026-12-19T03:34:33.552732+00:00",
+  "target_rules_ref": "v1.5.21",
+  "updated_since": "2026-12-19T00:00:00Z",
+  "source": "Live glab API GET only; paginated open plus recent-updated union; MR/notes/discussions/head reread",
+  "bounds": {
+    "max_pages_per_endpoint": 10,
+    "page_size": 100,
+    "max_candidates": 100,
+    "workers": 4
+  },
+  "discovery": [
+    {
+      "project": 501,
+      "open_count": 9,
+      "updated_count": 2,
+      "unique_discovered": 10
+    },
+    {
+      "project": 281,
+      "open_count": 6,
+      "updated_count": 2,
+      "unique_discovered": 7
+    }
+  ],
+  "excluded": [
+    {
+      "project": 501,
+      "iid": 774,
+      "branch": "chore/qa-rules-v1.5.21",
+      "reason": "rules-pin provenance (chore/qa-rules-*); excluded from organic",
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/774",
+      "head_sha": "ce4bec03d224687591a9a24a097b8e05308be219",
+      "head_recheck_equal": true,
+      "matching_control_review_note_ids": [],
+      "reviews": []
+    },
+    {
+      "project": 501,
+      "iid": 773,
+      "branch": "chore/qa-rules-v1.5.21-501",
+      "reason": "rules-pin provenance (chore/qa-rules-*); excluded from organic",
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/773",
+      "head_sha": "c7798a01e23b6f37fbb5a3bdd27fc4e70ff18c1f",
+      "head_recheck_equal": true,
+      "matching_control_review_note_ids": [
+        92741
+      ],
+      "reviews": [
+        {
+          "note_id": 92741,
+          "rules_ref": "v1.5.21",
+          "reviewed_sha": "c7798a01e23b6f37fbb5a3bdd27fc4e70ff18c1f",
+          "available": true,
+          "created_at": "2026-12-19T03:31:54.618Z",
+          "body_sha256": "894fa4200ebcd88a5842ca193c8614145256fe10529c934a04d3ae46b884c4f3",
+          "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/773#note_92741"
+        }
+      ]
+    },
+    {
+      "project": 281,
+      "iid": 598,
+      "branch": "chore/qa-rules-v1.5.21",
+      "reason": "rules-pin provenance (chore/qa-rules-*); excluded from organic",
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/598",
+      "head_sha": "89e25064fcb64ed9f6eb643ceb0b38f986827e28",
+      "head_recheck_equal": true,
+      "matching_control_review_note_ids": [],
+      "reviews": []
+    },
+    {
+      "project": 281,
+      "iid": 597,
+      "branch": "chore/qa-rules-v1.5.21-281",
+      "reason": "rules-pin provenance (chore/qa-rules-*); excluded from organic",
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/597",
+      "head_sha": "b43155db18360c119a133ee1965bce2c3520f712",
+      "head_recheck_equal": true,
+      "matching_control_review_note_ids": [
+        92743
+      ],
+      "reviews": [
+        {
+          "note_id": 92743,
+          "rules_ref": "v1.5.21",
+          "reviewed_sha": "b43155db18360c119a133ee1965bce2c3520f712",
+          "available": true,
+          "created_at": "2026-12-19T03:32:27.133Z",
+          "body_sha256": "a871074b5948cf960a60cfe1aafac113739b1b4047a071dac3bfc57a66907081",
+          "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/597#note_92743"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "project": 501,
+      "iid": 772,
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/772",
+      "branch": "test/perurisession-perurisession-lobby-room-002-006-007-015",
+      "state": "opened",
+      "head_sha": "3cbd8401301cc138df866e582839ab7cabf5edae",
+      "before_head_sha": "3cbd8401301cc138df866e582839ab7cabf5edae",
+      "head_recheck_equal": true,
+      "notes_count": 8,
+      "discussions_count": 8,
+      "reviews": [
+        {
+          "note_id": 92734,
+          "rules_ref": "v1.5.19",
+          "reviewed_sha": "3cbd8401301cc138df866e582839ab7cabf5edae",
+          "available": true,
+          "created_at": "2026-12-18T15:17:02.201Z",
+          "body_sha256": "20dda7f4cd19d2946aa1d1da42f045c34d395872203d35eb3185af9d9cad6e6b",
+          "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/772#note_92734"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "reason": "no available exact-current-ref/full-stable-head review",
+      "observed_at": "2026-12-19T03:34:27.024695+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 767,
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/767",
+      "branch": "fix/perurisession-perurisession-home-012",
+      "state": "opened",
+      "head_sha": "5a4b4cb973b1b150739e7bba8f4f5a4cf0678188",
+      "before_head_sha": "5a4b4cb973b1b150739e7bba8f4f5a4cf0678188",
+      "head_recheck_equal": true,
+      "notes_count": 5,
+      "discussions_count": 5,
+      "reviews": [
+        {
+          "note_id": 92651,
+          "rules_ref": "v1.5.19",
+          "reviewed_sha": "5a4b4cb973b1b150739e7bba8f4f5a4cf0678188",
+          "available": true,
+          "created_at": "2026-12-18T12:47:10.137Z",
+          "body_sha256": "f1828106c502d6c096b7c9473b1034dc891186dd9d6f34dd0bda424612fb5324",
+          "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/767#note_92651"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "reason": "no available exact-current-ref/full-stable-head review",
+      "observed_at": "2026-12-19T03:34:26.948178+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 715,
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/715",
+      "branch": "dinda/peruri-shield-fixing",
+      "state": "opened",
+      "head_sha": "4096d7e4002481b4794dd9b8fd03c1155ffbf908",
+      "before_head_sha": "4096d7e4002481b4794dd9b8fd03c1155ffbf908",
+      "head_recheck_equal": true,
+      "notes_count": 35,
+      "discussions_count": 23,
+      "reviews": [
+        {
+          "note_id": 92407,
+          "rules_ref": "v1.5.10",
+          "reviewed_sha": "4096d7e4002481b4794dd9b8fd03c1155ffbf908",
+          "available": true,
+          "created_at": "2026-12-18T07:00:05.916Z",
+          "body_sha256": "84b63ead62ef069225f21569bf559f87da776125f0c53ef874451f42d6574ca9",
+          "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/715#note_92407"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "reason": "no available exact-current-ref/full-stable-head review",
+      "observed_at": "2026-12-19T03:34:27.272466+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 684,
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/684",
+      "branch": "fix/pertaminaFail01",
+      "state": "opened",
+      "head_sha": "0924e3c374b063365720bb94bbac4edae4758d45",
+      "before_head_sha": "0924e3c374b063365720bb94bbac4edae4758d45",
+      "head_recheck_equal": true,
+      "notes_count": 13,
+      "discussions_count": 11,
+      "reviews": [
+        {
+          "note_id": 91757,
+          "rules_ref": "v1.5.10",
+          "reviewed_sha": "0924e3c374b063365720bb94bbac4edae4758d45",
+          "available": true,
+          "created_at": "2026-12-17T06:51:41.274Z",
+          "body_sha256": "f346a4e62e202542baa28b41cb8a14d3e2f490164a5f3946b67badc949c499be",
+          "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/684#note_91757"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "reason": "no available exact-current-ref/full-stable-head review",
+      "observed_at": "2026-12-19T03:34:28.185240+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 683,
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/683",
+      "branch": "feat/update-automate",
+      "state": "opened",
+      "head_sha": "82e5c83771203e8b8ab8b95ab7b887787600a5fc",
+      "before_head_sha": "82e5c83771203e8b8ab8b95ab7b887787600a5fc",
+      "head_recheck_equal": true,
+      "notes_count": 16,
+      "discussions_count": 15,
+      "reviews": [
+        {
+          "note_id": 90769,
+          "rules_ref": "v1.5.5",
+          "reviewed_sha": "82e5c83771203e8b8ab8b95ab7b887787600a5fc",
+          "available": true,
+          "created_at": "2026-12-16T08:26:25.609Z",
+          "body_sha256": "6e401d70088a888607464111f7123fc1b304abb3e3ef5123a39d111203d91a0f",
+          "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/683#note_90769"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "reason": "no available exact-current-ref/full-stable-head review",
+      "observed_at": "2026-12-19T03:34:28.520615+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 679,
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/679",
+      "branch": "add/radi-digidoc-neo-p4",
+      "state": "opened",
+      "head_sha": "46b5652afb47bfe351fb20c4ffc1a2fac27ab0b6",
+      "before_head_sha": "46b5652afb47bfe351fb20c4ffc1a2fac27ab0b6",
+      "head_recheck_equal": true,
+      "notes_count": 59,
+      "discussions_count": 38,
+      "reviews": [
+        {
+          "note_id": 92294,
+          "rules_ref": "v1.5.12",
+          "reviewed_sha": "46b5652afb47bfe351fb20c4ffc1a2fac27ab0b6",
+          "available": true,
+          "created_at": "2026-12-18T03:28:08.517Z",
+          "body_sha256": "e9f8d361850beaba66f3c8eadeacbf4b15a59d53c10e7cc0d8024bb4443a65a2",
+          "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/679#note_92294"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "reason": "no available exact-current-ref/full-stable-head review",
+      "observed_at": "2026-12-19T03:34:29.206960+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 678,
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/678",
+      "branch": "feat/peruri-code/niti",
+      "state": "opened",
+      "head_sha": "722ac2a32b01e768ea2da81d04684b11694e3067",
+      "before_head_sha": "722ac2a32b01e768ea2da81d04684b11694e3067",
+      "head_recheck_equal": true,
+      "notes_count": 29,
+      "discussions_count": 28,
+      "reviews": [
+        {
+          "note_id": 90894,
+          "rules_ref": "v1.5.6",
+          "reviewed_sha": "722ac2a32b01e768ea2da81d04684b11694e3067",
+          "available": true,
+          "created_at": "2026-12-16T09:28:40.646Z",
+          "body_sha256": "5baccec2721edc1aa3f791e2d7754c862e2fed8fd4b87c7a9f0ba1cba923caec",
+          "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/678#note_90894"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "reason": "no available exact-current-ref/full-stable-head review",
+      "observed_at": "2026-12-19T03:34:29.090032+00:00"
+    },
+    {
+      "project": 501,
+      "iid": 647,
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/647",
+      "branch": "feat/metel-revamp/login",
+      "state": "opened",
+      "head_sha": "8d1b15f2492b447217f6ce2c9e7bffa69e965808",
+      "before_head_sha": "8d1b15f2492b447217f6ce2c9e7bffa69e965808",
+      "head_recheck_equal": true,
+      "notes_count": 36,
+      "discussions_count": 35,
+      "reviews": [
+        {
+          "note_id": 90081,
+          "rules_ref": "v1.5.1",
+          "reviewed_sha": "8d1b15f2492b447217f6ce2c9e7bffa69e965808",
+          "available": true,
+          "created_at": "2026-12-15T10:08:50.541Z",
+          "body_sha256": "61da8702c41b972b0ff671cfd4cf6ad79f74de9cedc899d21264b4c75672e77e",
+          "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/647#note_90081"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "reason": "no available exact-current-ref/full-stable-head review",
+      "observed_at": "2026-12-19T03:34:30.447720+00:00"
+    },
+    {
+      "project": 281,
+      "iid": 543,
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/543",
+      "branch": "refactor/peruricode/niti",
+      "state": "opened",
+      "head_sha": "2f528d5799f5d4888d0eb9c705b72fb1ca952ed1",
+      "before_head_sha": "2f528d5799f5d4888d0eb9c705b72fb1ca952ed1",
+      "head_recheck_equal": true,
+      "notes_count": 7,
+      "discussions_count": 7,
+      "reviews": [
+        {
+          "note_id": 91812,
+          "rules_ref": "v1.5.10",
+          "reviewed_sha": "2f528d5799f5d4888d0eb9c705b72fb1ca952ed1",
+          "available": true,
+          "created_at": "2026-12-17T08:00:20.225Z",
+          "body_sha256": "60f86cc7e97739a08152afd5902d1f2fc7f9bf2e9b75595ec8c0c2793dc4f8ad",
+          "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/543#note_91812"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "reason": "no available exact-current-ref/full-stable-head review",
+      "observed_at": "2026-12-19T03:34:31.263557+00:00"
+    },
+    {
+      "project": 281,
+      "iid": 506,
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/506",
+      "branch": "feat/peruri-code/core",
+      "state": "opened",
+      "head_sha": "a65b60fc775757b61fb6effb7c0f5eb279bda48e",
+      "before_head_sha": "a65b60fc775757b61fb6effb7c0f5eb279bda48e",
+      "head_recheck_equal": true,
+      "notes_count": 18,
+      "discussions_count": 14,
+      "reviews": [
+        {
+          "note_id": 92059,
+          "rules_ref": "v1.5.1",
+          "reviewed_sha": "a65b60fc775757b61fb6effb7c0f5eb279bda48e",
+          "available": true,
+          "created_at": "2026-12-17T14:21:32.972Z",
+          "body_sha256": "d2d849f9cd504bc9358159b1729dc4e7dfdc5e9df89af0bd198838b30fbbd463",
+          "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/506#note_92059"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "reason": "no available exact-current-ref/full-stable-head review",
+      "observed_at": "2026-12-19T03:34:32.255441+00:00"
+    },
+    {
+      "project": 281,
+      "iid": 458,
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/458",
+      "branch": "feat/KMS/add-test-case-knowledge-authoring-review",
+      "state": "opened",
+      "head_sha": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+      "before_head_sha": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+      "head_recheck_equal": true,
+      "notes_count": 22,
+      "discussions_count": 22,
+      "reviews": [
+        {
+          "note_id": 91161,
+          "rules_ref": "v1.5.6",
+          "reviewed_sha": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+          "available": false,
+          "created_at": "2026-12-16T14:50:29.854Z",
+          "body_sha256": "1098fc2043dddb63c7e60dec0613c8d76fe74b95730e8f3898dc6aaac187574f",
+          "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/458#note_91161"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "reason": "no available exact-current-ref/full-stable-head review",
+      "observed_at": "2026-12-19T03:34:32.814917+00:00"
+    },
+    {
+      "project": 281,
+      "iid": 453,
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/453",
+      "branch": "feat/LMS/add-test-case-learning-preference-survey",
+      "state": "opened",
+      "head_sha": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+      "before_head_sha": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+      "head_recheck_equal": true,
+      "notes_count": 6,
+      "discussions_count": 6,
+      "reviews": [
+        {
+          "note_id": 85555,
+          "rules_ref": "v0.2.0",
+          "reviewed_sha": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+          "available": true,
+          "created_at": "2026-12-03T08:16:45.440Z",
+          "body_sha256": "5d86dbbd7ef09ecde2c7df4aa43bb5fd3dc5b2a7c9b707750766959b1d8bc8f4",
+          "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/453#note_85555"
+        }
+      ],
+      "eligible": false,
+      "matching_note_ids": [],
+      "reason": "no available exact-current-ref/full-stable-head review",
+      "observed_at": "2026-12-19T03:34:32.630873+00:00"
+    },
+    {
+      "project": 281,
+      "iid": 452,
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/452",
+      "branch": "feat/BO/add-test-case-role-management-group-permissions",
+      "state": "opened",
+      "head_sha": "1de475eff7954e240b0c84fe7c66376c766585e4",
+      "before_head_sha": "1de475eff7954e240b0c84fe7c66376c766585e4",
+      "head_recheck_equal": true,
+      "notes_count": 9,
+      "discussions_count": 9,
+      "reviews": [],
+      "eligible": false,
+      "matching_note_ids": [],
+      "reason": "no available exact-current-ref/full-stable-head review",
+      "observed_at": "2026-12-19T03:34:33.072239+00:00"
+    }
+  ],
+  "errors": [],
+  "counts": {
+    "organic_candidates": 13,
+    "audited_candidates": 13,
+    "eligible_reviews": 0,
+    "eligible_mrs": 0,
+    "adjudicated_findings": 0,
+    "source_verified_findings": 0,
+    "excluded_controlled_mrs": 4,
+    "protected_excluded": 0,
+    "api_get_requests": 74,
+    "discovered_union_mrs": 17,
+    "controlled_exact_ref_head_reviews": 2
+  },
+  "dummy_denominator": "separate: excluded controlled MRs are inventory only, not organic eligible reviews or findings",
+  "quality": "Organic sample target not achieved: 0 eligible MRs and 0 adjudicated findings versus >=10 MRs / >=50 findings; precision and recall unmeasured.",
+  "request_paths": [
+    "projects/501/merge_requests?state=opened&scope=all&per_page=100&page=1",
+    "projects/501/merge_requests?state=all&scope=all&updated_after=2026-12-19T00:00:00Z&per_page=100&page=1",
+    "projects/281/merge_requests?state=opened&scope=all&per_page=100&page=1",
+    "projects/281/merge_requests?state=all&scope=all&updated_after=2026-12-19T00:00:00Z&per_page=100&page=1",
+    "projects/501/merge_requests/774",
+    "projects/501/merge_requests/772",
+    "projects/501/merge_requests/767",
+    "projects/501/merge_requests/715",
+    "projects/501/merge_requests/774/notes?per_page=100&page=1",
+    "projects/501/merge_requests/715/notes?per_page=100&page=1",
+    "projects/501/merge_requests/767/notes?per_page=100&page=1",
+    "projects/501/merge_requests/772/notes?per_page=100&page=1",
+    "projects/501/merge_requests/774/discussions?per_page=100&page=1",
+    "projects/501/merge_requests/767/discussions?per_page=100&page=1",
+    "projects/501/merge_requests/772/discussions?per_page=100&page=1",
+    "projects/501/merge_requests/774",
+    "projects/501/merge_requests/715/discussions?per_page=100&page=1",
+    "projects/501/merge_requests/767",
+    "projects/501/merge_requests/772",
+    "projects/501/merge_requests/684",
+    "projects/501/merge_requests/683",
+    "projects/501/merge_requests/715",
+    "projects/501/merge_requests/679",
+    "projects/501/merge_requests/684/notes?per_page=100&page=1",
+    "projects/501/merge_requests/683/notes?per_page=100&page=1",
+    "projects/501/merge_requests/678",
+    "projects/501/merge_requests/679/notes?per_page=100&page=1",
+    "projects/501/merge_requests/684/discussions?per_page=100&page=1",
+    "projects/501/merge_requests/678/notes?per_page=100&page=1",
+    "projects/501/merge_requests/683/discussions?per_page=100&page=1",
+    "projects/501/merge_requests/684",
+    "projects/501/merge_requests/683",
+    "projects/501/merge_requests/679/discussions?per_page=100&page=1",
+    "projects/501/merge_requests/678/discussions?per_page=100&page=1",
+    "projects/501/merge_requests/647",
+    "projects/501/merge_requests/773",
+    "projects/501/merge_requests/647/notes?per_page=100&page=1",
+    "projects/501/merge_requests/678",
+    "projects/501/merge_requests/679",
+    "projects/501/merge_requests/773/notes?per_page=100&page=1",
+    "projects/281/merge_requests/598",
+    "projects/501/merge_requests/647/discussions?per_page=100&page=1",
+    "projects/281/merge_requests/543",
+    "projects/501/merge_requests/773/discussions?per_page=100&page=1",
+    "projects/281/merge_requests/598/notes?per_page=100&page=1",
+    "projects/281/merge_requests/543/notes?per_page=100&page=1",
+    "projects/281/merge_requests/598/discussions?per_page=100&page=1",
+    "projects/501/merge_requests/647",
+    "projects/281/merge_requests/543/discussions?per_page=100&page=1",
+    "projects/501/merge_requests/773",
+    "projects/281/merge_requests/598",
+    "projects/281/merge_requests/506",
+    "projects/281/merge_requests/458",
+    "projects/281/merge_requests/453",
+    "projects/281/merge_requests/506/notes?per_page=100&page=1",
+    "projects/281/merge_requests/543",
+    "projects/281/merge_requests/458/notes?per_page=100&page=1",
+    "projects/281/merge_requests/452",
+    "projects/281/merge_requests/453/notes?per_page=100&page=1",
+    "projects/281/merge_requests/506/discussions?per_page=100&page=1",
+    "projects/281/merge_requests/453/discussions?per_page=100&page=1",
+    "projects/281/merge_requests/452/notes?per_page=100&page=1",
+    "projects/281/merge_requests/506",
+    "projects/281/merge_requests/458/discussions?per_page=100&page=1",
+    "projects/281/merge_requests/453",
+    "projects/281/merge_requests/452/discussions?per_page=100&page=1",
+    "projects/281/merge_requests/597",
+    "projects/281/merge_requests/458",
+    "projects/281/merge_requests/452",
+    "projects/281/merge_requests/597/notes?per_page=100&page=1",
+    "projects/281/merge_requests/597/discussions?per_page=100&page=1",
+    "projects/281/merge_requests/597",
+    "projects/501/merge_requests/773/notes?per_page=100",
+    "projects/281/merge_requests/597/notes?per_page=100"
+  ],
+  "provenance_note": "Initial branch classifier was widened after review text confirmed chore/qa-rules-* are rules-pin MRs, including 501!773 and 281!597. All four such MRs excluded from organic denominator.",
+  "adjudication": {
+    "status": "not applicable: zero eligible organic reviews",
+    "organic_findings_reported": null,
+    "adjudicated_findings": 0,
+    "precision": null,
+    "recall": null,
+    "limitation": "No source-quality inference or zero-defect claim; no eligible organic review to adjudicate. Controlled pin summaries report zero code findings but are not organic evidence."
+  },
+  "completed_at": "2026-12-19T03:35:04.673022+00:00"
+}
