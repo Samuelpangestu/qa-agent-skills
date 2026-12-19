@@ -183,23 +183,17 @@ def check_vacuous_assertion(content: str, filepath: str) -> List[Finding]:
     """
     findings = []
     
-    test_pattern = re.compile(r'(test|it)\s*\([^,]+,\s*async\s*\([^)]*\)\s*=>\s*\{', re.IGNORECASE)
-    
-    for match in test_pattern.finditer(content):
+    code = _mask_usage_sites(content)
+    test_pattern = re.compile(r'\b(test|it)\s*\([^,]+,\s*async\s*\([^)]*\)\s*=>\s*\{', re.IGNORECASE)
+
+    for match in test_pattern.finditer(code):
         start = match.end()
-        end = content.find('\n});', start)
-        if end == -1:
-            end = start + 2000
-        
-        test_body = content[start:end]
-        
-        has_assertion = (
-            'expect(' in test_body or
-            'await expect(' in test_body or
-            'assert(' in test_body or
-            '.should(' in test_body
-        )
-        
+        end = _balanced_close(code, start - 1)
+        if end < 0:
+            continue
+        test_body = code[start:end]
+        has_assertion = bool(re.search(r'\b(?:expect|assert)\s*\(|\.should\s*\(', test_body))
+
         if not has_assertion:
             line_num = content[:match.start()].count('\n') + 1
             findings.append(Finding(
@@ -389,7 +383,10 @@ def check_execution_tag(content: str, filepath: str) -> List[Finding]:
     # Match test('name', async ...) or test("name", async ...)
     test_pattern = re.compile(r'(test|it)\s*\(\s*[\'"]([^\'"]+)[\'"]\s*,\s*async', re.IGNORECASE)
     
+    code = _mask_usage_sites(content)
     for match in test_pattern.finditer(content):
+        if code[match.start():match.start() + len(match.group(1))] != match.group(1):
+            continue
         test_title = match.group(2)
         
         # Check if test title contains execution tags

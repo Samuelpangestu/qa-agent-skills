@@ -21,6 +21,12 @@ class DocumentScannerTests(unittest.TestCase):
                 self.assertEqual(result["execution_verification"], "UNVERIFIED")
                 self.assertTrue(all(row["source_anchor"] for row in result["structure"]))
 
+    def test_content_in_other_sections_cannot_replace_required_section(self):
+        for gap in ["methodology", "evidence"]:
+            with self.subTest(gap=gap):
+                path = ROOT / f"test/phase2/qa-skills-testing/isolated/{gap}-gap.md"
+                self.assertEqual(scanner.scan(path)["gaps"], [gap])
+
     def test_empty_placeholder_and_fenced_headings_do_not_satisfy_requirements(self):
         for content in ["", "TODO", "TBD", "placeholder", "N/A"]:
             with self.subTest(content=content), tempfile.TemporaryDirectory() as directory:

@@ -1,0 +1,29 @@
+{
+  "observed_at": "2026-12-19T03:33:49.425456+00:00",
+  "consumers": [
+    {
+      "project": 501,
+      "iid": 773,
+      "head": "c7798a01e23b6f37fbb5a3bdd27fc4e70ff18c1f",
+      "state": "merged",
+      "merge_sha": "db7735ab9cfecf790563fc34e7c5fc46ee9b26bf",
+      "main_sha": "db7735ab9cfecf790563fc34e7c5fc46ee9b26bf",
+      "main_pin": "      export QA_RULES_REF=\"${QA_RULES_REF:-v1.5.21}\"",
+      "pipeline": 17941,
+      "pipeline_status": "success",
+      "diff_only_pin": true
+    },
+    {
+      "project": 281,
+      "iid": 597,
+      "head": "b43155db18360c119a133ee1965bce2c3520f712",
+      "state": "merged",
+      "merge_sha": "010a49c0b220ef06a4a01925e535598b6b2e3ba3",
+      "main_sha": "010a49c0b220ef06a4a01925e535598b6b2e3ba3",
+      "main_pin": "      export QA_RULES_REF=\"${QA_RULES_REF:-v1.5.21}\"",
+      "pipeline": 17942,
+      "pipeline_status": "success",
+      "diff_only_pin": true
+    }
+  ]
+}
