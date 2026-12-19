@@ -5,6 +5,10 @@ Testing results summary for qa-skills-testing skill validation.
 **Last Updated:** 2026-12-13
 **Status:** PARTIAL — awaiting Samuel validation
 
+## Current validation status (2026-12-19)
+
+11/12 skills PASS; only qa-skills-testing remains PARTIAL/HOLD. The other phase summaries and counts below are historical.
+
 ## Test Summary
 
 | Category | Count |
@@ -22,7 +26,7 @@ Testing results summary for qa-skills-testing skill validation.
 |---|-------|--------|-------|
 | 1 | qatm-content-generator | PASS | Validated |
 | 2 | ai-review-compliance | PASS | Samuel 11 Dec 2026 |
-| 3 | qa-web-automation-peruri | PARTIAL | Toolchain verified, awaiting Samuel |
+| 3 | qa-web-automation-peruri | PASS | Samuel validated 2026-12-19; controlled evidence, organic n=0 |
 | 4 | test-plan-doc | PARTIAL | Phase 2 complete, 18/18 PASS |
 | 5 | uat-doc | PASS | Samuel 13 Dec 2026 |
 | 6 | test-manager | PASS | Samuel 13 Dec 2026 |

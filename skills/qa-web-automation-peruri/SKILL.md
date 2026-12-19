@@ -2,8 +2,10 @@
 name: qa-web-automation-peruri
 description: Generate Playwright test code for Peruri's internal framework with predefined structure and conventions.
 version: 1.0.2
-last_updated: 2026-12-18
-status: Verified locally — business login 1/1; controlled MR acceptance 2/2
+last_updated: 2026-12-19
+status: PASS
+validated_by: Samuel
+validated_date: 2026-12-19
 priority: P0
 ---
 
