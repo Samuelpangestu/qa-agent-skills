@@ -1,0 +1,70 @@
+{
+  "observed_at": "2026-12-19T03:35:19.816748+00:00",
+  "fixtures": [
+    {
+      "file": "test/phase3/mr-hygiene/negative-ambiguous-module.json",
+      "sha256": "7fa01288331951a5fd2101046af11b8dd4faf84ba63b01742d01c63476d9eeb3",
+      "expected_severity": "BLOCKER",
+      "inspection": "matches existing guideline and live config observations; manual fixture adjudication, not consumer execution"
+    },
+    {
+      "file": "test/phase3/mr-hygiene/negative-invalid-title.json",
+      "sha256": "e279e95f27b6247bdaac34873bf544555cf686165c65a0eaaf6cec44289a74bc",
+      "expected_severity": "BLOCKER",
+      "inspection": "matches existing guideline and live config observations; manual fixture adjudication, not consumer execution"
+    },
+    {
+      "file": "test/phase3/mr-hygiene/negative-missing-evidence.json",
+      "sha256": "030c91571ada30397ccb93c1d73ed08b2d7a242d238b807f0366bc83dfba6ab8",
+      "expected_severity": "WARNING",
+      "inspection": "matches existing guideline and live config observations; manual fixture adjudication, not consumer execution"
+    },
+    {
+      "file": "test/phase3/mr-hygiene/negative-multiple-labels.json",
+      "sha256": "471d7b8f385e4a6c9a3f2ee04c5bfefd426f82cd0875c14dc1abd9f189c8c375",
+      "expected_severity": "WARNING",
+      "inspection": "matches existing guideline and live config observations; manual fixture adjudication, not consumer execution"
+    },
+    {
+      "file": "test/phase3/mr-hygiene/negative-unknown-module.json",
+      "sha256": "297bee889225425e730d46aab0cbae32c5b5ae44ba38ccac9d40c85ebb83bee1",
+      "expected_severity": "BLOCKER",
+      "inspection": "matches existing guideline and live config observations; manual fixture adjudication, not consumer execution"
+    },
+    {
+      "file": "test/phase3/mr-hygiene/positive-ui-changes.json",
+      "sha256": "7a33131d393c67912487ac168f504e405e529fa56bd7b61c73ecf57fb37273ab",
+      "expected_severity": "PASS",
+      "inspection": "matches existing guideline and live config observations; manual fixture adjudication, not consumer execution"
+    },
+    {
+      "file": "test/phase3/mr-hygiene/positive-valid-mr.json",
+      "sha256": "cd972373715eb33b4eabe28313a06da77ad0d918190e7f7e5ecb6ffd0d8e26cc",
+      "expected_severity": "PASS",
+      "inspection": "matches existing guideline and live config observations; manual fixture adjudication, not consumer execution"
+    }
+  ],
+  "fixture_inspection_pass": 7,
+  "fixture_count": 7,
+  "config_source": "QA Platform PostgreSQL config; BEGIN READ ONLY, SELECT module/submodule only, ROLLBACK",
+  "config_observed_at": "2026-12-19T03:34:51.637Z",
+  "config_observations": {
+    "COTS-Migrasi CA W2": "present",
+    "COTS-Migrasi CA prefix": [
+      "Migrasi CA W1",
+      "Migrasi CA W2",
+      "Migrasi CA W3"
+    ],
+    "TELKOM module": "no active exact module returned"
+  },
+  "metadata_regression": "phase3 test_review_flow_bundle.py included in 148 passing tests; marker-removal advice suppressed, preserve advice retained",
+  "skill_references": [
+    "skills/ai-review-compliance/SKILL.md",
+    "skills/qa-web-automation-peruri/SKILL.md"
+  ],
+  "source_of_truth": "references/mr-guideline.md",
+  "limitations": [
+    "No new model run for the seven hygiene fixtures",
+    "No global or final PASS claim"
+  ]
+}
