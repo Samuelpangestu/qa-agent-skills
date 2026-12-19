@@ -262,7 +262,7 @@ This repository follows [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html). Com
 
 ## Status
 
-12 skills: 10 DONE, 1 PARTIAL (qa-web-automation-peruri), 1 BELUM DIVALIDASI SAMUEL (document-classifier). Full details in [`docs/reports/_AGGREGATOR.md`](docs/reports/_AGGREGATOR.md).
+12 skills: 11 PASS (validated by Samuel); only qa-skills-testing remains PARTIAL/HOLD. qa-web-automation-peruri validated 2026-12-19; controlled evidence, organic n=0. Full details in [`docs/reports/_AGGREGATOR.md`](docs/reports/_AGGREGATOR.md).
 
 ## License
 
