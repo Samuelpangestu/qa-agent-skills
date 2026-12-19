@@ -1,0 +1,697 @@
+{
+  "executed_at": "2026-12-19T03:31:03.219843+00:00",
+  "ground_truth_commit": "d514e48",
+  "ground_truth_sha256": "2d805687b0459541ff912e218db8c3bee562491a1b25147ebdfc27ee21df2c60",
+  "scanner_sha256": "9564b4038421fc54ebc719994a1a2023a1252234a000b9c12dcfb0c2bf6aede7",
+  "kind": "Actual local document scanner subprocess runs; synthetic document consumer execution remains UNVERIFIED",
+  "detected_gaps": 6,
+  "expected_gaps": 6,
+  "false_positive_controls": 0,
+  "controls": 6,
+  "records": [
+    {
+      "command": [
+        "python3",
+        "scripts/document_scanner.py",
+        "test/phase2/qa-skills-testing/isolated/methodology-gap.md"
+      ],
+      "exit_code": 1,
+      "duration_seconds": 0.10508691700000002,
+      "stdout": "[\n  {\n    \"path\": \"test/phase2/qa-skills-testing/isolated/methodology-gap.md\",\n    \"sha256\": \"584fb2a4b8be83cfa0d7e8b53e38c3f632a1f17581e42ff23aa36a9c8bdce41c\",\n    \"structure\": [\n      {\n        \"gap\": \"methodology\",\n        \"outcome\": \"GAP\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/methodology-gap.md:1\",\n        \"reason\": \"Missing substantive Testing Methodology; absent sections anchored at document start\"\n      },\n      {\n        \"gap\": \"workflow\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/methodology-gap.md:6\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"scope\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/methodology-gap.md:12\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"evidence\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/methodology-gap.md:15\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"criteria\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/methodology-gap.md:18\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"checklist\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/methodology-gap.md:21\",\n        \"reason\": \"Required content present\"\n      }\n    ],\n    \"gaps\": [\n      \"methodology\"\n    ],\n    \"execution_verification\": \"UNVERIFIED\",\n    \"execution_reason\": \"Document structure does not verify referenced original execution\"\n  }\n]\n",
+      "stderr": "",
+      "result": {
+        "path": "test/phase2/qa-skills-testing/isolated/methodology-gap.md",
+        "sha256": "584fb2a4b8be83cfa0d7e8b53e38c3f632a1f17581e42ff23aa36a9c8bdce41c",
+        "structure": [
+          {
+            "gap": "methodology",
+            "outcome": "GAP",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/methodology-gap.md:1",
+            "reason": "Missing substantive Testing Methodology; absent sections anchored at document start"
+          },
+          {
+            "gap": "workflow",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/methodology-gap.md:6",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "scope",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/methodology-gap.md:12",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "evidence",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/methodology-gap.md:15",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "criteria",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/methodology-gap.md:18",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "checklist",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/methodology-gap.md:21",
+            "reason": "Required content present"
+          }
+        ],
+        "gaps": [
+          "methodology"
+        ],
+        "execution_verification": "UNVERIFIED",
+        "execution_reason": "Document structure does not verify referenced original execution"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/document_scanner.py",
+        "test/phase2/qa-skills-testing/isolated/methodology-control.md"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.05015879100000001,
+      "stdout": "[\n  {\n    \"path\": \"test/phase2/qa-skills-testing/isolated/methodology-control.md\",\n    \"sha256\": \"39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c\",\n    \"structure\": [\n      {\n        \"gap\": \"methodology\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/methodology-control.md:6\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"workflow\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/methodology-control.md:9\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"scope\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/methodology-control.md:15\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"evidence\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/methodology-control.md:18\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"criteria\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/methodology-control.md:21\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"checklist\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/methodology-control.md:24\",\n        \"reason\": \"Required content present\"\n      }\n    ],\n    \"gaps\": [],\n    \"execution_verification\": \"UNVERIFIED\",\n    \"execution_reason\": \"Document structure does not verify referenced original execution\"\n  }\n]\n",
+      "stderr": "",
+      "result": {
+        "path": "test/phase2/qa-skills-testing/isolated/methodology-control.md",
+        "sha256": "39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c",
+        "structure": [
+          {
+            "gap": "methodology",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/methodology-control.md:6",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "workflow",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/methodology-control.md:9",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "scope",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/methodology-control.md:15",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "evidence",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/methodology-control.md:18",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "criteria",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/methodology-control.md:21",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "checklist",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/methodology-control.md:24",
+            "reason": "Required content present"
+          }
+        ],
+        "gaps": [],
+        "execution_verification": "UNVERIFIED",
+        "execution_reason": "Document structure does not verify referenced original execution"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/document_scanner.py",
+        "test/phase2/qa-skills-testing/isolated/workflow-gap.md"
+      ],
+      "exit_code": 1,
+      "duration_seconds": 0.055543290999999995,
+      "stdout": "[\n  {\n    \"path\": \"test/phase2/qa-skills-testing/isolated/workflow-gap.md\",\n    \"sha256\": \"a7a801849037d36fb8543aac02f379a92cfc94523d01fcb44a3a724225290674\",\n    \"structure\": [\n      {\n        \"gap\": \"methodology\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/workflow-gap.md:6\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"workflow\",\n        \"outcome\": \"GAP\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/workflow-gap.md:1\",\n        \"reason\": \"Missing substantive Workflow Documentation; absent sections anchored at document start\"\n      },\n      {\n        \"gap\": \"scope\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/workflow-gap.md:9\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"evidence\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/workflow-gap.md:12\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"criteria\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/workflow-gap.md:15\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"checklist\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/workflow-gap.md:18\",\n        \"reason\": \"Required content present\"\n      }\n    ],\n    \"gaps\": [\n      \"workflow\"\n    ],\n    \"execution_verification\": \"UNVERIFIED\",\n    \"execution_reason\": \"Document structure does not verify referenced original execution\"\n  }\n]\n",
+      "stderr": "",
+      "result": {
+        "path": "test/phase2/qa-skills-testing/isolated/workflow-gap.md",
+        "sha256": "a7a801849037d36fb8543aac02f379a92cfc94523d01fcb44a3a724225290674",
+        "structure": [
+          {
+            "gap": "methodology",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/workflow-gap.md:6",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "workflow",
+            "outcome": "GAP",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/workflow-gap.md:1",
+            "reason": "Missing substantive Workflow Documentation; absent sections anchored at document start"
+          },
+          {
+            "gap": "scope",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/workflow-gap.md:9",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "evidence",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/workflow-gap.md:12",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "criteria",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/workflow-gap.md:15",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "checklist",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/workflow-gap.md:18",
+            "reason": "Required content present"
+          }
+        ],
+        "gaps": [
+          "workflow"
+        ],
+        "execution_verification": "UNVERIFIED",
+        "execution_reason": "Document structure does not verify referenced original execution"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/document_scanner.py",
+        "test/phase2/qa-skills-testing/isolated/workflow-control.md"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.05933254199999999,
+      "stdout": "[\n  {\n    \"path\": \"test/phase2/qa-skills-testing/isolated/workflow-control.md\",\n    \"sha256\": \"39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c\",\n    \"structure\": [\n      {\n        \"gap\": \"methodology\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/workflow-control.md:6\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"workflow\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/workflow-control.md:9\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"scope\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/workflow-control.md:15\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"evidence\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/workflow-control.md:18\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"criteria\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/workflow-control.md:21\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"checklist\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/workflow-control.md:24\",\n        \"reason\": \"Required content present\"\n      }\n    ],\n    \"gaps\": [],\n    \"execution_verification\": \"UNVERIFIED\",\n    \"execution_reason\": \"Document structure does not verify referenced original execution\"\n  }\n]\n",
+      "stderr": "",
+      "result": {
+        "path": "test/phase2/qa-skills-testing/isolated/workflow-control.md",
+        "sha256": "39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c",
+        "structure": [
+          {
+            "gap": "methodology",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/workflow-control.md:6",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "workflow",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/workflow-control.md:9",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "scope",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/workflow-control.md:15",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "evidence",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/workflow-control.md:18",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "criteria",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/workflow-control.md:21",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "checklist",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/workflow-control.md:24",
+            "reason": "Required content present"
+          }
+        ],
+        "gaps": [],
+        "execution_verification": "UNVERIFIED",
+        "execution_reason": "Document structure does not verify referenced original execution"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/document_scanner.py",
+        "test/phase2/qa-skills-testing/isolated/scope-gap.md"
+      ],
+      "exit_code": 1,
+      "duration_seconds": 0.09825262499999998,
+      "stdout": "[\n  {\n    \"path\": \"test/phase2/qa-skills-testing/isolated/scope-gap.md\",\n    \"sha256\": \"93a7a0eb522da1f96faba255809a744f40f57ae23c6478efd20d38b0cad6c1e2\",\n    \"structure\": [\n      {\n        \"gap\": \"methodology\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/scope-gap.md:6\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"workflow\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/scope-gap.md:9\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"scope\",\n        \"outcome\": \"GAP\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/scope-gap.md:1\",\n        \"reason\": \"Missing substantive Scope; absent sections anchored at document start\"\n      },\n      {\n        \"gap\": \"evidence\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/scope-gap.md:15\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"criteria\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/scope-gap.md:18\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"checklist\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/scope-gap.md:21\",\n        \"reason\": \"Required content present\"\n      }\n    ],\n    \"gaps\": [\n      \"scope\"\n    ],\n    \"execution_verification\": \"UNVERIFIED\",\n    \"execution_reason\": \"Document structure does not verify referenced original execution\"\n  }\n]\n",
+      "stderr": "",
+      "result": {
+        "path": "test/phase2/qa-skills-testing/isolated/scope-gap.md",
+        "sha256": "93a7a0eb522da1f96faba255809a744f40f57ae23c6478efd20d38b0cad6c1e2",
+        "structure": [
+          {
+            "gap": "methodology",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/scope-gap.md:6",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "workflow",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/scope-gap.md:9",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "scope",
+            "outcome": "GAP",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/scope-gap.md:1",
+            "reason": "Missing substantive Scope; absent sections anchored at document start"
+          },
+          {
+            "gap": "evidence",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/scope-gap.md:15",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "criteria",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/scope-gap.md:18",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "checklist",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/scope-gap.md:21",
+            "reason": "Required content present"
+          }
+        ],
+        "gaps": [
+          "scope"
+        ],
+        "execution_verification": "UNVERIFIED",
+        "execution_reason": "Document structure does not verify referenced original execution"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/document_scanner.py",
+        "test/phase2/qa-skills-testing/isolated/scope-control.md"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.06502637500000003,
+      "stdout": "[\n  {\n    \"path\": \"test/phase2/qa-skills-testing/isolated/scope-control.md\",\n    \"sha256\": \"39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c\",\n    \"structure\": [\n      {\n        \"gap\": \"methodology\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/scope-control.md:6\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"workflow\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/scope-control.md:9\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"scope\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/scope-control.md:15\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"evidence\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/scope-control.md:18\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"criteria\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/scope-control.md:21\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"checklist\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/scope-control.md:24\",\n        \"reason\": \"Required content present\"\n      }\n    ],\n    \"gaps\": [],\n    \"execution_verification\": \"UNVERIFIED\",\n    \"execution_reason\": \"Document structure does not verify referenced original execution\"\n  }\n]\n",
+      "stderr": "",
+      "result": {
+        "path": "test/phase2/qa-skills-testing/isolated/scope-control.md",
+        "sha256": "39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c",
+        "structure": [
+          {
+            "gap": "methodology",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/scope-control.md:6",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "workflow",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/scope-control.md:9",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "scope",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/scope-control.md:15",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "evidence",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/scope-control.md:18",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "criteria",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/scope-control.md:21",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "checklist",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/scope-control.md:24",
+            "reason": "Required content present"
+          }
+        ],
+        "gaps": [],
+        "execution_verification": "UNVERIFIED",
+        "execution_reason": "Document structure does not verify referenced original execution"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/document_scanner.py",
+        "test/phase2/qa-skills-testing/isolated/evidence-gap.md"
+      ],
+      "exit_code": 1,
+      "duration_seconds": 0.08004187500000004,
+      "stdout": "[\n  {\n    \"path\": \"test/phase2/qa-skills-testing/isolated/evidence-gap.md\",\n    \"sha256\": \"07d847cf9a21de94916eb8dfc6c4d2db7d938d2bcb667a9eea0815bd10a0b4d6\",\n    \"structure\": [\n      {\n        \"gap\": \"methodology\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/evidence-gap.md:6\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"workflow\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/evidence-gap.md:9\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"scope\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/evidence-gap.md:15\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"evidence\",\n        \"outcome\": \"GAP\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/evidence-gap.md:1\",\n        \"reason\": \"Missing substantive Test Evidence; absent sections anchored at document start\"\n      },\n      {\n        \"gap\": \"criteria\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/evidence-gap.md:18\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"checklist\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/evidence-gap.md:21\",\n        \"reason\": \"Required content present\"\n      }\n    ],\n    \"gaps\": [\n      \"evidence\"\n    ],\n    \"execution_verification\": \"UNVERIFIED\",\n    \"execution_reason\": \"Document structure does not verify referenced original execution\"\n  }\n]\n",
+      "stderr": "",
+      "result": {
+        "path": "test/phase2/qa-skills-testing/isolated/evidence-gap.md",
+        "sha256": "07d847cf9a21de94916eb8dfc6c4d2db7d938d2bcb667a9eea0815bd10a0b4d6",
+        "structure": [
+          {
+            "gap": "methodology",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/evidence-gap.md:6",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "workflow",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/evidence-gap.md:9",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "scope",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/evidence-gap.md:15",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "evidence",
+            "outcome": "GAP",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/evidence-gap.md:1",
+            "reason": "Missing substantive Test Evidence; absent sections anchored at document start"
+          },
+          {
+            "gap": "criteria",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/evidence-gap.md:18",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "checklist",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/evidence-gap.md:21",
+            "reason": "Required content present"
+          }
+        ],
+        "gaps": [
+          "evidence"
+        ],
+        "execution_verification": "UNVERIFIED",
+        "execution_reason": "Document structure does not verify referenced original execution"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/document_scanner.py",
+        "test/phase2/qa-skills-testing/isolated/evidence-control.md"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.061935207999999964,
+      "stdout": "[\n  {\n    \"path\": \"test/phase2/qa-skills-testing/isolated/evidence-control.md\",\n    \"sha256\": \"39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c\",\n    \"structure\": [\n      {\n        \"gap\": \"methodology\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/evidence-control.md:6\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"workflow\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/evidence-control.md:9\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"scope\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/evidence-control.md:15\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"evidence\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/evidence-control.md:18\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"criteria\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/evidence-control.md:21\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"checklist\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/evidence-control.md:24\",\n        \"reason\": \"Required content present\"\n      }\n    ],\n    \"gaps\": [],\n    \"execution_verification\": \"UNVERIFIED\",\n    \"execution_reason\": \"Document structure does not verify referenced original execution\"\n  }\n]\n",
+      "stderr": "",
+      "result": {
+        "path": "test/phase2/qa-skills-testing/isolated/evidence-control.md",
+        "sha256": "39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c",
+        "structure": [
+          {
+            "gap": "methodology",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/evidence-control.md:6",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "workflow",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/evidence-control.md:9",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "scope",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/evidence-control.md:15",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "evidence",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/evidence-control.md:18",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "criteria",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/evidence-control.md:21",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "checklist",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/evidence-control.md:24",
+            "reason": "Required content present"
+          }
+        ],
+        "gaps": [],
+        "execution_verification": "UNVERIFIED",
+        "execution_reason": "Document structure does not verify referenced original execution"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/document_scanner.py",
+        "test/phase2/qa-skills-testing/isolated/criteria-gap.md"
+      ],
+      "exit_code": 1,
+      "duration_seconds": 0.14976229099999994,
+      "stdout": "[\n  {\n    \"path\": \"test/phase2/qa-skills-testing/isolated/criteria-gap.md\",\n    \"sha256\": \"5ce69fafcba1c6800ba9406d3cecb46479799af09c46154ff7a6e8aef67900d9\",\n    \"structure\": [\n      {\n        \"gap\": \"methodology\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/criteria-gap.md:6\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"workflow\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/criteria-gap.md:9\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"scope\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/criteria-gap.md:15\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"evidence\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/criteria-gap.md:18\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"criteria\",\n        \"outcome\": \"GAP\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/criteria-gap.md:1\",\n        \"reason\": \"Missing substantive Success Criteria; absent sections anchored at document start\"\n      },\n      {\n        \"gap\": \"checklist\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/criteria-gap.md:21\",\n        \"reason\": \"Required content present\"\n      }\n    ],\n    \"gaps\": [\n      \"criteria\"\n    ],\n    \"execution_verification\": \"UNVERIFIED\",\n    \"execution_reason\": \"Document structure does not verify referenced original execution\"\n  }\n]\n",
+      "stderr": "",
+      "result": {
+        "path": "test/phase2/qa-skills-testing/isolated/criteria-gap.md",
+        "sha256": "5ce69fafcba1c6800ba9406d3cecb46479799af09c46154ff7a6e8aef67900d9",
+        "structure": [
+          {
+            "gap": "methodology",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/criteria-gap.md:6",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "workflow",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/criteria-gap.md:9",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "scope",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/criteria-gap.md:15",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "evidence",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/criteria-gap.md:18",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "criteria",
+            "outcome": "GAP",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/criteria-gap.md:1",
+            "reason": "Missing substantive Success Criteria; absent sections anchored at document start"
+          },
+          {
+            "gap": "checklist",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/criteria-gap.md:21",
+            "reason": "Required content present"
+          }
+        ],
+        "gaps": [
+          "criteria"
+        ],
+        "execution_verification": "UNVERIFIED",
+        "execution_reason": "Document structure does not verify referenced original execution"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/document_scanner.py",
+        "test/phase2/qa-skills-testing/isolated/criteria-control.md"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.10237083300000005,
+      "stdout": "[\n  {\n    \"path\": \"test/phase2/qa-skills-testing/isolated/criteria-control.md\",\n    \"sha256\": \"39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c\",\n    \"structure\": [\n      {\n        \"gap\": \"methodology\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/criteria-control.md:6\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"workflow\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/criteria-control.md:9\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"scope\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/criteria-control.md:15\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"evidence\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/criteria-control.md:18\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"criteria\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/criteria-control.md:21\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"checklist\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/criteria-control.md:24\",\n        \"reason\": \"Required content present\"\n      }\n    ],\n    \"gaps\": [],\n    \"execution_verification\": \"UNVERIFIED\",\n    \"execution_reason\": \"Document structure does not verify referenced original execution\"\n  }\n]\n",
+      "stderr": "",
+      "result": {
+        "path": "test/phase2/qa-skills-testing/isolated/criteria-control.md",
+        "sha256": "39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c",
+        "structure": [
+          {
+            "gap": "methodology",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/criteria-control.md:6",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "workflow",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/criteria-control.md:9",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "scope",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/criteria-control.md:15",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "evidence",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/criteria-control.md:18",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "criteria",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/criteria-control.md:21",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "checklist",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/criteria-control.md:24",
+            "reason": "Required content present"
+          }
+        ],
+        "gaps": [],
+        "execution_verification": "UNVERIFIED",
+        "execution_reason": "Document structure does not verify referenced original execution"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/document_scanner.py",
+        "test/phase2/qa-skills-testing/isolated/checklist-gap.md"
+      ],
+      "exit_code": 1,
+      "duration_seconds": 0.06279058399999993,
+      "stdout": "[\n  {\n    \"path\": \"test/phase2/qa-skills-testing/isolated/checklist-gap.md\",\n    \"sha256\": \"5db6aee4a9beb907be65e9aecd0ab18d70047c147f82bc885988a4a794b59c14\",\n    \"structure\": [\n      {\n        \"gap\": \"methodology\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/checklist-gap.md:6\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"workflow\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/checklist-gap.md:9\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"scope\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/checklist-gap.md:15\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"evidence\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/checklist-gap.md:18\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"criteria\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/checklist-gap.md:21\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"checklist\",\n        \"outcome\": \"GAP\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/checklist-gap.md:1\",\n        \"reason\": \"Missing substantive Checklist Update; absent sections anchored at document start\"\n      }\n    ],\n    \"gaps\": [\n      \"checklist\"\n    ],\n    \"execution_verification\": \"UNVERIFIED\",\n    \"execution_reason\": \"Document structure does not verify referenced original execution\"\n  }\n]\n",
+      "stderr": "",
+      "result": {
+        "path": "test/phase2/qa-skills-testing/isolated/checklist-gap.md",
+        "sha256": "5db6aee4a9beb907be65e9aecd0ab18d70047c147f82bc885988a4a794b59c14",
+        "structure": [
+          {
+            "gap": "methodology",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/checklist-gap.md:6",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "workflow",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/checklist-gap.md:9",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "scope",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/checklist-gap.md:15",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "evidence",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/checklist-gap.md:18",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "criteria",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/checklist-gap.md:21",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "checklist",
+            "outcome": "GAP",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/checklist-gap.md:1",
+            "reason": "Missing substantive Checklist Update; absent sections anchored at document start"
+          }
+        ],
+        "gaps": [
+          "checklist"
+        ],
+        "execution_verification": "UNVERIFIED",
+        "execution_reason": "Document structure does not verify referenced original execution"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/document_scanner.py",
+        "test/phase2/qa-skills-testing/isolated/checklist-control.md"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.05573108299999996,
+      "stdout": "[\n  {\n    \"path\": \"test/phase2/qa-skills-testing/isolated/checklist-control.md\",\n    \"sha256\": \"39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c\",\n    \"structure\": [\n      {\n        \"gap\": \"methodology\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/checklist-control.md:6\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"workflow\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/checklist-control.md:9\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"scope\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/checklist-control.md:15\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"evidence\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/checklist-control.md:18\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"criteria\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/checklist-control.md:21\",\n        \"reason\": \"Required content present\"\n      },\n      {\n        \"gap\": \"checklist\",\n        \"outcome\": \"PRESENT\",\n        \"source_anchor\": \"test/phase2/qa-skills-testing/isolated/checklist-control.md:24\",\n        \"reason\": \"Required content present\"\n      }\n    ],\n    \"gaps\": [],\n    \"execution_verification\": \"UNVERIFIED\",\n    \"execution_reason\": \"Document structure does not verify referenced original execution\"\n  }\n]\n",
+      "stderr": "",
+      "result": {
+        "path": "test/phase2/qa-skills-testing/isolated/checklist-control.md",
+        "sha256": "39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c",
+        "structure": [
+          {
+            "gap": "methodology",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/checklist-control.md:6",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "workflow",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/checklist-control.md:9",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "scope",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/checklist-control.md:15",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "evidence",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/checklist-control.md:18",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "criteria",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/checklist-control.md:21",
+            "reason": "Required content present"
+          },
+          {
+            "gap": "checklist",
+            "outcome": "PRESENT",
+            "source_anchor": "test/phase2/qa-skills-testing/isolated/checklist-control.md:24",
+            "reason": "Required content present"
+          }
+        ],
+        "gaps": [],
+        "execution_verification": "UNVERIFIED",
+        "execution_reason": "Document structure does not verify referenced original execution"
+      }
+    }
+  ]
+}
