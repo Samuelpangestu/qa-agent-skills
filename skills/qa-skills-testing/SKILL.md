@@ -5,11 +5,21 @@ category: testing
 version: 1.2.1
 author: Samuel Pangestu
 license: MIT
-status: Partial — awaiting Samuel validation
+status: PASS
+validated_by: Samuel
+validated_date: 2026-12-19
+validated_time: "12:05 WIB"
 priority: Not determined
 ---
 
 # QA Skills Testing
+
+Samuel validated PASS on 19 December 2026 at 12:05 WIB; overall QA Agent Skills validation is 12/12 PASS. Validation preserves the evidence limits below.
+
+- Detection: 6/6 isolated document gaps; 0/6 FP paired control (1 unique control repeated).
+- Synthetic execution UNVERIFIED, 0/6 VERIFIED; old !551–!554 remain UNVERIFIED.
+- Independent Claude QA: 6/6 gaps, 0/6 paired-control FP.
+- Organic ai-review n=0 eligible, separate from controlled evidence; quality unmeasured.
 
 Testing framework and procedures to validate all skills and rules in the qa-agent-skills repository.
 
@@ -74,6 +84,8 @@ For each gap, compare an isolated missing-section fixture against its complete c
 Execution verification is a separate result: inspect original referenced run/review records, exact tested revision, command/scope, outcomes and checklist updates before marking VERIFIED. Synthetic links, illustrative MR numbers, checkmarks and uninspected claims remain UNVERIFIED even when all structural requirements pass. Missing evidence structure is a gap; declared synthetic evidence is structurally present but execution UNVERIFIED. Do not infer genuine execution from a populated heading.
 
 The old control with MR !551–!554/checkmarks/generic checklist is structurally complete but execution UNVERIFIED. Its generic checklist text is a historical control convention, not evidence of an actual checklist update. Use the new isolated controls for the explicit mapping requirement above. Preserve PARTIAL until original execution evidence is verified; structural 6/6 alone never grants final PASS.
+
+The preceding PARTIAL gate describes the pre-validation state. Samuel explicitly validated this skill PASS on 19 December 2026 at 12:05 WIB; that decision changes the skill status without changing synthetic execution verification or any control/organic caveat.
 
 Fixtures and audit: `test/phase2/qa-skills-testing/isolated/README.md`.
 
