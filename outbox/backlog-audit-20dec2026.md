@@ -21,3 +21,7 @@ No HB dispatch, restricted MR work, severity work, or milestone decision.
 
 Delivery: one-shot hermes -z notification after PR publication; do not poll the
 recipient's results. Repository report, this outbox, and handoff travel via PR.
+
+PR: https://github.com/Samuelpangestu/qa-agent-skills/pull/210. Initial CI R10
+fixture regression (30/31) corrected with reserved example.org; unchanged lab
+now 31/31, negative control 0, R10 regression exit 0. Checker tests 7/7.

@@ -92,6 +92,12 @@ PARTIAL reporting boundary with those existing records before further edits.
 ## Verification and limits
 
 - `git diff --check`: clean.
+- Checker behavior fixtures: 7/7.
+- CI initially reported 30/31 positives because the R10 fixture URL used an
+  explicitly exempt `example.com` host. That one fixture now uses reserved
+  `staging.example.org`, preserving positive detection without real domains.
+  The unchanged detection lab now reports 31/31, negative control 0, and R10
+  regression exit 0. No detector/severity change was needed.
 - Local Markdown link resolution for README and skill guides: no missing files.
 - Targeted fixture URL scan and before/after source structure checks: recorded
   during this audit; no runtime execution against real services.
