@@ -1,9 +1,9 @@
 # Feature: AI Review Agent
 
 **Status:** In Review
-**Owner:** QA Platform Team
+**Owner:** [Owner Team]
 **Last Updated:** 2026-12-13
-**Jira:** TEST-7409
+**Jira:** EXAMPLE-1002
 
 ## Description
 

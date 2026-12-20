@@ -96,7 +96,7 @@ Ensures secure access to customer portal, protects user data, and provides seaml
 | Field | Value |
 |-------|-------|
 | Environment | Staging |
-| URL | https://staging.customerportal.com |
+| URL | https://staging.example.com |
 | Database | PostgreSQL 15 |
 | Services | Auth Service v2.1, Email Service v1.5, SMS Gateway v1.0 |
 | Test Data | /tests/fixtures/auth-test-data.json |

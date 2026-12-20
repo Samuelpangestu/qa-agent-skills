@@ -5,7 +5,7 @@ import { test } from '@playwright/test';
 
 test('login with hardcoded URL', async ({ page }) => {
   // ❌ R10 VIOLATION: Hardcoded URL
-  await page.goto('https://staging.inadigital.com/login');
+  await page.goto('https://staging.example.org/login');
   
   await page.fill('#username', 'testuser');
   await page.fill('#password', 'testpass');

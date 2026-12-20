@@ -45,7 +45,7 @@ This module handles employee leave requests and approvals.
 | Field | Value |
 |-------|-------|
 | Environment | Staging |
-| URL | https://hrms-staging.company.com/leave |
+| URL | https://staging.example.com/leave |
 | Database | PostgreSQL 15 |
 
 ## Section 5: Testing Schedule

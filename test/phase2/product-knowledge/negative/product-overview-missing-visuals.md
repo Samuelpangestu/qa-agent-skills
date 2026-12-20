@@ -1,7 +1,7 @@
-# Product Overview: Speed Agent
+# Product Overview: [Product Name]
 
 **Status:** Draft
-**Owner:** QA Platform Team
+**Owner:** [Owner Team]
 **Last Updated:** 2026-12-13
 
 ## Purpose
@@ -35,5 +35,5 @@ QA Engineer
 
 ## Related Sources
 
-- Jira Epic: TEST-3452
+- Jira Epic: EXAMPLE-1001
 - Repository: github.com/example/speed-agent
