@@ -1,7 +1,7 @@
 # Integration: Jira API
 
 **Status:** Draft
-**Owner:** QA Platform Team
+**Owner:** [Owner Team]
 **Last Updated:** 2026-12-13
 
 ## Overview

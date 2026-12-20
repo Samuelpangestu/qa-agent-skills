@@ -1,19 +1,19 @@
-# Product Overview: QA Platform
+# Product Overview: [Product Name]
 
 **Status:** Draft
-**Owner:** QA Platform Team
+**Owner:** [Owner Team]
 **Last Updated:** 2026-12-13
 
 ## Purpose
 
-Testing automation platform for Peruri QA teams.
+Testing automation platform for QA teams.
 
 ## Environments
 
-- Staging: https://qa-platform.staging.peruri.co.id
-- Password: "admin123"
-- API Key: "sk-1234567890abcdef"
+- Staging: https://staging.example.com
+- Password: "fixture-only-password-not-valid"
+- API Key: "fixture-only-api-key-not-valid"
 
 ## Related Sources
 
-- Jira Epic: TEST-3452
+- Jira Epic: EXAMPLE-1001

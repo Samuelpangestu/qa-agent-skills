@@ -41,7 +41,7 @@ This submodule handles the checkout process.
 | Field | Value |
 |-------|-------|
 | Environment | Staging |
-| URL | https://staging.ecommerce-platform.co.id/checkout |
+| URL | https://staging.example.com/checkout |
 | Database | MySQL 8.0 |
 
 ## Section 5: Testing Schedule

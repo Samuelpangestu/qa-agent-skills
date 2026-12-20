@@ -39,7 +39,7 @@ Testing the Inventory Management System to verify stock operations.
 | Field | Value |
 |-------|-------|
 | Environment | Staging |
-| URL | https://inventory-staging.warehouse.com |
+| URL | https://staging.example.com |
 | Database | MySQL 8.0 |
 
 ## Section 5: Testing Schedule

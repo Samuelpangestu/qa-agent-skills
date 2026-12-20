@@ -1,0 +1,765 @@
+[
+  {
+    "path": "docs/inbox/2026-12-19_1210-pingu-asisten-ai-tiga-app.md",
+    "bytes": 3318,
+    "sha256": "b50917d137c1e8a71984194d7dd49c1336e9249106bc86a1bd822c126b8ac1b2",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/CHECKPOINT.md",
+    "bytes": 210,
+    "sha256": "8dae7f2328e6b5965c6de9af94b920c0e16fe64b2fe9cc17507f611e146dc26c",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/REPORT.md",
+    "bytes": 9855,
+    "sha256": "af6b186c41c4908e2e8dbdd63a587e00dac8193cb53f94f408a469fdceafaec2",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/adjudication.json",
+    "bytes": 19966,
+    "sha256": "6f31c27e939315ae964f5f86fe7bed009eaf9b1b09c45c967496ffb5d1efa2eb",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-after-fix.json",
+    "bytes": 180,
+    "sha256": "16e59de1b724d39da516346ec9044ac911d0c75b2a58b0888a28888b814a9175",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-auth-cleanup-base.json",
+    "bytes": 56,
+    "sha256": "a3303284c4b5dccc960972ca23f534fb85f448ae7b3e8084ceb416f969aafc49",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-auth-cleanup-cleanup-preconditions.json",
+    "bytes": 9662,
+    "sha256": "2e3ada072b209cec949f956c4e9013e5a287fca364e44ff47a934555e3e3ec4e",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-auth-cleanup-cleanup.json",
+    "bytes": 1125,
+    "sha256": "75ce418faaf2660f0f60dd07e775c100622054f7f62e91674de41dfa2ecca20f",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-auth-cleanup-commit.json",
+    "bytes": 927,
+    "sha256": "09fc8cec9eac08f2631ff3e99ac95fed98e3e1698352c6b27ba8ad1f6d34aa10",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-auth-cleanup-created.json",
+    "bytes": 6775,
+    "sha256": "3d8f255d05745061c2b1495de1d56e9675d1863294cf31a7ec3ba9fdf686db81",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-auth-cleanup-initial.json",
+    "bytes": 19487,
+    "sha256": "aa8fdc1aacc0b9809f6c82cc3e210ab0527029c3139db4732b911560569de100",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-auth-cleanup-local-detector.json",
+    "bytes": 1839,
+    "sha256": "dbc7b1aabdb5e78c278065cef32820689a02d0189c57883b5175d9143c489964",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-auth-cleanup-review-initial.json",
+    "bytes": 50485,
+    "sha256": "17cee87b1a2084fb7e93cd6e22167cfeb8bfa9c332eb8b1b169939625f5d6e9e",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-auth-cleanup-scoped-local.json",
+    "bytes": 1919,
+    "sha256": "65549c79809bea227a2e8c5ffeaf8be20fe14286efb6c4b10427b6fc8decb78e",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-before-fix.json",
+    "bytes": 2258,
+    "sha256": "421098bfe13d510c4897c7f4ef9db736872fa3730b10badc7754444ade9c64c9",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-contract-fixed-base.json",
+    "bytes": 56,
+    "sha256": "a3303284c4b5dccc960972ca23f534fb85f448ae7b3e8084ceb416f969aafc49",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-contract-fixed-cleanup-preconditions.json",
+    "bytes": 9693,
+    "sha256": "be269d6f398e4557b67b2868c9b6f7ad6084db2518f1cfbb0b2b1ab5882d8409",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-contract-fixed-cleanup.json",
+    "bytes": 1127,
+    "sha256": "bba27f40b657f3675f11e899ca35b807d186fdd735442255e0a3758a65ff2eb0",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-contract-fixed-commit.json",
+    "bytes": 931,
+    "sha256": "c3d9a040e1a198c331281cf9ba59306028607ff73d1ec88d20469832a6a3278d",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-contract-fixed-created.json",
+    "bytes": 6850,
+    "sha256": "b048de21951abb066bbd4f7577dee466f8dc7e5161db38476b08246e5e267a5b",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-contract-fixed-initial.json",
+    "bytes": 19574,
+    "sha256": "bf564b7d36e8ca5a17f6bb339d1c922255330180db0cb42d90eef3f4d166e847",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-contract-fixed-local-detector.json",
+    "bytes": 1839,
+    "sha256": "30924980ca5d948341058049bb225f4815fe955de119b8428d76f87fa0fcd5f5",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-contract-fixed-review-initial.json",
+    "bytes": 41391,
+    "sha256": "1ba423585e073523957c901b41269664d9f9e38c7da9d6c71089519d708bd55a",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-contract-fixed-scoped-local.json",
+    "bytes": 270,
+    "sha256": "23edaff12e28d869713d5d88cba6f15b5d1910cd40fb1d0dc51f147ec5574700",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/api-final-junit-counts.json",
+    "bytes": 1154,
+    "sha256": "927c8413627c161127c0bc7d2e2f07b72ca0e013a1605526edfac338c44b75e9",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/cohort.json",
+    "bytes": 1289,
+    "sha256": "0f89cfbf922c2bcfc40924ad1d8f220643c5284ecf75b89b1b6eb2beaa24ee10",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/confluence-before.json",
+    "bytes": 26406,
+    "sha256": "7d6e69c9848c87dc91ba3998e56279bb00d46049b912535cae5d1c66b882e3c1",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/confluence-publication.json",
+    "bytes": 1330,
+    "sha256": "69877eb7020801b7f8c4cf96efccf5e4ba2ee38b6fb6dc1f11b0a2020d9a56fd",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/ground-truth.json",
+    "bytes": 8686,
+    "sha256": "8ba917410cc13df684ecc1f570ad1d203bde3561eed074cac47de33dc67489a0",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/ground-truth.sha256",
+    "bytes": 65,
+    "sha256": "263aa7b3aaa3f00591ebdef2c9cd09d064318d48174d3e6ee30caf0d53f88b21",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/jdk-server-start-inspected.json",
+    "bytes": 2280,
+    "sha256": "f3635ae2f58d2d270a4ec00b084a4c882742e19924ff7b4c1c70538d84d7eb0b",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/local-detector-scoped.json",
+    "bytes": 3297,
+    "sha256": "6fd0d82fb07d0e489c1e0fe0f051a67ae63b4d10c6c19486cb2098a95eeb3fe3",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/metrics.html",
+    "bytes": 1153,
+    "sha256": "e0384ff269e645f9fae3651fa278fdfc441c44d2c4ca483789ed194d0d65db9e",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/publication.json",
+    "bytes": 1743,
+    "sha256": "7704a64006715ac85c4845364f8fed9d0cadd509c896e64bcd115ed72c177f56",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/review-index.json",
+    "bytes": 2590,
+    "sha256": "f1f9f3bcec6ce57d29b51d35e65e4d4abebaab2dec3ae8e502225dcc53e5a4a6",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/speed-check.json",
+    "bytes": 299,
+    "sha256": "0957d3cc3a0f45191d698e848178295cf0904f33f57f72468cc5d17cabbbaf82",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/speed-doctor.json",
+    "bytes": 501,
+    "sha256": "668648134735c56e785124dab425b634167923d0a2e4d05cb230bf3cf427a48e",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/verification-context.json",
+    "bytes": 1145,
+    "sha256": "a6f48f5aac33f739bbac03bc75042f35a1a8b79efa4b663d401b6d62f0d025cf",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-docs-base.json",
+    "bytes": 56,
+    "sha256": "80ea964e3eb43b7dd3abf72b31b8728223e957823a7ae57b58722ce3c2910199",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-docs-cleanup-preconditions.json",
+    "bytes": 8410,
+    "sha256": "6a1c852e17f94e56d012c630b40ab41a04162b85d420295e07e0b194beb94792",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-docs-cleanup.json",
+    "bytes": 1124,
+    "sha256": "c04a53b47609310100d8463382441d41e914047d6168fc52acef581bb0271229",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-docs-code-commit.json",
+    "bytes": 965,
+    "sha256": "92c4caf0fa745ea0169e9b0203c26681737714ab8e3409202ee83a778bbb5bc7",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-docs-code-ground-truth.json",
+    "bytes": 962,
+    "sha256": "de9a7386344431fbc6fc0333b7f296949942fe0fe5bd18eb0fb5f07f23063458",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-docs-code-updated.json",
+    "bytes": 7704,
+    "sha256": "edc6ea2fd4ddb28f4407d6ae7734b5b14231d5075a13f31760bccf5a3c8e909f",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-docs-commit.json",
+    "bytes": 931,
+    "sha256": "7048b5b3d2d5ebe6f0e994828462068ebcd3e8ae7f4e3f8bd51d3f795fc2b2a1",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-docs-created.json",
+    "bytes": 3980,
+    "sha256": "ef3dc990c99632e8817fd49de6830634b46321d6d7e85926ec9653d6d9f629a8",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-docs-initial.json",
+    "bytes": 17717,
+    "sha256": "38d3b76ac4de4dcaa0b71dc257ccf0df78570d7d997d6122268a367427e61614",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-docs-local-detector.json",
+    "bytes": 1612,
+    "sha256": "2c72f87576dec8daa9c9719c2f9c2ddfe503f019a02011ad24b4818f556a3f73",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-docs-metadata-ground-truth.json",
+    "bytes": 511,
+    "sha256": "04773c6160f77d86e66210fbefc7de0013fa522f3556e9c509889a40d346ccd4",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-docs-metadata-observed.json",
+    "bytes": 14626,
+    "sha256": "f2e10e02600c9bad6f3f4156a23891cb37f8dbdd64f9926af27e31a9585f04af",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-docs-metadata-updated.json",
+    "bytes": 6365,
+    "sha256": "f2c34a332df11919f3d7628f0eaaf36b9f08331b7c18a11d82c8b416dc0a52c2",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-docs-review-final.json",
+    "bytes": 46208,
+    "sha256": "97ce9a6fbdc2432e68a9315785b4812f460415d984b82bd97ef53b03bb92a8b5",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-docs-review-initial.json",
+    "bytes": 18028,
+    "sha256": "90d92cb66f9503348f75f3ecf4f993f101da8dfd3e8e27ac5955b97ecc164b60",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-docs-scoped-local.json",
+    "bytes": 260,
+    "sha256": "f481fa21aa76a9db6ee956f349b7c8be697a8cc9cb0adb0a6db665ac98326773",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-multifile-base.json",
+    "bytes": 56,
+    "sha256": "80ea964e3eb43b7dd3abf72b31b8728223e957823a7ae57b58722ce3c2910199",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-multifile-cleanup-preconditions.json",
+    "bytes": 8100,
+    "sha256": "86298c92b34387a9bfbe8f1bc5747d0f07707fadfc19b78f008eaeb8cca37ff0",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-multifile-cleanup.json",
+    "bytes": 1129,
+    "sha256": "933896e7b89b298da58ab2201dd845d5f258235a5ee9a60e5187611056e81a99",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-multifile-commit.json",
+    "bytes": 943,
+    "sha256": "94dfd1c701c8ab5c4cedb5bf9f02403c77b60f762d523235ed3524fc94ff125a",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-multifile-created.json",
+    "bytes": 5204,
+    "sha256": "a8d0191793038af4e483ae5f36bee38a8171986187ca7eef2bc922a645643f8c",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-multifile-initial.json",
+    "bytes": 21653,
+    "sha256": "973d4ac23a5a485cfec3f7b0b023a54b90e92173f9de255b1c28e976a4a7d6b7",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-multifile-local-detector.json",
+    "bytes": 1612,
+    "sha256": "370b855512e2e78773f5907d849c1de1439592433e702b0dbfd8a52b5bb56cf9",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-multifile-review-initial.json",
+    "bytes": 32245,
+    "sha256": "53deb8890b5d2d5ef94e96634529f6101a50b8dee144405c6795675d7811975f",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-multifile-scoped-local.json",
+    "bytes": 1680,
+    "sha256": "ea99d490f46f9cc916d225d0f19c1f957bcbe30081ab1df52fe4aa7cb23bb49b",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/peruri-varied-18dec2026/web-runtime.json",
+    "bytes": 998,
+    "sha256": "1a884196e61fb3487f8e414cf6e79380b48ddfa8ee883fd3ce750387ff515549",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/REPORT.md",
+    "bytes": 4711,
+    "sha256": "24bd6ec98ca56e37ec17a2bbdb5763f09f4a94b8fa905eeb54e43bf66f009453",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/SHA256.json",
+    "bytes": 4003,
+    "sha256": "452db57e8c4087dd9255347d06dac0d84de5d03edbeaef7992a250b8279f3dc0",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/adjudication.json",
+    "bytes": 42172,
+    "sha256": "5f9b576982fe8ecee2e7183984a18dad80c45a9530c85e5e9485b3f9f6981630",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/api-auth-cleanup-cleanup.json",
+    "bytes": 856,
+    "sha256": "3c49fab4377950d6030d42accddd8d60f773f3c15ffac9f1b0365a5e7b009cc6",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/api-auth-cleanup-commit.json",
+    "bytes": 965,
+    "sha256": "86dc2bb00d5fc7768bd05c873ceb41ade49287b95f30ab373c987d06f0e102e6",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/api-auth-cleanup-local-detector.json",
+    "bytes": 1915,
+    "sha256": "96099c41e1cac515c52fb32889c783cf6937d9855248cc74482f668dffcb0413",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/api-auth-cleanup-review.json",
+    "bytes": 53313,
+    "sha256": "3f724fde4ac514e12727d2a54d2680987a1117bfe0d8afe8f8f1ae9bbe8d82c4",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/api-auth-cleanup-trigger.json",
+    "bytes": 379,
+    "sha256": "9d9da58ce7d8820b8199387a5fc8739a7f89f439d3a13132eaee66ce5a52b4c1",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/api-contract-fixed-cleanup.json",
+    "bytes": 856,
+    "sha256": "c827817a75e7c7f2e1d6ff9e54fdbdb346df6baff01bf5dd597626c625ecfe5b",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/api-contract-fixed-commit.json",
+    "bytes": 965,
+    "sha256": "21ff12e143d2fb66b6024d928391c718267d03ec2a36c36acebcbdd19fbfd827",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/api-contract-fixed-local-detector.json",
+    "bytes": 323,
+    "sha256": "64604cdb4bd238bbce734e73b397c59d4cff5553024873ef116cfdd27d790e28",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/api-contract-fixed-review.json",
+    "bytes": 47891,
+    "sha256": "cbeea706c392aad552f6dec16df11345dd7915a671a7529168430224f789571d",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/api-contract-fixed-trigger.json",
+    "bytes": 379,
+    "sha256": "b58e006c13edd964153a028d9ea5cc9f05c70a8c43bdf0be910de4fd6e60a3cf",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/confluence-after-1315143769.json",
+    "bytes": 43232,
+    "sha256": "c6c93fefac4e9e97a985c2e4bac4b0e5a21b006115a0e116c0eafb3a7bcffed0",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/confluence-after-1315242094.json",
+    "bytes": 24294,
+    "sha256": "6e9476e48bd8d0b1a80312a595db2e0edee97f0706f14f5ecb38d79853c7a2da",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/confluence-before-1315143769.json",
+    "bytes": 39813,
+    "sha256": "26b2a9ef4266681533c3065edd25ea1342d51252995eb24e78d1125bf51db44a",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/confluence-before-1315242094.json",
+    "bytes": 20875,
+    "sha256": "5b0c3fd90bbd9a12a9dafe3fa6752b65e63306a0c73cf83593f240ac6518572e",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/confluence-publication.json",
+    "bytes": 983,
+    "sha256": "3067a5ad629512e042d957af2932971b42abf06f16b789db12373022e26afd5a",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/fork-refs-final.json",
+    "bytes": 41379,
+    "sha256": "8303ae4c025f467cb81c1219357c3ef641fcbf78cbfe03ab6b9c811801a16fa2",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/fork-refs.json",
+    "bytes": 41436,
+    "sha256": "905d32d25fc7e880788b1dd0030d5bbfd5b38330dd3b895a337d0ca839f67fa9",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/ground-truth.json",
+    "bytes": 16376,
+    "sha256": "21c875d7efcd2ab1a85d80ca01eda0c0b3ed377e6457814400bc1d68b443cb2d",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/ground-truth.sha256",
+    "bytes": 65,
+    "sha256": "ad85abdd9304917c2b3ca205bd1f4271cde06102679a57a0d643d365f58238bb",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/local-detector-summary.json",
+    "bytes": 1351,
+    "sha256": "edb0fb0c9a34c5db7b013868a3f05b1766400286955f93ad68bc396800b67dbd",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/release-receipt.json",
+    "bytes": 759,
+    "sha256": "b288fcfe21d3bf6847887c83a79fa828f2c19dc8eabe3f93edf0b0dbe6aee039",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/web-docs-clean-cleanup.json",
+    "bytes": 878,
+    "sha256": "c0e3c9e8f3d92830cdda7fc5e929c9807c26926ca50c91baddf7050abc5125db",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/web-docs-clean-commit.json",
+    "bytes": 987,
+    "sha256": "7fe847a56291de19b428dab22e07b0f85f010c3cd17db0aa30a48cd7a3f91958",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/web-docs-clean-local-detector.json",
+    "bytes": 319,
+    "sha256": "5f902646252d2c203439bf414e23c976c55f8461c4e6ba413a7804a0f5a69e06",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/web-docs-clean-pipeline-cancellation.json",
+    "bytes": 1712,
+    "sha256": "7c1d5765baa6ac3b54a14143c70b86a03f83f6fcf7a1891b61d2e1e203fba82f",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/web-docs-clean-review.json",
+    "bytes": 45565,
+    "sha256": "0e2ec2c88baf2597fed272994c84afbb86f3fba9feffb987f87911f10d284c80",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/web-docs-clean-trigger.json",
+    "bytes": 402,
+    "sha256": "a25d24fea93932cf1de270be7779c06e124cf399a0e16df5acc91b9859b2acf9",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/web-fixture-snapshot-cleanup.json",
+    "bytes": 878,
+    "sha256": "957adb188679baff3902804fedb5497e5b4a51e2abcd26053c0650a8aa2a52f8",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/web-fixture-snapshot-commit.json",
+    "bytes": 987,
+    "sha256": "287269aab2ba94fb0e7f7803b8c91037d7b653fdd62d22d20f9a0cf269499472",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/web-fixture-snapshot-local-detector.json",
+    "bytes": 1540,
+    "sha256": "9114db72f1f58d157b25bb6e149108ac93a8b3e9a8eb62479778ce654d424513",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/web-fixture-snapshot-review.json",
+    "bytes": 57029,
+    "sha256": "6469ae9e85794eb971f6b4a774ead4dd0948108dfd1f3939b1ace3746a4dcbd4",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/review-flow-v1521-18dec2026/web-fixture-snapshot-trigger.json",
+    "bytes": 402,
+    "sha256": "5f1cb1d2286fb868e7858fcf78c155bbbf3b020b4b2cd35d863afecbd507a336",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "docs/reports/v1510-dummy-10of10-17dec2026/ADJUDICATION-BLOCKED.md",
+    "bytes": 4334,
+    "sha256": "f1403e0e6feb69df27133f1cfb8e4dba3353399983fc1811002fe957d599252e",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "outbox/confluence-sync-guideline-18dec2026.md",
+    "bytes": 2521,
+    "sha256": "d1c572a1fc0f4a807e04b3f4d330f23dbff8b206224908ca57e099f19f74658e",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "outbox/guideline-closeout-18dec2026.md",
+    "bytes": 3043,
+    "sha256": "66f9db6836799f7289c2e78d239150c2655a964022d6784949347d5295210660",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "outbox/guideline-final-handoff-18dec2026.md",
+    "bytes": 3829,
+    "sha256": "ca3cae279d9bfa5515d5301613681d61a1642cc9c7a7d9632a4ca6d5153a6a40",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "outbox/pr176-merged-handoff-17dec2026.md",
+    "bytes": 856,
+    "sha256": "6b11ec33a37a005d3045ba1feafdd098e3f050f9c0cc00aef3af9a8d57fb0cf8",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "outbox/review-flow-v1521-final-18dec2026.md",
+    "bytes": 4815,
+    "sha256": "8d527f03d35eff0d8d9d6e9eb214c4620a598af3ec77b1edee974f92a3bc08a4",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "outbox/v1511-completion-receipt-17dec2026.md",
+    "bytes": 725,
+    "sha256": "23c109e4ff10b8efca764603ca24d01de96aff15639a509cf5164dbf6629780e",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "outbox/v1512-adjudication-report-17dec2026.md",
+    "bytes": 3860,
+    "sha256": "234ff4c7238bd92605cacc7d796dcdaca66897ae9966ccf6aa2a9e6c8c78937a",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "outbox/v1512-handoff-to-pingu-17dec2026.md",
+    "bytes": 1944,
+    "sha256": "56f37d9891f14039a536afd0bd31ead99a99b2faffef986f393ce7d0f38aab43",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  },
+  {
+    "path": "tests/dummy-v1513-r10-cred-004.spec.ts",
+    "bytes": 581,
+    "sha256": "5e8f1a985f7b0bbf484d30eb87599fac663ae819f724a25a36c38822cfc0a378",
+    "identical_tracked": [],
+    "action": "leave parked; not staged"
+  }
+]

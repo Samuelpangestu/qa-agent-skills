@@ -955,3 +955,16 @@ qa-skills-testing PASS; overall 12/12 PASS. This explicit validation supersedes 
 - Organic ai-review n=0 eligible separate; latest 13 candidates / 0 eligible / 0 adjudicated findings, target >=10 MRs / >=50 findings unmet, quality unmeasured.
 
 Scanner implementation merged PR205 at38be8a926901c241d3f05c2ecd77e8f3c4bd3fa3 after3/3green. This publication changes validation status only. No detector/severity/protected release artifact changes. Migrasi CA/TELKOM ambiguity remains recorded; order-fixture baseline decision separate. HB freeze and Fintax/TemanSDM STOP remain.
+
+
+## 20 December 2026 — scoped backlog audit
+
+PR #73 remains closed. GitHub fork baseline 8122307 matched all 235 branch/tag
+refs (main ahead/behind 0/0); separate GitLab fetch timed out. Fixture data now
+uses synthetic identities and reserved hosts. Parked root material is untouched.
+Confluence live read-back corrects v2/v39 to child v3 / parent v51; no validation
+status was changed. Product-knowledge contract has a pre-existing 4/5 metadata
+failure. English contribution-policy and status-record conflicts go to Pingu.
+This audit is PARTIAL / ready for Samuel validation.
+Report: [backlog audit](docs/reports/backlog-audit-20dec2026/REPORT.md).
+Outbox: [handoff](outbox/backlog-audit-20dec2026.md).
