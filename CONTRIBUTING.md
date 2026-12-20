@@ -1,107 +1,40 @@
 # Contributing to QA Agent Skills
 
-Terima kasih atas minat Anda untuk berkontribusi! Repo ini berisi skill AI agent untuk QA yang dipakai oleh tim QA INADigital dan komunitas yang lebih luas.
+This repository contains QA agent skills for INADigital and the wider community.
 
-## Cara Berkontribusi
+## Contribution workflow
 
-### 1. Fork dan Clone
+1. Fork and clone the repository.
+2. Create a feature or fix branch.
+3. Add or update `skills/<skill-name>/SKILL.md`; put examples under `examples/<skill-name>/`.
+4. Include `name` and `description` frontmatter, then document when to use the skill, inputs, workflow, outputs, verification, limitations, final report format, and references.
+5. Check links with `scripts/check-links.sh`, review the diff, commit, push, and open a pull request describing the affected skills and validation.
 
-```bash
-git clone https://github.com/Samuelpangestu/qa-agent-skills.git
-cd qa-agent-skills
-```
+## Language policy
 
-### 2. Buat Branch Baru
+English is the primary language for new and updated repository documentation,
+skills, contribution guidance, and examples. Preserve exact source quotations,
+product UI labels, and domain terms when translation would change their meaning.
+PASS/FAIL and GO/NO-GO decisions use English. Existing historical records retain
+their original wording; this policy does not require a bulk translation.
 
-```bash
-git checkout -b feature/nama-fitur-atau-perbaikan
-```
+Samuel approved this policy on 20 December 2026 at 16:51 WIB.
 
-### 3. Buat atau Perbaiki Skill
+## Templates and examples
 
-- Skill baru: buat folder di `skills/<nama-skill>/SKILL.md`
-- Perbaikan: edit SKILL.md yang existing
-- Contoh: tambahkan di `examples/<nama-skill>/`
+Link to templates through `docs/LINKS.md` or their raw GitHub URLs instead of
+copying template contents into skills. Update `docs/LINKS.md` when adding a
+reference. Use placeholders such as `[Project Name]` and `[Module Name]`, and
+keep examples consistent with their source templates. Never include real
+secrets, credentials, or accounts.
 
-### 4. Ikuti Format SKILL.md
+## Pull request checklist
 
-Setiap SKILL.md harus memiliki:
+- [ ] Skill frontmatter includes `name` and `description`.
+- [ ] Primary content is English, with source-specific wording preserved where needed.
+- [ ] Template references use links, and examples use placeholders.
+- [ ] No real secrets, credentials, or accounts are included.
+- [ ] `scripts/check-links.sh` succeeds.
+- [ ] README is updated when adding a skill.
 
-```markdown
----
-name: nama-skill
-description: Deskripsi satu kalimat kapan skill ini dipakai
----
-
-# Judul Skill
-
-## Kapan Dipakai
-...
-
-## Input yang Dibutuhkan
-...
-
-## Langkah Kerja
-...
-
-## Output yang Diharapkan
-...
-
-## Cara Verifikasi
-...
-
-## Batasan
-...
-
-## Format Laporan Akhir
-...
-
-## References
-...
-```
-
-### 5. Bahasa
-
-- **Bahasa Indonesia** untuk konten utama
-- Istilah teknis dalam **Bahasa English** (test plan, test case, defect, severity, dll)
-- Keputusan PASS/FAIL dan GO/NO-GO tetap English
-
-### 6. Link Dinamis
-
-- JANGAN menyalin isi template ke SKILL.md
-- Tunjuk template lewat link ke `docs/LINKS.md` atau URL raw GitHub
-- Bila menambah referensi template, update `docs/LINKS.md`
-
-### 7. Contoh
-
-- Gunakan **placeholder template** (`[Nama Proyek]`, `[Nama Modul]`, dll)
-- JANGAN pakai nama proyek fiktif
-- Contoh harus konsisten dengan template sumbernya
-
-### 8. Commit dan Push
-
-```bash
-git add .
-git commit -m "feat: tambah skill nama-skill"
-git push origin feature/nama-fitur-atau-perbaikan
-```
-
-### 9. Buat Pull Request
-
-- Jelaskan perubahan yang dibuat
-- Sebutkan skill mana yang ditambah/diperbaiki
-- Pastikan semua link berfungsi (jalankan `scripts/check-links.sh`)
-
-## Checklist Sebelum PR
-
-- [ ] SKILL.md memiliki frontmatter `name` dan `description`
-- [ ] Bahasa Indonesia primary, istilah teknis English
-- [ ] Link ke template memakai link dinamis (bukan salinan isi)
-- [ ] Contoh memakai placeholder (tanpa proyek fiktif)
-- [ ] Tidak ada secret/kredensial/akun nyata
-- [ ] `scripts/check-links.sh` berjalan sukses
-- [ ] README sudah diupdate bila ada skill baru
-
-## Pertanyaan?
-
-Buka issue di repo ini atau hubungi maintainer.
+Open an issue for questions.

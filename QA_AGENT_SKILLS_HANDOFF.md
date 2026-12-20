@@ -968,3 +968,23 @@ failure. English contribution-policy and status-record conflicts go to Pingu.
 This audit is PARTIAL / ready for Samuel validation.
 Report: [backlog audit](docs/reports/backlog-audit-20dec2026/REPORT.md).
 Outbox: [handoff](outbox/backlog-audit-20dec2026.md).
+
+
+## Approved follow-up — 20 December 2026 16:51 WIB
+
+Samuel approved the PR #210 cleanup: English contribution policy, reconciliation
+with the existing 12/12 PASS validation, and the product-knowledge contract.
+The audit's earlier PARTIAL boundary and 4/5 contract result describe its original
+snapshot and are superseded for current reporting by this follow-up.
+
+The current total is 12/12 PASS, based on Samuel's 19 December 2026 12:05 WIB
+validation of qa-skills-testing. Product-knowledge retains its existing Samuel
+validation dated 13 December 2026. Its contract now checks PASS, Samuel, and the
+recorded date; four negative mutations remain enforced. No skill metadata or
+historical evidence snapshot is rewritten.
+
+Evidence caveats remain: synthetic execution UNVERIFIED (0/6 VERIFIED), organic
+ai-review 0 eligible with quality unmeasured, and the organic sample target unmet.
+The Confluence parent v51 snapshot has a stale 8/12 title; this local
+reconciliation does not claim a live Confluence update. HB freeze and existing
+restricted-work boundaries remain in force.

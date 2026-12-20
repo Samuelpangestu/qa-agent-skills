@@ -25,3 +25,23 @@ recipient's results. Repository report, this outbox, and handoff travel via PR.
 PR: https://github.com/Samuelpangestu/qa-agent-skills/pull/210. Initial CI R10
 fixture regression (30/31) corrected with reserved example.org; unchanged lab
 now 31/31, negative control 0, R10 regression exit 0. Checker tests 7/7.
+
+
+## Approved follow-up — 20 December 2026 16:51 WIB
+
+Samuel approved the PR #210 cleanup: English contribution policy, reconciliation
+with the existing 12/12 PASS validation, and the product-knowledge contract.
+The audit's earlier PARTIAL boundary and 4/5 contract result describe its original
+snapshot and are superseded for current reporting by this follow-up.
+
+The current total is 12/12 PASS, based on Samuel's 19 December 2026 12:05 WIB
+validation of qa-skills-testing. Product-knowledge retains its existing Samuel
+validation dated 13 December 2026. Its contract now checks PASS, Samuel, and the
+recorded date; four negative mutations remain enforced. No skill metadata or
+historical evidence snapshot is rewritten.
+
+Evidence caveats remain: synthetic execution UNVERIFIED (0/6 VERIFIED), organic
+ai-review 0 eligible with quality unmeasured, and the organic sample target unmet.
+The Confluence parent v51 snapshot has a stale 8/12 title; this local
+reconciliation does not claim a live Confluence update. HB freeze and existing
+restricted-work boundaries remain in force.
