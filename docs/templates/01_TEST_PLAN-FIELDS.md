@@ -277,7 +277,7 @@ Project: [Nama Proyek]
 
 ## Catatan Penting
 
-1. **Bahasa:** Bahasa Indonesia primary, istilah teknis English. Keputusan PASS/FAIL dan GO/NO-GO tetap English.
+1. **Language:** English is the primary repository language; preserve exact source quotations, UI labels, and domain terms where needed. PASS/FAIL and GO/NO-GO remain English. See [CONTRIBUTING.md](../../CONTRIBUTING.md#language-policy).
 2. **Jangan dikarang:** Bila data tidak tersedia, tulis `[Perlu dikonfirmasi]` — jangan isi dengan tebakan.
 3. **Entry/Exit criteria HARUS terukur:** "Siap test" bukan entry criteria. "0 open Critical, pass rate ≥ 95%" adalah exit criteria.
 4. **Traceability wajib:** Setiap requirement harus punya minimal 1 test case. Setiap test case harus bisa ditelusur ke requirement.

@@ -1,3 +1,5 @@
+> Current status: **12/12 PASS**. Historical PARTIAL/pending-validation wording below is superseded by Samuel’s 19 December 2026 12:05 WIB validation. Cleanup approved 20 December 2026 16:51 WIB. Synthetic execution UNVERIFIED **0/6 VERIFIED**; organic ai-review **n=0 eligible**, quality unmeasured. See the approved follow-up below.
+
 # Backlog audit — 20 December 2026
 
 Base: `origin/main` at `8122307846a6d7d0edfce8d94039b37a401ee366` (PR #209).
@@ -108,3 +110,23 @@ PARTIAL reporting boundary with those existing records before further edits.
 
 HB freeze, 281!466, PR #16, the closed #45–#74 range, dec9c39, test-code MRs,
 v1.4.4, severity rules, R17/R24, and Samuel milestones were not changed.
+
+
+## Approved follow-up — 20 December 2026 16:51 WIB
+
+Samuel approved the PR #210 cleanup: English contribution policy, reconciliation
+with the existing 12/12 PASS validation, and the product-knowledge contract.
+The audit's earlier PARTIAL boundary and 4/5 contract result describe its original
+snapshot and are superseded for current reporting by this follow-up.
+
+The current total is 12/12 PASS, based on Samuel's 19 December 2026 12:05 WIB
+validation of qa-skills-testing. Product-knowledge retains its existing Samuel
+validation dated 13 December 2026. Its contract now checks PASS, Samuel, and the
+recorded date; four negative mutations remain enforced. No skill metadata or
+historical evidence snapshot is rewritten.
+
+Evidence caveats remain: synthetic execution UNVERIFIED (0/6 VERIFIED), organic
+ai-review 0 eligible with quality unmeasured, and the organic sample target unmet.
+The Confluence parent v51 snapshot has a stale 8/12 title; this local
+reconciliation does not claim a live Confluence update. HB freeze and existing
+restricted-work boundaries remain in force.
