@@ -1,0 +1,228 @@
+{
+  "recorded_at": "2026-12-22T12:46:11.970600+00:00",
+  "pr": "https://github.com/Samuelpangestu/qa-agent-skills/pull/212",
+  "state": "merged",
+  "reviewed_head": "29591dffc3b56988bbb6e1fb81a0c88d0da9b9d0",
+  "merge_sha": "ae180cdf0e2422a7952d17ae707ef2862ccb302e",
+  "checks": {
+    "passed": 3,
+    "pending": 0,
+    "failed": 0
+  },
+  "unresolved_review_threads": 0,
+  "verdict": "NO-GO",
+  "audit_complete": true,
+  "samuel_validation": false,
+  "confluence_last_readback_version": 44,
+  "confluence_body_parity": "UNPROVEN (HTTP 403)",
+  "fork_parity": "UNVERIFIED (SSH/HTTPS/API failed)",
+  "six_mr_inventory": {
+    "501_647": {
+      "state": "merged",
+      "head_sha": "f1db6429567c14e50dfe14b48542a2dd603dee7c",
+      "v151_eligible": false
+    },
+    "501_663": {
+      "state": "merged",
+      "head_sha": "9671bccef33cc3714b3d398221eb5c9f9973379e",
+      "v151_eligible": true
+    },
+    "281_452": {
+      "state": "opened",
+      "head_sha": "1de475eff7954e240b0c84fe7c66376c766585e4",
+      "v151_eligible": false
+    },
+    "281_453": {
+      "state": "opened",
+      "head_sha": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+      "v151_eligible": false
+    },
+    "281_458": {
+      "state": "opened",
+      "head_sha": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+      "v151_eligible": false
+    },
+    "281_506": {
+      "state": "opened",
+      "head_sha": "a65b60fc775757b61fb6effb7c0f5eb279bda48e",
+      "v151_eligible": true
+    }
+  },
+  "v151_exact_head_coverage": "2/6 = 33.33%",
+  "six_missed_groups_historical": [
+    {
+      "mr": "501!659",
+      "type": "FN-BLOCKER",
+      "severity": "BLOCKER",
+      "rule": "R3/R14",
+      "reviewed_sha": "4401f03de640357c05d0a6330afb9ccf61bb0d71"
+    },
+    {
+      "mr": "281!506",
+      "type": "FN-BLOCKER",
+      "severity": "BLOCKER",
+      "rule": "R4/control-flow",
+      "reviewed_sha": "2474f9343c473d95fa9ae118704e2e0d373e79e0"
+    },
+    {
+      "mr": "281!506",
+      "type": "FN-WARNING",
+      "severity": "WARNING",
+      "rule": "R24",
+      "reviewed_sha": "2474f9343c473d95fa9ae118704e2e0d373e79e0"
+    },
+    {
+      "mr": "281!506",
+      "type": "FN-WARNING",
+      "severity": "WARNING",
+      "rule": "stimulus defect",
+      "reviewed_sha": "2474f9343c473d95fa9ae118704e2e0d373e79e0"
+    },
+    {
+      "mr": "281!506",
+      "type": "FN-WARNING",
+      "severity": "WARNING",
+      "rule": "R17",
+      "reviewed_sha": "2474f9343c473d95fa9ae118704e2e0d373e79e0"
+    },
+    {
+      "mr": "501!647",
+      "type": "FN-WARNING",
+      "severity": "WARNING",
+      "rule": "timing/OTP filter",
+      "reviewed_sha": "8d1b15f2492b447217f6ce2c9e7bffa69e965808"
+    }
+  ],
+  "fn_rate_status": "unknown (gold set not exhaustive)",
+  "gate_scoring": {
+    "availability": {
+      "numerator": 11,
+      "denominator": 11,
+      "result": "100%",
+      "target": "100%",
+      "status": "PASS"
+    },
+    "precision_audit_a": {
+      "numerator": 6,
+      "denominator": 8,
+      "result": "75%",
+      "target": "\u226595%",
+      "status": "FAIL"
+    },
+    "precision_audit_b": {
+      "numerator": 2,
+      "denominator": 4,
+      "result": "50%",
+      "target": "\u226595%",
+      "status": "FAIL"
+    },
+    "precision_audit_c": {
+      "numerator": 2,
+      "denominator": 3,
+      "result": "66.67%",
+      "target": "\u226595%",
+      "status": "FAIL"
+    },
+    "lab_detection": {
+      "numerator": 27,
+      "denominator": 31,
+      "result": "87.10%",
+      "target": "\u226595%",
+      "status": "FAIL"
+    },
+    "severity_c": {
+      "numerator": 0,
+      "denominator": 2,
+      "result": "0%",
+      "target": "100%",
+      "status": "FAIL"
+    },
+    "missed_blocker": {
+      "count": 2,
+      "target": 0,
+      "status": "FAIL"
+    },
+    "coverage_diff_baru": {
+      "numerator": 11,
+      "denominator": 14,
+      "result": "78.57%",
+      "target": "\u226595%",
+      "status": "FAIL"
+    },
+    "coverage_aktivitas": {
+      "numerator": 11,
+      "denominator": 15,
+      "result": "73.33%",
+      "target": "\u226595%",
+      "status": "FAIL"
+    },
+    "coverage_broad": {
+      "numerator": 11,
+      "denominator": 18,
+      "result": "61.11%",
+      "target": "\u226595%",
+      "status": "FAIL"
+    },
+    "composite": {
+      "result": "<90",
+      "target": "\u226590 AND all gates",
+      "status": "FAIL"
+    }
+  },
+  "blockers": [
+    "Confluence body parity unproven (HTTP 403 FORBIDDEN; metadata v44 only)",
+    "Fork parity unverified (SSH/HTTPS/API read failed)",
+    "Full semantic consumer lab incomplete (no authorized execution surface)",
+    "Final FN-rate unknown (gold set not exhaustive; 6 missed groups confirmed at reviewed-SHA)",
+    "Samuel validation absent",
+    "Prefix token/header logging classification resolved (Samuel 23 Dec 2026 00:59 WIB: runtime disclosure, severity BLOCKER, SHA 471e2c2 historical)",
+    "All coverage metrics <95%",
+    "All precision metrics <95%",
+    "Severity gate FAIL (Audit C 0/2 correct)",
+    "Missed BLOCKER gate FAIL (2 confirmed: !659, !506)"
+  ],
+  "adjudication_items_for_pingusamuel": [
+    {
+      "item": "Prefix token/header logging sensitivity",
+      "locations": [
+        "ProjectClient.java:417 (max 20 char cachedJwt)",
+        "CoreSteps.java:67 (first 50 char Authorization JSON)"
+      ],
+      "classification": "Runtime disclosure, severity BLOCKER (Samuel 23 Dec 2026 00:59 WIB)",
+      "sha_immutable": "471e2c2",
+      "caveats": "Historical SHA; no live credential/JWT/log values read or retained; no new rule/severity created",
+      "status": "Resolved"
+    },
+    {
+      "item": "Execution surface for semantic consumer lab",
+      "classification": "No authorized execution surface identified",
+      "decision_needed": "Authorize execution surface or confirm blocker"
+    },
+    {
+      "item": "Samuel validation",
+      "classification": "Absent",
+      "decision_needed": "Validate v1.5.1 adjudication or delegate"
+    }
+  ],
+  "constraints_honored": [
+    "HB freeze: full",
+    "Developer MR: read-only (no writes)",
+    "281!466: not accessed",
+    "PR200 OPEN DRAFT 65c0cbc: not changed/merged",
+    "R17/R4 order-fixture backlog: separate",
+    "v1.5.19/20/21: immutable",
+    "No polling/standby; blocker \u2192 outbox + continue",
+    "No dummy MR created for bypass"
+  ],
+  "deliverables": [
+    "docs/outbox/SCORECARD-V151-AUDIT-FINAL-22DEC2026.json (numerat/denominator per gate)",
+    "docs/outbox/SCORECARD-V151-FINAL-REPORT-22DEC2026.md (final report)",
+    "Confluence readback: v44 metadata confirmed; 403 blocker documented",
+    "Fork parity: attempt documented; failure recorded",
+    "Outbox handoff: to Pingu via outbox+handoff+inbox"
+  ],
+  "final_verdict": "NO-GO",
+  "next_action": "Outbox handoff to Pingu; await decision on blockers",
+  "six_missed_groups": 6,
+  "blockers_count": 10
+}
