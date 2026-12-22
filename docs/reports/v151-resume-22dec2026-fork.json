@@ -1,0 +1,8 @@
+{
+  "scope": "all advertised heads and tags, before audit PR",
+  "source_count": 237,
+  "fork_count": null,
+  "parity": null,
+  "different_refs": [],
+  "read_success": false
+}
