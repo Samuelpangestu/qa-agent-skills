@@ -46,7 +46,7 @@ Handles ticket creation, assignment, resolution, and closure.
 | Field | Value |
 |-------|-------|
 | Environment | Staging |
-| URL | https://support-staging.company.com/tickets |
+| URL | https://staging.example.com/tickets |
 | Database | PostgreSQL 14 |
 
 ## Section 5: Testing Schedule

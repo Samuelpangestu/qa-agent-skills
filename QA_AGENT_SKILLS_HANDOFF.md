@@ -1,3 +1,5 @@
+> Current status: **12/12 PASS**. Historical PARTIAL/pending-validation wording below is superseded by Samuel’s 19 December 2026 12:05 WIB validation. Cleanup approved 20 December 2026 16:51 WIB. Synthetic execution UNVERIFIED **0/6 VERIFIED**; organic ai-review **n=0 eligible**, quality unmeasured. See the approved follow-up below.
+
 # QA Agent Skills Handoff Log
 
 ## T3 Code → Pingu (2026-12-11 18:30 WIB)
@@ -764,3 +766,227 @@ Seventeenth hourly fire under v1.5.8, `f2ee8f00` binding unchanged. Mandatory ba
 Batas: GET-only, no mutation; no credentials/OTP/tokens; 281!466 and HariBahagia untouched; hourly schedule/binding unchanged.
 
 Outbox: `outbox/v158-monitor-173247-17dec2026.md`.
+
+
+# P0-2 → Pingu: business blocker and procedure confirmation
+
+PR: https://github.com/Samuelpangestu/qa-agent-skills/pull/197
+Branch: test/p0-2-business-gap-18dec2026. Draft, NOT MERGED. No release/tag/pin change.
+
+Business: live Test Data HTTP 200, 24 rows, COTS-PERURIDEPLOY tab; no credentials requested from a person or published. Ran existing PROD login-only COTS.DEPLOY.001 from consumer 46d888c5a497b1e32829f2a0c04733d5d79e24e3. First attempt failed missing browser; installed matching Chromium. Second attempt browser launched, page.goto timed out 20s before credential fill: 0 PASS / 1 FAIL / 0 skipped, test 20.205s, runner 27.095s, subprocess 30.741s. Verdict BLOCKED on initial target navigation from this machine; VPN/network/endpoint root cause unproven. Need existing infra/Test Data owner to resolve reachability; do not ask Samuel for accounts. Fresh doctor PASS and selected-spec check PASS (1 file); historical 867/19 not rerun. No consumer source edits, deployment or CRUD.
+
+qa-skills-testing: inventory 12 SKILL.md, not 13; corrected count and duplicate report row. Seven fixtures scanned individually in 1.244s: 6 planted document gaps, 1 control, 0 findings on all. Document-gap detection 0/6; existing code scanner does not establish document-validation PASS. Added fixture provenance/coverage README. Skill self-check 0 BLOCKER / 0 WARNING / 5 SUGGESTION (existing examples/comments). Status stays PARTIAL.
+
+STOP-MERGE: findings concern flow/standard. Pingu obtain Samuel confirmation for: negative example leaves planted violation intact; supposedly compliant sample has hardcoded fallbacks; all-47-rules MR criterion conflicts with workaround/skip categories. Proposed corrections and full evidence are reviewable in PR; no flow, severity or detector changes implemented. No consumer test MR created/cleaned. Further evaluation requires agreed document criteria and isolated fixtures/live evidence.
+
+Confluence synced and read back matched: qa-skills-testing 1315799042 v10→v11; Peruri 1315143769 v9→v10. Both say PARTIAL/HOLD and proposed PR unmerged.
+- https://digitalperuri.atlassian.net/wiki/spaces/TEST/pages/1315799042
+- https://digitalperuri.atlassian.net/wiki/spaces/TEST/pages/1315143769
+
+Evidence: docs/reports/p0-2-18dec2026/{report.md,business-summary.json,fixture-scan.json,doctor.log,selected-spec-check.log,confluence-readback.json,publication.json}. GitLab mirror project read via glab API returned 404; no mirror write attempted. Initial PR checks 2 passed / 1 pending / 0 failed; final receipt-commit checks not claimed.
+
+Protected scope preserved: HB freeze, 281!466, developer MRs, PR#16/#45–63, dec9c39, MR test-code, v1.4.4/severity, all unrelated untracked and nested repos. No polling after this report delivery.
+# P0 16:29 → Pingu: controlled MR-creation acceptance measured
+
+Evidence PR: https://github.com/Samuelpangestu/qa-agent-skills/pull/198
+Branch: test/p0-mr-creation-controlled-18dec2026. Ground truth frozen BEFORE live reviews, commit2d6dede. No planted violations. QA Platform Config live read-only row55: Testing / Modul Testing / Submodul Testing. Labels, self-assignment, conventional title, description and runtime evidence supplied from the shared creator guideline.
+
+| MR | AI code B/W/S | Metadata B/W/S | Runtime | Review latency |
+|---|---|---|---|---|
+| 501!766 web | 0/0/0 | 0/0/1 | 1 passed, 2.4s; Speed check1 file PASS | 99.564s |
+| 281!592 API | 0/0/0 | 0/0/0 | 1 passed, test0.436s; Maven2.612s | 112.216s |
+
+Target 0 BLOCKER/WARNING MET for 2/2 controlled MRs (including metadata). Both exact-head reviews bind qa-agent-skills@v1.5.19; pipelines17917/17918 successful. Remote source hashes match frozen/executed source2/2. API ran in isolated JDK17/JUnit5 harness; no full consumer regression or Playwright-skill API-generation claim. No business/organic PASS inferred.
+
+MR links:
+- https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/766 (head144c64ebd6a62cff0de0f2f6eff9c79bf5f279ff, note92605)
+- https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/592 (head50fad37a8a58d84aa63e1ecfe4ec05289013957d, note92607)
+Both now CLOSED UNMERGED; own branches deleted and404 verified after creator/controlled-label/title-marker/branch/manifest/head checks. No old dummy reused, no developer MR touched.
+
+No creator-skill patch justified by zero-BLOCKER/WARNING findings. Reviewer/core/release/severity unchanged. Web's one metadata suggestion recommends lowercase scope and removing DO NOT MERGE title marker; it conflicts with literal shared-guideline examples and cleanup markers. STOP-MERGE for convention changes: Pingu obtain Samuel confirmation, no guideline rewrite and PR198 remains draft/unmerged.
+
+Confluence: https://digitalperuri.atlassian.net/wiki/spaces/TEST/pages/1315143769 v12; fresh FULL read-back matched final2/2 metrics, latency and cleanup. Transport timeouts were reconciled: progress write persisted v11 and final write persisted v12 despite timeout responses. Final receipt confluence-final-readback.json marks blocked=false/readbackMatched=true. Overall skill remains PARTIAL/HOLD.
+
+P0-2 16:27 preserved: PR197 remains draft/unmerged; business run from live Test Data HTTP200/24 rows blocked on20s page.goto before credential fill, 0P/1F/0skip, runner27.095s; business URL not retried. qa-skills-testing corrected actual12 inventory/duplicate row; 7fixtures, document-gap detection0/6; statusPARTIAL. Pingu/Samuel procedure findings remain open. No PASS fabricated.
+
+Evidence: docs/reports/p0-mr-creation-18dec2026/{ground-truth.json,runtime.json,remote-source-binding.json,measurement-cleanup.json,501-766-review-snapshot.json,281-592-review-snapshot.json,confluence-final-readback.json,report.md}. T3 PR-read helper routed GitLab to GitHub and failed; glab API used successfully. No polling after mailbox delivery.
+
+
+# Peruri approved completion — premerge evidence
+
+Samuel19:35–19:39 approved Peruri-only completion, preserving guideline scope casing and TEST/DO NOT MERGE safety markers. qa-skills-testing and organic monitoring remain parked; final PR197 diff contains no changes to their implementation or shared guideline.
+
+PR198 merged after3/3 checks, merge8ab1e91. PR197 applies creator-skill1.0.1 setup, internal Test Data access, reachability/owner escalation, bounded retries, scoped evidence and safe controlled cleanup. Merge authorized after final green checks; final merge SHA will be recorded on PR197 and in mailbox receipt.
+
+Business COTS.DEPLOY.001 live PASS at19:44 WIB:1 passed/0 failed/0 skipped/0 flaky, test1.845s, runner7.438s, subprocess9.627s. Live Test Data HTTP200/24 rows; preflight DNS26ms/TCP40ms/HTTP301. Same unchanged consumer46d888c5 and full spec. No account asked from Samuel; credentials stayed in child memory. Old timeout root cause remains unknown; no infra repair, full regression or organic claim. PIC Daffa/lead Lutfi discovered via live Config row68; escalation unnecessary after successful run.
+
+Controlled objective remains2/2 zero AI-review BLOCKER/WARNING, both code0/0/0 B/W/S; web1 metadata suggestion retained, not implemented. Existing owned501!766/281!592 cleanup reverified read-only: closed unmerged, branches404. No new dummy/developer mutation, reviewer/core/severity/release changes.
+
+Confluence premerge full read-back matched: skill1315143769 v13; parent1315242094 v42. Local doctor749ms PASS; selected check195ms PASS1file. Document scanner baseline/updated both0B/4W/4S, no introduced findings; whitespace/JSON/new links pass.
+
+Evidence: docs/reports/peruri-approved-18dec2026/. PRs https://github.com/Samuelpangestu/qa-agent-skills/pull/197 and https://github.com/Samuelpangestu/qa-agent-skills/pull/198. Final publication state will be delivered in outbox+handoff+inbox, with no polling after delivery.
+
+
+# qa-skills-testing document-gap: BLOCKED on criteria decision
+
+Measured 18 December 2026: scanner main 21e45159865b137f79b52084b2c35c535e86bec6, fixtures archived at 143d173. Seven fixtures rescanned individually: detection **0/6**, control **0 findings**, summed subprocess time **1.180849s**. Raw per-fixture output: docs/reports/qa-skills-testing-document-gap-18dec2026/fixture-scan.json. Historical baseline 1.244s is preserved; no improved detection claimed. Status PARTIAL.
+
+## Decision for Pingu / Samuel
+
+The 19:35 approval covers old PR197 procedure proposals; this report does not request that approval again or modify PR197/198. The current task explicitly requires stopping for a document-criteria change.
+
+The six fixture labels describe methodology, workflow, scope/coverage, evidence, success criteria and checklist gaps, but are overlapping defects rather than isolated tests. The structural control contains invented MR !551–!554/checkmarks and a generic checklist claim. These cannot establish execution, traceability or real checklist updates. A detector that accepts those strings proves structure only. A detector that demands genuine execution evidence must mark the control unverified; calling it globally clean would fabricate validation.
+
+Concrete proposed boundary for confirmation: evaluate structural completeness separately from execution-evidence verification; report six per-gap outcomes with source anchors, and classify the existing control as structurally complete but execution UNVERIFIED. Preserve PARTIAL unless genuine referenced evidence is verified. Confirm whether to implement this boundary and create isolated per-gap controls before claiming 6/6. No new criteria, severity or detector implemented pending that decision.
+
+## Publication and protected scope
+
+Dedicated docs branch/PR only; no routine merge because criteria decision remains open. Confluence page 1315799042 read-back is attempted separately; no page update or sync claimed. GitLab fork discovery via `glab api --hostname git.inadigital.co.id projects/peruri-qa%2Fqa-agent-skills` returned HTTP404: identity/access unresolved; refs 1:1 UNVERIFIED, no mirror push attempted.
+
+No authorized independent backlog exists inside the one-skill scope after this criteria blocker; organic remains parked. No standby or polling job created. HB, nested repositories, developer MRs, protected refs/releases/artifacts and PR197/198 unchanged. Temporary extracted fixtures removed automatically. qa-web-automation-peruri final PASS remains subject to Samuel validation.
+
+Delivery: repository outbox + handoff + docs/inbox and Hermes mailbox copies; file delivery is not proof Pingu read it or external chat delivery.
+
+Fresh Confluence full read succeeded: page1315799042, snapshot v:11, PARTIAL; receipt and raw body archived alongside fixture-scan.json. No write performed.
+
+
+# qa-skills-testing: approved structural criteria and isolated controls
+
+Samuel approved the criteria boundary at 20:38 WIB on 18 December 2026. This report supersedes the earlier criteria blocker (preserved in historical-blocker.md). PR: https://github.com/Samuelpangestu/qa-agent-skills/pull/199.
+
+Implemented the six-row document rubric in the skill, separate execution verification and explicit classification of the old synthetic control as structurally complete / execution UNVERIFIED. Added 12 synthetic fixtures forming six isolated gap/control pairs. Each gap equals its control with exactly one substantive section deleted; hashes and source anchors are in isolated-audit.json.
+
+## Measured results and limits
+
+- Author skill-guided structural audit: 6/6 intended missing sections identified; 0/6 control structural false alarms. This is an authored, bounded rubric audit, not an independent reviewer/model validation or automated detector recall measurement.
+- Unchanged scripts/review.py on all 12 isolated fixtures: 0/6 gap detection, zero findings on six controls. Raw outputs in isolated-scanner.json. Automated document detection remains an explicit limitation; severity/detector untouched as instructed.
+- Original execution evidence VERIFIED: 0. All six controls execution UNVERIFIED; old illustrative !551–!554 control also execution UNVERIFIED. Skill status stays PARTIAL until original evidence is verified.
+- Historical overlapping seven-fixture run: 0/6, zero control findings, 1.180849s (fixture-scan.json). This result has not been relabeled as 6/6 automated detection.
+
+Validation: exact single-section deletion for each pair; inspection of substantive contents and control anchors; 12 individual code-scanner runs; git diff --check. No independent provider review claimed.
+
+## Publication
+
+Merge authorized after current-head checks green. Confluence page1315799042 must advance beyond v11 with the results above and retain PARTIAL. Fork discovery via glab API on git.inadigital.co.id returned 404/empty project search because that URL was the wrong host: .github/workflows/sync-peruri-qa-fork.yml identifies the real fork as https://github.com/peruri-qa/qa-agent-skills.git. GitLab glab API cannot serve a GitHub fork; use git ls-remote to compare its complete heads/tags map against origin after sync. No GitLab mirror created or remote rewritten.
+
+HB, nested consumer repos, developer MRs, PR197/198, severity/detector and v1.5.19 artifacts unchanged. No consumer dummy created. Organic parked. File handoff is not proof recipient read it. Final merge/Confluence/ref-parity receipts will be delivered through mailbox outbox+handoff+inbox.
+
+## Samuel validation — 19 December 2026
+
+Status: **PASS**, validated_by: Samuel, validated_date: 2026-12-19 (07:45 WIB, relayed by Pingu). Headline: **11/12 PASS**; only qa-skills-testing remains **PARTIAL/HOLD**.
+
+PR #200 is already merged into main: merge commit `0b8786f4fb3fb1d47cf3e5dab3340276a3940528`, head `65c0cbc1592ae10dbabacfc8d28cb97c484d4e25`, mergedAt `2026-12-19T00:46:05Z`. Do not merge it again.
+
+Evidence accepted by Samuel: v1.5.21 retest triggered AI review on 4/4 controlled dummy MRs (501!770/771, 281!595/596); 5/5 seeds detected; 0 false positives, hallucinations or duplicates. Business live COTS.DEPLOY.001 passed 1/1 (test 1.845 s, runner 7.438 s), with Home verification. Agent MR acceptance 2/2 with 0 BLOCKER/WARNING. Evidence is dummy-controlled; organic n=0 and organic ai-review-compliance remains field confirmation. This validation does not promote organic gates or qa-skills-testing.
+
+Source: [PR200](https://github.com/Samuelpangestu/qa-agent-skills/pull/200), [varied evidence](docs/reports/peruri-varied-18dec2026/REPORT.md). No detector, severity or behaviour changes.
+
+
+## P1 document scanner draft — 19 December 2026
+
+# Document scanner measurement — 19 December 2026
+
+Status: PARTIAL/HOLD; draft implementation, STOP-MERGE for rubric interpretation confirmation by Samuel through Pingu.
+
+Actual subprocess execution detected 6/6 frozen isolated missing sections, with 0/6 paired control false positives. Controls represent **one distinct control repeated in six pairs**, not six independent clean documents. Ground truth frozen before measurement in d514e48; all 12 source hashes unchanged. Per-requirement source anchors and raw commands/stdout/exit/duration are in execution.json. Missing-section anchors identify document start; the independent review supplies paired control section anchors.
+
+The new explicit command is `python3 scripts/document_scanner.py <plan.md>`. It is a bounded English Markdown template scanner with lexical content checks, not general semantic validation. Existing code scanner scripts/review.py and severity remain unchanged. Exit 1 means structural gaps; exit 0 means structure present, never original execution verified. Empty/TBD/TODO/N/A/placeholder and fenced-heading controls, filename independence and frozen fixture/hash checks pass in two unittest methods (multiple subcases).
+
+Claude QA / claude-opus-5-5 independently inspected all 12 source documents without running scanner: 6/6 intended omissions, 0/6 paired false alarms, all execution UNVERIFIED. Actual executed model confirmed by T3. This differs from parent Codex / gpt-6.1-sol. Reviewer notes section-scoped versus document-wide content ambiguity: evidence-gap still references its record in checklist, methodology-gap still describes actions in workflow. The implementation currently interprets the named sections literally. No rubric/flow change is made. STOP-MERGE pending Samuel confirmation of that interpretation; frozen labels are not changed after measurement.
+
+Synthetic control execution stays 0/6 VERIFIED; old !551–!554 remain UNVERIFIED. Actual scanner execution is bound to scanner and source hashes and does not certify a consumer run. Previously verified business COTS.DEPLOY.001 1/1 is historical separate evidence, not re-executed here. Final skill PASS requires Samuel validation. No organic denominator is blended.
+
+Next: publish draft PR and Confluence read-back with HOLD; merge SHA/base-main and postmerge fork verification cannot be produced before the interpretation hold resolves. Continue independent routine backlog while held.
+
+Publication: draft PR205 https://github.com/Samuelpangestu/qa-agent-skills/pull/205; Confluence qa-skills-testing v15 and parent v49 read back successfully (confluence-receipt.json). Legacy autonomy trigger no longer targets aea5769e; current configured target mcp:252feb38-aea4-4e5f-97d1-069b0e34910b. No cron edit needed for the requested stale-target condition. Shared MR guideline references confirmed in both skills; QA Platform configuration remains source of Module-Submodule and DO NOT MERGE marker is preserved.
+
+Local broader validation: 143 phase3 detector tests PASS; 22 review-flow guideline/marker tests PASS; 2 document scanner methods PASS. CI now includes document scanner regression step. Head c389ba0 prior to receipt-only publication.
+
+
+# Backlog reconciliation — 19 December 2026
+
+Consumer main pins confirmed v1.5.21 in 2/2 repositories, through concurrent changes not attributed to our MRs. Own superseded 501!774 /281!598 closed UNMERGED with state readback; branches retained. Both MR pipelines success (17943/17944), both review job traces report v1.5.21. Main file commits db7735ab9cfecf790563fc34e7c5fc46ee9b26bf /010a49c0b220ef06a4a01925e535598b6b2e3ba3. Reconciliation JSON records provenance and outcomes.
+
+Organic read-only audit: 13 candidates, 0 eligible exact-current-head v1.5.21 reviews, 0 adjudicated findings; 74 GET requests, stable heads, no individual281!466 request. Target10 eligible MRs/50 findings remains unmet; quality unmeasured. Four pin MRs excluded from organic denominator.
+
+R17/R4 PR206 merged after3/3checks at8ea1ecb511b790136c7b24d523cacbd4f4ac9ae4, head d4528a25d4fcc2d1e3fd0448fa786871285b03bd verified ancestor origin/main. Scanner PR205 remains draft STOP-MERGE pending section-scoped rubric interpretation confirmation. No final PASS.
+
+Postmerge PR206 fork comparison: 233/233 advertised heads/tags refs identical, diff0; both main refs8ea1ecb511b790136c7b24d523cacbd4f4ac9ae4 at2026-12-19T03:36:46Z. This snapshot precedes subsequent receipt-only pushes.
+
+## 19 Dec 2026 — authorized backlog continuation
+
+
+R17/R4 comment/string fix: PR206, head d4528a25d4fcc2d1e3fd0448fa786871285b03bd; 148 phase3 tests, 13 monitor-health and 5 monitor-batch tests pass. Detection lab31/31, clean control0, credential regression exit0. Existing order-fixture backlog excluded. PR206 merged with3/3 green checks; merge SHA8ea1ecb511b790136c7b24d523cacbd4f4ac9ae4 verified on fetched origin/main; exact head ancestry passed. No final PASS.
+
+Consumer pin-only MRs501!773 and281!597 merged after exact-head pipelines17941/17942 succeeded. Main readback v1.5.21, merge commits db7735ab9cfecf790563fc34e7c5fc46ee9b26bf and010a49c0b220ef06a4a01925e535598b6b2e3ba3 respectively. Fetched origin/main and verified both pin heads are ancestors. CI job traces independently read QA rules version v1.5.21. No dummy or developer MR mutation.
+
+Shared guideline linked by both skills; seven fixture expectations manually inspected against existing rules and live config SELECT. COTS-Migrasi CA W2 present; prefix Migrasi CA ambiguous (W1/W2/W3); TELKOM has no active exact module. Registry source is QA Platform config only. Existing marker-preservation normalizer regression tests pass. This is fixture inspection plus local tests, not a new model/consumer run.
+
+Open organic census:13 developer MRs,0 eligible exact-current-head v1.5.21 reviews,0 adjudicated current-ref findings. Both owned pin MRs excluded. Historical/closed cohort not rescanned; no dummy blending or final quality inference. Details docs/reports/organic-v1521-19dec2026.json.
+
+Legacy cron target changed from failed aea5769e to current252feb38 thread; bash -n passed and target read back. Existing completion marker semantics unchanged. No scheduled wake execution claimed. Script SHA256: c4bc74319700491229eaf854b5076157e0bec75e0efe2112c0155b4aa9d70f89.
+
+Continue: publish durable docs receipt; retain organic monitoring toward>=10 MRs/>=50 findings. Baseline order-fixture decision and final PASS remain Samuel. HB freeze, Fintax/TemanSDM untouched;281!466 had no individual requests. No secrets recorded.
+
+
+# Organic audit durable receipt — 19 December 2026
+
+PR205 remains DRAFT STOP-MERGE. Pending Samuel decision through Pingu: must required content live in the named section (section-scoped), or may it appear anywhere in the document (document-wide)? No scanner implementation, fixture, rubric or protected release artifact is included in this publication.
+
+Baseline actual audit: 13 organic candidates, zero available exact-current-head v1.5.21 eligible reviews, zero adjudicated findings. Four rules-pin MRs excluded separately. Seventy-four GET-only requests; all inspected heads stable; no individual281!466 request. Evidence: organic-current-19dec2026.json. Fresh bounded audit in organic-receipt-refresh-19dec2026.json; no waiting loop, review rerun, developer MR mutation or comments.
+
+Organic quality and accuracy remain unmeasured. Target >=10 eligible organic MRs / >=50 adjudicated findings is unmet. Controlled findings are never added to organic denominator. No final skill PASS; Samuel validation remains required.
+
+Fresh audit completed 2026-12-19T03:44:27.369850+00:00: 13 candidates, 0 eligible MRs, 0 eligible reviews, 0 adjudicated findings. All 13 head/state rereads stable: True.
+
+
+## Samuel decision — 19 December 2026 10:53 WIB
+
+Section-scoped literal interpretation approved; prior rubric STOP-MERGE resolved. PR205 may merge after refreshed3/3green checks. Status remains PARTIAL/HOLD pending Samuel final validation. Frozen labels/fixtures unchanged.
+
+
+# Samuel validation receipt — 19 December 2026 12:05 WIB
+
+Samuel: "Validasi PASS qa-skills-testing, jadi 12/12".
+
+qa-skills-testing PASS; overall 12/12 PASS. This explicit validation supersedes prior PARTIAL/HOLD and pending-validation status, while all evidence caveats remain in force.
+
+- Detection 6/6 isolated gaps; 0/6 FP paired control (1 unique control repeated).
+- Synthetic execution UNVERIFIED, 0/6 VERIFIED; old !551–!554 UNVERIFIED.
+- Independent Claude QA / claude-opus-5-5: 6/6 gaps, 0/6 paired-control FP.
+- Organic ai-review n=0 eligible separate; latest 13 candidates / 0 eligible / 0 adjudicated findings, target >=10 MRs / >=50 findings unmet, quality unmeasured.
+
+Scanner implementation merged PR205 at38be8a926901c241d3f05c2ecd77e8f3c4bd3fa3 after3/3green. This publication changes validation status only. No detector/severity/protected release artifact changes. Migrasi CA/TELKOM ambiguity remains recorded; order-fixture baseline decision separate. HB freeze and Fintax/TemanSDM STOP remain.
+
+
+## 20 December 2026 — scoped backlog audit
+
+PR #73 remains closed. GitHub fork baseline 8122307 matched all 235 branch/tag
+refs (main ahead/behind 0/0); separate GitLab fetch timed out. Fixture data now
+uses synthetic identities and reserved hosts. Parked root material is untouched.
+Confluence live read-back corrects v2/v39 to child v3 / parent v51; no validation
+status was changed. Product-knowledge contract has a pre-existing 4/5 metadata
+failure. English contribution-policy and status-record conflicts go to Pingu.
+This audit is PARTIAL / ready for Samuel validation.
+Report: [backlog audit](docs/reports/backlog-audit-20dec2026/REPORT.md).
+Outbox: [handoff](outbox/backlog-audit-20dec2026.md).
+
+
+## Approved follow-up — 20 December 2026 16:51 WIB
+
+Samuel approved the PR #210 cleanup: English contribution policy, reconciliation
+with the existing 12/12 PASS validation, and the product-knowledge contract.
+The audit's earlier PARTIAL boundary and 4/5 contract result describe its original
+snapshot and are superseded for current reporting by this follow-up.
+
+The current total is 12/12 PASS, based on Samuel's 19 December 2026 12:05 WIB
+validation of qa-skills-testing. Product-knowledge retains its existing Samuel
+validation dated 13 December 2026. Its contract now checks PASS, Samuel, and the
+recorded date; four negative mutations remain enforced. No skill metadata or
+historical evidence snapshot is rewritten.
+
+Evidence caveats remain: synthetic execution UNVERIFIED (0/6 VERIFIED), organic
+ai-review 0 eligible with quality unmeasured, and the organic sample target unmet.
+The Confluence parent v51 snapshot has a stale 8/12 title; this local
+reconciliation does not claim a live Confluence update. HB freeze and existing
+restricted-work boundaries remain in force.

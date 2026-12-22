@@ -1,0 +1,44 @@
+{
+  "scope": "qa-web-automation-peruri only; Samuel approved19:35\u201319:39 WIB",
+  "implementationPr": "https://github.com/Samuelpangestu/qa-agent-skills/pull/197",
+  "evidencePr": {
+    "url": "https://github.com/Samuelpangestu/qa-agent-skills/pull/198",
+    "state": "merged",
+    "mergeCommit": "8ab1e91"
+  },
+  "business": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "case": "COTS.DEPLOY.001",
+    "testDurationMs": 1845,
+    "runnerDurationMs": 7437.999
+  },
+  "controlledCreator": {
+    "met": 2,
+    "total": 2,
+    "codeBlocker": 0,
+    "codeWarning": 0,
+    "codeSuggestion": 0,
+    "webMetadataSuggestion": 1,
+    "guidelineUnchanged": true
+  },
+  "confluencePremergeReadback": [
+    {
+      "pageId": "1315143769",
+      "stage": "verified",
+      "before": "v:12",
+      "after": "v:13",
+      "readbackMatched": true
+    },
+    {
+      "pageId": "1315242094",
+      "stage": "verified",
+      "before": "v:41",
+      "after": "v:42",
+      "readbackMatched": true
+    }
+  ],
+  "parkedImplementationDiff": [],
+  "pr197MergeReceipt": "recorded on PR197 and final mailbox handoff after its final checks pass"
+}

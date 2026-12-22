@@ -1,7 +1,7 @@
-# Product Overview: QA Platform (Mixed Compliance)
+# Product Overview: [Product Name] (Mixed Compliance)
 
 **Status:** Draft
-**Owner:** QA Platform Team
+**Owner:** [Owner Team]
 **Last Updated:** 2026-12-13
 
 ## Purpose
@@ -24,13 +24,13 @@ QA Engineer, QA Lead, Developers
 
 ## Environments
 
-- Staging: https://qa-platform.staging.peruri.co.id
-- Repository: https://github.com/peruri/qa-platform
+- Staging: https://staging.example.com
+- Repository: https://github.com/example/example-service
 - Password: "test123"
 
 ## Related Sources
 
-- Jira Epic: TEST-3452
+- Jira Epic: EXAMPLE-1001
 
 ## Notes
 

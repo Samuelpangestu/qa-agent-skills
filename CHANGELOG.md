@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.5.21 — 2026-12-18
+
+- Keep cross-MR overlap/merge-coordination advice in metadata even when the model invents an assertion rule ID.
+- Preserve independently source-proven assertion findings; no detector or severity-table changes.
+- Prior v1.5.20 retest exposed one clean-control publication FP; fresh source-bound retest follows green merge.
+
+## v1.5.20 — 2026-12-18
+
+- Review-flow bundle: coalesce source-proven generic finding categories into policy IDs; keep summary/inline severity consistent.
+- Suppress unreproduced conditional failure warnings and preserve required DO NOT MERGE metadata markers.
+- Scope SPEED-PATH to scenarios while reviewing helpers/fixtures; add bounded R19 locator snapshot advice without changing severity tables.
+- Controlled post-merge MR retest is pending; R17/R4 example-text findings remain out of scope.
+
 ## v1.5.19 — 2026-12-18
 
 - Verify rethrow-only catch bodies before publishing model-assigned R23 redundant-catch advice; preserve actual swallowing findings.

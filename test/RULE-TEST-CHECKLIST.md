@@ -162,3 +162,7 @@
 - R1-R21 adalah severity guidance untuk AI reviewer, bukan enforceable rules
 - Testing via MR test fokus pada rule code-level yang bisa di-enforce
 - Rule yang tidak bisa dites via MR akan menggunakan metode alternatif (static analysis, generate dokumen, demo app)
+
+## Local document evidence audit — 2026-12-19 (not MR rule completion)
+
+Record: `isolated-document-audit-20261219`. Scope: approved six isolated document gap/control pairs. Independent delegated structural audit6/6 gaps,36/36 control requirements,0 control findings. Actual unchanged code-scanner runs12/12 exit0; document gap detection0/6, zero findings on6controls. Synthetic control original execution0/6 VERIFIED; old illustrative controlUNVERIFIED. One existing COTS.DEPLOY.001 original record/source hash corroborated separately; no new live run and no substitution for synthetic execution. StatusPARTIAL/HOLD; historical rule totals above unchanged. Commands, source hashes, original evidence, outcomes and limits: [auditable report](../docs/reports/qa-skills-evidence-19dec2026/report.md).

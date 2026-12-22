@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "/Users/qainadigital/WebstormProjects/inadigital-web-test-automation-playwright/node_modules/@peruri-qa/web-test-core/dist/cli/speed.js",
+    "check"
+  ],
+  "exit_code": 0,
+  "seconds": 0.042,
+  "stdout": "\n\u2705 Speed check passed: 2 file(s)\n",
+  "stderr": ""
+}

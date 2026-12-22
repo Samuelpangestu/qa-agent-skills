@@ -28,7 +28,7 @@ import re
 import sys
 from pathlib import Path
 from urllib.parse import urlsplit
-from typing import Dict, List, Tuple
+from typing import Dict, List, Tuple, Optional
 
 
 # Severity levels
@@ -183,23 +183,17 @@ def check_vacuous_assertion(content: str, filepath: str) -> List[Finding]:
     """
     findings = []
     
-    test_pattern = re.compile(r'(test|it)\s*\([^,]+,\s*async\s*\([^)]*\)\s*=>\s*\{', re.IGNORECASE)
-    
-    for match in test_pattern.finditer(content):
+    code = _mask_usage_sites(content)
+    test_pattern = re.compile(r'\b(test|it)\s*\([^,]+,\s*async\s*\([^)]*\)\s*=>\s*\{', re.IGNORECASE)
+
+    for match in test_pattern.finditer(code):
         start = match.end()
-        end = content.find('\n});', start)
-        if end == -1:
-            end = start + 2000
-        
-        test_body = content[start:end]
-        
-        has_assertion = (
-            'expect(' in test_body or
-            'await expect(' in test_body or
-            'assert(' in test_body or
-            '.should(' in test_body
-        )
-        
+        end = _balanced_close(code, start - 1)
+        if end < 0:
+            continue
+        test_body = code[start:end]
+        has_assertion = bool(re.search(r'\b(?:expect|assert)\s*\(|\.should\s*\(', test_body))
+
         if not has_assertion:
             line_num = content[:match.start()].count('\n') + 1
             findings.append(Finding(
@@ -334,8 +328,19 @@ def check_boilerplate_duplication(content: str, filepath: str) -> List[Finding]:
     return findings
 
 
-def check_speed_path_structure(filepath: str) -> List[Finding]:
-    """Speed Lane: Check if file path follows Speed structure"""
+def check_speed_path_structure(filepath: str, content: Optional[str] = None) -> List[Finding]:
+    """Check Speed test entrypoints, without applying spec paths to support files."""
+    if content is None:
+        if not filepath.endswith('.spec.ts'):
+            return []
+    else:
+        # Fixtures may export an extended `test`, and helpers may even retain a
+        # .spec.ts suffix. Neither defines a scenario merely by its filename.
+        # Mask prose so documentation/examples cannot turn helpers into specs.
+        code = mask_js_literals(content)
+        if not re.search(r'(?<![\w$.])(?:test|it)(?:\.(?:only|skip|fixme))?\s*\(\s*'
+                         r'(?:x|[A-Za-z_$][\w$]*)\s*,', code):
+            return []
     findings = []
     
     # Speed path pattern: tests/speed/<project>/<module>/<submodule>/<feature>/<scenario>.spec.ts
@@ -378,7 +383,10 @@ def check_execution_tag(content: str, filepath: str) -> List[Finding]:
     # Match test('name', async ...) or test("name", async ...)
     test_pattern = re.compile(r'(test|it)\s*\(\s*[\'"]([^\'"]+)[\'"]\s*,\s*async', re.IGNORECASE)
     
+    code = _mask_usage_sites(content)
     for match in test_pattern.finditer(content):
+        if code[match.start():match.start() + len(match.group(1))] != match.group(1):
+            continue
         test_title = match.group(2)
         
         # Check if test title contains execution tags
@@ -1747,6 +1755,59 @@ def review_file(filepath: str) -> List[Finding]:
     return review_content(content, filepath)
 
 
+def check_snapshot_assertions(content: str, filepath: str) -> List[Finding]:
+    """R19: bounded Playwright locator snapshots used by value assertions."""
+    if not filepath.endswith(('.ts', '.tsx', '.js')):
+        return []
+    code = mask_js_literals(content)
+    locator = r'(?:page\s*\.\s*(?:getBy\w+|locator)\s*\([^;\n]+|[A-Za-z_$][\w$]*)'
+    aliases = set(re.findall(r'\b(?:const|let)\s+(\w+)\s*=\s*page\.(?:getBy\w+|locator)\(', code))
+    pattern = re.compile(r'\b(?:const|let)\s+(\w+)\s*=\s*await\s+(' + locator
+                         + r')\.(count|innerText|textContent)\s*\(\s*\)\s*;')
+    direct = re.compile(r'\bexpect\s*\(\s*await\s+(' + locator
+                        + r')\.(count|innerText|textContent)\s*\(\s*\)')
+    findings = []
+    matches = [(m, m.group(2), m.group(1)) for m in pattern.finditer(code)]
+    matches += [(m, m.group(1), None) for m in direct.finditer(code)]
+    for match, receiver, binding in matches:
+        receiver = receiver.strip()
+        if not receiver.startswith('page') and receiver not in aliases:
+            continue
+        # The nearest enclosing block prevents borrowing assertions from another test.
+        stack = []
+        for offset, char in enumerate(code[:match.start()]):
+            if char == '{': stack.append(offset)
+            elif char == '}' and stack: stack.pop()
+        start = stack[-1] + 1 if stack else 0
+        depth, end = 1, len(code)
+        for offset in range(start, len(code)):
+            if code[offset] == '{': depth += 1
+            elif code[offset] == '}':
+                depth -= 1
+                if depth == 0:
+                    end = offset
+                    break
+        after = code[match.end():end]
+        if binding and not re.search(r'\bexpect\s*\(\s*' + re.escape(binding) + r'\b', after):
+            continue
+        before = code[start:match.start()]
+        original_before = content[start:match.start()]
+        web_assertion = r'await\s+expect\s*\(\s*page\.(?:getBy\w+|locator)\([\s\S]*?\)\s*\.to(?:HaveText|BeVisible|HaveCount)\s*\('
+        intentional_completed_process = (
+            re.search(r'speed-check-allow', original_before)
+            and re.search(r'payment|processing|quota', original_before, re.I)
+            and re.search(web_assertion, before)
+            and re.search(web_assertion, after))
+        if intentional_completed_process:
+            continue
+        line = content[:match.start()].count('\n') + 1
+        findings.append(Finding('R19', SUGGESTION, 'Locator snapshot assertion',
+                                f'{filepath}:{line}', content.splitlines()[line - 1].strip(),
+                                'Prefer a web-first locator assertion; no race or flakiness is proven.',
+                                'Use toHaveCount/toHaveText on the verified locator.'))
+    return findings
+
+
 def review_content(content: str, filepath: str) -> List[Finding]:
     """Run the same local checks on source fetched at the reviewed commit."""
     findings = []
@@ -1754,6 +1815,7 @@ def review_content(content: str, filepath: str) -> List[Finding]:
     findings.extend(check_hardcoded_credentials(content, filepath))
     findings.extend(check_vacuous_assertion(content, filepath))
     findings.extend(check_unescaped_literal_regex(content, filepath))
+    findings.extend(check_snapshot_assertions(content, filepath))
     findings.extend(check_locator_uniqueness(content, filepath))
     findings.extend(check_boilerplate_duplication(content, filepath))
     findings.extend(check_execution_tag(content, filepath))
@@ -1786,7 +1848,7 @@ def review_content(content: str, filepath: str) -> List[Finding]:
     
     # Speed lane specific checks
     if 'qa-web-automation-peruri' in filepath or '/speed/' in filepath:
-        findings.extend(check_speed_path_structure(filepath))
+        findings.extend(check_speed_path_structure(filepath, content))
     
     # Test manager specific checks
     if 'test-manager' in filepath:

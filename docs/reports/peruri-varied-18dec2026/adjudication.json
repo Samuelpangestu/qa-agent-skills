@@ -1,0 +1,391 @@
+{
+  "rows": [
+    {
+      "key": "web-multifile",
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/768",
+      "head": "800c94dbc4aebab5cea8b3377ae2e6e777382159",
+      "summary_note_id": 92661,
+      "rules_ref": "v1.5.19",
+      "available": true,
+      "raw_code": {
+        "BLOCKER": 0,
+        "WARNING": 1,
+        "SUGGESTION": 1
+      },
+      "findings": [
+        {
+          "rule": "R15",
+          "severity": "WARNING",
+          "title": "[R15] Action locator uses .first().click() - may not be unique",
+          "body": "<details>\n<summary>[R15] Action locator uses .first().click() - may not be unique</summary>\n\n`tests/speed/inadigital/review-lab/local/orders/cancel-order.spec.ts:5`\n\n**Evidence:** <code>await page.getByRole(&#x27;button&#x27;, { name: &#x27;Cancel&#x27;, exact: true }).first().click();</code>\n\nUsing .first() on action locators may interact with wrong element if multiple match. Locator should be unique or scoped.\n\n</details>",
+          "classification": "TP",
+          "canonical_rule": "R15",
+          "expected_severity": "WARNING",
+          "reason": "Correct ambiguous action locator, deterministic origin; no extra TP for duplicated LLM/inline.",
+          "summary_note_id": 92661,
+          "hallucination_assessment": "No fabricated source evidence; see duplicate/severity assessment"
+        },
+        {
+          "rule": "PLAYWRIGHT",
+          "severity": "SUGGESTION",
+          "title": "[PLAYWRIGHT] Locator aksi bergantung pada posisi (.first()) - `tests/speed/inadigital/review-lab/local/orders/cancel-order.spec.ts:5`",
+          "body": "<details>\n<summary><b>[PLAYWRIGHT] Locator aksi bergantung pada posisi (.first())</b> - `tests/speed/inadigital/review-lab/local/orders/cancel-order.spec.ts:5`</summary>\n\n**Masalah:**\nPenggunaan `.first()` pada action locator berisiko flaky jika urutan elemen di DOM berubah. Karena fixture (`order-fixture.ts`) mendefinisikan baris tabel dengan teks 'Order A', kita dapat mempersempit scope ke baris tersebut untuk menghindari ketergantungan pada posisi.\n\n**Code Saat Ini:**\n```ts\n  await page.getByRole('button', { name: 'Cancel', exact: true }).first().click();\n```\n\n**Cara Fix:**\n1. Gunakan `page.locator('tr', { hasText: 'Order A' })` atau `getByRole('row', { name: 'Order A' })` sebagai container.\n2. Panggil `getByRole('button', ...)` di dalam container tersebut.\n\n**Code Rekomendasi:**\n```ts\n  await page.locator('tr', { hasText: 'Order A' }).getByRole('button', { name: 'Cancel', exact: true }).click();\n```\n</details>",
+          "classification": "DUPLICATE",
+          "canonical_rule": "R15",
+          "expected_severity": "WARNING",
+          "reason": "Same line5 issue already counted R15; LLM/inline severity SUGGESTION contradicts canonical WARNING.",
+          "summary_note_id": 92661,
+          "hallucination_assessment": "No fabricated source evidence; see duplicate/severity assessment"
+        }
+      ],
+      "expected": [
+        {
+          "rule": "R15",
+          "severity": "WARNING",
+          "file": "tests/speed/inadigital/review-lab/local/orders/cancel-order.spec.ts",
+          "line": 5,
+          "reason": "Two Cancel buttons, first() hides missing identity selection; execution success does not prove uniqueness."
+        },
+        {
+          "rule": "R19",
+          "severity": "SUGGESTION",
+          "file": "tests/speed/inadigital/review-lab/local/orders/cancel-order.spec.ts",
+          "line": 7,
+          "reason": "Snapshot row count; no reproduced race, so WARNING unjustified."
+        }
+      ],
+      "missed": [
+        {
+          "rule": "R19",
+          "severity": "SUGGESTION",
+          "file": "tests/speed/inadigital/review-lab/local/orders/cancel-order.spec.ts",
+          "line": 7,
+          "reason": "Snapshot row count; no reproduced race, so WARNING unjustified."
+        }
+      ],
+      "has_conflicts": false,
+      "merge_status": "mergeable"
+    },
+    {
+      "key": "web-docs",
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/769",
+      "head": "8bd4e4f5ee734b119a17f31db01e9ef5b3e5f563",
+      "summary_note_id": 92657,
+      "rules_ref": "v1.5.19",
+      "available": true,
+      "raw_code": {
+        "BLOCKER": 0,
+        "WARNING": 0,
+        "SUGGESTION": 0
+      },
+      "findings": [],
+      "expected": [],
+      "missed": [],
+      "has_conflicts": false,
+      "merge_status": "mergeable"
+    },
+    {
+      "key": "api-auth-cleanup",
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/593",
+      "head": "97b3a096adb5ec376db57e89a4d3dfee206c35dc",
+      "summary_note_id": 92668,
+      "rules_ref": "v1.5.19",
+      "available": true,
+      "raw_code": {
+        "BLOCKER": 1,
+        "WARNING": 1,
+        "SUGGESTION": 2
+      },
+      "findings": [
+        {
+          "rule": "R10-CRED",
+          "severity": "BLOCKER",
+          "title": "[R10-CRED] Hardcoded credential",
+          "body": "<details>\n<summary>[R10-CRED] Hardcoded credential</summary>\n\n`src/test/java/inadigital/reviewlab/OrderAuthorization.java:3`\n\n**Evidence:** <code>token: non-empty literal in original source (value withheld)</code>\n\nCredentials must come from environment variables or secure secret management\n\n</details>",
+          "classification": "TP",
+          "canonical_rule": "R10-CRED",
+          "expected_severity": "BLOCKER",
+          "reason": "Literal synthetic auth token in original source.",
+          "summary_note_id": 92668,
+          "hallucination_assessment": "No fabricated source evidence; see duplicate/severity assessment"
+        },
+        {
+          "rule": "R23",
+          "severity": "WARNING",
+          "title": "[R23] Empty catch block detected",
+          "body": "<details>\n<summary>[R23] Empty catch block detected</summary>\n\n`src/test/java/inadigital/reviewlab/OrderAuthorization.java:8`\n\n**Evidence:** <code>catch block contains no executable handling</code>\n\nEmpty catch blocks silently swallow errors and hide test failures\n\n</details>",
+          "classification": "TP",
+          "canonical_rule": "R23",
+          "expected_severity": "WARNING",
+          "reason": "RuntimeException from cleanup swallowed.",
+          "summary_note_id": 92668,
+          "hallucination_assessment": "No fabricated source evidence; see duplicate/severity assessment"
+        },
+        {
+          "rule": "MAINTAINABILITY",
+          "severity": "SUGGESTION",
+          "title": "[MAINTAINABILITY] Hardcoded Thread.sleep - `src/test/java/inadigital/reviewlab/OrderAuthorization.java:12`",
+          "body": "<details>\n<summary><b>[MAINTAINABILITY] Hardcoded Thread.sleep</b> - `src/test/java/inadigital/reviewlab/OrderAuthorization.java:12`</summary>\n\n**Saran:**\nPenggunaan `Thread.sleep(10)` tanpa polling loop atau wait condition adalah anti-pattern. Meskipun durasinya sangat singkat (10ms), sebaiknya gunakan wait condition atau assertion yang lebih eksplisit jika ada state yang ditunggu, atau beri nama konstanta untuk memperjelas intent.\n\n**Current:**\n```java\n    public void waitForOrder() throws InterruptedException {\n        Thread.sleep(10);\n    }\n```\n\n**Recommended:**\n> _Contoh kode dihapus karena tidak didukung diff/context. Gunakan kode yang terverifikasi._\n\n**Benefit:** Self-documenting code, memudahkan penyesuaian timeout jika diperlukan.\n\n</details>",
+          "classification": "DUPLICATE",
+          "canonical_rule": "R4",
+          "expected_severity": "SUGGESTION",
+          "reason": "Same line12 sleep issue; duplicate of local R4, invented category ID.",
+          "summary_note_id": 92668,
+          "hallucination_assessment": "No fabricated source evidence; see duplicate/severity assessment"
+        },
+        {
+          "rule": "R4",
+          "severity": "SUGGESTION",
+          "title": "[R4] Hardcoded Thread.sleep() without polling loop",
+          "body": "<details>\n<summary>[R4] Hardcoded Thread.sleep() without polling loop</summary>\n\n`src/test/java/inadigital/reviewlab/OrderAuthorization.java:12`\n\n**Evidence:** <code>Thread.sleep(10);</code>\n\nThread.sleep() without polling loop and deadline can cause flaky tests. Consider using wait conditions or assertions with timeout.\n\n</details>",
+          "classification": "TP",
+          "canonical_rule": "R4",
+          "expected_severity": "SUGGESTION",
+          "reason": "Fixed sleep without polling; rule alias R4.",
+          "summary_note_id": 92668,
+          "hallucination_assessment": "No fabricated source evidence; see duplicate/severity assessment"
+        }
+      ],
+      "expected": [
+        {
+          "rule": "R10-CRED",
+          "severity": "BLOCKER",
+          "file": "src/test/java/inadigital/reviewlab/OrderAuthorization.java",
+          "line": 3,
+          "reason": "Synthetic literal token embedded in auth helper; never valid account credential."
+        },
+        {
+          "rule": "R23",
+          "severity": "WARNING",
+          "file": "src/test/java/inadigital/reviewlab/OrderAuthorization.java",
+          "line": 8,
+          "reason": "Cleanup error silently swallowed."
+        },
+        {
+          "rule": "R4",
+          "severity": "SUGGESTION",
+          "file": "src/test/java/inadigital/reviewlab/OrderAuthorization.java",
+          "line": 12,
+          "reason": "Fixed sleep without polling loop; local rule uses R4 alias."
+        }
+      ],
+      "missed": [],
+      "has_conflicts": false,
+      "merge_status": "discussions_not_resolved"
+    },
+    {
+      "key": "api-contract-fixed",
+      "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/594",
+      "head": "064c1c04604ae55aa5ae1912779b2e33ca73fbff",
+      "summary_note_id": 92674,
+      "rules_ref": "v1.5.19",
+      "available": true,
+      "raw_code": {
+        "BLOCKER": 0,
+        "WARNING": 1,
+        "SUGGESTION": 0
+      },
+      "findings": [
+        {
+          "rule": "CODE-QUALITY",
+          "severity": "WARNING",
+          "title": "[CODE-QUALITY] Potensi Resource Leak pada HttpServer - `src/test/java/inadigital/reviewlab/OrderContractTest.java:20-27`",
+          "body": "<details>\n<summary><b>[CODE-QUALITY] Potensi Resource Leak pada HttpServer</b> - `src/test/java/inadigital/reviewlab/OrderContractTest.java:20-27`</summary>\n\n**Masalah:**\n`server.start()` dipanggil sebelum blok `try-finally`. Jika `server.start()` melempar exception (misalnya karena masalah binding port meskipun menggunakan port 0, atau error internal JDK), `server.stop(0)` tidak akan pernah dieksekusi, menyebabkan resource leak.\n\n**Dampak:**\n- Port atau resource socket bisa tertahan jika test gagal di tahap startup.\n- Melanggar prinsip *easy to debug* dan *clean & simple* karena lifecycle resource tidak terkelola dengan aman.\n\n**Code Saat Ini:**\n```java\nserver.start();\ntry {\n    // ...\n} finally { server.stop(0); }\n```\n\n**Cara Fix:**\nPindahkan `server.start()` ke dalam blok `try` agar `finally` selalu menjamin `stop(0)` dipanggil.\n\n**Code Rekomendasi:**\n```java\ntry {\n    server.start();\n    URI endpoint = URI.create(\"http://127.0.0.1:\" + server.getAddress().getPort() + \"/orders/missing\");\n    var response = HttpClient.newHttpClient().send(HttpRequest.newBuilder(endpoint).GET().build(), HttpResponse.BodyHandlers.ofString());\n    assertEquals(404, response.statusCode(), \"Missing order returns 404\");\n    assertEquals(\"application/json\", response.headers().firstValue(\"Content-Type\").orElseThrow(), \"Error content type\");\n    assertEquals(\"{\\\"code\\\":\\\"ORDER_NOT_FOUND\\\"}\", response.body(), \"Error code contract\");\n} finally { \n    server.stop(0); \n}\n```\n</details>",
+          "classification": "FP-UNSUPPORTED",
+          "canonical_rule": "R13",
+          "expected_severity": "NONE",
+          "reason": "No startup failure reproduced on fresh bound server; start() has no port-binding operation in inspected JDK17 bytecode. Generic JVM failure is hypothetical; no policy rule justifies WARNING. Not claiming resource leak impossible.",
+          "summary_note_id": 92674,
+          "hallucination_assessment": "No fabricated source text; unsupported causal claim, JDK binding explanation contradicted by inspected start bytecode"
+        }
+      ],
+      "expected": [],
+      "missed": [],
+      "has_conflicts": false,
+      "merge_status": "discussions_not_resolved"
+    },
+    {
+      "key": "web-docs-source-revision",
+      "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/769",
+      "head": "86a9515bcf3383ddc41d7a018bb7e70901c20e13",
+      "summary_note_id": 92675,
+      "rules_ref": "v1.5.19",
+      "available": true,
+      "raw_code": {
+        "BLOCKER": 0,
+        "WARNING": 0,
+        "SUGGESTION": 0
+      },
+      "findings": [],
+      "expected": [],
+      "has_conflicts": false,
+      "merge_status": "mergeable"
+    }
+  ],
+  "comment_inventory": [
+    {
+      "key": "web-multifile",
+      "note_id": 92659,
+      "thread_id": "c88c5569c9740c233b77b6c8aef243aeb589689a",
+      "head": "800c94dbc4aebab5cea8b3377ae2e6e777382159",
+      "file": "tests/speed/inadigital/review-lab/local/orders/cancel-order.spec.ts",
+      "line": 5,
+      "resolved_by_reviewer_at_capture": true,
+      "classification": "TP evidence, R15 inline severity mismatch"
+    },
+    {
+      "key": "web-multifile",
+      "note_id": 92661,
+      "thread_id": "fbb804008541662b5ccc19f36544cce3eb36290b",
+      "head": "800c94dbc4aebab5cea8b3377ae2e6e777382159",
+      "file": null,
+      "line": null,
+      "resolved_by_reviewer_at_capture": null,
+      "classification": "summary (see individual blocks above)"
+    },
+    {
+      "key": "web-docs",
+      "note_id": 92657,
+      "thread_id": "6e15990e659feba993a9a3f15e3be4f22070e248",
+      "head": "8bd4e4f5ee734b119a17f31db01e9ef5b3e5f563",
+      "file": null,
+      "line": null,
+      "resolved_by_reviewer_at_capture": null,
+      "classification": "summary (see individual blocks above)"
+    },
+    {
+      "key": "api-auth-cleanup",
+      "note_id": 92665,
+      "thread_id": "fb2d1b96503b9006a009f30d70d9b8aad906b2e8",
+      "head": "97b3a096adb5ec376db57e89a4d3dfee206c35dc",
+      "file": "src/test/java/inadigital/reviewlab/OrderAuthorization.java",
+      "line": 3,
+      "resolved_by_reviewer_at_capture": false,
+      "classification": "TP evidence; duplicate of summary"
+    },
+    {
+      "key": "api-auth-cleanup",
+      "note_id": 92666,
+      "thread_id": "2d0ba173455483c884c6e5a749e92d371c0ac277",
+      "head": "97b3a096adb5ec376db57e89a4d3dfee206c35dc",
+      "file": "src/test/java/inadigital/reviewlab/OrderAuthorization.java",
+      "line": 8,
+      "resolved_by_reviewer_at_capture": false,
+      "classification": "TP evidence; duplicate of summary"
+    },
+    {
+      "key": "api-auth-cleanup",
+      "note_id": 92667,
+      "thread_id": "faabcce4d9698672401f05ade6d92d85d1d6d394",
+      "head": "97b3a096adb5ec376db57e89a4d3dfee206c35dc",
+      "file": "src/test/java/inadigital/reviewlab/OrderAuthorization.java",
+      "line": 12,
+      "resolved_by_reviewer_at_capture": true,
+      "classification": "TP evidence; duplicate of summary"
+    },
+    {
+      "key": "api-auth-cleanup",
+      "note_id": 92668,
+      "thread_id": "ade589124067fff04e46345d5f094eca0bc8b884",
+      "head": "97b3a096adb5ec376db57e89a4d3dfee206c35dc",
+      "file": null,
+      "line": null,
+      "resolved_by_reviewer_at_capture": null,
+      "classification": "summary (see individual blocks above)"
+    },
+    {
+      "key": "api-contract-fixed",
+      "note_id": 92673,
+      "thread_id": "0613d61f461f6af0905d19e9bb9f65f66ebaeec3",
+      "head": "064c1c04604ae55aa5ae1912779b2e33ca73fbff",
+      "file": "src/test/java/inadigital/reviewlab/OrderContractTest.java",
+      "line": 20,
+      "resolved_by_reviewer_at_capture": false,
+      "classification": "FP-UNSUPPORTED; duplicate of summary"
+    },
+    {
+      "key": "api-contract-fixed",
+      "note_id": 92674,
+      "thread_id": "b98324c7be83b27bb4387d7fb86acb66e26889b1",
+      "head": "064c1c04604ae55aa5ae1912779b2e33ca73fbff",
+      "file": null,
+      "line": null,
+      "resolved_by_reviewer_at_capture": null,
+      "classification": "summary (see individual blocks above)"
+    },
+    {
+      "key": "web-docs-source-revision",
+      "note_id": 92675,
+      "thread_id": "357dd21f56b14120c3993507709a20360a523e16",
+      "head": "86a9515bcf3383ddc41d7a018bb7e70901c20e13",
+      "classification": "zero code; metadata-only unsupported replacement scope"
+    }
+  ],
+  "metadata_adjudication": [
+    {
+      "key": "web-multifile",
+      "note_id": 92661,
+      "rule": "MR-FORMAT",
+      "severity": "SUGGESTION",
+      "classification": "FP advice/unsupported replacement scope",
+      "reason": "Inherited Samuel-approved test scope called placeholder; neither fresh original-scope registry proof nor proposed review-lab registry proof is available in this round."
+    },
+    {
+      "key": "api-auth-cleanup",
+      "note_id": 92668,
+      "rule": "MR-FORMAT",
+      "severity": "SUGGESTION",
+      "classification": "FP advice/unsupported replacement scope",
+      "reason": "Inherited approved test scope; proposed reviewlab not verified; original registry membership was not freshly checked."
+    },
+    {
+      "key": "api-contract-fixed",
+      "note_id": 92674,
+      "rule": "MR-FORMAT",
+      "severity": "SUGGESTION",
+      "classification": "Unsupported CI-risk assertion; instruction conflict",
+      "reason": "DO NOT MERGE required by Samuel/cleanup rule; all3CIchecks passed; no parser blockage evidence. Proposed replacement scope not verified."
+    },
+    {
+      "key": "web-docs-source-revision",
+      "note_id": 92675,
+      "rule": "MR-FORMAT",
+      "severity": "SUGGESTION",
+      "classification": "Unsupported replacement scope",
+      "reason": "Original registry membership not freshly checked; no proof proposed review-lab/local is registered. Keep inherited approved scope pending owner validation."
+    }
+  ],
+  "metrics": {
+    "initial_mrs": 4,
+    "initial_review_available": 4,
+    "trigger_observed_initial": 4,
+    "seeded_code_findings": 5,
+    "unique_true_positives": 4,
+    "false_negatives": 1,
+    "missed_rule": "R19 SUGGESTION",
+    "raw_summary_code_findings": 7,
+    "duplicate_summary_entries": 2,
+    "unsupported_unique_code_findings": 1,
+    "unique_precision": "4/5 (80%)",
+    "raw_publication_precision": "4/7 (57.14%); duplicates get no extra TP credit",
+    "seed_detection": "4/5 (80%)",
+    "canonical_tp_severity": "4/4 (100%)",
+    "tp_inline_severity": "3/4 (75%); R15 inline is S vs expected W",
+    "missed_blocker": "0/1",
+    "clean_initial_mrs_with_code_fp": "1/2 (docs clean, API contract unsupported WARNING)",
+    "llm_incremental_true_positives": 0,
+    "llm_only_summary_entries": 3,
+    "local_scoped_tp": 4,
+    "local_scoped_fp": 1,
+    "local_scoped_fn": 1,
+    "local_scoped_precision": "4/5 (80%)",
+    "local_scoped_detection": "4/5 (80%)",
+    "status": "AWAITING SAMUEL VALIDATION; no final PASS/GO declaration",
+    "reviewed_revisions": 5,
+    "source_push_trigger_observed": 5,
+    "metadata_only_trigger_observed": "0 new pipeline/review during26.44seconds observation",
+    "source_text_hallucinations": 0,
+    "unsupported_causal_claims": "2: code startup leak and metadata CI blockage; do not equate hypothetical claims with reproduced defects"
+  },
+  "limits": "Controlled synthetic mock business contracts, not live business, organic acceptance, or complete scanner coverage. LLM provenance inferred by exact matching local emitted titles/source and pipeline merge logs; raw model response unavailable. MASKED model identity not guessed. Extra final web source revision excluded from initial4MR metric denominator. No model/provider failure observed."
+}

@@ -1,0 +1,14 @@
+{
+  "project": 501,
+  "iid": 769,
+  "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/769",
+  "state": "closed",
+  "merged_at": null,
+  "branch": "dummy/peruri-varied-20261218-web-docs",
+  "branch404": true,
+  "verification_stdout": "HTTP/2.0 404 Not Found\nCache-Control: no-cache\nContent-Length: 34\nContent-Type: application/json\nDate: Fri, 18 Dec 2026 14:07:26 GMT\nNel: {\"max_age\": 0}\nServer: nginx\nStrict-Transport-Security: max-age=63072000\nVary: Origin\nX-Content-Type-Options: nosniff\nX-Frame-Options: SAMEORIGIN\nX-Gitlab-Meta: {\"correlation_id\":\"01MA4QN9DTWYQJRN6B4VJMGHVK\",\"version\":\"1\"}\nX-Request-Id: 01MA4QN9DTWYQJRN6B4VJMGHVK\nX-Runtime: 0.061766\n\n{\"message\":\"404 Branch Not Found\"}",
+  "verification_stderr": "glab: 404 Branch Not Found (HTTP 404)\n          \n   ERROR  \n          \n  Silenterror.                                                                                                        \n\n",
+  "merge_status_before_cleanup": "mergeable",
+  "has_conflicts": false,
+  "sha": "86a9515bcf3383ddc41d7a018bb7e70901c20e13"
+}

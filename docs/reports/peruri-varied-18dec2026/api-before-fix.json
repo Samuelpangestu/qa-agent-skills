@@ -1,0 +1,12 @@
+{
+  "command": [
+    "mvn",
+    "-q",
+    "-Dtest=OrderContractTest",
+    "test"
+  ],
+  "exit_code": 1,
+  "seconds": 3.394,
+  "stdout": "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.237 s <<< FAILURE! -- in inadigital.reviewlab.OrderContractTest\n[ERROR] inadigital.reviewlab.OrderContractTest.rejectsMissingOrderAndReturnsErrorContract -- Time elapsed: 0.228 s <<< FAILURE!\norg.opentest4j.AssertionFailedError: Missing order returns 404 ==> expected: <200> but was: <404>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)\n\tat inadigital.reviewlab.OrderContractTest.rejectsMissingOrderAndReturnsErrorContract(OrderContractTest.java:24)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:569)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1511)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1511)\n\n[ERROR] Failures: \n[ERROR]   OrderContractTest.rejectsMissingOrderAndReturnsErrorContract:24 Missing order returns 404 ==> expected: <200> but was: <404>\n[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project p0-contract: There are test failures.\n[ERROR] \n[ERROR] Please refer to /private/tmp/peruri-varied-18dec2026/api/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+  "stderr": ""
+}

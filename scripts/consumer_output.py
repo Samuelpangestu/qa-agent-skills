@@ -6,7 +6,7 @@ import os
 import re
 from urllib.request import Request, urlopen
 
-MANAGED_RULES = {"R4", "R4-SUGGEST", "R4-CONTRACT", "R4-MISSING", "R17", "R17-VACUOUS", "R23", "R27", "R28"}
+MANAGED_RULES = {"R4", "R4-SUGGEST", "R4-CONTRACT", "R4-MISSING", "R15", "R19", "R17", "R17-VACUOUS", "R23", "R27", "R28"}
 RULE = re.compile(r"(?<![A-Z0-9-])(R[0-9]+(?:-[A-Z]+)?|MR-FORMAT)(?![A-Z0-9-])", re.I)
 CONTEXT_NOTE = re.compile(r"^\s*[*_]*\(?\s*(?:Catatan|Note)[*_]*\s*:[*_]*[^\n]*", re.M | re.I)
 
@@ -124,6 +124,57 @@ def ignored_future_advice(text, rid=""):
                 and not re.search(r'(?:strict.mode|toHaveCount|uniqueness|keunikan|multiple elements)', text, re.I))
 
 
+def unsupported_hypothesis(text):
+    """Conditional risks need reproduction evidence, not a generic category ID."""
+    hypothetical = re.search(r'\bif\b|\bjika\b|\bapabila\b|\bmight\b|\bcould\b|\bcan\b|\bdapat\b|potensi|kemungkinan', text, re.I)
+    consequence = re.search(r'leak|bocor|race|flak|exception|gagal|failure|crash|binding|socket', text, re.I)
+    reproduction = re.search(r'(?:reproduction|reproduksi|stack trace|runtime trace|actual error)\s*[:=]\s*(?!none\b|no\b|not\b|absent\b|unavailable\b|tidak\b|belum\b)\S+', text, re.I)
+    return bool(hypothetical and consequence and not reproduction)
+
+
+def marker_removal_advice(text):
+    if not re.search(r'DO\s+NOT\s+MERGE', text, re.I):
+        return False
+    if re.search(r'never remove|do not remove|jangan\s+(?:hapus|lepas|hilangkan)|(?:keep|retain|preserve|pertahankan).{0,30}DO NOT MERGE', text, re.I):
+        return False
+    return bool(re.search(r'remove|replace|omit|avoid|hapus|lepas|hilangkan|ganti|hindari|lebih baik gunakan|(?:use|gunakan).{0,30}(?:draft|label)', text, re.I))
+
+
+def mr_overlap_advice(text):
+    """Cross-MR overlap/merge coordination is metadata, never an assertion rule."""
+    return bool(re.search(r'overlap|konflik merge|merge conflict|saling menimpa', text, re.I)
+                and re.search(r'\bMR\b|merge request', text, re.I)
+                and re.search(r'!\d+|\.gitlab-ci\.yml', text))
+
+
+def preserve_dummy_marker(review):
+    """Do not let existing model metadata bypass the metadata collection below."""
+    sections = re.split(r'(?=^###\s)', review, flags=re.M)
+    for i, section in enumerate(sections):
+        heading = section.split('\n', 1)[0]
+        if re.search(r'MR metadata|MR Format|MR Hygiene', heading, re.I) and marker_removal_advice(section):
+            sections[i] = heading + '\n\nPreserve the required DO NOT MERGE marker on owned test MRs.\n\n'
+    return ''.join(sections)
+
+
+def canonical_local_rule(text, path, line, proven):
+    """A generic category is not an alias unless source evidence proves one rule."""
+    patterns = {'R15': r'first\s*\(|locator|posisi',
+                'R4': r'Thread\.sleep|hardcoded.*sleep|fixed.*sleep',
+                'R19': r'snapshot|web.first|rowCount|innerText|textContent|\.count\s*\(',
+                'R10-CRED': r'credential|password|secret|token',
+                'R23': r'catch|swallow|error.handling',
+                'R28': r'assertion.*message|failure.message|pesan.*assert'}
+    candidates = set()
+    for candidate_path, finding in proven:
+        rid = finding.rule_id
+        location = finding.location.rpartition(':')
+        if (rid in patterns and candidate_path == path and location[2].isdigit()
+                and int(location[2]) == line and re.search(patterns[rid], text, re.I)):
+            candidates.add(rid)
+    return candidates.pop() if len(candidates) == 1 else ''
+
+
 def rethrow_only_advice(text, rid, sources, detector):
     """A proven rethrow is executable handling, even when the model calls it R23."""
     if rid not in {"", "R23"} or not re.search(r"redundan|redundant", text, re.I):
@@ -158,7 +209,33 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
                             lambda _: paths[0], review)
             inline = [{**f, "path": paths[0]} if f.get("path") == basename else f
                       for f in inline]
+    detected = [(path, finding) for path, content, added in sources
+                for finding in detector.review_content(content, path)]
+    proven = [(path, finding) for path, finding in detected
+              if finding.location.rpartition(':')[2].isdigit()
+              and int(finding.location.rpartition(':')[2]) in next(a for p, _, a in sources if p == path)]
     blocks = finding_blocks(review)
+    # Normalize semantic duplicates before summary/inline policy severity and counts.
+    for level in blocks:
+        for index, block in enumerate(blocks[level]):
+            if RULE.search(block):
+                continue
+            candidates = {canonical_local_rule(block, path, int(line), proven)
+                          for path, _, _ in sources
+                          for line in re.findall(re.escape(path) + r':(\d+)(?!\d)', block)} - {''}
+            if len(candidates) == 1:
+                rid = candidates.pop()
+                blocks[level][index] = re.sub(r'\[[A-Z][A-Z_-]*\]', '[' + rid + ']', block, count=1)
+    normalized_inline = []
+    for finding in inline:
+        if not re.fullmatch(r'R\d+(?:-[A-Z]+)?', rule_id(finding)):
+            rid = canonical_local_rule(finding.get('title', '') + ' ' + finding.get('body', ''),
+                                       finding.get('path'), finding.get('line'), proven)
+            if rid:
+                title = re.sub(r'\[[A-Z][A-Z_-]*\]', '[' + rid + ']', finding.get('title', ''), count=1)
+                finding = {**finding, 'rule_id': rid, 'title': title}
+        normalized_inline.append(finding)
+    inline = normalized_inline
     # Carry explicit IDs from summary evidence into inline copies that omitted the field.
     linked_inline = []
     for finding in inline:
@@ -178,6 +255,12 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
         for block in blocks[level]:
             match = RULE.search(block)
             rid = match.group(1).upper() if match else ""
+            if mr_overlap_advice(block):
+                metadata.append(re.sub(r'\[R\d+(?:-[A-Z]+)?\]', '[MR-CONTEXT]', block))
+                excluded_locations.append(block)
+                continue
+            if marker_removal_advice(block):
+                continue
             if not rid:
                 candidates = {rule_id(f) for f in inline if rule_id(f) and f.get("path")
                               and has_location(block, f["path"], f.get("line"))}
@@ -185,7 +268,7 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
                     rid = candidates.pop()
             if ignored_future_advice(block, rid):
                 continue
-            cosmetic = level == "SUGGESTION" and re.search(
+            cosmetic = rid != 'R19' and level == "SUGGESTION" and re.search(
                 r"web-first|toHaveText.*auto-wait|snapshot.*assertion", block, re.I)
             hypothetical = re.search(
                 r"jika tujuan|if (?:the )?(?:intended|goal)", block, re.I)
@@ -236,7 +319,7 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
             elif cosmetic:
                 # Cosmetic rule advice belongs inline, outside summary code metrics.
                 continue
-            elif (not rid and hypothetical) or unsupported_oracle or inferred_tag_contract or ambient_scope_claim or used_public_fields or spec_file_advice or redundant_rethrow_advice or disproved_newline_claim:
+            elif (not rid and hypothetical) or (level == 'WARNING' and unsupported_hypothesis(block)) or unsupported_oracle or inferred_tag_contract or ambient_scope_claim or used_public_fields or spec_file_advice or redundant_rethrow_advice or disproved_newline_claim:
                 excluded_locations.append(block)
             elif rid == "MR-FORMAT":
                 metadata.append(block)
@@ -263,7 +346,12 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
     for level, block in blocks_to_move:
         blocks[level].append(block)
 
-    for finding in inline:
+    for index, finding in enumerate(inline):
+        if mr_overlap_advice(finding.get('title', '') + ' ' + finding.get('body', '')):
+            title = re.sub(r'\[R\d+(?:-[A-Z]+)?\]', '', finding.get('title', 'MR overlap'))
+            metadata.append('<details><summary>[MR-CONTEXT] ' + html.escape(title)
+                            + '</summary>\n\n' + html.escape(finding.get('body', '')) + '\n</details>')
+            inline[index] = finding = {**finding, 'rule_id': 'MR-FORMAT'}
         if rule_id(finding) == "MR-FORMAT" and not metadata:
             metadata.append('<details><summary>' + html.escape(finding.get("title", "[MR-FORMAT] Title"))
                             + '</summary>\n\n' + html.escape(finding.get("body", "")) + '\n</details>')
@@ -272,10 +360,12 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
     inline = [{**f, "rule_id": rule_id(f), "severity": severity.get_severity(rule_id(f)).lower()}
               if rule_id(f) in MANAGED_RULES else f
               for f in inline if rule_id(f) != "MR-FORMAT"
+              and not marker_removal_advice(f.get('title', '') + ' ' + f.get('body', ''))
+              and not (str(f.get('severity', '')).lower() == 'warning' and unsupported_hypothesis(f.get('title', '') + ' ' + f.get('body', '')))
               and not ignored_future_advice(f.get("title", "") + " " + f.get("body", ""), rule_id(f))]
     local = []
     for path, content, added in sources:
-        for finding in detector.review_content(content, path):
+        for finding in (f for p, f in detected if p == path):
             rid = finding.rule_id
             if rid not in severity.get_all_rules():
                 continue
@@ -366,6 +456,7 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
     review = render(review, blocks)
     if context_notes:
         review += '\n\n### Review context (not code findings)\n\n' + '\n\n'.join(context_notes)
+    metadata = [block for block in metadata if not marker_removal_advice(block)]
     if metadata:
         review += '\n\n### MR metadata (excluded from code findings)\n\n' + '\n\n'.join(metadata)
     review = re.sub(r'(?m)^([*-]?\s*(?:\*\*)?(?:Code )?Findings(?:\*\*)?:\s*)\d+',
@@ -396,4 +487,5 @@ def normalize(review, inline, sources, detector, severity, guard, mr_context=Non
         sanitized.append(finding)
     inline = sanitized
     review, _ = guard.strip_ungrounded_recommendations(review, '\n'.join(s[1] for s in sources))
+    review = preserve_dummy_marker(review)
     return review, inline

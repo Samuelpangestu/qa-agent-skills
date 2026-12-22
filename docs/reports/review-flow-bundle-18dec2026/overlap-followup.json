@@ -1,0 +1,14 @@
+{
+  "observed_mr": "281!596",
+  "head": "a144e381aa5e8d740eba0fab821f6e86c86ece63",
+  "rules_ref": "v1.5.20",
+  "finding": "R28 SUGGESTION incorrectly assigned to CI MR-overlap metadata",
+  "classification": "FP publication/ruleID; no assertion issue",
+  "source_bound_fix": "Move explicit MR overlap/mergecoordination to metadata, remove invalid policy ID, preserve real source assertion finding",
+  "new_regression_methods": 3,
+  "phase3_passed": 143,
+  "phase3_failed": 0,
+  "scope": "approved review-flow bundle; no R17/R4 or severity changes",
+  "next_ref": "v1.5.21 after green merge",
+  "v1519_and_v15120_immutable": true
+}

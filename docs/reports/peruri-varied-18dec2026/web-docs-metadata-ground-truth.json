@@ -1,0 +1,6 @@
+{
+  "written_at": "2026-12-18T14:02:10.502071+00:00",
+  "before_sha": "8bd4e4f5ee734b119a17f31db01e9ef5b3e5f563",
+  "expectation": "Changing registered scope separator from dash to slash and improving description changes no code; expected code0/0/0. Record whether a new pipeline/review is created; do not assume metadata updates trigger CI. Scope spelling retained from known registered scope.",
+  "expected_title": "test(Modul Testing/Submodul Testing): TEST document empty-order validation (DO NOT MERGE)"
+}

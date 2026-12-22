@@ -1,0 +1,65 @@
+[
+  {
+    "key": "web-multifile",
+    "findings": [
+      {
+        "rule": "R15",
+        "severity": "WARNING",
+        "title": "Action locator uses .first().click() - may not be unique",
+        "location": "/private/tmp/peruri-varied-18dec2026/scoped/web-multifile/tests/speed/inadigital/review-lab/local/orders/cancel-order.spec.ts:5",
+        "evidence": "await page.getByRole('button', { name: 'Cancel', exact: true }).first().click();",
+        "impact": "Using .first() on action locators may interact with wrong element if multiple match. Locator should be unique or scoped.",
+        "suggestion": "Use more specific selector or scope to container: page.locator('form#login .submit-button').click() or getByRole('button', { name: 'Submit' }).click()"
+      },
+      {
+        "rule": "SPEED-PATH",
+        "severity": "WARNING",
+        "title": "File path does not follow Speed lane structure",
+        "location": "/private/tmp/peruri-varied-18dec2026/scoped/web-multifile/tests/speed/inadigital/review-lab/local/orders/order-fixture.ts",
+        "evidence": "Current path: /private/tmp/peruri-varied-18dec2026/scoped/web-multifile/tests/speed/inadigital/review-lab/local/orders/order-fixture.ts",
+        "impact": "Speed lane tests must follow structure: tests/speed/<project>/<module>/<submodule>/<feature>/<scenario>.spec.ts",
+        "suggestion": "Move file to: tests/speed/<project>/<module>/<submodule>/<feature>/<scenario>.spec.ts"
+      }
+    ]
+  },
+  {
+    "key": "web-docs",
+    "findings": []
+  },
+  {
+    "key": "api-auth-cleanup",
+    "findings": [
+      {
+        "rule": "R10-CRED",
+        "severity": "BLOCKER",
+        "title": "Hardcoded credential",
+        "location": "/private/tmp/peruri-varied-18dec2026/scoped/api-auth-cleanup/src/test/java/inadigital/reviewlab/OrderAuthorization.java:3",
+        "evidence": "token: non-empty literal in original source (value withheld)",
+        "impact": "Credentials must come from environment variables or secure secret management",
+        "suggestion": "Use the existing credential resolver or environment lookup"
+      },
+      {
+        "rule": "R4",
+        "severity": "SUGGESTION",
+        "title": "Hardcoded Thread.sleep() without polling loop",
+        "location": "/private/tmp/peruri-varied-18dec2026/scoped/api-auth-cleanup/src/test/java/inadigital/reviewlab/OrderAuthorization.java:12",
+        "evidence": "Thread.sleep(10);",
+        "impact": "Thread.sleep() without polling loop and deadline can cause flaky tests. Consider using wait conditions or assertions with timeout.",
+        "suggestion": "Use polling loop with deadline: while (elapsed < timeout) { check(); if (ok) break; Thread.sleep(pollInterval); } with AssertionError if timeout"
+      },
+      {
+        "rule": "R23",
+        "severity": "WARNING",
+        "title": "Empty catch block detected",
+        "location": "/private/tmp/peruri-varied-18dec2026/scoped/api-auth-cleanup/src/test/java/inadigital/reviewlab/OrderAuthorization.java:8",
+        "evidence": "catch block contains no executable handling",
+        "impact": "Empty catch blocks silently swallow errors and hide test failures",
+        "suggestion": "Handle the error or re-throw it"
+      }
+    ]
+  },
+  {
+    "key": "api-contract-fixed",
+    "findings": []
+  }
+]

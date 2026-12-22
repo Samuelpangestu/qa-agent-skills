@@ -1,0 +1,66 @@
+2026-12-18T13:59:35.276762Z 00O [0KRunning with gitlab-runner 18.11.2 (68229485)[0;m
+2026-12-18T13:59:35.276780Z 00O [0K  on qa-k6-[MASKED]-1 7FpgMrejU, system ID: s_681eadfac603[0;m
+2026-12-18T13:59:35.276808Z 00O section_start:1797602375:prepare_executor
+2026-12-18T13:59:35.276809Z 00O+[0K[0K[36;1mPreparing the "shell" executor[0;m[0;m
+2026-12-18T13:59:35.276888Z 00O [0KUsing Shell (bash) executor...[0;m
+2026-12-18T13:59:35.276891Z 00O section_end:1797602375:prepare_executor
+2026-12-18T13:59:35.276892Z 00O+[0Ksection_start:1797602375:prepare_script
+2026-12-18T13:59:35.277029Z 00O+[0K[0K[36;1mPreparing environment[0;m[0;m
+2026-12-18T13:59:35.285729Z 01O Running on qa-k6-[MASKED]-1...
+2026-12-18T13:59:35.287420Z 00O section_end:1797602375:prepare_script
+2026-12-18T13:59:35.287425Z 00O+[0Ksection_start:1797602375:get_sources
+2026-12-18T13:59:35.287942Z 00O+[0K[0K[36;1mGetting source from Git repository[0;m[0;m
+2026-12-18T13:59:35.320326Z 01O [32;1mGitaly correlation ID: 01MA4Q6XB4Y36EKDSZV21P806C[0;m
+2026-12-18T13:59:35.325905Z 01O [32;1mFetching changes with git depth set to 20...[0;m
+2026-12-18T13:59:35.327320Z 01O Reinitialized existing Git repository in /home/gitlab-runner/builds/7FpgMrejU/1/qa/[MASKED]-web-test-automation-playwright/.git/
+2026-12-18T13:59:35.570970Z 01O [32;1mChecking out 8bd4e4f5 as detached HEAD (ref is refs/merge-requests/769/head)...[0;m
+2026-12-18T13:59:35.952829Z 01O Removing .npmrc
+2026-12-18T13:59:35.952838Z 01O Removing .static-analysis/
+2026-12-18T13:59:35.952839Z 01O Removing gate.json
+2026-12-18T13:59:35.952841Z 01O Removing gate.status
+2026-12-18T13:59:35.952842Z 01O Removing node_modules/
+2026-12-18T13:59:35.955763Z 01O [32;1mSkipping Git submodules setup[0;m
+2026-12-18T13:59:35.956196Z 00O section_end:1797602375:get_sources
+2026-12-18T13:59:35.956199Z 00O+[0Ksection_start:1797602375:step_script
+2026-12-18T13:59:35.957205Z 00O+[0K[0K[36;1mExecuting "step_script" stage of the job script[0;m[0;m
+2026-12-18T13:59:35.975182Z 01O [32;1m$ python3 -m pip install --quiet --break-system-packages requests urllib3[0;m
+2026-12-18T13:59:36.294053Z 01E WARNING: Skipping /usr/lib/python3.12/dist-packages/dotenv_cli-3.2.2.dist-info due to invalid metadata entry 'name'
+2026-12-18T13:59:36.539748Z 01E WARNING: Skipping /usr/lib/python3.12/dist-packages/dotenv_cli-3.2.2.dist-info due to invalid metadata entry 'name'
+2026-12-18T13:59:36.586656Z 01O [32;1m$ if [ -z "$GITLAB_TOKEN" ] || [ -z "$GITHUB_TOKEN" ] || \ # collapsed multi-line command[0;m
+2026-12-18T13:59:36.588314Z 01O Downloading centralized AI review resources from web-test-core (main)...
+2026-12-18T13:59:36.588321Z 01O QA rules version: v1.5.19
+2026-12-18T13:59:36.588326Z 01O   → Downloading AI review prompt...
+2026-12-18T13:59:36.962366Z 01O   → Downloading AI review script...
+2026-12-18T13:59:37.546158Z 01O   → Downloading AI review config...
+2026-12-18T13:59:38.156575Z 01O   → Downloading inline review helper (inline comments + suggestions)...
+2026-12-18T13:59:38.587467Z 01O   → Downloading centralized QA rules fetcher...
+2026-12-18T13:59:38.963064Z 01O ✅ Resources downloaded successfully
+2026-12-18T13:59:38.963074Z 01O 
+2026-12-18T13:59:39.092766Z 01O Starting AI review for MR !769
+2026-12-18T13:59:39.372539Z 01O Files changed: 1
+2026-12-18T13:59:39.463212Z 01O Loading AI review prompt from: /home/gitlab-runner/builds/7FpgMrejU/1/qa/[MASKED]-web-test-automation-playwright/.ai-review/ai_mr_web_automation_prompt.md
+2026-12-18T13:59:40.217314Z 01O QA rules: qa-agent-skills@v1.5.19 (10 rule card(s), 4 knowledge entrie(s))
+2026-12-18T13:59:41.640864Z 01O Analyzing with configured AI provider...
+2026-12-18T13:59:41.641013Z 01O Loading AI review prompt from: /home/gitlab-runner/builds/7FpgMrejU/1/qa/[MASKED]-web-test-automation-playwright/.ai-review/ai_mr_web_automation_prompt.md
+2026-12-18T13:59:42.393018Z 01O QA rules: qa-agent-skills@v1.5.19 (10 rule card(s), 4 knowledge entrie(s))
+2026-12-18T13:59:42.393330Z 01O AI review provider (primary): [MASKED]
+2026-12-18T13:59:42.393335Z 01O AI review base URL: [MASKED]/chat/completions
+2026-12-18T13:59:42.393340Z 01O AI review model chain: [MASKED]
+2026-12-18T13:59:42.393345Z 01O Attempt 1/1: Using model '[MASKED]'
+2026-12-18T14:00:21.169427Z 01O Success with model: [MASKED]
+2026-12-18T14:00:21.170758Z 01O Main review yielded no inline findings; requesting them separately...
+2026-12-18T14:00:21.170800Z 01O AI review provider (primary): [MASKED]
+2026-12-18T14:00:21.170803Z 01O AI review base URL: [MASKED]/chat/completions
+2026-12-18T14:00:21.170809Z 01O AI review model chain: [MASKED]
+2026-12-18T14:00:21.170813Z 01O Attempt 1/1: Using model '[MASKED]'
+2026-12-18T14:00:34.796545Z 01O Success with model: [MASKED]
+2026-12-18T14:00:36.282575Z 01O Threads: 0 existing, 0 kept, 0 to replace (full refresh)
+2026-12-18T14:00:36.282701Z 01O Inline findings: 0 placed, 0 kept in summary only
+2026-12-18T14:00:36.282736Z 01O Posting new MR note before removing the previous review...
+2026-12-18T14:00:36.436291Z 01O AI review completed
+2026-12-18T14:00:36.456175Z 00O section_end:1797602436:step_script
+2026-12-18T14:00:36.456185Z 00O+[0Ksection_start:1797602436:cleanup_file_variables
+2026-12-18T14:00:36.456967Z 00O+[0K[0K[36;1mCleaning up project directory and file based variables[0;m[0;m
+2026-12-18T14:00:36.476116Z 00O section_end:1797602436:cleanup_file_variables
+2026-12-18T14:00:36.476125Z 00O+[0K
+2026-12-18T14:00:36.476221Z 00O [32;1mJob succeeded[0;m

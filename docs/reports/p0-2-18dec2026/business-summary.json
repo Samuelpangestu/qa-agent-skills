@@ -1,0 +1,40 @@
+{
+  "sourceHead": "46d888c5a497b1e32829f2a0c04733d5d79e24e3",
+  "environment": "PROD",
+  "testData": {
+    "httpStatus": 200,
+    "tab": "COTS-PERURIDEPLOY",
+    "rows": 24,
+    "credentialValuesPublished": false
+  },
+  "outcome": "BLOCKED: initial navigation timeout before credential fill",
+  "command": "ENV=PROD npm run speed -- run tests/speed/inadigital/cots/peruri-deploy/login/login-success.spec.ts --project=speed --workers=1 --retries=0 --reporter=json --trace=off --output=/tmp/p0-2-business-18dec2026/artifacts --timeout=45000 --global-timeout=90000",
+  "stats": {
+    "startTime": "2026-12-18T09:35:34.352Z",
+    "duration": 27095.490999999998,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "subprocessDurationMs": 30741,
+  "cases": [
+    {
+      "title": "@speed @positive @critical @cots-peruriDeploy-smoke-prod @login @COTS.DEPLOY.001 User successfully login to Peruri Deploy Portal",
+      "status": "failed",
+      "durationMs": 20205,
+      "errors": [
+        "TimeoutError: page.goto: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"[REDACTED_URL]\", waiting until \"domcontentloaded\"\u001b[22m\n\n\n   at ../../src/main/fixtures/cots/auth/AuthSteps.ts:9\n\n   7 |  */\n   8 | export async function navigate(page: Page, url: string): Promise<void> {\n>  9 |   await page.goto(resolveUtils.resolveUrlParts(url), { waitUntil: \"domcontentloaded\", timeout: 20000 });\n     |              ^\n  10 | }\n  11 |\n  12 | /**\n    at navigate (/Users/qainadigital/WebstormProjects/inadigital-web-test-automation-playwright/src/main/fixtures/cots/auth/AuthSteps.ts:9:14)\n    at Object.login (/Users/qainadigital/WebstormProjects/inadigital-web-test-automation-playwright/src/main/fixtures/cots/auth/AuthSteps.ts:26:9)\n    at /Users/qainadigital/WebstormProjects/inadigital-web-test-automation-playwright/tests/speed/inadigital/cots/peruri-deploy/login/login-success.spec.ts:15:14"
+      ]
+    }
+  ],
+  "attempt1": {
+    "outcome": "browser binary missing, repaired via playwright install chromium",
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "runnerDurationMs": 5903.593,
+    "subprocessDurationMs": 8751
+  },
+  "rawEvidence": "private temporary run output; not committed because it can contain environment configuration"
+}

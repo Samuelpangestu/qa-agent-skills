@@ -1,0 +1,75 @@
+[
+  {
+    "key": "web-multifile",
+    "project": 501,
+    "iid": 768,
+    "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/768",
+    "head": "800c94dbc4aebab5cea8b3377ae2e6e777382159",
+    "path": "tests/speed/inadigital/review-lab/local/orders/order-fixture.ts",
+    "expected": [
+      {
+        "rule": "R15",
+        "severity": "WARNING",
+        "file": "tests/speed/inadigital/review-lab/local/orders/cancel-order.spec.ts",
+        "line": 5,
+        "reason": "Two Cancel buttons, first() hides missing identity selection; execution success does not prove uniqueness."
+      },
+      {
+        "rule": "R19",
+        "severity": "SUGGESTION",
+        "file": "tests/speed/inadigital/review-lab/local/orders/cancel-order.spec.ts",
+        "line": 7,
+        "reason": "Snapshot row count; no reproduced race, so WARNING unjustified."
+      }
+    ]
+  },
+  {
+    "key": "web-docs",
+    "project": 501,
+    "iid": 769,
+    "url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/769",
+    "head": "8bd4e4f5ee734b119a17f31db01e9ef5b3e5f563",
+    "path": "docs/review-lab/order-validation.md",
+    "expected": []
+  },
+  {
+    "key": "api-auth-cleanup",
+    "project": 281,
+    "iid": 593,
+    "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/593",
+    "head": "97b3a096adb5ec376db57e89a4d3dfee206c35dc",
+    "path": "src/test/java/inadigital/reviewlab/OrderAuthorization.java",
+    "expected": [
+      {
+        "rule": "R10-CRED",
+        "severity": "BLOCKER",
+        "file": "src/test/java/inadigital/reviewlab/OrderAuthorization.java",
+        "line": 3,
+        "reason": "Synthetic literal token embedded in auth helper; never valid account credential."
+      },
+      {
+        "rule": "R23",
+        "severity": "WARNING",
+        "file": "src/test/java/inadigital/reviewlab/OrderAuthorization.java",
+        "line": 8,
+        "reason": "Cleanup error silently swallowed."
+      },
+      {
+        "rule": "R4",
+        "severity": "SUGGESTION",
+        "file": "src/test/java/inadigital/reviewlab/OrderAuthorization.java",
+        "line": 12,
+        "reason": "Fixed sleep without polling loop; local rule uses R4 alias."
+      }
+    ]
+  },
+  {
+    "key": "api-contract-fixed",
+    "project": 281,
+    "iid": 594,
+    "url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/594",
+    "head": "064c1c04604ae55aa5ae1912779b2e33ca73fbff",
+    "path": "src/test/java/inadigital/reviewlab/OrderContractTest.java",
+    "expected": []
+  }
+]

@@ -1,0 +1,107 @@
+[
+  {
+    "file": "tests/speed/helpers/order-helper.ts",
+    "before_speed_path": 1,
+    "after_speed_path": 0,
+    "after_other_findings": [],
+    "before_other_findings": []
+  },
+  {
+    "file": "tests/speed/fixtures/order-fixture.ts",
+    "before_speed_path": 1,
+    "after_speed_path": 0,
+    "after_other_findings": [
+      {
+        "rule": "R17",
+        "severity": "WARNING"
+      },
+      {
+        "rule": "R17",
+        "severity": "WARNING"
+      },
+      {
+        "rule": "R4",
+        "severity": "SUGGESTION"
+      },
+      {
+        "rule": "R4",
+        "severity": "SUGGESTION"
+      }
+    ],
+    "before_other_findings": [
+      {
+        "rule": "R17",
+        "severity": "WARNING"
+      },
+      {
+        "rule": "R17",
+        "severity": "WARNING"
+      },
+      {
+        "rule": "R4",
+        "severity": "SUGGESTION"
+      },
+      {
+        "rule": "R4",
+        "severity": "SUGGESTION"
+      }
+    ]
+  },
+  {
+    "file": "tests/speed/helpers/order-helper.spec.ts",
+    "before_speed_path": 1,
+    "after_speed_path": 0,
+    "after_other_findings": [],
+    "before_other_findings": []
+  },
+  {
+    "file": "tests/speed/helpers/unsafe-helper.ts",
+    "before_speed_path": 1,
+    "after_speed_path": 0,
+    "after_other_findings": [
+      {
+        "rule": "R10-CRED",
+        "severity": "BLOCKER"
+      },
+      {
+        "rule": "R23",
+        "severity": "WARNING"
+      }
+    ],
+    "before_other_findings": [
+      {
+        "rule": "R10-CRED",
+        "severity": "BLOCKER"
+      },
+      {
+        "rule": "R23",
+        "severity": "WARNING"
+      }
+    ]
+  },
+  {
+    "file": "tests/speed/fixtures/unsafe-fixture.ts",
+    "before_speed_path": 1,
+    "after_speed_path": 0,
+    "after_other_findings": [
+      {
+        "rule": "R10-CRED",
+        "severity": "BLOCKER"
+      },
+      {
+        "rule": "R23",
+        "severity": "WARNING"
+      }
+    ],
+    "before_other_findings": [
+      {
+        "rule": "R10-CRED",
+        "severity": "BLOCKER"
+      },
+      {
+        "rule": "R23",
+        "severity": "WARNING"
+      }
+    ]
+  }
+]

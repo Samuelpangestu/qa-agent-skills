@@ -1,0 +1,13 @@
+{
+  "observed_at": "2026-12-19T03:34:02.443763+00:00",
+  "kind": "premerge advertised heads/tags comparison, not postmerge verification",
+  "origin_count": 232,
+  "fork_count": 232,
+  "diff_count": 1,
+  "diff": {
+    "refs/heads/fix/qa-skills-testing-document-scanner": {
+      "origin": "c389ba0306c09091d38427317b502439bd514aa7",
+      "fork": "344ae8e67cf400bdbf797d91ebd26cb2180668f8"
+    }
+  }
+}

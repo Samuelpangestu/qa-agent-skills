@@ -1,0 +1,53 @@
+{
+  "timestamp_utc": "2026-12-18T13:31:09.021815+00:00",
+  "scanner_ref": "21e45159865b137f79b52084b2c35c535e86bec6",
+  "fixture_ref": "143d173",
+  "positive_count": 6,
+  "detected": 0,
+  "control_findings": 0,
+  "total_seconds": 1.180849,
+  "runs": [
+    {
+      "fixture": "test/phase2/qa-skills-testing/negative/test-complete-test-plan.md",
+      "elapsed_seconds": 0.164342,
+      "exit_code": 0,
+      "findings": []
+    },
+    {
+      "fixture": "test/phase2/qa-skills-testing/positive/test-incomplete-scope.md",
+      "elapsed_seconds": 0.158389,
+      "exit_code": 0,
+      "findings": []
+    },
+    {
+      "fixture": "test/phase2/qa-skills-testing/positive/test-missing-checklist.md",
+      "elapsed_seconds": 0.1661,
+      "exit_code": 0,
+      "findings": []
+    },
+    {
+      "fixture": "test/phase2/qa-skills-testing/positive/test-missing-criteria.md",
+      "elapsed_seconds": 0.170643,
+      "exit_code": 0,
+      "findings": []
+    },
+    {
+      "fixture": "test/phase2/qa-skills-testing/positive/test-missing-evidence.md",
+      "elapsed_seconds": 0.157011,
+      "exit_code": 0,
+      "findings": []
+    },
+    {
+      "fixture": "test/phase2/qa-skills-testing/positive/test-missing-test-plan.md",
+      "elapsed_seconds": 0.190098,
+      "exit_code": 0,
+      "findings": []
+    },
+    {
+      "fixture": "test/phase2/qa-skills-testing/positive/test-missing-workflow.md",
+      "elapsed_seconds": 0.174266,
+      "exit_code": 0,
+      "findings": []
+    }
+  ]
+}

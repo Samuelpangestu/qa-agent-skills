@@ -16,6 +16,8 @@ jobs:
           python-version: '3.12'
       - name: Run detector and coverage regressions
         run: python -m unittest discover -s test/phase3 -p 'test_*.py' -v
+      - name: Check document structure scanner separately from execution evidence
+        run: python -m unittest discover -s tests -p test_document_scanner.py -v
       - name: Check model-free audit monitoring
         run: python -m unittest discover -s test -p test_monitor_health.py -v
       - name: Check scheduled batch identity and failure evidence

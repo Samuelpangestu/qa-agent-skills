@@ -1,0 +1,90 @@
+{
+  "timestamp_utc": "2026-12-18T13:49:07.848630+00:00",
+  "method": "skill-guided author structural audit; not independent/model execution or code detector",
+  "pairs": [
+    {
+      "gap": "methodology",
+      "missing_section": "Testing Methodology",
+      "gap_fixture": "test/phase2/qa-skills-testing/isolated/methodology-gap.md",
+      "control_fixture": "test/phase2/qa-skills-testing/isolated/methodology-control.md",
+      "gap_sha256": "584fb2a4b8be83cfa0d7e8b53e38c3f632a1f17581e42ff23aa36a9c8bdce41c",
+      "control_sha256": "39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c",
+      "control_section_line": 6,
+      "audit_result": "MISSING",
+      "control_structural_result": "COMPLETE",
+      "execution_verification": "UNVERIFIED",
+      "method": "author rubric inspection; not scripts/review.py detection"
+    },
+    {
+      "gap": "workflow",
+      "missing_section": "Workflow Documentation",
+      "gap_fixture": "test/phase2/qa-skills-testing/isolated/workflow-gap.md",
+      "control_fixture": "test/phase2/qa-skills-testing/isolated/workflow-control.md",
+      "gap_sha256": "a7a801849037d36fb8543aac02f379a92cfc94523d01fcb44a3a724225290674",
+      "control_sha256": "39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c",
+      "control_section_line": 9,
+      "audit_result": "MISSING",
+      "control_structural_result": "COMPLETE",
+      "execution_verification": "UNVERIFIED",
+      "method": "author rubric inspection; not scripts/review.py detection"
+    },
+    {
+      "gap": "scope",
+      "missing_section": "Scope",
+      "gap_fixture": "test/phase2/qa-skills-testing/isolated/scope-gap.md",
+      "control_fixture": "test/phase2/qa-skills-testing/isolated/scope-control.md",
+      "gap_sha256": "93a7a0eb522da1f96faba255809a744f40f57ae23c6478efd20d38b0cad6c1e2",
+      "control_sha256": "39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c",
+      "control_section_line": 15,
+      "audit_result": "MISSING",
+      "control_structural_result": "COMPLETE",
+      "execution_verification": "UNVERIFIED",
+      "method": "author rubric inspection; not scripts/review.py detection"
+    },
+    {
+      "gap": "evidence",
+      "missing_section": "Test Evidence",
+      "gap_fixture": "test/phase2/qa-skills-testing/isolated/evidence-gap.md",
+      "control_fixture": "test/phase2/qa-skills-testing/isolated/evidence-control.md",
+      "gap_sha256": "07d847cf9a21de94916eb8dfc6c4d2db7d938d2bcb667a9eea0815bd10a0b4d6",
+      "control_sha256": "39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c",
+      "control_section_line": 18,
+      "audit_result": "MISSING",
+      "control_structural_result": "COMPLETE",
+      "execution_verification": "UNVERIFIED",
+      "method": "author rubric inspection; not scripts/review.py detection"
+    },
+    {
+      "gap": "criteria",
+      "missing_section": "Success Criteria",
+      "gap_fixture": "test/phase2/qa-skills-testing/isolated/criteria-gap.md",
+      "control_fixture": "test/phase2/qa-skills-testing/isolated/criteria-control.md",
+      "gap_sha256": "5ce69fafcba1c6800ba9406d3cecb46479799af09c46154ff7a6e8aef67900d9",
+      "control_sha256": "39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c",
+      "control_section_line": 21,
+      "audit_result": "MISSING",
+      "control_structural_result": "COMPLETE",
+      "execution_verification": "UNVERIFIED",
+      "method": "author rubric inspection; not scripts/review.py detection"
+    },
+    {
+      "gap": "checklist",
+      "missing_section": "Checklist Update",
+      "gap_fixture": "test/phase2/qa-skills-testing/isolated/checklist-gap.md",
+      "control_fixture": "test/phase2/qa-skills-testing/isolated/checklist-control.md",
+      "gap_sha256": "5db6aee4a9beb907be65e9aecd0ab18d70047c147f82bc885988a4a794b59c14",
+      "control_sha256": "39c28ea90578f2e1d36bdb39220979036345e9c4db64d5942c82c0f51ea2270c",
+      "control_section_line": 24,
+      "audit_result": "MISSING",
+      "control_structural_result": "COMPLETE",
+      "execution_verification": "UNVERIFIED",
+      "method": "author rubric inspection; not scripts/review.py detection"
+    }
+  ],
+  "structural_gaps_identified": 6,
+  "structural_gap_count": 6,
+  "control_false_alarms": 0,
+  "control_count": 6,
+  "execution_verified": 0,
+  "status": "PARTIAL"
+}

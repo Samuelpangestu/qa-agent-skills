@@ -1,0 +1,7 @@
+{
+  "runtime_fixture": "Playwright1.60.0/core2.46.0/Node23.11.0, Java17.0.14; isolated local fixtures, not consumer dependencies",
+  "local_detector_sha256": "4e422dab1a55ec3b31800bedf5fe8f9ea6077e6735282a12949a62f4415c4aea",
+  "api_pom": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\"><modelVersion>4.0.0</modelVersion><groupId>controlled</groupId><artifactId>p0-contract</artifactId><version>1.0</version><properties><maven.compiler.source>17</maven.compiler.source><maven.compiler.target>17</maven.compiler.target></properties><dependencies><dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.10.2</version><scope>test</scope></dependency></dependencies><build><plugins><plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.2.5</version></plugin></plugins></build></project>",
+  "web_config": "import { defineConfig } from '@playwright/test';\nexport default defineConfig({testDir:'./tests/speed',workers:1,retries:0,reporter:'list',use:{headless:true,trace:'off',video:'off',screenshot:'off'}});\n",
+  "ground_truth_unchanged": true
+}

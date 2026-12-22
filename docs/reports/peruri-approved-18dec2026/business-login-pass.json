@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-18T12:44:27.284Z",
+  "sourceHead": "46d888c5a497b1e32829f2a0c04733d5d79e24e3",
+  "spec": "tests/speed/inadigital/cots/peruri-deploy/login/login-success.spec.ts",
+  "specSha256": "b31c6621420feaa7bb24ca503f0374dcc9b3e961cbde2390d46e0408a856fcc5",
+  "consumerTrackedChanges": [],
+  "existingUntrackedPreserved": true,
+  "environment": "PROD",
+  "actorRefs": [
+    "ACCOUNT_PROD_COTS_PERURI_DEPLOY_EMAIL",
+    "ACCOUNT_PROD_COTS_PERURI_DEPLOY_PASSWORD"
+  ],
+  "testData": {
+    "status": 200,
+    "rows": 24,
+    "sheet": "COTS-PERURIDEPLOY"
+  },
+  "outcome": "VERIFIED LOCALLY: business login COTS.DEPLOY.001",
+  "command": "npm run speed -- run tests/speed/inadigital/cots/peruri-deploy/login/login-success.spec.ts --project=speed --workers=1 --retries=0 --reporter=json --trace=off --output=/tmp/peruri-business-approved-18dec2026/artifacts --timeout=45000 --global-timeout=90000",
+  "subprocessDurationMs": 9627,
+  "stats": {
+    "startTime": "2026-12-18T12:44:30.087Z",
+    "duration": 7437.999,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "actualCaseCount": 1,
+  "cases": [
+    {
+      "title": "@speed @positive @critical @cots-peruriDeploy-smoke-prod @login @COTS.DEPLOY.001 User successfully login to Peruri Deploy Portal",
+      "status": "passed",
+      "durationMs": 1845,
+      "retry": 0,
+      "errorCount": 0
+    }
+  ],
+  "assertedOutcomes": [
+    "redirect to index",
+    "Home heading visible",
+    "welcome text visible"
+  ],
+  "limits": "one actual login case; not full business regression, organic MR quality or all-role coverage"
+}

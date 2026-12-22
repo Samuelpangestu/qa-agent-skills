@@ -10,6 +10,13 @@ import tempfile
 REPO = Path(__file__).resolve().parents[2]
 TARGET = "working-tree"
 OUTPUT = None
+V151_SHA = "471e2c29935419257cbbd5030e445eb1007f127a"
+
+
+def resolved_target():
+    return subprocess.check_output(
+        ["git", "rev-parse", "HEAD" if TARGET == "working-tree" else f"{TARGET}^{{commit}}"],
+        cwd=REPO, text=True).strip()
 
 
 def source(path):
@@ -19,6 +26,7 @@ def source(path):
 
 
 def main():
+    target_sha = resolved_target()
     with tempfile.TemporaryDirectory(prefix="v151-lab-") as tmp:
         root = Path(tmp)
         for name in ["review.py", "severity_table.py"]:
@@ -29,7 +37,7 @@ def main():
         manifest = [
             ("test-r10-hardcoded-credentials.spec.ts", "R10-CRED", [13]),
             ("test-r10-hardcoded-url.spec.ts", "R10-URL", [8]),
-            ("test-r11-empty-catch.spec.ts", "R11" if TARGET == "471e2c2" else "R23", [11]),
+            ("test-r11-empty-catch.spec.ts", "R11" if target_sha == V151_SHA else "R23", [11]),
             ("test-r15-first-action.spec.ts", "R15", [10]),
             ("test-r15-generic-locator.spec.ts", "R15", [13]),
             ("test-r17-vacuous-assertion.spec.ts", "R17", [6]),
@@ -110,7 +118,7 @@ def main():
         regression.write_text(source("test/phase3/test_r10_credentials.py"))
         run = subprocess.run([sys.executable, str(regression)], capture_output=True, text=True)
         result = {
-            "target_sha": subprocess.check_output(["git", "rev-parse", "HEAD" if TARGET == "working-tree" else TARGET], cwd=REPO, text=True).strip(),
+            "target_sha": target_sha,
             "target": TARGET,
             "working_tree_detector_sha256": __import__('hashlib').sha256(source('scripts/review.py').encode()).hexdigest(),
             "mapping_correction": "Legacy empty-catch fixture R11 is expected as R23 on patched code; same file and line",

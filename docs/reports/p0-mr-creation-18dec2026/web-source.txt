@@ -1,0 +1,8 @@
+import { expect, test } from "@playwright/test";
+
+test("@speed @positive @low @modulTesting-submodulTesting-smoke-dev @contract DUMMY-P0-MR-WEB-001 Controlled greeting contract", async ({ page }) => {
+  await page.setContent('<label for="name">Name</label><input id="name"><button type="button">Greet</button><p role="status"></p><script>document.querySelector("button").addEventListener("click", () => { document.querySelector("[role=status]").textContent = "Hello, " + document.querySelector("input").value; });</script>');
+  await page.getByRole("textbox", { name: "Name" }).fill("Controlled visitor");
+  await page.getByRole("button", { name: "Greet", exact: true }).click();
+  await expect(page.getByRole("status"), "Greeting reflects the submitted name").toHaveText("Hello, Controlled visitor");
+});

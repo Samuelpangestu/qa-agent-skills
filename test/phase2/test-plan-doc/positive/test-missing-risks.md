@@ -47,7 +47,7 @@ Handles course enrollment, content delivery, and progress tracking.
 | Field | Value |
 |-------|-------|
 | Environment | Staging |
-| URL | https://lms-staging.education.com/courses |
+| URL | https://staging.example.com/courses |
 | Database | MongoDB 6.0 |
 
 ## Section 5: Testing Schedule

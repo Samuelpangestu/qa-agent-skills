@@ -14,4 +14,4 @@ Test automation platform.
 
 ## Related Sources
 
-- Jira Epic: TEST-3452
+- Jira Epic: EXAMPLE-1001

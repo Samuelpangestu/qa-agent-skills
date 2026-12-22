@@ -1,7 +1,7 @@
 # Product Overview: Test Platform
 
 **Status:** Draft
-**Owner:** QA Platform Team
+**Owner:** [Owner Team]
 **Last Updated:** 2026-12-13
 
 ## Purpose
@@ -15,4 +15,4 @@ Test automation platform for QA teams.
 
 ## Related Sources
 
-- Jira Epic: TEST-3452
+- Jira Epic: EXAMPLE-1001

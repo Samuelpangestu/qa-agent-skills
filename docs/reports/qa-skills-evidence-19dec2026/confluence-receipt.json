@@ -1,0 +1,35 @@
+[
+  {
+    "id": "1315143769",
+    "url": "https://digitalperuri.atlassian.net/wiki/spaces/TEST/pages/1315143769",
+    "version": {
+      "number": 19,
+      "createdAt": "2026-12-19T01:04:08.297Z",
+      "author": {
+        "accountId": "712020:e49a6c94-a63f-441b-bf83-4a28a76c989d",
+        "displayName": "Samuel Pangestu G Tobing"
+      },
+      "message": "Samuel validated Peruri PASS 2026-12-19; 11/12, only qa-skills-testing HOLD"
+    },
+    "readback": true,
+    "local_ids_preserved": true,
+    "at": "2026-12-19T01:04:09.611458+00:00"
+  },
+  {
+    "id": "1315242094",
+    "url": "https://digitalperuri.atlassian.net/wiki/spaces/TEST/pages/1315242094",
+    "version": {
+      "number": 48,
+      "createdAt": "2026-12-19T01:04:43.893Z",
+      "author": {
+        "accountId": "712020:e49a6c94-a63f-441b-bf83-4a28a76c989d",
+        "displayName": "Samuel Pangestu G Tobing"
+      },
+      "message": "Align current validation summary: only qa-skills-testing PARTIAL/HOLD"
+    },
+    "readback": true,
+    "local_ids_preserved": true,
+    "at": "2026-12-19T01:05:46.729639+00:00",
+    "summary_consistency_readback": true
+  }
+]

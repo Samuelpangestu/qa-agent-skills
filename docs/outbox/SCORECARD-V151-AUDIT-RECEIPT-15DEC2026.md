@@ -1,5 +1,7 @@
 # Pingu reportback: pending-evidence audit, 15 Dec 2026
 
+**Continuation 22 December:** this is a historical receipt. Its TP9/FP3/pending4 snapshot is superseded by the source-shard adjudications and [reconciliation](SCORECARD-V151-RESUME-22DEC2026.md), not by the inconsistent aggregate in the 16 December closure. The immutable lab was rerun:27/31, R28 clean-control FP1/1. Note90021 is now resolved=true on a bounded live read; it remains historical TP at dcfd2796, fixed at2474f934, never a new FP. Current cohort completeness and full semantic lab are not certified. NO-GO continues.
+
 Evaluator Codex/T3 agent, not Samuel. Actual batch executed (heartbeat separately under ~/.hermes/watchdog); scheduler lastRunStatus is not audit evidence. Fixed cohort still n10; live all-state query finds no additional developer MR. Reviewed heads unchanged:501!655–663,281!506. Availability/coverage remain prior verified snapshot10/10; no new review evidence asserted.
 
 ## Pending-group progress and decisions

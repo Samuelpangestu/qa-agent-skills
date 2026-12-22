@@ -34,12 +34,14 @@ def validate(text: str) -> list[str]:
             "version is not 1.1.1")
     require(re.search(r"^last_updated:\s*2026-12-13\s*$", text, re.M) is not None,
             "last_updated is not 2026-12-13")
-    require(re.search(r"^status:\s*PARTIAL\s*$", text, re.M) is not None,
-            "status is not PARTIAL")
+    require(re.search(r"^status:\s*PASS\s*$", text, re.M) is not None,
+            "status is not PASS")
     require(re.search(r"^priority:\s*P2\s*$", text, re.M) is not None,
             "priority is not P2")
-    require(re.search(r"^validated_by:", text, re.M) is None,
-            "validated_by field present")
+    require(re.search(r"^validated_by:\s*Samuel\s*$", text, re.M) is not None,
+            "validated_by is not Samuel")
+    require(re.search(r"^validated_date:\s*2026-12-13\s*$", text, re.M) is not None,
+            "validated_date is not 2026-12-13")
 
     # Future date check (independent of the exact date above)
     match = re.search(r"^last_updated:\s*(\d{4}-\d{2}-\d{2})\s*$", text, re.M)
@@ -139,11 +141,11 @@ class ProductKnowledgeSkillContractTests(unittest.TestCase):
         self.assertTrue(any("future" in f for f in failures),
                         "future date was not detected")
 
-    def test_negative_validated_by_is_detected(self) -> None:
-        text = read_skill().replace("priority: P2\n", "priority: P2\nvalidated_by: Samuel\n")
+    def test_negative_invalid_validation_is_detected(self) -> None:
+        text = read_skill().replace("validated_by: Samuel", "validated_by: Unapproved")
         failures = validate(text)
         self.assertTrue(any("validated_by" in f for f in failures),
-                        "validated_by was not detected")
+                        "invalid validator was not detected")
 
     def test_negative_missing_diagram_placeholder_is_detected(self) -> None:
         text = read_skill().replace("## Architecture Diagram", "## Architecture Notes")

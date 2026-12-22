@@ -1,0 +1,57 @@
+2026-12-18T13:59:16.527692Z 00O [0KRunning with gitlab-runner 18.11.2 (68229485)[0;m
+2026-12-18T13:59:16.527718Z 00O [0K  on qa-k6-[MASKED]-1 7FpgMrejU, system ID: s_681eadfac603[0;m
+2026-12-18T13:59:16.527756Z 00O section_start:1797602356:prepare_executor
+2026-12-18T13:59:16.527757Z 00O+[0K[0K[36;1mPreparing the "shell" executor[0;m[0;m
+2026-12-18T13:59:16.527863Z 00O [0KUsing Shell (bash) executor...[0;m
+2026-12-18T13:59:16.527866Z 00O section_end:1797602356:prepare_executor
+2026-12-18T13:59:16.527867Z 00O+[0Ksection_start:1797602356:prepare_script
+2026-12-18T13:59:16.528014Z 00O+[0K[0K[36;1mPreparing environment[0;m[0;m
+2026-12-18T13:59:16.536627Z 01O Running on qa-k6-[MASKED]-1...
+2026-12-18T13:59:16.538352Z 00O section_end:1797602356:prepare_script
+2026-12-18T13:59:16.538357Z 00O+[0Ksection_start:1797602356:get_sources
+2026-12-18T13:59:16.538848Z 00O+[0K[0K[36;1mGetting source from Git repository[0;m[0;m
+2026-12-18T13:59:16.571588Z 01O [32;1mGitaly correlation ID: 01MA4Q6AZYFYNV9C8GAFKP7YA4[0;m
+2026-12-18T13:59:16.577254Z 01O [32;1mFetching changes with git depth set to 20...[0;m
+2026-12-18T13:59:16.578751Z 01O Reinitialized existing Git repository in /home/gitlab-runner/builds/7FpgMrejU/0/qa/[MASKED]-web-test-automation-playwright/.git/
+2026-12-18T13:59:16.885777Z 01O [32;1mChecking out 800c94db as detached HEAD (ref is refs/merge-requests/768/head)...[0;m
+2026-12-18T13:59:16.903050Z 01O Removing .ai-review/
+2026-12-18T13:59:16.907064Z 01O [32;1mSkipping Git submodules setup[0;m
+2026-12-18T13:59:16.907763Z 00O section_end:1797602356:get_sources
+2026-12-18T13:59:16.907767Z 00O+[0Ksection_start:1797602356:step_script
+2026-12-18T13:59:16.909990Z 00O+[0K[0K[36;1mExecuting "step_script" stage of the job script[0;m[0;m
+2026-12-18T13:59:16.933472Z 01O [32;1m$ python3 -m pip install --quiet --break-system-packages requests urllib3[0;m
+2026-12-18T13:59:17.326710Z 01E WARNING: Skipping /usr/lib/python3.12/dist-packages/dotenv_cli-3.2.2.dist-info due to invalid metadata entry 'name'
+2026-12-18T13:59:17.745472Z 01E WARNING: Skipping /usr/lib/python3.12/dist-packages/dotenv_cli-3.2.2.dist-info due to invalid metadata entry 'name'
+2026-12-18T13:59:17.806685Z 01O [32;1m$ if [ -z "$GITLAB_TOKEN" ] || [ -z "$GITHUB_TOKEN" ] || \ # collapsed multi-line command[0;m
+2026-12-18T13:59:17.809021Z 01O Downloading centralized AI review resources from web-test-core (main)...
+2026-12-18T13:59:17.809065Z 01O QA rules version: v1.5.19
+2026-12-18T13:59:17.809092Z 01O   → Downloading AI review prompt...
+2026-12-18T13:59:18.445539Z 01O   → Downloading AI review script...
+2026-12-18T13:59:18.919220Z 01O   → Downloading AI review config...
+2026-12-18T13:59:19.775479Z 01O   → Downloading inline review helper (inline comments + suggestions)...
+2026-12-18T13:59:20.223104Z 01O   → Downloading centralized QA rules fetcher...
+2026-12-18T13:59:20.638156Z 01O ✅ Resources downloaded successfully
+2026-12-18T13:59:20.638166Z 01O 
+2026-12-18T13:59:20.868394Z 01O Starting AI review for MR !768
+2026-12-18T13:59:21.182084Z 01O Files changed: 2
+2026-12-18T13:59:21.319503Z 01O Loading AI review prompt from: /home/gitlab-runner/builds/7FpgMrejU/0/qa/[MASKED]-web-test-automation-playwright/.ai-review/ai_mr_web_automation_prompt.md
+2026-12-18T13:59:26.154972Z 01O QA rules: qa-agent-skills@v1.5.19 (10 rule card(s), 4 knowledge entrie(s))
+2026-12-18T13:59:27.444953Z 01O Analyzing with configured AI provider...
+2026-12-18T13:59:27.445120Z 01O Loading AI review prompt from: /home/gitlab-runner/builds/7FpgMrejU/0/qa/[MASKED]-web-test-automation-playwright/.ai-review/ai_mr_web_automation_prompt.md
+2026-12-18T13:59:28.210218Z 01O QA rules: qa-agent-skills@v1.5.19 (10 rule card(s), 4 knowledge entrie(s))
+2026-12-18T13:59:28.210536Z 01O AI review provider (primary): [MASKED]
+2026-12-18T13:59:28.210542Z 01O AI review base URL: [MASKED]/chat/completions
+2026-12-18T13:59:28.210548Z 01O AI review model chain: [MASKED]
+2026-12-18T13:59:28.210553Z 01O Attempt 1/1: Using model '[MASKED]'
+2026-12-18T14:01:02.057904Z 01O Success with model: [MASKED]
+2026-12-18T14:01:02.789225Z 01O Threads: 0 existing, 0 kept, 0 to replace (full refresh)
+2026-12-18T14:01:02.789681Z 01O Merged inline finding into one comment: [R15] Action locator uses .first().click() - may not be unique -> Locator aksi bergantung pada posisi (.first())
+2026-12-18T14:01:02.789861Z 01O Inline findings: 1 placed, 0 kept in summary only
+2026-12-18T14:01:03.263891Z 01O Posting new MR note before removing the previous review...
+2026-12-18T14:01:03.436149Z 01O AI review completed
+2026-12-18T14:01:03.453046Z 00O section_end:1797602463:step_script
+2026-12-18T14:01:03.453052Z 00O+[0Ksection_start:1797602463:cleanup_file_variables
+2026-12-18T14:01:03.453820Z 00O+[0K[0K[36;1mCleaning up project directory and file based variables[0;m[0;m
+2026-12-18T14:01:03.472053Z 00O section_end:1797602463:cleanup_file_variables
+2026-12-18T14:01:03.472057Z 00O+[0K
+2026-12-18T14:01:03.472146Z 00O [32;1mJob succeeded[0;m

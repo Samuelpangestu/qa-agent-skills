@@ -1,7 +1,7 @@
-# Product Overview: Speed Agent
+# Product Overview: [Product Name]
 
 **Status:** Draft
-**Owner:** QA Platform Team
+**Owner:** [Owner Team]
 **Last Updated:** 2026-12-13
 
 ## Purpose
@@ -14,5 +14,5 @@ Performance testing agent for web applications.
 
 ## Environments
 
-- Staging: https://speed.staging.peruri.co.id
-- Repository: https://github.com/peruri/speed-agent
+- Staging: https://staging.example.com
+- Repository: https://github.com/example/example-service
