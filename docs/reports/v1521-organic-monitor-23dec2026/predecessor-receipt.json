@@ -1,0 +1,35 @@
+{
+  "resolved_thread_id": "mcp:5bb8f54b-b0cd-462f-8325-746a02b3f2e2",
+  "status": "completed",
+  "completed_at": "2026-12-22T16:46:38.959Z",
+  "item_count": 102,
+  "original_short_id_lookup": "thread_not_found; title search resolved full id in same environment",
+  "artifacts": [
+    {
+      "path": "outbox/v1521-monitor-handoff-22dec2026.md",
+      "mtime": "2026-12-22T16:46:13.617266+00:00",
+      "sha256": "e9e1060934047e546f37547a9ba06114c3be592ef6d34c594fe1ce50567a290d"
+    },
+    {
+      "path": "outbox/v1521-monitor-heartbeat-22dec2026.json",
+      "mtime": "2026-12-22T16:45:35.089491+00:00",
+      "sha256": "76ee7fccce79d818e1cba5176198704d414018226455620af75976ebd6e5f355"
+    },
+    {
+      "path": "outbox/v1521-monitor-receipt-22dec2026.json",
+      "mtime": "2026-12-22T16:46:03.183287+00:00",
+      "sha256": "59ca126c92373065ec3f944b3d263022ca8597056973f3bd0b5c23b01a8d3b20"
+    },
+    {
+      "path": "outbox/v1521-monitor-retire-v155-22dec2026.md",
+      "mtime": "2026-12-22T16:44:49.577377+00:00",
+      "sha256": "1339339d75cd35ab3b8b73b77037ab24a7dcd2ac2f8ad49e06ac464e9ae13fe4"
+    },
+    {
+      "path": "outbox/v1521-monitor-scorecard-22dec2026.md",
+      "mtime": "2026-12-22T16:45:53.810933+00:00",
+      "sha256": "83f01b15bcbc4677c70fba4dd201407a1615166d086077665c17c54d53b2a29d"
+    }
+  ],
+  "limitations": "Previous heartbeat used placeholder current-t3-thread; 0 adjudications; no docs PR. Preserve originals; supersede interpretation only."
+}

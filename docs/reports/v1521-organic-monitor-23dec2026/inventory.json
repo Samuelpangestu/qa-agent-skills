@@ -1,0 +1,771 @@
+{
+  "started_at": "2026-12-22T17:29:54.685364+00:00",
+  "pins": {
+    "501": {
+      "pin_commit": "db7735ab9cfecf790563fc34e7c5fc46ee9b26bf",
+      "adoption": "2026-12-19T10:33:45.000+07:00",
+      "main_commit": "5a708f88aefce87fc99deca5b1594fc186bcb699",
+      "pin_lines": [
+        "      export QA_RULES_REF=\"${QA_RULES_REF:-v1.5.21}\"",
+        "      echo \"QA rules version: ${QA_RULES_REF}\""
+      ]
+    },
+    "281": {
+      "pin_commit": "010a49c0b220ef06a4a01925e535598b6b2e3ba3",
+      "adoption": "2026-12-19T10:33:48.000+07:00",
+      "main_commit": "7df904867ade4fd4391b3bdc21e5ce189e43e00e",
+      "pin_lines": [
+        "      export QA_RULES_REF=\"${QA_RULES_REF:-v1.5.21}\"",
+        "      echo \"QA rules version: ${QA_RULES_REF}\""
+      ]
+    }
+  },
+  "rows": [
+    {
+      "project": 501,
+      "iid": 779,
+      "head": "9e4e4f9911c3716ca8598c63206cf1b51fe08eb8",
+      "state": "opened",
+      "stable": true,
+      "notes_pages": [
+        21
+      ],
+      "discussion_pages": [
+        21
+      ],
+      "reviews": [
+        {
+          "id": 93566,
+          "ref": "v1.5.21",
+          "sha": "9e4e4f9911c3716ca8598c63206cf1b51fe08eb8",
+          "created_at": "2026-12-22T08:29:09.757Z",
+          "available": true
+        }
+      ],
+      "matching_note_ids": [
+        93566
+      ],
+      "eligible": true,
+      "counts": [
+        0,
+        0,
+        56
+      ],
+      "diff_files": 6,
+      "overflow": false,
+      "source_fallback": {},
+      "final_head": "9e4e4f9911c3716ca8598c63206cf1b51fe08eb8",
+      "final_state": "opened",
+      "final_head_equal": true,
+      "notes_sha256": "cc65c99f96d9262f6d14297633b75e905b9dea88b06e6e0c4a990041d64f4597",
+      "discussions_sha256": "1c349153e5208d954cb55b2e4165c2a588fd681e446f411a11b8d1facad33b26"
+    },
+    {
+      "project": 501,
+      "iid": 778,
+      "head": "1e948146fec6f29fbed9fd85d9c56315024bb01e",
+      "state": "opened",
+      "stable": true,
+      "notes_pages": [
+        10
+      ],
+      "discussion_pages": [
+        9
+      ],
+      "reviews": [
+        {
+          "id": 93451,
+          "ref": "v1.5.21",
+          "sha": "1e948146fec6f29fbed9fd85d9c56315024bb01e",
+          "created_at": "2026-12-22T05:13:04.161Z",
+          "available": true
+        }
+      ],
+      "matching_note_ids": [
+        93451
+      ],
+      "eligible": true,
+      "counts": [
+        0,
+        0,
+        8
+      ],
+      "diff_files": 2,
+      "overflow": false,
+      "source_fallback": {},
+      "final_head": "1e948146fec6f29fbed9fd85d9c56315024bb01e",
+      "final_state": "opened",
+      "final_head_equal": true,
+      "notes_sha256": "069e6778307cbe7dfe980612dfb9c370a4e3a590420254bdec85f93bd4f52cdd",
+      "discussions_sha256": "c513b6217e77d0bd0f1d0440d7241d26021bb685cb3fee9e56aa062cd25a0aee"
+    },
+    {
+      "project": 501,
+      "iid": 775,
+      "head": "95d045e877cd5b26139f48cf2fa523507bb175a7",
+      "state": "opened",
+      "stable": true,
+      "notes_pages": [
+        20
+      ],
+      "discussion_pages": [
+        17
+      ],
+      "reviews": [
+        {
+          "id": 92787,
+          "ref": "v1.5.21",
+          "sha": "95d045e877cd5b26139f48cf2fa523507bb175a7",
+          "created_at": "2026-12-19T10:02:54.554Z",
+          "available": true
+        }
+      ],
+      "matching_note_ids": [
+        92787
+      ],
+      "eligible": true,
+      "counts": [
+        0,
+        3,
+        17
+      ],
+      "diff_files": 5,
+      "overflow": false,
+      "source_fallback": {},
+      "final_head": "95d045e877cd5b26139f48cf2fa523507bb175a7",
+      "final_state": "opened",
+      "final_head_equal": true,
+      "notes_sha256": "5b26be2ea88db0a90208bb72ec461a07484088b559a65d3d965c84df71bdb0d6",
+      "discussions_sha256": "cc8323e9af2e80b2bb08387578725fa3fd1903fc5d3b0e1fa1f0569d436f05c6"
+    },
+    {
+      "project": 501,
+      "iid": 772,
+      "head": "dfa702599962f29392cc3273e2b9b20e094f3d9c",
+      "state": "opened",
+      "stable": true,
+      "notes_pages": [
+        26
+      ],
+      "discussion_pages": [
+        24
+      ],
+      "reviews": [
+        {
+          "id": 93644,
+          "ref": "v1.5.21",
+          "sha": "dfa702599962f29392cc3273e2b9b20e094f3d9c",
+          "created_at": "2026-12-22T10:57:21.033Z",
+          "available": true
+        }
+      ],
+      "matching_note_ids": [
+        93644
+      ],
+      "eligible": true,
+      "counts": [
+        0,
+        0,
+        1
+      ],
+      "diff_files": 9,
+      "overflow": false,
+      "source_fallback": {},
+      "final_head": "dfa702599962f29392cc3273e2b9b20e094f3d9c",
+      "final_state": "opened",
+      "final_head_equal": true,
+      "notes_sha256": "ff3a3fd3532bcfb2ff7280e73db567823b90688bc2f2c48d544b7d059f235c34",
+      "discussions_sha256": "c593d0994d478b5402ed4d2e4be2955d186294817334cab691cd319f98998883"
+    },
+    {
+      "project": 501,
+      "iid": 683,
+      "head": "3037d378a409d9965bd63d024748a323e702d864",
+      "state": "opened",
+      "stable": true,
+      "notes_pages": [
+        17
+      ],
+      "discussion_pages": [
+        16
+      ],
+      "reviews": [
+        {
+          "id": 92774,
+          "ref": "v1.5.21",
+          "sha": "3037d378a409d9965bd63d024748a323e702d864",
+          "created_at": "2026-12-19T07:34:25.414Z",
+          "available": true
+        }
+      ],
+      "matching_note_ids": [
+        92774
+      ],
+      "eligible": true,
+      "counts": [
+        0,
+        1,
+        14
+      ],
+      "diff_files": 7,
+      "overflow": false,
+      "source_fallback": {},
+      "final_head": "3037d378a409d9965bd63d024748a323e702d864",
+      "final_state": "opened",
+      "final_head_equal": true,
+      "notes_sha256": "59387a15a6ae677cf4420f2fb920326c7bafdcb82ca10097705d205a8f21c132",
+      "discussions_sha256": "c498859ca5979726a5203ffab814ec9ae8b2d5ce6348fe7ab9c9a6d3102008e6"
+    },
+    {
+      "project": 501,
+      "iid": 777,
+      "head": "7dba487895074955df1890326f1dc946f75b3918",
+      "state": "merged",
+      "stable": true,
+      "notes_pages": [
+        23
+      ],
+      "discussion_pages": [
+        21
+      ],
+      "reviews": [
+        {
+          "id": 93516,
+          "ref": "v1.5.21",
+          "sha": "7dba487895074955df1890326f1dc946f75b3918",
+          "created_at": "2026-12-22T07:40:36.946Z",
+          "available": true
+        }
+      ],
+      "matching_note_ids": [
+        93516
+      ],
+      "eligible": true,
+      "counts": [
+        0,
+        1,
+        1
+      ],
+      "diff_files": 4,
+      "overflow": false,
+      "source_fallback": {},
+      "final_head": "7dba487895074955df1890326f1dc946f75b3918",
+      "final_state": "merged",
+      "final_head_equal": true,
+      "notes_sha256": "bdb3504e0bf8a23e2e9c8088f0577649f049ebc9ab1ca5531620e8193f41938b",
+      "discussions_sha256": "8a31f9b662c26a48893cdaca795a24fa8a53f48b17e5fd4c1e0f1f2c9c7ae0fd"
+    },
+    {
+      "project": 501,
+      "iid": 776,
+      "head": "033c0be3b89a33af684632fd727e606085bea9ab",
+      "state": "merged",
+      "stable": true,
+      "notes_pages": [
+        13
+      ],
+      "discussion_pages": [
+        12
+      ],
+      "reviews": [
+        {
+          "id": 93061,
+          "ref": "v1.5.21",
+          "sha": "033c0be3b89a33af684632fd727e606085bea9ab",
+          "created_at": "2026-12-21T04:50:32.785Z",
+          "available": true
+        }
+      ],
+      "matching_note_ids": [
+        93061
+      ],
+      "eligible": true,
+      "counts": [
+        0,
+        1,
+        13
+      ],
+      "diff_files": 1,
+      "overflow": false,
+      "source_fallback": {},
+      "final_head": "033c0be3b89a33af684632fd727e606085bea9ab",
+      "final_state": "merged",
+      "final_head_equal": true,
+      "notes_sha256": "98da7059d93882e7eb536d83c02ecfd15882747e28c1b4edf621b11c6692c6fe",
+      "discussions_sha256": "4ce9eee6a74db4e8f9eecde8b68429d883de46a18357c8a57c960a681fc439a0"
+    },
+    {
+      "project": 501,
+      "iid": 767,
+      "head": "5a4b4cb973b1b150739e7bba8f4f5a4cf0678188",
+      "state": "merged",
+      "stable": true,
+      "notes_pages": [
+        8
+      ],
+      "discussion_pages": [
+        8
+      ],
+      "reviews": [
+        {
+          "id": 92651,
+          "ref": "v1.5.19",
+          "sha": "5a4b4cb973b1b150739e7bba8f4f5a4cf0678188",
+          "created_at": "2026-12-18T12:47:10.137Z",
+          "available": true
+        }
+      ],
+      "matching_note_ids": [],
+      "eligible": false,
+      "final_head": "5a4b4cb973b1b150739e7bba8f4f5a4cf0678188",
+      "final_state": "merged",
+      "final_head_equal": true,
+      "notes_sha256": "bd19b19d16c25f44bb4e7a7476e2ae4f11ccca21c86bfe79940a87c0ee707fe1",
+      "discussions_sha256": "ebebca45ee1ace4452c7d1d1b91e0d75dd9006e9fbaefbe09030b2f3df860870"
+    },
+    {
+      "project": 501,
+      "iid": 715,
+      "head": "c0c0bccad98ecedc9c0f338cae085fb5440947fe",
+      "state": "merged",
+      "stable": true,
+      "notes_pages": [
+        41
+      ],
+      "discussion_pages": [
+        29
+      ],
+      "reviews": [
+        {
+          "id": 93386,
+          "ref": "v1.5.21",
+          "sha": "c0c0bccad98ecedc9c0f338cae085fb5440947fe",
+          "created_at": "2026-12-22T03:58:42.352Z",
+          "available": true
+        }
+      ],
+      "matching_note_ids": [
+        93386
+      ],
+      "eligible": true,
+      "counts": [
+        0,
+        0,
+        1
+      ],
+      "diff_files": 5,
+      "overflow": false,
+      "source_fallback": {},
+      "final_head": "c0c0bccad98ecedc9c0f338cae085fb5440947fe",
+      "final_state": "merged",
+      "final_head_equal": true,
+      "notes_sha256": "7698e30e3fded7ff128bff81c42c56e7d33dd27760e7f8c71d20f6d14fe23350",
+      "discussions_sha256": "7958910f95a2b1517b94007fc635f2337e82c30b7f8f7b94d554e80b0d6282c2"
+    },
+    {
+      "project": 501,
+      "iid": 684,
+      "head": "902bfa2dd2a5907d36bd8e208b7a3bba4d4f1839",
+      "state": "merged",
+      "stable": true,
+      "notes_pages": [
+        24
+      ],
+      "discussion_pages": [
+        20
+      ],
+      "reviews": [
+        {
+          "id": 93096,
+          "ref": "v1.5.21",
+          "sha": "902bfa2dd2a5907d36bd8e208b7a3bba4d4f1839",
+          "created_at": "2026-12-21T05:16:50.960Z",
+          "available": true
+        }
+      ],
+      "matching_note_ids": [
+        93096
+      ],
+      "eligible": true,
+      "counts": [
+        0,
+        0,
+        1
+      ],
+      "diff_files": 6,
+      "overflow": false,
+      "source_fallback": {},
+      "final_head": "902bfa2dd2a5907d36bd8e208b7a3bba4d4f1839",
+      "final_state": "merged",
+      "final_head_equal": true,
+      "notes_sha256": "99d2741bdfa373ff452cd67ae3654ef8413458c8d76358df9e2ab9f29cae3ead",
+      "discussions_sha256": "dd7a326ed6e3b727eb71cc2e94306da28fcd1998c516f518156ce97c08432d63"
+    },
+    {
+      "project": 501,
+      "iid": 679,
+      "head": "5ffe699a9b6601cc8470a3fe16457d9992c9c7b9",
+      "state": "merged",
+      "stable": true,
+      "notes_pages": [
+        66
+      ],
+      "discussion_pages": [
+        45
+      ],
+      "reviews": [
+        {
+          "id": 93043,
+          "ref": "v1.5.21",
+          "sha": "5ffe699a9b6601cc8470a3fe16457d9992c9c7b9",
+          "created_at": "2026-12-21T04:20:57.283Z",
+          "available": true
+        }
+      ],
+      "matching_note_ids": [
+        93043
+      ],
+      "eligible": true,
+      "counts": [
+        0,
+        3,
+        11
+      ],
+      "diff_files": 8,
+      "overflow": false,
+      "source_fallback": {},
+      "final_head": "5ffe699a9b6601cc8470a3fe16457d9992c9c7b9",
+      "final_state": "merged",
+      "final_head_equal": true,
+      "notes_sha256": "788b06e73a0097431e36d34367fb2ed235dad13948b7cf50dec893c5ae80af13",
+      "discussions_sha256": "8cde76c33b9bd4ba21127ec822aff5de3120315aa18420c98a3c4a374a9fa0c4"
+    },
+    {
+      "project": 501,
+      "iid": 678,
+      "head": "bd06dba2df1a67aaff17d42c5c1896d7501d2f7d",
+      "state": "merged",
+      "stable": true,
+      "notes_pages": [
+        45
+      ],
+      "discussion_pages": [
+        42
+      ],
+      "reviews": [
+        {
+          "id": 93377,
+          "ref": "v1.5.21",
+          "sha": "bd06dba2df1a67aaff17d42c5c1896d7501d2f7d",
+          "created_at": "2026-12-22T03:52:03.881Z",
+          "available": true
+        }
+      ],
+      "matching_note_ids": [
+        93377
+      ],
+      "eligible": true,
+      "counts": [
+        0,
+        1,
+        42
+      ],
+      "diff_files": 16,
+      "overflow": false,
+      "source_fallback": {},
+      "final_head": "bd06dba2df1a67aaff17d42c5c1896d7501d2f7d",
+      "final_state": "merged",
+      "final_head_equal": true,
+      "notes_sha256": "13428010f9c4c1e4f706919a4617952f476b7927489d603f8de74a917e62d4f7",
+      "discussions_sha256": "eccd3217d8b3c8f59a1068f619a6ce8575f51d4d07c11b8ec7c503a63b4881b8"
+    },
+    {
+      "project": 501,
+      "iid": 647,
+      "head": "f1db6429567c14e50dfe14b48542a2dd603dee7c",
+      "state": "merged",
+      "stable": true,
+      "notes_pages": [
+        49
+      ],
+      "discussion_pages": [
+        48
+      ],
+      "reviews": [
+        {
+          "id": 93395,
+          "ref": "v1.5.21",
+          "sha": "f1db6429567c14e50dfe14b48542a2dd603dee7c",
+          "created_at": "2026-12-22T04:05:20.839Z",
+          "available": true
+        }
+      ],
+      "matching_note_ids": [
+        93395
+      ],
+      "eligible": true,
+      "counts": [
+        0,
+        2,
+        2
+      ],
+      "diff_files": 8,
+      "overflow": false,
+      "source_fallback": {},
+      "final_head": "f1db6429567c14e50dfe14b48542a2dd603dee7c",
+      "final_state": "merged",
+      "final_head_equal": true,
+      "notes_sha256": "537d2b784e55fa94ada16362ac5f56e295f489f06dc83fa140e46447b7587a80",
+      "discussions_sha256": "61aa908de83db6c2c26a107846db379e486fb368b06d6e0199d53952ce24c405"
+    },
+    {
+      "project": 281,
+      "iid": 600,
+      "head": "279196d1e4d73c6516451f07024a3b0442388fed",
+      "state": "opened",
+      "stable": true,
+      "notes_pages": [
+        29
+      ],
+      "discussion_pages": [
+        25
+      ],
+      "reviews": [
+        {
+          "id": 93642,
+          "ref": "v1.5.21",
+          "sha": "279196d1e4d73c6516451f07024a3b0442388fed",
+          "created_at": "2026-12-22T10:20:06.668Z",
+          "available": true
+        }
+      ],
+      "matching_note_ids": [
+        93642
+      ],
+      "eligible": true,
+      "counts": [
+        0,
+        0,
+        32
+      ],
+      "diff_files": 5,
+      "overflow": false,
+      "source_fallback": {},
+      "final_head": "279196d1e4d73c6516451f07024a3b0442388fed",
+      "final_state": "opened",
+      "final_head_equal": true,
+      "notes_sha256": "a4986dc16cef517dc5702b1d6f47defcac97f7c8ce542e104f58574c631e97ed",
+      "discussions_sha256": "31b80bbb2827c24d3e61e0571b7ae6a206e2bb257efe621d2b6996c0dc5fe860"
+    },
+    {
+      "project": 281,
+      "iid": 506,
+      "head": "a65b60fc775757b61fb6effb7c0f5eb279bda48e",
+      "state": "opened",
+      "stable": true,
+      "notes_pages": [
+        21
+      ],
+      "discussion_pages": [
+        17
+      ],
+      "reviews": [
+        {
+          "id": 92059,
+          "ref": "v1.5.1",
+          "sha": "a65b60fc775757b61fb6effb7c0f5eb279bda48e",
+          "created_at": "2026-12-17T14:21:32.972Z",
+          "available": true
+        }
+      ],
+      "matching_note_ids": [],
+      "eligible": false,
+      "final_head": "a65b60fc775757b61fb6effb7c0f5eb279bda48e",
+      "final_state": "opened",
+      "final_head_equal": true,
+      "notes_sha256": "4e51874a793e392b5ebf138cfe25f46b99436a5a71c0b9a9bddf7d57b2d6c125",
+      "discussions_sha256": "bd1abd1bd269f1864c3121d810c26e9f503a3d1ab6d1393731190a5cd6f09aef"
+    },
+    {
+      "project": 281,
+      "iid": 458,
+      "head": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+      "state": "opened",
+      "stable": true,
+      "notes_pages": [
+        23
+      ],
+      "discussion_pages": [
+        23
+      ],
+      "reviews": [
+        {
+          "id": 91161,
+          "ref": "v1.5.6",
+          "sha": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+          "created_at": "2026-12-16T14:50:29.854Z",
+          "available": true
+        }
+      ],
+      "matching_note_ids": [],
+      "eligible": false,
+      "final_head": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+      "final_state": "opened",
+      "final_head_equal": true,
+      "notes_sha256": "00a27ac238edd8a17cce49ca389c6f6f5fca8ae32261f67119f1c9edcd0a89b6",
+      "discussions_sha256": "bf5c4804a429ef2cb1fc8276542ee5752962ea80ce0bc9abc1c77b9a42ad291a"
+    },
+    {
+      "project": 281,
+      "iid": 453,
+      "head": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+      "state": "opened",
+      "stable": true,
+      "notes_pages": [
+        6
+      ],
+      "discussion_pages": [
+        6
+      ],
+      "reviews": [
+        {
+          "id": 85555,
+          "ref": "v0.2.0",
+          "sha": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+          "created_at": "2026-12-03T08:16:45.440Z",
+          "available": true
+        }
+      ],
+      "matching_note_ids": [],
+      "eligible": false,
+      "final_head": "ae1dfb690156cc7657eba09b1e771fdefd835fd6",
+      "final_state": "opened",
+      "final_head_equal": true,
+      "notes_sha256": "c60b4468313d5ce575d7581a29b623ac49ab16df49911111839d27aefbb1a49c",
+      "discussions_sha256": "038ffb40c7d5d8358c5cdf3f64a92cc676519c8bc8e21efda20cfa54e0337591"
+    },
+    {
+      "project": 281,
+      "iid": 452,
+      "head": "1de475eff7954e240b0c84fe7c66376c766585e4",
+      "state": "opened",
+      "stable": true,
+      "notes_pages": [
+        9
+      ],
+      "discussion_pages": [
+        9
+      ],
+      "reviews": [],
+      "matching_note_ids": [],
+      "eligible": false,
+      "final_head": "1de475eff7954e240b0c84fe7c66376c766585e4",
+      "final_state": "opened",
+      "final_head_equal": true,
+      "notes_sha256": "694cef409a1cc4bf4bc1a5b4b6fbb31392ad00f91c564f43f796fcb287d14216",
+      "discussions_sha256": "998deb6907d75e36c48a91a3047b49e9db71a6f0072826110cc8837aee5c2f04"
+    },
+    {
+      "project": 281,
+      "iid": 599,
+      "head": "5e01ad11985240da893aecf78358d8fd7165c999",
+      "state": "merged",
+      "stable": true,
+      "notes_pages": [
+        13
+      ],
+      "discussion_pages": [
+        13
+      ],
+      "reviews": [
+        {
+          "id": 93478,
+          "ref": "v1.5.21",
+          "sha": "5e01ad11985240da893aecf78358d8fd7165c999",
+          "created_at": "2026-12-22T06:53:19.266Z",
+          "available": true
+        }
+      ],
+      "matching_note_ids": [
+        93478
+      ],
+      "eligible": true,
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "diff_files": 1,
+      "overflow": false,
+      "source_fallback": {},
+      "final_head": "5e01ad11985240da893aecf78358d8fd7165c999",
+      "final_state": "merged",
+      "final_head_equal": true,
+      "notes_sha256": "91a181135419da6b4f7ad0e6695a938ce676faf7e48d1b898d2e2c81c8feb071",
+      "discussions_sha256": "b6f87044bff3dbe0e9f303f774d2fd32cc9ebf7dae6da67ce7494f662aa2efce"
+    },
+    {
+      "project": 281,
+      "iid": 543,
+      "head": "2f528d5799f5d4888d0eb9c705b72fb1ca952ed1",
+      "state": "merged",
+      "stable": true,
+      "notes_pages": [
+        9
+      ],
+      "discussion_pages": [
+        9
+      ],
+      "reviews": [
+        {
+          "id": 91812,
+          "ref": "v1.5.10",
+          "sha": "2f528d5799f5d4888d0eb9c705b72fb1ca952ed1",
+          "created_at": "2026-12-17T08:00:20.225Z",
+          "available": true
+        }
+      ],
+      "matching_note_ids": [],
+      "eligible": false,
+      "final_head": "2f528d5799f5d4888d0eb9c705b72fb1ca952ed1",
+      "final_state": "merged",
+      "final_head_equal": true,
+      "notes_sha256": "b6c33cb5038e2b790e4a4328a2e4958d0dee668c4880b80893b08f62ba98ce1f",
+      "discussions_sha256": "2e601ec6b81e89fd28b93d5082a3e40598fa41a1d1e18d06bd680baabb37c477"
+    }
+  ],
+  "excluded": [
+    {
+      "project": 501,
+      "iid": 774,
+      "excluded": "controlled/maintenance pin"
+    },
+    {
+      "project": 501,
+      "iid": 773,
+      "excluded": "controlled/maintenance pin"
+    },
+    {
+      "project": 281,
+      "iid": 598,
+      "excluded": "controlled/maintenance pin"
+    },
+    {
+      "project": 281,
+      "iid": 597,
+      "excluded": "controlled/maintenance pin"
+    }
+  ],
+  "completed_at": "2026-12-22T17:30:02.133303+00:00",
+  "rules_ref": "v1.5.21",
+  "rules_commit": "640fd141c72e47c3b3619f75495a42c75d311545",
+  "thread_id": "mcp:a9f959be-de96-49f0-a227-c8b415b7be44",
+  "final_recheck_at": "2026-12-22T17:34:48.093482+00:00",
+  "eligible_mrs": 14,
+  "reported_code_findings": 211,
+  "reported_severity_totals": {
+    "BLOCKER": 0,
+    "WARNING": 12,
+    "SUGGESTION": 199
+  }
+}
