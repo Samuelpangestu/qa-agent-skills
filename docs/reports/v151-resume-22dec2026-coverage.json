@@ -1,0 +1,26 @@
+{
+  "replay": "2026-12-22",
+  "inventory_snapshot_at": "2026-12-15T11:42:01.516127+00:00",
+  "target_rules_ref": "v1.5.2",
+  "combined": {
+    "numerator": 0,
+    "denominator": 6,
+    "percent": 0.0
+  },
+  "projects": {
+    "281": {
+      "numerator": 0,
+      "denominator": 4,
+      "percent": 0.0
+    },
+    "501": {
+      "numerator": 0,
+      "denominator": 2,
+      "percent": 0.0
+    }
+  },
+  "limits": [
+    "offline replay; not current discovery",
+    "findings omitted; not zero defects"
+  ]
+}

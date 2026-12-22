@@ -1,5 +1,7 @@
 # v1.5.1 finding audit: consolidated 15 December 2026
 
+**22 December continuation:** see [reconciliation receipt](SCORECARD-V151-RESUME-22DEC2026.md). The later closure's 13/18 aggregate is not reconciled to the source shards. Latest-summary universe remains 16 groups: TP10 + FP5 + non-rule1; rule-only diagnostic upper bound10/15=66.67%, not final lifecycle precision. Historical !647 inline findings must remain visible separately. Latest live heads and note90021 resolution have advanced; original-SHA adjudication is preserved below, not represented as current-source findings. Full semantic lab, exhaustive FN audit and Samuel validation remain incomplete. Verdict NO-GO.
+
 **NO-GO provisional.** Integration only; no duplicate audit or developer writes. Source results are preserved below so temporary source paths are not required to recover findings. Summary groups, historical inline lifecycle, non-rule advice, and missed gold-set groups are separate units. FP stay in the applicable denominator; non-rule advice never enters TP. Severity measures only audited TP, never treats FP as severity-correct.
 
 ## Integration reconciliation
