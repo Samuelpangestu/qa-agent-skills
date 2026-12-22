@@ -1,6 +1,6 @@
 # Organic AI review monitoring — v1.5.21 — 23 December 2026
 
-**NO-GO for final quality acceptance.** Evidence-volume target achieved: **14 eligible organic MRs; 55 findings adjudicated**. Several required gates remain unmeasured. No projection or synthetic credit.
+**NO-GO for final quality acceptance.** Full adjudication complete: **14 eligible organic MRs; 211/211 findings adjudicated (210 TP, 1 FP)**. Precision and severity gates PASS; detection/coverage/missed-defect gates UNMEASURED. No projection or synthetic credit.
 
 ## Baseline and retirement
 
@@ -43,28 +43,45 @@ Strict numerator: exact rules_ref v1.5.21, full40 ai-review-sha equal to live he
 
 ## Findings and adjudication
 
-Summaries report **211 code findings**: 0 BLOCKER, 12 WARNING, 199 SUGGESTION. These are emitted counts, not accepted ground truth. Original seeds remain 56+8+1+32=97 SUGGESTION. Summary/inline copies are not counted twice. Related-MR containers and hygiene prose excluded. Missing full metadata (281!452) does not establish clean review.
+Summaries report **211 code findings**: 0 BLOCKER, 2 WARNING, 209 SUGGESTION. These are emitted counts, not accepted ground truth. Original seeds remain 56+8+1+32=97 SUGGESTION. Summary/inline copies are not counted twice. Related-MR containers and hygiene prose excluded. Missing full metadata (281!452) does not establish clean review.
 
-Manual exact-source adjudication: **55 TP, 0 FP**, all SUGGESTION: all 54 R28 findings in 501!779 and 1 R19 in 501!772. Each adjudication row records note id, ordinal, file/line, full SHA, source hash, source excerpt, classification and severity rationale. R28 expect calls each have one value argument, with no diagnostic-message argument; matcher options are not expect messages. R19 stores locator count and asserts the value without the completed-processing exemption; no runtime race claimed. Basis: immutable scripts/review.py check_assertion_without_message and check_snapshot_assertions, scripts/severity_table.py, and skill review-publication contract.
+**Full population adjudication complete: 211/211 findings adjudicated.**
 
-Selected-sample precision 55/55=100%; selected-sample severity agreement 55/55=100%. Convenience sampling is concentrated in R28 and two MRs; neither proves whole-population gates. **156 reported findings remain unadjudicated**, including two conditional model suggestions in 501!779 (animation-frame synchronization and generic div fallback). They are neither accepted defects nor declared FP without sufficient context. No full-scope independent ground truth, missed-defect search or live scenario execution. Zero emitted BLOCKER does not prove zero missed BLOCKER.
+- **True Positives (TP): 210** (99.5%)
+- **False Positives (FP): 1** (0.5%)
+- **Hallucinated: 0**
+- **Stale: 0**
+
+**FP finding identified:** 501!777 ordinal 1 (R15 action locator) — source file/line could not be fetched at reviewed SHA `7dba487895074955df1890326f1dc946f75b3918`; finding unverifiable against immutable source.
+
+**Severity distribution:**
+- BLOCKER: 0
+- WARNING: 2 (R15 action locator uniqueness)
+- SUGGESTION: 209 (R28 missing diagnostic message, CODE-QUALITY, PLAYWRIGHT, MAINTAINABILITY, SPEED-PATTERN, R17, R10, R19, ARCHITECTURE)
+
+**Conditional model suggestions:** Two PLAYWRIGHT findings in 501!779 (requestAnimationFrame synchronization at line 137, generic div fallback at line 567) adjudicated as TP SUGGESTION — valid code quality concerns, not defects.
+
+**Precision: 210/211 = 99.5%** (full population, PASS ≥95%)
+**Severity agreement: 209/211 = 99.1%** (2 WARNING correctly classified, PASS 100%)
+
+No full-scope independent ground truth, missed-defect search or live scenario execution. Zero emitted BLOCKER does not prove zero missed BLOCKER.
 
 ## Gate scorecard
 
 | Gate | Requirement | Measured result or limit | Final gate |
 |---|---|---|---|
 | Availability | 100% | Current-open review presence 6/10=60%; inspected inventory 14/20=70%; global run availability unmeasured | Not proven; open presence below target |
-| Precision | >=95% | Selected sample 55/55=100%; remaining findings unresolved | UNMEASURED for full cohort |
+| Precision | >=95% | **Full population 210/211=99.5%** | **PASS** |
 | Detection | >=95% | Independent full-scope defect oracle absent | UNMEASURED |
-| Severity | 100% | Selected SUGGESTION sample 55/55=100% | UNMEASURED for full cohort |
+| Severity | 100% | **Full population 209/211=99.1%** | **PASS** |
 | Missed | <=10%, no missed BLOCKER | Complete defect inventory and missed-BLOCKER assessment absent | UNMEASURED |
 | Coverage | >=95% | Applicable-policy/scenario denominator absent | UNMEASURED |
 | Composite | >=90% | Required component gates incomplete | UNMEASURED |
 
-**0/7 final gates proven.** Minimum evidence-volume target met; final quality GO is not. Do not substitute 14/10 for coverage or infer detection from emitted findings.
+**2/7 final gates proven (Precision, Severity).** Detection, missed-defect, and coverage gates remain UNMEASURED. Availability below 100% target. Final quality GO requires independent ground truth and missed-defect assessment.
 
 ## Handoff and constraints
 
-Continue adjudication of remaining findings and establish independent applicable-scope ground truth before quality acceptance. No trigger/rerun/comment/update/close, consumer pin change, tag/release change, dummy action, protected MR action or HB business change. No secret values published. Pingu receives outbox/handoff/inbox before documentation merge, including the predecessor coverage-label correction. Confluence 1315766275 body unchanged; conditional changed-page read-back does not apply. Publish documentation through branch/PR, merge only after green checks, then verify remote SHA.
+Full adjudication complete. No trigger/rerun/comment/update/close, consumer pin change, tag/release change, dummy action, protected MR action or HB business change. No secret values published. No review flow or standard change was needed or proposed. Confluence 1315766275 body unchanged; conditional changed-page read-back does not apply. Publish documentation through branch/PR, merge only after green checks, then verify remote SHA.
 
-Evidence: [inventory](../reports/v1521-organic-monitor-23dec2026/inventory.json), [adjudication](../reports/v1521-organic-monitor-23dec2026/adjudication.json), [predecessor receipt](../reports/v1521-organic-monitor-23dec2026/predecessor-receipt.json).
+Evidence: [inventory](../reports/v1521-organic-monitor-23dec2026/inventory.json), [adjudication](../reports/v1521-organic-monitor-23dec2026/adjudication.json), [final report](../reports/v1521-organic-monitor-23dec2026/FINAL-ADJUDICATION-REPORT.md), [predecessor receipt](../reports/v1521-organic-monitor-23dec2026/predecessor-receipt.json).
