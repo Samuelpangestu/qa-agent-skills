@@ -1,359 +1,226 @@
 ---
 name: uat-doc
-description: Generate User Acceptance Test (UAT) documentation with predefined structure and templates.
-version: 1.1.0
-last_updated: 2026-12-13
-status: PASS
+description: Generate User Acceptance Test (UAT) documentation (pre-execution plan, execution results, or final acceptance report) from the 03_UAT_REPORT v2 template, with acceptance-criteria traceability, reconciled metrics, and a stakeholder decision the agent only recommends.
+version: 1.2.0
+last_updated: 2026-12-23
+status: awaiting Samuel revalidation
 priority: P2
-validated_by: Samuel
+validated_by: Samuel (v1.1.0 only; v1.2.0 not yet validated)
 validated_date: 2026-12-13
 ---
 
 # UAT Document Generator
 
-Create complete User Acceptance Test (UAT) documents and reports using the 03_UAT_REPORT.md template. UAT passes only when acceptance criteria are met — not when "already tested".
+Create UAT documents from the canonical 03_UAT_REPORT v2 template
+(`docs/LINKS.md`). UAT passes only when acceptance criteria are met — not
+when the feature was merely "already tested".
 
-## When to Use
+> **Validation status:** v1.2.0 is **awaiting Samuel revalidation**. The
+> earlier PASS belongs to v1.1.0; do not claim a new PASS for this version
+> until Samuel revalidates it.
 
-- When you need to create UAT documents from existing requirements
-- When you need to fill a UAT Report template with specific project data
-- When you need to create acceptance criteria per journey/feature
-- When you need to create UAT scenarios that can be executed by business users
-- When you need to create UAT reports with execution evidence and sign-off
+## Modes — declare exactly one
 
-## When NOT to Use
+Every document declares `Mode: A`, `Mode: B`, or `Mode: C` near the top
+(and in INFORMASI DOKUMEN). The mode controls what may be filled in:
 
-- When you need to generate QATM scenarios — use `qatm-content-generator`
-- When you need to create a Test Plan — use `test-plan-doc`
-- When you need to create a SIT Report — use `test-reporting`
-- When you need monitoring & control — use `test-manager`
-- When you need to review test code compliance — use `ai-review-compliance`
+| Mode | Purpose | Results / decision allowed |
+|------|---------|----------------------------|
+| **A — Pre-execution** | UAT plan before execution: scope, AC traceability, scenarios, entry criteria | No results (Passed = 0, scenarios `Not Executed`, pass rate `—`), no final decision checked |
+| **B — Execution results** | Executed scenarios, log, bug summary, agent recommendation | Results yes; final decision **not** checked yet |
+| **C — Final acceptance** | Mode B plus the stakeholder decision | Exactly **one** of APPROVED / CONDITIONAL / REJECTED checked |
+
+Never backfill mode A with results, and never present a mode B
+recommendation as a final decision.
+
+## When to Use / When NOT to Use
+
+Use for UAT plans, UAT execution reports, and UAT acceptance decisions.
+Not for QATM scenarios (`qatm-content-generator`), Test Plans
+(`test-plan-doc`), SIT Reports (`test-reporting`), monitoring & control
+(`test-manager`), or test-code review (`ai-review-compliance`).
 
 ## Required Input
 
-- Requirement document or user stories to be tested (source of truth)
-- Acceptance criteria per journey/feature (if available)
-- List of UAT scenarios to be executed
-- Execution evidence (screenshots, logs, etc.)
-- List of UAT defects + decisions
-- Involved stakeholders (QA Lead, PM, business users)
+- Requirement document / user stories (source of truth) with acceptance criteria
+- UAT scenarios, or enough requirement detail to derive them with `sourceQuote`
+- For modes B/C: execution log, evidence links, defect list with status/severity
+- Stakeholders: Business Owner, Product Manager, QA Lead (decision makers)
+- Missing input is marked `[Needs confirmation]` and asked about — never fabricated
+
+## Canonical Structure (template 03_UAT_REPORT v2, 1:1)
+
+Headings must match the merged qa-document-templates template exactly
+(text, case, level, order). Per-field detail lives in
+[`docs/templates/03_UAT_REPORT-FIELDS.md`](../../docs/templates/03_UAT_REPORT-FIELDS.md),
+which mirrors this list 1:1. Filled dummy example:
+[`examples/uat-contoh.md`](../../examples/uat-contoh.md).
+
+Front matter (H2): `INFORMASI DOKUMEN`, `HISTORY PERUBAHAN`,
+`DIBUAT OLEH`, `PERSETUJUAN UAT`, `DAFTAR ISI`, `DAFTAR GAMBAR`,
+`DAFTAR TABEL`.
+
+1. **1. Pendahuluan** — 1.1 Tujuan Dokumen, 1.2 Tujuan UAT,
+   1.3 Partisipan UAT
+2. **2. SCOPE UAT** — 2.1 Yang Termasuk (In Scope),
+   2.2 Yang Tidak Termasuk (Out of Scope); then the bold-labelled
+   **Traceability Acceptance Criteria** block/table
+   (AC ID ↔ requirement ↔ `sourceQuote` ↔ scenario IDs)
+3. **3. DETAIL PELAKSANAAN** — 3.1 Periode Pelaksanaan, 3.2 Environment,
+   3.3 Device & Browser, 3.4 Test Accounts; then the bold-labelled
+   **Skenario UAT** block/table
+4. **4. RISIKO UAT** — 4.1 Risk Assessment
+   (risk, probability, impact, mitigation)
+5. **5. UAT Criteria** — 5.1 Entry Criteria, 5.2 Exit Criteria
+6. **6. HASIL TESTING** — 6.1 Ringkasan Keseluruhan,
+   6.2 Hasil per Feature, 6.3 Hasil per Prioritas,
+   6.4 Detail Hasil Testing, 6.5 Log Sesi UAT
+7. **7. Keputusan Penerimaan Bug** — no template subheadings; bug
+   statistics, severity distribution, and Critical/High + open bugs are
+   bold-labelled blocks/tables directly under this H2
+8. **8. FEEDBACK & ISSUES** — 8.1 Feedback Stakeholder,
+   8.2 Usability Issues, 8.3 Feature Enhancement Requests
+9. **9. KESIMPULAN & KEPUTUSAN** — conclusion narrative, then
+   9.1 Keputusan Akhir (bold-labelled **Rekomendasi Agent**,
+   **Keputusan Final**, **Syarat bila CONDITIONAL**, and
+   **Dissent / Perbedaan Pendapat** blocks), 9.2 Rekomendasi Pasca UAT
+10. **10. Lampiran** — 10.1 Referensi Test Scenarios, 10.2 Bug Reports,
+    10.3 Test Evidence, 10.4 Approval Document, 10.5 Referensi PRD,
+    10.6 Informasi Kontak
+
+Do not rename, translate, reorder, or drop headings (drift), and do not
+add new H2/H3 headings. Content without a template heading (AC
+traceability, scenarios, bug statistics, agent recommendation,
+CONDITIONAL conditions, dissent, provenance) goes in bold-labelled
+blocks/tables under an existing canonical heading, never in a new
+heading that shifts the template structure.
+
+## Hard Rules
+
+### Recommendation vs decision
+- The agent **only recommends** (**Rekomendasi Agent** block in 9.1), with the metrics behind the
+  recommendation. The agent never decides, approves, or signs off.
+- The final decision (**Keputusan Final** block in 9.1) belongs to **Business Owner + Product Manager
+  + QA Lead** together, recorded in PERSETUJUAN UAT with name and date.
+- Mode C checks **exactly one** of APPROVED / CONDITIONAL / REJECTED.
+  Two checked, or none, is a defect.
+- CONDITIONAL requires at least one condition in the **Syarat bila CONDITIONAL** block in 9.1, each with PIC and
+  deadline (DD-MM-YYYY). CONDITIONAL without conditions is invalid.
+- Dissent is recorded verbatim in the **Dissent / Perbedaan Pendapat** block in 9.1 (who, what, why). If dissent
+  exists, never claim unanimous approval anywhere in the document.
+
+### Metrics — denominator is Total in-scope
+- **Pass Rate = Passed / Total in-scope scenarios.** Never Passed /
+  Executed; Blocked and Not Executed scenarios stay in the denominator.
+- Always reconcile: `Passed + Failed + Blocked + Not Executed = Total`,
+  per feature and overall, before writing any percentage.
+- Bug statistics reconcile too: `Resolved + Open = Total Bug`, per
+  severity and overall. **Reopened counts as Open**, never as Resolved.
+- Every number in narrative text must trace to its table. If a number
+  cannot be reconciled, fix the table or mark `[Needs confirmation]` —
+  do not publish both versions.
+
+### Traceability, evidence, provenance
+- Every acceptance criterion is specific, measurable, and traceable:
+  AC ID → requirement → verbatim `sourceQuote` → scenario IDs (**Traceability Acceptance Criteria** block under section 2).
+- Every scenario (**Skenario UAT** block under 3.4) carries its AC ID and a verbatim `sourceQuote`
+  from the requirement document. No quote, no scenario — ask instead of
+  inventing requirements, UI elements, limits, roles, or business rules.
+- Every PASS scenario links evidence (screenshot/log/video) in the **Skenario UAT** block, 6.4, and
+  the session log (6.5): scenario, date, tester, status, evidence.
+  PASS without evidence is not PASS.
+- Lampiran 10.4 Approval Document records provenance: source documents + versions the
+  quotes and numbers came from, and where sign-off evidence lives.
+
+### Entry / exit criteria
+- Entry (5.1) is measurable: SIT result, open blockers = 0, scenarios
+  approved, environment and test accounts ready, participants available.
+- Exit (5.2) is measurable: all in-scope scenarios executed or recorded
+  Not Executed with reason, pass-rate threshold stated with its
+  denominator, no open Critical/High bug without a stakeholder decision,
+  decision recorded by Business Owner + Product Manager + QA Lead.
+- Unmet entry criteria in mode A are listed as blockers, not silently
+  checked.
+
+### Secrets and PII — never in the document
+- The Test Accounts table (3.4) has **no Password column**. Record role,
+  username (test account only), purpose, and a vault reference
+  (e.g. `Vault: <path> (nilai tidak dicatat)`).
+- Never write password, token, API key, OTP, or other secret values, and
+  never personal data beyond stakeholder names/roles needed for sign-off.
+- If source material contains a secret, reference where it is stored;
+  do not copy the value into the report, example, or fixture.
+
+### Language
+- Skill and field guidance: English-primary. The UAT document itself:
+  narrative in **Bahasa Indonesia**, technical terms in English
+  (Critical/High/Medium/Low, PASS/FAIL/BLOCKED, APPROVED/CONDITIONAL/
+  REJECTED), canonical Indonesian headings unchanged, dates DD-MM-YYYY.
 
 ## Workflow
 
-### 1. Understand Business Context
+1. Confirm mode (A/B/C), source documents, and stakeholders.
+2. Read the template via `docs/LINKS.md` and the per-field guide
+   `docs/templates/03_UAT_REPORT-FIELDS.md`.
+3. Build AC traceability (block under section 2) first; derive scenarios
+   (block under 3.4) only from
+   quoted requirements.
+4. Fill sections in canonical order; keep mode discipline (no results in
+   A, no decision before C).
+5. Reconcile all arithmetic (execution, per-feature, bug statistics)
+   against the scenario and bug tables.
+6. Write the agent recommendation separately from the stakeholder
+   decision (both blocks in 9.1); record dissent there if any.
+7. Run the checker and fix every finding before delivering:
 
-**Read and understand:**
-- Requirement document or user stories (source of truth)
-- Acceptance criteria per journey/feature
-- UAT scenarios to be executed
-- Available execution evidence
+   ```bash
+   python3 scripts/check_uat_doc.py <uat-report.md>
+   ```
 
-**Reading order:**
-1. Requirement document first (source of truth)
-2. Acceptance criteria per journey/feature
-3. UAT scenarios to be executed
-4. Available execution evidence
+   The checker validates canonical headings/order, mode discipline,
+   pass-rate denominator and arithmetic, bug statistics vs listed status
+   (Reopened = Open), exactly one final decision in mode C, CONDITIONAL
+   conditions with PIC + deadline, `sourceQuote`/evidence/traceability,
+   password column and secret values, agent-decision wording, dissent
+   contradictions, and Indonesian narrative.
+8. Report: document path, mode, AC/scenario counts, Passed/Failed/
+   Blocked/Not Executed of Total with pass rate, bug totals by severity,
+   recommendation, stakeholder decision (mode C), checker result,
+   blockers / `[Needs confirmation]` items.
 
-**If context is insufficient:**
-- Ask user for unclear requirements
-- Ask user for unclear acceptance criteria
-- Mark fields as `[Needs confirmation]` — do not fabricate
+## Verification Checklist
 
-### 2. Read Template
-
-Download and read the UAT Report template:
-- URL: https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/03_UAT_REPORT.md
-- See also: docs/LINKS.md for dynamic link registry
-
-### 3. Create Acceptance Criteria
-
-For each journey/feature, create acceptance criteria that are:
-- **Specific** — explains what is expected
-- **Measurable** — can be verified (pass/fail)
-- **Traceable** — can be traced back to requirements
-
-Correct acceptance criteria examples:
-- ✅ "User can login with valid username and password, and is redirected to dashboard"
-- ✅ "System displays error message 'Username or password incorrect' when login fails"
-- ✅ "User can add items to cart and total price updates automatically"
-
-Incorrect acceptance criteria examples:
-- ❌ "User can login" (too general, not measurable)
-- ❌ "System works well" (not specific, not measurable)
-
-### 4. Create UAT Scenarios
-
-For each acceptance criteria, create UAT scenarios that:
-- **Requirement-based** — each scenario MUST have `sourceQuote` verbatim from requirement document
-- **Clear steps** — steps that can be executed by business users
-- **Clear expected result** — expected result can be verified
-- **Clear test data** — data needed to execute the scenario
-
-**IMPORTANT:** Each scenario MUST have `sourceQuote` verbatim from requirement document. Do not fabricate requirements, UI elements, credentials, endpoints, limits, account roles, business rules, or success evidence.
-
-### 5. Fill Template
-
-Fill each template section with real project data:
-
-**1. Introduction**
-- UAT purpose: verify acceptance criteria per journey/feature
-- Scope: journeys/features to be tested
-- References: requirement documents, user stories, acceptance criteria
-
-**2. Acceptance Criteria**
-- List of acceptance criteria per journey/feature
-- Each criteria must be specific, measurable, and traceable
-
-**3. UAT Scenarios**
-- List of UAT scenarios per journey/feature
-- Each scenario must have sourceQuote verbatim from requirements
-- Each scenario must have steps, expected result, and test data
-
-**4. Execution Results**
-- List of executed scenarios
-- Status: PASS/FAIL/BLOCKED
-- Execution evidence (screenshots, logs)
-- Defects found (if any)
-
-**5. UAT Defect List**
-- List of defects found during UAT
-- Severity and priority
-- Status: open, in progress, resolved, closed
-- Decision: whether defect is a blocker or not
-
-**6. Sign-Off**
-- Decision: UAT PASS or FAIL
-- QA Lead: name, date, signature
-- PM: name, date, signature
-- Business: name, date, signature
-
-### 6. Verify Document
-
-Ensure UAT Report contains:
-- [ ] Specific and measurable acceptance criteria per journey/feature
-- [ ] UAT scenarios with sourceQuote verbatim from requirements
-- [ ] Execution evidence (screenshots, logs)
-- [ ] UAT defect list + decisions
-- [ ] Stakeholder sign-off (QA Lead, PM, business)
-
-### 7. Report Results
-
-Provide concise report:
-- Path of created UAT Report document
-- Number of acceptance criteria
-- Number of UAT scenarios
-- Number of scenarios PASS/FAIL/BLOCKED
-- Number of defects found
-- Decision: UAT PASS or FAIL
-- Blockers or fields needing confirmation
-
-## Expected Output
-
-- Complete UAT Report document following 03_UAT_REPORT.md template
-- Specific and measurable acceptance criteria per journey/feature
-- UAT scenarios with sourceQuote verbatim from requirements
-- Clear execution evidence
-- UAT defect list + decisions
-- Stakeholder sign-off
-
-## Templates Used
-
-This skill uses the **03_UAT_REPORT.md** template:
-
-📄 [03_UAT_REPORT.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/03_UAT_REPORT.md) (v2.0)
-
-See also [`docs/LINKS.md`](../../docs/LINKS.md) for dynamic link registry.
-
-## Per-Field Details for 03_UAT_REPORT.md Template
-
-Below are details for each field/section in the 03_UAT_REPORT.md template — what the field is, what to fill in, format/rules, and correct vs incorrect examples.
-
-### Document Information (Header)
-
-| Field | What to Fill | Format | Correct Example |
-|-------|--------------|--------|-----------------|
-| Document Number | Document identity | `UAT/[ProjectCode]/[Module]/[Year]` | `UAT/QA-PLATFORM/AI-REVIEW/2026` |
-| Version | Document version | `1.0`, `1.1` | `1.0` |
-| UAT Period | UAT range | `DD-MM-YYYY to DD-MM-YYYY` | `08-12-2026 to 12-12-2026` |
-| Report Date | Report date | `DD-MM-YYYY` | `15-12-2026` |
-| Status | UAT status | `APPROVED`, `CONDITIONAL`, `REJECTED` | `APPROVED` |
-
-### UAT Approvals
-
-| Field | What to Fill | Format |
-|-------|--------------|--------|
-| Business Owner | Name + decision | `[x] Approved` or `[x] Rejected` |
-| Product Manager | Name + decision | `[x] Approved` or `[x] Rejected` |
-| Stakeholder | Name + decision | `[x] Approved` or `[x] Rejected` |
-
-### Section 1: Introduction
-
-| Field | What It Is | What to Fill | Format | Correct Example | Incorrect Example |
-|-------|------------|--------------|--------|-----------------|-------------------|
-| Document Purpose | Purpose of UAT report | Context: what, in which project, for what | 2-3 sentences | `This document records UAT results for Login module, ensuring features meet PRD before Production release` | `UAT Report` |
-| UAT Objectives | Purpose of UAT itself | 3 objectives: PRD compliance, business flow validation, release readiness | 3 points with sub-bullets | `1. Ensure feature compliance with PRD - Validate all business requirements are met` | `UAT Testing` |
-| UAT Participants | Who is involved | Role, Name, Responsibility | Table: Business Owner, Product Manager, End User Rep, QA Lead, QA Engineer | `Business Owner: [Name], Final approval` | — |
-
-### Section 2: UAT Scope
-
-| Field | What to Fill | Format | Correct Example |
-|-------|--------------|--------|-----------------|
-| In Scope | Features tested in UAT | Table: No, Feature, Sub-Feature, User Role, Priority | `Login, Login with email, Admin/User, Critical` |
-| Business Flow | Business flows validated | Per flow: step 1, step 2, expected outcome | `Login Flow: 1. Open app, 2. Enter credentials, 3. Click Login → Enter dashboard` |
-| User Roles | Roles to be tested | Checklist: Super Admin, Admin, User, Guest | `[x] Admin, [x] User` |
-| Out of Scope | What is NOT included in UAT | Features + reasons | `Performance Testing - already covered in Perf Test Report` |
-
-### Section 3: Execution Details
-
-| Field | What to Fill | Format |
-|-------|--------------|--------|
-| Execution Period | Start date, end date, total days, number of sessions | Table |
-| Environment | URL, database, VPN required | Table |
-| Device & Browser | Hardware + software used | Table: type, model, OS version, resolution; software: browser, version |
-| Test Accounts | Test accounts per role | Table: role, username, password, purpose |
-
-### Section 4: UAT Risks
-
-| Field | What to Fill | Format |
-|-------|--------------|--------|
-| Risk Assessment | UAT risks | Table: No, Risk Description, Probability, Impact, Mitigation |
-| Example Risks | — | UAT failure (critical defects), Unstable environment, Requirement changes, Participant unavailable, PRD vs Implementation misalignment |
-
-### Section 5: Entry & Exit Criteria
-
-| Field | What It Is | What to Fill | Format | Correct Example | Incorrect Example |
-|-------|------------|--------------|--------|-----------------|-------------------|
-| Entry Criteria | When UAT can start | 6 conditions: development complete, SIT PASS, no critical blocker, test scenarios approved, environment ready, participants ready | Measurable checklist | `[x] SIT Report status = PASS, [x] Open Blocker = 0` | `Ready for UAT` |
-| Exit Criteria (Mandatory) | When UAT APPROVED | 5 conditions: all scenarios executed, pass rate >= 95%, no critical blocker, medium/high bugs have workaround, stakeholder approval | Measurable checklist | `[x] Pass rate >= 95%, [x] Zero critical bugs open` | `UAT done` |
-| Exit Criteria (Conditional) | Optional conditions | Low bugs can defer, max N low bugs open with approval | — | — |
-
-### Section 6: Testing Results
-
-| Field | What to Fill | Format |
-|-------|--------------|--------|
-| Overall Summary | Total, Executed, Passed, Failed, Blocked, Pass Rate | Table: metric, count, percentage |
-| Results per Feature | Per feature: total, passed, failed, blocked, pass rate, status | Table |
-| Results per Priority | Per priority: total, passed, failed, blocked, pass rate, status | Table |
-
-### Section 7: Bug Summary
-
-| Field | What to Fill | Format |
-|-------|--------------|--------|
-| Bug Statistics | Total, Resolved, Open | Table |
-| Distribution per Severity | Per severity: found, resolved, open | Table |
-| Distribution per Feature | Per feature: critical/high/medium/low, total, open | Table |
-| Critical & High Bugs | Details per bug: ID, Severity, Status, Description, UAT Impact, Resolution | Per bug |
-
-### Section 8: Feedback & Issues
-
-| Field | What to Fill | Format |
-|-------|--------------|--------|
-| Positive Feedback | What went well | Bullet list |
-| Issues & Concerns | Problems found | Bullet list + severity + action |
-| Improvement Suggestions | Improvement suggestions | Bullet list + priority |
-
-### Section 9: Conclusions & Decisions
-
-| Field | What to Fill | Format | Correct Example | Incorrect Example |
-|-------|--------------|--------|-----------------|-------------------|
-| UAT Status | APPROVED / CONDITIONAL / REJECTED | Status + reasons based on metrics | `APPROVED: all acceptance criteria met, pass rate 98%, zero critical blocker` | `Done` |
-| Conditions (if CONDITIONAL) | Conditions to be met | Checklist with PIC + deadline | `Bug MED-003 must be fixed before production release (PIC: John, ETA: 20-12-2026)` | — |
-| Follow-up | Next steps | Action items with PIC + timeline | `Deploy to Production: 22-12-2026` | — |
-
-### Section 10: Attachments
-
-| Field | What to Fill | Format |
-|-------|--------------|--------|
-| Evidence | Screenshots, videos, logs | Link to drive/attachment |
-| Related Documents | PRD, Test Plan, SIT Report, QATM | Link |
-| Sign-off | Stakeholder signatures | Scan/photo/digital sign |
-
-For filled UAT Report examples, see [`examples/uat-contoh.md`](../../examples/uat-contoh.md).
-> **Note:** `examples/uat-contoh.md` uses the old v1 template structure and has not been updated to v2.0. For correct structure, follow the `03_UAT_REPORT.md` template (v2.0) and Per-Field Details above.
-
-## Verification Steps
-
-1. Ensure acceptance criteria per journey/feature are specific and measurable
-2. Ensure each UAT scenario has sourceQuote verbatim from requirements
-3. Ensure execution evidence is clear (screenshots, logs)
-4. Ensure UAT defect list + decisions are clear
-5. Ensure stakeholder sign-off is complete (QA Lead, PM, business)
-6. Ensure no fields are fabricated (if context is insufficient, ask user)
+- [ ] Mode declared; content respects mode A/B/C discipline
+- [ ] Canonical headings exact and in order (front matter + 1–10)
+- [ ] Every AC traced to `sourceQuote` and scenario(s); every scenario
+      has AC ID + verbatim `sourceQuote`
+- [ ] Pass rate = Passed / Total in-scope; all sums reconcile
+- [ ] Bug stats reconcile; Reopened counted Open; Critical/High listed
+- [ ] PASS scenarios have evidence; execution log complete (modes B/C)
+- [ ] No Password column, no secret values, no unnecessary PII
+- [ ] Recommendation (agent) separate from decision
+      (Business Owner + Product Manager + QA Lead); exactly one decision
+      in mode C; CONDITIONAL has PIC + deadline conditions; dissent recorded
+- [ ] Entry/exit criteria measurable and honestly checked
+- [ ] Narrative Bahasa Indonesia, technical terms English, DD-MM-YYYY
+- [ ] `scripts/check_uat_doc.py` passes with no findings
 
 ## Limitations
 
-- This skill is an agent guide, not an automatic QA Platform worker
-- This skill does not provide detailed Risk Matrix — that's a Phase 2 QA Platform feature
-- This skill does not provide detailed Lesson Learned — that's a Phase 2 feature
-- This skill does not provide dynamic QATM — that's a Phase 2 feature
-- This skill does not provide closure report — that's DEFERRED (not part of v1)
-- This skill does not authorize UAT PASS/FAIL decisions — final decision is with stakeholders
-- This skill does not authorize sign-off — sign-off must be done by authorized stakeholders
-
-## Final Report Format
-
-```text
-UAT Report: [document path]
-Acceptance criteria: [X criteria]
-UAT scenarios: [Y scenarios]
-Results: [Z PASS, A FAIL, B BLOCKED]
-Defects: [C defects found]
-Decision: [UAT PASS | UAT FAIL]
-Blockers: [if any]
-```
-
-## Standards Enforced by This Skill
-
-### Language Rules (Aligned with Confluence QA SOP 1315209328)
-
-**What rules:**
-- Narrative sections (Purpose, Scope Description, Business Value, Risk descriptions): **Bahasa Indonesia**
-- Technical terms (API, SLA, P95, RBAC, Critical/High/Medium/Low, PASS/FAIL, GO/NO-GO): **English**
-- Field names in tables: **English** (matching the Per-Field Details below)
-- Example values in Per-Field Details: **English** (for consistency with field names and technical terms)
-- Date format: **DD-MM-YYYY** (e.g., 13-12-2026) — consistent across all sections
-
-**Why:** Consistency with Confluence QA SOP 1315209328 and test-plan-doc v1.2.0 language rules.
-
-### Acceptance Criteria-Based UAT Standards
-
-**What standards:**
-- UAT must be based on acceptance criteria per journey/feature
-- Acceptance criteria must be specific, measurable, and traceable to requirements
-- Each UAT scenario MUST have sourceQuote verbatim from requirement document
-- UAT passes only when acceptance criteria are met — not when "already tested"
-- Do not fabricate requirements, UI elements, credentials, endpoints, limits, account roles, business rules, or success evidence
-
-**Sources:**
-- ISTQB CTFL Syllabus (2018) — Certified Tester Foundation Level, chapter Acceptance Testing
-- `generate-uat` skill in `qa-automation-agent` repo (each scenario MUST have `sourceQuote` verbatim)
-- Template 03_UAT_REPORT.md in Samuelpangestu/qa-document-templates repo (v2.0)
-
-**Verification steps:**
-1. Check each acceptance criteria is specific, measurable, and traceable to requirements
-2. Check each UAT scenario has sourceQuote verbatim from requirement document
-3. Check no fabrication of requirements, UI elements, credentials, endpoints, etc.
-4. Check UAT PASS/FAIL decision is based on acceptance criteria (not "already tested")
-5. Check stakeholder sign-off is complete (QA Lead, PM, business)
-
-### qa-document-templates Standards
-
-**What standards:**
-- Documents must follow 03_UAT_REPORT.md template format (v2.0)
-- English primary, technical terms in English
-- PASS/FAIL and GO/NO-GO decisions remain in English
-
-**Sources:**
-- Template 03_UAT_REPORT.md in Samuelpangestu/qa-document-templates repo (v2.0)
-
-**Verification steps:**
-1. Check document follows 03_UAT_REPORT.md structure
-2. Check English primary, technical terms in English
-3. Check PASS/FAIL decisions in English
+- This skill guides document generation; it is not an automatic QA
+  Platform worker and does not execute UAT.
+- It does not authorize acceptance decisions or sign-off — those belong
+  to Business Owner, Product Manager, and QA Lead.
+- Dummy examples/fixtures prove structure and checker behaviour only;
+  they are not organic UAT evidence and not a validation PASS.
 
 ## References
 
-This skill is adapted from:
-- ISTQB CTFL Syllabus (2018) — Certified Tester Foundation Level, chapter Acceptance Testing
-- `generate-uat` skill in `qa-automation-agent` repo (each scenario MUST have `sourceQuote` verbatim, no fabrication)
-- Template 03_UAT_REPORT.md in Samuelpangestu/qa-document-templates repo (v2.0)
+- Template 03_UAT_REPORT v2 (Samuelpangestu/qa-document-templates), via
+  [`docs/LINKS.md`](../../docs/LINKS.md)
+- Per-field guide: [`docs/templates/03_UAT_REPORT-FIELDS.md`](../../docs/templates/03_UAT_REPORT-FIELDS.md)
+- Dummy example: [`examples/uat-contoh.md`](../../examples/uat-contoh.md)
+- Checker + fixtures: `scripts/check_uat_doc.py`,
+  `test/phase2/uat-doc/` (manifest-pinned expected findings)
+- ISTQB CTFL — acceptance testing; `sourceQuote` verbatim rule adapted
+  from the `generate-uat` skill (no fabrication)

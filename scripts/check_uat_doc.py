@@ -1,0 +1,392 @@
+#!/usr/bin/env python3
+"""Validate a UAT report (template 03_UAT_REPORT v2) against uat-doc v1.2.0 rules.
+
+Checks canonical headings/order, execution arithmetic (pass rate =
+Passed / Total in-scope scenarios), bug statistics vs listed bug status,
+exactly one final decision (mode C), CONDITIONAL conditions with PIC +
+deadline, mode A carrying no results/decision, sourceQuote + evidence on
+every scenario, traceability AC <-> scenario, no password column / secret
+values, agent recommendation vs stakeholder decision, and Indonesian
+narrative in 1.1 Tujuan Dokumen and the 9. KESIMPULAN & KEPUTUSAN intro.
+
+Usage: python3 scripts/check_uat_doc.py FILE [FILE ...]
+Exit 0 when no findings, 1 otherwise. Findings print as CODE: message.
+"""
+import re
+import sys
+
+# Canonical headings of template 03_UAT_REPORT v2 (qa-document-templates),
+# exact text + level, in order. Content without a template heading
+# (AC traceability, scenarios, bug statistics, agent recommendation,
+# CONDITIONAL conditions, dissent) lives in bold-labelled blocks/tables
+# under these headings -- never in new H2/H3 headings.
+CANONICAL_HEADINGS = [
+    (2, "INFORMASI DOKUMEN"),
+    (2, "HISTORY PERUBAHAN"),
+    (2, "DIBUAT OLEH"),
+    (2, "PERSETUJUAN UAT"),
+    (2, "DAFTAR ISI"),
+    (2, "DAFTAR GAMBAR"),
+    (2, "DAFTAR TABEL"),
+    (2, "1. Pendahuluan"),
+    (3, "1.1 Tujuan Dokumen"),
+    (3, "1.2 Tujuan UAT"),
+    (3, "1.3 Partisipan UAT"),
+    (2, "2. SCOPE UAT"),
+    (3, "2.1 Yang Termasuk (In Scope)"),
+    (3, "2.2 Yang Tidak Termasuk (Out of Scope)"),
+    (2, "3. DETAIL PELAKSANAAN"),
+    (3, "3.1 Periode Pelaksanaan"),
+    (3, "3.2 Environment"),
+    (3, "3.3 Device & Browser"),
+    (3, "3.4 Test Accounts"),
+    (2, "4. RISIKO UAT"),
+    (3, "4.1 Risk Assessment"),
+    (2, "5. UAT Criteria"),
+    (3, "5.1 Entry Criteria"),
+    (3, "5.2 Exit Criteria"),
+    (2, "6. HASIL TESTING"),
+    (3, "6.1 Ringkasan Keseluruhan"),
+    (3, "6.2 Hasil per Feature"),
+    (3, "6.3 Hasil per Prioritas"),
+    (3, "6.4 Detail Hasil Testing"),
+    (3, "6.5 Log Sesi UAT"),
+    (2, "7. Keputusan Penerimaan Bug"),
+    (2, "8. FEEDBACK & ISSUES"),
+    (3, "8.1 Feedback Stakeholder"),
+    (3, "8.2 Usability Issues"),
+    (3, "8.3 Feature Enhancement Requests"),
+    (2, "9. KESIMPULAN & KEPUTUSAN"),
+    (3, "9.1 Keputusan Akhir"),
+    (3, "9.2 Rekomendasi Pasca UAT"),
+    (2, "10. Lampiran"),
+    (3, "10.1 Referensi Test Scenarios"),
+    (3, "10.2 Bug Reports"),
+    (3, "10.3 Test Evidence"),
+    (3, "10.4 Approval Document"),
+    (3, "10.5 Referensi PRD"),
+    (3, "10.6 Informasi Kontak"),
+]
+
+SAFE_SECRET_VALUES = {"", "-", "—", "n/a", "na", "redacted", "[redacted]",
+                      "tidak dicatat", "not recorded", "vault", "[needs confirmation]"}
+ID_STOPWORDS = {"dan", "yang", "untuk", "dengan", "adalah", "tidak", "pada",
+                "dari", "ini", "dalam", "atau", "sudah", "belum", "keputusan"}
+
+
+def headings(text):
+    return [(len(m.group(1)), m.group(2).strip())
+            for m in re.finditer(r"^(#{1,6})\s+(.+?)\s*$", text, re.M)]
+
+
+def section(text, title):
+    """Return body under heading containing title, up to next same/higher heading."""
+    lines = text.splitlines()
+    out, level = [], None
+    for line in lines:
+        m = re.match(r"^(#{1,6})\s+(.+?)\s*$", line)
+        if m:
+            if level is not None and len(m.group(1)) <= level:
+                break
+            if level is None and title.lower() in m.group(2).lower():
+                level = len(m.group(1))
+                continue
+        if level is not None:
+            out.append(line)
+    return "\n".join(out)
+
+
+def section_intro(text, title):
+    """Body directly under heading containing title, before any subheading."""
+    lines, out, active = text.splitlines(), [], False
+    for line in lines:
+        m = re.match(r"^(#{1,6})\s+(.+?)\s*$", line)
+        if m:
+            if active:
+                break
+            if title.lower() in m.group(2).lower():
+                active = True
+                continue
+        if active:
+            out.append(line)
+    return "\n".join(out)
+
+
+def block(text, label):
+    """Body of a bold-labelled block (**Label**) up to next block/heading."""
+    lines, out, active = text.splitlines(), [], False
+    for line in lines:
+        if re.match(r"^\*\*.+\*\*\s*$", line.strip()):
+            if active:
+                break
+            if label.lower() in line.lower():
+                active = True
+                continue
+        if active and re.match(r"^#{1,6}\s+", line):
+            break
+        if active:
+            out.append(line)
+    return "\n".join(out)
+
+
+def tables(text):
+    """Yield lists of rows; each row is a list of trimmed cells (separator dropped)."""
+    rows = []
+    for line in text.splitlines() + [""]:
+        if line.strip().startswith("|"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if all(re.fullmatch(r":?-{2,}:?", c or "-") for c in cells):
+                continue
+            rows.append(cells)
+        elif rows:
+            yield rows
+            rows = []
+
+
+def find_table(text, header_needles):
+    for rows in tables(text):
+        if rows and all(any(n.lower() in c.lower() for c in rows[0])
+                        for n in header_needles):
+            return rows
+    return None
+
+
+def metric_map(text):
+    """Metric|Count style rows anywhere -> {normalised metric: value string}."""
+    out = {}
+    for rows in tables(text):
+        for row in rows[1:]:
+            if len(row) >= 2:
+                out[row[0].strip().strip("*").lower()] = row[1].strip().strip("*")
+    return out
+
+
+def as_int(value):
+    m = re.search(r"-?\d+", value or "")
+    return int(m.group()) if m else None
+
+
+def check(text):
+    findings = []
+
+    def add(code, msg):
+        findings.append((code, msg))
+
+    # --- canonical headings present and in order ---
+    found = headings(text)
+    positions = []
+    for want in CANONICAL_HEADINGS:
+        match = [i for i, h in enumerate(found) if h == want]
+        if not match:
+            add("MISSING_HEADING",
+                f"canonical heading missing: {'#' * want[0]} {want[1]!r}")
+        else:
+            positions.append(match[0])
+    if positions != sorted(positions):
+        add("HEADING_ORDER", "canonical headings are out of order")
+    for level, title in found:
+        if level in (2, 3) and (level, title) not in CANONICAL_HEADINGS:
+            add("NON_CANONICAL_HEADING",
+                f"non-canonical heading {'#' * level} {title!r}; use a "
+                "bold-labelled block/table under a canonical heading")
+
+    # --- mode ---
+    m = re.search(r"(?im)^\s*(?:\*\*)?Mode(?:\*\*)?\s*[:|]\s*([ABC])\b", text)
+    mode = m.group(1).upper() if m else None
+    if mode is None:
+        add("MISSING_MODE", "document must declare Mode: A, B, or C")
+
+    # --- password column / secret values ---
+    for rows in tables(text):
+        if rows and any(c.lower() == "password" for c in rows[0]):
+            add("PASSWORD_PRESENT", "test-account table has a Password column; "
+                "record a vault reference only, never a password")
+    for m in re.finditer(r"(?im)\b(password|kata sandi|api[_ -]?key|access[_ -]?token|"
+                         r"secret|token)\s*[:=]\s*(\S+)", text):
+        value = m.group(2).strip("`*.,;").lower()
+        if value not in SAFE_SECRET_VALUES and not value.startswith("["):
+            add("SECRET_PRESENT", f"possible secret value after {m.group(1)!r}; "
+                "secrets/PII must never be recorded in a UAT report")
+    if re.search(r"-----BEGIN [A-Z ]*PRIVATE KEY-----", text):
+        add("SECRET_PRESENT", "private key material present")
+
+    # --- execution arithmetic: pass rate = Passed / Total in-scope ---
+    metrics = metric_map(section(text, "6. HASIL TESTING"))
+    total = as_int(metrics.get("total scenario") or metrics.get("total skenario")
+                   or metrics.get("total"))
+    passed = as_int(metrics.get("passed"))
+    failed = as_int(metrics.get("failed"))
+    blocked = as_int(metrics.get("blocked"))
+    not_exec = as_int(metrics.get("not executed") or metrics.get("belum dieksekusi"))
+    if None not in (total, passed, failed, blocked, not_exec):
+        if passed + failed + blocked + not_exec != total:
+            add("ARITHMETIC_TOTAL",
+                f"Passed+Failed+Blocked+Not Executed = "
+                f"{passed+failed+blocked+not_exec} != Total {total}")
+        rate_raw = metrics.get("pass rate", "")
+        rate = re.search(r"(\d+(?:[.,]\d+)?)\s*%", rate_raw)
+        if rate and total:
+            expected = passed / total * 100
+            if abs(float(rate.group(1).replace(",", ".")) - expected) > 0.11:
+                add("ARITHMETIC_PASS_RATE",
+                    f"pass rate {rate.group(1)}% != Passed/Total in-scope "
+                    f"{passed}/{total} = {expected:.1f}% (denominator is Total, "
+                    "never Executed)")
+
+    # --- bug statistics vs listed bugs (Reopened counts as open) ---
+    bug_sec = section(text, "7. Keputusan Penerimaan Bug")
+    bug_metrics = metric_map(bug_sec)
+    bug_total = as_int(bug_metrics.get("total bug"))
+    bug_resolved = as_int(bug_metrics.get("resolved"))
+    bug_open = as_int(bug_metrics.get("open"))
+    if None not in (bug_total, bug_resolved, bug_open):
+        if bug_resolved + bug_open != bug_total:
+            add("ARITHMETIC_BUG_TOTAL",
+                f"Resolved+Open = {bug_resolved+bug_open} != Total Bug {bug_total}")
+    sev = find_table(bug_sec, ["severity", "ditemukan"])
+    if sev:
+        found_sum = 0
+        for row in sev[1:]:
+            nums = [as_int(c) for c in row[1:4]]
+            if None in nums:
+                continue
+            found_sum += nums[0]
+            if nums[1] + nums[2] != nums[0]:
+                add("ARITHMETIC_BUG_SEVERITY",
+                    f"severity {row[0]}: Resolved+Open != Ditemukan")
+        if bug_total is not None and found_sum != bug_total:
+            add("ARITHMETIC_BUG_SEVERITY",
+                f"severity Ditemukan sum {found_sum} != Total Bug {bug_total}")
+    bug_list = find_table(bug_sec, ["bug id", "status"])
+    if bug_list and bug_open is not None:
+        listed_open = sum(1 for row in bug_list[1:]
+                          if any(s in " ".join(row).lower()
+                                 for s in ("open", "reopened", "in progress")))
+        if listed_open != bug_open:
+            add("BUG_STATUS_MISMATCH",
+                f"listed Open/Reopened bugs = {listed_open} != Open metric "
+                f"{bug_open} (Reopened counts as open)")
+
+    # --- final decision: exactly one in mode C, none in mode A ---
+    decision_sec = section(text, "9.1 Keputusan Akhir")
+    checked = re.findall(r"(?im)^\s*-\s*\[[xX]\]\s*\*{0,2}"
+                         r"(APPROVED|CONDITIONAL|REJECTED)\b", decision_sec)
+    if mode == "C" and len(checked) != 1:
+        add("DECISION_COUNT",
+            f"mode C needs exactly one final decision checked, found "
+            f"{len(checked)}: {checked}")
+    if mode == "A" and checked:
+        add("MODE_A_HAS_RESULTS", "mode A (pre-execution) must not carry a "
+            "final decision")
+    if checked == ["CONDITIONAL"]:
+        cond = block(text, "Syarat bila CONDITIONAL")
+        rows = [r for rows_ in tables(cond) for r in rows_[1:]
+                if any(c and c not in ("-", "—") for c in r)]
+        ok = any(len(r) >= 3 and re.search(r"\d{2}-\d{2}-\d{4}", " ".join(r))
+                 for r in rows)
+        if not ok:
+            add("CONDITIONAL_WITHOUT_CONDITIONS",
+                "CONDITIONAL requires at least one condition with PIC and "
+                "deadline (DD-MM-YYYY)")
+
+    # --- mode A must not report results ---
+    if mode == "A" and passed:
+        add("MODE_A_HAS_RESULTS",
+            f"mode A (pre-execution) reports Passed={passed}; results belong "
+            "to mode B/C")
+
+    # --- agent recommends, stakeholders decide ---
+    if re.search(r"(?i)\b(agent|ai)\b[^.\n]{0,40}\b(memutuskan|decides?|"
+                 r"final decision|keputusan final)\b", text) and \
+            not re.search(r"(?i)(agent|ai)[^.\n]{0,40}(tidak|never|not)\s+"
+                          r"(memutuskan|decide)", text):
+        add("AGENT_DECISION",
+            "agent only recommends; the final decision belongs to Business "
+            "Owner + Product Manager + QA Lead")
+
+    # --- dissent must not be contradicted by a unanimity claim ---
+    dissent = block(text, "Dissent")
+    has_dissent = bool(re.search(r"(?i)(tidak setuju|dissent dari|keberatan dari|"
+                                 r"menolak)", dissent)) and \
+        not re.search(r"(?i)tidak ada dissent", dissent)
+    if has_dissent and re.search(r"(?i)unanimous|semua menyetujui|"
+                                 r"seluruhnya setuju", text):
+        add("DISSENT_CONTRADICTION",
+            "dissent is recorded but the document claims unanimous approval")
+
+    # --- scenarios: sourceQuote, evidence, traceability ---
+    scen = find_table(text, ["skenario", "sourcequote", "expected result"])
+    scen_ids, scen_ac = set(), set()
+    if scen:
+        header = [c.lower() for c in scen[0]]
+        id_i = next((i for i, c in enumerate(header) if "id" in c), 0)
+        ac_i = next((i for i, c in enumerate(header) if c.strip() == "ac"), None)
+        sq_i = next(i for i, c in enumerate(header) if "sourcequote" in c)
+        st_i = next((i for i, c in enumerate(header) if "status" in c), None)
+        ev_i = next((i for i, c in enumerate(header) if "evidence" in c), None)
+        for row in scen[1:]:
+            if len(row) <= max(sq_i, id_i):
+                continue
+            sid = row[id_i].strip()
+            scen_ids.add(sid)
+            if ac_i is not None and len(row) > ac_i:
+                scen_ac.add(row[ac_i].strip())
+            if row[sq_i].strip() in ("", "-", "—", "TBD") or \
+                    "needs confirmation" in row[sq_i].lower():
+                add("MISSING_SOURCE_QUOTE",
+                    f"scenario {sid} has no verbatim sourceQuote")
+            if st_i is not None and ev_i is not None and len(row) > max(st_i, ev_i):
+                if row[st_i].strip().upper() == "PASS" and \
+                        row[ev_i].strip() in ("", "-", "—"):
+                    add("MISSING_EVIDENCE",
+                        f"scenario {sid} is PASS without evidence")
+    trace = find_table(section(text, "2. SCOPE UAT"), ["ac", "skenario"])
+    if trace:
+        header = [c.lower() for c in trace[0]]
+        ac_i = next(i for i, c in enumerate(header) if "ac" in c)
+        sc_i = next(i for i, c in enumerate(header) if "skenario" in c)
+        for row in trace[1:]:
+            if len(row) <= max(ac_i, sc_i):
+                continue
+            refs = re.findall(r"UAT-\d+", row[sc_i])
+            if not refs:
+                add("TRACEABILITY_GAP",
+                    f"{row[ac_i]} has no linked UAT scenario")
+            for ref in refs:
+                if scen_ids and ref not in scen_ids:
+                    add("TRACEABILITY_GAP",
+                        f"{row[ac_i]} links {ref} which is not in the "
+                        "scenario table")
+            if scen_ac and row[ac_i].strip() not in scen_ac:
+                add("TRACEABILITY_GAP",
+                    f"{row[ac_i]} has no scenario carrying that AC id")
+
+    # --- narrative language: Indonesian in Pendahuluan + Kesimpulan ---
+    narrative = section_intro(text, "1.1 Tujuan Dokumen") + section_intro(text, "9. KESIMPULAN & KEPUTUSAN")
+    words = set(re.findall(r"[a-z]+", narrative.lower()))
+    if narrative.strip() and not (words & ID_STOPWORDS):
+        add("LANGUAGE_NARRATIVE",
+            "narrative sections must be Bahasa Indonesia (technical terms "
+            "stay English)")
+
+    return findings
+
+
+def main(argv):
+    if not argv:
+        print(__doc__)
+        return 2
+    bad = 0
+    for path in argv:
+        with open(path, encoding="utf-8") as fh:
+            findings = check(fh.read())
+        for code, msg in findings:
+            print(f"{path}: {code}: {msg}")
+        bad += bool(findings)
+        if not findings:
+            print(f"{path}: OK")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
