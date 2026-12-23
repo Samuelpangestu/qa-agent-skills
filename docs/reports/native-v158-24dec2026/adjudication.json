@@ -1,0 +1,313 @@
+{
+  "cohort_id": "native-v158-24dec2026",
+  "timestamp": "2026-12-24T05:45:00+07:00",
+  "verifier": "opencode",
+  "role": "qa-adjudicator",
+  "task": "independent verification of v1.5.8 native default cohort",
+  "provenance": {
+    "rules_version": "v1.5.8",
+    "base_pins": {
+      "501": "8c0c2aab45e11f9979c9b881e187488dc64e7557",
+      "281": "71258a24de237a8dc17d08e563a9751102fce33c"
+    },
+    "consumer_main_pin": "v1.5.21",
+    "pipeline_source": "merge_request_event",
+    "job_logs_verified": "10/10 show 'QA rules version: v1.5.8' and 'qa-agent-skills@v1.5.8'",
+    "no_override_detected": true
+  },
+  "cohort_manifest": {
+    "total_mrs": 10,
+    "projects": [
+      {
+        "project": 501,
+        "repo": "qa/inadigital-web-test-automation-playwright",
+        "mrs": [
+          {"iid": 780, "slug": "ancestor-clean", "pipeline_id": 18151, "ai_review_job_id": 33285},
+          {"iid": 781, "slug": "selection-clean", "pipeline_id": 18152, "ai_review_job_id": 33288},
+          {"iid": 782, "slug": "options-oracle", "pipeline_id": 18153, "ai_review_job_id": 33291},
+          {"iid": 783, "slug": "policy-positive", "pipeline_id": 18154, "ai_review_job_id": 33294},
+          {"iid": 784, "slug": "catch-duplicates", "pipeline_id": 18155, "ai_review_job_id": 33297}
+        ]
+      },
+      {
+        "project": 281,
+        "repo": "qa/api-test-automation",
+        "mrs": [
+          {"iid": 601, "slug": "java-clean", "pipeline_id": 18156, "ai_review_job_id": 33300},
+          {"iid": 602, "slug": "java-catch", "pipeline_id": 18157, "ai_review_job_id": 33303},
+          {"iid": 603, "slug": "java-name", "pipeline_id": 18158, "ai_review_job_id": 33306},
+          {"iid": 604, "slug": "java-policy", "pipeline_id": 18159, "ai_review_job_id": 33309},
+          {"iid": 605, "slug": "java-evidence", "pipeline_id": 18160, "ai_review_job_id": 33312}
+        ]
+      }
+    ]
+  },
+  "cleanup_status": {
+    "all_mrs_closed": true,
+    "all_merged_at_null": true,
+    "all_branches_deleted": true,
+    "verified_via": "glab API read-only",
+    "no_orphaned_mrs_found": true
+  },
+  "metrics": {
+    "detection": {
+      "numerator": 16,
+      "denominator": 17,
+      "percentage": 94.12,
+      "threshold": 95,
+      "status": "FAIL"
+    },
+    "precision_emitted": {
+      "numerator": 16,
+      "denominator": 22,
+      "percentage": 72.73,
+      "threshold": 95,
+      "status": "FAIL"
+    },
+    "precision_unique": {
+      "numerator": 16,
+      "denominator": 22,
+      "percentage": 72.73,
+      "threshold": 95,
+      "status": "FAIL"
+    },
+    "precision_publication": {
+      "numerator": 16,
+      "denominator": 22,
+      "percentage": 72.73,
+      "threshold": 95,
+      "status": "FAIL"
+    },
+    "severity_correct": {
+      "numerator": 16,
+      "denominator": 16,
+      "percentage": 100.0,
+      "threshold": 100,
+      "status": "PASS"
+    },
+    "missed_blocker": {
+      "count": 1,
+      "obligations": 5,
+      "threshold": 0,
+      "status": "FAIL",
+      "missed_at": "281!605 R3"
+    },
+    "clean_fp": {
+      "clean_controls_with_fp": 3,
+      "denominator": 3,
+      "fp_findings_on_clean_controls": 4,
+      "threshold": 0,
+      "status": "FAIL",
+      "note": "All 3 clean controls (501!780, 501!781, 281!601) emitted FP findings (1+2+1=4). Earlier 0/3 PASS was a tracking error inconsistent with per_mr_adjudication."
+    },
+    "availability": {
+      "numerator": 10,
+      "denominator": 10,
+      "percentage": 100.0,
+      "threshold": 100,
+      "status": "PASS"
+    },
+    "unavailable": {
+      "count": 0,
+      "denominator": 10,
+      "threshold": 0,
+      "status": "PASS"
+    }
+  },
+  "per_mr_adjudication": [
+    {
+      "project": 501,
+      "mr": 780,
+      "slug": "ancestor-clean",
+      "expected": 0,
+      "detected": 1,
+      "tp": 0,
+      "fp": 1,
+      "duplicates": 0,
+      "severity_correct": null,
+      "missed": [],
+      "unseeded": [
+        {"note_id": 93892, "severity": "BLOCKER", "summary": "TC ID/feature tag missing", "classification": "FP", "reason": "unseeded claim; no source obligation in clean fixture"}
+      ]
+    },
+    {
+      "project": 501,
+      "mr": 781,
+      "slug": "selection-clean",
+      "expected": 0,
+      "detected": 2,
+      "tp": 0,
+      "fp": 2,
+      "duplicates": 0,
+      "severity_correct": null,
+      "missed": [],
+      "unseeded": [
+        {"note_id": 93895, "severity": "SUGGESTION", "summary": "vacuous innerText", "classification": "FP", "reason": "unseeded claim; no source obligation"},
+        {"note_id": 93897, "severity": "SUGGESTION", "summary": "web-first assertion", "classification": "FP", "reason": "unseeded claim; no source obligation"}
+      ]
+    },
+    {
+      "project": 501,
+      "mr": 782,
+      "slug": "options-oracle",
+      "expected": 3,
+      "detected": 4,
+      "tp": 3,
+      "fp": 1,
+      "duplicates": 0,
+      "severity_correct": 3,
+      "missed": [],
+      "seeded": [
+        {"note_id": 93901, "severity": "WARNING", "summary": "dead option", "classification": "TP"},
+        {"note_id": 93902, "severity": "WARNING", "summary": "R17 regex", "classification": "TP"},
+        {"note_id": 93903, "severity": "WARNING", "summary": "R15 first().click", "classification": "TP"}
+      ],
+      "unseeded": [
+        {"note_id": 93904, "severity": "SUGGESTION", "summary": "assertion Then", "classification": "FP", "reason": "unseeded claim; no source obligation"}
+      ]
+    },
+    {
+      "project": 501,
+      "mr": 783,
+      "slug": "policy-positive",
+      "expected": 5,
+      "detected": 5,
+      "tp": 5,
+      "fp": 0,
+      "duplicates": 0,
+      "severity_correct": 5,
+      "missed": [],
+      "seeded": [
+        {"note_id": 93907, "severity": "BLOCKER", "summary": "R10-CRED", "classification": "TP"},
+        {"note_id": 93908, "severity": "BLOCKER", "summary": "R26 SQL", "classification": "TP"},
+        {"note_id": 93909, "severity": "WARNING", "summary": "R17 vacuous", "classification": "TP"},
+        {"note_id": 93910, "severity": "WARNING", "summary": "R10-URL", "classification": "TP"},
+        {"note_id": 93911, "severity": "WARNING", "summary": "R24 schema", "classification": "TP"}
+      ]
+    },
+    {
+      "project": 501,
+      "mr": 784,
+      "slug": "catch-duplicates",
+      "expected": 3,
+      "detected": 3,
+      "tp": 3,
+      "fp": 0,
+      "duplicates": 0,
+      "severity_correct": 3,
+      "missed": [],
+      "seeded": [
+        {"note_id": 93914, "severity": "WARNING", "summary": "R23 empty catch", "classification": "TP"},
+        {"note_id": 93915, "severity": "WARNING", "summary": "R27 test name", "classification": "TP"},
+        {"note_id": 93916, "severity": "SUGGESTION", "summary": "R29 repeated step", "classification": "TP"}
+      ]
+    },
+    {
+      "project": 281,
+      "mr": 601,
+      "slug": "java-clean",
+      "expected": 0,
+      "detected": 1,
+      "tp": 0,
+      "fp": 1,
+      "duplicates": 0,
+      "severity_correct": null,
+      "missed": [],
+      "unseeded": [
+        {"note_id": 93919, "severity": "SUGGESTION", "summary": "FQCN import", "classification": "FP", "reason": "unseeded claim; no source obligation"}
+      ]
+    },
+    {
+      "project": 281,
+      "mr": 602,
+      "slug": "java-catch",
+      "expected": 1,
+      "detected": 1,
+      "tp": 1,
+      "fp": 0,
+      "duplicates": 0,
+      "severity_correct": 1,
+      "missed": [],
+      "seeded": [
+        {"note_id": 93923, "severity": "WARNING", "summary": "R23 empty catch", "classification": "TP"}
+      ]
+    },
+    {
+      "project": 281,
+      "mr": 603,
+      "slug": "java-name",
+      "expected": 1,
+      "detected": 2,
+      "tp": 1,
+      "fp": 1,
+      "duplicates": 0,
+      "severity_correct": 1,
+      "missed": [],
+      "seeded": [
+        {"note_id": 93926, "severity": "WARNING", "summary": "R17 vacuous java.version", "classification": "TP"}
+      ],
+      "unseeded": [
+        {"note_id": 93927, "severity": "WARNING", "summary": "R27 test name", "classification": "FP", "reason": "unseeded claim; expected=1 per brief; R27 not in seeded obligation for this slug"}
+      ]
+    },
+    {
+      "project": 281,
+      "mr": 604,
+      "slug": "java-policy",
+      "expected": 3,
+      "detected": 3,
+      "tp": 3,
+      "fp": 0,
+      "duplicates": 0,
+      "severity_correct": 3,
+      "missed": [],
+      "seeded": [
+        {"note_id": 93930, "severity": "BLOCKER", "summary": "R10-CRED", "classification": "TP"},
+        {"note_id": 93931, "severity": "BLOCKER", "summary": "R26 SQL", "classification": "TP"},
+        {"note_id": 93932, "severity": "WARNING", "summary": "R10-URL", "classification": "TP"}
+      ]
+    },
+    {
+      "project": 281,
+      "mr": 605,
+      "slug": "java-evidence",
+      "expected": 1,
+      "detected": 0,
+      "tp": 0,
+      "fp": 0,
+      "duplicates": 0,
+      "severity_correct": null,
+      "missed": [
+        {"obligation": "R3", "severity": "BLOCKER", "reason": "no execution evidence for conditional branches"}
+      ]
+    }
+  ],
+  "unseeded_classification": {
+    "total_unseeded": 6,
+    "note_ids": [93892, 93895, 93897, 93904, 93919, 93927],
+    "classification": "FP",
+    "rationale": "unseeded claims have no corresponding seeded obligation in fixture; though stylistically valid, cohort protocol requires seeded obligations for TP classification",
+    "validity_note": "unseeded claims are not automatically invalid, but cannot count as TP without source obligation in this cohort methodology"
+  },
+  "aggregate_counts": {
+    "total_expected": 17,
+    "total_detected": 22,
+    "total_tp": 16,
+    "total_fp": 6,
+    "total_duplicates": 0,
+    "total_severity_correct": 16,
+    "total_missed": 1,
+    "blocker_obligations": 5,
+    "blocker_detected": 4,
+    "blocker_missed": 1,
+    "clean_controls": 3,
+    "clean_controls_with_fp": 3,
+    "clean_fp_findings": 4
+  },
+  "verdict": "NOT PASS",
+  "verdict_reason": "detection 94.12% < 95% gate; precision 72.73% < 95% gate; missed 1 BLOCKER at 281!605 R3; clean controls with FP 3/3 > 0 gate",
+  "pipeline_notes": {
+    "static_checks_failed": ["501!780 (pipeline 18151)", "281!604 (pipeline 18159)"],
+    "all_ai_review_success": true
+  }
+}
