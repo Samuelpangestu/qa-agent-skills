@@ -197,8 +197,10 @@ Accounts, 10.6 Informasi Kontak), vault references, URLs, and ID/hash
 register tokens alike — **without changing any format**: a separator
 alone is **not** a break opportunity, so insert a zero-width space
 (U+200B) immediately after a separator character (`@ . / - _ :`) so
-the token can only break there; a long hash gets zero-width-space
-chunk breaks (every 8–16 chars) inside its existing cell/paragraph.
+the token can only break there; a segment that still cannot fit the
+existing column (long hash, long email local part) gets zero-width-
+space chunk breaks (every 8 chars) inside its existing cell/paragraph
+— a chosen break point, since the column width must not change.
 **Never widen any column** (widening to fit a token is a defect, no
 exception excuses it), never shrink the font, never abbreviate the
 content. A long hash in narrative goes alone on its own line cloned

@@ -176,9 +176,12 @@ def docx_to_markdown(path):
         return el.get(f"{{{ns['w']}}}val", "") if el is not None else ""
 
     def para_bold(p):
-        runs = p.findall("./w:r", ns)
-        return bool(runs) and all(r.find("./w:rPr/w:b", ns) is not None
-                                  for r in runs if para_text(r))
+        def run_bold(r):
+            b = r.find("./w:rPr/w:b", ns)
+            return b is not None and b.get(f"{{{ns['w']}}}val", "1") \
+                not in ("0", "false", "off")
+        runs = [r for r in p.findall("./w:r", ns) if para_text(r)]
+        return bool(runs) and all(run_bold(r) for r in runs)
 
     for child in body:
         tag = child.tag.rsplit("}", 1)[-1]
@@ -825,24 +828,15 @@ ZWSP = "\u200b"
 TOKEN_SEPARATORS = "@./-_:"
 
 
-def _token_segments(token, any_zwsp=False):
+def _token_segments(token, any_zwsp=True):
     """Unbreakable segments of a token. A separator alone (@ . / - _ :)
     is NOT a render break opportunity -- renderers break such tokens
-    mid-segment (validator r2: email/vault/hash split mid-token). Only a
-    zero-width space placed immediately after a separator counts as a
-    break; a ZWSP dropped mid-segment does not (the break would still
-    land mid-token). Hash chunking passes any_zwsp=True: a hash has no
-    separators, so ZWSP chunk boundaries are its only break points."""
-    segments, current = [], ""
-    for ch in token:
-        if ch == ZWSP:
-            if any_zwsp or (current and current[-1] in TOKEN_SEPARATORS):
-                segments.append(current)
-                current = ""
-            continue
-        current += ch
-    segments.append(current)
-    return [s for s in segments if s]
+    mid-segment (validator r2: email/vault/hash split mid-token). A
+    zero-width space is a chosen break point: after a separator where
+    possible, or chunking a segment that cannot fit the existing
+    column (input-only rule: column width must not change, so a chosen
+    chunk break beats a random mid-token break)."""
+    return [s for s in token.split(ZWSP) if s]
 
 
 def _is_token_like(token):

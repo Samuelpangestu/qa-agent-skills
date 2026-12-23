@@ -295,11 +295,13 @@ class TestUatDocFixtures(unittest.TestCase):
                                  "\u200badmin"))
             self.assertNotIn("NARROW_TOKEN_COLUMN",
                              {c for c, _ in docx_package_findings(zwsp_vault)})
-            # ZWSP mid-segment is not a separator break: still flagged.
+            # ZWSP chunk break inside a segment that cannot fit the
+            # existing column is a chosen break point (input-only:
+            # widening is forbidden), so it is clean.
             mid = self._docx(
                 tmp, table(2000, "akunuji@exam\u200bple.invalid"))
-            self.assertIn("NARROW_TOKEN_COLUMN",
-                          {c for c, _ in docx_package_findings(mid)})
+            self.assertNotIn("NARROW_TOKEN_COLUMN",
+                             {c for c, _ in docx_package_findings(mid)})
             # Ordinary slash/hyphen prose is not a token.
             prose = self._docx(tmp, table(1400, "Business/Owner"))
             self.assertNotIn("NARROW_TOKEN_COLUMN",
@@ -510,6 +512,14 @@ class TestUatDocFixtures(unittest.TestCase):
             self.assertNotIn("LABEL_BOLD_OVERFLOW",
                              {c for c, _ in check_docx(
                                  self._docx(tmp, label_only))})
+            # w:b val="0" is explicitly NOT bold (template runs carry
+            # it); extraction must not mark the paragraph bold.
+            not_bold = ('<w:p><w:r><w:rPr><w:b w:val="0"/></w:rPr>'
+                        '<w:t>Step 1: Deskripsi dummy yang panjang.</w:t>'
+                        '</w:r></w:p>')
+            self.assertNotIn("LABEL_BOLD_OVERFLOW",
+                             {c for c, _ in check_docx(
+                                 self._docx(tmp, not_bold))})
 
 
     def test_docx_toc_field_missing(self):
