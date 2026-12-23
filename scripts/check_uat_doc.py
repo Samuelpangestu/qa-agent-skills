@@ -1137,10 +1137,65 @@ def _exceptions_count(path):
     return total
 
 
+def _twips(value, default=0.0):
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return default
+
+
+def _para_left_edge(p, style_inds=None):
+    """Effective left edge (twips from text margin): direct ind left,
+    else paragraph-style ind left, else 0."""
+    ind = p.find("./w:pPr/w:ind", W_NS)
+    if ind is not None and ind.get("{%s}left" % W_NS["w"]) is not None:
+        return _twips(ind.get("{%s}left" % W_NS["w"]))
+    style = p.find("./w:pPr/w:pStyle", W_NS)
+    if style is not None and style_inds:
+        return style_inds.get(style.get("{%s}val" % W_NS["w"]), 0.0)
+    return 0.0
+
+
+def _table_left_edge(tbl, text_width=None):
+    """Effective left edge (twips from text margin) from tblInd/jc/tblW.
+    jc=left/absent: tblInd (absent = 0). jc=center/right: positioned
+    within the text width. A renderer that ignores tblInd shows the
+    table at the margin -- the file value is what must align."""
+    pr = tbl.find("./w:tblPr", W_NS)
+    if pr is None:
+        return 0.0
+    ind = pr.find("./w:tblInd", W_NS)
+    tbl_ind = _twips(ind.get("{%s}w" % W_NS["w"])) if ind is not None else 0.0
+    jc = pr.find("./w:jc", W_NS)
+    align = jc.get("{%s}val" % W_NS["w"]) if jc is not None else None
+    width_el = pr.find("./w:tblW", W_NS)
+    width = _twips(width_el.get("{%s}w" % W_NS["w"])) \
+        if width_el is not None else 0.0
+    if text_width and width and align == "center":
+        return max(0.0, (text_width - width) / 2.0) + tbl_ind
+    if text_width and width and align == "right":
+        return max(0.0, text_width - width) + tbl_ind
+    return tbl_ind
+
+
+def _style_left_inds(zf):
+    inds = {}
+    if "word/styles.xml" not in zf.namelist():
+        return inds
+    root = ET.fromstring(zf.read("word/styles.xml"))
+    for style in root.iterfind("./w:style", W_NS):
+        ind = style.find("./w:pPr/w:ind", W_NS)
+        if ind is not None and ind.get("{%s}left" % W_NS["w"]) is not None:
+            inds[style.get("{%s}styleId" % W_NS["w"])] = _twips(
+                ind.get("{%s}left" % W_NS["w"]))
+    return inds
+
+
 def _template_format_findings(path, template, format_exceptions=None):
     """INPUT-ONLY: format must be identical to the template. Only text
     may change; added rows clone an existing row; added paragraphs/
-    tables clone the nearest existing format and need a documented
+    tables clone the contextual existing format (same straight
+    left edge as their template heading: ind/tblInd+jc) and need a documented
     sidecar exception (template has no container for the content)."""
     findings = []
     with zipfile.ZipFile(template) as tz, zipfile.ZipFile(path) as zf:
@@ -1185,6 +1240,7 @@ def _template_format_findings(path, template, format_exceptions=None):
                              "input-only rule: no new format parts"))
         t_root = ET.fromstring(tz.read("word/document.xml"))
         f_root = ET.fromstring(zf.read("word/document.xml"))
+        style_inds = _style_left_inds(tz)
 
     # Section properties: margins, page size, header/footer refs,
     # columns -- identical, in order.
@@ -1238,7 +1294,88 @@ def _template_format_findings(path, template, format_exceptions=None):
         if ti < len(t_rows):
             bucket("row-removed", _block_preview(t_tbl))
 
-    def check_added_block(kind, fp, el):
+    # Left-edge alignment (Samuel, 23 Dec 2026: hasil tidak lurus).
+    # An added block must clone the CONTEXTUAL format: its effective
+    # left edge (paragraph ind / table tblInd+jc) must equal the left
+    # edge of the nearest preceding template heading, so heading,
+    # body, label, and table share one straight left edge exactly as
+    # in the original template. Cloning any template format is not
+    # enough -- e.g. a scenario-detail table cloned from a jadwal
+    # table (tblInd 1134) sits 567 twips right of its heading (567),
+    # and a register cloned from a full-width table (no tblInd) sits
+    # 567 twips left of it. List/TOC paragraphs keep their template
+    # hanging indent and are exempt.
+    sect = t_root.find(".//w:sectPr", W_NS)
+    text_width = None
+    if sect is not None:
+        pg_sz = sect.find("./w:pgSz", W_NS)
+        pg_mar = sect.find("./w:pgMar", W_NS)
+        if pg_sz is not None and pg_mar is not None:
+            text_width = (
+                _twips(pg_sz.get("{%s}w" % W_NS["w"]))
+                - _twips(pg_mar.get("{%s}left" % W_NS["w"]))
+                - _twips(pg_mar.get("{%s}right" % W_NS["w"])))
+
+    # Front-matter headings carry no indent while their content sits
+    # at the document body edge; fall back to the modal body-paragraph
+    # left edge of the template in that case.
+    body_lefts = [_para_left_edge(el, style_inds)
+                  for kind, _fp, el in t_blocks
+                  if kind == "p" and _block_preview(el) != "(empty)"
+                  and el.find("./w:pPr/w:numPr", W_NS) is None
+                  and not (el.find("./w:pPr/w:pStyle", W_NS) is not None
+                           and (el.find("./w:pPr/w:pStyle", W_NS)
+                                .get("{%s}val" % W_NS["w"]) or "")
+                           .lower().startswith(("heading", "toc")))]
+    modal_body_left = max(set(body_lefts), key=body_lefts.count) \
+        if body_lefts else None
+
+    def context_left_edge(t_index):
+        for kind, _fp, el in reversed(t_blocks[:t_index]):
+            if kind != "p":
+                continue
+            style = el.find("./w:pPr/w:pStyle", W_NS)
+            if style is not None and (style.get("{%s}val" % W_NS["w"])
+                                      or "").lower().startswith("heading"):
+                edge = _para_left_edge(el, style_inds)
+                return edge if edge > 0 else modal_body_left
+        return modal_body_left
+
+    def check_left_edge(kind, el, t_index):
+        expected = context_left_edge(t_index)
+        if expected is None:
+            return
+        if kind == "p":
+            style = el.find("./w:pPr/w:pStyle", W_NS)
+            style_val = (style.get("{%s}val" % W_NS["w"]) or "") \
+                if style is not None else ""
+            if el.find("./w:pPr/w:numPr", W_NS) is not None or \
+                    style_val.lower().startswith(("toc", "heading")) or \
+                    not _block_preview(el) or \
+                    _block_preview(el) == "(empty)":
+                return
+            actual = _para_left_edge(el, style_inds)
+        else:
+            actual = _table_left_edge(el, text_width)
+            # Full-width template pattern: history/approval/risk/bug
+            # tables in the original sit at the margin (no tblInd,
+            # width ~= text width) under indented headings. A wide
+            # register cloning that pattern is straight with the
+            # template; a narrow table at the margin is not.
+            pr = el.find("./w:tblPr", W_NS)
+            width_el = pr.find("./w:tblW", W_NS) if pr is not None else None
+            width = _twips(width_el.get("{%s}w" % W_NS["w"])) \
+                if width_el is not None else 0.0
+            if actual == 0 and text_width and width >= 0.95 * text_width:
+                return
+        if abs(actual - expected) > 1.0:
+            bucket("left-edge-misaligned",
+                   f"{kind} {_block_preview(el)!r} left={actual:.0f}tw "
+                   f"vs heading {expected:.0f}tw "
+                   f"(deviasi {actual - expected:+.0f}tw)")
+
+    def check_added_block(kind, fp, el, t_index=0):
+        check_left_edge(kind, el, t_index)
         if kind == "p":
             if fp not in t_para_fps:
                 bucket("added-para-not-clone", _block_preview(el))
@@ -1267,7 +1404,7 @@ def _template_format_findings(path, template, format_exceptions=None):
         elif tag == "insert":
             for kind, fp, el in f_blocks[j1:j2]:
                 added += 1
-                check_added_block(kind, fp, el)
+                check_added_block(kind, fp, el, i1)
         elif tag == "delete":
             for kind, _fp, el in t_blocks[i1:i2]:
                 bucket("block-removed", f"{kind} {_block_preview(el)}")
@@ -1277,6 +1414,8 @@ def _template_format_findings(path, template, format_exceptions=None):
                        f"{t_blocks[i][0]} "
                        f"{_block_preview(t_blocks[i][2])}")
             added += max(0, (j2 - j1) - (i2 - i1))
+            for kind, fp, el in f_blocks[j1 + (i2 - i1):j2]:
+                check_left_edge(kind, el, i2)
     bucket_messages = {
         "block-format-changed":
             "existing block(s) changed format from template (position/"
@@ -1297,13 +1436,22 @@ def _template_format_findings(path, template, format_exceptions=None):
         "added-table-not-clone":
             "added table(s) do not clone a template table exactly "
             "(tblPr + tblGrid); never a new width or position",
+        "left-edge-misaligned":
+            "added block(s) do not share the straight left edge of "
+            "their template heading (paragraph ind / table tblInd+jc "
+            "changed vs context); clone the contextual template "
+            "format -- scenario detail clones the scenario table, a "
+            "register clones a same-column table with the heading's "
+            "tblInd -- never the widest/narrowest table or a label "
+            "paragraph from another indent level",
         "added-table-row-not-clone":
             "added table(s) have row(s) that do not clone a row of the "
             "source template table exactly",
     }
     for key, examples in buckets.items():
         findings.append((
-            "TEMPLATE_FORMAT_CHANGED",
+            "LEFT_EDGE_MISALIGNED" if key == "left-edge-misaligned"
+            else "TEMPLATE_FORMAT_CHANGED",
             f"{len(examples)}x {bucket_messages[key]}. Examples: "
             + "; ".join(repr(e) for e in examples[:3])))
     documented = _exceptions_count(format_exceptions)

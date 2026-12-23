@@ -1,11 +1,11 @@
 ---
 name: uat-doc
 description: Generate User Acceptance Test (UAT) documentation (pre-execution plan, execution results, or final acceptance report) from the 03_UAT_REPORT v2 template, with acceptance-criteria traceability, reconciled metrics, and a stakeholder decision the agent only recommends.
-version: 1.2.5
+version: 1.2.6
 last_updated: 2026-12-23
 status: awaiting Samuel revalidation
 priority: P2
-validated_by: Samuel (v1.1.0 only; v1.2.5 not yet validated)
+validated_by: Samuel (v1.1.0 only; v1.2.6 not yet validated)
 validated_date: 2026-12-13
 ---
 
@@ -15,7 +15,7 @@ Create UAT documents from the canonical 03_UAT_REPORT v2 template
 (`docs/LINKS.md`). UAT passes only when acceptance criteria are met — not
 when the feature was merely "already tested".
 
-> **Validation status:** v1.2.5 is **awaiting Samuel revalidation**. The
+> **Validation status:** v1.2.6 is **awaiting Samuel revalidation**. The
 > earlier PASS belongs to v1.1.0; do not claim a new PASS for this version
 > until Samuel revalidates it.
 
@@ -167,6 +167,28 @@ Concretely:
   if the template numbering cannot restart on its own, type the step
   numbers as text in a cloned body paragraph and record the exception
   — never edit numbering.xml.
+- **LEFT EDGE MUST BE STRAIGHT (Samuel, 23 Dec 2026: "tidak lurus").**
+  Heading, body, label, and table in a section share one straight
+  left edge exactly as in the original template (in Samuel's template
+  ind/tblInd 567 twips from the text margin). An added block clones
+  the **contextual** format, never merely any template format: a
+  repeated scenario-detail table clones the template scenario table
+  (tblInd 567), never a jadwal Item/Detail table (tblInd 1134); a
+  register clones a same-column template table whose tblInd equals
+  the heading indent, or -- for a genuinely wide register -- the
+  template full-width pattern (no tblInd, width ~= text width, as
+  history/approval/risk/bug tables in the original), never a narrow
+  table at the margin or one indent level deeper; a label paragraph clones a label at the
+  body indent, never a Note paragraph one indent level deeper.
+  Effective left edge = paragraph ind left, or table tblInd with jc
+  (center/right computed from tblW). The checker fails
+  (`LEFT_EDGE_MISALIGNED`, with twips deviation) when an added
+  paragraph/table left edge differs from its template heading edge;
+  list/TOC hanging indents are exempt. Verify on a render that
+  respects tblInd (Word/Google Docs/LibreOffice): a preview that
+  ignores tblInd shows tables at the margin while headings keep
+  their indent -- that is a renderer difference, not licence to
+  move the file format; report it as such.
 - Verify effective formatting on a visual render, not only style
   definitions, and report inherited template defects (cover table
   overflow, narrow template tables) instead of silently fixing them:
@@ -199,7 +221,7 @@ alone is **not** a break opportunity, so insert a zero-width space
 (U+200B) immediately after a separator character (`@ . / - _ :`) so
 the token can only break there; a segment that still cannot fit the
 existing column (long hash, long email local part) gets zero-width-
-space chunk breaks (every 8 chars) inside its existing cell/paragraph
+space chunk breaks (at most every 8 chars, smaller -- e.g. every 4 -- when the aligned contextual column is narrower, and after separators in an ID prefix such as `EV-001:`) inside its existing cell/paragraph
 — a chosen break point, since the column width must not change.
 **Never widen any column** (widening to fit a token is a defect, no
 exception excuses it), never shrink the font, never abbreviate the
@@ -360,7 +382,7 @@ heading that shifts the template structure.
    `TEMPLATE_HEADER_FOOTER_CHANGED`, `TEMPLATE_MEDIA_MISSING`,
    `TEMPLATE_MEDIA_CHANGED`, `TEMPLATE_LOGO_REFERENCE_MISSING`,
    `TEMPLATE_HEADER_FOOTER_MISSING`, `TABLE_WIDTH_DRIFT`,
-   `FORMAT_META_NOTE_IN_DOCUMENT` — format parts, sections, existing
+   `FORMAT_META_NOTE_IN_DOCUMENT`, `LEFT_EDGE_MISALIGNED` — format parts, sections, existing
    block/row format, and table width/position identical to template;
    added rows/blocks clone existing format exactly and added blocks
    are documented in the sidecar exceptions file), table columns too
@@ -390,7 +412,12 @@ heading that shifts the template structure.
       paragraphs/cells; position, margins, sections, page breaks,
       styles, font family/size, bold/italic, alignment, spacing,
       indent, numbering, table width/position, header/footer/logo
-      unchanged; added rows clone an existing row exactly; added
+      unchanged; heading/body/label/table left edge straight and
+      identical to the template heading edge (added blocks clone the
+      contextual format: scenario detail clones the scenario table,
+      registers clone same-column tables with the heading tblInd,
+      labels clone body-indent labels; checker
+      `LEFT_EDGE_MISALIGNED` clean); added rows clone an existing row exactly; added
       paragraphs/tables only where the template has no container,
       clone the nearest existing format exactly, and are recorded in
       the sidecar FORMAT-EXCEPTIONS.md (never a meta note in the

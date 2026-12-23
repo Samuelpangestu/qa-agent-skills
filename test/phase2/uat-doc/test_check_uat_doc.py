@@ -1,4 +1,4 @@
-"""uat-doc v1.2.5 checker regressions: one-defect fixtures vs manifest."""
+"""uat-doc v1.2.6 checker regressions: one-defect fixtures vs manifest."""
 import json
 import sys
 import tempfile
@@ -815,9 +815,67 @@ class TestUatDocFixtures(unittest.TestCase):
 
     def test_skill_version_awaiting_revalidation(self):
         skill = (ROOT / "skills" / "uat-doc" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("version: 1.2.5", skill)
+        self.assertIn("version: 1.2.6", skill)
         self.assertIn("awaiting Samuel revalidation", skill)
         self.assertNotIn("status: PASS", skill)
+
+    def test_docx_left_edge_misaligned_added_blocks(self):
+        # Samuel 23 Dec 2026 "tidak lurus": heading/body/table share
+        # one straight left edge (ind/tblInd 567). An added scenario
+        # table cloned from a jadwal table (tblInd 1134) or a register
+        # cloned from a full-width table (no tblInd), and a label
+        # paragraph cloned at ind 1134, must fail even though each is
+        # an exact clone of some template format.
+        def para(text, ind=None, style=None, bold=False):
+            ppr = ""
+            if style or ind is not None:
+                ppr = "<w:pPr>" + (f'<w:pStyle w:val="{style}"/>' if style else "") + (f'<w:ind w:left="{ind}"/>' if ind is not None else "") + "</w:pPr>"
+            rpr = "<w:rPr><w:b/></w:rPr>" if bold else ""
+            return f"<w:p>{ppr}<w:r>{rpr}<w:t>{escape(text)}</w:t></w:r></w:p>"
+        def table(ind, header):
+            tbl_ind = f'<w:tblInd w:w="{ind}" w:type="dxa"/>' if ind is not None else ""
+            return (f'<w:tbl><w:tblPr><w:tblW w:w="4270" w:type="dxa"/>'
+                    f'<w:jc w:val="left"/>{tbl_ind}</w:tblPr>'
+                    '<w:tblGrid><w:gridCol w:w="2000"/>'
+                    '<w:gridCol w:w="2270"/></w:tblGrid>'
+                    f'<w:tr><w:tc>{para(header)}</w:tc>'
+                    f'<w:tc>{para("Detail")}</w:tc></w:tr></w:tbl>')
+        heading = para("Detail Hasil Testing", 567, "Heading2")
+        body = para("Business Flow:", 567, bold=True)
+        scenario = table(567, "Scenario ID")
+        jadwal = table(1134, "Item")
+        full = table(None, "No")
+        label_deep = para("Mode: B dummy", 1134)
+        template_body = heading + body + scenario + jadwal + full + label_deep
+        with tempfile.TemporaryDirectory() as tmp:
+            template = Path(tmp) / "template.docx"
+            with zipfile.ZipFile(template, "w") as zf:
+                zf.writestr("word/document.xml",
+                            '<?xml version="1.0"?><w:document xmlns:w="http://'
+                            'schemas.openxmlformats.org/wordprocessingml/'
+                            '2006/main"><w:body>' + template_body +
+                            '</w:body></w:document>')
+            exc = Path(tmp) / "FORMAT-EXCEPTIONS.md"
+            exc.write_text("- 10x blok tambahan dummy\n", encoding="utf-8")
+            def codes(body_xml):
+                doc = self._docx(tmp, body_xml)
+                return docx_package_findings(
+                    doc, template=template, format_exceptions=str(exc))
+            aligned = codes(heading + body + scenario +
+                            para("Scenario #2 dummy", 567) + scenario +
+                            jadwal + full + label_deep)
+            self.assertNotIn("LEFT_EDGE_MISALIGNED",
+                             {c for c, _ in aligned})
+            for name, added in (("jadwal clone", jadwal),
+                                ("full-width clone", full),
+                                ("deep label", label_deep)):
+                with self.subTest(added=name):
+                    findings = codes(heading + body + scenario + added +
+                                     jadwal + full + label_deep)
+                    left = [m for c, m in findings
+                            if c == "LEFT_EDGE_MISALIGNED"]
+                    self.assertTrue(left, findings)
+                    self.assertIn("567tw", left[0])
 
 
 if __name__ == "__main__":
