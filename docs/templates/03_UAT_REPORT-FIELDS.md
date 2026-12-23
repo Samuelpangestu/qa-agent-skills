@@ -1,7 +1,7 @@
 # Template 03 — UAT Report v2: Detail Per Field/Seksi
 
 Panduan per-field untuk template 03_UAT_REPORT v2, selaras 1:1 dengan
-struktur canonical di `skills/uat-doc/SKILL.md` (v1.2.1, awaiting Samuel
+struktur canonical di `skills/uat-doc/SKILL.md` (v1.2.2, awaiting Samuel
 revalidation) dan contoh dummy `examples/uat-contoh.md`. Heading dokumen
 UAT harus persis seperti daftar di bawah, berurutan, tidak diterjemahkan
 atau diganti nama (drift), dan tidak ditambah heading H2/H3 baru —
@@ -43,11 +43,24 @@ yang sudah ada. Validasi mekanis: `scripts/check_uat_doc.py`.
 - Identitas input/dummy berlaku **semua bagian** termasuk copyright,
   header, footer, cover, dan END OF REPORT; media/logo template yatim
   (orphan, tanpa relasi) wajib dihapus beserta relasinya atau diganti
-  identitas dokumen. Lebar tabel mengikuti template; pengecualian hanya
-  dengan penanda eksplisit `pengecualian lebar tabel: <alasan>`.
-  Register ID/URL/hash tidak boleh pecah di tengah token: kolom ID cukup
-  lebar, break hanya di pemisah `/ - _ .`, font tidak diperkecil di bawah
-  konteks; bila tidak muat, pecah register atau landscape terdokumentasi.
+  identitas dokumen. Lebar tabel mengikuti template.
+- **Token tidak boleh pecah di tengah** — email/username (3.4, 10.6),
+  referensi vault, URL, dan ID/hash register. Pemisah saja BUKAN break
+  opportunity; render memecah token di tengah segmen bila kolom sempit.
+  Solusi berurutan: (1) beri break opportunity berupa zero-width space
+  (U+200B) sesudah pemisah `@ . / - _ :`, jangan di tengah segmen, font
+  tidak diperkecil di bawah konteks; (2) atau lebarkan **hanya kolom
+  token itu** seminimal cukup sampai token utuh/break di pemisah —
+  kolom lain tetap persis template, **jangan lebarkan semua kolom**;
+  (3) hash/hex panjang (>=32 karakter) di narasi wajib baris selebar
+  penuh sendiri, tanpa label/kalimat di sekitarnya dan tanpa indent;
+  (4) pengecualian lebar terdokumentasi wajib menyebut kolom + alasan
+  (`pengecualian lebar tabel: kolom <nama> diperlebar karena <alasan>`)
+  dan benar-benar mencapai tujuan — render ulang + checker ulang, token
+  masih pecah berarti pengecualian gagal. Checker hanya menekan drift
+  kolom yang disebut; kolom lain yang berubah tetap finding. Bila
+  register tetap tidak muat, pecah register atau landscape
+  terdokumentasi.
 - Paragraf berlabel (`Kondisi 1: ...`) bold label saja, isi regular.
 - Feedback/regression: jangan sintesis kategori/PIC/owner yang tidak ada
   di input — tulis `[Needs confirmation]`/kosong sesuai template, jangan
@@ -177,6 +190,9 @@ skenario tanpa AC, adalah gap.
 ### 3.4 Test Accounts
 
 **Tanpa kolom Password.** Nilai kredensial tidak pernah dicatat.
+Username email dan referensi vault adalah token: tidak boleh pecah di
+tengah (zero-width space sesudah pemisah, atau lebarkan hanya kolom
+Username/Referensi Kredensial seminimal cukup — lihat aturan token).
 
 | Role | Username | Tujuan | Referensi Kredensial |
 |------|----------|--------|----------------------|
@@ -346,10 +362,13 @@ Dokumen sumber + versi asal `sourceQuote` dan angka, serta lokasi bukti sign-off
 
 ### 10.5 Referensi PRD
 PRD, Test Plan, SIT Report, QATM/defect tracking. Register ID/URL/hash
-di lampiran: token tidak pecah di tengah, kolom cukup lebar, dan klaim
-"N karakter" wajib sama dengan panjang token aktual.
+di lampiran: token tidak pecah di tengah (aturan token di atas), klaim
+"N karakter" wajib sama dengan panjang token aktual, dan hash panjang
+di narasi wajib baris selebar penuh sendiri.
 
 ### 10.6 Informasi Kontak
 Kontak peran stakeholder (Business Owner, Product Manager, QA Lead) untuk
 tindak lanjut. Tanpa data pribadi yang tidak perlu (nomor pribadi, email
-pribadi) — cukup nama dan peran, atau kanal resmi tim.
+pribadi) — cukup nama dan peran, atau kanal resmi tim. Kolom Email adalah
+token: tidak boleh pecah di tengah, dan melebarkannya tidak boleh ikut
+melebarkan kolom lain (aturan token di atas).

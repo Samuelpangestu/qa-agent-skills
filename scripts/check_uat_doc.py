@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate a UAT report (template 03_UAT_REPORT v2) against uat-doc v1.2.1 rules.
+"""Validate a UAT report (template 03_UAT_REPORT v2) against uat-doc v1.2.2 rules.
 
 Checks canonical headings/order, execution arithmetic (pass rate =
 Passed / Total in-scope scenarios), narrative metric claims reconciled
@@ -12,11 +12,15 @@ deadline, mode A carrying no results/decision, sourceQuote + evidence on
 every scenario, traceability AC <-> scenario, no password column / secret
 values, agent recommendation vs stakeholder decision, and Indonesian
 narrative in 1.1 Tujuan Dokumen and the 9. KESIMPULAN & KEPUTUSAN intro.
-For .docx it also flags orphan media parts (embedded but unreferenced)
-and register columns too narrow for their ID/URL/hash tokens. With
+For .docx it also flags orphan media parts (embedded but unreferenced),
+table columns too narrow for their email/URL/vault/ID/hash tokens (a
+separator alone is not a render break opportunity; only a zero-width
+space after a separator @ . / - _ : counts), and long hash/hex tokens
+embedded in narrative instead of on their own full-width line. With
 --template TEMPLATE.docx, table widths (tblW/grid) of the filled copy
-are compared against the template; drift needs a documented exception
-marker ("pengecualian lebar tabel" / "table width exception").
+are compared against the template per column; a documented exception
+("pengecualian lebar tabel" / "table width exception") suppresses only
+the column(s) it names with a reason, never a whole-table widening.
 
 Usage: python3 scripts/check_uat_doc.py [--template TEMPLATE.docx] FILE [FILE ...]
 Exit 0 when no findings, 1 otherwise. Findings print as CODE: message.
@@ -725,10 +729,181 @@ def _docx_tables(path):
     return out
 
 
+ZWSP = "\u200b"
+TOKEN_SEPARATORS = "@./-_:"
+
+
+def _token_segments(token, any_zwsp=False):
+    """Unbreakable segments of a token. A separator alone (@ . / - _ :)
+    is NOT a render break opportunity -- renderers break such tokens
+    mid-segment (validator r2: email/vault/hash split mid-token). Only a
+    zero-width space placed immediately after a separator counts as a
+    break; a ZWSP dropped mid-segment does not (the break would still
+    land mid-token). Hash chunking passes any_zwsp=True: a hash has no
+    separators, so ZWSP chunk boundaries are its only break points."""
+    segments, current = [], ""
+    for ch in token:
+        if ch == ZWSP:
+            if any_zwsp or (current and current[-1] in TOKEN_SEPARATORS):
+                segments.append(current)
+                current = ""
+            continue
+        current += ch
+    segments.append(current)
+    return [s for s in segments if s]
+
+
+def _is_token_like(token):
+    """Email / URL / vault-reference / ID / hash tokens that must not
+    break mid-token in a table cell. Ordinary prose words, dates, and
+    fractions are not tokens."""
+    t = token.strip("()[]<>{}\"'`.,;")
+    if len(t) < 8:
+        return None
+    if re.search(r"[^@\s]+@[^@\s]+\.[^@\s]+", t) or "@" in t:
+        return t  # email / email-like username (Test Accounts, Kontak)
+    if "://" in t or t.lower().startswith("www."):
+        return t  # URL
+    if t.lower().startswith("vault:") or (
+            "/" in t and len(t) >= 10 and re.search(r"[A-Za-z]", t)
+            and (t.count("/") >= 2 or re.search(r"[-_.0-9]", t))):
+        return t  # vault reference / path-like reference (not dan/atau)
+    if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{15,}", t) \
+            and re.search(r"[A-Za-z]", t) and re.search(r"\d", t):
+        return t  # ID / hash-like token
+    if len(t) >= 20 and any(c in t for c in "@./_:") \
+            and len(re.findall(r"[A-Za-z0-9]", t)) >= 16:
+        return t  # long register token (hyphen-only prose is not a token)
+    return None
+
+
+def _style_font_sizes(zf):
+    """({styleId: font_pt}, default_font_pt|None) from word/styles.xml:
+    docDefaults + paragraph styles (one basedOn hop), so a run without
+    its own w:sz is measured at its context font, not a guess."""
+    try:
+        root = ET.fromstring(zf.read("word/styles.xml"))
+    except (KeyError, ET.ParseError):
+        return {}, None
+
+    def sz_of(parent):
+        el = parent.find(".//w:sz", W_NS) if parent is not None else None
+        if el is None:
+            return None
+        try:
+            return int(el.get(f"{{{W_NS['w']}}}val", "0")) / 2.0 or None
+        except ValueError:
+            return None
+
+    default = sz_of(root.find("./w:docDefaults/w:rPrDefault/w:rPr", W_NS))
+    raw, based_on = {}, {}
+    for style in root.findall("./w:style", W_NS):
+        sid = style.get(f"{{{W_NS['w']}}}styleId", "")
+        raw[sid] = sz_of(style.find("./w:rPr", W_NS))
+        base = style.find("./w:basedOn", W_NS)
+        if base is not None:
+            based_on[sid] = base.get(f"{{{W_NS['w']}}}val", "")
+    sizes = {}
+    for sid, size in raw.items():
+        if size is None and based_on.get(sid) in raw:
+            size = raw[based_on[sid]]
+        if size:
+            sizes[sid] = size
+    return sizes, default
+
+
+def _para_text_and_fonts(p, style_sizes, default_font):
+    """Paragraph text (runs concatenated, hyperlink runs included, so a
+    token split across runs is still one token) + font size per char."""
+    style_el = p.find("./w:pPr/w:pStyle", W_NS)
+    style_id = style_el.get(f"{{{W_NS['w']}}}val", "") \
+        if style_el is not None else ""
+    mark_sz = p.find("./w:pPr/w:rPr/w:sz", W_NS)
+    para_font = int(mark_sz.get(f"{{{W_NS['w']}}}val", "24")) / 2.0 \
+        if mark_sz is not None else style_sizes.get(style_id, default_font)
+    text, fonts = "", []
+    for run in p.iterfind(".//w:r", W_NS):
+        run_text = "".join(t.text or "" for t in run.iterfind(".//w:t", W_NS))
+        sz = run.find("./w:rPr/w:sz", W_NS)
+        font = int(sz.get(f"{{{W_NS['w']}}}val", "24")) / 2.0 \
+            if sz is not None else para_font
+        text += run_text
+        fonts.extend([font or 12.0] * len(run_text))
+    return text, fonts
+
+
+def _cell_margins_pt(tbl, cell):
+    """Left+right cell margins in pt (tcMar, else tblCellMar, else the
+    long-standing 8pt allowance)."""
+    for parent in (cell.find("./w:tcPr/w:tcMar", W_NS),
+                   tbl.find("./w:tblPr/w:tblCellMar", W_NS)):
+        if parent is None:
+            continue
+        total = 0.0
+        for side in ("left", "right"):
+            el = parent.find(f"./w:{side}", W_NS)
+            if el is not None and el.get(f"{{{W_NS['w']}}}type") == "dxa":
+                total += _twips(el.get(f"{{{W_NS['w']}}}w", "0")) / 20.0
+        if total:
+            return total
+    return 8.0
+
+
+def _width_exceptions(filled_text):
+    """Documented table-width exceptions: [{line, reason_ok, columns}].
+    An exception is only valid when it names the column(s) it covers
+    (kolom <header> / kolom N / quoted header) AND states a reason
+    (karena/agar/untuk/sebab/because/so that/...)."""
+    out = []
+    for line in filled_text.splitlines():
+        if not re.search(r"(?i)(pengecualian|exception)[^\n]{0,60}"
+                         r"(lebar tabel|table width)|(lebar tabel|table "
+                         r"width)[^\n]{0,60}(pengecualian|exception)", line):
+            continue
+        columns = {int(n) - 1 for n in re.findall(
+            r"(?i)\b(?:kolom|column)\s*(?:ke[-\s]?|#)?(\d+)\b", line)}
+        quoted = {q.strip().lower() for q in
+                  re.findall(r"[\"'`]([^\"'`]{2,60})[\"'`]", line)}
+        reason_ok = bool(re.search(
+            r"(?i)\b(karena|sebab|agar|supaya|untuk|because|reason|"
+            r"alasan|so that|to keep|to fit)\b", line))
+        out.append({"line": line.strip(), "reason_ok": reason_ok,
+                    "columns": columns, "quoted": quoted})
+    return out
+
+
+GENERIC_HEADERS = {"no", "count", "status", "nama", "name", "role",
+                   "tanggal", "date", "jumlah", "total"}
+
+
+def _exception_named_columns(exceptions, headers):
+    """Column indices a valid (reason-stating) exception names for one
+    table, matched by header name or column number."""
+    named = set()
+    for exc in exceptions:
+        if not exc["reason_ok"]:
+            continue
+        named |= {i for i in exc["columns"] if 0 <= i < len(headers)}
+        low = exc["line"].lower()
+        for i, header in enumerate(headers):
+            h = header.strip().lower()
+            if len(h) < 3:
+                continue
+            if h in exc["quoted"] or re.search(
+                    r"(?i)\b(?:kolom|column)\s+(?:ke[-\s]?)?" + re.escape(h)
+                    + r"\b", exc["line"]):
+                named.add(i)
+            elif h not in GENERIC_HEADERS and re.search(
+                    r"\b" + re.escape(h) + r"\b", low):
+                named.add(i)
+    return named
+
+
 def docx_package_findings(path, template=None):
-    """Package-level .docx checks: orphan media, register token columns
-    too narrow for ID/URL/hash tokens, and (with template) table-width
-    drift vs the source template."""
+    """Package-level .docx checks: orphan media, table columns too
+    narrow for email/URL/vault/ID/hash tokens, long hash tokens embedded
+    in narrative, and (with template) per-column table-width drift vs
+    the source template."""
     findings = []
     with zipfile.ZipFile(path) as zf:
         names = zf.namelist()
@@ -751,11 +926,15 @@ def docx_package_findings(path, template=None):
                                  "its relationship or replace it with the "
                                  "document identity"))
         root = ET.fromstring(zf.read("word/document.xml"))
+        style_sizes, default_font = _style_font_sizes(zf)
+    body = root.find("w:body", W_NS)
 
-    # Register columns: a long ID/URL/hash token whose longest
-    # unbreakable segment (breaks allowed after / - _ . and at zero-width
-    # spaces) cannot fit the grid column at the run font size will break
-    # mid-token. Estimate average glyph width 0.45em (conservative).
+    # Table cells: an email/URL/vault/ID/hash token whose longest
+    # unbreakable segment cannot fit the grid column at the context font
+    # size breaks mid-token on render. Estimate average glyph width
+    # 0.45em (conservative). Remedy order (skill): ZWSP break opportunity
+    # after a separator, else widen ONLY that token column minimally.
+    seen = set()
     for tbl in root.iterfind(".//w:tbl", W_NS):
         grid = [_twips(g.get(f"{{{W_NS['w']}}}w", "0"))
                 for g in tbl.findall("./w:tblGrid/w:gridCol", W_NS)]
@@ -771,55 +950,162 @@ def docx_package_findings(path, template=None):
                 col += span
                 if width_pt <= 0:
                     continue
-                for run in cell.iterfind(".//w:r", W_NS):
-                    text = "".join(t.text or ""
-                                   for t in run.iterfind(".//w:t", W_NS))
-                    sz = run.find("./w:rPr/w:sz", W_NS)
-                    font_pt = int(sz.get(f"{{{W_NS['w']}}}val", "24")) / 2.0 \
-                        if sz is not None else 12.0
-                    for token in re.findall(r"\S{20,}", text):
-                        if not re.search(r"[/._-]|^[A-Za-z0-9]{20,}$", token):
+                usable_pt = width_pt - _cell_margins_pt(tbl, cell)
+                for p in cell.iterfind(".//w:p", W_NS):
+                    text, fonts = _para_text_and_fonts(
+                        p, style_sizes, default_font)
+                    for m in re.finditer(r"\S+", text):
+                        token = _is_token_like(m.group())
+                        if not token:
                             continue
-                        segments = re.split(r"(?<=[/._-])|\u200b", token)
-                        longest = max((len(s) for s in segments), default=0)
-                        if longest * 0.45 * font_pt > width_pt - 8:
-                            findings.append((
-                                "NARROW_TOKEN_COLUMN",
-                                f"token {token[:40]!r}... has an "
-                                f"unbreakable segment of {longest} chars "
-                                f"that cannot fit its {width_pt:.0f}pt "
-                                f"column at {font_pt:.0f}pt; widen the "
-                                "ID column, allow breaks at / - _ . (or "
-                                "zero-width spaces), split the register, "
-                                "or document a landscape exception — "
-                                "never shrink the font below its context"))
-                            break
+                        font_pt = max(fonts[m.start():m.end()] or [12.0])
+                        longest = max(
+                            (len(s) for s in _token_segments(token)),
+                            default=0)
+                        if longest * 0.45 * font_pt <= usable_pt:
+                            continue
+                        key = (token, round(width_pt), round(font_pt))
+                        if key in seen:
+                            continue
+                        seen.add(key)
+                        findings.append((
+                            "NARROW_TOKEN_COLUMN",
+                            f"token {token[:48]!r} has an unbreakable "
+                            f"segment of {longest} chars that cannot fit "
+                            f"its {width_pt:.0f}pt column at "
+                            f"{font_pt:.0f}pt and will break mid-token; "
+                            "insert a zero-width space after a separator "
+                            "(@ . / - _ :) so it breaks only there, or "
+                            "widen ONLY this token column minimally until "
+                            "the token fits whole / breaks at a separator "
+                            "(other columns stay at template width, "
+                            "documented as 'pengecualian lebar tabel: "
+                            "kolom <nama> karena <alasan>') — never widen "
+                            "every column and never shrink the font below "
+                            "its context"))
+
+    # Narrative paragraphs: a long hash/hex token (>=32) must sit alone
+    # on its own full-width line. Embedded in a sentence (or in a narrow
+    # indented paragraph) without a ZWSP break opportunity it splits
+    # mid-token, e.g. the last character orphaned on the next line.
+    sect = body.find("./w:sectPr", W_NS) if body is not None else None
+    page_w, margin_l, margin_r = 11906, 1440, 1440  # A4 fallback, twips
+    if sect is not None:
+        pg_sz = sect.find("./w:pgSz", W_NS)
+        pg_mar = sect.find("./w:pgMar", W_NS)
+        if pg_sz is not None:
+            page_w = _twips(pg_sz.get(f"{{{W_NS['w']}}}w", page_w))
+        if pg_mar is not None:
+            margin_l = _twips(pg_mar.get(f"{{{W_NS['w']}}}left", margin_l))
+            margin_r = _twips(pg_mar.get(f"{{{W_NS['w']}}}right", margin_r))
+    text_width_pt = (page_w - margin_l - margin_r) / 20.0
+    in_table = {id(p) for tbl in root.iterfind(".//w:tbl", W_NS)
+                for p in tbl.iterfind(".//w:p", W_NS)}
+    for p in root.iterfind(".//w:p", W_NS):
+        if id(p) in in_table:
+            continue
+        style_el = p.find("./w:pPr/w:pStyle", W_NS)
+        style_id = style_el.get(f"{{{W_NS['w']}}}val", "") \
+            if style_el is not None else ""
+        if re.match(r"(?i)heading|toc|title", style_id):
+            continue
+        text, fonts = _para_text_and_fonts(p, style_sizes, default_font)
+        ind = p.find("./w:pPr/w:ind", W_NS)
+        indent_pt = 0.0
+        if ind is not None:
+            indent_pt = (_twips(ind.get(f"{{{W_NS['w']}}}left", "0"))
+                         + _twips(ind.get(f"{{{W_NS['w']}}}right", "0"))) / 20.0
+        available_pt = text_width_pt - indent_pt
+        for m in re.finditer(r"(?:[0-9A-Fa-f]|\u200b){32,}", text):
+            word = re.search(r"\S*$", text[:m.start()]).group() + m.group() \
+                + re.match(r"\S*", text[m.end():]).group()
+            if "://" in word:
+                continue  # hash segment inside a URL, not a narrative hash
+            token = m.group().strip(ZWSP)
+            if len(token.replace(ZWSP, "")) < 32:
+                continue
+            font_pt = max(fonts[m.start():m.end()] or [12.0])
+            segments = _token_segments(token, any_zwsp=True)
+            longest = max((len(s) for s in segments), default=0)
+            rest = (text[:m.start()] + text[m.end():]).replace(ZWSP, "")
+            alone = not re.search(r"[A-Za-z0-9]", rest)
+            has_break = len(segments) > 1
+            if longest * 0.45 * font_pt > available_pt:
+                findings.append((
+                    "LONG_HASH_NARRATIVE",
+                    f"hash/hex token {token[:24]!r}... ({longest} "
+                    f"unbreakable chars) cannot fit its "
+                    f"{available_pt:.0f}pt narrative line at "
+                    f"{font_pt:.0f}pt and will break mid-token; put it "
+                    "alone on its own full-width line (no indent, no "
+                    "label/sentence around it), or add zero-width-space "
+                    "chunk breaks — never shrink the font"))
+            elif not alone and not has_break:
+                findings.append((
+                    "LONG_HASH_NARRATIVE",
+                    f"hash/hex token {token[:24]!r}... "
+                    f"({len(token)} chars) is embedded in narrative "
+                    "text without a break opportunity and can split "
+                    "mid-token on render; a long hash in narrative goes "
+                    "alone on its own full-width line"))
 
     if template:
-        filled_text = docx_to_markdown(path)
-        exception = re.search(
-            r"(?i)(pengecualian|exception)[^\n]{0,60}"
-            r"(lebar tabel|table width)|(lebar tabel|table width)"
-            r"[^\n]{0,60}(pengecualian|exception)", filled_text)
-        if not exception:
-            template_tables = {}
-            for signature, width, grid in _docx_tables(template):
-                template_tables.setdefault(signature, []).append((width, grid))
-            for signature, width, grid in _docx_tables(path):
-                candidates = template_tables.get(signature)
-                if not candidates:
-                    continue
-                t_width, t_grid = candidates.pop(0)
-                if (width, grid) != (t_width, t_grid):
-                    findings.append((
-                        "TABLE_WIDTH_DRIFT",
-                        f"table {signature[:60]!r} width/grid changed "
-                        f"from template (tblW {t_width}->{width}, grid "
-                        f"{t_grid}->{grid}); table widths follow the "
-                        "template — restore them or document an explicit "
-                        "'pengecualian lebar tabel' with its reason"))
+        exceptions = _width_exceptions(docx_to_markdown(path))
+        template_tables = {}
+        for signature, width, grid in _docx_tables(template):
+            template_tables.setdefault(signature, []).append((width, grid))
+        for signature, width, grid in _docx_tables(path):
+            candidates = template_tables.get(signature)
+            if not candidates:
+                continue
+            t_width, t_grid = candidates.pop(0)
+            if (width, grid) == (t_width, t_grid):
+                continue
+            headers = signature.split(" | ") if signature else []
+            label = signature[:60] or "(no header)"
+            if len(grid) != len(t_grid):
+                findings.append((
+                    "TABLE_WIDTH_DRIFT",
+                    f"table {label!r} column count changed from template "
+                    f"({len(t_grid)}->{len(grid)} columns, grid "
+                    f"{t_grid}->{grid}); a width exception cannot cover a "
+                    "structure change — restore the template columns"))
+                continue
+            changed = [i for i in range(len(grid)) if grid[i] != t_grid[i]]
+            named = _exception_named_columns(exceptions, headers)
+            uncovered = [i for i in changed if i not in named]
+            all_changed = len(changed) == len(grid) and len(grid) > 1
+            tblw_explained = width == t_width or (
+                changed and width is not None and t_width is not None
+                and width - t_width
+                == sum(grid[i] - t_grid[i] for i in changed))
+            if not uncovered and not all_changed and tblw_explained:
+                continue  # documented, column-scoped, goal-scoped drift
+            def col_name(i):
+                return headers[i] if i < len(headers) and headers[i] \
+                    else f"kolom {i + 1}"
+            detail = ", ".join(
+                f"{col_name(i)} {t_grid[i]}->{grid[i]}" for i in changed) \
+                or f"tblW {t_width}->{width} with unchanged grid"
+            if all_changed:
+                why = ("every column changed; widening all columns is "
+                       "forbidden — widen ONLY the token column "
+                       "minimally, other columns stay at template width")
+            elif uncovered:
+                why = ("changed column(s) not named by a documented "
+                       "exception: "
+                       + ", ".join(col_name(i) for i in uncovered)
+                       + "; an exception suppresses only the column it "
+                         "names with a reason ('pengecualian lebar "
+                         "tabel: kolom <nama> karena <alasan>')")
+            else:
+                why = (f"tblW {t_width}->{width} is not explained by the "
+                       "named column change alone")
+            findings.append((
+                "TABLE_WIDTH_DRIFT",
+                f"table {label!r} width/grid changed from template "
+                f"(tblW {t_width}->{width}, {detail}); {why}"))
     return findings
-
 
 def check_docx(path, template=None):
     return check(docx_to_markdown(path), docx=True) + \

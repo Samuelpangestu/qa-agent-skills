@@ -1,11 +1,11 @@
 ---
 name: uat-doc
 description: Generate User Acceptance Test (UAT) documentation (pre-execution plan, execution results, or final acceptance report) from the 03_UAT_REPORT v2 template, with acceptance-criteria traceability, reconciled metrics, and a stakeholder decision the agent only recommends.
-version: 1.2.1
+version: 1.2.2
 last_updated: 2026-12-23
 status: awaiting Samuel revalidation
 priority: P2
-validated_by: Samuel (v1.1.0 only; v1.2.1 not yet validated)
+validated_by: Samuel (v1.1.0 only; v1.2.2 not yet validated)
 validated_date: 2026-12-13
 ---
 
@@ -15,7 +15,7 @@ Create UAT documents from the canonical 03_UAT_REPORT v2 template
 (`docs/LINKS.md`). UAT passes only when acceptance criteria are met — not
 when the feature was merely "already tested".
 
-> **Validation status:** v1.2.1 is **awaiting Samuel revalidation**. The
+> **Validation status:** v1.2.2 is **awaiting Samuel revalidation**. The
 > earlier PASS belongs to v1.1.0; do not claim a new PASS for this version
 > until Samuel revalidates it.
 
@@ -147,18 +147,43 @@ orphan media part (embedded but referenced by nothing) must not survive.
 
 Table widths follow the template (structure map): do not widen or narrow
 an existing table's `tblW`/grid columns to make content fit. The only
-exception is an explicit documented one — write a `pengecualian lebar
-tabel: <reason>` (table width exception) note in the document/structure
-map, or the checker comparing against `--template` will flag the drift.
+exception is an explicit documented one (see token rules below) — the
+checker comparing against `--template` flags any other drift, per column.
 
-Register tables carrying ID/URL/hash tokens must not break a token
-mid-token: give the ID column enough width for its longest token at the
-context font size, let URL/hash break only at separator characters
-(`/ - _ .`, zero-width spaces may be inserted after a separator), and
-never shrink the font below its context to make a token fit. If the
-register cannot fit, split the register or use a documented landscape
-exception (see table-width exception above) instead of compressing
-columns or fonts.
+Tokens must not break mid-token on render — email/username (3.4 Test
+Accounts, 10.6 Informasi Kontak), vault references, URLs, and ID/hash
+register tokens alike. A separator alone is **not** a break opportunity:
+renderers split `akun.uji@example.invalid` or a vault path mid-segment
+when the column is narrow. Apply the remedies **in this order**:
+
+1. **Break opportunity after a separator.** Insert a zero-width space
+   (U+200B) immediately after a separator character (`@ . / - _ :`) so
+   the token can only break there — never mid-segment, and never shrink
+   the font below its context to make a token fit.
+2. **Widen only the token column, minimally.** If break opportunities
+   are not enough (or would harm copy/search of the token), widen
+   **only that one token column**, by the smallest amount that makes
+   the token fit whole or break at a separator. Every other column
+   stays exactly at template width. **Never widen all columns** (or the
+   whole table proportionally) to fix one token column — that is a
+   defect even with a documented exception.
+3. **Long hash in narrative: its own full-width line.** A hash/hex
+   token of 32+ characters in narrative text goes alone on its own
+   full-width paragraph line — no label or sentence around it, no
+   indent — so it cannot split mid-token (last character orphaned).
+   Inside a table it follows rules 1–2 like any token.
+4. **Documented exception must name column + reason and achieve its
+   goal.** Any column widened under rule 2 needs a note in the
+   document/structure map: `pengecualian lebar tabel: kolom <nama>
+   diperlebar karena <alasan>` (table width exception: column <name>
+   widened because <reason>). The checker suppresses drift **only for
+   the named column**; any other changed column is still flagged. The
+   exception is valid only if it actually achieves its goal — after
+   widening, re-render and re-run the checker: if the token still
+   breaks mid-token, the exception has failed, widen further (that
+   column only) or return to rule 1. If a register still cannot fit,
+   split the register or use a documented landscape exception instead
+   of compressing columns or fonts.
 
 Do not rename, translate, reorder, or drop headings (drift), and do not
 add new H2/H3 headings. Content without a template heading (AC
@@ -288,8 +313,11 @@ heading that shifts the template structure.
    password column and secret values, surviving template placeholders
    including SDT cover metadata, agent-decision wording, dissent
    contradictions, and Indonesian narrative; for `.docx` also orphan media
-   parts, register columns too narrow for ID/URL/hash tokens, and (with
-   `--template`) table-width drift without a documented exception.
+   parts, table columns too narrow for email/URL/vault/ID/hash tokens
+   (only a zero-width space after a separator counts as a break), long
+   hash tokens embedded in narrative instead of on their own full-width
+   line, and (with `--template`) per-column table-width drift beyond a
+   documented exception naming that column with its reason.
    Checker OK is not enough:
    also render the filled copy visually and check TOC, numbering,
    table widths, and effective bold/font sizes.
@@ -316,9 +344,13 @@ heading that shifts the template structure.
       percentage; claimed ID lengths equal the actual tokens
 - [ ] Input/dummy identity in every part (copyright, header, footer,
       cover, END OF REPORT); no orphan media part or leftover template
-      logo; table widths follow the template or carry a documented
-      `pengecualian lebar tabel`; register ID/URL/hash tokens do not break
-      mid-token and fonts are never shrunk below context
+      logo; email/URL/vault/ID/hash tokens do not break mid-token
+      (zero-width space after a separator, or only the token column
+      widened minimally — never all columns, never a shrunk font);
+      long narrative hashes sit alone on their own full-width line;
+      every width exception names its column + reason
+      (`pengecualian lebar tabel: kolom <nama> karena <alasan>`) and
+      verifiably achieves its goal on re-render
 - [ ] Labelled paragraphs bold the label only, content regular; no
       synthesised feedback category/PIC/owner — `[Needs confirmation]`
       where the input is silent
