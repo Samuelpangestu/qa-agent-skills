@@ -1,4 +1,4 @@
-"""uat-doc v1.2.4 checker regressions: one-defect fixtures vs manifest."""
+"""uat-doc v1.2.5 checker regressions: one-defect fixtures vs manifest."""
 import json
 import sys
 import tempfile
@@ -381,9 +381,14 @@ class TestUatDocFixtures(unittest.TestCase):
             marker = ('<w:p><w:r><w:t>Pengecualian lebar tabel: kolom '
                       'Metric diperlebar karena token ID dummy harus utuh.'
                       '</w:t></w:r></w:p>')
+            # Input-only (Samuel 23 Dec 2026): a documented width
+            # exception no longer excuses widening, and the meta note
+            # inside the report is itself a defect.
             excused = self._docx(tmp, table([4200, 2000], extra=marker))
-            self.assertNotIn("TABLE_WIDTH_DRIFT", {c for c, _ in
-                             docx_package_findings(excused, template=template)})
+            codes = {c for c, _ in docx_package_findings(
+                excused, template=template)}
+            self.assertIn("TABLE_WIDTH_DRIFT", codes)
+            self.assertIn("FORMAT_META_NOTE_IN_DOCUMENT", codes)
             # Exception without a named column + reason suppresses nothing.
             vague = ('<w:p><w:r><w:t>Pengecualian lebar tabel: kolom '
                      'Metric.</w:t></w:r></w:p>')
@@ -429,14 +434,15 @@ class TestUatDocFixtures(unittest.TestCase):
             self.assertTrue(drift)
             self.assertIn("nama", drift[0])
             self.assertIn("telepon", drift[0])
-            # Only Email widened, enough for the token: clean.
+            # Only Email widened: still drift under input-only, even
+            # though the token now fits (remedy is ZWSP, not widening).
             only_email = self._docx(
                 tmp, table([1500, 3000, 1500], [headers, ["Dummy", email,
                                                            "0800"]],
                            extra=marker))
             codes = {c for c, _ in docx_package_findings(
                 only_email, template=template)}
-            self.assertNotIn("TABLE_WIDTH_DRIFT", codes)
+            self.assertIn("TABLE_WIDTH_DRIFT", codes)
             self.assertNotIn("NARROW_TOKEN_COLUMN", codes)
             # Only Email widened but still too narrow: the exception
             # does not achieve its goal, NARROW_TOKEN_COLUMN remains.
@@ -446,7 +452,7 @@ class TestUatDocFixtures(unittest.TestCase):
                            extra=marker))
             codes = {c for c, _ in docx_package_findings(
                 still_narrow, template=template)}
-            self.assertNotIn("TABLE_WIDTH_DRIFT", codes)
+            self.assertIn("TABLE_WIDTH_DRIFT", codes)
             self.assertIn("NARROW_TOKEN_COLUMN", codes)
             # Column-number form of the exception also scopes correctly.
             by_number = ('<w:p><w:r><w:t>Pengecualian lebar tabel: kolom '
@@ -454,9 +460,9 @@ class TestUatDocFixtures(unittest.TestCase):
                          '</w:p>')
             numbered = self._docx(
                 tmp, table([1500, 3000, 1500], [headers], extra=by_number))
-            self.assertNotIn("TABLE_WIDTH_DRIFT", {c for c, _ in
-                             docx_package_findings(numbered,
-                                                   template=template)})
+            self.assertIn("TABLE_WIDTH_DRIFT", {c for c, _ in
+                          docx_package_findings(numbered,
+                                                template=template)})
 
     def test_docx_float_grid_widths_do_not_crash(self):
         # Exporters such as Google Docs write fractional twips inherited
@@ -670,19 +676,27 @@ class TestUatDocFixtures(unittest.TestCase):
         fields = (ROOT / "docs" / "templates" /
                   "03_UAT_REPORT-FIELDS.md").read_text(encoding="utf-8")
         for phrase in ("never synthesise a feedback category",
+                       "INPUT-ONLY",
+                       "only replaces/fills text in existing placeholders",
+                       "never change position, margins, sections, page",
+                       "Added rows only clone an existing row",
+                       "new paragraph/table is allowed only when the template has no",
+                       "clone the nearest existing",
+                       "sidecar exceptions file",
+                       "FORMAT-EXCEPTIONS.md",
+                       "never written as meta notes inside the",
+                       "FORMAT_META_NOTE_IN_DOCUMENT",
                        "Template identity is preserved exactly",
-                       "TEMPLATE_MEDIA_MISSING",
+                       "TEMPLATE_FORMAT_CHANGED",
+                       "TEMPLATE_HEADER_FOOTER_CHANGED",
                        "Never remove, replace,",
-                       "media part added during filling",
-                       "pengecualian lebar tabel",
+                       "orphan media part added",
                        "bold the label only",
                        "Count is the fraction/count only",
-                       "A separator alone is **not** a break opportunity",
+                       "separator",
                        "zero-width space",
-                       "Widen only the token column, minimally",
-                       "Never widen all columns",
-                       "its own full-width line",
-                       "must name column + reason and achieve its",
+                       "Never widen any column",
+                       "exception excuses it",
                        "Preserve the template TOC",
                        "static/manual list",
                        "TOC_FIELD_MISSING",
@@ -691,25 +705,107 @@ class TestUatDocFixtures(unittest.TestCase):
                        "never abbreviated",
                        "Log Sesi UAT (6.5) is per session",
                        "Log Eksekusi Skenario",
-                       "Ordinary (non-token) words must not break mid-word"):
+                       "Ordinary (non-token) words wrap at"):
             self.assertIn(phrase, skill)
         self.assertIn("jangan sintesis kategori/PIC", fields)
-        self.assertIn("Identitas template wajib utuh persis", fields)
+        self.assertIn("INPUT-ONLY", fields)
         for phrase in ("Token tidak boleh pecah di tengah",
-                       "jangan lebarkan semua kolom",
-                       "baris selebar",
-                       "menyebut kolom + alasan",
+                       "Jangan lebarkan kolom",
+                       "FORMAT-EXCEPTIONS.md",
+                       "bukan catatan meta di",
                        "field TOC/SDT template wajib",
                        "daftar statis/manual",
                        "menempati posisi kolom Password asal",
                        "jangan disingkat",
                        "Log Eksekusi",
-                       "Kata biasa (non-token) juga tidak boleh pecah"):
+                       "Kata biasa"):
             self.assertIn(phrase, fields)
+
+    def test_input_only_format_preservation(self):
+        # Samuel 23 Dec 2026: agent only fills text; position, font
+        # size, alignment, spacing, numbering, table width/position,
+        # header/footer must not change. Added rows/blocks clone
+        # existing format; added blocks need a sidecar exception.
+        para = ('<w:p><w:pPr><w:jc w:val="both"/></w:pPr>'
+                '<w:r><w:rPr><w:sz w:val="24"/></w:rPr>'
+                '<w:t>{}</w:t></w:r></w:p>')
+        table = ('<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="dxa"/>'
+                 '</w:tblPr><w:tblGrid><w:gridCol w:w="2500"/>'
+                 '<w:gridCol w:w="2500"/></w:tblGrid>{}</w:tbl>')
+        row = ('<w:tr><w:tc>{}</w:tc><w:tc>{}</w:tc></w:tr>')
+        sect = ('<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>'
+                '<w:pgMar w:left="1440" w:right="1440"/></w:sectPr>')
+        styles = ('<?xml version="1.0"?><w:styles xmlns:w="http://schemas.'
+                  'openxmlformats.org/wordprocessingml/2006/main"/>')
+        with tempfile.TemporaryDirectory() as tmp:
+            template = Path(tmp) / "template.docx"
+            body = (para.format("[Nama]") +
+                    table.format(row.format(para.format("Role"),
+                                            para.format("[Nama]"))) + sect)
+            with zipfile.ZipFile(template, "w") as zf:
+                zf.writestr("word/document.xml",
+                            '<?xml version="1.0"?><w:document xmlns:w="http://'
+                            'schemas.openxmlformats.org/wordprocessingml/'
+                            '2006/main"><w:body>' + body +
+                            '</w:body></w:document>')
+                zf.writestr("word/styles.xml", styles)
+
+            def codes(body, extra=None, exceptions=None):
+                filled = self._docx(tmp, body, extra or
+                                    {"word/styles.xml": styles})
+                return {c for c, _ in docx_package_findings(
+                    filled, template=template,
+                    format_exceptions=exceptions)}
+
+            filled_body = (para.format("Dummy") +
+                           table.format(row.format(para.format("Role"),
+                                                   para.format("Dummy"))) +
+                           sect)
+            # Pure text fill: clean.
+            self.assertNotIn("TEMPLATE_FORMAT_CHANGED", codes(filled_body))
+            # Font size changed: flagged.
+            bigger = filled_body.replace('w:val="24"', 'w:val="28"', 1)
+            self.assertIn("TEMPLATE_FORMAT_CHANGED", codes(bigger))
+            # Alignment changed: flagged.
+            centered = filled_body.replace('w:val="both"',
+                                           'w:val="center"', 1)
+            self.assertIn("TEMPLATE_FORMAT_CHANGED", codes(centered))
+            # Margin changed: flagged.
+            margin = filled_body.replace('w:left="1440"', 'w:left="720"')
+            self.assertIn("TEMPLATE_FORMAT_CHANGED", codes(margin))
+            # Styles part rewritten: flagged.
+            self.assertIn("TEMPLATE_FORMAT_CHANGED", codes(
+                filled_body, {"word/styles.xml": styles + "<!--x-->"}))
+            # Cloned added row: clean without exception.
+            cloned_row = (para.format("Dummy") + table.format(
+                row.format(para.format("Role"), para.format("Dummy")) +
+                row.format(para.format("Role"), para.format("Dummy2"))) +
+                sect)
+            self.assertNotIn("TEMPLATE_FORMAT_CHANGED", codes(cloned_row))
+            # Added cloned paragraph without sidecar exception: flagged;
+            # with documented exception: clean.
+            added = para.format("Dummy") + para.format("Baru") + \
+                table.format(row.format(para.format("Role"),
+                                        para.format("Dummy"))) + sect
+            self.assertIn("TEMPLATE_FORMAT_CHANGED", codes(added))
+            exc = Path(tmp) / "FORMAT-EXCEPTIONS.md"
+            exc.write_text("- 1x paragraf register dummy karena template "
+                           "tidak punya wadah, clone paragraf body.\n",
+                           encoding="utf-8")
+            self.assertNotIn("TEMPLATE_FORMAT_CHANGED",
+                             codes(added, exceptions=str(exc)))
+            # Added paragraph with new format: flagged even documented.
+            new_fmt = para.format("Dummy") + \
+                para.format("Baru").replace('w:val="24"', 'w:val="20"') + \
+                table.format(row.format(para.format("Role"),
+                                        para.format("Dummy"))) + sect
+            self.assertIn("TEMPLATE_FORMAT_CHANGED",
+                          codes(new_fmt, exceptions=str(exc)))
+
 
     def test_skill_version_awaiting_revalidation(self):
         skill = (ROOT / "skills" / "uat-doc" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("version: 1.2.4", skill)
+        self.assertIn("version: 1.2.5", skill)
         self.assertIn("awaiting Samuel revalidation", skill)
         self.assertNotIn("status: PASS", skill)
 

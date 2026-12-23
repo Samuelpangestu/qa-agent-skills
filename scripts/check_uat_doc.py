@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate a UAT report (template 03_UAT_REPORT v2) against uat-doc v1.2.4 rules.
+"""Validate a UAT report (template 03_UAT_REPORT v2) against uat-doc v1.2.5 rules.
 
 Checks canonical headings/order, execution arithmetic (pass rate =
 Passed / Total in-scope scenarios), narrative metric claims reconciled
@@ -26,15 +26,27 @@ separator alone is not a render break opportunity; only a zero-width
 space after a separator @ . / - _ : counts), and long hash/hex tokens
 embedded in narrative instead of on their own full-width line. With
 --template TEMPLATE.docx, the Test Accounts Referensi/Tujuan order is
-taken from the template Password/Tujuan positions, and table widths
-(tblW/grid) of the filled copy are compared against the template per
-column; a documented exception
-("pengecualian lebar tabel" / "table width exception") suppresses only
-the column(s) it names with a reason, never a whole-table widening.
+taken from the template Password/Tujuan positions, and INPUT-ONLY
+format preservation is enforced (Samuel, 23 Dec 2026): the agent only
+fills text into existing placeholders/paragraphs/cells and must not
+change position, margins, sections, page breaks, styles, font
+family/size, bold/italic, alignment, spacing, indent, numbering, table
+width/position, or header/footer/logo. Format parts (styles, numbering,
+theme, fonts, settings, header/footer, media) and section properties
+must be byte-/XML-identical to the template; existing paragraph/table
+format fingerprints must survive in order; added rows must clone an
+existing row exactly; an added paragraph/table is allowed only when the
+template has no container for the content, must clone the nearest
+existing format exactly, and must be recorded in a sidecar exceptions
+file (--format-exceptions), never as a meta note inside the report.
+Table width/grid drift is never excused: widening a column to fit a
+token is a defect; use zero-width-space break opportunities instead.
 
-Usage: python3 scripts/check_uat_doc.py [--template TEMPLATE.docx] FILE [FILE ...]
+Usage: python3 scripts/check_uat_doc.py [--template TEMPLATE.docx]
+       [--format-exceptions EXCEPTIONS.md] FILE [FILE ...]
 Exit 0 when no findings, 1 otherwise. Findings print as CODE: message.
 """
+import difflib
 import posixpath
 import re
 import sys
@@ -1028,7 +1040,293 @@ def _docx_template_account_order(template):
     return None
 
 
-def docx_package_findings(path, template=None):
+# --- Input-only format preservation (Samuel, 23 Dec 2026) -------------
+# The agent only fills text. Format fingerprints ignore the text itself
+# (and editor bookkeeping attributes) so a pure text fill compares
+# equal, while any change to position/style/font/alignment/spacing/
+# indent/numbering/table geometry changes the fingerprint.
+
+_FORMAT_PARTS_EXEMPT_PREFIXES = ("docProps/",)
+_FORMAT_PARTS_EXEMPT = {"word/document.xml", "[Content_Types].xml"}
+
+
+def _canon(el):
+    """Canonical XML of a format element (pPr/rPr/tblPr/tcPr/trPr/
+    sectPr/sdtPr), ignoring rsid/paraId/textId bookkeeping attrs."""
+    if el is None:
+        return ""
+    parts = []
+
+    def walk(node):
+        attrs = sorted(
+            (k, v) for k, v in node.attrib.items()
+            if not re.search(r"(rsid|paraId|textId)$", k))
+        parts.append("<" + node.tag + "".join(
+            f' {k}="{v}"' for k, v in attrs) + ">")
+        for child in node:
+            walk(child)
+        parts.append("</" + node.tag + ">")
+
+    walk(el)
+    return "".join(parts)
+
+
+def _para_fp(p):
+    """Paragraph format fingerprint: pPr + consecutive-distinct run rPr
+    sequence (splitting/merging runs with identical rPr is a pure text
+    edit and stays equal; any font/bold/italic change differs)."""
+    rprs = []
+    for run in p.iterfind(".//w:r", W_NS):
+        fp = _canon(run.find("./w:rPr", W_NS))
+        if not rprs or rprs[-1] != fp:
+            rprs.append(fp)
+    return ("p", _canon(p.find("./w:pPr", W_NS)), tuple(rprs))
+
+
+def _table_fp(tbl):
+    return ("tbl", _canon(tbl.find("./w:tblPr", W_NS)),
+            _canon(tbl.find("./w:tblGrid", W_NS)))
+
+
+def _row_fp(tr):
+    cells = []
+    for tc in tr.findall("./w:tc", W_NS):
+        paras = tuple(_para_fp(p) for p in tc.findall("./w:p", W_NS))
+        cells.append((_canon(tc.find("./w:tcPr", W_NS)), paras))
+    return (_canon(tr.find("./w:trPr", W_NS)), tuple(cells))
+
+
+def _body_blocks(root):
+    """Top-level body blocks in order, flattening SDT content controls
+    (cover metadata, TOC) so their inner paragraphs/tables are checked
+    in position. Section properties are compared separately."""
+    body = root.find("w:body", W_NS)
+    blocks = []
+
+    def add(el):
+        tag = el.tag.rsplit("}", 1)[-1]
+        if tag == "p":
+            blocks.append(("p", _para_fp(el), el))
+        elif tag == "tbl":
+            blocks.append(("tbl", _table_fp(el), el))
+        elif tag == "sdt":
+            content = el.find("./w:sdtContent", W_NS)
+            if content is not None:
+                for child in content:
+                    add(child)
+
+    if body is not None:
+        for child in body:
+            if child.tag.rsplit("}", 1)[-1] != "sectPr":
+                add(child)
+    return blocks
+
+
+def _block_preview(el):
+    text = "".join(t.text or "" for t in el.iterfind(".//w:t", W_NS))
+    return re.sub(r"\s+", " ", text).strip()[:60] or "(empty)"
+
+
+def _exceptions_count(path):
+    """Documented added-block exceptions from a sidecar file: each
+    '- ' bullet counts once, or N times with a leading 'Nx'."""
+    if not path:
+        return 0
+    total = 0
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line.startswith(("- ", "* ")):
+                continue
+            m = re.match(r"[-*]\s*(\d+)\s*x\b", line)
+            total += int(m.group(1)) if m else 1
+    return total
+
+
+def _template_format_findings(path, template, format_exceptions=None):
+    """INPUT-ONLY: format must be identical to the template. Only text
+    may change; added rows clone an existing row; added paragraphs/
+    tables clone the nearest existing format and need a documented
+    sidecar exception (template has no container for the content)."""
+    findings = []
+    with zipfile.ZipFile(template) as tz, zipfile.ZipFile(path) as zf:
+        t_names, f_names = set(tz.namelist()), set(zf.namelist())
+        for name in sorted(t_names):
+            if name in _FORMAT_PARTS_EXEMPT or name.endswith(".rels") or \
+                    name.startswith(_FORMAT_PARTS_EXEMPT_PREFIXES):
+                continue
+            if name not in f_names:
+                code = ("TEMPLATE_HEADER_FOOTER_MISSING"
+                        if re.fullmatch(r"word/(header|footer)\d+\.xml", name)
+                        else "TEMPLATE_MEDIA_MISSING"
+                        if name.startswith("word/media/")
+                        else "TEMPLATE_FORMAT_CHANGED")
+                findings.append((code,
+                                 f"template part {name} is missing from "
+                                 "the filled copy; input-only rule: only "
+                                 "text may change, every format part "
+                                 "(styles/numbering/theme/fonts/settings/"
+                                 "header/footer/media) stays exactly as "
+                                 "in the original template"))
+            elif tz.read(name) != zf.read(name):
+                code = ("TEMPLATE_HEADER_FOOTER_CHANGED"
+                        if re.fullmatch(r"word/(header|footer)\d+\.xml", name)
+                        else "TEMPLATE_MEDIA_CHANGED"
+                        if name.startswith("word/media/")
+                        else "TEMPLATE_FORMAT_CHANGED")
+                findings.append((code,
+                                 f"template part {name} differs from the "
+                                 "original template; input-only rule: "
+                                 "only text may change -- do not resave "
+                                 "through an editor that rewrites format "
+                                 "parts, restore the template part "
+                                 "byte-identical"))
+        for name in sorted(f_names - t_names):
+            if name.endswith(".rels") or \
+                    name.startswith(_FORMAT_PARTS_EXEMPT_PREFIXES) or \
+                    name.startswith("word/media/"):
+                continue
+            findings.append(("TEMPLATE_FORMAT_CHANGED",
+                             f"part {name} was added during filling; "
+                             "input-only rule: no new format parts"))
+        t_root = ET.fromstring(tz.read("word/document.xml"))
+        f_root = ET.fromstring(zf.read("word/document.xml"))
+
+    # Section properties: margins, page size, header/footer refs,
+    # columns -- identical, in order.
+    t_sect = [_canon(e) for e in t_root.iterfind(".//w:sectPr", W_NS)]
+    f_sect = [_canon(e) for e in f_root.iterfind(".//w:sectPr", W_NS)]
+    if t_sect != f_sect:
+        findings.append(("TEMPLATE_FORMAT_CHANGED",
+                         "section properties (margins/page/columns/"
+                         "header-footer references) differ from the "
+                         "template; input-only rule: position, margins "
+                         "and sections must not change"))
+
+    # Meta notes about formatting never belong inside the report.
+    for p in f_root.iterfind(".//w:p", W_NS):
+        text = "".join(t.text or "" for t in p.iterfind(".//w:t", W_NS))
+        if re.search(r"(?i)(catatan|pengecualian)\s+lebar\s+tabel|"
+                     r"table\s+width\s+(note|exception)", text):
+            findings.append(("FORMAT_META_NOTE_IN_DOCUMENT",
+                             "formatting meta note inside the report "
+                             f"({_block_preview(p)!r}); record added-block "
+                             "exceptions in the sidecar exceptions file, "
+                             "never as a note in the document, and never "
+                             "widen a table column"))
+            break
+
+    buckets = {}
+
+    def bucket(key, example):
+        buckets.setdefault(key, []).append(example)
+
+    t_blocks = _body_blocks(t_root)
+    f_blocks = _body_blocks(f_root)
+    t_para_fps = {_para_fp(p) for p in t_root.iterfind(".//w:p", W_NS)}
+    t_tables = [el for kind, _fp, el in t_blocks if kind == "tbl"]
+    t_table_rows = {id(tbl): [_row_fp(tr)
+                              for tr in tbl.findall("./w:tr", W_NS)]
+                    for tbl in t_tables}
+
+    def check_matched_table(t_tbl, f_tbl):
+        t_rows = t_table_rows[id(t_tbl)]
+        f_rows = [_row_fp(tr) for tr in f_tbl.findall("./w:tr", W_NS)]
+        # Template rows must survive in order (subsequence); every
+        # other filled row must clone a template row of this table.
+        ti = 0
+        for fp in f_rows:
+            if ti < len(t_rows) and fp == t_rows[ti]:
+                ti += 1
+            elif fp not in t_rows:
+                bucket("row-not-clone", _block_preview(f_tbl))
+                return
+        if ti < len(t_rows):
+            bucket("row-removed", _block_preview(t_tbl))
+
+    def check_added_block(kind, fp, el):
+        if kind == "p":
+            if fp not in t_para_fps:
+                bucket("added-para-not-clone", _block_preview(el))
+            return
+        for t_tbl in t_tables:
+            if _table_fp(t_tbl) == fp:
+                t_rows = t_table_rows[id(t_tbl)]
+                bad = [tr for tr in el.findall("./w:tr", W_NS)
+                       if _row_fp(tr) not in t_rows]
+                if bad:
+                    bucket("added-table-row-not-clone",
+                           _block_preview(el))
+                return
+        bucket("added-table-not-clone", _block_preview(el))
+
+    matcher = difflib.SequenceMatcher(
+        a=[fp for _k, fp, _e in t_blocks],
+        b=[fp for _k, fp, _e in f_blocks], autojunk=False)
+    added = 0
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == "equal":
+            for (tk, _tf, t_el), (fk, _ff, f_el) in zip(
+                    t_blocks[i1:i2], f_blocks[j1:j2]):
+                if tk == "tbl":
+                    check_matched_table(t_el, f_el)
+        elif tag == "insert":
+            for kind, fp, el in f_blocks[j1:j2]:
+                added += 1
+                check_added_block(kind, fp, el)
+        elif tag == "delete":
+            for kind, _fp, el in t_blocks[i1:i2]:
+                bucket("block-removed", f"{kind} {_block_preview(el)}")
+        else:  # replace: format of existing block(s) changed
+            for i in range(i1, i2):
+                bucket("block-format-changed",
+                       f"{t_blocks[i][0]} "
+                       f"{_block_preview(t_blocks[i][2])}")
+            added += max(0, (j2 - j1) - (i2 - i1))
+    bucket_messages = {
+        "block-format-changed":
+            "existing block(s) changed format from template (position/"
+            "style/font family/size/bold/italic/alignment/spacing/"
+            "indent/numbering/table width-position); only fill text",
+        "block-removed":
+            "template block(s) removed or moved; existing paragraphs/"
+            "tables stay in place, only their text is filled",
+        "row-not-clone":
+            "added/changed table row(s) do not clone an existing row "
+            "of that table exactly; added rows only clone, text only",
+        "row-removed":
+            "table(s) lost template row(s); rows are never removed or "
+            "reformatted",
+        "added-para-not-clone":
+            "added paragraph(s) do not clone an existing template "
+            "paragraph format exactly; clone the nearest existing format",
+        "added-table-not-clone":
+            "added table(s) do not clone a template table exactly "
+            "(tblPr + tblGrid); never a new width or position",
+        "added-table-row-not-clone":
+            "added table(s) have row(s) that do not clone a row of the "
+            "source template table exactly",
+    }
+    for key, examples in buckets.items():
+        findings.append((
+            "TEMPLATE_FORMAT_CHANGED",
+            f"{len(examples)}x {bucket_messages[key]}. Examples: "
+            + "; ".join(repr(e) for e in examples[:3])))
+    documented = _exceptions_count(format_exceptions)
+    if added > documented:
+        findings.append((
+            "TEMPLATE_FORMAT_CHANGED",
+            f"{added} added paragraph/table block(s) vs {documented} "
+            "documented exception(s); an added block is allowed only "
+            "when the template has no container for the content, must "
+            "clone the nearest existing format exactly, and must be "
+            "recorded in the sidecar exceptions file "
+            "(--format-exceptions), one '- ' bullet per block or "
+            "'- Nx ...' for N cloned blocks"))
+    return findings
+
+
+def docx_package_findings(path, template=None, format_exceptions=None):
     """Package-level .docx checks: missing TOC field, orphan media,
     table columns too
     narrow for email/URL/vault/ID/hash tokens, long hash tokens embedded
@@ -1182,14 +1480,11 @@ def docx_package_findings(path, template=None):
                             f"its {width_pt:.0f}pt column at "
                             f"{font_pt:.0f}pt and will break mid-token; "
                             "insert a zero-width space after a separator "
-                            "(@ . / - _ :) so it breaks only there, or "
-                            "widen ONLY this token column minimally until "
-                            "the token fits whole / breaks at a separator "
-                            "(other columns stay at template width, "
-                            "documented as 'pengecualian lebar tabel: "
-                            "kolom <nama> karena <alasan>') — never widen "
-                            "every column and never shrink the font below "
-                            "its context"))
+                            "(@ . / - _ :) so it breaks only there (hash: "
+                            "zero-width-space chunks) — input-only rule: "
+                            "never widen any column, never change table "
+                            "width/position, and never shrink the font "
+                            "below its context"))
 
     # Narrative paragraphs: a long hash/hex token (>=32) must sit alone
     # on its own full-width line. Embedded in a sentence (or in a narrow
@@ -1257,7 +1552,9 @@ def docx_package_findings(path, template=None):
                     "alone on its own full-width line"))
 
     if template:
-        exceptions = _width_exceptions(docx_to_markdown(path))
+        # Table width/grid drift is NEVER excused (input-only rule):
+        # widening a column to fit a token changes table width/
+        # position. Remedy is a zero-width-space break opportunity.
         template_tables = {}
         for signature, width, grid in _docx_tables(template):
             template_tables.setdefault(signature, []).append((width, grid))
@@ -1270,55 +1567,33 @@ def docx_package_findings(path, template=None):
                 continue
             headers = signature.split(" | ") if signature else []
             label = signature[:60] or "(no header)"
-            if len(grid) != len(t_grid):
-                findings.append((
-                    "TABLE_WIDTH_DRIFT",
-                    f"table {label!r} column count changed from template "
-                    f"({len(t_grid)}->{len(grid)} columns, grid "
-                    f"{t_grid}->{grid}); a width exception cannot cover a "
-                    "structure change — restore the template columns"))
-                continue
-            changed = [i for i in range(len(grid)) if grid[i] != t_grid[i]]
-            named = _exception_named_columns(exceptions, headers)
-            uncovered = [i for i in changed if i not in named]
-            all_changed = len(changed) == len(grid) and len(grid) > 1
-            tblw_explained = width == t_width or (
-                changed and width is not None and t_width is not None
-                and width - t_width
-                == sum(grid[i] - t_grid[i] for i in changed))
-            if not uncovered and not all_changed and tblw_explained:
-                continue  # documented, column-scoped, goal-scoped drift
+            changed = [i for i in range(min(len(grid), len(t_grid)))
+                       if grid[i] != t_grid[i]]
             def col_name(i):
                 return headers[i] if i < len(headers) and headers[i] \
                     else f"kolom {i + 1}"
             detail = ", ".join(
                 f"{col_name(i)} {t_grid[i]}->{grid[i]}" for i in changed) \
-                or f"tblW {t_width}->{width} with unchanged grid"
-            if all_changed:
-                why = ("every column changed; widening all columns is "
-                       "forbidden — widen ONLY the token column "
-                       "minimally, other columns stay at template width")
-            elif uncovered:
-                why = ("changed column(s) not named by a documented "
-                       "exception: "
-                       + ", ".join(col_name(i) for i in uncovered)
-                       + "; an exception suppresses only the column it "
-                         "names with a reason ('pengecualian lebar "
-                         "tabel: kolom <nama> karena <alasan>')")
-            else:
-                why = (f"tblW {t_width}->{width} is not explained by the "
-                       "named column change alone")
+                or f"tblW {t_width}->{width} / columns " \
+                   f"{len(t_grid)}->{len(grid)}"
             findings.append((
                 "TABLE_WIDTH_DRIFT",
                 f"table {label!r} width/grid changed from template "
-                f"(tblW {t_width}->{width}, {detail}); {why}"))
+                f"(tblW {t_width}->{width}, {detail}); input-only "
+                "rule: table width/position must not change and no "
+                "exception excuses widening -- restore the template "
+                "grid and use zero-width-space break opportunities "
+                "for long tokens"))
+        findings.extend(_template_format_findings(
+            path, template, format_exceptions=format_exceptions))
     return findings
 
-def check_docx(path, template=None):
+def check_docx(path, template=None, format_exceptions=None):
     order = _docx_template_account_order(template) if template else None
     return check(docx_to_markdown(path), docx=True,
                  account_order=order or ("referensi", "tujuan")) + \
-        docx_package_findings(path, template=template)
+        docx_package_findings(path, template=template,
+                              format_exceptions=format_exceptions)
 
 
 def main(argv):
@@ -1326,6 +1601,7 @@ def main(argv):
         print(__doc__)
         return 0
     template = None
+    format_exceptions = None
     paths = []
     i = 0
     while i < len(argv):
@@ -1334,6 +1610,12 @@ def main(argv):
             i += 2
         elif argv[i].startswith("--template="):
             template = argv[i].split("=", 1)[1]
+            i += 1
+        elif argv[i] == "--format-exceptions" and i + 1 < len(argv):
+            format_exceptions = argv[i + 1]
+            i += 2
+        elif argv[i].startswith("--format-exceptions="):
+            format_exceptions = argv[i].split("=", 1)[1]
             i += 1
         else:
             paths.append(argv[i])
@@ -1344,7 +1626,8 @@ def main(argv):
     bad = 0
     for path in paths:
         if path.lower().endswith(".docx"):
-            findings = check_docx(path, template=template)
+            findings = check_docx(path, template=template,
+                                      format_exceptions=format_exceptions)
         else:
             with open(path, encoding="utf-8") as fh:
                 findings = check(fh.read())

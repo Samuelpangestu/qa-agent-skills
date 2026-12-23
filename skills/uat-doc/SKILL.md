@@ -1,11 +1,11 @@
 ---
 name: uat-doc
 description: Generate User Acceptance Test (UAT) documentation (pre-execution plan, execution results, or final acceptance report) from the 03_UAT_REPORT v2 template, with acceptance-criteria traceability, reconciled metrics, and a stakeholder decision the agent only recommends.
-version: 1.2.4
+version: 1.2.5
 last_updated: 2026-12-23
 status: awaiting Samuel revalidation
 priority: P2
-validated_by: Samuel (v1.1.0 only; v1.2.4 not yet validated)
+validated_by: Samuel (v1.1.0 only; v1.2.5 not yet validated)
 validated_date: 2026-12-13
 ---
 
@@ -15,7 +15,7 @@ Create UAT documents from the canonical 03_UAT_REPORT v2 template
 (`docs/LINKS.md`). UAT passes only when acceptance criteria are met — not
 when the feature was merely "already tested".
 
-> **Validation status:** v1.2.4 is **awaiting Samuel revalidation**. The
+> **Validation status:** v1.2.5 is **awaiting Samuel revalidation**. The
 > earlier PASS belongs to v1.1.0; do not claim a new PASS for this version
 > until Samuel revalidates it.
 
@@ -130,23 +130,47 @@ conservatively when a `.docx` has DAFTAR ISI but no TOC field). Do not synthesis
 video per scenario when only a session-recording folder was given, extra
 test steps, or splitting one feedback item into new priorities/actions).
 
-Preserve formatting by cloning the paragraph, run, list, or table-cell
-formatting of the same context. New text must use the same font family and
-font size as its context (cover, heading, body, bullet, caption/list, table
-header, table cell, header, footer); never introduce a different size or
-family, and use bold/italic only where the template context does. In a
-labelled paragraph (`Kondisi 1: ...`, `Catatan: ...`) bold the label only;
-the content after the colon stays regular in its context font — never bold
-the whole paragraph. Added
-rows and repeated scenario blocks clone the formatting of the equivalent
-existing row/block. Added tables must have table width equal to the sum
-of their grid columns so columns are not compressed on render; repeated
-numbered blocks (for example test steps per scenario) restart numbering
-per block instead of running across scenarios. Verify effective formatting
-on a visual render, not only style definitions: a heading style can say
-bold while every run overrides it with bold off, and template numbering
-can render wrong chapter numbers — report or fix such deviations instead
-of silently inheriting them.
+**INPUT-ONLY — the agent only fills text (Samuel, 23 Dec 2026).**
+The agent only replaces/fills text in existing placeholders, paragraphs,
+and cells. It must **never change position, margins, sections, page
+breaks, styles, font family/size, bold/italic, alignment, spacing,
+indent, numbering, table width/position, or header/footer/logo**.
+Concretely:
+
+- Existing paragraphs/tables stay in place, in order, with their exact
+  paragraph/run/table/cell format. Fill their text only. A labelled
+  paragraph (`Kondisi 1: ...`) keeps the template's own label/content
+  run formatting — never bold the whole paragraph, never restyle it.
+- **Added rows only clone an existing row** of the same table with
+  format persis (row/cell/paragraph/run properties identical), text
+  only, when data exceeds the template rows.
+- **A new paragraph/table is allowed only when the template has no
+  container** for that content (e.g. traceability register, evidence
+  register, log, bug statistics, repeated scenario blocks beyond the
+  template's scenario pattern). It must **clone the nearest existing
+  format exactly** — same paragraph properties and run font/bold/
+  italic/alignment/spacing/indent/numbering, or the source table's
+  exact table properties and grid — and be **recorded as an exception
+  in a sidecar exceptions file** (`FORMAT-EXCEPTIONS.md`, one `- `
+  bullet per added block or `- Nx ...` for N cloned blocks, naming
+  the content, why the template has no container, and the cloned
+  source). Exceptions are **never written as meta notes inside the
+  report** — a "catatan/pengecualian lebar tabel" paragraph in the
+  document is a defect (`FORMAT_META_NOTE_IN_DOCUMENT`).
+- Never resave through an editor/tool that rewrites format parts
+  (styles, numbering, theme, fonts, settings, header/footer, media):
+  those parts, and the section properties, must remain byte-/XML-
+  identical to the template. Edit the document content only; if a
+  tool rewrote a format part, restore the template part identical
+  before delivering. Repeated numbered blocks (test steps per
+  scenario) restart per block without touching numbering definitions:
+  if the template numbering cannot restart on its own, type the step
+  numbers as text in a cloned body paragraph and record the exception
+  — never edit numbering.xml.
+- Verify effective formatting on a visual render, not only style
+  definitions, and report inherited template defects (cover table
+  overflow, narrow template tables) instead of silently fixing them:
+  fixing template format is a template change, not filling.
 
 **Template identity is preserved exactly.** Copy the original template
 and fill that copy in place: the template logo (cover and header),
@@ -157,59 +181,32 @@ fields/placeholders and document content change. Never remove, replace,
 or rebrand the template logo/media/copyright/header/footer unless the
 input explicitly orders rebranding. The input/dummy identity applies to
 the filled fields and content, not to template branding. With
-`--template`, the checker fails (`TEMPLATE_MEDIA_MISSING`,
+`--template`, the checker fails (`TEMPLATE_FORMAT_CHANGED`,
+`TEMPLATE_HEADER_FOOTER_CHANGED`, `TEMPLATE_MEDIA_MISSING`,
 `TEMPLATE_MEDIA_CHANGED`, `TEMPLATE_LOGO_REFERENCE_MISSING`,
-`TEMPLATE_HEADER_FOOTER_MISSING`) when a template media part, logo
-image reference, or header/footer part is lost or altered. An orphan
-media part added during filling must not survive; template media is
-never orphan cleanup.
-
-Table widths follow the template (structure map): do not widen or narrow
-an existing table's `tblW`/grid columns to make content fit. The only
-exception is an explicit documented one (see token rules below) — the
-checker comparing against `--template` flags any other drift, per column.
+`TEMPLATE_HEADER_FOOTER_MISSING`, `TABLE_WIDTH_DRIFT`) when any format
+part, section property, existing block/row format, or table width/grid
+differs from the template, when an added block does not clone an
+existing format exactly, or when added blocks exceed the documented
+sidecar exceptions (`--format-exceptions`). An orphan media part added
+during filling must not survive; template media is never orphan
+cleanup.
 
 Tokens must not break mid-token on render — email/username (3.4 Test
 Accounts, 10.6 Informasi Kontak), vault references, URLs, and ID/hash
-register tokens alike. A separator alone is **not** a break opportunity:
-renderers split `akun.uji@example.invalid` or a vault path mid-segment
-when the column is narrow. Apply the remedies **in this order**:
-
-1. **Break opportunity after a separator.** Insert a zero-width space
-   (U+200B) immediately after a separator character (`@ . / - _ :`) so
-   the token can only break there — never mid-segment, and never shrink
-   the font below its context to make a token fit.
-2. **Widen only the token column, minimally.** If break opportunities
-   are not enough (or would harm copy/search of the token), widen
-   **only that one token column**, by the smallest amount that makes
-   the token fit whole or break at a separator. Every other column
-   stays exactly at template width. **Never widen all columns** (or the
-   whole table proportionally) to fix one token column — that is a
-   defect even with a documented exception.
-3. **Long hash in narrative: its own full-width line.** A hash/hex
-   token of 32+ characters in narrative text goes alone on its own
-   full-width paragraph line — no label or sentence around it, no
-   indent — so it cannot split mid-token (last character orphaned).
-   Inside a table it follows rules 1–2 like any token.
-4. **Documented exception must name column + reason and achieve its
-   goal.** Any column widened under rule 2 needs a note in the
-   document/structure map: `pengecualian lebar tabel: kolom <nama>
-   diperlebar karena <alasan>` (table width exception: column <name>
-   widened because <reason>). The checker suppresses drift **only for
-   the named column**; any other changed column is still flagged. The
-   exception is valid only if it actually achieves its goal — after
-   widening, re-render and re-run the checker: if the token still
-   breaks mid-token, the exception has failed, widen further (that
-   column only) or return to rule 1. If a register still cannot fit,
-   split the register or use a documented landscape exception instead
-   of compressing columns or fonts.
-
-Ordinary (non-token) words must not break mid-word in a narrow column
-either: let text wrap at spaces, and if a single word still cannot fit,
-widen only that column minimally (documented exception as above) —
-never abbreviate the content to make it fit and never shrink the font.
-This is an authoring/render-check rule; the checker does not flag it
-mechanically (generic word-length checks false-positive on headers).
+register tokens alike — **without changing any format**: a separator
+alone is **not** a break opportunity, so insert a zero-width space
+(U+200B) immediately after a separator character (`@ . / - _ :`) so
+the token can only break there; a long hash gets zero-width-space
+chunk breaks (every 8–16 chars) inside its existing cell/paragraph.
+**Never widen any column** (widening to fit a token is a defect, no
+exception excuses it), never shrink the font, never abbreviate the
+content. A long hash in narrative goes alone on its own line cloned
+from the nearest body paragraph, recorded as an exception if the
+template has no such paragraph. Ordinary (non-token) words wrap at
+spaces inside the existing column width; if a single word still
+cannot fit, that is an inherited template-width defect to report —
+never a reason to change the width, abbreviate, or shrink the font.
 
 Do not rename, translate, reorder, or drop headings (drift), and do not
 add new H2/H3 headings. Content without a template heading (AC
@@ -338,8 +335,9 @@ heading that shifts the template structure.
 
    ```bash
    python3 scripts/check_uat_doc.py <uat-report.md|.docx>
-   # filled .docx copy: also compare table widths against the template
-   python3 scripts/check_uat_doc.py --template <template.docx> <filled.docx>
+   # filled .docx copy: input-only format vs template + sidecar exceptions
+   python3 scripts/check_uat_doc.py --template <template.docx> \
+       --format-exceptions FORMAT-EXCEPTIONS.md <filled.docx>
    ```
 
    The checker validates canonical headings/order, mode discipline,
@@ -356,14 +354,17 @@ heading that shifts the template structure.
    including SDT cover metadata, agent-decision wording, dissent
    contradictions, and Indonesian narrative; for `.docx` also orphan
    media parts added during filling and (with `--template`) template
-   media/logo/header/footer preservation (`TEMPLATE_MEDIA_MISSING`,
+   input-only format preservation (`TEMPLATE_FORMAT_CHANGED`,
+   `TEMPLATE_HEADER_FOOTER_CHANGED`, `TEMPLATE_MEDIA_MISSING`,
    `TEMPLATE_MEDIA_CHANGED`, `TEMPLATE_LOGO_REFERENCE_MISSING`,
-   `TEMPLATE_HEADER_FOOTER_MISSING` — the original template logo,
-   branding, copyright, header, and footer must survive exactly), table columns too narrow for email/URL/vault/ID/hash tokens
-   (only a zero-width space after a separator counts as a break), long
-   hash tokens embedded in narrative instead of on their own full-width
-   line, and (with `--template`) per-column table-width drift beyond a
-   documented exception naming that column with its reason, and a
+   `TEMPLATE_HEADER_FOOTER_MISSING`, `TABLE_WIDTH_DRIFT`,
+   `FORMAT_META_NOTE_IN_DOCUMENT` — format parts, sections, existing
+   block/row format, and table width/position identical to template;
+   added rows/blocks clone existing format exactly and added blocks
+   are documented in the sidecar exceptions file), table columns too
+   narrow for email/URL/vault/ID/hash tokens (only a zero-width space
+   after a separator counts as a break; widening is never the remedy),
+   long hash tokens embedded in narrative, and a
    missing TOC field (`TOC_FIELD_MISSING`: template TOC field/SDT
    replaced by a static Daftar Isi, or DAFTAR ISI with no TOC field
    when no template is given).
@@ -383,8 +384,15 @@ heading that shifts the template structure.
       chapter/subchapter/point/table filled for its stated purpose, with
       no surviving template placeholder and no content swapped between
       chapters
-- [ ] New text clones its context formatting: same font family and size,
-      bold/italic, alignment, numbering/bullets, and table-cell format
+- [ ] INPUT-ONLY: only text filled into existing placeholders/
+      paragraphs/cells; position, margins, sections, page breaks,
+      styles, font family/size, bold/italic, alignment, spacing,
+      indent, numbering, table width/position, header/footer/logo
+      unchanged; added rows clone an existing row exactly; added
+      paragraphs/tables only where the template has no container,
+      clone the nearest existing format exactly, and are recorded in
+      the sidecar FORMAT-EXCEPTIONS.md (never a meta note in the
+      report)
 - [ ] Every AC traced to `sourceQuote` and scenario(s); every scenario
       has AC ID + verbatim `sourceQuote`
 - [ ] Pass rate = Passed / Total in-scope; all sums reconcile; narrative
@@ -394,14 +402,11 @@ heading that shifts the template structure.
 - [ ] Template identity preserved exactly: original logo (cover +
       header), branding, colours, header, footer, copyright, and END OF
       REPORT unchanged; only fields/content filled; no orphan media part
-      added during filling; checker run with `--template` so lost or
-      changed template media/logo/header/footer fails; email/URL/vault/ID/hash tokens do not break mid-token
-      (zero-width space after a separator, or only the token column
-      widened minimally — never all columns, never a shrunk font);
-      long narrative hashes sit alone on their own full-width line;
-      every width exception names its column + reason
-      (`pengecualian lebar tabel: kolom <nama> karena <alasan>`) and
-      verifiably achieves its goal on re-render
+      added during filling; checker run with `--template` +
+      `--format-exceptions` so any format change fails;
+      email/URL/vault/ID/hash tokens do not break mid-token
+      (zero-width space after a separator / hash chunks — never widen
+      any column, never a shrunk font, never abbreviated content)
 - [ ] Labelled paragraphs bold the label only, content regular; no
       synthesised feedback category/PIC/owner — `[Needs confirmation]`
       where the input is silent
@@ -413,9 +418,8 @@ heading that shifts the template structure.
       Referensi Kredensial sits in the template Password column
       position (canonical: before Tujuan), other columns keep template
       order, Tujuan written in full from the input, never abbreviated;
-      ordinary words do not break mid-word in narrow columns (wrap at
-      spaces or widen only that column — never abbreviate, never
-      shrink the font)
+      ordinary words wrap at spaces inside the existing column width
+      (never widen, never abbreviate, never shrink the font)
 - [ ] Log Sesi UAT is per session (Tanggal/Sesi/Tester/Skenario
       ringkas); per-scenario rows are labelled Log Eksekusi Skenario
 - [ ] Recommendation (agent) separate from decision
