@@ -1,12 +1,16 @@
 """uat-doc v1.2.0 checker regressions: one-defect fixtures vs manifest."""
 import json
 import sys
+import tempfile
 import unittest
+import zipfile
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
-from check_uat_doc import CANONICAL_HEADINGS, check, headings  # noqa: E402
+from check_uat_doc import (CANONICAL_HEADINGS, DOCX_HEADING_ALIASES,  # noqa: E402
+                           check, docx_to_markdown, headings)
 
 HERE = Path(__file__).parent
 MANIFEST = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
@@ -80,6 +84,32 @@ class TestUatDocFixtures(unittest.TestCase):
                                "### 6.3 Hasil per Priority")
         self.assertEqual(sorted({c for c, _ in check(renamed)}),
                          ["MISSING_HEADING", "NON_CANONICAL_HEADING"])
+
+    def test_docx_template_copy_headings_normalise(self):
+        # Filled copy of Samuel's source .docx keeps unnumbered headings;
+        # checker extraction must map them back to canonical order.
+        reverse = {v: k for k, v in DOCX_HEADING_ALIASES.items()}
+        paras = []
+        for level, title in TEMPLATE_HEADINGS:
+            if title not in reverse:
+                continue
+            paras.append(
+                f'<w:p><w:pPr><w:pStyle w:val="Heading{level - 1}"/></w:pPr>'
+                f'<w:r><w:t>{escape(reverse[title])}</w:t></w:r></w:p>')
+        document = ('<?xml version="1.0" encoding="UTF-8"?>'
+                    '<w:document xmlns:w="http://schemas.openxmlformats.org/'
+                    'wordprocessingml/2006/main"><w:body>' +
+                    "".join(paras) + '</w:body></w:document>')
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "filled.docx"
+            with zipfile.ZipFile(path, "w") as zf:
+                zf.writestr("word/document.xml", document)
+            extracted = docx_to_markdown(path)
+            found = headings(extracted)
+        expected = [h for h in TEMPLATE_HEADINGS if h[1] in reverse]
+        self.assertEqual(found, expected)
+        self.assertNotIn("MISSING_HEADING",
+                         {c for c, _ in check(extracted, docx=True)})
 
     def test_skill_version_awaiting_revalidation(self):
         skill = (ROOT / "skills" / "uat-doc" / "SKILL.md").read_text(encoding="utf-8")

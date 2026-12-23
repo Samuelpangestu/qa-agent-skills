@@ -9,11 +9,13 @@ every scenario, traceability AC <-> scenario, no password column / secret
 values, agent recommendation vs stakeholder decision, and Indonesian
 narrative in 1.1 Tujuan Dokumen and the 9. KESIMPULAN & KEPUTUSAN intro.
 
-Usage: python3 scripts/check_uat_doc.py FILE [FILE ...]
+Usage: python3 scripts/check_uat_doc.py FILE [FILE ...]  (.md or .docx template copy)
 Exit 0 when no findings, 1 otherwise. Findings print as CODE: message.
 """
 import re
 import sys
+import zipfile
+from xml.etree import ElementTree as ET
 
 # Canonical headings of template 03_UAT_REPORT v2 (qa-document-templates),
 # exact text + level, in order. Content without a template heading
@@ -72,6 +74,107 @@ SAFE_SECRET_VALUES = {"", "-", "—", "n/a", "na", "redacted", "[redacted]",
                       "tidak dicatat", "not recorded", "vault", "[needs confirmation]"}
 ID_STOPWORDS = {"dan", "yang", "untuk", "dengan", "adalah", "tidak", "pada",
                 "dari", "ini", "dalam", "atau", "sudah", "belum", "keputusan"}
+
+
+# Heading text in Samuel's source Google Doc / Template UAT.docx is
+# unnumbered; the markdown template adds numbering plus Informasi
+# Dokumen/History/Log Sesi enhancements. A filled .docx copy therefore
+# keeps the source headings verbatim -- the checker normalises them to
+# canonical headings instead of demanding markdown numbering in Word.
+DOCX_HEADING_ALIASES = {
+    "DIBUAT OLEH": "DIBUAT OLEH", "PERSETUJUAN UAT": "PERSETUJUAN UAT",
+    "DAFTAR ISI": "DAFTAR ISI", "DAFTAR GAMBAR": "DAFTAR GAMBAR",
+    "DAFTAR TABEL": "DAFTAR TABEL", "Pendahuluan": "1. Pendahuluan",
+    "Tujuan Dokumen": "1.1 Tujuan Dokumen", "Tujuan UAT": "1.2 Tujuan UAT",
+    "Partisipan UAT": "1.3 Partisipan UAT", "SCOPE UAT": "2. SCOPE UAT",
+    "Yang Termasuk (In Scope)": "2.1 Yang Termasuk (In Scope)",
+    "Yang Tidak Termasuk (Out of Scope)": "2.2 Yang Tidak Termasuk (Out of Scope)",
+    "DETAIL PELAKSANAAN": "3. DETAIL PELAKSANAAN",
+    "Periode Pelaksanaan": "3.1 Periode Pelaksanaan",
+    "Environment": "3.2 Environment", "Device & Browser": "3.3 Device & Browser",
+    "Test Accounts": "3.4 Test Accounts", "RISIKO UAT": "4. RISIKO UAT",
+    "Risk Assessment": "4.1 Risk Assessment", "UAT Criteria": "5. UAT Criteria",
+    "Entry Criteria": "5.1 Entry Criteria", "Exit Criteria": "5.2 Exit Criteria",
+    "HASIL TESTING": "6. HASIL TESTING",
+    "Ringkasan Keseluruhan": "6.1 Ringkasan Keseluruhan",
+    "Hasil per Feature": "6.2 Hasil per Feature",
+    "Hasil per Prioritas": "6.3 Hasil per Prioritas",
+    "Detail Hasil Testing": "6.4 Detail Hasil Testing",
+    "Keputusan Penerimaan Bug": "7. Keputusan Penerimaan Bug",
+    "FEEDBACK & ISSUES": "8. FEEDBACK & ISSUES",
+    "Feedback Stakeholder": "8.1 Feedback Stakeholder",
+    "Usability Issues": "8.2 Usability Issues",
+    "Feature Enhancement Requests": "8.3 Feature Enhancement Requests",
+    "KESIMPULAN & KEPUTUSAN": "9. KESIMPULAN & KEPUTUSAN",
+    "Keputusan Akhir": "9.1 Keputusan Akhir",
+    "Rekomendasi Pasca UAT": "9.2 Rekomendasi Pasca UAT",
+    "Lampiran": "10. Lampiran",
+    "Referensi Test Scenarios": "10.1 Referensi Test Scenarios",
+    "Bug Reports": "10.2 Bug Reports", "Test Evidence": "10.3 Test Evidence",
+    "Approval Document": "10.4 Approval Document",
+    "Referensi PRD": "10.5 Referensi PRD", "Informasi Kontak": "10.6 Informasi Kontak",
+}
+# Markdown-template enhancements absent as headings in the source .docx.
+DOCX_OPTIONAL_HEADINGS = {"INFORMASI DOKUMEN", "HISTORY PERUBAHAN",
+                          "6.5 Log Sesi UAT"}
+
+
+def docx_to_markdown(path):
+    """Extract a filled .docx template copy to checker markdown.
+
+    Stdlib only. Heading styles become markdown headings (source .docx
+    aliases normalised to canonical), tables become pipe tables, other
+    paragraphs keep their text; bold-only paragraphs stay bold blocks.
+    """
+    ns = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+    with zipfile.ZipFile(path) as zf:
+        root = ET.fromstring(zf.read("word/document.xml"))
+    body = root.find("w:body", ns)
+    out = []
+
+    def para_text(p):
+        return "".join(t.text or "" for t in p.iterfind(".//w:t", ns)).strip()
+
+    def para_style(p):
+        el = p.find("./w:pPr/w:pStyle", ns)
+        return el.get(f"{{{ns['w']}}}val", "") if el is not None else ""
+
+    def para_bold(p):
+        runs = p.findall("./w:r", ns)
+        return bool(runs) and all(r.find("./w:rPr/w:b", ns) is not None
+                                  for r in runs if para_text(r))
+
+    for child in body:
+        tag = child.tag.rsplit("}", 1)[-1]
+        if tag == "p":
+            text = para_text(child)
+            if not text:
+                continue
+            style = para_style(child)
+            m = re.match(r"Heading(\d)", style)
+            if m:
+                level = int(m.group(1)) + 1
+                out.append("#" * level + " " +
+                           DOCX_HEADING_ALIASES.get(text, text))
+            elif para_bold(child):
+                out.append(f"**{text}**")
+            else:
+                out.append(text)
+        elif tag == "tbl":
+            for row in child.findall("./w:tr", ns):
+                cells = []
+                for cell in row.findall("./w:tc", ns):
+                    cells.append(" / ".join(
+                        para_text(p) for p in cell.findall("./w:p", ns)
+                        if para_text(p)).replace("|", "/"))
+                if any(cells):
+                    out.append("| " + " | ".join(cells) + " |")
+            out.append("")
+        elif tag == "sdt":
+            text = " ".join(t.text or "" for t in child.iterfind(".//w:t", ns))
+            if text.strip():
+                out.append(text.strip())
+    return "\n".join(out)
 
 
 def headings(text):
@@ -166,7 +269,7 @@ def as_int(value):
     return int(m.group()) if m else None
 
 
-def check(text):
+def check(text, docx=False):
     findings = []
 
     def add(code, msg):
@@ -177,10 +280,10 @@ def check(text):
     positions = []
     for want in CANONICAL_HEADINGS:
         match = [i for i, h in enumerate(found) if h == want]
-        if not match:
+        if not match and not (docx and want[1] in DOCX_OPTIONAL_HEADINGS):
             add("MISSING_HEADING",
                 f"canonical heading missing: {'#' * want[0]} {want[1]!r}")
-        else:
+        elif match:
             positions.append(match[0])
     if positions != sorted(positions):
         add("HEADING_ORDER", "canonical headings are out of order")
@@ -298,8 +401,9 @@ def check(text):
     # --- agent recommends, stakeholders decide ---
     if re.search(r"(?i)\b(agent|ai)\b[^.\n]{0,40}\b(memutuskan|decides?|"
                  r"final decision|keputusan final)\b", text) and \
-            not re.search(r"(?i)(agent|ai)[^.\n]{0,40}(tidak|never|not)\s+"
-                          r"(memutuskan|decide)", text):
+            not re.search(r"(?i)(bukan keputusan final|not a final decision|"
+                          r"tidak mencentang|tetap kosong|only recommends|"
+                          r"hanya memberi rekomendasi)", text):
         add("AGENT_DECISION",
             "agent only recommends; the final decision belongs to Business "
             "Owner + Product Manager + QA Lead")
@@ -378,8 +482,11 @@ def main(argv):
         return 2
     bad = 0
     for path in argv:
-        with open(path, encoding="utf-8") as fh:
-            findings = check(fh.read())
+        if path.lower().endswith(".docx"):
+            findings = check(docx_to_markdown(path), docx=True)
+        else:
+            with open(path, encoding="utf-8") as fh:
+                findings = check(fh.read())
         for code, msg in findings:
             print(f"{path}: {code}: {msg}")
         bad += bool(findings)
