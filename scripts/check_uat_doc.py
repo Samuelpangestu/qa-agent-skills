@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Validate a UAT report (template 03_UAT_REPORT v2) against uat-doc v1.2.3 rules.
+"""Validate a UAT report (template 03_UAT_REPORT v2) against uat-doc v1.2.4 rules.
 
 Checks canonical headings/order, execution arithmetic (pass rate =
 Passed / Total in-scope scenarios), narrative metric claims reconciled
 against the metric table (executed = Passed + Failed; Blocked and Not
 Executed are not executed), Count cells that duplicate the Persentase
-column, claimed ID lengths vs the actual ID token, copyright identity,
+column, claimed ID lengths vs the actual ID token,
 whole-paragraph bold label overflow, bug statistics vs listed bug status,
 exactly one final decision (mode C), CONDITIONAL conditions with PIC +
 deadline, mode A carrying no results/decision, sourceQuote + evidence on
@@ -406,37 +406,6 @@ def id_length_findings(text):
     return out
 
 
-def copyright_findings(text):
-    """Flag a copyright line naming an owner that appears nowhere else in
-    the document identity (leftover template owner). Conservative: the
-    name must have a distinctive token and none of its distinctive tokens
-    may appear outside copyright lines."""
-    lines = text.splitlines()
-    body = "\n".join(l for l in lines
-                     if not re.search(r"©|copyright|hak cipta", l, re.I)).lower()
-    out = []
-    for line in lines:
-        if not re.search(r"©|copyright|hak cipta", line, re.I):
-            continue
-        m = re.search(r"(?:©|copyright|hak cipta)\s*(?:\d{4}\s*)?"
-                      r"([A-Za-z][A-Za-z0-9&.'-]*(?:\s+[A-Za-z][A-Za-z0-9&.'-]*){0,5})",
-                      line, re.I)
-        if not m:
-            continue
-        name = m.group(1).split(". ")[0].strip(" .")
-        distinctive = [w.lower().strip(".'-") for w in name.split()
-                       if w.lower().strip(".'-") not in COPYRIGHT_GENERIC
-                       and len(w) > 2]
-        if distinctive and not any(
-                re.search(r"\b" + re.escape(w) + r"\b", body)
-                for w in distinctive):
-            out.append(("COPYRIGHT_IDENTITY_MISMATCH",
-                        f"copyright names {name!r} which appears nowhere "
-                        "else in the document identity; the input/dummy "
-                        "identity applies to copyright/header/footer/cover "
-                        "too — replace it or remove it"))
-    return out
-
 
 def label_bold_findings_md(text):
     """Markdown form of label bold overflow: a whole line bolded as
@@ -651,10 +620,11 @@ def check(text, docx=False, account_order=("referensi", "tujuan")):
                     "fraction/count only, the percentage lives in its "
                     "own column")
 
-    # --- claimed ID length vs actual token; copyright identity; bold label ---
+    # --- claimed ID length vs actual token; bold label ---
+    # Template copyright/branding is preserved exactly (v1.2.4): a
+    # template owner in the copyright line is template identity, not a
+    # defect, so there is deliberately no copyright-identity check.
     for code, msg in id_length_findings(text):
-        add(code, msg)
-    for code, msg in copyright_findings(text):
         add(code, msg)
     for code, msg in label_bold_findings_md(text):
         add(code, msg)
@@ -1081,12 +1051,62 @@ def docx_package_findings(path, template=None):
             if name.startswith("word/media/") and name not in referenced:
                 findings.append(("ORPHAN_MEDIA",
                                  f"media part {name} is embedded but "
-                                 "referenced by no relationship (orphan "
-                                 "template logo?); remove the part and "
-                                 "its relationship or replace it with the "
-                                 "document identity"))
+                                 "referenced by no relationship; restore "
+                                 "its image reference (template logo/media "
+                                 "must stay exactly as in the original "
+                                 "template) or, only for media added "
+                                 "during filling, remove the part"))
         root = ET.fromstring(zf.read("word/document.xml"))
         style_sizes, default_font = _style_font_sizes(zf)
+        if template:
+            # Template identity preservation (Samuel, 23 Dec 2026): fill
+            # a fresh copy of the ORIGINAL template in place; its logo,
+            # media, header, and footer must survive exactly. Only
+            # fields/content change; rebranding needs explicit input.
+            with zipfile.ZipFile(template) as tz:
+                t_names = tz.namelist()
+                for name in t_names:
+                    if name.startswith("word/media/"):
+                        if name not in names:
+                            findings.append((
+                                "TEMPLATE_MEDIA_MISSING",
+                                f"template media part {name} (logo/"
+                                "branding) is missing from the filled "
+                                "copy; copy the original template and "
+                                "fill it in place, never remove or "
+                                "replace template media"))
+                        elif zf.read(name) != tz.read(name):
+                            findings.append((
+                                "TEMPLATE_MEDIA_CHANGED",
+                                f"template media part {name} (logo/"
+                                "branding) bytes differ from the "
+                                "original template; template media must "
+                                "stay exactly as in the original"))
+                    if re.fullmatch(r"word/(header|footer)\d+\.xml", name) \
+                            and name not in names:
+                        findings.append((
+                            "TEMPLATE_HEADER_FOOTER_MISSING",
+                            f"template part {name} is missing from the "
+                            "filled copy; header/footer (logo, "
+                            "copyright) must stay exactly as in the "
+                            "original template"))
+                def _blips(z, part_names):
+                    total = 0
+                    for n in part_names:
+                        if re.fullmatch(
+                                r"word/(document|header\d+|footer\d+)\.xml",
+                                n):
+                            total += z.read(n).count(b"a:blip")
+                    return total
+                t_blips = _blips(tz, t_names)
+                f_blips = _blips(zf, names)
+                if f_blips < t_blips:
+                    findings.append((
+                        "TEMPLATE_LOGO_REFERENCE_MISSING",
+                        f"filled copy has {f_blips} image reference(s) "
+                        f"(a:blip) vs {t_blips} in the original "
+                        "template; a template logo image (cover/header) "
+                        "was removed -- restore it exactly"))
     body = root.find("w:body", W_NS)
 
     # TOC field: the template Daftar Isi is a TOC field inside an SDT.

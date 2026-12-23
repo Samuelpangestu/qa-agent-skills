@@ -1,11 +1,11 @@
 ---
 name: uat-doc
 description: Generate User Acceptance Test (UAT) documentation (pre-execution plan, execution results, or final acceptance report) from the 03_UAT_REPORT v2 template, with acceptance-criteria traceability, reconciled metrics, and a stakeholder decision the agent only recommends.
-version: 1.2.3
+version: 1.2.4
 last_updated: 2026-12-23
 status: awaiting Samuel revalidation
 priority: P2
-validated_by: Samuel (v1.1.0 only; v1.2.3 not yet validated)
+validated_by: Samuel (v1.1.0 only; v1.2.4 not yet validated)
 validated_date: 2026-12-13
 ---
 
@@ -15,7 +15,7 @@ Create UAT documents from the canonical 03_UAT_REPORT v2 template
 (`docs/LINKS.md`). UAT passes only when acceptance criteria are met — not
 when the feature was merely "already tested".
 
-> **Validation status:** v1.2.3 is **awaiting Samuel revalidation**. The
+> **Validation status:** v1.2.4 is **awaiting Samuel revalidation**. The
 > earlier PASS belongs to v1.1.0; do not claim a new PASS for this version
 > until Samuel revalidates it.
 
@@ -148,12 +148,21 @@ bold while every run overrides it with bold off, and template numbering
 can render wrong chapter numbers — report or fix such deviations instead
 of silently inheriting them.
 
-The input/dummy identity applies to **every** part of the document,
-including copyright, header, footer, cover, and END OF REPORT lines: a
-leftover template owner in the copyright line is a defect, not decoration.
-Embedded media follows the same rule — replace template logos with the
-document identity, or remove the media part **and** its relationship; an
-orphan media part (embedded but referenced by nothing) must not survive.
+**Template identity is preserved exactly.** Copy the original template
+and fill that copy in place: the template logo (cover and header),
+branding, colours, header, footer, copyright line, and END OF REPORT
+identity stay exactly as in the original template — same media parts,
+same image references, same position and size. Only template
+fields/placeholders and document content change. Never remove, replace,
+or rebrand the template logo/media/copyright/header/footer unless the
+input explicitly orders rebranding. The input/dummy identity applies to
+the filled fields and content, not to template branding. With
+`--template`, the checker fails (`TEMPLATE_MEDIA_MISSING`,
+`TEMPLATE_MEDIA_CHANGED`, `TEMPLATE_LOGO_REFERENCE_MISSING`,
+`TEMPLATE_HEADER_FOOTER_MISSING`) when a template media part, logo
+image reference, or header/footer part is lost or altered. An orphan
+media part added during filling must not survive; template media is
+never orphan cleanup.
 
 Table widths follow the template (structure map): do not widen or narrow
 an existing table's `tblW`/grid columns to make content fit. The only
@@ -336,7 +345,7 @@ heading that shifts the template structure.
    The checker validates canonical headings/order, mode discipline,
    pass-rate denominator and arithmetic, narrative executed/total/passed/
    failed/blocked claims vs the metric table, Count/Persentase duplication,
-   claimed ID lengths, copyright identity, whole-paragraph bold labels,
+   claimed ID lengths, whole-paragraph bold labels,
    bug statistics vs listed status
    (Reopened = Open), exactly one final decision in mode C, CONDITIONAL
    conditions with PIC + deadline, `sourceQuote`/evidence/traceability,
@@ -345,8 +354,12 @@ heading that shifts the template structure.
    rows are per scenario without a Sesi column, surviving template
    placeholders
    including SDT cover metadata, agent-decision wording, dissent
-   contradictions, and Indonesian narrative; for `.docx` also orphan media
-   parts, table columns too narrow for email/URL/vault/ID/hash tokens
+   contradictions, and Indonesian narrative; for `.docx` also orphan
+   media parts added during filling and (with `--template`) template
+   media/logo/header/footer preservation (`TEMPLATE_MEDIA_MISSING`,
+   `TEMPLATE_MEDIA_CHANGED`, `TEMPLATE_LOGO_REFERENCE_MISSING`,
+   `TEMPLATE_HEADER_FOOTER_MISSING` — the original template logo,
+   branding, copyright, header, and footer must survive exactly), table columns too narrow for email/URL/vault/ID/hash tokens
    (only a zero-width space after a separator counts as a break), long
    hash tokens embedded in narrative instead of on their own full-width
    line, and (with `--template`) per-column table-width drift beyond a
@@ -378,9 +391,11 @@ heading that shifts the template structure.
       executed (= Passed + Failed) / total / passed / failed / blocked
       claims match the metric table; Count carries no duplicated
       percentage; claimed ID lengths equal the actual tokens
-- [ ] Input/dummy identity in every part (copyright, header, footer,
-      cover, END OF REPORT); no orphan media part or leftover template
-      logo; email/URL/vault/ID/hash tokens do not break mid-token
+- [ ] Template identity preserved exactly: original logo (cover +
+      header), branding, colours, header, footer, copyright, and END OF
+      REPORT unchanged; only fields/content filled; no orphan media part
+      added during filling; checker run with `--template` so lost or
+      changed template media/logo/header/footer fails; email/URL/vault/ID/hash tokens do not break mid-token
       (zero-width space after a separator, or only the token column
       widened minimally — never all columns, never a shrunk font);
       long narrative hashes sit alone on their own full-width line;

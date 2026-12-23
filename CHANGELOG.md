@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased — uat-doc v1.2.4 (awaiting Samuel revalidation)
+
+- Template identity preservation (Samuel, 23 Dec 2026): template
+  testing copies the ORIGINAL template and fills that copy in place.
+  The template logo (cover + header), branding, colours, header,
+  footer, copyright, and END OF REPORT stay exactly as in the original;
+  only fields/placeholders and content change. Removing/replacing/
+  rebranding template logo/media/copyright/header/footer is a defect
+  unless the input explicitly orders rebranding. This reverses the
+  v1.2.1-era rule that treated a leftover template logo/copyright owner
+  as a defect to clean (that rule stripped the Peruri logo in r4).
+- Checker: with `--template`, TEMPLATE_MEDIA_MISSING /
+  TEMPLATE_MEDIA_CHANGED / TEMPLATE_LOGO_REFERENCE_MISSING /
+  TEMPLATE_HEADER_FOOTER_MISSING fail a filled copy that lost or
+  altered template media, logo image references, or header/footer
+  parts. The copyright-identity check is removed (template copyright
+  is preserved identity). Orphan-media guidance now says restore the
+  reference; only media added during filling may be removed.
+- v1.2.4 is not validated yet: the v1.1.0 PASS does not carry over.
+
 ## Unreleased — uat-doc v1.2.3 (awaiting Samuel revalidation)
 
 - Validator r3 fixes (isi 100/103, format 12/14): (1, material) the

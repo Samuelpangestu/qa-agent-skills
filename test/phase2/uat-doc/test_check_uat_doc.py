@@ -1,4 +1,4 @@
-"""uat-doc v1.2.3 checker regressions: one-defect fixtures vs manifest."""
+"""uat-doc v1.2.4 checker regressions: one-defect fixtures vs manifest."""
 import json
 import sys
 import tempfile
@@ -187,6 +187,51 @@ class TestUatDocFixtures(unittest.TestCase):
                  "word/_rels/document.xml.rels": rels})
             self.assertNotIn("ORPHAN_MEDIA",
                              {c for c, _ in docx_package_findings(referenced)})
+
+    def test_template_logo_media_preservation(self):
+        # Samuel 23 Dec 2026: copy the ORIGINAL template and fill it;
+        # logo/media/header/footer must survive exactly.
+        rels = ('<?xml version="1.0"?><Relationships xmlns="http://schemas.'
+                'openxmlformats.org/package/2006/relationships">'
+                '<Relationship Id="rId1" Type="http://schemas.openxmlformats'
+                '.org/officeDocument/2006/relationships/image" '
+                'Target="media/logo.png"/></Relationships>')
+        blip = ('<w:p><w:r><w:drawing><a:blip xmlns:a="http://schemas.'
+                'openxmlformats.org/drawingml/2006/main" r:embed="rId1"/>'
+                '</w:drawing></w:r></w:p>')
+        header = ('<?xml version="1.0"?><w:hdr xmlns:w="http://schemas.'
+                  'openxmlformats.org/wordprocessingml/2006/main"/>')
+        with tempfile.TemporaryDirectory() as tmp:
+            template = Path(tmp) / "template.docx"
+            with zipfile.ZipFile(template, "w") as zf:
+                zf.writestr("word/document.xml",
+                            '<?xml version="1.0"?><w:document xmlns:w="http://'
+                            'schemas.openxmlformats.org/wordprocessingml/2006/'
+                            'main" xmlns:r="http://schemas.openxmlformats.org/'
+                            'officeDocument/2006/relationships"><w:body>'
+                            + blip + '</w:body></w:document>')
+                zf.writestr("word/media/logo.png", b"logo-bytes")
+                zf.writestr("word/_rels/document.xml.rels", rels)
+                zf.writestr("word/header1.xml", header)
+            def codes(extra, body=blip):
+                filled = self._docx(tmp, body, extra)
+                return {c for c, _ in docx_package_findings(
+                    filled, template=template)}
+            base = {"word/media/logo.png": b"logo-bytes",
+                    "word/_rels/document.xml.rels": rels,
+                    "word/header1.xml": header}
+            self.assertFalse(codes(base) & {
+                "TEMPLATE_MEDIA_MISSING", "TEMPLATE_MEDIA_CHANGED",
+                "TEMPLATE_LOGO_REFERENCE_MISSING",
+                "TEMPLATE_HEADER_FOOTER_MISSING"})
+            no_media = dict(base); del no_media["word/media/logo.png"]
+            self.assertIn("TEMPLATE_MEDIA_MISSING", codes(no_media))
+            changed = dict(base); changed["word/media/logo.png"] = b"other"
+            self.assertIn("TEMPLATE_MEDIA_CHANGED", codes(changed))
+            self.assertIn("TEMPLATE_LOGO_REFERENCE_MISSING",
+                          codes(base, body="<w:p><w:r><w:t>x</w:t></w:r></w:p>"))
+            no_header = dict(base); del no_header["word/header1.xml"]
+            self.assertIn("TEMPLATE_HEADER_FOOTER_MISSING", codes(no_header))
 
     def test_docx_narrow_token_column(self):
         token = "Ab3dEf6hIjKlMnOpQrStUvWxYz0123456789abcdEF"  # 42 chars
@@ -625,8 +670,10 @@ class TestUatDocFixtures(unittest.TestCase):
         fields = (ROOT / "docs" / "templates" /
                   "03_UAT_REPORT-FIELDS.md").read_text(encoding="utf-8")
         for phrase in ("never synthesise a feedback category",
-                       "copyright, header, footer",
-                       "orphan media",
+                       "Template identity is preserved exactly",
+                       "TEMPLATE_MEDIA_MISSING",
+                       "Never remove, replace,",
+                       "media part added during filling",
                        "pengecualian lebar tabel",
                        "bold the label only",
                        "Count is the fraction/count only",
@@ -647,6 +694,7 @@ class TestUatDocFixtures(unittest.TestCase):
                        "Ordinary (non-token) words must not break mid-word"):
             self.assertIn(phrase, skill)
         self.assertIn("jangan sintesis kategori/PIC", fields)
+        self.assertIn("Identitas template wajib utuh persis", fields)
         for phrase in ("Token tidak boleh pecah di tengah",
                        "jangan lebarkan semua kolom",
                        "baris selebar",
@@ -661,7 +709,7 @@ class TestUatDocFixtures(unittest.TestCase):
 
     def test_skill_version_awaiting_revalidation(self):
         skill = (ROOT / "skills" / "uat-doc" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("version: 1.2.3", skill)
+        self.assertIn("version: 1.2.4", skill)
         self.assertIn("awaiting Samuel revalidation", skill)
         self.assertNotIn("status: PASS", skill)
 
