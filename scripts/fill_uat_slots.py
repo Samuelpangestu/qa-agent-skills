@@ -6,18 +6,19 @@ Requires lxml. Never include an actual secret in a map or a value file.
   python3 scripts/fill_uat_slots.py template.docx values.json filled.docx
 
 values.json contains the inventory sha256 and a "values" object mapping
-slot IDs to replacement strings. Keep unused slots out of the object.
+slot IDs to replacement strings. For v2 also supply mode and all scenarios.
 """
 import hashlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
 from zipfile import ZipFile
 
-from check_uat_doc import W_NS, text_only_findings
+import uat_inline as inline
 
-W = "{" + W_NS["w"] + "}"
+W = inline.W
 DOCUMENT = "word/document.xml"
 
 
@@ -41,17 +42,63 @@ def inventory(source):
     for key, run, node in slots(root):
         entries.append({"id": key, "path": root.getroottree().getpath(run),
                         "text": node.text if node is not None else None})
-    return {"sha256": hashlib.sha256(source.read_bytes()).hexdigest(), "slots": entries}
+    result = {"sha256": hashlib.sha256(source.read_bytes()).hexdigest(), "slots": entries}
+    if inline.canonical(root):
+        result.update(required=sorted(required(root)), scenario_fields=inline.FIELDS,
+                      generated_blocks=list(range(*inline.bounds(root))))
+    return result
 
 
-def fill(source, data, destination):
-    from lxml import etree
+def required(root):
+    generated = range(*inline.bounds(root))
+    return {key for key, _, node in slots(root)
+            if int(key.split(".")[0]) not in generated and node is not None
+            and re.search(r"\[(?![ xX]\])[^\]]+\]", node.text or "")}
 
+
+def apply_values(root, data):
     changes = data["values"]
     if not isinstance(changes, dict) or not changes:
         raise ValueError("supply a nonempty values object")
     if any(not isinstance(v, str) or any(c in v for c in "\r\n\t") for v in changes.values()):
         raise ValueError("use plain single-line text only")
+    positions = {key: (run, node) for key, run, node in slots(root)}
+    if changes.keys() - positions.keys():
+        raise ValueError("unknown slot ID")
+    if not inline.canonical(root) and ("scenarios" in data or "mode" in data):
+        raise ValueError("scenario input requires the original v2 template")
+    if inline.canonical(root):
+        missing = [k for k in required(root) if not changes.get(k, "").strip()
+                   or changes[k].strip().lower() == "[needs confirmation]"]
+        if missing:
+            raise ValueError("missing values for slots " + ", ".join(sorted(missing)))
+        generated = range(*inline.bounds(root))
+        if any(int(key.split(".")[0]) in generated for key in changes):
+            raise ValueError("use scenarios for all of 6.4")
+        mode = data.get("mode")
+        if mode not in ("A", "B", "C"):
+            raise ValueError("mode must be A, B or C")
+        for key, (_, node) in positions.items():
+            if node is not None and node.text == "User Acceptance Testing bertujuan untuk:":
+                if key in changes:
+                    raise ValueError("mode paragraph is generated")
+                node.text = f"Mode: {mode} · Tujuan User Acceptance Testing"
+                break
+        else:
+            raise ValueError("missing mode paragraph")
+        inline.populate(root, data.get("scenarios"))
+    for key, value in changes.items():
+        run, node = positions[key]
+        if node is None:
+            node = run.makeelement(W + "t", {})
+            run.append(node)
+        node.text = value
+
+
+def fill(source, data, destination):
+    from lxml import etree
+    from check_uat_doc import check_docx, text_only_findings
+
     # Exclusive creation protects the template and previous outputs.
     with source.open("rb") as src, destination.open("xb") as dst:
         shutil.copyfileobj(src, dst)
@@ -61,22 +108,19 @@ def fill(source, data, destination):
         with ZipFile(destination) as z:
             parts = [(item, z.read(item)) for item in z.infolist()]
             root = etree.fromstring(z.read(DOCUMENT))
-        positions = {key: (run, node) for key, run, node in slots(root)}
-        if changes.keys() - positions.keys():
-            raise ValueError("unknown slot ID")
-        for key, value in changes.items():
-            run, node = positions[key]
-            if node is None:
-                node = etree.SubElement(run, W + "t")
-            node.text = value
+        canonical = inline.canonical(root)
+        apply_values(root, data)
         with ZipFile(destination, "w") as z:
             for item, value in parts:
                 if item.filename == DOCUMENT:
                     value = etree.tostring(root, encoding="UTF-8", xml_declaration=True,
                                            standalone=True)
                 z.writestr(item, value)
-        if text_only_findings(destination, source):
-            raise ValueError("structural or identity drift")
+        issues = (check_docx(destination, template=source) if canonical
+                  else text_only_findings(destination, source))
+        if issues:
+            raise ValueError("structural or identity drift or invalid data: " +
+                             ", ".join(sorted({k for k, _ in issues})))
     except Exception:
         destination.unlink()
         raise

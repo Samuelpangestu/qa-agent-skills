@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare two local A4 UAT v2 PDF exports from the same renderer.
 
-Usage: python3 scripts/check_uat_render.py TEMPLATE.pdf FILLED.pdf
+Usage: python3 scripts/check_uat_render.py TEMPLATE.pdf FILLED.pdf [INPUT.json]
 Requires PyMuPDF. Prints page measurements as JSON. Exit 1 for findings,
 2 for unreadable inputs or missing anchors. Never logs report text.
 """
@@ -63,6 +63,9 @@ def scan(pages):
             if pending and (value in ("7.", "Keputusan Penerimaan Bug") or
                             value.startswith("7. Keputusan Penerimaan Bug")):
                 pending = None
+            if pending and re.match(r"Scenario #\d+:", value):
+                issues.append(("MISSING_DETAIL_BORDER", n))
+                pending = None
             if pending:
                 border = next((rule for rule in rules if pending[1]-2 <= rule[0] <= y+3), None)
                 if border:
@@ -94,7 +97,7 @@ def scan(pages):
     return anchors, sorted(set(issues)), stats
 
 
-def compare(reference, filled):
+def compare(reference, filled, count=None):
     ref, original_issues, _ = reference
     anchors, issues, stats = filled
     baseline = {}
@@ -116,9 +119,11 @@ def compare(reference, filled):
             findings.append(("LEFT_EDGE_RENDER", page, key, round(x-left, 1)))
         if abs(width-expected_width) > TOL:
             findings.append(("TABLE_WIDTH_RENDER", page, key, round(width-expected_width, 1)))
-    if sum(a[0] == "Scenario" for a in anchors) != sum(a[0] == "Scenario" for a in ref):
+    titles = count if count is not None else sum(a[0] == "Scenario" for a in ref)
+    grids = count if count is not None else sum(a[0] == "detail" for a in ref)
+    if sum(a[0] == "Scenario" for a in anchors) != titles:
         findings.append(("SCENARIO_COUNT_RENDER",))
-    if sum(a[0] == "detail" for a in anchors) != sum(a[0] == "detail" for a in ref):
+    if sum(a[0] == "detail" for a in anchors) != grids:
         findings.append(("MISSING_DETAIL_BORDER",))
     return dict(findings=findings, anchors=anchors, pages=stats,
                 template_findings=original_issues)
@@ -171,6 +176,12 @@ def page_checks(source, filled):
                 issues.append(("BORDER_VERTICAL", n, i, round(y-y0, 1)))
             if abs(x - x0) > TOL or abs(w - w0) > TOL:
                 issues.append(("BORDER_DRIFT", n, i, round(x-x0, 1), round(w-w0, 1)))
+    # Report displaced headings on their actual pages, even after the
+    # reference ends. Keep both page-count and vertical drift findings.
+    for index in range(len(filled), len(source)):
+        before.update(markers(source[index]))
+    for index in range(len(source), len(filled)):
+        after.update(markers(filled[index]))
     for i, (key, (n, x, y, font, size)) in enumerate(before.items(), 1):
         if key not in after:
             issues.append(("MISSING_MARKER", n, i))
@@ -187,17 +198,95 @@ def page_checks(source, filled):
     return issues, positions
 
 
+def scenario_checks(pages, scenarios):
+    """Check each occurrence, including pages beyond the end of the original."""
+    issues, sequence = [], []
+    current = None
+    in_steps = False
+    for n, (lines, rules) in enumerate(pages, 1):
+        if not lines:
+            continue
+        if n > 6 and re.fullmatch(r"[a-zA-Z]", lines[0][-1]) and rules:
+            issues.append(("SPLIT_TABLE_WORD", n))
+        if lines[-1][-1].startswith("Feedback dari "):
+            issues.append(("ORPHAN_HEADING", n))
+        for y, x, _, value in lines:
+            if value in ("7.", "Keputusan Penerimaan Bug") and x < 110:
+                current = None
+            match = re.match(r"Scenario #(\d+):", value)
+            if match:
+                current = dict(number=int(match[1]), page=n, labels=[], steps=[])
+                sequence.append(current)
+                in_steps = False
+            if current is None:
+                continue
+            if value in ("Scenario ID", "Status") and n != current["page"]:
+                issues.append(("SPLIT_DETAIL_TABLE", n))
+            label = LABEL.match(value)
+            if label and not match:
+                current["labels"].append(label[1])
+                in_steps = value == "Langkah Test:"
+            if in_steps and re.fullmatch(r"\d+\.", value):
+                current["steps"].append(int(value[:-1]))
+                if abs(x - 114.7) > TOL or not any(
+                        abs(y-b) < 2 and abs(a-144.1) <= TOL for b, a, _, _ in lines):
+                    issues.append(("STEP_LEFT", n))
+    if len(sequence) != len(scenarios):
+        issues.append(("SCENARIO_COUNT_RENDER", len(sequence), len(scenarios)))
+    for i, (group, row) in enumerate(zip(sequence, scenarios), 1):
+        if group["number"] != i or group["labels"] != [
+                "Business Flow:", "Given", "When", "Then", "Langkah Test:",
+                "Expected Result:", "Actual Result:", "Evidence:", "Notes/Comments:"]:
+            issues.append(("DETAIL_ORDER_RENDER", group["page"], i))
+        if group["steps"] != list(range(1, len(row["steps"])+1)):
+            issues.append(("STEP_ORDER_RENDER", group["page"], i))
+    return issues
+
+
+def all_bands(source, filled):
+    """Independently verify the v2 running bands, including dynamic page numbers."""
+    import pymupdf
+
+    def bands(page):
+        # Exclude only the page counter. Validate its text separately below.
+        boxes = [(0, 0, 595, 89), (0, 89, 436, 102), (490, 89, 595, 102),
+                 (0, 102, 595, TOP), (0, 746, 595, 842)]
+        return [page.get_pixmap(clip=pymupdf.Rect(*box)).digest for box in boxes]
+
+    issues = []
+    expected = bands(source[1])
+    for n in range(1, len(filled)):
+        page = filled[n]
+        if page.rect != source[1].rect or bands(page) != expected:
+            issues.append(("RUNNING_BAND", n+1))
+        if not re.search(rf"Halaman\s*:\s*{n+1}\s+dari\s+{len(filled)}\b",
+                         page.get_text(clip=pymupdf.Rect(355, 85, 534, 105))):
+            issues.append(("PAGE_FIELD", n+1))
+    return issues
+
+
 def main(argv):
-    if len(argv) != 2:
+    if len(argv) not in (2, 3):
         print(__doc__, file=sys.stderr)
         return 2
     try:
         import pymupdf
         with pymupdf.open(argv[0]) as source, pymupdf.open(argv[1]) as filled:
-            result = compare(scan(map(measure, source)), scan(map(measure, filled)))
+            pages = list(map(measure, filled))
+            scenarios = None
+            if len(argv) == 3:
+                with open(argv[2], encoding="utf-8") as f:
+                    scenarios = json.load(f)["scenarios"]
+                if not isinstance(scenarios, list) or not scenarios:
+                    raise ValueError("expected nonempty scenario inventory")
+            result = compare(scan(map(measure, source)), scan(pages),
+                             len(scenarios) if scenarios else None)
+            if scenarios:
+                result["findings"].extend(scenario_checks(pages, scenarios))
+                result["findings"].extend(all_bands(source, filled))
             issues, result["positions"] = page_checks(source, filled)
             result["findings"].extend(issues)
-    except (ImportError, ValueError, OSError, RuntimeError) as exc:
+    except (ImportError, ValueError, OSError, RuntimeError, KeyError, TypeError, IndexError) as exc:
         print(f"Render check unavailable: {exc}", file=sys.stderr)
         return 2
     print(json.dumps(result, indent=2))
