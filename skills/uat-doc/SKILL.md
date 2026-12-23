@@ -1,11 +1,11 @@
 ---
 name: uat-doc
 description: Generate User Acceptance Test (UAT) documentation (pre-execution plan, execution results, or final acceptance report) from the 03_UAT_REPORT v2 template, with acceptance-criteria traceability, reconciled metrics, and a stakeholder decision the agent only recommends.
-version: 1.2.2
+version: 1.2.3
 last_updated: 2026-12-23
 status: awaiting Samuel revalidation
 priority: P2
-validated_by: Samuel (v1.1.0 only; v1.2.2 not yet validated)
+validated_by: Samuel (v1.1.0 only; v1.2.3 not yet validated)
 validated_date: 2026-12-13
 ---
 
@@ -15,7 +15,7 @@ Create UAT documents from the canonical 03_UAT_REPORT v2 template
 (`docs/LINKS.md`). UAT passes only when acceptance criteria are met — not
 when the feature was merely "already tested".
 
-> **Validation status:** v1.2.2 is **awaiting Samuel revalidation**. The
+> **Validation status:** v1.2.3 is **awaiting Samuel revalidation**. The
 > earlier PASS belongs to v1.1.0; do not claim a new PASS for this version
 > until Samuel revalidates it.
 
@@ -74,7 +74,8 @@ Front matter (H2): `INFORMASI DOKUMEN`, `HISTORY PERUBAHAN`,
 5. **5. UAT Criteria** — 5.1 Entry Criteria, 5.2 Exit Criteria
 6. **6. HASIL TESTING** — 6.1 Ringkasan Keseluruhan,
    6.2 Hasil per Feature, 6.3 Hasil per Prioritas,
-   6.4 Detail Hasil Testing, 6.5 Log Sesi UAT
+   6.4 Detail Hasil Testing, 6.5 Log Sesi UAT (per session;
+   per-scenario rows go in a **Log Eksekusi Skenario** block)
 7. **7. Keputusan Penerimaan Bug** — no template subheadings; bug
    statistics, severity distribution, and Critical/High + open bugs are
    bold-labelled blocks/tables directly under this H2
@@ -114,9 +115,18 @@ a defect, a recommendation is not the final decision, entry criteria are
 not exit criteria).
 
 Handle template fields deliberately: fill cover metadata inside SDTs,
-and keep exactly one table of contents — update the template TOC field
-after filling or remove it and keep a manual list, never both with stale
-page numbers. Do not synthesise beyond the source data (for example a
+and keep exactly one table of contents. **Preserve the template TOC
+field/SDT** (structure map: DAFTAR ISI is a TOC field inside an SDT, not
+plain text) and **update the field / page numbers after filling** so the
+Daftar Isi stays current. Never replace the TOC field with a
+static/manual list — a static Daftar Isi without page numbers goes
+stale the moment content moves and violates the structure map
+(validator r3, material). If the filling tool cannot update fields,
+keep the field/SDT intact anyway and update it in Word/LibreOffice
+before delivering; deleting the field to fake a finished list is a
+defect. The checker flags `TOC_FIELD_MISSING` when the template had a
+TOC field/SDT and the filled copy has none (and, without `--template`,
+conservatively when a `.docx` has DAFTAR ISI but no TOC field). Do not synthesise beyond the source data (for example a
 video per scenario when only a session-recording folder was given, extra
 test steps, or splitting one feedback item into new priorities/actions).
 
@@ -185,6 +195,13 @@ when the column is narrow. Apply the remedies **in this order**:
    split the register or use a documented landscape exception instead
    of compressing columns or fonts.
 
+Ordinary (non-token) words must not break mid-word in a narrow column
+either: let text wrap at spaces, and if a single word still cannot fit,
+widen only that column minimally (documented exception as above) —
+never abbreviate the content to make it fit and never shrink the font.
+This is an authoring/render-check rule; the checker does not flag it
+mechanically (generic word-length checks false-positive on headers).
+
 Do not rename, translate, reorder, or drop headings (drift), and do not
 add new H2/H3 headings. Content without a template heading (AC
 traceability, scenarios, bug statistics, agent recommendation,
@@ -239,6 +256,12 @@ heading that shifts the template structure.
   PASS without evidence is not PASS.
 - Lampiran 10.4 Approval Document records provenance: source documents + versions the
   quotes and numbers came from, and where sign-off evidence lives.
+- **Log Sesi UAT (6.5) is per session**: one row per session —
+  `Tanggal | Sesi | Tester | Skenario` (scenario range/summary) plus
+  status/evidence summary. A log with one row per scenario is labelled
+  **Log Eksekusi Skenario**, never Log Sesi UAT; a per-scenario table
+  under the Log Sesi UAT label without a Sesi column is a defect
+  (checker: `LOG_SESI_PER_SCENARIO`).
 
 ### Entry / exit criteria
 - Entry (5.1) is measurable: SIT result, open blockers = 0, scenarios
@@ -265,6 +288,13 @@ heading that shifts the template structure.
 - The Test Accounts table (3.4) has **no Password column**. Record role,
   username (test account only), purpose, and a vault reference
   (e.g. `Vault: <path> (nilai tidak dicatat)`).
+- **Referensi Kredensial occupies the exact position of the template
+  Password column**; every other column keeps its template order.
+  Canonical: `Role | Username | Referensi Kredensial | Tujuan`
+  (template: `Role | Username | Password | Tujuan`) — Referensi before
+  Tujuan, never swapped. Write the Tujuan/purpose content **in full
+  from the input, never abbreviated** or shortened to fit the column
+  (validator r3: purpose shrunk to a label).
 - Never write password, token, API key, OTP, or other secret values, and
   never personal data beyond stakeholder names/roles needed for sign-off.
 - If source material contains a secret, reference where it is stored;
@@ -310,14 +340,20 @@ heading that shifts the template structure.
    bug statistics vs listed status
    (Reopened = Open), exactly one final decision in mode C, CONDITIONAL
    conditions with PIC + deadline, `sourceQuote`/evidence/traceability,
-   password column and secret values, surviving template placeholders
+   password column and secret values, Test Accounts Referensi/Tujuan
+   order vs the template Password position, Log Sesi UAT blocks whose
+   rows are per scenario without a Sesi column, surviving template
+   placeholders
    including SDT cover metadata, agent-decision wording, dissent
    contradictions, and Indonesian narrative; for `.docx` also orphan media
    parts, table columns too narrow for email/URL/vault/ID/hash tokens
    (only a zero-width space after a separator counts as a break), long
    hash tokens embedded in narrative instead of on their own full-width
    line, and (with `--template`) per-column table-width drift beyond a
-   documented exception naming that column with its reason.
+   documented exception naming that column with its reason, and a
+   missing TOC field (`TOC_FIELD_MISSING`: template TOC field/SDT
+   replaced by a static Daftar Isi, or DAFTAR ISI with no TOC field
+   when no template is given).
    Checker OK is not enough:
    also render the filled copy visually and check TOC, numbering,
    table widths, and effective bold/font sizes.
@@ -356,7 +392,17 @@ heading that shifts the template structure.
       where the input is silent
 - [ ] Bug stats reconcile; Reopened counted Open; Critical/High listed
 - [ ] PASS scenarios have evidence; execution log complete (modes B/C)
-- [ ] No Password column, no secret values, no unnecessary PII
+- [ ] Template TOC field/SDT preserved and updated (field/page
+      numbers current); Daftar Isi is not a static list
+- [ ] No Password column, no secret values, no unnecessary PII;
+      Referensi Kredensial sits in the template Password column
+      position (canonical: before Tujuan), other columns keep template
+      order, Tujuan written in full from the input, never abbreviated;
+      ordinary words do not break mid-word in narrow columns (wrap at
+      spaces or widen only that column — never abbreviate, never
+      shrink the font)
+- [ ] Log Sesi UAT is per session (Tanggal/Sesi/Tester/Skenario
+      ringkas); per-scenario rows are labelled Log Eksekusi Skenario
 - [ ] Recommendation (agent) separate from decision
       (Business Owner + Product Manager + QA Lead); exactly one decision
       in mode C; CONDITIONAL has PIC + deadline conditions; dissent recorded

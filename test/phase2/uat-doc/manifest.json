@@ -72,6 +72,12 @@
     ],
     "positive/copyright-identity-mismatch.md": [
       "COPYRIGHT_IDENTITY_MISMATCH"
+    ],
+    "positive/test-account-column-order.md": [
+      "TEST_ACCOUNT_COLUMN_ORDER"
+    ],
+    "positive/log-sesi-per-skenario.md": [
+      "LOG_SESI_PER_SCENARIO"
     ]
   }
 }

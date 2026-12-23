@@ -1,4 +1,4 @@
-"""uat-doc v1.2.2 checker regressions: one-defect fixtures vs manifest."""
+"""uat-doc v1.2.3 checker regressions: one-defect fixtures vs manifest."""
 import json
 import sys
 import tempfile
@@ -460,6 +460,164 @@ class TestUatDocFixtures(unittest.TestCase):
                              {c for c, _ in check_docx(
                                  self._docx(tmp, label_only))})
 
+
+    def test_docx_toc_field_missing(self):
+        # Validator r3 (material): template TOC field/SDT replaced by a
+        # static Daftar Isi without page numbers; checker passed.
+        heading = ('<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr>'
+                   '<w:r><w:t>DAFTAR ISI</w:t></w:r></w:p>')
+        static_list = "".join(
+            f'<w:p><w:r><w:t>{t}</w:t></w:r></w:p>'
+            for t in ("1. Pendahuluan", "2. SCOPE UAT"))
+        toc_sdt = ('<w:sdt><w:sdtPr><w:docPartObj><w:docPartGallery '
+                   'w:val="Table of Contents"/><w:docPartUnique w:val="1"/>'
+                   '</w:docPartObj></w:sdtPr><w:sdtContent>'
+                   '<w:p><w:r><w:fldChar w:fldCharType="begin"/></w:r>'
+                   '<w:r><w:instrText xml:space="preserve"> TOC \\h \\u '
+                   '\\z </w:instrText></w:r>'
+                   '<w:r><w:fldChar w:fldCharType="separate"/></w:r>'
+                   '<w:r><w:t>1. Pendahuluan 7</w:t></w:r>'
+                   '<w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>'
+                   '</w:sdtContent></w:sdt>')
+        toc_simple = ('<w:p><w:fldSimple w:instr=" TOC \\o &quot;1-3&quot; ">'
+                      '<w:r><w:t>1. Pendahuluan 7</w:t></w:r>'
+                      '</w:fldSimple></w:p>')
+        with tempfile.TemporaryDirectory() as tmp:
+            template = Path(tmp) / "template.docx"
+            with zipfile.ZipFile(template, "w") as zf:
+                zf.writestr("word/document.xml",
+                            '<?xml version="1.0"?><w:document xmlns:w="http://'
+                            'schemas.openxmlformats.org/wordprocessingml/'
+                            '2006/main"><w:body>' + heading + toc_sdt +
+                            '</w:body></w:document>')
+            static = self._docx(tmp, heading + static_list)
+            self.assertIn("TOC_FIELD_MISSING", {c for c, _ in
+                          docx_package_findings(static, template=template)})
+            # Without --template: DAFTAR ISI with no TOC field is flagged
+            # conservatively.
+            self.assertIn("TOC_FIELD_MISSING", {c for c, _ in
+                          docx_package_findings(static)})
+            # Preserved SDT field and fldSimple field are both clean.
+            for body in (heading + toc_sdt, heading + toc_simple):
+                kept = self._docx(tmp, body)
+                self.assertNotIn("TOC_FIELD_MISSING", {c for c, _ in
+                                 docx_package_findings(kept,
+                                                       template=template)})
+                self.assertNotIn("TOC_FIELD_MISSING", {c for c, _ in
+                                 docx_package_findings(kept)})
+            # No DAFTAR ISI at all: no conservative finding.
+            bare = self._docx(tmp, '<w:p><w:r><w:t>Isi dummy</w:t></w:r></w:p>')
+            self.assertNotIn("TOC_FIELD_MISSING",
+                             {c for c, _ in docx_package_findings(bare)})
+            # Template itself has no TOC field: static list is
+            # template-faithful, not flagged.
+            plain_template = Path(tmp) / "plain.docx"
+            with zipfile.ZipFile(plain_template, "w") as zf:
+                zf.writestr("word/document.xml",
+                            '<?xml version="1.0"?><w:document xmlns:w="http://'
+                            'schemas.openxmlformats.org/wordprocessingml/'
+                            '2006/main"><w:body>' + heading + static_list +
+                            '</w:body></w:document>')
+            self.assertNotIn("TOC_FIELD_MISSING", {c for c, _ in
+                             docx_package_findings(static,
+                                                   template=plain_template)})
+
+    def test_test_account_column_order(self):
+        # Validator r3: Tujuan/Referensi swapped vs the template
+        # Password position; purpose abbreviated.
+        clean = (HERE / "negative/mode-c-clean.md").read_text(encoding="utf-8")
+        self.assertNotIn("TEST_ACCOUNT_COLUMN_ORDER",
+                         {c for c, _ in check(clean)})
+        swapped = (HERE / "positive/test-account-column-order.md").read_text(
+            encoding="utf-8")
+        self.assertEqual(sorted({c for c, _ in check(swapped)}),
+                         ["TEST_ACCOUNT_COLUMN_ORDER"])
+
+        def account_docx(tmp, headers, name="filled.docx"):
+            cells = "".join(
+                f'<w:tc><w:p><w:r><w:t>{h}</w:t></w:r></w:p></w:tc>'
+                for h in headers)
+            document = ('<?xml version="1.0" encoding="UTF-8"?>'
+                        '<w:document xmlns:w="http://schemas.openxmlformats'
+                        '.org/wordprocessingml/2006/main"><w:body>'
+                        f'<w:tbl><w:tr>{cells}</w:tr></w:tbl>'
+                        '</w:body></w:document>')
+            path = Path(tmp) / name
+            with zipfile.ZipFile(path, "w") as zf:
+                zf.writestr("word/document.xml", document)
+            return path
+
+        def template_docx(tmp, headers):
+            cells = "".join(
+                f'<w:tc><w:p><w:r><w:t>{h}</w:t></w:r></w:p></w:tc>'
+                for h in headers)
+            path = Path(tmp) / "template.docx"
+            with zipfile.ZipFile(path, "w") as zf:
+                zf.writestr("word/document.xml",
+                            '<?xml version="1.0"?><w:document xmlns:w="http://'
+                            'schemas.openxmlformats.org/wordprocessingml/'
+                            '2006/main"><w:body><w:tbl><w:tr>' + cells +
+                            '</w:tr></w:tbl></w:body></w:document>')
+            return path
+
+        with tempfile.TemporaryDirectory() as tmp:
+            # Canonical template: Password before Tujuan.
+            tpl = template_docx(tmp, ["Role", "Username", "Password",
+                                      "Tujuan"])
+            good = account_docx(tmp, ["Role", "Username",
+                                      "Referensi Kredensial", "Tujuan"])
+            self.assertNotIn("TEST_ACCOUNT_COLUMN_ORDER",
+                             {c for c, _ in check_docx(good, template=tpl)})
+            bad = account_docx(tmp, ["Role", "Username", "Tujuan",
+                                     "Referensi Kredensial"],
+                               name="bad.docx")
+            self.assertIn("TEST_ACCOUNT_COLUMN_ORDER",
+                          {c for c, _ in check_docx(bad, template=tpl)})
+            # Template with Tujuan before Password: filled Tujuan before
+            # Referensi is template-faithful (no false positive), the
+            # reverse swap is flagged.
+            tpl2 = template_docx(tmp, ["Role", "Username", "Tujuan",
+                                       "Password"])
+            self.assertNotIn("TEST_ACCOUNT_COLUMN_ORDER",
+                             {c for c, _ in check_docx(bad, template=tpl2)})
+            self.assertIn("TEST_ACCOUNT_COLUMN_ORDER",
+                          {c for c, _ in check_docx(good, template=tpl2)})
+
+    def test_log_sesi_per_scenario(self):
+        # Validator r3: Log Sesi UAT label on a per-scenario table.
+        clean = (HERE / "negative/mode-c-clean.md").read_text(encoding="utf-8")
+        self.assertNotIn("LOG_SESI_PER_SCENARIO",
+                         {c for c, _ in check(clean)})
+        bad = (HERE / "positive/log-sesi-per-skenario.md").read_text(
+            encoding="utf-8")
+        self.assertEqual(sorted({c for c, _ in check(bad)}),
+                         ["LOG_SESI_PER_SCENARIO"])
+        per_scenario = ("| Scenario ID | Tanggal | Tester | Status | "
+                        "Evidence ID |\n| UAT-001 | 21-12-2026 | Dummy | "
+                        "PASS | EV-001 |\n| UAT-002 | 21-12-2026 | Dummy "
+                        "| PASS | EV-002 |\n")
+        # r3 pattern: a correct per-session narrative block earlier does
+        # not excuse a per-scenario table under the same label later.
+        r3 = ("**Log Sesi UAT**\nSesi 1: 21-12-2026, UAT-001 s.d. "
+              "UAT-002, peserta Dummy.\n\n**Log Sesi UAT**\n"
+              + per_scenario)
+        self.assertIn("LOG_SESI_PER_SCENARIO", {c for c, _ in check(r3)})
+        # Same table correctly labelled is clean.
+        relabelled = "**Log Eksekusi Skenario**\n" + per_scenario
+        self.assertNotIn("LOG_SESI_PER_SCENARIO",
+                         {c for c, _ in check(relabelled)})
+        # Scenario IDs without a hyphen are still per-scenario rows.
+        no_hyphen = ("**Log Sesi UAT**\n| Skenario | Status |\n"
+                     "| UAT001 | PASS |\n| UAT002 | PASS |\n")
+        self.assertIn("LOG_SESI_PER_SCENARIO",
+                      {c for c, _ in check(no_hyphen)})
+        # Per-session table with a Sesi column + scenario summary clean.
+        per_session = ("### 6.5 Log Sesi UAT\n\n| Tanggal | Sesi | "
+                       "Tester | Skenario | Status |\n| 21-12-2026 | "
+                       "Sesi 1 | Dummy | UAT-001 s.d. UAT-002 | PASS |\n")
+        self.assertNotIn("LOG_SESI_PER_SCENARIO",
+                         {c for c, _ in check(per_session)})
+
     def test_skill_rules_for_non_mechanical_defects(self):
         # Feedback category / PIC synthesis cannot be detected generically
         # without false positives; the rule is pinned in skill + FIELDS.
@@ -477,18 +635,33 @@ class TestUatDocFixtures(unittest.TestCase):
                        "Widen only the token column, minimally",
                        "Never widen all columns",
                        "its own full-width line",
-                       "must name column + reason and achieve its"):
+                       "must name column + reason and achieve its",
+                       "Preserve the template TOC",
+                       "static/manual list",
+                       "TOC_FIELD_MISSING",
+                       "occupies the exact position of the template",
+                       "in full",
+                       "never abbreviated",
+                       "Log Sesi UAT (6.5) is per session",
+                       "Log Eksekusi Skenario",
+                       "Ordinary (non-token) words must not break mid-word"):
             self.assertIn(phrase, skill)
         self.assertIn("jangan sintesis kategori/PIC", fields)
         for phrase in ("Token tidak boleh pecah di tengah",
                        "jangan lebarkan semua kolom",
                        "baris selebar",
-                       "menyebut kolom + alasan"):
+                       "menyebut kolom + alasan",
+                       "field TOC/SDT template wajib",
+                       "daftar statis/manual",
+                       "menempati posisi kolom Password asal",
+                       "jangan disingkat",
+                       "Log Eksekusi",
+                       "Kata biasa (non-token) juga tidak boleh pecah"):
             self.assertIn(phrase, fields)
 
     def test_skill_version_awaiting_revalidation(self):
         skill = (ROOT / "skills" / "uat-doc" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("version: 1.2.2", skill)
+        self.assertIn("version: 1.2.3", skill)
         self.assertIn("awaiting Samuel revalidation", skill)
         self.assertNotIn("status: PASS", skill)
 
