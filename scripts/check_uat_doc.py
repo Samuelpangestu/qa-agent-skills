@@ -693,6 +693,16 @@ W_NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
         "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
 
 
+def _twips(value):
+    """Width attribute as int twips. Some exporters (e.g. Google Docs)
+    write fractional twips inherited from the source template
+    (w:w="475.685"); round to the nearest twip instead of crashing."""
+    try:
+        return round(float(value or 0))
+    except (TypeError, ValueError):
+        return 0
+
+
 def _docx_tables(path):
     """[(header_signature, tblW_twips|None, [gridCol twips])] per table."""
     with zipfile.ZipFile(path) as zf:
@@ -702,8 +712,8 @@ def _docx_tables(path):
         tbl_w = tbl.find("./w:tblPr/w:tblW", W_NS)
         width = None
         if tbl_w is not None and tbl_w.get(f"{{{W_NS['w']}}}type") == "dxa":
-            width = int(tbl_w.get(f"{{{W_NS['w']}}}w", "0") or 0)
-        grid = [int(g.get(f"{{{W_NS['w']}}}w", "0") or 0)
+            width = _twips(tbl_w.get(f"{{{W_NS['w']}}}w", "0"))
+        grid = [_twips(g.get(f"{{{W_NS['w']}}}w", "0"))
                 for g in tbl.findall("./w:tblGrid/w:gridCol", W_NS)]
         first_row = tbl.find("./w:tr", W_NS)
         signature = ""
@@ -747,7 +757,7 @@ def docx_package_findings(path, template=None):
     # spaces) cannot fit the grid column at the run font size will break
     # mid-token. Estimate average glyph width 0.45em (conservative).
     for tbl in root.iterfind(".//w:tbl", W_NS):
-        grid = [int(g.get(f"{{{W_NS['w']}}}w", "0") or 0)
+        grid = [_twips(g.get(f"{{{W_NS['w']}}}w", "0"))
                 for g in tbl.findall("./w:tblGrid/w:gridCol", W_NS)]
         if not grid:
             continue
