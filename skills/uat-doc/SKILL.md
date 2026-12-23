@@ -1,11 +1,11 @@
 ---
 name: uat-doc
 description: Generate User Acceptance Test (UAT) documentation (pre-execution plan, execution results, or final acceptance report) from the 03_UAT_REPORT v2 template, with acceptance-criteria traceability, reconciled metrics, and a stakeholder decision the agent only recommends.
-version: 1.2.0
+version: 1.2.1
 last_updated: 2026-12-23
 status: awaiting Samuel revalidation
 priority: P2
-validated_by: Samuel (v1.1.0 only; v1.2.0 not yet validated)
+validated_by: Samuel (v1.1.0 only; v1.2.1 not yet validated)
 validated_date: 2026-12-13
 ---
 
@@ -15,7 +15,7 @@ Create UAT documents from the canonical 03_UAT_REPORT v2 template
 (`docs/LINKS.md`). UAT passes only when acceptance criteria are met — not
 when the feature was merely "already tested".
 
-> **Validation status:** v1.2.0 is **awaiting Samuel revalidation**. The
+> **Validation status:** v1.2.1 is **awaiting Samuel revalidation**. The
 > earlier PASS belongs to v1.1.0; do not claim a new PASS for this version
 > until Samuel revalidates it.
 
@@ -124,7 +124,10 @@ Preserve formatting by cloning the paragraph, run, list, or table-cell
 formatting of the same context. New text must use the same font family and
 font size as its context (cover, heading, body, bullet, caption/list, table
 header, table cell, header, footer); never introduce a different size or
-family, and use bold/italic only where the template context does. Added
+family, and use bold/italic only where the template context does. In a
+labelled paragraph (`Kondisi 1: ...`, `Catatan: ...`) bold the label only;
+the content after the colon stays regular in its context font — never bold
+the whole paragraph. Added
 rows and repeated scenario blocks clone the formatting of the equivalent
 existing row/block. Added tables must have table width equal to the sum
 of their grid columns so columns are not compressed on render; repeated
@@ -134,6 +137,28 @@ on a visual render, not only style definitions: a heading style can say
 bold while every run overrides it with bold off, and template numbering
 can render wrong chapter numbers — report or fix such deviations instead
 of silently inheriting them.
+
+The input/dummy identity applies to **every** part of the document,
+including copyright, header, footer, cover, and END OF REPORT lines: a
+leftover template owner in the copyright line is a defect, not decoration.
+Embedded media follows the same rule — replace template logos with the
+document identity, or remove the media part **and** its relationship; an
+orphan media part (embedded but referenced by nothing) must not survive.
+
+Table widths follow the template (structure map): do not widen or narrow
+an existing table's `tblW`/grid columns to make content fit. The only
+exception is an explicit documented one — write a `pengecualian lebar
+tabel: <reason>` (table width exception) note in the document/structure
+map, or the checker comparing against `--template` will flag the drift.
+
+Register tables carrying ID/URL/hash tokens must not break a token
+mid-token: give the ID column enough width for its longest token at the
+context font size, let URL/hash break only at separator characters
+(`/ - _ .`, zero-width spaces may be inserted after a separator), and
+never shrink the font below its context to make a token fit. If the
+register cannot fit, split the register or use a documented landscape
+exception (see table-width exception above) instead of compressing
+columns or fonts.
 
 Do not rename, translate, reorder, or drop headings (drift), and do not
 add new H2/H3 headings. Content without a template heading (AC
@@ -165,7 +190,18 @@ heading that shifts the template structure.
   severity and overall. **Reopened counts as Open**, never as Resolved.
 - Every number in narrative text must trace to its table. If a number
   cannot be reconciled, fix the table or mark `[Needs confirmation]` —
-  do not publish both versions.
+  do not publish both versions. **Executed = Passed + Failed**: Blocked
+  and Not Executed scenarios were not executed, so with 1 of 12 BLOCKED
+  the narrative says "11 dari 12 skenario dieksekusi", never "12 skenario
+  dieksekusi"; execution rate = Executed / Total. The checker reconciles
+  narrative executed/total/passed/failed/blocked claims (Indonesian +
+  English) against the 6.1 metric table.
+- In a Metric | Count | Persentase table, Count is the fraction/count only
+  (e.g. `10/12`); the percentage lives in the Persentase column alone —
+  never duplicate it inside Count (`10/12 = 83,3%`).
+- A claimed ID length ("44 karakter", "44-character ID") must equal the
+  actual token length in the document; count the token, do not copy the
+  claim from input prose. The checker flags mismatches on the same line.
 
 ### Traceability, evidence, provenance
 - Every acceptance criterion is specific, measurable, and traceable:
@@ -188,6 +224,17 @@ heading that shifts the template structure.
   decision recorded by Business Owner + Product Manager + QA Lead.
 - Unmet entry criteria in mode A are listed as blockers, not silently
   checked.
+
+### No synthesised categories, PICs, or owners
+- never synthesise a feedback category, PIC, or owner that is not in the
+  input. If section 8 feedback, a regression follow-up, or a condition has
+  no category/PIC/owner in the source data, write `[Needs confirmation]`
+  (or leave the template cell empty where the template does), and ask.
+- Do not borrow a PIC/owner from another section (sign-off table,
+  participant list, bug assignee) without explicit provenance in the
+  input; a plausible name is still fabrication. This cannot be detected
+  generically by the checker without false positives, so it is a hard
+  authoring rule, verified in review against the input.
 
 ### Secrets and PII — never in the document
 - The Test Accounts table (3.4) has **no Password column**. Record role,
@@ -227,15 +274,23 @@ heading that shifts the template structure.
 
    ```bash
    python3 scripts/check_uat_doc.py <uat-report.md|.docx>
+   # filled .docx copy: also compare table widths against the template
+   python3 scripts/check_uat_doc.py --template <template.docx> <filled.docx>
    ```
 
    The checker validates canonical headings/order, mode discipline,
-   pass-rate denominator and arithmetic, bug statistics vs listed status
+   pass-rate denominator and arithmetic, narrative executed/total/passed/
+   failed/blocked claims vs the metric table, Count/Persentase duplication,
+   claimed ID lengths, copyright identity, whole-paragraph bold labels,
+   bug statistics vs listed status
    (Reopened = Open), exactly one final decision in mode C, CONDITIONAL
    conditions with PIC + deadline, `sourceQuote`/evidence/traceability,
    password column and secret values, surviving template placeholders
    including SDT cover metadata, agent-decision wording, dissent
-   contradictions, and Indonesian narrative. Checker OK is not enough:
+   contradictions, and Indonesian narrative; for `.docx` also orphan media
+   parts, register columns too narrow for ID/URL/hash tokens, and (with
+   `--template`) table-width drift without a documented exception.
+   Checker OK is not enough:
    also render the filled copy visually and check TOC, numbering,
    table widths, and effective bold/font sizes.
 8. Report: document path, mode, AC/scenario counts, Passed/Failed/
@@ -255,7 +310,18 @@ heading that shifts the template structure.
       bold/italic, alignment, numbering/bullets, and table-cell format
 - [ ] Every AC traced to `sourceQuote` and scenario(s); every scenario
       has AC ID + verbatim `sourceQuote`
-- [ ] Pass rate = Passed / Total in-scope; all sums reconcile
+- [ ] Pass rate = Passed / Total in-scope; all sums reconcile; narrative
+      executed (= Passed + Failed) / total / passed / failed / blocked
+      claims match the metric table; Count carries no duplicated
+      percentage; claimed ID lengths equal the actual tokens
+- [ ] Input/dummy identity in every part (copyright, header, footer,
+      cover, END OF REPORT); no orphan media part or leftover template
+      logo; table widths follow the template or carry a documented
+      `pengecualian lebar tabel`; register ID/URL/hash tokens do not break
+      mid-token and fonts are never shrunk below context
+- [ ] Labelled paragraphs bold the label only, content regular; no
+      synthesised feedback category/PIC/owner — `[Needs confirmation]`
+      where the input is silent
 - [ ] Bug stats reconcile; Reopened counted Open; Critical/High listed
 - [ ] PASS scenarios have evidence; execution log complete (modes B/C)
 - [ ] No Password column, no secret values, no unnecessary PII

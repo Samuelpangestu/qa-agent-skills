@@ -1,7 +1,7 @@
 # Template 03 — UAT Report v2: Detail Per Field/Seksi
 
 Panduan per-field untuk template 03_UAT_REPORT v2, selaras 1:1 dengan
-struktur canonical di `skills/uat-doc/SKILL.md` (v1.2.0, awaiting Samuel
+struktur canonical di `skills/uat-doc/SKILL.md` (v1.2.1, awaiting Samuel
 revalidation) dan contoh dummy `examples/uat-contoh.md`. Heading dokumen
 UAT harus persis seperti daftar di bawah, berurutan, tidak diterjemahkan
 atau diganti nama (drift), dan tidak ditambah heading H2/H3 baru —
@@ -34,6 +34,24 @@ yang sudah ada. Validasi mekanis: `scripts/check_uat_doc.py`.
 - **Tidak ada kolom Password** dan tidak ada nilai secret/PII di dokumen;
   akun uji cukup referensi vault.
 - Narasi Bahasa Indonesia, istilah teknis English, tanggal DD-MM-YYYY.
+- **Executed = Passed + Failed** (Blocked/Not Executed belum dieksekusi):
+  klaim narasi eksekusi/total/lulus/gagal/blocked wajib sama dengan tabel
+  6.1 (mis. 1 dari 12 BLOCKED → "11 dari 12 skenario dieksekusi").
+  Kolom Count hanya pecahan/jumlah; persen hanya di kolom Persentase,
+  jangan duplikasi di Count. Klaim panjang ID ("N karakter") wajib sama
+  dengan panjang token ID aktual di dokumen.
+- Identitas input/dummy berlaku **semua bagian** termasuk copyright,
+  header, footer, cover, dan END OF REPORT; media/logo template yatim
+  (orphan, tanpa relasi) wajib dihapus beserta relasinya atau diganti
+  identitas dokumen. Lebar tabel mengikuti template; pengecualian hanya
+  dengan penanda eksplisit `pengecualian lebar tabel: <alasan>`.
+  Register ID/URL/hash tidak boleh pecah di tengah token: kolom ID cukup
+  lebar, break hanya di pemisah `/ - _ .`, font tidak diperkecil di bawah
+  konteks; bila tidak muat, pecah register atau landscape terdokumentasi.
+- Paragraf berlabel (`Kondisi 1: ...`) bold label saja, isi regular.
+- Feedback/regression: jangan sintesis kategori/PIC/owner yang tidak ada
+  di input — tulis `[Needs confirmation]`/kosong sesuai template, jangan
+  ambil PIC dari bagian lain tanpa provenance eksplisit.
 - Bila template asal berupa Google Doc/`.docx`: buat **copy fresh literal**,
   verifikasi hash awal sama dengan template asal, jangan pakai filled copy
   lama. Sebelum mengisi, buat **peta struktur** tiap bab/subbab/poin/tabel:
@@ -208,6 +226,10 @@ terekonsiliasi dengan tabel skenario.
 | Not Executed | |
 | Pass Rate | Passed / Total Scenario × 100% |
 
+Bila tabel memakai kolom Persentase, Count hanya pecahan/jumlah
+(mis. `10/12`) dan persen hanya di Persentase — jangan tulis
+`10/12 = 83,3%` di Count.
+
 ### 6.2 Hasil per Feature
 
 | Feature | Total | Passed | Failed | Blocked | Pass Rate |
@@ -266,6 +288,9 @@ Semua bug Critical/High dan semua bug yang masih Open/Reopened.
 ### 8.3 Feature Enhancement Requests
 
 Feedback stakeholder di luar bug; beri tindak lanjut/prioritas bila ada.
+Kategori feedback dan PIC tindak lanjut/regression hanya dari input:
+jangan sintesis kategori/PIC yang tidak ada di sumber — tulis
+`[Needs confirmation]` atau kosongkan sesuai template.
 
 ## 9. KESIMPULAN & KEPUTUSAN
 
@@ -293,6 +318,7 @@ Mode C: tepat satu dicentang. Mode A/B: tidak ada yang dicentang.
 |----|--------|-----|----------|
 
 Wajib ≥1 baris nyata bila CONDITIONAL; deadline DD-MM-YYYY.
+Baris kondisi berlabel (`Kondisi 1: ...`) bold label saja, isi regular.
 
 **Dissent / Perbedaan Pendapat**
 
@@ -319,7 +345,9 @@ Tautan screenshot/video/log per skenario (atau rujukan ke blok Skenario UAT di b
 Dokumen sumber + versi asal `sourceQuote` dan angka, serta lokasi bukti sign-off Business Owner, Product Manager, QA Lead.
 
 ### 10.5 Referensi PRD
-PRD, Test Plan, SIT Report, QATM/defect tracking.
+PRD, Test Plan, SIT Report, QATM/defect tracking. Register ID/URL/hash
+di lampiran: token tidak pecah di tengah, kolom cukup lebar, dan klaim
+"N karakter" wajib sama dengan panjang token aktual.
 
 ### 10.6 Informasi Kontak
 Kontak peran stakeholder (Business Owner, Product Manager, QA Lead) untuk

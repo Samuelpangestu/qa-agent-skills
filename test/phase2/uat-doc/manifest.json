@@ -57,6 +57,21 @@
     ],
     "positive/language-english-narrative.md": [
       "LANGUAGE_NARRATIVE"
+    ],
+    "positive/narrative-executed-mismatch.md": [
+      "NARRATIVE_METRIC_MISMATCH"
+    ],
+    "positive/count-percent-duplication.md": [
+      "COUNT_PERCENT_DUPLICATION"
+    ],
+    "positive/id-length-mismatch.md": [
+      "ID_LENGTH_MISMATCH"
+    ],
+    "positive/label-bold-overflow.md": [
+      "LABEL_BOLD_OVERFLOW"
+    ],
+    "positive/copyright-identity-mismatch.md": [
+      "COPYRIGHT_IDENTITY_MISMATCH"
     ]
   }
 }

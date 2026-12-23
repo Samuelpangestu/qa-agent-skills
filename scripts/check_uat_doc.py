@@ -1,17 +1,27 @@
 #!/usr/bin/env python3
-"""Validate a UAT report (template 03_UAT_REPORT v2) against uat-doc v1.2.0 rules.
+"""Validate a UAT report (template 03_UAT_REPORT v2) against uat-doc v1.2.1 rules.
 
 Checks canonical headings/order, execution arithmetic (pass rate =
-Passed / Total in-scope scenarios), bug statistics vs listed bug status,
+Passed / Total in-scope scenarios), narrative metric claims reconciled
+against the metric table (executed = Passed + Failed; Blocked and Not
+Executed are not executed), Count cells that duplicate the Persentase
+column, claimed ID lengths vs the actual ID token, copyright identity,
+whole-paragraph bold label overflow, bug statistics vs listed bug status,
 exactly one final decision (mode C), CONDITIONAL conditions with PIC +
 deadline, mode A carrying no results/decision, sourceQuote + evidence on
 every scenario, traceability AC <-> scenario, no password column / secret
 values, agent recommendation vs stakeholder decision, and Indonesian
 narrative in 1.1 Tujuan Dokumen and the 9. KESIMPULAN & KEPUTUSAN intro.
+For .docx it also flags orphan media parts (embedded but unreferenced)
+and register columns too narrow for their ID/URL/hash tokens. With
+--template TEMPLATE.docx, table widths (tblW/grid) of the filled copy
+are compared against the template; drift needs a documented exception
+marker ("pengecualian lebar tabel" / "table width exception").
 
-Usage: python3 scripts/check_uat_doc.py FILE [FILE ...]  (.md or .docx template copy)
+Usage: python3 scripts/check_uat_doc.py [--template TEMPLATE.docx] FILE [FILE ...]
 Exit 0 when no findings, 1 otherwise. Findings print as CODE: message.
 """
+import posixpath
 import re
 import sys
 import zipfile
@@ -269,6 +279,166 @@ def as_int(value):
     return int(m.group()) if m else None
 
 
+COPYRIGHT_GENERIC = {"pt", "cv", "inc", "ltd", "llc", "tbk", "the", "and",
+                     "dan", "dummy", "copyright", "all", "rights",
+                     "reserved", "hak", "cipta", "dilindungi"}
+
+
+def narrative_metric_findings(text, total, passed, failed, blocked, not_exec):
+    """Reconcile narrative number claims against the 6.1 metric table.
+
+    Executed = Passed + Failed (Blocked / Not Executed were not executed).
+    Only non-table lines are scanned; patterns cover Indonesian + English.
+    """
+    if None in (total, passed, failed, blocked, not_exec):
+        return []
+    executed = passed + failed
+    expect = {"executed": executed, "total": total, "passed": passed,
+              "failed": failed, "blocked": blocked, "not_exec": not_exec}
+    out = []
+    seen = set()
+
+    def claim(kind, value, line):
+        key = (kind, value, line.strip())
+        if value != expect[kind] and key not in seen:
+            seen.add(key)
+            out.append(("NARRATIVE_METRIC_MISMATCH",
+                        f"narrative claims {kind}={value} but the metric "
+                        f"table gives {expect[kind]} (Total={total}, "
+                        f"Passed={passed}, Failed={failed}, "
+                        f"Blocked={blocked}, Not Executed={not_exec}, "
+                        f"Executed=Passed+Failed={executed}): "
+                        f"{line.strip()[:120]!r}"))
+
+    scen = r"(?:skenario|scenarios?)"
+    for line in text.splitlines():
+        if line.strip().startswith(("|", "#")):
+            continue
+        low = line.lower()
+        # "N dari M skenario ... dieksekusi" / "N of M scenarios executed"
+        for m in re.finditer(
+                r"\b(\d+)\s+(?:dari|of)\s+(\d+)\s+" + scen +
+                r"\b[^.\n]{0,40}?\b(?:dieksekusi|tereksekusi|executed)\b", low):
+            claim("executed", int(m.group(1)), line)
+            claim("total", int(m.group(2)), line)
+        # "N/M skenario dieksekusi" fraction form
+        for m in re.finditer(
+                r"\b(\d+)\s*/\s*(\d+)\s+" + scen +
+                r"\b[^.\n]{0,40}?\b(?:dieksekusi|tereksekusi|executed)\b", low):
+            claim("executed", int(m.group(1)), line)
+            claim("total", int(m.group(2)), line)
+        # "N skenario ... dieksekusi" (not the dari/of form handled above)
+        for m in re.finditer(
+                r"(?<!dari )(?<!of )\b(\d+)\s+" + scen +
+                r"\b[^.\n]{0,30}?\b(?:dieksekusi|tereksekusi|executed)\b", low):
+            claim("executed", int(m.group(1)), line)
+        # "dieksekusi sebanyak N" / "executed N scenarios"
+        for m in re.finditer(
+                r"\b(?:dieksekusi|tereksekusi)\s+sebanyak\s+(\d+)", low):
+            claim("executed", int(m.group(1)), line)
+        for m in re.finditer(r"\bexecuted\s+(\d+)\s+" + scen, low):
+            claim("executed", int(m.group(1)), line)
+        # execution rate percentage
+        for m in re.finditer(
+                r"(?:execution rate|tingkat eksekusi|persentase eksekusi|"
+                r"rate eksekusi)[^%\n]{0,40}?(\d+(?:[.,]\d+)?)\s*%", low):
+            if total:
+                want = executed / total * 100
+                got = float(m.group(1).replace(",", "."))
+                if abs(got - want) > 0.11:
+                    out.append(("NARRATIVE_METRIC_MISMATCH",
+                                f"narrative execution rate {got}% != "
+                                f"Executed/Total {executed}/{total} = "
+                                f"{want:.1f}%: {line.strip()[:120]!r}"))
+        # total / passed / failed / blocked / not-executed claims
+        for kind, pat in (
+                ("total", r"\btotal\s+(?:sebanyak\s+)?(\d+)\s+" + scen),
+                ("total", r"\b(\d+)\s+" + scen + r"\s+(?:in-scope|total)\b"),
+                ("passed", r"\b(\d+)\s+(?:" + scen + r"\s+)?"
+                           r"(?:lulus|passed)\b"),
+                ("failed", r"\b(\d+)\s+(?:" + scen + r"\s+)?"
+                           r"(?:gagal|failed)\b"),
+                ("blocked", r"\b(\d+)\s+(?:" + scen + r"\s+)?"
+                            r"(?:blocked|terblokir)\b"),
+                ("not_exec", r"\b(\d+)\s+(?:" + scen + r"\s+)?"
+                             r"(?:belum dieksekusi|not executed)\b")):
+            for m in re.finditer(pat, low):
+                claim(kind, int(m.group(1)), line)
+    return out
+
+
+def id_length_findings(text):
+    """Flag "N karakter/characters" claims that disagree with the ID token
+    on the same line (e.g. spreadsheet ID said to be 44 chars, actually 42).
+    Lines without a long ID-like token are ignored (no false positives on
+    generic length rules)."""
+    out = []
+    for line in text.splitlines():
+        claims = [int(n) for n in re.findall(
+            r"(\d+)\s*(?:karakter|characters?|chars?)\b", line, re.I)]
+        claims += [int(n) for n in re.findall(
+            r"(\d+)[- ]character\b", line, re.I)]
+        if not claims:
+            continue
+        tokens = [t for t in re.findall(r"[A-Za-z0-9][A-Za-z0-9_-]{15,}", line)
+                  if not t.isdigit()]
+        if not tokens or any(len(t) in claims for t in tokens):
+            continue
+        token = max(tokens, key=len)
+        out.append(("ID_LENGTH_MISMATCH",
+                    f"claimed ID length {claims[0]} karakter but the ID "
+                    f"token on the line is {len(token)} characters: "
+                    f"{line.strip()[:120]!r}"))
+    return out
+
+
+def copyright_findings(text):
+    """Flag a copyright line naming an owner that appears nowhere else in
+    the document identity (leftover template owner). Conservative: the
+    name must have a distinctive token and none of its distinctive tokens
+    may appear outside copyright lines."""
+    lines = text.splitlines()
+    body = "\n".join(l for l in lines
+                     if not re.search(r"©|copyright|hak cipta", l, re.I)).lower()
+    out = []
+    for line in lines:
+        if not re.search(r"©|copyright|hak cipta", line, re.I):
+            continue
+        m = re.search(r"(?:©|copyright|hak cipta)\s*(?:\d{4}\s*)?"
+                      r"([A-Za-z][A-Za-z0-9&.'-]*(?:\s+[A-Za-z][A-Za-z0-9&.'-]*){0,5})",
+                      line, re.I)
+        if not m:
+            continue
+        name = m.group(1).split(". ")[0].strip(" .")
+        distinctive = [w.lower().strip(".'-") for w in name.split()
+                       if w.lower().strip(".'-") not in COPYRIGHT_GENERIC
+                       and len(w) > 2]
+        if distinctive and not any(
+                re.search(r"\b" + re.escape(w) + r"\b", body)
+                for w in distinctive):
+            out.append(("COPYRIGHT_IDENTITY_MISMATCH",
+                        f"copyright names {name!r} which appears nowhere "
+                        "else in the document identity; the input/dummy "
+                        "identity applies to copyright/header/footer/cover "
+                        "too — replace it or remove it"))
+    return out
+
+
+def label_bold_findings_md(text):
+    """Markdown form of label bold overflow: a whole line bolded as
+    **Label: long content** — only the label may be bold."""
+    out = []
+    for line in text.splitlines():
+        m = re.match(r"^\s*(?:[-*]\s*)?\*\*([^*:\n]{2,40}):\s+([^*]{20,})\*\*\s*$",
+                     line)
+        if m and len(m.group(2).strip()) > len(m.group(1)):
+            out.append(("LABEL_BOLD_OVERFLOW",
+                        f"whole paragraph is bold ({m.group(1).strip()!r}: "
+                        "...); bold the label only, the content stays "
+                        "regular in its context font"))
+    return out
+
+
 def check(text, docx=False):
     findings = []
 
@@ -345,6 +515,39 @@ def check(text, docx=False):
                     f"pass rate {rate.group(1)}% != Passed/Total in-scope "
                     f"{passed}/{total} = {expected:.1f}% (denominator is Total, "
                     "never Executed)")
+
+    # --- narrative claims reconciled against the metric table ---
+    for code, msg in narrative_metric_findings(
+            text, total, passed, failed, blocked, not_exec):
+        add(code, msg)
+
+    # --- Count cell must not duplicate the Persentase column ---
+    for rows in tables(text):
+        if not rows:
+            continue
+        header = [c.lower() for c in rows[0]]
+        count_i = next((i for i, c in enumerate(header)
+                        if c.strip() in ("count", "jumlah")), None)
+        pct_i = next((i for i, c in enumerate(header)
+                      if "persentase" in c or "percentage" in c
+                      or c.strip() == "percent"), None)
+        if count_i is None or pct_i is None:
+            continue
+        for row in rows[1:]:
+            if len(row) > count_i and "%" in row[count_i]:
+                add("COUNT_PERCENT_DUPLICATION",
+                    f"Count cell {row[count_i]!r} contains a percentage "
+                    "while a Persentase column exists; Count is the "
+                    "fraction/count only, the percentage lives in its "
+                    "own column")
+
+    # --- claimed ID length vs actual token; copyright identity; bold label ---
+    for code, msg in id_length_findings(text):
+        add(code, msg)
+    for code, msg in copyright_findings(text):
+        add(code, msg)
+    for code, msg in label_bold_findings_md(text):
+        add(code, msg)
 
     # --- bug statistics vs listed bugs (Reopened counts as open) ---
     bug_sec = section(text, "7. Keputusan Penerimaan Bug")
@@ -486,14 +689,157 @@ def check(text, docx=False):
     return findings
 
 
+W_NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+        "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
+
+
+def _docx_tables(path):
+    """[(header_signature, tblW_twips|None, [gridCol twips])] per table."""
+    with zipfile.ZipFile(path) as zf:
+        root = ET.fromstring(zf.read("word/document.xml"))
+    out = []
+    for tbl in root.iterfind(".//w:tbl", W_NS):
+        tbl_w = tbl.find("./w:tblPr/w:tblW", W_NS)
+        width = None
+        if tbl_w is not None and tbl_w.get(f"{{{W_NS['w']}}}type") == "dxa":
+            width = int(tbl_w.get(f"{{{W_NS['w']}}}w", "0") or 0)
+        grid = [int(g.get(f"{{{W_NS['w']}}}w", "0") or 0)
+                for g in tbl.findall("./w:tblGrid/w:gridCol", W_NS)]
+        first_row = tbl.find("./w:tr", W_NS)
+        signature = ""
+        if first_row is not None:
+            signature = " | ".join(
+                "".join(t.text or "" for t in cell.iterfind(".//w:t", W_NS)).strip().lower()
+                for cell in first_row.findall("./w:tc", W_NS))
+        out.append((signature, width, grid))
+    return out
+
+
+def docx_package_findings(path, template=None):
+    """Package-level .docx checks: orphan media, register token columns
+    too narrow for ID/URL/hash tokens, and (with template) table-width
+    drift vs the source template."""
+    findings = []
+    with zipfile.ZipFile(path) as zf:
+        names = zf.namelist()
+        referenced = set()
+        for name in names:
+            if name.endswith(".rels"):
+                base = posixpath.dirname(posixpath.dirname(name))
+                rel_root = ET.fromstring(zf.read(name))
+                for rel in rel_root:
+                    target = rel.get("Target", "")
+                    if target and "://" not in target:
+                        referenced.add(posixpath.normpath(
+                            posixpath.join(base, target)))
+        for name in names:
+            if name.startswith("word/media/") and name not in referenced:
+                findings.append(("ORPHAN_MEDIA",
+                                 f"media part {name} is embedded but "
+                                 "referenced by no relationship (orphan "
+                                 "template logo?); remove the part and "
+                                 "its relationship or replace it with the "
+                                 "document identity"))
+        root = ET.fromstring(zf.read("word/document.xml"))
+
+    # Register columns: a long ID/URL/hash token whose longest
+    # unbreakable segment (breaks allowed after / - _ . and at zero-width
+    # spaces) cannot fit the grid column at the run font size will break
+    # mid-token. Estimate average glyph width 0.45em (conservative).
+    for tbl in root.iterfind(".//w:tbl", W_NS):
+        grid = [int(g.get(f"{{{W_NS['w']}}}w", "0") or 0)
+                for g in tbl.findall("./w:tblGrid/w:gridCol", W_NS)]
+        if not grid:
+            continue
+        for row in tbl.findall("./w:tr", W_NS):
+            col = 0
+            for cell in row.findall("./w:tc", W_NS):
+                span_el = cell.find("./w:tcPr/w:gridSpan", W_NS)
+                span = int(span_el.get(f"{{{W_NS['w']}}}val", "1")) \
+                    if span_el is not None else 1
+                width_pt = sum(grid[col:col + span]) / 20.0
+                col += span
+                if width_pt <= 0:
+                    continue
+                for run in cell.iterfind(".//w:r", W_NS):
+                    text = "".join(t.text or ""
+                                   for t in run.iterfind(".//w:t", W_NS))
+                    sz = run.find("./w:rPr/w:sz", W_NS)
+                    font_pt = int(sz.get(f"{{{W_NS['w']}}}val", "24")) / 2.0 \
+                        if sz is not None else 12.0
+                    for token in re.findall(r"\S{20,}", text):
+                        if not re.search(r"[/._-]|^[A-Za-z0-9]{20,}$", token):
+                            continue
+                        segments = re.split(r"(?<=[/._-])|\u200b", token)
+                        longest = max((len(s) for s in segments), default=0)
+                        if longest * 0.45 * font_pt > width_pt - 8:
+                            findings.append((
+                                "NARROW_TOKEN_COLUMN",
+                                f"token {token[:40]!r}... has an "
+                                f"unbreakable segment of {longest} chars "
+                                f"that cannot fit its {width_pt:.0f}pt "
+                                f"column at {font_pt:.0f}pt; widen the "
+                                "ID column, allow breaks at / - _ . (or "
+                                "zero-width spaces), split the register, "
+                                "or document a landscape exception — "
+                                "never shrink the font below its context"))
+                            break
+
+    if template:
+        filled_text = docx_to_markdown(path)
+        exception = re.search(
+            r"(?i)(pengecualian|exception)[^\n]{0,60}"
+            r"(lebar tabel|table width)|(lebar tabel|table width)"
+            r"[^\n]{0,60}(pengecualian|exception)", filled_text)
+        if not exception:
+            template_tables = {}
+            for signature, width, grid in _docx_tables(template):
+                template_tables.setdefault(signature, []).append((width, grid))
+            for signature, width, grid in _docx_tables(path):
+                candidates = template_tables.get(signature)
+                if not candidates:
+                    continue
+                t_width, t_grid = candidates.pop(0)
+                if (width, grid) != (t_width, t_grid):
+                    findings.append((
+                        "TABLE_WIDTH_DRIFT",
+                        f"table {signature[:60]!r} width/grid changed "
+                        f"from template (tblW {t_width}->{width}, grid "
+                        f"{t_grid}->{grid}); table widths follow the "
+                        "template — restore them or document an explicit "
+                        "'pengecualian lebar tabel' with its reason"))
+    return findings
+
+
+def check_docx(path, template=None):
+    return check(docx_to_markdown(path), docx=True) + \
+        docx_package_findings(path, template=template)
+
+
 def main(argv):
-    if not argv:
+    if argv and argv[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    template = None
+    paths = []
+    i = 0
+    while i < len(argv):
+        if argv[i] == "--template" and i + 1 < len(argv):
+            template = argv[i + 1]
+            i += 2
+        elif argv[i].startswith("--template="):
+            template = argv[i].split("=", 1)[1]
+            i += 1
+        else:
+            paths.append(argv[i])
+            i += 1
+    if not paths or (template and not template.lower().endswith(".docx")):
         print(__doc__)
         return 2
     bad = 0
-    for path in argv:
+    for path in paths:
         if path.lower().endswith(".docx"):
-            findings = check(docx_to_markdown(path), docx=True)
+            findings = check_docx(path, template=template)
         else:
             with open(path, encoding="utf-8") as fh:
                 findings = check(fh.read())
