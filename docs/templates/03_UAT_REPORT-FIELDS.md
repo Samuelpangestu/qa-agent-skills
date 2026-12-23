@@ -40,7 +40,11 @@ yang sudah ada. Validasi mekanis: `scripts/check_uat_doc.py`.
   tujuan bagian, field yang diisi, sumber data, dan style/font family/font
   size/bold/italic/alignment/numbering/format sel existing. Isi per poin
   sesuai tujuan bagian; teks baru wajib clone format konteksnya sehingga
-  ukuran font tidak berbeda dari existing.
+  ukuran font tidak berbeda dari existing. Peta wajib mencakup tabel
+  metadata cover dan field TOC di dalam SDT/content control serta
+  header/footer. Tabel baru: lebar tabel = jumlah grid kolom; blok
+  bernomor berulang restart per blok; TOC hanya satu dan mutakhir;
+  verifikasi render visual, bukan hanya checker.
 
 ---
 
