@@ -89,12 +89,34 @@ Front matter (H2): `INFORMASI DOKUMEN`, `HISTORY PERUBAHAN`,
     10.6 Informasi Kontak
 
 When Samuel's source template is supplied as a Google Doc / `.docx`,
-copy that template file first and fill the copy in place; never create
+make a **fresh literal copy** of that template file first — never reuse a
+previously filled or edited copy — verify the fresh copy's hash equals the
+source template's hash, then fill that fresh copy in place; never create
 the document from scratch. Preserve the source copy's actual heading
 text, order, tables, and styles (source headings are unnumbered; the
 markdown template adds numbering plus Informasi Dokumen, History
 Perubahan, and Log Sesi enhancements). The checker accepts the filled
 `.docx` copy directly and normalises source headings to canonical.
+
+Before filling, build a **structure map** of the actual template: every
+chapter, subchapter, bullet/numbered point, checkbox, and table, with
+(1) the purpose of that part, (2) the exact fields/points to fill,
+(3) which source data belongs there, and (4) the existing paragraph style,
+font family, font size, bold/italic, alignment, numbering/bullet, and table
+cell formatting. Fill point by point from that map. Every template point
+must end in an explicit state — filled, checked, deliberately unchecked
+with reason, or stated not yet available; no template placeholder may
+survive and content must not be swapped between chapters (feedback is not
+a defect, a recommendation is not the final decision, entry criteria are
+not exit criteria).
+
+Preserve formatting by cloning the paragraph, run, list, or table-cell
+formatting of the same context. New text must use the same font family and
+font size as its context (cover, heading, body, bullet, caption/list, table
+header, table cell, header, footer); never introduce a different size or
+family, and use bold/italic only where the template context does. Added
+rows and repeated scenario blocks clone the formatting of the equivalent
+existing row/block.
 
 Do not rename, translate, reorder, or drop headings (drift), and do not
 add new H2/H3 headings. Content without a template heading (AC
@@ -169,12 +191,17 @@ heading that shifts the template structure.
 
 1. Confirm mode (A/B/C), source documents, and stakeholders.
 2. Read the template via `docs/LINKS.md` and the per-field guide
-   `docs/templates/03_UAT_REPORT-FIELDS.md`.
+   `docs/templates/03_UAT_REPORT-FIELDS.md`. For a supplied `.docx`,
+   make a fresh literal copy, verify its hash equals the source, and
+   build the structure map (purpose, fields, source data, and existing
+   font/style per chapter/subchapter/point/table) before filling.
 3. Build AC traceability (block under section 2) first; derive scenarios
    (block under 3.4) only from
    quoted requirements.
-4. Fill sections in canonical order; keep mode discipline (no results in
-   A, no decision before C).
+4. Fill sections in canonical order, point by point from the structure
+   map, cloning existing formatting so font family/size, bold/italic,
+   alignment, numbering/bullets, and table format stay aligned; keep mode
+   discipline (no results in A, no decision before C).
 5. Reconcile all arithmetic (execution, per-feature, bug statistics)
    against the scenario and bug tables.
 6. Write the agent recommendation separately from the stakeholder
@@ -200,6 +227,12 @@ heading that shifts the template structure.
 
 - [ ] Mode declared; content respects mode A/B/C discipline
 - [ ] Canonical headings exact and in order (front matter + 1–10)
+- [ ] Fresh template copy hash matched the source before filling; every
+      chapter/subchapter/point/table filled for its stated purpose, with
+      no surviving template placeholder and no content swapped between
+      chapters
+- [ ] New text clones its context formatting: same font family and size,
+      bold/italic, alignment, numbering/bullets, and table-cell format
 - [ ] Every AC traced to `sourceQuote` and scenario(s); every scenario
       has AC ID + verbatim `sourceQuote`
 - [ ] Pass rate = Passed / Total in-scope; all sums reconcile
