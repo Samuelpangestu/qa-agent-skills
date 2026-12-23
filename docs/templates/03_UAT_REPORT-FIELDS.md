@@ -66,8 +66,8 @@ yang sudah ada. Validasi mekanis: `scripts/check_uat_doc.py`.
 - **Token tidak boleh pecah di tengah** — email/username (3.4, 10.6),
   referensi vault, URL, dan ID/hash register, **tanpa mengubah format
   apa pun**. Pemisah saja BUKAN break opportunity; beri zero-width space
-  (U+200B) sesudah pemisah `@ . / - _ :` (hash: chunk zero-width space
-  tiap 8–16 karakter di sel/paragraf existing). **Jangan lebarkan kolom
+  (U+200B) sesudah pemisah `@ . / - _ :` (segmen yang tetap tidak muat kolom existing: chunk zero-width
+  space tiap 8 karakter di sel/paragraf existing). **Jangan lebarkan kolom
   mana pun** — melebarkan demi token adalah defect, tidak ada
   pengecualian; jangan perkecil font, jangan singkat isi. Kata biasa
   wrap di spasi dalam lebar kolom existing; kata tunggal yang tetap
