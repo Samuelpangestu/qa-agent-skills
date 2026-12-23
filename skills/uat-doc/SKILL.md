@@ -88,6 +88,14 @@ Front matter (H2): `INFORMASI DOKUMEN`, `HISTORY PERUBAHAN`,
     10.3 Test Evidence, 10.4 Approval Document, 10.5 Referensi PRD,
     10.6 Informasi Kontak
 
+When Samuel's source template is supplied as a Google Doc / `.docx`,
+copy that template file first and fill the copy in place; never create
+the document from scratch. Preserve the source copy's actual heading
+text, order, tables, and styles (source headings are unnumbered; the
+markdown template adds numbering plus Informasi Dokumen, History
+Perubahan, and Log Sesi enhancements). The checker accepts the filled
+`.docx` copy directly and normalises source headings to canonical.
+
 Do not rename, translate, reorder, or drop headings (drift), and do not
 add new H2/H3 headings. Content without a template heading (AC
 traceability, scenarios, bug statistics, agent recommendation,
@@ -174,7 +182,7 @@ heading that shifts the template structure.
 7. Run the checker and fix every finding before delivering:
 
    ```bash
-   python3 scripts/check_uat_doc.py <uat-report.md>
+   python3 scripts/check_uat_doc.py <uat-report.md|.docx>
    ```
 
    The checker validates canonical headings/order, mode discipline,
