@@ -111,6 +111,28 @@ class TestUatDocFixtures(unittest.TestCase):
         self.assertNotIn("MISSING_HEADING",
                          {c for c, _ in check(extracted, docx=True)})
 
+    def test_sdt_cover_placeholder_is_flagged(self):
+        # Cover metadata can hide inside an SDT; extraction must surface it
+        # and the placeholder scan must flag surviving template tokens.
+        document = ('<?xml version="1.0" encoding="UTF-8"?>'
+                    '<w:document xmlns:w="http://schemas.openxmlformats.org/'
+                    'wordprocessingml/2006/main"><w:body><w:sdt><w:sdtContent>'
+                    '<w:p><w:r><w:t>Nomor Dokumen: UAT/[KodeProyek]/[Tahun]'
+                    '</w:t></w:r></w:p></w:sdtContent></w:sdt>'
+                    '</w:body></w:document>')
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "filled.docx"
+            with zipfile.ZipFile(path, "w") as zf:
+                zf.writestr("word/document.xml", document)
+            extracted = docx_to_markdown(path)
+        self.assertIn("[KodeProyek]", extracted)
+        self.assertIn("TEMPLATE_PLACEHOLDER",
+                      {c for c, _ in check(extracted, docx=True)})
+        clean = "Mode: B\n- [ ] APPROVED\n- [x] Entry siap\n" \
+                "[Needs confirmation]\n[evidence](https://example.test/1)"
+        self.assertNotIn("TEMPLATE_PLACEHOLDER",
+                         {c for c, _ in check(clean)})
+
     def test_skill_version_awaiting_revalidation(self):
         skill = (ROOT / "skills" / "uat-doc" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("version: 1.2.0", skill)

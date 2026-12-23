@@ -99,7 +99,10 @@ Perubahan, and Log Sesi enhancements). The checker accepts the filled
 `.docx` copy directly and normalises source headings to canonical.
 
 Before filling, build a **structure map** of the actual template: every
-chapter, subchapter, bullet/numbered point, checkbox, and table, with
+chapter, subchapter, bullet/numbered point, checkbox, and table —
+**including cover metadata tables and TOC/list fields hidden inside
+SDT/content controls, headers, and footers**, which paragraph-only
+extraction misses — with
 (1) the purpose of that part, (2) the exact fields/points to fill,
 (3) which source data belongs there, and (4) the existing paragraph style,
 font family, font size, bold/italic, alignment, numbering/bullet, and table
@@ -110,13 +113,27 @@ survive and content must not be swapped between chapters (feedback is not
 a defect, a recommendation is not the final decision, entry criteria are
 not exit criteria).
 
+Handle template fields deliberately: fill cover metadata inside SDTs,
+and keep exactly one table of contents — update the template TOC field
+after filling or remove it and keep a manual list, never both with stale
+page numbers. Do not synthesise beyond the source data (for example a
+video per scenario when only a session-recording folder was given, extra
+test steps, or splitting one feedback item into new priorities/actions).
+
 Preserve formatting by cloning the paragraph, run, list, or table-cell
 formatting of the same context. New text must use the same font family and
 font size as its context (cover, heading, body, bullet, caption/list, table
 header, table cell, header, footer); never introduce a different size or
 family, and use bold/italic only where the template context does. Added
 rows and repeated scenario blocks clone the formatting of the equivalent
-existing row/block.
+existing row/block. Added tables must have table width equal to the sum
+of their grid columns so columns are not compressed on render; repeated
+numbered blocks (for example test steps per scenario) restart numbering
+per block instead of running across scenarios. Verify effective formatting
+on a visual render, not only style definitions: a heading style can say
+bold while every run overrides it with bold off, and template numbering
+can render wrong chapter numbers — report or fix such deviations instead
+of silently inheriting them.
 
 Do not rename, translate, reorder, or drop headings (drift), and do not
 add new H2/H3 headings. Content without a template heading (AC
@@ -216,8 +233,11 @@ heading that shifts the template structure.
    pass-rate denominator and arithmetic, bug statistics vs listed status
    (Reopened = Open), exactly one final decision in mode C, CONDITIONAL
    conditions with PIC + deadline, `sourceQuote`/evidence/traceability,
-   password column and secret values, agent-decision wording, dissent
-   contradictions, and Indonesian narrative.
+   password column and secret values, surviving template placeholders
+   including SDT cover metadata, agent-decision wording, dissent
+   contradictions, and Indonesian narrative. Checker OK is not enough:
+   also render the filled copy visually and check TOC, numbering,
+   table widths, and effective bold/font sizes.
 8. Report: document path, mode, AC/scenario counts, Passed/Failed/
    Blocked/Not Executed of Total with pass rate, bug totals by severity,
    recommendation, stakeholder decision (mode C), checker result,

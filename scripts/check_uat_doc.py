@@ -293,6 +293,16 @@ def check(text, docx=False):
                 f"non-canonical heading {'#' * level} {title!r}; use a "
                 "bold-labelled block/table under a canonical heading")
 
+    # --- surviving template placeholders (SDT cover included via extraction) ---
+    for m in re.finditer(r"\[([^\[\]\n]{1,80})\](?!\()", text):
+        token = m.group(1).strip()
+        if token.lower() in ("", "x", "needs confirmation", "redacted",
+                             "dummy"):
+            continue
+        add("TEMPLATE_PLACEHOLDER",
+            f"template placeholder [{token}] survives; fill it from source "
+            "data or mark [Needs confirmation]")
+
     # --- mode ---
     m = re.search(r"(?im)^\s*(?:\*\*)?Mode(?:\*\*)?\s*[:|]\s*([ABC])\b", text)
     mode = m.group(1).upper() if m else None
