@@ -1,5 +1,6 @@
 """Direct WordprocessingML operations shared by the UAT v2 creator and checker."""
 import re
+from datetime import datetime
 from copy import deepcopy
 from itertools import count
 
@@ -118,6 +119,19 @@ def populate(root, scenarios):
             list(step.iter(W + "t"))[-1].text = value
 
 
+def descope_proof(value):
+    parts = value.split(" · ")
+    if (len(parts) != 4 or not all(plain(v) for v in parts)
+            or not re.fullmatch(r"\S+", parts[0])
+            or not re.fullmatch(r"\d{2}-\d{2}-\d{4}", parts[1])):
+        return False
+    try:
+        datetime.strptime(parts[1], "%d-%m-%Y")
+    except ValueError:
+        return False
+    return True
+
+
 def inspect(root, mode):
     """Read all blocks independently of the JSON and reconcile via the caller."""
     records, issues, seen = [], [], set()
@@ -157,7 +171,7 @@ def inspect(root, mode):
                     r"https?://\S+", labels[-6] + " " + labels[-5]))):
             issues.append(("MISSING_EVIDENCE", f"check evidence at #{n}"))
         if row["status"] == "Descoped":
-            if not re.fullmatch(r"\S+ · \d{2}-\d{2}-\d{4} · \S.+ · \S.+", labels[-9]):
+            if not descope_proof(labels[-9]):
                 issues.append(("DESCOPE_PROOF", f"need ID, date, approver and reason at #{n}"))
         else:
             records.append(row)
