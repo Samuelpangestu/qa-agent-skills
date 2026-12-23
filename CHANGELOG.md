@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — uat-doc v1.2.9 (awaiting Samuel revalidation)
+
+- Separate verified template constraints from agent findings in both text and JSON. Retain strict XML, package, credential and PDF checks.
+- Prepare summary slots from all inline details with explicit descope proof, mode-specific rates and stakeholder decisions.
+- Document exact values and page-by-page review for the 965-slot Word inventory.
+
 ## Unreleased — uat-doc v1.2.8 (awaiting Samuel revalidation)
 
 - Replace the external continuation with complete, ordered scenario blocks inside Word.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate a UAT report (template 03_UAT_REPORT v2) against uat-doc v1.2.8 rules.
+"""Validate a UAT report (template 03_UAT_REPORT v2) against uat-doc v1.2.9 rules.
 
 Checks canonical headings/order, execution arithmetic (pass rate =
 Passed / Total in-scope scenarios), narrative metric claims reconciled
@@ -44,10 +44,13 @@ file (--format-exceptions), never as a meta note inside the report.
 Table width/grid drift is never excused: widening a column to fit a
 token is a defect; use zero-width-space break opportunities instead.
 
-Usage: python3 scripts/check_uat_doc.py [--template TEMPLATE.docx]
+In strict v2 template mode, inherited constraints are reported separately.
+--json returns code counts for agent_findings and template_defects without values.
+Usage: python3 scripts/check_uat_doc.py [--json] [--template TEMPLATE.docx]
        [--input values.json | --format-exceptions EXCEPTIONS.md] FILE [FILE ...]
-Exit 0 when no findings, 1 otherwise. Findings print as CODE: message.
+Exit 0 without blockers, 1 for blockers and 2 for invalid usage. Findings print as CODE: message.
 """
+from collections import Counter
 import difflib
 import hashlib
 import json
@@ -632,11 +635,11 @@ def inline_findings(text, root, mode, counts):
     pct = ("—" if mode == "A" else "N/A" if not critical else
            f"{100 * passed / len(critical):.1f}%")
     if f"Critical pass rate = {expected} ({pct})" not in text.replace(",", "."):
-        issues.append(("CRITICAL_RATE", "check critical numerator, denominator and rate"))
+        issues.append(("CRITICAL_RATE", f"write Critical pass rate = {expected} ({pct})"))
     for title, col in (("6.2 Hasil per Feature", "feature"), ("6.3 Hasil per Prioritas", "priority")):
         table = find_table(section(text, title), ["total", "passed", "blocked"]) or [[]]
         groups = set()
-        for row in table[1:]:
+        for number, row in enumerate(table[1:], 1):
             if row[0] in groups:
                 issues.append(("GROUP_TOTAL", f"duplicate group in {title}"))
             groups.add(row[0])
@@ -646,7 +649,8 @@ def inline_findings(text, root, mode, counts):
                     f"{100 * expected[1] / len(subset):.1f}%")
             if (len(row) != 7 or list(map(as_int, row[1:5])) != expected
                     or row[5].replace(",", ".") != rate):
-                issues.append(("GROUP_TOTAL", f"check {title} counts and rate"))
+                issues.append(("GROUP_TOTAL", f"{title} row {number} expects "
+                               f"Total/Passed/Failed/Blocked {expected}, rate {rate}"))
         if not {"TOTAL", *(r[col] for r in records)} <= groups:
             issues.append(("GROUP_TOTAL", f"missing group in {title}"))
     return issues
@@ -798,8 +802,11 @@ def check(text, docx=False, account_order=("referensi", "tujuan"), inline_root=N
         if total and not rate and mode in ("B", "C"):
             add("ARITHMETIC_PASS_RATE", "primary percentage missing")
         if rate and total:
-            expected = passed / total * 100
-            if abs(float(rate.group(1).replace(",", ".")) - expected) > 0.11:
+            expected = 100 * passed / total
+            observed = float(rate.group(1).replace(",", "."))
+            wrong = (observed != float(f"{expected:.1f}") if inline_root is not None
+                     else abs(observed - expected) > 0.11)
+            if wrong:
                 add("ARITHMETIC_PASS_RATE",
                     f"pass rate {rate.group(1)}% != Passed/Total in-scope "
                     f"{passed}/{total} = {expected:.1f}% (denominator is Total, "
@@ -1700,7 +1707,8 @@ def _template_format_findings(path, template, format_exceptions=None):
     return findings
 
 
-def docx_package_findings(path, template=None, format_exceptions=None):
+def docx_package_findings(path, template=None, format_exceptions=None,
+                          inherited_columns=(), template_defects=None):
     """Package-level .docx checks: missing TOC field, orphan media,
     table columns too
     narrow for email/URL/vault/ID/hash tokens, long hash tokens embedded
@@ -1810,16 +1818,15 @@ def docx_package_findings(path, template=None, format_exceptions=None):
 
     # Table cells: an email/URL/vault/ID/hash token whose longest
     # unbreakable segment cannot fit the grid column at the context font
-    # size breaks mid-token on render. Estimate average glyph width
-    # 0.45em (conservative). Remedy order (skill): ZWSP break opportunity
-    # after a separator, else widen ONLY that token column minimally.
+    # size risks a mid-token break. Keep inherited warnings separate
+    # from an agent-introduced token in an unrelated cell.
     seen = set()
-    for tbl in root.iterfind(".//w:tbl", W_NS):
+    for index, tbl in enumerate(root.iterfind(".//w:tbl", W_NS)):
         grid = [_twips(g.get(f"{{{W_NS['w']}}}w", "0"))
                 for g in tbl.findall("./w:tblGrid/w:gridCol", W_NS)]
         if not grid:
             continue
-        for row in tbl.findall("./w:tr", W_NS):
+        for number, row in enumerate(tbl.findall("./w:tr", W_NS)):
             col = 0
             for cell in row.findall("./w:tc", W_NS):
                 span_el = cell.find("./w:tcPr/w:gridSpan", W_NS)
@@ -1843,13 +1850,20 @@ def docx_package_findings(path, template=None, format_exceptions=None):
                             default=0)
                         if longest * 0.45 * font_pt <= usable_pt:
                             continue
-                        key = (token, round(width_pt), round(font_pt))
+                        inherited = number > 0 and (index, col - span) in inherited_columns
+                        key = (inherited, token, round(width_pt), round(font_pt))
                         if key in seen:
                             continue
                         seen.add(key)
+                        if inherited and template_defects is not None:
+                            template_defects.append((
+                                "NARROW_TOKEN_COLUMN",
+                                f"fixed table {index+1}, data row {number}, column {col}, "
+                                f"{width_pt:.0f}pt; inspect wrapping and use safe breaks"))
+                            continue
                         findings.append((
                             "NARROW_TOKEN_COLUMN",
-                            f"token {token[:48]!r} has an unbreakable "
+                            f"table {index+1}, row {number+1}, column {col} has an unbreakable "
                             f"segment of {longest} chars that cannot fit "
                             f"its {width_pt:.0f}pt column at "
                             f"{font_pt:.0f}pt and will break mid-token; "
@@ -1963,12 +1977,66 @@ def docx_package_findings(path, template=None, format_exceptions=None):
     return findings
 
 
-def check_docx(path, template=None, format_exceptions=None, inputs=None):
+def _inherited_slots(source, actual, content, warnings):
+    """Called only after strict package and expanded XML equality.
+
+    Match the table by its original header AND position. Never downgrade
+    extra Password headers, removed log fields, or actual credential data.
+    """
+    inline.align_template(source, actual)
+    columns = set()
+    account = ["Role", "Username", "Password", "Tujuan"]
+    contact = ["Role", "Nama", "Email", "Phone"]
+    inherited_password = 0
+
+    def rows(table):
+        return [[inline.text(c).strip() for c in row.findall("w:tc", W_NS)]
+                for row in table.findall("w:tr", W_NS)]
+
+    for index, (before, after) in enumerate(zip(
+            source.iter(inline.W + "tbl"), actual.iter(inline.W + "tbl"))):
+        original, filled = rows(before), rows(after)
+        if not original or not filled:
+            continue
+        if original[0] == contact and filled[0] == contact:
+            columns.add((index, 2))
+        if original[0] != account:
+            continue
+        # The third column is a reference, even if its label is retained.
+        for row in filled[1:]:
+            if len(row) < 3:
+                continue
+            value = row[2].replace("\u200b", "")
+            if value not in ("", "-", "—", "N/A") and not re.fullmatch(
+                    r"(?i)(?:vault:(?://)?[^\s]+|test data\s+\S+)", value):
+                content.append(("SECRET_PRESENT", "account cell must be a vault or Test Data reference"))
+        if filled[0] in (account, ["Role", "Username", "Referensi", "Tujuan"],
+                         ["Role", "Username", "Referensi Kredensial", "Tujuan"]):
+            columns.update(((index, 1), (index, 2)))
+        if filled[0] == account:
+            inherited_password += 1
+    no_log = not re.search(r"(?i)Log Sesi UAT", inline.text(source))
+    for issue in content[:]:
+        if issue[0] == "PASSWORD_PRESENT" and inherited_password:
+            inherited_password -= 1
+            warnings.append((issue[0], "original account header; references only"))
+        elif issue[0] == "SESSION_LOG" and no_log:
+            warnings.append((issue[0], "no original session-log slot; include log or reason in 10.3"))
+        else:
+            continue
+        content.remove(issue)
+    return columns
+
+
+def check_docx(path, template=None, format_exceptions=None, inputs=None,
+               template_defects=None):
+    """Return blocking findings. Collect verified inherited warnings separately."""
     order = _docx_template_account_order(template) if template else None
     source = _docx_document_root(template) if template else None
     canonical = source is not None and inline.canonical(source)
     expanded = not canonical and format_exceptions and _exceptions_count(format_exceptions)
     strict = text_only_findings(path, template) if template and not expanded else []
+    verified = canonical and not strict and not format_exceptions
     actual = _docx_document_root(path)
     if inputs is not None:
         from fill_uat_slots import apply_values
@@ -1976,8 +2044,9 @@ def check_docx(path, template=None, format_exceptions=None, inputs=None):
             if (not template or
                     hashlib.sha256(Path(template).read_bytes()).hexdigest() != inputs["sha256"]):
                 raise ValueError
-            apply_values(source, inputs)
-            if [t.text or "" for t in source.iter(inline.W + "t")] != [
+            replay = _docx_document_root(template)
+            apply_values(replay, inputs)
+            if [t.text or "" for t in replay.iter(inline.W + "t")] != [
                     t.text or "" for t in actual.iter(inline.W + "t")]:
                 strict.append(("INPUT_MISMATCH", "compare every slot and scenario in source order"))
         except (ValueError, TypeError, KeyError, AttributeError):
@@ -1987,8 +2056,11 @@ def check_docx(path, template=None, format_exceptions=None, inputs=None):
                         for t in actual.iter(inline.W + "t"))
     content = check(docx_to_markdown(path), docx=True, inline_root=actual if canonical else None,
                     account_order=order or ("referensi", "tujuan"))
+    warnings = template_defects if template_defects is not None else []
+    columns = _inherited_slots(source, actual, content, warnings) if verified else ()
     return strict + content + docx_package_findings(
-        path, template=template, format_exceptions=format_exceptions)
+        path, template=template, format_exceptions=format_exceptions,
+        inherited_columns=columns, template_defects=warnings)
 
 
 def main(argv):
@@ -1998,10 +2070,14 @@ def main(argv):
     template = None
     format_exceptions = None
     inputs = None
+    as_json = False
     paths = []
     i = 0
     while i < len(argv):
-        if argv[i] == "--input" and i + 1 < len(argv):
+        if argv[i] == "--json":
+            as_json = True
+            i += 1
+        elif argv[i] == "--input" and i + 1 < len(argv):
             try:
                 with open(argv[i + 1], encoding="utf-8") as fh:
                     inputs = json.load(fh)
@@ -2037,18 +2113,28 @@ def main(argv):
         print(__doc__)
         return 2
     bad = 0
+    reports = []
     for path in paths:
+        warnings = []
         if path.lower().endswith(".docx"):
-            findings = check_docx(path, template=template, inputs=inputs,
+            findings = check_docx(path, template=template, inputs=inputs, template_defects=warnings,
                                   format_exceptions=format_exceptions)
         else:
             with open(path, encoding="utf-8") as fh:
                 findings = check(fh.read())
+        bad += bool(findings)
+        if as_json:
+            reports.append(dict(path=path, agent_findings=Counter(k for k, _ in findings),
+                                template_defects=Counter(k for k, _ in warnings)))
+            continue
         for code, msg in findings:
             print(f"{path}: {code}: {msg}")
-        bad += bool(findings)
+        for code, msg in warnings:
+            print(f"{path}: TEMPLATE_DEFECT: {code}: {msg}")
         if not findings:
-            print(f"{path}: OK")
+            print(f"{path}: no blocking findings ({len(warnings)} template defects)")
+    if as_json:
+        print(json.dumps(reports, indent=2))
     return 1 if bad else 0
 
 

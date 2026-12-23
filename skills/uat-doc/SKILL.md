@@ -1,11 +1,11 @@
 ---
 name: uat-doc
 description: Generate User Acceptance Test (UAT) documentation (pre-execution plan, execution results, or final acceptance report) from the 03_UAT_REPORT v2 template, with acceptance-criteria traceability, reconciled metrics, and a stakeholder decision the agent only recommends.
-version: 1.2.8
+version: 1.2.9
 last_updated: 2026-12-23
 status: awaiting Samuel revalidation
 priority: P2
-validated_by: Samuel (v1.1.0 only; v1.2.8 not yet validated)
+validated_by: Samuel (v1.1.0 only; v1.2.9 not yet validated)
 validated_date: 2026-12-13
 ---
 
@@ -15,7 +15,7 @@ Create UAT documents from the canonical 03_UAT_REPORT v2 template
 (`docs/LINKS.md`). UAT passes only when acceptance criteria are met — not
 when the feature was merely "already tested".
 
-> **Validation status:** v1.2.8 is **awaiting Samuel revalidation**. The
+> **Validation status:** v1.2.9 is **awaiting Samuel revalidation**. The
 > earlier PASS belongs to v1.1.0; do not claim a new PASS for this version
 > until Samuel revalidates it.
 
@@ -26,7 +26,7 @@ Every document declares `Mode: A`, `Mode: B`, or `Mode: C` near the top
 
 | Mode | Purpose | Results / decision allowed |
 |------|---------|----------------------------|
-| **A — Pre-execution** | UAT plan before execution: scope, AC traceability, scenarios, entry criteria | No results (Passed = 0, scenarios `Not Executed`, pass rate `—`), no final decision checked |
+| **A — Pre-execution** | UAT plan before execution: scope, AC traceability, scenarios, entry criteria | No results (Passed = 0, scenarios `Not Executed`, 6.1 pass rate `N/A`), no final decision checked |
 | **B — Execution results** | Executed scenarios, log, bug summary, agent recommendation | Results yes; final decision **not** checked yet |
 | **C — Final acceptance** | Mode B plus the stakeholder decision | Exactly **one** of APPROVED / CONDITIONAL / REJECTED checked |
 
@@ -69,7 +69,7 @@ python3 scripts/fill_uat_slots.py template.docx > slots.json
 
 Read the entire inventory. Confirm the source hash against the original.
 Stop on a missing v2 schema, changed template or unrecognised layout.
-Create INPUT.json with these four keys.
+Create draft.json with the four keys below. Mode C also requires the documented decision.
 
 - `sha256` is the inventory digest. `mode` is the letter A, B or C.
 - `values` maps original body-block.run.text IDs to plain single-line
@@ -104,7 +104,7 @@ Create INPUT.json with these four keys.
 | Cover, information, history and approval | Populate SDTs, project, module, submodule, ID, dates, version, mode and source-backed participants. Mark dummy tests visibly. Keep final decisions, signature and approval dates pending in A/B. |
 | TOC and lists | Preserve the field, tabs, links, all titles and hard breaks. Refresh only cached page digits after rendering, including every entry after chapter 6. |
 | 1–2 | Purpose, participants, scope, features, roles, business flows and exclusions. Link each AC to the REQ, verbatim quote and test ID in 6.4. |
-| 3–4 | Period, staging environment, devices, test accounts and actual risks. Replace Password in place with Referensi. Use non-secret Test Data references. Keep Tujuan intact. |
+| 3–4 | Period, staging environment, devices, test accounts and actual risks. Use Referensi in the original Password position where permitted. Use non-secret Test Data references. Keep Tujuan intact. |
 | 5 | Entry and exit criteria from evidence. Preserve unchecked pending items. State the separate `Critical pass rate = x/y (z%)` in the execution criterion using one decimal, — for A or N/A for 0/0. |
 | 6.1–6.3 | Reconcile executed, all statuses, feature, priority and totals from active details. Count is Passed/Total for pass rate. Percent goes in Persentase. Use one decimal. Keep Blocked and Not Executed in scope. |
 | 6.4 | Use the complete scenario array. PASS, FAIL and BLOCKED require evidence ID and URL. Record actual result or reason. Use Not Executed with a reason in A. Supply explicit factual pending text for unavailable execution fields. For approved Descoped only, record approval reference · DD-MM-YYYY · approver · reason in actual. Keep its block and exclude only that ID from active totals. |
@@ -112,11 +112,129 @@ Create INPUT.json with these four keys.
 | 9 | Reconcile narrative and recommendation with the details. Keep the stakeholder decision separate. Record conditions, PIC, due date, dissent and re-test plan when applicable. |
 | 10 | Point 10.1 to the complete 6.4. Include reports, evidence and Log Sesi UAT in 10.3 when no dedicated 6.5 exists. Record sign-off, PRD and contacts in their slots. Preserve END OF REPORT and copyright. |
 
+### Calculate from 6.4 before filling Word
+
+Use `scripts/fill_uat_slots.py --prepare` below. It calls the executable
+reference in `scripts/uat_metrics.py`. Give it a source-backed draft with
+`sha256`, `mode`, `values` and all `scenarios`. Only mode C adds a fifth
+key, `"decision": "REJECTED"` for example, from the documented final
+decision. A recommendation never supplies this key. The original v2
+inventory has 965 slots, including 196 required replacements. In a full
+map, 921 are supplied by `values` and 44 belong to the generated purpose
+and scenario blocks. Do not copy 965 entries blindly. Empty structural
+runs, titles, field instructions and the generated range are protected.
+Keep the prepared JSON as the exact input to fill and check. The normal
+creator and checker never repair metrics implicitly.
+
+1. **DESCOPE_PROOF and SCENARIO_TOTAL.** Keep one block per unique source
+   ID. In `actual` of a `Descoped` record use four fields separated by
+   space, middle dot, space. Example from a synthetic approval record
+   `DS-02 · 10-12-2026 · Owner dummy · Deferred to release 2`.
+   Require a real calendar date and a documented reference, approver and
+   reason. Without proof stop and obtain it. A waiver alone never excludes
+   a scenario. A reopened bug still counts as Open. Never infer a change
+   of execution status from a bug's disposition.
+2. Count only the active IDs after documented exclusions. Let P, F, B, U
+   count `PASS`, `FAIL`, `BLOCKED` and `Not Executed` respectively.
+   `T = P + F + B + U` and `E = P + F`. Blocked and pending stay in T.
+   Use `f"{100 * numerator / denominator:.1f}%"` for positive denominators.
+   Round only the final quotient. Preserve the trailing zero. For zero
+   denominator use `N/A`. For mode A use the overrides below.
+3. **ARITHMETIC_PASS_RATE.** Table 181 (6.1) has Count slots
+   `4,7,10,13,16,19` for `T,E,P,F,B,U` and the next slot for each
+   count's share of T. PASS RATE uses `181.22.0` for `P/T` alone and
+   `181.23.0` for its percentage. For 2 of 3 write `2/3` and `66.7%`.
+   For 1 of 3 use `1/3` and `33.3%`. For no active IDs use `0/0` and
+   `N/A`. Never use E as the denominator.
+4. **GROUP_TOTAL.** Independently filter active IDs by exact `feature`
+   for 6.2 and by `priority` for 6.3. Keep the first source order of
+   features and all four priority rows. An excluded-only group is empty.
+   Each seven-cell row is `name | T | P | F | B | P/T percent | status`.
+   U is included in T. The three feature rows and TOTAL begin at runs
+   `7,14,21,28` of block 184. Critical, High, Medium, Low and TOTAL
+   begin at `7,14,21,28,35` of block 187. Recompute both TOTAL rows over
+   all active IDs. Never average rates. For more than three features
+   obtain an approved mapping before filling. Do not drop a group.
+5. **CRITICAL_RATE and NARRATIVE_METRIC_MISMATCH.** Slot `158.0.0`
+   requires the literal text `Critical pass rate = 1/1 (100.0%)` for
+   one successful Critical case. With no Critical cases use
+   `Critical pass rate = 0/0 (N/A)` in B/C. Slot `153.0.0` is
+   `Execution rate = 66.7%` for E=2, T=3. Reconcile prose at 242, 244,
+   248, 289 and every other claim against the same ledger. Keep the 95%
+   exit threshold separate from the measured rate.
+6. **MODE_A_HAS_RESULTS and DECISION_COUNT.** A has only Not Executed
+   active details with a reason. Use `N/A` in both 6.1 pass-rate cells,
+   `—` for group rates and statuses, and `Critical pass rate = 0/1 (—)`
+   for one untested Critical case. Execution rate is `0.0%` for T>0.
+   Do not copy result claims, execution evidence or checked approvals.
+   B permits results and a recommendation. A/B keep all three `[ ]`
+   choices empty. C requires exactly one `[x]` in 9.1 at `245.0.0`,
+   `263.0.0` or `286.0.0`, matching the cover. For example write
+   `[x] REJECTED`, not a bare label or a yes/no string. For CONDITIONAL
+   include `Syarat bila CONDITIONAL` at 265, then the actual condition,
+   `PIC: Owner` and `Target: 30-12-2026` at 267–269. Never infer sign-off.
+
+Reference 6.2/6.3 rows for Critical Login passing, High History failing
+and Medium Refund passing in mode B. Use the same figures for the
+corresponding priority and feature rows.
+
+```text
+Login   | 1 | 1 | 0 | 0 | 100.0% | PASS
+History | 1 | 0 | 1 | 0 | 0.0%   | FAIL
+Refund  | 1 | 1 | 0 | 0 | 100.0% | PASS
+Low     | 0 | 0 | 0 | 0 | N/A    | —
+TOTAL   | 3 | 2 | 1 | 0 | 66.7%  | FAIL
+```
+
+If the second case is approved for descope and the third fails, keep
+all three in 6.4. The active result is `1/2`, `50.0%`, execution `2/2`,
+`100.0%`, Critical `1/1`, `100.0%`. High becomes an empty group.
+
+### Check template constraints separately
+
+In strict v2 mode supply the untouched template. Format and package
+drift stay blocking. Only a verified copy qualifies for inherited
+warnings. Inspect `template_defects` separately from `agent_findings`.
+
+- `PASSWORD_PRESENT` can describe the unchanged original account heading.
+  Prefer `Referensi` when label edits are allowed. Put only `vault:path`
+  or `Test Data 1` references in that position. Never put a secret there.
+  Additional Password headings and secret values remain blocking.
+- `NARROW_TOKEN_COLUMN` is advisory only in the fixed username,
+  credential reference and contact email slots. Inspect wrapping and
+  apply safe breaks. A change to the grid or font remains blocking.
+- `SESSION_LOG` is advisory when there was no original session log slot.
+  Prefer a sourced `Log Sesi UAT · date · session · tester · IDs` or
+  pending reason in 10.3 without erasing recordings. Never invent a log.
+
+### Control page drift without moving the template
+
+Render the original and draft with one Writer version, fonts, profile
+and export filter. Count PDF pages, not cached metadata. Record both
+the measured baseline and any different external target. Compare the
+first displaced heading and its preceding rows, starting at the cover.
+On the three-case fixture inspect 3.4 before 6.1, then 6.4, 7 and 10.6.
+
+- Check 3.4 for account references wrapping across a page. Use a supplied
+  compact reference when available. Preserve full purposes and IDs. Use
+  U+200B only after separators. Inspect the rendered result again since
+  extra wraps can cost a line. Never widen or resize columns.
+- Keep each original step once. Omit redundant typed step numbers when
+  the source uses list markers. Avoid duplicating status in a generated
+  caption or repeating full evidence URLs in prose. Preserve exact quotes,
+  original titles, evidence, every action and all scenario blocks.
+- Re-export after each content correction. Check whether the first shift
+  moved and recount all pages. Stop if the next change would remove facts
+  or alter format. Keep the best complete render, refresh the TOC, rerun
+  both checks and report unresolved PAGE_COUNT and other render findings.
+  A clean DOCX checker cannot override the visual comparison.
+
 ### Generate and verify
 
 ```bash
+python3 scripts/fill_uat_slots.py --prepare template.docx draft.json INPUT.json
 python3 scripts/fill_uat_slots.py template.docx INPUT.json FILLED.docx
-python3 scripts/check_uat_doc.py --template template.docx --input INPUT.json FILLED.docx
+python3 scripts/check_uat_doc.py --template template.docx --input INPUT.json --json FILLED.docx > findings.json
 mkdir -p preview
 soffice -env:UserInstallation="file://$PWD/preview/profile" --headless \
   --convert-to pdf --outdir preview template.docx FILLED.docx
@@ -148,7 +266,7 @@ python3 scripts/check_uat_render.py preview/template.pdf preview/FILLED.pdf INPU
    whitespace, heading orphans, step restarts and all label/table edges.
    Compare the first, middle and last blocks to the original at 2 pt
    tolerance. Record inherited defects separately.
-5. Exit 1 means findings and exit 2 means unverified. Keep both the
+5. Exit 1 means blocking findings and exit 2 means unverified. Keep template warnings even on exit 0. Keep both the
    fixed-layout comparison and repeated-block measurements. If full
    details exceed the original page count, report actual versus target
    and the first shift. Never waive PAGE_COUNT or label the result
@@ -429,9 +547,9 @@ heading that shifts the template structure.
   authoring rule, verified in review against the input.
 
 ### Secrets and PII — never in the document
-- The Test Accounts table (3.4) has **no Password column**. Record role,
+- For Markdown, the Test Accounts table (3.4) has **no Password column**. For a locked Word heading follow the template constraints above. Record role,
   username (test account only), purpose, and a vault reference
-  (e.g. `Vault: <path> (nilai tidak dicatat)`).
+  (e.g. `vault:test/qa`).
 - **Referensi Kredensial occupies the exact position of the template
   Password column**; every other column keeps its template order.
   Canonical: `Role | Username | Referensi Kredensial | Tujuan`
@@ -560,7 +678,7 @@ For a supplied Word template, run the self-contained workflow above. The followi
 - [ ] PASS, FAIL and BLOCKED scenarios have evidence; execution log complete (modes B/C)
 - [ ] Template TOC field/SDT preserved and updated (field/page
       numbers current); Daftar Isi is not a static list
-- [ ] No Password column, no secret values, no unnecessary PII;
+- [ ] No new Password column, no secret values, no unnecessary PII;
       Referensi Kredensial sits in the template Password column
       position (canonical: before Tujuan), other columns keep template
       order, Tujuan written in full from the input, never abbreviated;

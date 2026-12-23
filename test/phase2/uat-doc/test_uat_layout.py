@@ -252,3 +252,55 @@ Log Sesi UAT · S1
         codes = {k[0] for k in scenario_checks(pages, [self.row])}
         self.assertTrue({"SPLIT_DETAIL_TABLE", "STEP_ORDER_RENDER", "STEP_LEFT",
                          "DETAIL_ORDER_RENDER"} <= codes)
+
+    def test_template_warnings_require_matching_original_and_safe_references(self):
+        from copy import deepcopy
+        from xml.etree import ElementTree as ET
+        from check_uat_doc import check_docx
+
+        def table(labels, cells):
+            def row(values):
+                return "<w:tr>" + "".join(
+                    f"<w:tc><w:p><w:r><w:t>{s}</w:t></w:r></w:p></w:tc>"
+                    for s in values) + "</w:tr>"
+            grid = '<w:gridCol w:w="900"/>' * 4
+            return ET.fromstring(f'<w:tbl xmlns:w="{W_NS["w"]}"><w:tblGrid>{grid}</w:tblGrid>'
+                                 f'{row(labels)}{row(cells)}</w:tbl>')
+
+        def write(name, root, changed=False):
+            path = Path(tmp)/name
+            with ZipFile(path, "w") as doc:
+                doc.writestr("word/document.xml", ET.tostring(root))
+                doc.writestr("word/header1.xml", "<h/> " if changed else "<h/>")
+            return path
+
+        with tempfile.TemporaryDirectory() as tmp:
+            body = self.root.find(self.u.W + "body")
+            body.insert(0, table(["Role", "Username", "Password", "Tujuan"],
+                                 ["QA", "username@example.test", "vault:test/review/path", "Test"]))
+            body.insert(1, table(["Role", "Nama", "Email", "Phone"],
+                                 ["PM", "QA", "contact@example.test", "—"]))
+            body.insert(2, table(["A", "B", "C", "D"],
+                                 ["external@example.test", "QA", "—", "—"]))
+            source = write("source.docx", self.root)
+            result = deepcopy(self.root)
+            self.u.populate(result, [self.row])
+            warnings = []
+            actual = write("actual.docx", result)
+            codes = [c for c, _ in check_docx(actual, source, template_defects=warnings)]
+            self.assertCountEqual([c for c, _ in warnings], ["PASSWORD_PRESENT", "SESSION_LOG"]
+                                  + ["NARROW_TOKEN_COLUMN"]*3)
+            self.assertEqual(codes.count("NARROW_TOKEN_COLUMN"), 1)
+            self.assertNotIn("PASSWORD_PRESENT", codes)
+            warnings.clear()
+            changed = write("changed.docx", result, True)
+            codes = {c for c, _ in check_docx(changed, source, template_defects=warnings)}
+            self.assertTrue({"PACKAGE_DRIFT", "SESSION_LOG", "PASSWORD_PRESENT"} <= codes)
+            self.assertFalse(warnings)
+            for node in result.iter(self.u.W + "t"):
+                if node.text == "vault:test/review/path":
+                    node.text = "not-a-reference"
+                if node.text == "C":
+                    node.text = "Password"
+            codes = {c for c, _ in check_docx(write("unsafe.docx", result), source)}
+            self.assertTrue({"SECRET_PRESENT", "PASSWORD_PRESENT"} <= codes)

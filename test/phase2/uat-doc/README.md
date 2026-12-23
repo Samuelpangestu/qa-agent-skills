@@ -1,6 +1,6 @@
 # uat-doc phase-2 fixtures
 
-Controlled dummy fixtures for `scripts/check_uat_doc.py` (uat-doc v1.2.3).
+Controlled dummy fixtures for `scripts/check_uat_doc.py` (uat-doc v1.2.9).
 All names, numbers, links, and credentials in these files are dummy;
 `positive/password-column.md` and `positive/secret-token.md` intentionally
 contain dummy secret-looking values so the checker can prove it flags them.
@@ -23,3 +23,7 @@ contain dummy secret-looking values so the checker can prove it flags them.
   pinned by wording tests — it is not mechanically detectable without
   false positives.
 - Run: `python3 -m unittest discover -s test/phase2/uat-doc -p 'test_*.py' -v`
+
+Run `python3 -m unittest discover -s test/phase2/uat-doc`. The v2 tests
+cover strict template attribution, changed headers, secret values, all
+nine group rows, empty groups, rounding and mode-specific decisions.

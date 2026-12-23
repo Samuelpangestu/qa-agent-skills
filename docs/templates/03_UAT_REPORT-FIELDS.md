@@ -1,7 +1,7 @@
 # Template 03 — UAT Report v2: Detail Per Field/Seksi
 
 Panduan per-field untuk template 03_UAT_REPORT v2, selaras 1:1 dengan
-struktur canonical di `skills/uat-doc/SKILL.md` (v1.2.8, awaiting Samuel
+struktur canonical di `skills/uat-doc/SKILL.md` (v1.2.9, awaiting Samuel
 revalidation) dan contoh dummy `examples/uat-contoh.md`. Heading dokumen
 UAT harus persis seperti daftar di bawah, berurutan, tidak diterjemahkan
 atau diganti nama (drift), dan tidak ditambah heading H2/H3 baru —
@@ -15,6 +15,14 @@ semua nilai wajib dan seluruh skenario sesuai skema inventaris. Isi langsung
 melalui XML dan pertahankan byte setiap bagian selain word/document.xml.
 Ulangi blok utuh 6.4 sesuai urutan input, termasuk tabel, langkah, hasil,
 bukti dan kutipan. Semua skenario tetap dalam DOCX. Rujuk 6.4 di 10.1.
+Jalankan `python3 scripts/fill_uat_slots.py --prepare template.docx draft.json INPUT.json`
+untuk menghitung tabel 181, 184, 187 dan angka narasi dari detail 6.4.
+Hanya mode C memakai `decision` dari keputusan pemangku kepentingan.
+Hitung `T = P + F + Blocked + Not Executed` dan `E = P + F` setelah
+descope dengan bukti `ID · DD-MM-YYYY · pemberi persetujuan · alasan`.
+Gunakan `2/3` dan `66.7%` untuk dua keberhasilan dari tiga kasus aktif.
+Lihat contoh lengkap di SKILL.md. Pisahkan `template_defects` dan
+`agent_findings` dari keluaran `--json`. Selisih halaman tetap dilaporkan.
 Validasi dengan `--template` dan `--input`, lalu jalankan
 `scripts/check_uat_render.py` dengan PDF asli, PDF hasil dan JSON input.
 Periksa setiap halaman dan laporkan selisih jumlah halaman serta temuan
@@ -28,7 +36,7 @@ dalam Note. Pertahankan tujuan pengujian secara lengkap.
 
 | Mode | Isi | Hasil/Keputusan |
 |------|-----|-----------------|
-| A — Pra-eksekusi | Rencana UAT: scope, traceability AC, skenario, entry criteria | Tanpa hasil (Passed = 0, pass rate `—`), tanpa keputusan final |
+| A — Pra-eksekusi | Rencana UAT: scope, traceability AC, skenario, entry criteria | Tanpa hasil (Passed = 0, pass rate 6.1 N/A), tanpa keputusan final |
 | B — Hasil eksekusi | Skenario tereksekusi, log, ringkasan bug, rekomendasi agent | Hasil ya; keputusan final belum dicentang |
 | C — Penerimaan final | Mode B + keputusan stakeholder | Tepat satu APPROVED / CONDITIONAL / REJECTED dicentang |
 

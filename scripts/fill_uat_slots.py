@@ -3,6 +3,7 @@
 
 Requires lxml. Never include an actual secret in a map or a value file.
   python3 scripts/fill_uat_slots.py template.docx > slots.json
+  python3 scripts/fill_uat_slots.py --prepare template.docx draft.json values.json
   python3 scripts/fill_uat_slots.py template.docx values.json filled.docx
 
 values.json contains the inventory sha256 and a "values" object mapping
@@ -78,6 +79,17 @@ def apply_values(root, data):
         mode = data.get("mode")
         if mode not in ("A", "B", "C"):
             raise ValueError("mode must be A, B or C")
+        if "decision" in data:
+            from uat_metrics import DECISIONS
+
+            decision = data["decision"]
+            if mode != "C" or decision not in DECISIONS.values():
+                raise ValueError("only mode C takes an explicit stakeholder decision")
+            expected = f"[x] {decision}"
+            selected = next(i for i, name in DECISIONS.items() if name == decision)
+            if (changes.get(f"{selected}.0.0", "").strip() != expected or
+                    expected not in changes.get("19.14.0", "")):
+                raise ValueError("decision differs from the cover or section 9.1")
         for key, (_, node) in positions.items():
             if node is not None and node.text == "User Acceptance Testing bertujuan untuk:":
                 if key in changes:
@@ -116,8 +128,11 @@ def fill(source, data, destination):
                     value = etree.tostring(root, encoding="UTF-8", xml_declaration=True,
                                            standalone=True)
                 z.writestr(item, value)
-        issues = (check_docx(destination, template=source) if canonical
+        warnings = []
+        issues = (check_docx(destination, template=source, template_defects=warnings) if canonical
                   else text_only_findings(destination, source))
+        for code, message in warnings:
+            print(f"TEMPLATE_DEFECT: {code}: {message}", file=sys.stderr)
         if issues:
             raise ValueError("structural or identity drift or invalid data: " +
                              ", ".join(sorted({k for k, _ in issues})))
@@ -126,8 +141,35 @@ def fill(source, data, destination):
         raise
 
 
+def prepare(source, data):
+    """Resolve metrics explicitly, before fill. Never silently repair checker inputs."""
+    from uat_metrics import metric_values
+
+    manifest = inventory(source)
+    if data["sha256"] != manifest["sha256"] or "scenario_fields" not in manifest:
+        raise ValueError("expected a matching v2 source inventory")
+    slots_by_id = {entry["id"]: entry["text"] for entry in manifest["slots"]}
+    anchors = {"19.14.0": "[ ] APPROVED [ ] CONDITIONAL [ ] REJECTED",
+               "153.0.0": "Execution rate = 100%", "158.0.0": "All critical scenarios PASS",
+               "181.0.0": "Metric", "184.0.0": "Feature", "187.0.0": "Prioritas",
+               "245.0.0": "[ ] APPROVED ", "263.0.0": "[ ] CONDITIONAL",
+               "286.0.0": "[ ] REJECTED"}
+    if any(slots_by_id.get(k) != v for k, v in anchors.items()):
+        raise ValueError("unsupported v2 slot layout")
+    updates = metric_values(data["scenarios"], data["mode"], data.get("decision"))
+    values = {**data["values"], **updates}
+    missing = set(manifest["required"]) - values.keys()
+    if missing or values.keys() - slots_by_id.keys():
+        raise ValueError("missing required slots or unknown slot IDs")
+    return {**data, "values": values}
+
+
 def main(args):
-    if len(args) == 1:
+    if len(args) == 4 and args[0] == "--prepare":
+        data = prepare(Path(args[1]), json.loads(Path(args[2]).read_text(encoding="utf-8")))
+        with Path(args[3]).open("x", encoding="utf-8") as out:
+            json.dump(data, out, ensure_ascii=False, indent=2)
+    elif len(args) == 1:
         print(json.dumps(inventory(Path(args[0])), ensure_ascii=False, indent=2))
     elif len(args) == 3:
         fill(Path(args[0]), json.loads(Path(args[1]).read_text(encoding="utf-8")),
