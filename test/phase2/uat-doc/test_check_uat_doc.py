@@ -238,6 +238,40 @@ class TestUatDocFixtures(unittest.TestCase):
             self.assertNotIn("TABLE_WIDTH_DRIFT", {c for c, _ in
                              docx_package_findings(excused, template=template)})
 
+    def test_docx_float_grid_widths_do_not_crash(self):
+        # Exporters such as Google Docs write fractional twips inherited
+        # from the source template (w:w="475.685"); parsing must round,
+        # not raise ValueError, in both the narrow-token scan and the
+        # template width/grid drift comparison.
+        def table(tbl_w, grid, cell_text="Metric"):
+            cols = "".join(f'<w:gridCol w:w="{g}"/>' for g in grid)
+            cells = "".join(
+                f'<w:tc><w:p><w:r><w:t>{h}</w:t></w:r></w:p></w:tc>'
+                for h in (cell_text, "Count"))
+            return (f'<w:tbl><w:tblPr><w:tblW w:w="{tbl_w}" w:type="dxa"/>'
+                    f'</w:tblPr><w:tblGrid>{cols}</w:tblGrid>'
+                    f'<w:tr>{cells}</w:tr></w:tbl>')
+        token = "Ab3dEf6hIjKlMnOpQrStUvWxYz0123456789abcdEF"  # 42 chars
+        with tempfile.TemporaryDirectory() as tmp:
+            template = Path(tmp) / "template.docx"
+            with zipfile.ZipFile(template, "w") as zf:
+                zf.writestr("word/document.xml",
+                            '<?xml version="1.0"?><w:document xmlns:w="http://'
+                            'schemas.openxmlformats.org/wordprocessingml/'
+                            '2006/main"><w:body>' +
+                            table("2476.085", ["475.685", "2000.4"]) +
+                            '</w:body></w:document>')
+            same = self._docx(tmp, table("2476.085", ["475.685", "2000.4"]))
+            self.assertNotIn("TABLE_WIDTH_DRIFT", {c for c, _ in
+                             docx_package_findings(same, template=template)})
+            drifted = self._docx(tmp, table("3476.085", ["1475.685", "2000.4"]))
+            self.assertIn("TABLE_WIDTH_DRIFT", {c for c, _ in
+                          docx_package_findings(drifted, template=template)})
+            narrow = self._docx(tmp, table("475.685", ["475.685"],
+                                           cell_text=token))
+            self.assertIn("NARROW_TOKEN_COLUMN",
+                          {c for c, _ in docx_package_findings(narrow)})
+
     def test_docx_label_bold_overflow(self):
         bold = ('<w:p><w:r><w:rPr><w:b/></w:rPr><w:t>Kondisi 1: Perbaiki '
                 'bug dummy dan lakukan retest sebelum rilis.</w:t></w:r></w:p>')
