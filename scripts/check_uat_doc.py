@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate a UAT report (template 03_UAT_REPORT v2) against uat-doc v1.2.2 rules.
+"""Validate a UAT report (template 03_UAT_REPORT v2) against uat-doc v1.2.3 rules.
 
 Checks canonical headings/order, execution arithmetic (pass rate =
 Passed / Total in-scope scenarios), narrative metric claims reconciled
@@ -10,15 +10,25 @@ whole-paragraph bold label overflow, bug statistics vs listed bug status,
 exactly one final decision (mode C), CONDITIONAL conditions with PIC +
 deadline, mode A carrying no results/decision, sourceQuote + evidence on
 every scenario, traceability AC <-> scenario, no password column / secret
-values, agent recommendation vs stakeholder decision, and Indonesian
-narrative in 1.1 Tujuan Dokumen and the 9. KESIMPULAN & KEPUTUSAN intro.
-For .docx it also flags orphan media parts (embedded but unreferenced),
+values, agent recommendation vs stakeholder decision, Indonesian
+narrative in 1.1 Tujuan Dokumen and the 9. KESIMPULAN & KEPUTUSAN intro,
+Test Accounts column order (Referensi Kredensial occupies the template
+Password column position -- canonical: before Tujuan), and a Log Sesi
+UAT block whose rows are per scenario without a session column (a
+per-scenario log is labelled Log Eksekusi Skenario; Log Sesi UAT is per
+session: tanggal/sesi/tester/skenario ringkas).
+For .docx it also flags a missing TOC field (TOC_FIELD_MISSING: the
+template TOC field/SDT was replaced by a static Daftar Isi list, or --
+without --template, conservatively -- a DAFTAR ISI with no TOC field at
+all), orphan media parts (embedded but unreferenced),
 table columns too narrow for their email/URL/vault/ID/hash tokens (a
 separator alone is not a render break opportunity; only a zero-width
 space after a separator @ . / - _ : counts), and long hash/hex tokens
 embedded in narrative instead of on their own full-width line. With
---template TEMPLATE.docx, table widths (tblW/grid) of the filled copy
-are compared against the template per column; a documented exception
+--template TEMPLATE.docx, the Test Accounts Referensi/Tujuan order is
+taken from the template Password/Tujuan positions, and table widths
+(tblW/grid) of the filled copy are compared against the template per
+column; a documented exception
 ("pengecualian lebar tabel" / "table width exception") suppresses only
 the column(s) it names with a reason, never a whole-table widening.
 
@@ -443,7 +453,103 @@ def label_bold_findings_md(text):
     return out
 
 
-def check(text, docx=False):
+def _header_index(header, needles):
+    """First header cell containing any needle (header already lowered)."""
+    return next((i for i, c in enumerate(header)
+                 if any(n in c for n in needles)), None)
+
+
+def account_column_order_findings(text, expected=("referensi", "tujuan")):
+    """Test Accounts: Referensi Kredensial replaces the template Password
+    column IN ITS POSITION; every other column keeps template order.
+    Canonical template order is Role | Username | Password | Tujuan, so
+    Referensi Kredensial comes before Tujuan -- Tujuan before Referensi
+    is the validator-r3 swap. With --template the expected pair order is
+    read from the template Password/Tujuan positions instead."""
+    out = []
+    for rows in tables(text):
+        if not rows:
+            continue
+        header = [c.strip().lower() for c in rows[0]]
+        if _header_index(header, ["username"]) is None:
+            continue
+        ref_i = _header_index(header, ["referensi", "vault reference",
+                                       "credential reference"])
+        tuj_i = _header_index(header, ["tujuan", "purpose"])
+        if ref_i is None or tuj_i is None:
+            continue
+        actual = ("referensi", "tujuan") if ref_i < tuj_i \
+            else ("tujuan", "referensi")
+        if actual != tuple(expected):
+            first, second = ("Referensi Kredensial", "Tujuan") \
+                if expected[0] == "referensi" else ("Tujuan",
+                                                    "Referensi Kredensial")
+            out.append((
+                "TEST_ACCOUNT_COLUMN_ORDER",
+                f"Test Accounts header order is "
+                f"{' | '.join(rows[0])!r}; {first} must come before "
+                f"{second} -- Referensi Kredensial occupies the exact "
+                "position of the template Password column and every "
+                "other column keeps its template order (do not swap "
+                "Tujuan/Referensi, and write the Tujuan content in full "
+                "from the input, never abbreviated)"))
+    return out
+
+
+def log_sesi_findings(text):
+    """Log Sesi UAT is a per-session log (tanggal / sesi / tester /
+    skenario ringkas). A block under that label whose table rows are
+    one row per scenario ID and which has no session column is a
+    per-scenario execution log mislabelled -- that log is labelled
+    Log Eksekusi Skenario. Every Log Sesi UAT heading/bold block is
+    scanned (a correct per-session narrative block earlier in the
+    document does not excuse a per-scenario table later)."""
+    lines = text.splitlines()
+    out = []
+    i = 0
+    while i < len(lines):
+        line = lines[i].strip()
+        is_heading = bool(re.match(r"^#{1,6}\s+.*log sesi uat\b", line, re.I))
+        is_block = bool(re.match(r"^\*\*[^*]*log sesi uat[^*]*\*\*\s*$",
+                                 line, re.I))
+        if not (is_heading or is_block):
+            i += 1
+            continue
+        span = []
+        i += 1
+        while i < len(lines):
+            nxt = lines[i].strip()
+            if re.match(r"^#{1,6}\s+", nxt) or \
+                    re.match(r"^\*\*.+\*\*\s*$", nxt):
+                break
+            span.append(lines[i])
+            i += 1
+        for rows in tables("\n".join(span)):
+            if not rows:
+                continue
+            header = [c.strip().lower() for c in rows[0]]
+            if any(re.search(r"\b(sesi|session)\b", c) for c in header):
+                continue  # per-session table: session column present
+            scen_i = _header_index(header, ["skenario", "scenario"])
+            if scen_i is None:
+                continue
+            single_id = [r for r in rows[1:] if len(r) > scen_i and
+                         re.fullmatch(r"[A-Za-z][\w]*-?\d+",
+                                      r[scen_i].strip().strip("*"))]
+            if len(single_id) >= 2:
+                out.append((
+                    "LOG_SESI_PER_SCENARIO",
+                    "Log Sesi UAT table "
+                    f"{' | '.join(rows[0])!r} has one row per scenario "
+                    f"({len(single_id)} scenario-ID rows) and no Sesi "
+                    "column; Log Sesi UAT is per session (Tanggal | Sesi "
+                    "| Tester | Skenario ringkas) -- label a per-scenario "
+                    "log Log Eksekusi Skenario instead"))
+                break
+    return out
+
+
+def check(text, docx=False, account_order=("referensi", "tujuan")):
     findings = []
 
     def add(code, msg):
@@ -551,6 +657,10 @@ def check(text, docx=False):
     for code, msg in copyright_findings(text):
         add(code, msg)
     for code, msg in label_bold_findings_md(text):
+        add(code, msg)
+    for code, msg in account_column_order_findings(text, account_order):
+        add(code, msg)
+    for code, msg in log_sesi_findings(text):
         add(code, msg)
 
     # --- bug statistics vs listed bugs (Reopened counts as open) ---
@@ -899,8 +1009,58 @@ def _exception_named_columns(exceptions, headers):
     return named
 
 
+
+def _docx_document_root(path):
+    with zipfile.ZipFile(path) as zf:
+        return ET.fromstring(zf.read("word/document.xml"))
+
+
+def _root_has_toc_field(root):
+    """True when the document carries a real TOC field: an instrText /
+    fldSimple instruction starting with TOC, or an SDT whose
+    docPartGallery is "Table of Contents" (the shape Google Docs /
+    Word exports for the template TOC SDT). TOC-styled static entries
+    alone do NOT count -- that is the stale static list defect."""
+    for el in root.iterfind(".//w:instrText", W_NS):
+        if re.match(r"\s*TOC\b", el.text or "", re.I):
+            return True
+    for el in root.iterfind(".//w:fldSimple", W_NS):
+        if re.match(r"\s*TOC\b", el.get(f"{{{W_NS['w']}}}instr", ""), re.I):
+            return True
+    for el in root.iterfind(".//w:docPartGallery", W_NS):
+        if "table of contents" in el.get(f"{{{W_NS['w']}}}val", "").lower():
+            return True
+    return False
+
+
+def _root_has_daftar_isi(root):
+    for para in root.iterfind(".//w:p", W_NS):
+        text = "".join(t.text or "" for t in para.iterfind(".//w:t", W_NS))
+        if re.match(r"\s*daftar isi\b", text, re.I):
+            return True
+    return False
+
+
+def _docx_template_account_order(template):
+    """Expected (first, second) of Referensi/Tujuan from the template
+    Test Accounts header: Referensi Kredensial takes the Password
+    column position. None when the template has no such table (the
+    canonical Referensi-before-Tujuan order then applies)."""
+    for signature, _width, _grid in _docx_tables(template):
+        header = [c.strip().lower() for c in signature.split(" | ")]
+        if _header_index(header, ["username"]) is None:
+            continue
+        pw_i = _header_index(header, ["password", "referensi"])
+        tuj_i = _header_index(header, ["tujuan", "purpose"])
+        if pw_i is not None and tuj_i is not None:
+            return ("referensi", "tujuan") if pw_i < tuj_i \
+                else ("tujuan", "referensi")
+    return None
+
+
 def docx_package_findings(path, template=None):
-    """Package-level .docx checks: orphan media, table columns too
+    """Package-level .docx checks: missing TOC field, orphan media,
+    table columns too
     narrow for email/URL/vault/ID/hash tokens, long hash tokens embedded
     in narrative, and (with template) per-column table-width drift vs
     the source template."""
@@ -928,6 +1088,33 @@ def docx_package_findings(path, template=None):
         root = ET.fromstring(zf.read("word/document.xml"))
         style_sizes, default_font = _style_font_sizes(zf)
     body = root.find("w:body", W_NS)
+
+    # TOC field: the template Daftar Isi is a TOC field inside an SDT.
+    # Replacing it with a static list (no page numbers, never updated)
+    # is a material defect (validator r3). Preserve the field/SDT and
+    # update the field / page numbers after filling. Without a
+    # template, a DAFTAR ISI with no TOC field at all is flagged
+    # conservatively; with a template that itself has no TOC field, a
+    # static list is template-faithful and not flagged.
+    if not _root_has_toc_field(root):
+        if template:
+            if _root_has_toc_field(_docx_document_root(template)):
+                findings.append((
+                    "TOC_FIELD_MISSING",
+                    "template has a TOC field/SDT but the filled document "
+                    "has no TOC field -- the Daftar Isi was replaced by a "
+                    "static list (no page numbers, goes stale, violates "
+                    "the structure map); preserve the template TOC "
+                    "field/SDT and update the field / page numbers after "
+                    "filling, never substitute a static/manual list"))
+        elif _root_has_daftar_isi(root):
+            findings.append((
+                "TOC_FIELD_MISSING",
+                "document has a DAFTAR ISI but no TOC field; a static "
+                "Daftar Isi list has no page numbers and goes stale -- "
+                "preserve/insert a real TOC field (SDT) and update it "
+                "after filling, never a static/manual list (checked "
+                "conservatively without --template)"))
 
     # Table cells: an email/URL/vault/ID/hash token whose longest
     # unbreakable segment cannot fit the grid column at the context font
@@ -1108,7 +1295,9 @@ def docx_package_findings(path, template=None):
     return findings
 
 def check_docx(path, template=None):
-    return check(docx_to_markdown(path), docx=True) + \
+    order = _docx_template_account_order(template) if template else None
+    return check(docx_to_markdown(path), docx=True,
+                 account_order=order or ("referensi", "tujuan")) + \
         docx_package_findings(path, template=template)
 
 

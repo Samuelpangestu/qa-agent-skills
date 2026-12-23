@@ -1,5 +1,30 @@
 # Changelog
 
+## Unreleased — uat-doc v1.2.3 (awaiting Samuel revalidation)
+
+- Validator r3 fixes (isi 100/103, format 12/14): (1, material) the
+  template TOC field/SDT must be preserved and updated (field/page
+  numbers) after filling — never replaced by a static Daftar Isi list
+  without page numbers; (2) Referensi Kredensial occupies the exact
+  template Password column position (canonical Role | Username |
+  Referensi Kredensial | Tujuan, other columns keep template order)
+  and the Tujuan content is written in full from the input, never
+  abbreviated; (3) Log Sesi UAT is per session (Tanggal | Sesi |
+  Tester | Skenario ringkas) — a per-scenario log is labelled Log
+  Eksekusi Skenario. Ordinary non-token words must not break mid-word
+  in narrow columns (wrap at spaces or widen only that column; never
+  abbreviate, never shrink the font) — authoring/render rule, not
+  mechanically checked.
+- Checker: TOC_FIELD_MISSING for .docx (template TOC field/SDT lost in
+  the filled copy; without --template, DAFTAR ISI with no TOC field is
+  flagged conservatively; a template without a TOC field is not
+  flagged); TEST_ACCOUNT_COLUMN_ORDER (canonical Referensi-before-
+  Tujuan, or the template Password/Tujuan order with --template);
+  LOG_SESI_PER_SCENARIO (every Log Sesi UAT heading/block scanned).
+  Example/fixtures/FIELDS aligned to the corrected column order and
+  per-session log; positive+negative tests per rule.
+- v1.2.3 is not validated yet: the v1.1.0 PASS does not carry over.
+
 ## Unreleased — uat-doc v1.2.2 (awaiting Samuel revalidation)
 
 - Validator r2 token-break fixes: email/URL/vault/ID/hash tokens must not

@@ -1,7 +1,7 @@
 # Template 03 — UAT Report v2: Detail Per Field/Seksi
 
 Panduan per-field untuk template 03_UAT_REPORT v2, selaras 1:1 dengan
-struktur canonical di `skills/uat-doc/SKILL.md` (v1.2.2, awaiting Samuel
+struktur canonical di `skills/uat-doc/SKILL.md` (v1.2.3, awaiting Samuel
 revalidation) dan contoh dummy `examples/uat-contoh.md`. Heading dokumen
 UAT harus persis seperti daftar di bawah, berurutan, tidak diterjemahkan
 atau diganti nama (drift), dan tidak ditambah heading H2/H3 baru —
@@ -32,7 +32,12 @@ yang sudah ada. Validasi mekanis: `scripts/check_uat_doc.py`.
 - Setiap skenario wajib `sourceQuote` verbatim dari dokumen requirement;
   setiap PASS wajib evidence. Jangan fabrikasi requirement/UI/limit/role.
 - **Tidak ada kolom Password** dan tidak ada nilai secret/PII di dokumen;
-  akun uji cukup referensi vault.
+  akun uji cukup referensi vault. Kolom pengganti Password (Referensi
+  Kredensial) **menempati posisi kolom Password asal**; urutan kolom
+  lain tetap persis template — canonical `Role | Username | Referensi
+  Kredensial | Tujuan` (Referensi sebelum Tujuan, jangan tertukar).
+  Isi Tujuan ditulis **lengkap dari input, jangan disingkat** atau
+  dipendekkan agar muat kolom.
 - Narasi Bahasa Indonesia, istilah teknis English, tanggal DD-MM-YYYY.
 - **Executed = Passed + Failed** (Blocked/Not Executed belum dieksekusi):
   klaim narasi eksekusi/total/lulus/gagal/blocked wajib sama dengan tabel
@@ -60,7 +65,11 @@ yang sudah ada. Validasi mekanis: `scripts/check_uat_doc.py`.
   masih pecah berarti pengecualian gagal. Checker hanya menekan drift
   kolom yang disebut; kolom lain yang berubah tetap finding. Bila
   register tetap tidak muat, pecah register atau landscape
-  terdokumentasi.
+  terdokumentasi. Kata biasa (non-token) juga tidak boleh pecah di
+  tengah kata pada kolom sempit: biarkan wrap di spasi, atau lebarkan
+  hanya kolom itu seminimal cukup — jangan singkat isi dan jangan
+  perkecil font (aturan penulisan/render; checker tidak menandainya
+  secara mekanis).
 - Paragraf berlabel (`Kondisi 1: ...`) bold label saja, isi regular.
 - Feedback/regression: jangan sintesis kategori/PIC/owner yang tidak ada
   di input — tulis `[Needs confirmation]`/kosong sesuai template, jangan
@@ -74,8 +83,14 @@ yang sudah ada. Validasi mekanis: `scripts/check_uat_doc.py`.
   ukuran font tidak berbeda dari existing. Peta wajib mencakup tabel
   metadata cover dan field TOC di dalam SDT/content control serta
   header/footer. Tabel baru: lebar tabel = jumlah grid kolom; blok
-  bernomor berulang restart per blok; TOC hanya satu dan mutakhir;
-  verifikasi render visual, bukan hanya checker.
+  bernomor berulang restart per blok; **field TOC/SDT template wajib
+  dipertahankan dan di-update (field/nomor halaman) sesudah mengisi —
+  jangan ganti Daftar Isi jadi daftar statis/manual tanpa nomor
+  halaman** (cepat basi, melanggar peta struktur); TOC hanya satu dan
+  mutakhir; verifikasi render visual, bukan hanya checker. Checker:
+  `TOC_FIELD_MISSING` bila template punya field TOC/SDT tetapi filled
+  tidak punya field TOC (tanpa `--template`: DAFTAR ISI tanpa field
+  TOC ditandai konservatif).
 
 ---
 
@@ -114,7 +129,9 @@ Keputusan penerimaan oleh tiga pihak; agent tidak ikut memutuskan.
 
 ## DAFTAR ISI
 
-Daftar seksi 1–10 sesuai heading canonical.
+Field TOC/SDT template dipertahankan dan di-update sesudah mengisi
+(field/nomor halaman mutakhir), bukan daftar statis/manual. Daftar
+seksi 1–10 sesuai heading canonical.
 
 ## DAFTAR GAMBAR
 
@@ -190,13 +207,17 @@ skenario tanpa AC, adalah gap.
 ### 3.4 Test Accounts
 
 **Tanpa kolom Password.** Nilai kredensial tidak pernah dicatat.
-Username email dan referensi vault adalah token: tidak boleh pecah di
-tengah (zero-width space sesudah pemisah, atau lebarkan hanya kolom
-Username/Referensi Kredensial seminimal cukup — lihat aturan token).
+Referensi Kredensial menempati posisi kolom Password template
+(`Role | Username | Password | Tujuan`), urutan kolom lain tetap —
+Referensi sebelum Tujuan, jangan tertukar. Isi Tujuan lengkap dari
+input, jangan disingkat. Username email dan referensi vault adalah
+token: tidak boleh pecah di tengah (zero-width space sesudah pemisah,
+atau lebarkan hanya kolom Username/Referensi Kredensial seminimal
+cukup — lihat aturan token).
 
-| Role | Username | Tujuan | Referensi Kredensial |
-|------|----------|--------|----------------------|
-| Admin | akun-uji@example.invalid | Flow admin | Vault: path/akun (nilai tidak dicatat) |
+| Role | Username | Referensi Kredensial | Tujuan |
+|------|----------|----------------------|--------|
+| Admin | akun-uji@example.invalid | Vault: path/akun (nilai tidak dicatat) | Flow admin secara lengkap sesuai input |
 
 **Skenario UAT**
 
@@ -269,8 +290,12 @@ Detail hasil per skenario (status dan evidence), selaras dengan blok Skenario UA
 
 ### 6.5 Log Sesi UAT
 
-| Skenario | Tanggal | Tester | Status | Evidence |
-|----------|---------|--------|--------|----------|
+Log **per sesi**: satu baris per sesi (tanggal/sesi/tester/skenario
+ringkas). Log satu baris per skenario labelnya **Log Eksekusi
+Skenario** (blok berlabel tebal), bukan Log Sesi UAT.
+
+| Tanggal | Sesi | Tester | Skenario | Status | Evidence |
+|---------|------|--------|----------|--------|----------|
 
 ## 7. Keputusan Penerimaan Bug
 

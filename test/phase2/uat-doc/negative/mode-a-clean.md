@@ -122,9 +122,9 @@ Dokumen ini mencatat hasil User Acceptance Testing untuk modul dummy dan memasti
 
 ### 3.4 Test Accounts
 
-| Role | Username | Tujuan | Referensi Kredensial |
+| Role | Username | Referensi Kredensial | Tujuan |
 |------|----------|--------|----------------------|
-| Admin dummy | dummy-admin@example.invalid | Flow admin dummy | Vault: dummy/uat-admin (nilai tidak dicatat) |
+| Admin dummy | dummy-admin@example.invalid | Vault: dummy/uat-admin (nilai tidak dicatat) | Flow admin dummy secara lengkap sesuai input dummy |
 
 **Skenario UAT**
 
@@ -195,12 +195,9 @@ Dokumen ini mencatat hasil User Acceptance Testing untuk modul dummy dan memasti
 
 ### 6.5 Log Sesi UAT
 
-| Skenario | Tanggal | Tester | Status | Evidence |
-|----------|---------|--------|--------|----------|
-| UAT-01 | 22-12-2026 | Dummy QA Engineer | Not Executed | - |
-| UAT-02 | 22-12-2026 | Dummy QA Engineer | Not Executed | - |
-| UAT-03 | 22-12-2026 | Dummy QA Engineer | Not Executed | - |
-| UAT-04 | 22-12-2026 | Dummy QA Engineer | Not Executed | - |
+| Tanggal | Sesi | Tester | Skenario | Status | Evidence |
+|---------|------|--------|----------|--------|----------|
+| 22-12-2026 | Sesi 1 | Dummy QA Engineer | UAT-01 s.d. UAT-04 | Not Executed | - |
 
 ## 7. Keputusan Penerimaan Bug
 
