@@ -45,34 +45,34 @@ yang sudah ada. Validasi mekanis: `scripts/check_uat_doc.py`.
   Kolom Count hanya pecahan/jumlah; persen hanya di kolom Persentase,
   jangan duplikasi di Count. Klaim panjang ID ("N karakter") wajib sama
   dengan panjang token ID aktual di dokumen.
-- **Identitas template wajib utuh persis**: copy template ori lalu isi
-  copy itu in-place; logo template (cover + header), branding, warna,
-  header, footer, copyright, dan END OF REPORT tidak boleh dihapus,
-  diganti, atau di-rebrand kecuali input eksplisit memerintahkan
-  rebranding. Hanya field/placeholder dan isi dokumen yang berubah.
-  Checker `--template` gagal bila media/logo/header/footer template
-  hilang atau berubah. Lebar tabel mengikuti template.
+- **INPUT-ONLY — agent hanya mengisi teks (Samuel, 23 Des 2026)**:
+  agent hanya mengganti/mengisi teks pada placeholder, paragraf, dan sel
+  yang sudah ada; **dilarang mengubah posisi, margin, section, page
+  break, style, font family/size, bold/italic, alignment, spacing,
+  indent, numbering, lebar/posisi tabel, header/footer/logo**. Baris
+  tambahan hanya clone baris existing dengan format persis bila data
+  melebihi baris template. Tabel/paragraf baru hanya bila template
+  memang tidak punya wadah, wajib clone format terdekat persis, dan
+  dicatat sebagai pengecualian di berkas sidecar `FORMAT-EXCEPTIONS.md`
+  (satu bullet `- ` per blok atau `- Nx ...`), **bukan catatan meta di
+  dalam laporan**. Jangan resave lewat editor yang menulis ulang format
+  part (styles/numbering/theme/font/settings/header/footer/media):
+  semua part itu + section properties wajib identik byte/XML dengan
+  template. Identitas template (logo cover + header, branding, warna,
+  copyright, END OF REPORT) utuh persis; rebranding hanya bila input
+  eksplisit memerintahkan. Checker `--template` +
+  `--format-exceptions` gagal bila format berubah
+  (`TEMPLATE_FORMAT_CHANGED`, `TABLE_WIDTH_DRIFT`, dst).
 - **Token tidak boleh pecah di tengah** — email/username (3.4, 10.6),
-  referensi vault, URL, dan ID/hash register. Pemisah saja BUKAN break
-  opportunity; render memecah token di tengah segmen bila kolom sempit.
-  Solusi berurutan: (1) beri break opportunity berupa zero-width space
-  (U+200B) sesudah pemisah `@ . / - _ :`, jangan di tengah segmen, font
-  tidak diperkecil di bawah konteks; (2) atau lebarkan **hanya kolom
-  token itu** seminimal cukup sampai token utuh/break di pemisah —
-  kolom lain tetap persis template, **jangan lebarkan semua kolom**;
-  (3) hash/hex panjang (>=32 karakter) di narasi wajib baris selebar
-  penuh sendiri, tanpa label/kalimat di sekitarnya dan tanpa indent;
-  (4) pengecualian lebar terdokumentasi wajib menyebut kolom + alasan
-  (`pengecualian lebar tabel: kolom <nama> diperlebar karena <alasan>`)
-  dan benar-benar mencapai tujuan — render ulang + checker ulang, token
-  masih pecah berarti pengecualian gagal. Checker hanya menekan drift
-  kolom yang disebut; kolom lain yang berubah tetap finding. Bila
-  register tetap tidak muat, pecah register atau landscape
-  terdokumentasi. Kata biasa (non-token) juga tidak boleh pecah di
-  tengah kata pada kolom sempit: biarkan wrap di spasi, atau lebarkan
-  hanya kolom itu seminimal cukup — jangan singkat isi dan jangan
-  perkecil font (aturan penulisan/render; checker tidak menandainya
-  secara mekanis).
+  referensi vault, URL, dan ID/hash register, **tanpa mengubah format
+  apa pun**. Pemisah saja BUKAN break opportunity; beri zero-width space
+  (U+200B) sesudah pemisah `@ . / - _ :` (hash: chunk zero-width space
+  tiap 8–16 karakter di sel/paragraf existing). **Jangan lebarkan kolom
+  mana pun** — melebarkan demi token adalah defect, tidak ada
+  pengecualian; jangan perkecil font, jangan singkat isi. Kata biasa
+  wrap di spasi dalam lebar kolom existing; kata tunggal yang tetap
+  tidak muat adalah defect lebar warisan template untuk dilaporkan,
+  bukan alasan mengubah lebar.
 - Paragraf berlabel (`Kondisi 1: ...`) bold label saja, isi regular.
 - Feedback/regression: jangan sintesis kategori/PIC/owner yang tidak ada
   di input — tulis `[Needs confirmation]`/kosong sesuai template, jangan
@@ -85,8 +85,10 @@ yang sudah ada. Validasi mekanis: `scripts/check_uat_doc.py`.
   sesuai tujuan bagian; teks baru wajib clone format konteksnya sehingga
   ukuran font tidak berbeda dari existing. Peta wajib mencakup tabel
   metadata cover dan field TOC di dalam SDT/content control serta
-  header/footer. Tabel baru: lebar tabel = jumlah grid kolom; blok
-  bernomor berulang restart per blok; **field TOC/SDT template wajib
+  header/footer. Blok bernomor berulang restart per blok tanpa
+  mengubah definisi numbering (bila numbering template tidak restart
+  sendiri, nomor langkah ditulis sebagai teks di paragraf body clone +
+  catat pengecualian sidecar); **field TOC/SDT template wajib
   dipertahankan dan di-update (field/nomor halaman) sesudah mengisi —
   jangan ganti Daftar Isi jadi daftar statis/manual tanpa nomor
   halaman** (cepat basi, melanggar peta struktur); TOC hanya satu dan
@@ -214,9 +216,8 @@ Referensi Kredensial menempati posisi kolom Password template
 (`Role | Username | Password | Tujuan`), urutan kolom lain tetap —
 Referensi sebelum Tujuan, jangan tertukar. Isi Tujuan lengkap dari
 input, jangan disingkat. Username email dan referensi vault adalah
-token: tidak boleh pecah di tengah (zero-width space sesudah pemisah,
-atau lebarkan hanya kolom Username/Referensi Kredensial seminimal
-cukup — lihat aturan token).
+token: tidak boleh pecah di tengah (zero-width space sesudah pemisah),
+jangan lebarkan kolom Username/Referensi Kredensial — lihat aturan token).
 
 | Role | Username | Referensi Kredensial | Tujuan |
 |------|----------|----------------------|--------|
@@ -392,11 +393,11 @@ Dokumen sumber + versi asal `sourceQuote` dan angka, serta lokasi bukti sign-off
 PRD, Test Plan, SIT Report, QATM/defect tracking. Register ID/URL/hash
 di lampiran: token tidak pecah di tengah (aturan token di atas), klaim
 "N karakter" wajib sama dengan panjang token aktual, dan hash panjang
-di narasi wajib baris selebar penuh sendiri.
+di narasi wajib chunk zero-width space / baris sendiri clone paragraf body.
 
 ### 10.6 Informasi Kontak
 Kontak peran stakeholder (Business Owner, Product Manager, QA Lead) untuk
 tindak lanjut. Tanpa data pribadi yang tidak perlu (nomor pribadi, email
 pribadi) — cukup nama dan peran, atau kanal resmi tim. Kolom Email adalah
-token: tidak boleh pecah di tengah, dan melebarkannya tidak boleh ikut
-melebarkan kolom lain (aturan token di atas).
+token: tidak boleh pecah di tengah (zero-width space sesudah pemisah),
+jangan lebarkan kolom mana pun (aturan token di atas).
