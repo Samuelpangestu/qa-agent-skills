@@ -1,5 +1,11 @@
 # Changelog
 
+## uat-doc v1.2.10 — 2026-12-24 (PASS, validated by Samuel)
+
+- Samuel validated uat-doc v1.2.10 as PASS final on 2026-12-24, after the 2026-12-23 retest against the fixed template master (Password column renamed to Referensi Kredensial, Log Sesi UAT section added, 12 narrow token columns fixed — the 14 template defects found under v1.2.9).
+- Retest evidence (Hermes report, 2026-12-23): 5/5 variants (APPROVED / CONDITIONAL / REJECTED / pre-execution / descope+waiver+reopened), DOCX checker exit 0 on every variant, 0 agent findings, 0 template defects, 7/7 format parts byte-identical, 965-slot harness without bypass.
+- This entry records the validation only; no skill guidance, checker, or template content changes (status records plus the version-status regression pin in test/phase2/uat-doc/test_check_uat_doc.py). The v1.2.9 entry below is retained as history.
+
 ## Unreleased — uat-doc v1.2.9 (awaiting Samuel revalidation)
 
 - Separate verified template constraints from agent findings in both text and JSON. Retain strict XML, package, credential and PDF checks.

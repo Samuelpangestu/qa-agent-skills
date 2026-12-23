@@ -1,12 +1,12 @@
 ---
 name: uat-doc
 description: Generate User Acceptance Test (UAT) documentation (pre-execution plan, execution results, or final acceptance report) from the 03_UAT_REPORT v2 template, with acceptance-criteria traceability, reconciled metrics, and a stakeholder decision the agent only recommends.
-version: 1.2.9
-last_updated: 2026-12-23
-status: awaiting Samuel revalidation
+version: 1.2.10
+last_updated: 2026-12-24
+status: PASS
 priority: P2
-validated_by: Samuel (v1.1.0 only; v1.2.9 not yet validated)
-validated_date: 2026-12-13
+validated_by: Samuel
+validated_date: 2026-12-24
 ---
 
 # UAT Document Generator
@@ -15,9 +15,9 @@ Create UAT documents from the canonical 03_UAT_REPORT v2 template
 (`docs/LINKS.md`). UAT passes only when acceptance criteria are met — not
 when the feature was merely "already tested".
 
-> **Validation status:** v1.2.9 is **awaiting Samuel revalidation**. The
-> earlier PASS belongs to v1.1.0; do not claim a new PASS for this version
-> until Samuel revalidates it.
+> **Validation status:** v1.2.10 is **PASS**, validated by Samuel on
+> 2026-12-24 after the 2026-12-23 retest: 5/5 variants, checker exit 0,
+> 0 agent findings, 0 template defects, 7/7 format parts byte-identical.
 
 ## Modes — declare exactly one
 
