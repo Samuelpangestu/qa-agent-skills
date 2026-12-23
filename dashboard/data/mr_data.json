@@ -302,5 +302,1975 @@
     "time_to_resolve_hours": null,
     "total_findings": 5,
     "warnings": 1
+  },
+  {
+    "mr_number": 458,
+    "repo": "qa/api-test-automation",
+    "platform": "gitlab",
+    "created_at": "2026-12-07T04:32:53.207Z",
+    "merged_at": null,
+    "author": "rico.fauzy",
+    "blockers": 13,
+    "warnings": 3,
+    "suggestions": 113,
+    "total_findings": 129,
+    "time_to_resolve_hours": null,
+    "rules_violated": [
+      "R10-URL",
+      "R26",
+      "R9"
+    ],
+    "mr_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/458",
+    "rules_version": "v1.5.6",
+    "rules_available": true,
+    "review_date": "2026-12-16T14:50:29.854Z",
+    "review_note_id": 91161,
+    "review_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/458#note_91161",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.6 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "1098fc2043dddb63c7e60dec0613c8d76fe74b95730e8f3898dc6aaac187574f",
+    "reviewed_sha": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+    "captured_head_sha": "d0fefb9315ccad3098897fa32cb1f218e3d792f6",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 13 code findings",
+        "detail_count": 13,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 3 code findings",
+        "detail_count": 3,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 113 code findings",
+        "detail_count": 113,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 459,
+    "repo": "qa/api-test-automation",
+    "platform": "gitlab",
+    "created_at": "2026-12-07T08:41:42.824Z",
+    "merged_at": "2026-12-07T11:10:53.869Z",
+    "author": "imam.fauzul",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 2,
+    "total_findings": 2,
+    "time_to_resolve_hours": 2.486401388888889,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/459",
+    "rules_version": "v0.6.0",
+    "rules_available": true,
+    "review_date": "2026-12-07T09:14:57.772Z",
+    "review_note_id": 86627,
+    "review_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/459#note_86627",
+    "audit_verbatim": "QA rules: qa-agent-skills@v0.6.0 (8 rule card(s), 3 knowledge entrie(s))",
+    "review_body_sha256": "0950378b895bd5672d2eefaf8f2935882b7857bfad1b27886dc2a1147679bcca",
+    "reviewed_sha": "f91ad5dec6449664e7b9a61c0f8f0dadc690e9a5",
+    "captured_head_sha": "f91ad5dec6449664e7b9a61c0f8f0dadc690e9a5",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Tidak ada warning",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 2 improvement opportunities",
+        "detail_count": 2,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 579,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-07T09:16:22.009Z",
+    "merged_at": "2026-12-15T06:21:57.708Z",
+    "author": "radiansyah.amir",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 2,
+    "total_findings": 2,
+    "time_to_resolve_hours": 189.09324972222223,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/579",
+    "rules_version": "v1.3.5",
+    "rules_available": true,
+    "review_date": "2026-12-11T09:56:08.559Z",
+    "review_note_id": 88620,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/579#note_88620",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.3.5 (9 rule card(s), 3 knowledge entrie(s))",
+    "review_body_sha256": "0ac3daeb8a125f141b114aa70a7befe4072825f2944dd6593f420a101641cd17",
+    "reviewed_sha": "4a43abec6cefa3ed619fc1e02c65a496bb9c55d0",
+    "captured_head_sha": "7b398dc091e90b284137fac04c0104f5dae3bf45",
+    "review_matches_captured_head": false,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Tidak ada warning",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** Ditemukan 2 suggestion",
+        "detail_count": 2,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 460,
+    "repo": "qa/api-test-automation",
+    "platform": "gitlab",
+    "created_at": "2026-12-08T01:24:12.458Z",
+    "merged_at": "2026-12-08T03:37:44.177Z",
+    "author": "wafiq.afifah",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 2,
+    "total_findings": 2,
+    "time_to_resolve_hours": 2.2254775,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/460",
+    "rules_version": "v0.6.0",
+    "rules_available": true,
+    "review_date": "2026-12-08T01:42:31.557Z",
+    "review_note_id": 86828,
+    "review_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/460#note_86828",
+    "audit_verbatim": "QA rules: qa-agent-skills@v0.6.0 (8 rule card(s), 3 knowledge entrie(s))",
+    "review_body_sha256": "3ac78dd29bf9e428edb8e26657c92740d3aed143438ced319df960f2bcabfd27",
+    "reviewed_sha": "bac4b46b490c549c1deb015a4e2b401b21a29291",
+    "captured_head_sha": "bac4b46b490c549c1deb015a4e2b401b21a29291",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Tidak ada warning",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 2 improvement opportunities",
+        "detail_count": 2,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 461,
+    "repo": "qa/api-test-automation",
+    "platform": "gitlab",
+    "created_at": "2026-12-08T07:31:56.284Z",
+    "merged_at": "2026-12-08T08:23:01.769Z",
+    "author": "imam.fauzul",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 0,
+    "total_findings": 0,
+    "time_to_resolve_hours": 0.8515236111111112,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/461",
+    "rules_version": "v0.6.0",
+    "rules_available": true,
+    "review_date": "2026-12-08T07:33:11.630Z",
+    "review_note_id": 87053,
+    "review_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/461#note_87053",
+    "audit_verbatim": "QA rules: qa-agent-skills@v0.6.0 (8 rule card(s), 3 knowledge entrie(s))",
+    "review_body_sha256": "97e16f31104a4f10a1c473ad1a95fc100dd980bb24d0091d804a1fc6cc0130c5",
+    "reviewed_sha": "cf1f148ae0f0fecf43932acedc4391325ea7e4f2",
+    "captured_head_sha": "cf1f148ae0f0fecf43932acedc4391325ea7e4f2",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Tidak ada warning",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** Tidak ada suggestion",
+        "detail_count": 0,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 462,
+    "repo": "qa/api-test-automation",
+    "platform": "gitlab",
+    "created_at": "2026-12-08T08:04:13.726Z",
+    "merged_at": "2026-12-08T08:46:26.736Z",
+    "author": "farhan.alkautsar",
+    "blockers": 0,
+    "warnings": 2,
+    "suggestions": 1,
+    "total_findings": 3,
+    "time_to_resolve_hours": 0.703613888888889,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/462",
+    "rules_version": "v0.6.0",
+    "rules_available": true,
+    "review_date": "2026-12-08T08:45:54.113Z",
+    "review_note_id": 87158,
+    "review_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/462#note_87158",
+    "audit_verbatim": "QA rules: qa-agent-skills@v0.6.0 (8 rule card(s), 3 knowledge entrie(s))",
+    "review_body_sha256": "e28ffc8ba1766c51929112e8188d4cc7c441b278bb745ddae8d2e77407fec423",
+    "reviewed_sha": "ccdac723eee352d67527caa5e3bb088b1361a0cc",
+    "captured_head_sha": "ccdac723eee352d67527caa5e3bb088b1361a0cc",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Ditemukan 2 issue",
+        "detail_count": 2,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 1 improvement opportunity",
+        "detail_count": 1,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 581,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-09T01:37:41.945Z",
+    "merged_at": "2026-12-10T10:05:28.488Z",
+    "author": "adinda.utami",
+    "blockers": 0,
+    "warnings": 2,
+    "suggestions": 1,
+    "total_findings": 3,
+    "time_to_resolve_hours": 32.46292861111111,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/581",
+    "rules_version": "v1.3.5",
+    "rules_available": true,
+    "review_date": "2026-12-10T05:45:59.256Z",
+    "review_note_id": 87753,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/581#note_87753",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.3.5 (9 rule card(s), 3 knowledge entrie(s))",
+    "review_body_sha256": "bb18e0d709619b743fb2c06efb10828ba93847b41b9c33454859c804dc192062",
+    "reviewed_sha": "433606909aeb85df97c8cfa52ddc58e13377a60a",
+    "captured_head_sha": "433606909aeb85df97c8cfa52ddc58e13377a60a",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Ditemukan 2 issue",
+        "detail_count": 2,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** Ditemukan 1 suggestion",
+        "detail_count": 1,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 583,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-09T09:08:30.112Z",
+    "merged_at": "2026-12-09T09:14:18.706Z",
+    "author": "farhan.alkautsar",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 0,
+    "total_findings": 0,
+    "time_to_resolve_hours": 0.09683166666666666,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/583",
+    "rules_version": "v1.0.0",
+    "rules_available": true,
+    "review_date": "2026-12-09T09:09:30.408Z",
+    "review_note_id": 87557,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/583#note_87557",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.0.0 (9 rule card(s), 3 knowledge entrie(s))",
+    "review_body_sha256": "0778dd0163ee545d583aa1711e86a23a356a1265f89e3cfbd089eacd8f764e11",
+    "reviewed_sha": "f941dec3b61c9c47372a17ee8ad41648a693c806",
+    "captured_head_sha": "f941dec3b61c9c47372a17ee8ad41648a693c806",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Tidak ada warning",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** Tidak ada suggestion",
+        "detail_count": 0,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 585,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-10T07:03:21.462Z",
+    "merged_at": "2026-12-15T06:23:24.583Z",
+    "author": "irvan.muhandis",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 1,
+    "total_findings": 1,
+    "time_to_resolve_hours": 119.33420027777777,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/585",
+    "rules_version": "v1.5.0",
+    "rules_available": false,
+    "review_date": "2026-12-14T09:16:15.354Z",
+    "review_note_id": 89439,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/585#note_89439",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.0 UNAVAILABLE — review used core prompt only — rules/review-checklist/r01-r21-review-policy.md unavailable; 8 rule card(s) unavailable; knowledge index unavailable",
+    "review_body_sha256": "ff5ebde29c92555b716900f87082163c8a9e59549f25b1e3b2e22335d83bcb1e",
+    "reviewed_sha": "c00e3a59f4e8c1fed4d1b108bc97288392a8ddb4",
+    "captured_head_sha": "c00e3a59f4e8c1fed4d1b108bc97288392a8ddb4",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Tidak ada warning",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** Ditemukan 1 suggestion",
+        "detail_count": 1,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 586,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-11T05:47:00.389Z",
+    "merged_at": "2026-12-14T07:59:56.632Z",
+    "author": "adinda.utami",
+    "blockers": 0,
+    "warnings": 1,
+    "suggestions": 0,
+    "total_findings": 1,
+    "time_to_resolve_hours": 74.21562305555555,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/586",
+    "rules_version": "v1.5.0",
+    "rules_available": false,
+    "review_date": "2026-12-14T07:57:03.575Z",
+    "review_note_id": 89401,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/586#note_89401",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.0 UNAVAILABLE — review used core prompt only — rules/review-checklist/r01-r21-review-policy.md unavailable; 8 rule card(s) unavailable; knowledge index unavailable",
+    "review_body_sha256": "bd933b9b72db758554e896d8d223119cda1be3e38654343a7d1bccab0a10428a",
+    "reviewed_sha": "0cf32d38efeb6678fa757b3483530d2b5f8f4f73",
+    "captured_head_sha": "0cf32d38efeb6678fa757b3483530d2b5f8f4f73",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Ditemukan 1 issue",
+        "detail_count": 1,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** Tidak ada suggestion",
+        "detail_count": 0,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 644,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-14T02:55:42.235Z",
+    "merged_at": "2026-12-14T07:55:46.842Z",
+    "author": "farhan.alkautsar",
+    "blockers": 0,
+    "warnings": 2,
+    "suggestions": 2,
+    "total_findings": 4,
+    "time_to_resolve_hours": 5.001279722222222,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/644",
+    "rules_version": "v1.5.0",
+    "rules_available": false,
+    "review_date": "2026-12-14T03:58:47.522Z",
+    "review_note_id": 89153,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/644#note_89153",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.0 UNAVAILABLE — review used core prompt only — rules/review-checklist/r01-r21-review-policy.md unavailable; 8 rule card(s) unavailable; knowledge index unavailable",
+    "review_body_sha256": "ae8c29c8c682a03ba0e25e31e45c74e67099cd85c5995aab90e56de026ff60a1",
+    "reviewed_sha": "c56746ca6538bc2980166133d8aeffcde26e804f",
+    "captured_head_sha": "c56746ca6538bc2980166133d8aeffcde26e804f",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": null,
+        "detail_count": 2,
+        "method": "details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": null,
+        "detail_count": 2,
+        "method": "details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 645,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-14T04:15:37.832Z",
+    "merged_at": "2026-12-15T06:23:15.880Z",
+    "author": "irvan.muhandis",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 1,
+    "total_findings": 1,
+    "time_to_resolve_hours": 26.127235555555554,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/645",
+    "rules_version": "v1.5.0",
+    "rules_available": true,
+    "review_date": "2026-12-15T03:28:10.713Z",
+    "review_note_id": 89702,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/645#note_89702",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.0 (10 rule card(s), 3 knowledge entrie(s))",
+    "review_body_sha256": "207ecceaacef850fe30b0797e233274822b3fa5577515e875a802889c4909e95",
+    "reviewed_sha": "9c7d513b0f3be53af1acbbeb8d9d57a65dba3fcf",
+    "captured_head_sha": "9c7d513b0f3be53af1acbbeb8d9d57a65dba3fcf",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Tidak ada warning",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** Ditemukan 1 suggestion",
+        "detail_count": 1,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 646,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-14T06:09:43.795Z",
+    "merged_at": "2026-12-14T07:40:19.959Z",
+    "author": "arief.rahman",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 1,
+    "total_findings": 1,
+    "time_to_resolve_hours": 1.5100455555555554,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/646",
+    "rules_version": "v1.5.0",
+    "rules_available": false,
+    "review_date": "2026-12-14T06:18:14.727Z",
+    "review_note_id": 89283,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/646#note_89283",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.0 UNAVAILABLE — review used core prompt only — rules/review-checklist/r01-r21-review-policy.md unavailable; 8 rule card(s) unavailable; knowledge index unavailable",
+    "review_body_sha256": "6fb1d51c01eb8f072fe4687f39c48c6b1554ed6c32d71ce319076ca162c6e379",
+    "reviewed_sha": "b7dc362254f7ff3c44f0b26bc2b6be7775ac73f0",
+    "captured_head_sha": "b7dc362254f7ff3c44f0b26bc2b6be7775ac73f0",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Tidak ada warning",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** Ditemukan 1 suggestion",
+        "detail_count": 1,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 647,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-14T07:01:57.823Z",
+    "merged_at": "2026-12-22T07:20:02.751Z",
+    "author": "irvan.muhandis",
+    "blockers": 0,
+    "warnings": 2,
+    "suggestions": 2,
+    "total_findings": 4,
+    "time_to_resolve_hours": 192.30136888888887,
+    "rules_violated": [
+      "R24",
+      "R25",
+      "R28"
+    ],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/647",
+    "rules_version": "v1.5.21",
+    "rules_available": true,
+    "review_date": "2026-12-22T04:05:20.839Z",
+    "review_note_id": 93395,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/647#note_93395",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.21 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "4ca87580dd0c686f2c4e1358b4274476bb944c8009a1dbce673b28e1346a580a",
+    "reviewed_sha": "f1db6429567c14e50dfe14b48542a2dd603dee7c",
+    "captured_head_sha": "f1db6429567c14e50dfe14b48542a2dd603dee7c",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 2 code findings",
+        "detail_count": 2,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 2 code findings",
+        "detail_count": 2,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 655,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-15T04:43:48.536Z",
+    "merged_at": "2026-12-15T08:45:47.075Z",
+    "author": "radiansyah.amir",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 2,
+    "total_findings": 2,
+    "time_to_resolve_hours": 4.0329275,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/655",
+    "rules_version": "v1.5.1",
+    "rules_available": true,
+    "review_date": "2026-12-15T08:20:58.242Z",
+    "review_note_id": 89939,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/655#note_89939",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.1 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "c4d29eaef5c54b81bfa9e8c39f54e639dd48933994015f7dc87862ceca8b4f98",
+    "reviewed_sha": "f9046e0556644f416029897b8ebaacf7e064b0e0",
+    "captured_head_sha": "f9046e0556644f416029897b8ebaacf7e064b0e0",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Tidak ada warning",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** Ditemukan 2 suggestions",
+        "detail_count": 2,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 656,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-15T05:46:52.966Z",
+    "merged_at": "2026-12-15T08:46:05.030Z",
+    "author": "radiansyah.amir",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 2,
+    "total_findings": 2,
+    "time_to_resolve_hours": 2.9866844444444447,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/656",
+    "rules_version": "v1.5.1",
+    "rules_available": true,
+    "review_date": "2026-12-15T08:24:11.218Z",
+    "review_note_id": 89946,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/656#note_89946",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.1 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "f3a05fb7fad2b63b5ffd637397b6af1cbd6ba77f375f29ebb642233911ddd691",
+    "reviewed_sha": "3fa4a80eb062c90c47f27060589564a913d82a80",
+    "captured_head_sha": "3fa4a80eb062c90c47f27060589564a913d82a80",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Tidak ada warning",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** Ditemukan 2 suggestion",
+        "detail_count": 2,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 657,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-15T06:47:58.453Z",
+    "merged_at": "2026-12-15T08:50:38.370Z",
+    "author": "radiansyah.amir",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 1,
+    "total_findings": 1,
+    "time_to_resolve_hours": 2.044421388888889,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/657",
+    "rules_version": "v1.5.1",
+    "rules_available": true,
+    "review_date": "2026-12-15T08:26:08.960Z",
+    "review_note_id": 89951,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/657#note_89951",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.1 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "ce1727de58e5752b65c1dd83e29abb9a52ca9d6d3b6af96b4b109696251c9a24",
+    "reviewed_sha": "6e7708dfa29c4007028934db4adf9efb8819cb45",
+    "captured_head_sha": "6e7708dfa29c4007028934db4adf9efb8819cb45",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Tidak ada warning",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** Ditemukan 1 suggestion",
+        "detail_count": 1,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 658,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-15T07:00:50.973Z",
+    "merged_at": "2026-12-15T08:46:22.749Z",
+    "author": "radiansyah.amir",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 1,
+    "total_findings": 1,
+    "time_to_resolve_hours": 1.7588266666666665,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/658",
+    "rules_version": "v1.5.1",
+    "rules_available": true,
+    "review_date": "2026-12-15T08:28:20.875Z",
+    "review_note_id": 89962,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/658#note_89962",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.1 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "58a805c24ae6930d082e1cfd710dda875d5cabbd590c8c3dec84c5f8f7d5097f",
+    "reviewed_sha": "425197d4909c929ea00e39078edb8c3cc4df8d45",
+    "captured_head_sha": "425197d4909c929ea00e39078edb8c3cc4df8d45",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Tidak ada warning",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** Ditemukan 1 suggestion",
+        "detail_count": 1,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 659,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-15T07:41:45.732Z",
+    "merged_at": "2026-12-15T08:50:45.836Z",
+    "author": "radiansyah.amir",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 3,
+    "total_findings": 3,
+    "time_to_resolve_hours": 1.150028888888889,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/659",
+    "rules_version": "v1.5.1",
+    "rules_available": true,
+    "review_date": "2026-12-15T08:30:09.835Z",
+    "review_note_id": 89971,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/659#note_89971",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.1 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "3c2bfcb4377f7c183c45ef6c16a9dac8bca35da1e5e6c939c03d4c978cd22e19",
+    "reviewed_sha": "4401f03de640357c05d0a6330afb9ccf61bb0d71",
+    "captured_head_sha": "4401f03de640357c05d0a6330afb9ccf61bb0d71",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Tidak ada warning",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** Ditemukan 3 suggestion",
+        "detail_count": 3,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 660,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-15T08:12:24.744Z",
+    "merged_at": "2026-12-15T08:26:08.977Z",
+    "author": "mfathurahman",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 2,
+    "total_findings": 2,
+    "time_to_resolve_hours": 0.2289536111111111,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/660",
+    "rules_version": "v1.5.1",
+    "rules_available": true,
+    "review_date": "2026-12-15T08:14:52.079Z",
+    "review_note_id": 89923,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/660#note_89923",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.1 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "f8037bf938e0610b9a8afd0fdb0e07b4577a02ad3711749c53384bf4c4338155",
+    "reviewed_sha": "f96ef9b0d83a03061e058f2774cf985a2084f760",
+    "captured_head_sha": "f96ef9b0d83a03061e058f2774cf985a2084f760",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Tidak ada warning",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** Ditemukan 2 suggestion",
+        "detail_count": 2,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 661,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-15T08:14:02.580Z",
+    "merged_at": "2026-12-15T08:27:11.313Z",
+    "author": "mfathurahman",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 0,
+    "total_findings": 0,
+    "time_to_resolve_hours": 0.2190925,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/661",
+    "rules_version": "v1.5.1",
+    "rules_available": true,
+    "review_date": "2026-12-15T08:15:32.579Z",
+    "review_note_id": 89930,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/661#note_89930",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.1 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "062627787563e3d037869ccce2e505429f6fd00dd517f879ae49669e423123b3",
+    "reviewed_sha": "46232fa98057fc3b5eb655da5bd8479ebe1e51f2",
+    "captured_head_sha": "46232fa98057fc3b5eb655da5bd8479ebe1e51f2",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Tidak ada warning",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** Tidak ada suggestion",
+        "detail_count": 0,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 662,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-15T08:15:14.924Z",
+    "merged_at": "2026-12-15T08:26:43.534Z",
+    "author": "mfathurahman",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 1,
+    "total_findings": 1,
+    "time_to_resolve_hours": 0.19128055555555556,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/662",
+    "rules_version": "v1.5.1",
+    "rules_available": true,
+    "review_date": "2026-12-15T08:17:05.970Z",
+    "review_note_id": 89934,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/662#note_89934",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.1 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "4a8b661f055d7ff17f29f096ab11ce36a601b3cfe408414d1d793b8d02fa4138",
+    "reviewed_sha": "a3b43210eadde47987baa012f577f164e0f632c8",
+    "captured_head_sha": "a3b43210eadde47987baa012f577f164e0f632c8",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Tidak ada warning",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** Ditemukan 1 suggestion",
+        "detail_count": 1,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 506,
+    "repo": "qa/api-test-automation",
+    "platform": "gitlab",
+    "created_at": "2026-12-15T08:51:57.597Z",
+    "merged_at": null,
+    "author": "daffa.haramaini",
+    "blockers": 1,
+    "warnings": 0,
+    "suggestions": 4,
+    "total_findings": 5,
+    "time_to_resolve_hours": null,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/506",
+    "rules_version": "v1.5.1",
+    "rules_available": true,
+    "review_date": "2026-12-17T14:21:32.972Z",
+    "review_note_id": 92059,
+    "review_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/506#note_92059",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.1 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "d2d849f9cd504bc9358159b1729dc4e7dfdc5e9df89af0bd198838b30fbbd463",
+    "reviewed_sha": "a65b60fc775757b61fb6effb7c0f5eb279bda48e",
+    "captured_head_sha": "a65b60fc775757b61fb6effb7c0f5eb279bda48e",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Ditemukan 1 issue",
+        "detail_count": 1,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Tidak ada warning",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** Ditemukan 4 suggestion",
+        "detail_count": 4,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 663,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-15T09:45:48.515Z",
+    "merged_at": "2026-12-17T08:05:05.562Z",
+    "author": "wafiq.afifah",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 1,
+    "total_findings": 1,
+    "time_to_resolve_hours": 46.32140194444444,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/663",
+    "rules_version": "v1.5.1",
+    "rules_available": true,
+    "review_date": "2026-12-15T11:43:00.803Z",
+    "review_note_id": 90133,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/663#note_90133",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.1 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "e72fcb5b362ed4ad57305eff382697e3f3312684889d1977fd6a5ccb74d4a8bb",
+    "reviewed_sha": "9671bccef33cc3714b3d398221eb5c9f9973379e",
+    "captured_head_sha": "9671bccef33cc3714b3d398221eb5c9f9973379e",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** Tidak ada blocker",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** Tidak ada warning",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** Ditemukan 1 suggestion",
+        "detail_count": 1,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 670,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-15T12:38:48.975Z",
+    "merged_at": "2026-12-16T07:58:25.052Z",
+    "author": "irvan.muhandis",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 1,
+    "total_findings": 1,
+    "time_to_resolve_hours": 19.326688055555557,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/670",
+    "rules_version": "v1.5.5",
+    "rules_available": true,
+    "review_date": "2026-12-16T03:25:39.495Z",
+    "review_note_id": 90351,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/670#note_90351",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.5 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "fe9ff26c672aff92eef3e298c03c46fc2f5f506708eff79c68cc62e8c35219b9",
+    "reviewed_sha": "d630822d193f39c037f144dd1cdaf94509831c6a",
+    "captured_head_sha": "d630822d193f39c037f144dd1cdaf94509831c6a",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 1 code findings",
+        "detail_count": 1,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 677,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-16T02:05:53.469Z",
+    "merged_at": "2026-12-17T08:05:25.742Z",
+    "author": "wafiq.afifah",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 4,
+    "total_findings": 4,
+    "time_to_resolve_hours": 29.992298055555555,
+    "rules_violated": [
+      "R29"
+    ],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/677",
+    "rules_version": "v1.5.5",
+    "rules_available": true,
+    "review_date": "2026-12-16T03:34:03.947Z",
+    "review_note_id": 90353,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/677#note_90353",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.5 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "2fd1c69222b1bfe9ecd8db4e44a1c35c224cdee9c4b772d1d781873c1f302dc8",
+    "reviewed_sha": "5762e7c50c707caffbb5b9ba309e184e4944b02f",
+    "captured_head_sha": "5762e7c50c707caffbb5b9ba309e184e4944b02f",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 4 code findings",
+        "detail_count": 4,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 678,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-16T03:13:46.586Z",
+    "merged_at": "2026-12-22T03:53:14.954Z",
+    "author": "farhan.alkautsar",
+    "blockers": 0,
+    "warnings": 1,
+    "suggestions": 42,
+    "total_findings": 43,
+    "time_to_resolve_hours": 144.65788,
+    "rules_violated": [
+      "R24",
+      "R28"
+    ],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/678",
+    "rules_version": "v1.5.21",
+    "rules_available": true,
+    "review_date": "2026-12-22T03:52:03.881Z",
+    "review_note_id": 93377,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/678#note_93377",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.21 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "08c08c216c364b0a7e61e0592ab6f29bd9ed1881c7ff556447cf2e45e40cc717",
+    "reviewed_sha": "bd06dba2df1a67aaff17d42c5c1896d7501d2f7d",
+    "captured_head_sha": "bd06dba2df1a67aaff17d42c5c1896d7501d2f7d",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 1 code findings",
+        "detail_count": 1,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 42 code findings",
+        "detail_count": 42,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 679,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-16T04:05:14.549Z",
+    "merged_at": "2026-12-21T05:08:24.445Z",
+    "author": "radiansyah.amir",
+    "blockers": 0,
+    "warnings": 3,
+    "suggestions": 11,
+    "total_findings": 14,
+    "time_to_resolve_hours": 121.05274888888889,
+    "rules_violated": [
+      "R17",
+      "R28"
+    ],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/679",
+    "rules_version": "v1.5.21",
+    "rules_available": true,
+    "review_date": "2026-12-21T04:20:57.283Z",
+    "review_note_id": 93043,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/679#note_93043",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.21 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "99c7645cf94e72fd3590caa4a2b79de04bdd62c33f0c12555599d820893e2cb2",
+    "reviewed_sha": "5ffe699a9b6601cc8470a3fe16457d9992c9c7b9",
+    "captured_head_sha": "5ffe699a9b6601cc8470a3fe16457d9992c9c7b9",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 3 code findings",
+        "detail_count": 3,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 11 code findings",
+        "detail_count": 11,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 683,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-16T08:09:40.751Z",
+    "merged_at": "2026-12-23T05:39:56.588Z",
+    "author": "pavita.giantoro",
+    "blockers": 1,
+    "warnings": 0,
+    "suggestions": 15,
+    "total_findings": 16,
+    "time_to_resolve_hours": 165.50439916666667,
+    "rules_violated": [
+      "R28"
+    ],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/683",
+    "rules_version": "v1.5.21",
+    "rules_available": true,
+    "review_date": "2026-12-22T19:15:20.091Z",
+    "review_note_id": 93680,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/683#note_93680",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.21 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "29b01d1fb9c93cd547f287597775a28ba129a12ffaf762aec6340cb5c7e6e613",
+    "reviewed_sha": "3d01a29e1105988123efc61fc0a3b4f4454aa119",
+    "captured_head_sha": "3d01a29e1105988123efc61fc0a3b4f4454aa119",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 1 code findings",
+        "detail_count": 1,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 15 code findings",
+        "detail_count": 15,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 684,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-16T09:28:09.599Z",
+    "merged_at": "2026-12-21T14:43:18.369Z",
+    "author": "radiansyah.amir",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 1,
+    "total_findings": 1,
+    "time_to_resolve_hours": 125.25243611111112,
+    "rules_violated": [
+      "R28"
+    ],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/684",
+    "rules_version": "v1.5.21",
+    "rules_available": true,
+    "review_date": "2026-12-21T05:16:50.960Z",
+    "review_note_id": 93096,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/684#note_93096",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.21 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "46b69682f1975023d32b732dca3bee72d978bdaa235c5ad7960f89dc513191ab",
+    "reviewed_sha": "902bfa2dd2a5907d36bd8e208b7a3bba4d4f1839",
+    "captured_head_sha": "902bfa2dd2a5907d36bd8e208b7a3bba4d4f1839",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 1 code findings",
+        "detail_count": 1,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 685,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-16T11:25:37.648Z",
+    "merged_at": "2026-12-17T08:05:51.285Z",
+    "author": "muhammad.ferdiansyah",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 2,
+    "total_findings": 2,
+    "time_to_resolve_hours": 20.670454722222225,
+    "rules_violated": [
+      "R1"
+    ],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/685",
+    "rules_version": "v1.5.6",
+    "rules_available": true,
+    "review_date": "2026-12-16T11:55:49.952Z",
+    "review_note_id": 91038,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/685#note_91038",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.6 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "98f7cfa0b5590fc8535bc7e14220c50c6049519a6fe6c26262d26143bdb3bf58",
+    "reviewed_sha": "93261146588b5503c92e5d3e43e9c5fc63f03cf2",
+    "captured_head_sha": "93261146588b5503c92e5d3e43e9c5fc63f03cf2",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 2 code findings",
+        "detail_count": 2,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 715,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-17T03:37:21.857Z",
+    "merged_at": "2026-12-22T03:59:03.109Z",
+    "author": "adinda.utami",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 1,
+    "total_findings": 1,
+    "time_to_resolve_hours": 120.36145888888888,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/715",
+    "rules_version": "v1.5.21",
+    "rules_available": true,
+    "review_date": "2026-12-22T03:58:42.352Z",
+    "review_note_id": 93386,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/715#note_93386",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.21 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "1f21ec72353d1fa62c8eb388b9cca5a84842c8bd455dce504bb38f007b9de73d",
+    "reviewed_sha": "c0c0bccad98ecedc9c0f338cae085fb5440947fe",
+    "captured_head_sha": "c0c0bccad98ecedc9c0f338cae085fb5440947fe",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 1 code findings",
+        "detail_count": 1,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 543,
+    "repo": "qa/api-test-automation",
+    "platform": "gitlab",
+    "created_at": "2026-12-17T07:58:59.366Z",
+    "merged_at": "2026-12-21T05:20:09.666Z",
+    "author": "farhan.alkautsar",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 1,
+    "total_findings": 1,
+    "time_to_resolve_hours": 93.35286111111111,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/543",
+    "rules_version": "v1.5.10",
+    "rules_available": true,
+    "review_date": "2026-12-17T08:00:20.225Z",
+    "review_note_id": 91812,
+    "review_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/543#note_91812",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.10 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "60f86cc7e97739a08152afd5902d1f2fc7f9bf2e9b75595ec8c0c2793dc4f8ad",
+    "reviewed_sha": "2f528d5799f5d4888d0eb9c705b72fb1ca952ed1",
+    "captured_head_sha": "2f528d5799f5d4888d0eb9c705b72fb1ca952ed1",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 1 code findings",
+        "detail_count": 1,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 767,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-18T12:45:32.129Z",
+    "merged_at": "2026-12-21T05:10:30.483Z",
+    "author": "muhammad.ferdiansyah",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 0,
+    "total_findings": 0,
+    "time_to_resolve_hours": 64.41620944444445,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/767",
+    "rules_version": "v1.5.19",
+    "rules_available": true,
+    "review_date": "2026-12-18T12:47:10.137Z",
+    "review_note_id": 92651,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/767#note_92651",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.19 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "f1828106c502d6c096b7c9473b1034dc891186dd9d6f34dd0bda424612fb5324",
+    "reviewed_sha": "5a4b4cb973b1b150739e7bba8f4f5a4cf0678188",
+    "captured_head_sha": "5a4b4cb973b1b150739e7bba8f4f5a4cf0678188",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 772,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-18T15:12:07.262Z",
+    "merged_at": "2026-12-22T19:11:25.340Z",
+    "author": "muhammad.ferdiansyah",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 1,
+    "total_findings": 1,
+    "time_to_resolve_hours": 99.988355,
+    "rules_violated": [
+      "R19"
+    ],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/772",
+    "rules_version": "v1.5.21",
+    "rules_available": true,
+    "review_date": "2026-12-22T10:57:21.033Z",
+    "review_note_id": 93644,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/772#note_93644",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.21 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "22b5dedc333d33ce809c35a2d9b8b7d4bd6e40f09c4d63bae4c3266c8ca248b6",
+    "reviewed_sha": "dfa702599962f29392cc3273e2b9b20e094f3d9c",
+    "captured_head_sha": "dfa702599962f29392cc3273e2b9b20e094f3d9c",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 1 code findings",
+        "detail_count": 1,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 775,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-19T07:12:08.603Z",
+    "merged_at": null,
+    "author": "wafiq.afifah",
+    "blockers": 0,
+    "warnings": 3,
+    "suggestions": 17,
+    "total_findings": 20,
+    "time_to_resolve_hours": null,
+    "rules_violated": [
+      "R15",
+      "R28"
+    ],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/775",
+    "rules_version": "v1.5.21",
+    "rules_available": true,
+    "review_date": "2026-12-19T10:02:54.554Z",
+    "review_note_id": 92787,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/775#note_92787",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.21 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "79108009c424d92f582ae7354d97b50cee6ea054027e447534a1493a8ffdb1cb",
+    "reviewed_sha": "95d045e877cd5b26139f48cf2fa523507bb175a7",
+    "captured_head_sha": "95d045e877cd5b26139f48cf2fa523507bb175a7",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 3 code findings",
+        "detail_count": 3,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 17 code findings",
+        "detail_count": 17,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 776,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-21T03:10:15.563Z",
+    "merged_at": "2026-12-22T04:01:09.768Z",
+    "author": "wafiq.afifah",
+    "blockers": 0,
+    "warnings": 1,
+    "suggestions": 13,
+    "total_findings": 14,
+    "time_to_resolve_hours": 24.848390277777778,
+    "rules_violated": [
+      "R15",
+      "R28"
+    ],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/776",
+    "rules_version": "v1.5.21",
+    "rules_available": true,
+    "review_date": "2026-12-21T04:50:32.785Z",
+    "review_note_id": 93061,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/776#note_93061",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.21 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "53d59acdb65c00508febc4475a0e51ebb8e21689d1faf55e85dcc2d10cdd0bf6",
+    "reviewed_sha": "033c0be3b89a33af684632fd727e606085bea9ab",
+    "captured_head_sha": "033c0be3b89a33af684632fd727e606085bea9ab",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 1 code findings",
+        "detail_count": 1,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 13 code findings",
+        "detail_count": 13,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 777,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-21T05:05:30.329Z",
+    "merged_at": "2026-12-22T07:41:01.563Z",
+    "author": "mfathurahman",
+    "blockers": 0,
+    "warnings": 1,
+    "suggestions": 1,
+    "total_findings": 2,
+    "time_to_resolve_hours": 26.592009444444443,
+    "rules_violated": [
+      "R28"
+    ],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/777",
+    "rules_version": "v1.5.21",
+    "rules_available": true,
+    "review_date": "2026-12-22T07:40:36.946Z",
+    "review_note_id": 93516,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/777#note_93516",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.21 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "1f63f80f501f22f858aafb8c621d04048ef6f086f5b3c9f585cc6e2d37b31c5d",
+    "reviewed_sha": "7dba487895074955df1890326f1dc946f75b3918",
+    "captured_head_sha": "7dba487895074955df1890326f1dc946f75b3918",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 1 code findings",
+        "detail_count": 1,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 1 code findings",
+        "detail_count": 1,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 599,
+    "repo": "qa/api-test-automation",
+    "platform": "gitlab",
+    "created_at": "2026-12-22T04:21:19.578Z",
+    "merged_at": "2026-12-22T07:38:14.619Z",
+    "author": "imam.fauzul",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 0,
+    "total_findings": 0,
+    "time_to_resolve_hours": 3.281955833333333,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/599",
+    "rules_version": "v1.5.21",
+    "rules_available": true,
+    "review_date": "2026-12-22T06:53:19.266Z",
+    "review_note_id": 93478,
+    "review_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/599#note_93478",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.21 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "bc3831360fccb3bf0c620016e695b6a6d588e3ea49e5c605d60ade8b61e2fbe1",
+    "reviewed_sha": "5e01ad11985240da893aecf78358d8fd7165c999",
+    "captured_head_sha": "5e01ad11985240da893aecf78358d8fd7165c999",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 778,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-22T05:08:10.297Z",
+    "merged_at": "2026-12-22T19:12:42.596Z",
+    "author": "wafiq.afifah",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 8,
+    "total_findings": 8,
+    "time_to_resolve_hours": 14.075638611111112,
+    "rules_violated": [
+      "R28"
+    ],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/778",
+    "rules_version": "v1.5.21",
+    "rules_available": true,
+    "review_date": "2026-12-22T05:13:04.161Z",
+    "review_note_id": 93451,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/778#note_93451",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.21 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "d45a62a50e9c0a7d937340d45e12ad6a986d4f6aa3f81c030f22b75c2284a1d7",
+    "reviewed_sha": "1e948146fec6f29fbed9fd85d9c56315024bb01e",
+    "captured_head_sha": "1e948146fec6f29fbed9fd85d9c56315024bb01e",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 8 code findings",
+        "detail_count": 8,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 779,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-22T08:11:42.213Z",
+    "merged_at": "2026-12-22T19:11:48.975Z",
+    "author": "farhan.alkautsar",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 56,
+    "total_findings": 56,
+    "time_to_resolve_hours": 11.001878333333334,
+    "rules_violated": [
+      "R28"
+    ],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/779",
+    "rules_version": "v1.5.21",
+    "rules_available": true,
+    "review_date": "2026-12-22T08:29:09.757Z",
+    "review_note_id": 93566,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/779#note_93566",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.21 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "94640a08a5b22d0453a27352dbedee419fd2995553dd4e7523907450678eb3e6",
+    "reviewed_sha": "9e4e4f9911c3716ca8598c63206cf1b51fe08eb8",
+    "captured_head_sha": "9e4e4f9911c3716ca8598c63206cf1b51fe08eb8",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 56 code findings",
+        "detail_count": 56,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 600,
+    "repo": "qa/api-test-automation",
+    "platform": "gitlab",
+    "created_at": "2026-12-22T09:40:55.530Z",
+    "merged_at": "2026-12-22T19:43:36.144Z",
+    "author": "mlutfir",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 28,
+    "total_findings": 28,
+    "time_to_resolve_hours": 10.044615,
+    "rules_violated": [
+      "R9"
+    ],
+    "mr_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/600",
+    "rules_version": "v1.5.21",
+    "rules_available": true,
+    "review_date": "2026-12-22T19:42:33.864Z",
+    "review_note_id": 93682,
+    "review_url": "https://git.inadigital.co.id/qa/api-test-automation/-/merge_requests/600#note_93682",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.21 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "180f9b9d7def2fc2d2bbe84e6003e7fbc9b7df44aeb02aebf11b544d84ae1525",
+    "reviewed_sha": "422962642439a4e65466b70279f46ed85ada6ffe",
+    "captured_head_sha": "422962642439a4e65466b70279f46ed85ada6ffe",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 28 code findings",
+        "detail_count": 28,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
   }
 ]
