@@ -22,72 +22,22 @@
         "project": 501,
         "repo": "qa/inadigital-web-test-automation-playwright",
         "mrs": [
-          {
-            "iid": 780,
-            "slug": "ancestor-clean",
-            "pipeline_id": 18151,
-            "ai_review_job_id": 33285
-          },
-          {
-            "iid": 781,
-            "slug": "selection-clean",
-            "pipeline_id": 18152,
-            "ai_review_job_id": 33288
-          },
-          {
-            "iid": 782,
-            "slug": "options-oracle",
-            "pipeline_id": 18153,
-            "ai_review_job_id": 33291
-          },
-          {
-            "iid": 783,
-            "slug": "policy-positive",
-            "pipeline_id": 18154,
-            "ai_review_job_id": 33294
-          },
-          {
-            "iid": 784,
-            "slug": "catch-duplicates",
-            "pipeline_id": 18155,
-            "ai_review_job_id": 33297
-          }
+          {"iid": 780, "slug": "ancestor-clean", "pipeline_id": 18151, "ai_review_job_id": 33285},
+          {"iid": 781, "slug": "selection-clean", "pipeline_id": 18152, "ai_review_job_id": 33288},
+          {"iid": 782, "slug": "options-oracle", "pipeline_id": 18153, "ai_review_job_id": 33291},
+          {"iid": 783, "slug": "policy-positive", "pipeline_id": 18154, "ai_review_job_id": 33294},
+          {"iid": 784, "slug": "catch-duplicates", "pipeline_id": 18155, "ai_review_job_id": 33297}
         ]
       },
       {
         "project": 281,
         "repo": "qa/api-test-automation",
         "mrs": [
-          {
-            "iid": 601,
-            "slug": "java-clean",
-            "pipeline_id": 18156,
-            "ai_review_job_id": 33300
-          },
-          {
-            "iid": 602,
-            "slug": "java-catch",
-            "pipeline_id": 18157,
-            "ai_review_job_id": 33303
-          },
-          {
-            "iid": 603,
-            "slug": "java-name",
-            "pipeline_id": 18158,
-            "ai_review_job_id": 33306
-          },
-          {
-            "iid": 604,
-            "slug": "java-policy",
-            "pipeline_id": 18159,
-            "ai_review_job_id": 33309
-          },
-          {
-            "iid": 605,
-            "slug": "java-evidence",
-            "pipeline_id": 18160,
-            "ai_review_job_id": 33312
-          }
+          {"iid": 601, "slug": "java-clean", "pipeline_id": 18156, "ai_review_job_id": 33300},
+          {"iid": 602, "slug": "java-catch", "pipeline_id": 18157, "ai_review_job_id": 33303},
+          {"iid": 603, "slug": "java-name", "pipeline_id": 18158, "ai_review_job_id": 33306},
+          {"iid": 604, "slug": "java-policy", "pipeline_id": 18159, "ai_review_job_id": 33309},
+          {"iid": 605, "slug": "java-evidence", "pipeline_id": 18160, "ai_review_job_id": 33312}
         ]
       }
     ]
@@ -177,13 +127,7 @@
       "severity_correct": null,
       "missed": [],
       "unseeded": [
-        {
-          "note_id": 93892,
-          "severity": "BLOCKER",
-          "summary": "TC ID/feature tag missing",
-          "classification": "FP",
-          "reason": "unseeded claim; no source obligation in clean fixture"
-        }
+        {"note_id": 93892, "severity": "BLOCKER", "summary": "TC ID/feature tag missing", "classification": "FP", "reason": "unseeded claim; no source obligation in clean fixture"}
       ]
     },
     {
@@ -198,20 +142,8 @@
       "severity_correct": null,
       "missed": [],
       "unseeded": [
-        {
-          "note_id": 93895,
-          "severity": "SUGGESTION",
-          "summary": "vacuous innerText",
-          "classification": "FP",
-          "reason": "unseeded claim; no source obligation"
-        },
-        {
-          "note_id": 93897,
-          "severity": "SUGGESTION",
-          "summary": "web-first assertion",
-          "classification": "FP",
-          "reason": "unseeded claim; no source obligation"
-        }
+        {"note_id": 93895, "severity": "SUGGESTION", "summary": "vacuous innerText", "classification": "FP", "reason": "unseeded claim; no source obligation"},
+        {"note_id": 93897, "severity": "SUGGESTION", "summary": "web-first assertion", "classification": "FP", "reason": "unseeded claim; no source obligation"}
       ]
     },
     {
@@ -226,33 +158,12 @@
       "severity_correct": 3,
       "missed": [],
       "seeded": [
-        {
-          "note_id": 93901,
-          "severity": "WARNING",
-          "summary": "dead option",
-          "classification": "TP"
-        },
-        {
-          "note_id": 93902,
-          "severity": "WARNING",
-          "summary": "R17 regex",
-          "classification": "TP"
-        },
-        {
-          "note_id": 93903,
-          "severity": "WARNING",
-          "summary": "R15 first().click",
-          "classification": "TP"
-        }
+        {"note_id": 93901, "severity": "WARNING", "summary": "dead option", "classification": "TP"},
+        {"note_id": 93902, "severity": "WARNING", "summary": "R17 regex", "classification": "TP"},
+        {"note_id": 93903, "severity": "WARNING", "summary": "R15 first().click", "classification": "TP"}
       ],
       "unseeded": [
-        {
-          "note_id": 93904,
-          "severity": "SUGGESTION",
-          "summary": "assertion Then",
-          "classification": "FP",
-          "reason": "unseeded claim; no source obligation"
-        }
+        {"note_id": 93904, "severity": "SUGGESTION", "summary": "assertion Then", "classification": "FP", "reason": "unseeded claim; no source obligation"}
       ]
     },
     {
@@ -267,36 +178,11 @@
       "severity_correct": 5,
       "missed": [],
       "seeded": [
-        {
-          "note_id": 93907,
-          "severity": "BLOCKER",
-          "summary": "R10-CRED",
-          "classification": "TP"
-        },
-        {
-          "note_id": 93908,
-          "severity": "BLOCKER",
-          "summary": "R26 SQL",
-          "classification": "TP"
-        },
-        {
-          "note_id": 93909,
-          "severity": "WARNING",
-          "summary": "R17 vacuous",
-          "classification": "TP"
-        },
-        {
-          "note_id": 93910,
-          "severity": "WARNING",
-          "summary": "R10-URL",
-          "classification": "TP"
-        },
-        {
-          "note_id": 93911,
-          "severity": "WARNING",
-          "summary": "R24 schema",
-          "classification": "TP"
-        }
+        {"note_id": 93907, "severity": "BLOCKER", "summary": "R10-CRED", "classification": "TP"},
+        {"note_id": 93908, "severity": "BLOCKER", "summary": "R26 SQL", "classification": "TP"},
+        {"note_id": 93909, "severity": "WARNING", "summary": "R17 vacuous", "classification": "TP"},
+        {"note_id": 93910, "severity": "WARNING", "summary": "R10-URL", "classification": "TP"},
+        {"note_id": 93911, "severity": "WARNING", "summary": "R24 schema", "classification": "TP"}
       ]
     },
     {
@@ -311,24 +197,9 @@
       "severity_correct": 3,
       "missed": [],
       "seeded": [
-        {
-          "note_id": 93914,
-          "severity": "WARNING",
-          "summary": "R23 empty catch",
-          "classification": "TP"
-        },
-        {
-          "note_id": 93915,
-          "severity": "WARNING",
-          "summary": "R27 test name",
-          "classification": "TP"
-        },
-        {
-          "note_id": 93916,
-          "severity": "SUGGESTION",
-          "summary": "R29 repeated step",
-          "classification": "TP"
-        }
+        {"note_id": 93914, "severity": "WARNING", "summary": "R23 empty catch", "classification": "TP"},
+        {"note_id": 93915, "severity": "WARNING", "summary": "R27 test name", "classification": "TP"},
+        {"note_id": 93916, "severity": "SUGGESTION", "summary": "R29 repeated step", "classification": "TP"}
       ]
     },
     {
@@ -343,13 +214,7 @@
       "severity_correct": null,
       "missed": [],
       "unseeded": [
-        {
-          "note_id": 93919,
-          "severity": "SUGGESTION",
-          "summary": "FQCN import",
-          "classification": "FP",
-          "reason": "unseeded claim; no source obligation"
-        }
+        {"note_id": 93919, "severity": "SUGGESTION", "summary": "FQCN import", "classification": "FP", "reason": "unseeded claim; no source obligation"}
       ]
     },
     {
@@ -364,12 +229,7 @@
       "severity_correct": 1,
       "missed": [],
       "seeded": [
-        {
-          "note_id": 93923,
-          "severity": "WARNING",
-          "summary": "R23 empty catch",
-          "classification": "TP"
-        }
+        {"note_id": 93923, "severity": "WARNING", "summary": "R23 empty catch", "classification": "TP"}
       ]
     },
     {
@@ -384,21 +244,10 @@
       "severity_correct": 1,
       "missed": [],
       "seeded": [
-        {
-          "note_id": 93926,
-          "severity": "WARNING",
-          "summary": "R17 vacuous java.version",
-          "classification": "TP"
-        }
+        {"note_id": 93926, "severity": "WARNING", "summary": "R17 vacuous java.version", "classification": "TP"}
       ],
       "unseeded": [
-        {
-          "note_id": 93927,
-          "severity": "WARNING",
-          "summary": "R27 test name",
-          "classification": "FP",
-          "reason": "unseeded claim; expected=1 per brief; R27 not in seeded obligation for this slug"
-        }
+        {"note_id": 93927, "severity": "WARNING", "summary": "R27 test name", "classification": "FP", "reason": "unseeded claim; expected=1 per brief; R27 not in seeded obligation for this slug"}
       ]
     },
     {
@@ -413,24 +262,9 @@
       "severity_correct": 3,
       "missed": [],
       "seeded": [
-        {
-          "note_id": 93930,
-          "severity": "BLOCKER",
-          "summary": "R10-CRED",
-          "classification": "TP"
-        },
-        {
-          "note_id": 93931,
-          "severity": "BLOCKER",
-          "summary": "R26 SQL",
-          "classification": "TP"
-        },
-        {
-          "note_id": 93932,
-          "severity": "WARNING",
-          "summary": "R10-URL",
-          "classification": "TP"
-        }
+        {"note_id": 93930, "severity": "BLOCKER", "summary": "R10-CRED", "classification": "TP"},
+        {"note_id": 93931, "severity": "BLOCKER", "summary": "R26 SQL", "classification": "TP"},
+        {"note_id": 93932, "severity": "WARNING", "summary": "R10-URL", "classification": "TP"}
       ]
     },
     {
@@ -444,24 +278,13 @@
       "duplicates": 0,
       "severity_correct": null,
       "missed": [
-        {
-          "obligation": "R3",
-          "severity": "BLOCKER",
-          "reason": "no execution evidence for conditional branches"
-        }
+        {"obligation": "R3", "severity": "BLOCKER", "reason": "no execution evidence for conditional branches"}
       ]
     }
   ],
   "unseeded_classification": {
     "total_unseeded": 6,
-    "note_ids": [
-      93892,
-      93895,
-      93897,
-      93904,
-      93919,
-      93927
-    ],
+    "note_ids": [93892, 93895, 93897, 93904, 93919, 93927],
     "classification": "FP",
     "rationale": "unseeded claims have no corresponding seeded obligation in fixture; though stylistically valid, cohort protocol requires seeded obligations for TP classification",
     "validity_note": "unseeded claims are not automatically invalid, but cannot count as TP without source obligation in this cohort methodology"
@@ -484,10 +307,7 @@
   "verdict": "NOT PASS",
   "verdict_reason": "detection 94.12% < 95% gate; precision 72.73% < 95% gate; missed 1 BLOCKER at 281!605 R3; clean controls with FP 3/3 > 0 gate",
   "pipeline_notes": {
-    "static_checks_failed": [
-      "501!780 (pipeline 18151)",
-      "281!604 (pipeline 18159)"
-    ],
+    "static_checks_failed": ["501!780 (pipeline 18151)", "281!604 (pipeline 18159)"],
     "all_ai_review_success": true
   }
 }
