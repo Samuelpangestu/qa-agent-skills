@@ -1,4 +1,4 @@
-"""uat-doc v1.2.0 checker regressions: one-defect fixtures vs manifest."""
+"""uat-doc v1.2.1 checker regressions: one-defect fixtures vs manifest."""
 import json
 import sys
 import tempfile
@@ -10,7 +10,8 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
 from check_uat_doc import (CANONICAL_HEADINGS, DOCX_HEADING_ALIASES,  # noqa: E402
-                           check, docx_to_markdown, headings)
+                           check, check_docx, docx_package_findings,
+                           docx_to_markdown, headings)
 
 HERE = Path(__file__).parent
 MANIFEST = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
@@ -133,9 +134,141 @@ class TestUatDocFixtures(unittest.TestCase):
         self.assertNotIn("TEMPLATE_PLACEHOLDER",
                          {c for c, _ in check(clean)})
 
+    def test_narrative_correct_forms_are_clean(self):
+        # 12 total, 10 passed, 1 failed, 1 blocked -> executed 11/12.
+        text = (HERE / "negative/mode-c-clean.md").read_text(encoding="utf-8")
+        for old, new in (("| Total Scenario | 4 |", "| Total Scenario | 12 |"),
+                         ("| Passed | 3 |", "| Passed | 10 |"),
+                         ("| Blocked | 0 |", "| Blocked | 1 |"),
+                         ("| Pass Rate | 75.0% |", "| Pass Rate | 83,3% |")):
+            text = text.replace(old, new, 1)
+        ok = text.replace(
+            "Berdasarkan hasil eksekusi dummy,",
+            "Sebanyak 11 dari 12 skenario dieksekusi; 10 skenario lulus, "
+            "1 skenario gagal, dan 1 skenario blocked, dengan execution "
+            "rate 91,7%. Berdasarkan hasil eksekusi dummy,")
+        self.assertNotIn("NARRATIVE_METRIC_MISMATCH",
+                         {c for c, _ in check(ok)})
+        bad = ok.replace("execution rate 91,7%", "execution rate 100%")
+        self.assertIn("NARRATIVE_METRIC_MISMATCH",
+                      {c for c, _ in check(bad)})
+        bad_en = ok.replace("11 dari 12 skenario dieksekusi",
+                            "12 scenarios were executed")
+        self.assertIn("NARRATIVE_METRIC_MISMATCH",
+                      {c for c, _ in check(bad_en)})
+
+    def _docx(self, tmp, body, extra=None):
+        document = ('<?xml version="1.0" encoding="UTF-8"?>'
+                    '<w:document xmlns:w="http://schemas.openxmlformats.org/'
+                    'wordprocessingml/2006/main" xmlns:r="http://schemas.'
+                    'openxmlformats.org/officeDocument/2006/relationships">'
+                    '<w:body>' + body + '</w:body></w:document>')
+        path = Path(tmp) / "filled.docx"
+        with zipfile.ZipFile(path, "w") as zf:
+            zf.writestr("word/document.xml", document)
+            for name, content in (extra or {}).items():
+                zf.writestr(name, content)
+        return path
+
+    def test_docx_orphan_media_flagged_referenced_clean(self):
+        rels = ('<?xml version="1.0"?><Relationships xmlns="http://schemas.'
+                'openxmlformats.org/package/2006/relationships">'
+                '<Relationship Id="rId1" Type="http://schemas.openxmlformats'
+                '.org/officeDocument/2006/relationships/image" '
+                'Target="media/logo.png"/></Relationships>')
+        with tempfile.TemporaryDirectory() as tmp:
+            orphan = self._docx(tmp, "<w:p><w:r><w:t>Isi dummy</w:t></w:r></w:p>",
+                                {"word/media/logo.png": b"png"})
+            self.assertIn("ORPHAN_MEDIA",
+                          {c for c, _ in docx_package_findings(orphan)})
+            referenced = self._docx(
+                tmp, "<w:p><w:r><w:t>Isi dummy</w:t></w:r></w:p>",
+                {"word/media/logo.png": b"png",
+                 "word/_rels/document.xml.rels": rels})
+            self.assertNotIn("ORPHAN_MEDIA",
+                             {c for c, _ in docx_package_findings(referenced)})
+
+    def test_docx_narrow_token_column(self):
+        token = "Ab3dEf6hIjKlMnOpQrStUvWxYz0123456789abcdEF"  # 42 chars
+
+        def table(grid, cell_text):
+            return (f'<w:tbl><w:tblPr><w:tblW w:w="{grid}" w:type="dxa"/>'
+                    f'</w:tblPr><w:tblGrid><w:gridCol w:w="{grid}"/>'
+                    '</w:tblGrid><w:tr><w:tc><w:p><w:r><w:rPr>'
+                    '<w:sz w:val="24"/></w:rPr>'
+                    f'<w:t>{escape(cell_text)}</w:t></w:r></w:p>'
+                    '</w:tc></w:tr></w:tbl>')
+        with tempfile.TemporaryDirectory() as tmp:
+            narrow = self._docx(tmp, table(1000, token))  # 50pt column
+            self.assertIn("NARROW_TOKEN_COLUMN",
+                          {c for c, _ in docx_package_findings(narrow)})
+            wide = self._docx(tmp, table(6000, token))  # 300pt column
+            self.assertNotIn("NARROW_TOKEN_COLUMN",
+                             {c for c, _ in docx_package_findings(wide)})
+            breakable = self._docx(
+                tmp, table(1600, "https://example.invalid/uat/register-01"))
+            self.assertNotIn("NARROW_TOKEN_COLUMN",
+                             {c for c, _ in docx_package_findings(breakable)})
+
+    def test_docx_table_width_drift_vs_template(self):
+        def table(grid, extra=""):
+            cols = "".join(f'<w:gridCol w:w="{g}"/>' for g in grid)
+            cells = "".join(f'<w:tc><w:p><w:r><w:t>{h}</w:t></w:r></w:p></w:tc>'
+                            for h in ("Metric", "Count"))
+            return (extra + f'<w:tbl><w:tblPr><w:tblW w:w="{sum(grid)}" '
+                    f'w:type="dxa"/></w:tblPr><w:tblGrid>{cols}</w:tblGrid>'
+                    f'<w:tr>{cells}</w:tr></w:tbl>')
+        with tempfile.TemporaryDirectory() as tmp:
+            template = Path(tmp) / "template.docx"
+            with zipfile.ZipFile(template, "w") as zf:
+                zf.writestr("word/document.xml",
+                            '<?xml version="1.0"?><w:document xmlns:w="http://'
+                            'schemas.openxmlformats.org/wordprocessingml/'
+                            '2006/main"><w:body>' + table([3000, 2000]) +
+                            '</w:body></w:document>')
+            same = self._docx(tmp, table([3000, 2000]))
+            self.assertNotIn("TABLE_WIDTH_DRIFT", {c for c, _ in
+                             docx_package_findings(same, template=template)})
+            drifted = self._docx(tmp, table([4200, 2000]))
+            self.assertIn("TABLE_WIDTH_DRIFT", {c for c, _ in
+                          docx_package_findings(drifted, template=template)})
+            marker = ('<w:p><w:r><w:t>Pengecualian lebar tabel: register '
+                      'ID dummy memerlukan kolom lebih lebar.</w:t></w:r></w:p>')
+            excused = self._docx(tmp, table([4200, 2000], extra=marker))
+            self.assertNotIn("TABLE_WIDTH_DRIFT", {c for c, _ in
+                             docx_package_findings(excused, template=template)})
+
+    def test_docx_label_bold_overflow(self):
+        bold = ('<w:p><w:r><w:rPr><w:b/></w:rPr><w:t>Kondisi 1: Perbaiki '
+                'bug dummy dan lakukan retest sebelum rilis.</w:t></w:r></w:p>')
+        label_only = ('<w:p><w:r><w:rPr><w:b/></w:rPr><w:t>Kondisi 1:</w:t>'
+                      '</w:r><w:r><w:t> Perbaiki bug dummy dan lakukan '
+                      'retest sebelum rilis.</w:t></w:r></w:p>')
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertIn("LABEL_BOLD_OVERFLOW",
+                          {c for c, _ in check_docx(self._docx(tmp, bold))})
+            self.assertNotIn("LABEL_BOLD_OVERFLOW",
+                             {c for c, _ in check_docx(
+                                 self._docx(tmp, label_only))})
+
+    def test_skill_rules_for_non_mechanical_defects(self):
+        # Feedback category / PIC synthesis cannot be detected generically
+        # without false positives; the rule is pinned in skill + FIELDS.
+        skill = (ROOT / "skills" / "uat-doc" / "SKILL.md").read_text(encoding="utf-8")
+        fields = (ROOT / "docs" / "templates" /
+                  "03_UAT_REPORT-FIELDS.md").read_text(encoding="utf-8")
+        for phrase in ("never synthesise a feedback category",
+                       "copyright, header, footer",
+                       "orphan media",
+                       "pengecualian lebar tabel",
+                       "bold the label only",
+                       "Count is the fraction/count only"):
+            self.assertIn(phrase, skill)
+        self.assertIn("jangan sintesis kategori/PIC", fields)
+
     def test_skill_version_awaiting_revalidation(self):
         skill = (ROOT / "skills" / "uat-doc" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("version: 1.2.0", skill)
+        self.assertIn("version: 1.2.1", skill)
         self.assertIn("awaiting Samuel revalidation", skill)
         self.assertNotIn("status: PASS", skill)
 

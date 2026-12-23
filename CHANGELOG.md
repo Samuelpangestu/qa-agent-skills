@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased — uat-doc v1.2.1 (awaiting Samuel revalidation)
+
+- Dummy-run defect fixes: narrative executed/total/passed/failed/blocked
+  claims reconciled against the metric table (Executed = Passed + Failed,
+  Indonesian + English, incl. execution rate); Count cells may not
+  duplicate the Persentase column; claimed ID lengths checked against the
+  actual token; copyright identity and whole-paragraph bold labels
+  flagged; .docx orphan media parts and register columns too narrow for
+  ID/URL/hash tokens flagged; new `--template` option compares filled
+  table widths (tblW/grid) against the template, drift needs a documented
+  `pengecualian lebar tabel`.
+- Skill/FIELDS rules: input/dummy identity in copyright/header/footer/
+  cover, table widths follow the template, register tokens break only at
+  separators without shrinking fonts, bold label only, and no synthesised
+  feedback category/PIC/owner (`[Needs confirmation]` instead).
+- v1.2.1 is not validated yet: the v1.1.0 PASS does not carry over.
+
 ## Unreleased — uat-doc v1.2.0 (awaiting Samuel revalidation)
 
 - uat-doc phase 2: canonical 03_UAT_REPORT v2 structure 1:1 across SKILL.md,
