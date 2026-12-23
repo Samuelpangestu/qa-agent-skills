@@ -70,9 +70,6 @@
     "positive/label-bold-overflow.md": [
       "LABEL_BOLD_OVERFLOW"
     ],
-    "positive/copyright-identity-mismatch.md": [
-      "COPYRIGHT_IDENTITY_MISMATCH"
-    ],
     "positive/test-account-column-order.md": [
       "TEST_ACCOUNT_COLUMN_ORDER"
     ],

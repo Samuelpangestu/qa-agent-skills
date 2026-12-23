@@ -45,10 +45,13 @@ yang sudah ada. Validasi mekanis: `scripts/check_uat_doc.py`.
   Kolom Count hanya pecahan/jumlah; persen hanya di kolom Persentase,
   jangan duplikasi di Count. Klaim panjang ID ("N karakter") wajib sama
   dengan panjang token ID aktual di dokumen.
-- Identitas input/dummy berlaku **semua bagian** termasuk copyright,
-  header, footer, cover, dan END OF REPORT; media/logo template yatim
-  (orphan, tanpa relasi) wajib dihapus beserta relasinya atau diganti
-  identitas dokumen. Lebar tabel mengikuti template.
+- **Identitas template wajib utuh persis**: copy template ori lalu isi
+  copy itu in-place; logo template (cover + header), branding, warna,
+  header, footer, copyright, dan END OF REPORT tidak boleh dihapus,
+  diganti, atau di-rebrand kecuali input eksplisit memerintahkan
+  rebranding. Hanya field/placeholder dan isi dokumen yang berubah.
+  Checker `--template` gagal bila media/logo/header/footer template
+  hilang atau berubah. Lebar tabel mengikuti template.
 - **Token tidak boleh pecah di tengah** — email/username (3.4, 10.6),
   referensi vault, URL, dan ID/hash register. Pemisah saja BUKAN break
   opportunity; render memecah token di tengah segmen bila kolom sempit.
