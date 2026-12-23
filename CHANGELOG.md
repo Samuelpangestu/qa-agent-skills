@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — uat-doc v1.2.7 (awaiting Samuel revalidation)
+
+- Fill existing Word runs from a hash-bound slot inventory. Keep overflow in a separate scenario register by default.
+- Compare package structure, execution evidence, group metrics and contextual scenario grids.
+- Compare all pages of two local Writer PDF exports, including heading positions, table edges and repeated branding.
+
 ## Unreleased — uat-doc v1.2.4 (awaiting Samuel revalidation)
 
 - Template identity preservation (Samuel, 23 Dec 2026): template

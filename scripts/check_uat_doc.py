@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate a UAT report (template 03_UAT_REPORT v2) against uat-doc v1.2.5 rules.
+"""Validate a UAT report (template 03_UAT_REPORT v2) against uat-doc v1.2.7 rules.
 
 Checks canonical headings/order, execution arithmetic (pass rate =
 Passed / Total in-scope scenarios), narrative metric claims reconciled
@@ -34,7 +34,9 @@ family/size, bold/italic, alignment, spacing, indent, numbering, table
 width/position, or header/footer/logo. Format parts (styles, numbering,
 theme, fonts, settings, header/footer, media) and section properties
 must be byte-/XML-identical to the template; existing paragraph/table
-format fingerprints must survive in order; added rows must clone an
+format fingerprints must survive in order. The default rejects structural
+edits. Supply --register REGISTER.md for the original continuation stub.
+Only in explicitly expanded mode (--format-exceptions), added rows clone an
 existing row exactly; an added paragraph/table is allowed only when the
 template has no container for the content, must clone the nearest
 existing format exactly, and must be recorded in a sidecar exceptions
@@ -43,7 +45,7 @@ Table width/grid drift is never excused: widening a column to fit a
 token is a defect; use zero-width-space break opportunities instead.
 
 Usage: python3 scripts/check_uat_doc.py [--template TEMPLATE.docx]
-       [--format-exceptions EXCEPTIONS.md] FILE [FILE ...]
+       [--register REGISTER.md | --format-exceptions EXCEPTIONS.md] FILE [FILE ...]
 Exit 0 when no findings, 1 otherwise. Findings print as CODE: message.
 """
 import difflib
@@ -533,12 +535,226 @@ def log_sesi_findings(text):
     return out
 
 
-def check(text, docx=False, account_order=("referensi", "tujuan")):
+def text_only_findings(path, template):
+    """Compare the entire package, including fields, drawings and relationships."""
+    with zipfile.ZipFile(template) as source, zipfile.ZipFile(path) as filled:
+        part = "word/document.xml"
+        if (sorted(source.namelist()) != sorted(filled.namelist()) or
+                any(source.read(k) != filled.read(k) for k in source.namelist()
+                    if k != part)):
+            return [("PACKAGE_DRIFT", "only word/document.xml may change")]
+        roots = [ET.fromstring(z.read(part)) for z in (source, filled)]
+
+    def structure(node):
+        # Only an empty run may gain one plain text element. Preserve
+        # positions of existing text nodes relative to tabs and fields.
+        if node.tag == "{%s}t" % W_NS["w"]:
+            node.text = None
+        return (node.tag, node.attrib, node.text, node.tail,
+                tuple(structure(child) for child in node))
+
+    # A blank paragraph touching a table is layout, not a spare field.
+    # Text there touches the border even when all coordinates still match.
+    before, after = (list(r.find("w:body", W_NS)) for r in roots)
+    for i, (original, actual) in enumerate(zip(before, after)):
+        if original.tag != "{%s}p" % W_NS["w"]:
+            continue
+        neighbors = before[max(0, i - 1):i] + before[i+1:i+2]
+        if (any(e.tag == "{%s}tbl" % W_NS["w"] for e in neighbors)
+                and _block_preview(original) == "(empty)"
+                and _block_preview(actual) != "(empty)"):
+            return [("TABLE_SPACER_FILLED", f"keep paragraph {i} clear of table borders")]
+
+    for original, actual in zip(*(r.iterfind(".//w:p", W_NS) for r in roots)):
+        old, new = ("".join(t.text or "" for t in p.iterfind(".//w:t", W_NS))
+                    for p in (original, actual))
+        if old == new:
+            continue
+        style = original.find("w:pPr/w:pStyle", W_NS)
+        if style is not None and style.get("{%s}val" % W_NS["w"], "").startswith("Heading"):
+            return [("HEADING_DRIFT", "preserve original heading labels")]
+        if new.strip() and (re.match(r"^\s{2,}", new) or re.search(r"[\r\n\t]", new)):
+            return [("TEXT_PADDING", "do not create indentation or breaks with text")]
+
+    for original, actual in zip(*(r.iterfind(".//w:r", W_NS) for r in roots)):
+        if (all(c.tag == "{%s}rPr" % W_NS["w"] for c in original)
+                and len(actual) == len(original) + 1
+                and actual[-1].tag == "{%s}t" % W_NS["w"]
+                and not len(actual[-1]) and not actual[-1].attrib):
+            actual.remove(actual[-1])
+
+    def identity(root):
+        paragraphs = root.findall(".//w:body/w:p", W_NS)
+        texts = ["".join(t.text or "" for t in p.findall(".//w:t", W_NS))
+                 for p in paragraphs]
+        return texts[texts.index("END OF REPORT"):] if "END OF REPORT" in texts else []
+
+    if identity(roots[0]) != identity(roots[1]):
+        return [("IDENTITY_DRIFT", "original end matter must be retained")]
+    if structure(roots[0]) != structure(roots[1]):
+        return [("STRUCTURE_DRIFT", "only text inside existing runs may change")]
+    return []
+
+
+def register_findings(text, register, mode, counts):
+    """Check the fixed v2 layout, with scenario #2 pointing to a separate register."""
+    columns = ["REQ", "AC", "sourceQuote", "ID Skenario", "Feature",
+               "Prioritas", "Status", "Evidence"]
+    grid = next((t for t in tables(register) if t[0] == columns), None)
+    detail = section(text, "6.4 Detail Hasil Testing").replace("**", "")
+    first, _, second = detail.partition("Scenario #2:")
+    if (not grid or "REGISTER.md" not in second or
+            "REGISTER.md" not in section(text, "10.1 Referensi Test Scenarios") or
+            not re.search(rf"(?m)^Mode: {mode}\s*$", register)):
+        return [("REGISTER_MISSING", "check mode, schema and references in 6.4 and 10.1")]
+    issues = []
+    statuses = ("PASS", "FAIL", "BLOCKED", "Not Executed")
+    records = {}
+    details = re.split(r"(?m)^### \d+\. ", register)[1:]
+    if not re.search(r"(?m)^## Log Sesi UAT\s*$", register):
+        issues.append(("REGISTER_LOG", "include the session log or pending reason"))
+    if re.findall(r"(?m)^### (\d+)\. ", register) != [
+            str(i) for i in range(1, len(grid))]:
+        issues.append(("SCENARIO_ORDER", "number register details in order"))
+    if len(details) != len(grid) - 1:
+        issues.append(("SCENARIO_TOTAL", "one register detail required per ID"))
+    for i, row in enumerate(grid[1:], 1):
+        if len(row) != len(columns):
+            issues.append(("REGISTER_ROW", f"invalid cell count at #{i}"))
+            continue
+        req, ac, quote, sid, feature, priority, status, evidence = row
+        missing = {"", "-", "—", "n/a", "tbd", "[needs confirmation]"}
+        if (any(v.lower() in missing for v in row[:-1]) or sid in records
+                or status not in statuses or (mode == "A" and status != statuses[-1])):
+            issues.append(("REGISTER_ROW", f"check trace, unique ID and status at #{i}"))
+        records[sid] = row
+        entry = details[i-1].split("\n## ", 1)[0] if i <= len(details) else ""
+        if (entry.split()[:1] != [sid] or not re.search(r"(?m)^1\. \S", entry)
+                or not re.search(rf"(?m)^{re.escape(status)} · ", entry)):
+            issues.append(("SCENARIO_ORDER", f"missing or inconsistent detail at #{i}"))
+        steps = re.findall(r"(?m)^(\d+)\. \S", entry)
+        if steps != [str(n + 1) for n in range(len(steps))]:
+            issues.append(("SCENARIO_ORDER", f"check step numbering at #{i}"))
+        if not re.search(r"(?m)^Hasil aktual atau alasan — \w", entry):
+            issues.append(("SCENARIO_DETAIL", f"missing actual result or reason at #{i}"))
+        if status != statuses[-1] and (evidence.lower() in missing or
+                not re.search(rf"\[{re.escape(evidence)}\]\([^)]+\)", entry)):
+            issues.append(("MISSING_EVIDENCE", f"check execution evidence at #{i}"))
+        if i == 1:
+            labels = re.findall(
+                r"(?m)^(Business Flow:|Given\b|When\b|Then\b|Langkah Test:|"
+                r"Expected Result:|Actual Result:|Evidence:|Notes/Comments:)", first)
+            if labels != ["Business Flow:", "Given", "When", "Then", "Langkah Test:",
+                          "Expected Result:", "Actual Result:", "Evidence:", "Notes/Comments:"]:
+                issues.append(("SCENARIO_ORDER", "preserve detail labels and their order"))
+            fields = {r[0]: r[1] for t in tables(first) for r in t if len(r) == 2}
+            if (fields.get("Scenario ID") != sid or fields.get("Status") != status
+                    or fields.get("Feature") != feature or fields.get("Prioritas") != priority
+                    or ac not in first.split() or req not in first.split() or "Scenario #1:" not in first):
+                issues.append(("SCENARIO_DETAIL", "first scenario differs from register"))
+            proof = first.partition("Evidence:")[2].partition("Notes/Comments:")[0]
+            if status != statuses[-1] and evidence not in proof.split():
+                issues.append(("MISSING_EVIDENCE", "check scenario #1 evidence"))
+        if i == 2 and (sid not in second.split() or status not in second):
+            issues.append(("SCENARIO_DETAIL", "check continuation ID and status"))
+    results = [r[6] for r in records.values()]
+    if not records and "N/A" not in first:
+        issues.append(("SCENARIO_DETAIL", "mark empty scope N/A"))
+    if [len(records)] + [results.count(k) for k in statuses] != counts:
+        issues.append(("SCENARIO_TOTAL", "reconcile register and summary"))
+    critical = [r for r in records.values() if r[5] == "Critical"]
+    passed = sum(r[6] == "PASS" for r in critical)
+    expected = f"{passed}/{len(critical)}"
+    pct = ("—" if mode == "A" else "N/A" if not critical else
+           f"{100 * passed / len(critical):.1f}%")
+    rate_sources = section(text, "6.1 Ringkasan Keseluruhan") + "\n" + register
+    if f"Critical pass rate = {expected} ({pct})" not in rate_sources.replace(",", "."):
+        issues.append(("CRITICAL_RATE", "check critical numerator, denominator and rate"))
+    for title, col in (("6.2 Hasil per Feature", 4), ("6.3 Hasil per Prioritas", 5)):
+        table = find_table(section(text, title), ["total", "passed", "blocked"]) or [[]]
+        groups = set()
+        for row in table[1:]:
+            if row[0] in groups:
+                issues.append(("GROUP_TOTAL", f"duplicate group in {title}"))
+            groups.add(row[0])
+            subset = [r[6] for r in records.values() if row[0] in (r[col], "TOTAL")]
+            expected = [len(subset)] + [subset.count(s) for s in statuses[:3]]
+            rate = ("—" if mode == "A" else "N/A" if not subset else
+                    f"{100 * expected[1] / len(subset):.1f}%")
+            if (len(row) != 7 or list(map(as_int, row[1:5])) != expected
+                    or row[5].replace(",", ".") != rate):
+                issues.append(("GROUP_TOTAL", f"check {title} counts and rate"))
+        if not {"TOTAL", *(r[col] for r in records.values())} <= groups:
+            issues.append(("GROUP_TOTAL", f"missing group in {title}"))
+    return issues
+
+
+def detail_findings(text, mode, counts):
+    """Check the repeated 6.4 pattern of the source Word document."""
+    detail = section(text, "6.4 Detail Hasil Testing").replace("**", "")
+    chunks = re.split(r"(?im)^Scenario\s*#(\d+)\s*:", detail)
+    findings = []
+    statuses = {}
+    trace = section(text, "2. SCOPE UAT")
+    register = find_table(section(text, "3.4 Test Accounts"),
+                          ["skenario", "ac", "status", "evidence"])
+    index = {}
+    if register:
+        header = [c.lower() for c in register[0]]
+        id_i = next((i for i, h in enumerate(header) if h in
+                     ("id", "scenario id", "skenario id", "id skenario")), 0)
+        for row in register[1:]:
+            if len(row) == len(header):
+                index[row[id_i]] = dict(zip(header, row))
+    for n, (num, chunk) in enumerate(zip(chunks[1::2], chunks[2::2]), 1):
+        labels = re.findall(
+            r"(?im)^(Business Flow:|Given\b|When\b|Then\b|Langkah Test:|"
+            r"Expected Result:|Actual Result:|Evidence:|Notes/Comments:)", chunk)
+        expected = ["Business Flow:", "Given", "When", "Then", "Langkah Test:",
+                    "Expected Result:", "Actual Result:", "Evidence:", "Notes/Comments:"]
+        steps = re.findall(r"(?m)^(\d+)[.)]\s", chunk.partition("Langkah Test:")[2]
+                           .partition("Expected Result:")[0])
+        if (int(num) != n or labels != expected or
+                (steps and list(map(int, steps)) != list(range(1, len(steps)+1))) or
+                "Log Sesi UAT" in chunk.partition("Notes/Comments:")[0]):
+            findings.append(("SCENARIO_ORDER", f"check sequence, labels and steps at #{n}"))
+        tables_ = [t for t in tables(chunk) if t[0][0].lower() == "scenario id"]
+        if len(tables_) != 1:
+            findings.append(("SCENARIO_DETAIL", f"expected one detail table at #{n}"))
+            continue
+        fields = {r[0].lower(): r[1] for r in tables_[0] if len(r) == 2}
+        sid = fields.get("scenario id", "")
+        status = fields.get("status", "").upper()
+        row = index.get(sid, {})
+        if (not sid or sid in statuses or status not in
+                ("PASS", "FAIL", "BLOCKED", "NOT EXECUTED") or
+                (mode == "A" and status != "NOT EXECUTED") or
+                row.get("status", "").upper() != status):
+            findings.append(("SCENARIO_DETAIL", f"ID/status mismatch at #{n}"))
+        statuses[sid] = status
+        ac = row.get("ac") or row.get("ac id")
+        if not ac or not any(ac in line and sid in line for line in trace.splitlines()):
+            findings.append(("TRACEABILITY_GAP", f"check AC link at #{n}"))
+        ev = row.get("evidence", "")
+        proof = chunk.partition("Evidence:")[2].partition("Notes/Comments:")[0]
+        if status in ("PASS", "FAIL", "BLOCKED") and (
+                ev.lower() in ("", "-", "—", "n/a", "tbd", "[needs confirmation]")
+                or ev not in proof):
+            findings.append(("MISSING_EVIDENCE", f"check register and detail at #{n}"))
+    actual = [len(statuses)] + [list(statuses.values()).count(k) for k in
+                               ("PASS", "FAIL", "BLOCKED", "NOT EXECUTED")]
+    if not statuses or set(index) != set(statuses) or actual != counts:
+        findings.append(("SCENARIO_TOTAL", "reconcile register, 6.4 and 6.1"))
+    return findings
+
+
+def check(text, docx=False, account_order=("referensi", "tujuan"), register=None):
     findings = []
 
     def add(code, msg):
         findings.append((code, msg))
 
+    text = text.replace("\u200b", "")
     # --- canonical headings present and in order ---
     found = headings(text)
     positions = []
@@ -569,26 +785,33 @@ def check(text, docx=False, account_order=("referensi", "tujuan")):
 
     # --- mode ---
     m = re.search(r"(?im)^\s*(?:\*\*)?Mode(?:\*\*)?\s*[:|]\s*([ABC])\b", text)
+    if docx and not m:
+        m = re.search(r"(?im)^\|[^\n]*?\|\s*Mode:\s*([ABC])\b",
+                      text.partition("## DIBUAT OLEH")[0])
     mode = m.group(1).upper() if m else None
     if mode is None:
         add("MISSING_MODE", "document must declare Mode: A, B, or C")
 
     # --- password column / secret values ---
-    for rows in tables(text):
+    combined = text + "\n" + (register or "").replace("\u200b", "")
+    for rows in tables(combined):
         if rows and any(c.lower() == "password" for c in rows[0]):
             add("PASSWORD_PRESENT", "test-account table has a Password column; "
                 "record a vault reference only, never a password")
-    for m in re.finditer(r"(?im)\b(password|kata sandi|api[_ -]?key|access[_ -]?token|"
-                         r"secret|token)\s*[:=]\s*(\S+)", text):
+    for m in re.finditer(r"(?im)\b(password|otp|kata sandi|api[_ -]?key|access[_ -]?token|"
+                         r"secret|token)\s*[:=]\s*(\S+)", combined):
         value = m.group(2).strip("`*.,;").lower()
         if value not in SAFE_SECRET_VALUES and not value.startswith("["):
             add("SECRET_PRESENT", f"possible secret value after {m.group(1)!r}; "
                 "secrets/PII must never be recorded in a UAT report")
-    if re.search(r"-----BEGIN [A-Z ]*PRIVATE KEY-----", text):
+    if re.search(r"-----BEGIN [A-Z ]*PRIVATE KEY-----", combined):
         add("SECRET_PRESENT", "private key material present")
 
     # --- execution arithmetic: pass rate = Passed / Total in-scope ---
-    metrics = metric_map(section(text, "6. HASIL TESTING"))
+    summary = section(text, "6.1 Ringkasan Keseluruhan")
+    metrics = metric_map(summary)
+    metrics.setdefault("total scenario", metrics.get("total scenarios"))
+    metrics.setdefault("not executed", metrics.get("tidak dieksekusi"))
     total = as_int(metrics.get("total scenario") or metrics.get("total skenario")
                    or metrics.get("total"))
     passed = as_int(metrics.get("passed"))
@@ -601,7 +824,19 @@ def check(text, docx=False, account_order=("referensi", "tujuan")):
                 f"Passed+Failed+Blocked+Not Executed = "
                 f"{passed+failed+blocked+not_exec} != Total {total}")
         rate_raw = metrics.get("pass rate", "")
+        for table in tables(summary):
+            for row in table[1:]:
+                if len(row) >= 3 and row[0].strip("*").lower() == "pass rate":
+                    rate_raw = row[2]
+                    if mode != "A" and "%" not in row[1] and row[1] != f"{passed}/{total}":
+                        add("PASS_FRACTION", "expected Passed/Total in Count")
+        if total == 0 and rate_raw.strip().upper() != "N/A":
+            add("ARITHMETIC_PASS_RATE", "0/0 must be N/A")
+        if mode == "A" and "%" in rate_raw:
+            add("MODE_A_HAS_RESULTS", "pre-execution has no pass rate")
         rate = re.search(r"(\d+(?:[.,]\d+)?)\s*%", rate_raw)
+        if total and not rate and mode in ("B", "C"):
+            add("ARITHMETIC_PASS_RATE", "primary percentage missing")
         if rate and total:
             expected = passed / total * 100
             if abs(float(rate.group(1).replace(",", ".")) - expected) > 0.11:
@@ -609,6 +844,13 @@ def check(text, docx=False, account_order=("referensi", "tujuan")):
                     f"pass rate {rate.group(1)}% != Passed/Total in-scope "
                     f"{passed}/{total} = {expected:.1f}% (denominator is Total, "
                     "never Executed)")
+
+    if docx and "6.4 Detail Hasil Testing" in text:
+        counts = [total, passed, failed, blocked, not_exec]
+        if register is not None:
+            findings.extend(register_findings(text, register, mode, counts))
+        else:
+            findings.extend(detail_findings(text, mode, counts))
 
     # --- narrative claims reconciled against the metric table ---
     for code, msg in narrative_metric_findings(
@@ -684,13 +926,17 @@ def check(text, docx=False, account_order=("referensi", "tujuan")):
 
     # --- final decision: exactly one in mode C, none in mode A ---
     decision_sec = section(text, "9.1 Keputusan Akhir")
-    checked = re.findall(r"(?im)^\s*-\s*\[[xX]\]\s*\*{0,2}"
+    checked = re.findall(r"(?im)^\s*(?:-\s*)?\*{0,2}\[[xX]\]\s*\*{0,2}"
                          r"(APPROVED|CONDITIONAL|REJECTED)\b", decision_sec)
     if mode == "C" and len(checked) != 1:
         add("DECISION_COUNT",
             f"mode C needs exactly one final decision checked, found "
             f"{len(checked)}: {checked}")
-    if mode == "A" and checked:
+    if mode == "B" and (checked or re.search(
+            r"(?i)\[x\]\s*(approved|conditional|rejected)\b", text)):
+        add("MODE_B_DECISION", "leave stakeholder checkboxes empty")
+    if mode == "A" and (checked or re.search(
+            r"(?i)\[x\]\s*(approved|conditional|rejected)\b", text)):
         add("MODE_A_HAS_RESULTS", "mode A (pre-execution) must not carry a "
             "final decision")
     if checked == ["CONDITIONAL"]:
@@ -705,7 +951,7 @@ def check(text, docx=False, account_order=("referensi", "tujuan")):
                 "deadline (DD-MM-YYYY)")
 
     # --- mode A must not report results ---
-    if mode == "A" and passed:
+    if mode == "A" and any((passed, failed, blocked)):
         add("MODE_A_HAS_RESULTS",
             f"mode A (pre-execution) reports Passed={passed}; results belong "
             "to mode B/C")
@@ -752,10 +998,10 @@ def check(text, docx=False, account_order=("referensi", "tujuan")):
                 add("MISSING_SOURCE_QUOTE",
                     f"scenario {sid} has no verbatim sourceQuote")
             if st_i is not None and ev_i is not None and len(row) > max(st_i, ev_i):
-                if row[st_i].strip().upper() == "PASS" and \
+                if row[st_i].strip().upper() in ("PASS", "FAIL", "BLOCKED") and \
                         row[ev_i].strip() in ("", "-", "—"):
                     add("MISSING_EVIDENCE",
-                        f"scenario {sid} is PASS without evidence")
+                        f"scenario {sid} has no execution evidence")
     trace = find_table(section(text, "2. SCOPE UAT"), ["ac", "skenario"])
     if trace:
         header = [c.lower() for c in trace[0]]
@@ -1279,6 +1525,21 @@ def _template_format_findings(path, template, format_exceptions=None):
                               for tr in tbl.findall("./w:tr", W_NS)]
                     for tbl in t_tables}
 
+    # Same indent is insufficient: a schedule and a scenario can have
+    # different columns, borders and typography at the same left edge.
+    def detail_grid(table):
+        first = table.find("./w:tr/w:tc", W_NS)
+        if first is None or _block_preview(first).strip().lower() != "scenario id":
+            return None
+        return _table_fp(table), tuple(_row_fp(r) for r in table.findall("./w:tr", W_NS))
+
+    prototype = next((grid for grid in map(detail_grid, t_tables) if grid), None)
+    if prototype:
+        for kind, _, block in f_blocks:
+            if kind == "tbl" and detail_grid(block) not in (None, prototype):
+                findings.append(("SCENARIO_GRID", "clone the full first detail grid and rows"))
+                break
+
     def check_matched_table(t_tbl, f_tbl):
         t_rows = t_table_rows[id(t_tbl)]
         f_rows = [_row_fp(tr) for tr in f_tbl.findall("./w:tr", W_NS)]
@@ -1730,12 +1991,15 @@ def docx_package_findings(path, template=None, format_exceptions=None):
             path, template, format_exceptions=format_exceptions))
     return findings
 
-def check_docx(path, template=None, format_exceptions=None):
+
+def check_docx(path, template=None, format_exceptions=None, register=None):
     order = _docx_template_account_order(template) if template else None
-    return check(docx_to_markdown(path), docx=True,
-                 account_order=order or ("referensi", "tujuan")) + \
-        docx_package_findings(path, template=template,
-                              format_exceptions=format_exceptions)
+    expanded = format_exceptions and _exceptions_count(format_exceptions)
+    strict = text_only_findings(path, template) if template and not expanded else []
+    content = check(docx_to_markdown(path), docx=True, register=register,
+                    account_order=order or ("referensi", "tujuan"))
+    return strict + content + docx_package_findings(
+        path, template=template, format_exceptions=format_exceptions)
 
 
 def main(argv):
@@ -1744,10 +2008,19 @@ def main(argv):
         return 0
     template = None
     format_exceptions = None
+    register = None
     paths = []
     i = 0
     while i < len(argv):
-        if argv[i] == "--template" and i + 1 < len(argv):
+        if argv[i] == "--register" and i + 1 < len(argv):
+            try:
+                with open(argv[i + 1], encoding="utf-8") as fh:
+                    register = fh.read()
+            except (OSError, UnicodeError):
+                print("Cannot read register", file=sys.stderr)
+                return 2
+            i += 2
+        elif argv[i] == "--template" and i + 1 < len(argv):
             template = argv[i + 1]
             i += 2
         elif argv[i].startswith("--template="):
@@ -1762,14 +2035,18 @@ def main(argv):
         else:
             paths.append(argv[i])
             i += 1
+    if register is not None and (not template or format_exceptions or len(paths) != 1
+                                 or not paths[0].lower().endswith(".docx")):
+        print(__doc__)
+        return 2
     if not paths or (template and not template.lower().endswith(".docx")):
         print(__doc__)
         return 2
     bad = 0
     for path in paths:
         if path.lower().endswith(".docx"):
-            findings = check_docx(path, template=template,
-                                      format_exceptions=format_exceptions)
+            findings = check_docx(path, template=template, register=register,
+                                  format_exceptions=format_exceptions)
         else:
             with open(path, encoding="utf-8") as fh:
                 findings = check(fh.read())

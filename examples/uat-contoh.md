@@ -141,7 +141,7 @@ Dokumen ini mencatat hasil User Acceptance Testing untuk modul dummy dan memasti
 | UAT-07 | AC-01 | Skenario dummy 7 untuk journey login | Langkah dummy 7 | Hasil yang diharapkan dummy 7 | "Pengguna dapat masuk dengan kredensial yang valid" | PASS | [evidence-dummy-7](https://example.invalid/uat-dummy/7) |
 | UAT-08 | AC-02 | Skenario dummy 8 untuk journey login | Langkah dummy 8 | Hasil yang diharapkan dummy 8 | "Pengguna dapat masuk dengan kredensial yang valid" | PASS | [evidence-dummy-8](https://example.invalid/uat-dummy/8) |
 | UAT-09 | AC-01 | Skenario dummy 9 untuk journey login | Langkah dummy 9 | Hasil yang diharapkan dummy 9 | "Pengguna dapat masuk dengan kredensial yang valid" | FAIL | [evidence-dummy-9](https://example.invalid/uat-dummy/9) |
-| UAT-10 | AC-02 | Skenario dummy 10 untuk journey login | Langkah dummy 10 | Hasil yang diharapkan dummy 10 | "Pengguna dapat masuk dengan kredensial yang valid" | BLOCKED | - |
+| UAT-10 | AC-02 | Skenario dummy 10 untuk journey login | Langkah dummy 10 | Hasil yang diharapkan dummy 10 | "Pengguna dapat masuk dengan kredensial yang valid" | BLOCKED | [log-dummy-10](https://example.test/log/10) |
 
 ## 4. RISIKO UAT
 
@@ -205,7 +205,7 @@ Dokumen ini mencatat hasil User Acceptance Testing untuk modul dummy dan memasti
 | UAT-07 | PASS | [evidence-dummy-7](https://example.invalid/uat-dummy/7) |
 | UAT-08 | PASS | [evidence-dummy-8](https://example.invalid/uat-dummy/8) |
 | UAT-09 | FAIL | [evidence-dummy-9](https://example.invalid/uat-dummy/9) |
-| UAT-10 | BLOCKED | - |
+| UAT-10 | BLOCKED | [log-dummy-10](https://example.test/log/10) |
 
 ### 6.5 Log Sesi UAT
 
@@ -226,7 +226,7 @@ Dokumen ini mencatat hasil User Acceptance Testing untuk modul dummy dan memasti
 | UAT-07 | 22-12-2026 | Dummy QA Engineer | PASS | [evidence-dummy-7](https://example.invalid/uat-dummy/7) |
 | UAT-08 | 22-12-2026 | Dummy QA Engineer | PASS | [evidence-dummy-8](https://example.invalid/uat-dummy/8) |
 | UAT-09 | 22-12-2026 | Dummy QA Engineer | FAIL | [evidence-dummy-9](https://example.invalid/uat-dummy/9) |
-| UAT-10 | 22-12-2026 | Dummy QA Engineer | BLOCKED | - |
+| UAT-10 | 22-12-2026 | Dummy QA Engineer | BLOCKED | [log-dummy-10](https://example.test/log/10) |
 
 ## 7. Keputusan Penerimaan Bug
 
