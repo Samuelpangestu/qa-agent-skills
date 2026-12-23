@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased — uat-doc v1.2.0 (awaiting Samuel revalidation)
+
+- uat-doc phase 2: canonical 03_UAT_REPORT v2 structure 1:1 across SKILL.md,
+  docs/templates/03_UAT_REPORT-FIELDS.md, and the dummy example; modes
+  A (pre-execution) / B (execution results) / C (final acceptance).
+- Pass rate denominator pinned to Total in-scope scenarios; bug statistics
+  reconcile with Reopened counted Open; agent only recommends, decision by
+  Business Owner + Product Manager + QA Lead, exactly one final decision,
+  CONDITIONAL requires PIC + deadline conditions, dissent recorded.
+- Test-account table drops the Password column (vault reference only);
+  no secret values or unnecessary PII in UAT documents.
+- New scripts/check_uat_doc.py + one-defect fixtures with manifest-pinned
+  expected findings (test/phase2/uat-doc/) wired into CI.
+- v1.2.0 is not validated yet: the v1.1.0 PASS does not carry over.
+
 ## v1.5.21 — 2026-12-18
 
 - Keep cross-MR overlap/merge-coordination advice in metadata even when the model invents an assertion rule ID.

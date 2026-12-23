@@ -37,7 +37,7 @@ Template yang disalin ke repo ini sebagai referensi yang dibaca skill. Salinan i
 |-------|----------------------|
 | test-plan-doc | 01_TEST_PLAN.md |
 | test-reporting | 02_SIT_REPORT.md, 05_TEST_EXECUTION_SUMMARY.md |
-| uat-doc | 03_UAT_REPORT.md |
+| uat-doc | 03_UAT_REPORT.md (struktur canonical + mode A/B/C di skills/uat-doc/SKILL.md; per-field di docs/templates/03_UAT_REPORT-FIELDS.md; checker scripts/check_uat_doc.py) |
 
 ## Catatan Versi
 

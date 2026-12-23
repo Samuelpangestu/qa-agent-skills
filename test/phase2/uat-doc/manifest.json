@@ -1,0 +1,62 @@
+{
+  "negative": {
+    "negative/mode-c-clean.md": [],
+    "negative/mode-a-clean.md": [],
+    "negative/mode-b-clean.md": []
+  },
+  "positive": {
+    "positive/denominator-executed.md": [
+      "ARITHMETIC_PASS_RATE"
+    ],
+    "positive/arithmetic-total.md": [
+      "ARITHMETIC_TOTAL"
+    ],
+    "positive/conditional-without-conditions.md": [
+      "CONDITIONAL_WITHOUT_CONDITIONS"
+    ],
+    "positive/password-column.md": [
+      "PASSWORD_PRESENT"
+    ],
+    "positive/secret-token.md": [
+      "SECRET_PRESENT"
+    ],
+    "positive/pre-exec-with-results.md": [
+      "MODE_A_HAS_RESULTS"
+    ],
+    "positive/drift-heading.md": [
+      "MISSING_HEADING",
+      "NON_CANONICAL_HEADING"
+    ],
+    "positive/missing-front-matter.md": [
+      "MISSING_HEADING",
+      "NON_CANONICAL_HEADING"
+    ],
+    "positive/missing-source-quote.md": [
+      "MISSING_SOURCE_QUOTE"
+    ],
+    "positive/missing-evidence.md": [
+      "MISSING_EVIDENCE"
+    ],
+    "positive/reopened-counted-resolved.md": [
+      "BUG_STATUS_MISMATCH"
+    ],
+    "positive/dissent-contradiction.md": [
+      "DISSENT_CONTRADICTION"
+    ],
+    "positive/multiple-decisions.md": [
+      "DECISION_COUNT"
+    ],
+    "positive/no-decision-mode-c.md": [
+      "DECISION_COUNT"
+    ],
+    "positive/agent-decides.md": [
+      "AGENT_DECISION"
+    ],
+    "positive/traceability-gap.md": [
+      "TRACEABILITY_GAP"
+    ],
+    "positive/language-english-narrative.md": [
+      "LANGUAGE_NARRATIVE"
+    ]
+  }
+}

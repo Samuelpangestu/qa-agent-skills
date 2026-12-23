@@ -1,203 +1,316 @@
-# Template 03 — UAT Report: Detail Per Field/Seksi
+# Template 03 — UAT Report v2: Detail Per Field/Seksi
 
-Dokumen ini menjelaskan setiap field dan seksi di template 03_UAT_REPORT.md — apa field itu, apa yang diisi, format/aturan, dan contoh isi. Skill uat-doc menggunakan file ini sebagai referensi saat mengisi template.
+Panduan per-field untuk template 03_UAT_REPORT v2, selaras 1:1 dengan
+struktur canonical di `skills/uat-doc/SKILL.md` (v1.2.0, awaiting Samuel
+revalidation) dan contoh dummy `examples/uat-contoh.md`. Heading dokumen
+UAT harus persis seperti daftar di bawah, berurutan, tidak diterjemahkan
+atau diganti nama (drift), dan tidak ditambah heading H2/H3 baru —
+konten tambahan (traceability AC, skenario, statistik bug, rekomendasi/
+syarat/dissent) ditulis sebagai blok berlabel tebal/tabel di bawah heading
+yang sudah ada. Validasi mekanis: `scripts/check_uat_doc.py`.
 
-**Sumber:** [03_UAT_REPORT.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/03_UAT_REPORT.md) (v2.0, 638 baris)
+**Sumber template:** [03_UAT_REPORT.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/03_UAT_REPORT.md) (v2.0) — registry di `docs/LINKS.md`.
+
+**Mode dokumen (wajib dinyatakan di awal + INFORMASI DOKUMEN):**
+
+| Mode | Isi | Hasil/Keputusan |
+|------|-----|-----------------|
+| A — Pra-eksekusi | Rencana UAT: scope, traceability AC, skenario, entry criteria | Tanpa hasil (Passed = 0, pass rate `—`), tanpa keputusan final |
+| B — Hasil eksekusi | Skenario tereksekusi, log, ringkasan bug, rekomendasi agent | Hasil ya; keputusan final belum dicentang |
+| C — Penerimaan final | Mode B + keputusan stakeholder | Tepat satu APPROVED / CONDITIONAL / REJECTED dicentang |
+
+**Aturan lintas seksi:**
+
+- Pass Rate = **Passed / Total skenario in-scope** (bukan Passed/Executed;
+  Blocked dan Not Executed tetap di denominator).
+  `Passed + Failed + Blocked + Not Executed = Total`.
+- Statistik bug rekonsiliasi: `Resolved + Open = Total Bug`, per severity
+  dan total. **Reopened dihitung Open.**
+- Agent hanya **merekomendasikan**; keputusan final milik **Business Owner
+  + Product Manager + QA Lead**. CONDITIONAL wajib syarat + PIC + deadline.
+  Dissent dicatat apa adanya; bila ada dissent, jangan klaim unanimous.
+- Setiap skenario wajib `sourceQuote` verbatim dari dokumen requirement;
+  setiap PASS wajib evidence. Jangan fabrikasi requirement/UI/limit/role.
+- **Tidak ada kolom Password** dan tidak ada nilai secret/PII di dokumen;
+  akun uji cukup referensi vault.
+- Narasi Bahasa Indonesia, istilah teknis English, tanggal DD-MM-YYYY.
 
 ---
 
-## Header Dokumen
+## INFORMASI DOKUMEN
 
-| Field | Apa Ini | Format / Aturan | Contoh Isi |
-|-------|---------|-----------------|------------|
-| PROYEK | Nama proyek | Nama lengkap | `QA Platform` |
-| MODUL | Nama modul | Nama modul yang diuji | `AI Review` |
-| SUBMODUL | Kode + nama submodul | `[Kode] - [Nama]` | `1.1 - Login Page` |
-
-## Informasi Dokumen
-
-| Field | Apa Ini | Format / Aturan | Contoh Isi |
-|-------|---------|-----------------|------------|
-| Nomor Dokumen | ID dokumen | `UAT/[KodeProyek]/[Modul]/[Tahun]` | `UAT/QA-PLATFORM/AI-Review/2026` |
+| Field | Apa Ini | Format / Aturan | Contoh (dummy) |
+|-------|---------|-----------------|----------------|
+| Nomor Dokumen | ID dokumen | `UAT/[KodeProyek]/[Modul]/[Tahun]` | `UAT/DUMMY/LOGIN/2026` |
 | Versi | Versi dokumen | Angka | `1.0` |
-| Periode UAT | Rentang waktu UAT | `DD-MM-YYYY s/d DD-MM-YYYY` | `08-12-2026 s/d 12-12-2026` |
-| Tanggal Report | Tanggal laporan | `DD-MM-YYYY` | `13-12-2026` |
-| Status | Hasil UAT | `[ ] APPROVED [ ] CONDITIONAL [ ] REJECTED` | `[x] APPROVED` |
-| Klasifikasi | Klasifikasi | `Internal` (tetap) | `Internal` |
+| Periode UAT | Rentang UAT | `DD-MM-YYYY s/d DD-MM-YYYY` | `21-12-2026 s/d 22-12-2026` |
+| Tanggal Report | Tanggal laporan | `DD-MM-YYYY` | `23-12-2026` |
+| Mode | A / B / C | Satu mode, konsisten dengan isi | `C` |
+| Klasifikasi | Klasifikasi | `Internal` | `Internal` |
 
-## Dibuat Oleh
+## HISTORY PERUBAHAN
+
+| Kolom | Isi |
+|-------|-----|
+| Versi, Tanggal, Penulis, Perubahan | Satu baris per revisi dokumen |
+
+## DIBUAT OLEH
 
 | Role | Nama | Tanggal | Tanda Tangan |
 |------|------|---------|--------------|
-| QA Lead | [Nama] | | |
+| QA Lead | Nama penyusun | DD-MM-YYYY | Tanda tangan / referensi sign-off |
 
-## Persetujuan UAT
+## PERSETUJUAN UAT
 
-| Role | Nama | Tanggal | Tanda Tangan | Keputusan |
-|------|------|---------|--------------|-----------|
-| Business Owner | [Nama] | | | `[ ] Approved [ ] Rejected` |
-| Product Manager | [Nama] | | | `[ ] Approved [ ] Rejected` |
-| Stakeholder | [Nama] | | | `[ ] Approved [ ] Rejected` |
+Keputusan penerimaan oleh tiga pihak; agent tidak ikut memutuskan.
+
+| Role | Nama | Tanggal | Keputusan |
+|------|------|---------|-----------|
+| Business Owner | [Nama] | | Approved / Rejected |
+| Product Manager | [Nama] | | Approved / Rejected |
+| QA Lead | [Nama] | | Approved / Rejected |
+
+## DAFTAR ISI
+
+Daftar seksi 1–10 sesuai heading canonical.
+
+## DAFTAR GAMBAR
+
+| No | Gambar | Lokasi |
+|----|--------|--------|
+
+## DAFTAR TABEL
+
+| No | Tabel | Lokasi |
+|----|-------|--------|
 
 ---
 
-## Seksi 1: Pendahuluan
+## 1. Pendahuluan
 
 ### 1.1 Tujuan Dokumen
-**Apa ini:** Menjelaskan fungsi dokumen — mencatat hasil UAT dan memastikan fitur memenuhi kebutuhan bisnis dalam PRD sebelum rilis ke Production.
+Fungsi dokumen: mencatat rencana/hasil UAT (sesuai mode) dan memastikan
+fitur memenuhi kebutuhan bisnis dalam PRD sebelum rilis Production.
+Narasi Bahasa Indonesia, 2–3 kalimat spesifik — bukan sekadar "UAT Report".
 
 ### 1.2 Tujuan UAT
-**Apa ini:** Tiga tujuan utama UAT:
-
-1. **Memastikan kesesuaian fitur dengan PRD** — validasi semua requirement bisnis terpenuhi, verifikasi acceptance criteria
-2. **Memvalidasi business flow dari perspektif end-user** — testing real-world scenarios, validasi usability & UX
-3. **Menentukan apakah fitur layak rilis** — final approval dari business stakeholder, Go/No-go decision
+1. Kesesuaian fitur dengan PRD dan acceptance criteria.
+2. Validasi business flow dari perspektif end-user.
+3. Kelayakan rilis berdasarkan metrik dan keputusan stakeholder berwenang.
 
 ### 1.3 Partisipan UAT
-**Apa ini:** Daftar partisipan UAT dengan role dan tanggung jawab.
 
-| Role | Tanggung Jawab |
-|------|----------------|
-| Business Owner | Final approval, business requirement validation |
-| Product Manager | Feature acceptance, PRD alignment check |
-| End User Representative | Real-world scenario testing |
-| QA Lead | Koordinasi UAT, facilitation |
-| QA Engineer | Dukungan eksekusi test, bug tracking |
+| Role | Nama | Tanggung Jawab |
+|------|------|----------------|
+| Business Owner | | Keputusan penerimaan final |
+| Product Manager | | Kesesuaian PRD |
+| QA Lead | | Koordinasi UAT, rekomendasi |
+| QA Engineer / End User Rep | | Eksekusi, evidence, perspektif user |
 
----
-
-## Seksi 2: Scope UAT
+## 2. SCOPE UAT
 
 ### 2.1 Yang Termasuk (In Scope)
-**Apa ini:** Tabel fitur yang AKAN diuji dalam UAT.
 
 | No | Feature | Sub-Feature | User Role | Prioritas |
 |----|---------|-------------|-----------|-----------|
 
 ### 2.2 Yang Tidak Termasuk (Out of Scope)
-**Apa ini:** Fitur yang TIDAK diuji dalam UAT + alasan.
 
----
+| Feature | Alasan |
+|---------|--------|
 
-## Seksi 3: Detail Pelaksanaan
+**Traceability Acceptance Criteria**
 
-### 3.1 Acceptance Criteria per Journey
-**Apa ini:** Acceptance criteria untuk setiap user journey. Setiap criteria HARUS:
-- **Spesifik** — menjelaskan apa yang diharapkan
-- **Terukur** — bisa diverifikasi (pass/fail)
-- **Traceable** — bisa ditelusur ke requirement/PRD
+Setiap AC spesifik, terukur, dan tertelusur. AC tanpa skenario, atau
+skenario tanpa AC, adalah gap.
 
-**Format:** `[Journey] → [Acceptance Criteria 1, 2, 3...]`
+| AC ID | Acceptance Criteria | sourceQuote | Skenario |
+|-------|---------------------|-------------|----------|
+| AC-01 | Hasil terukur yang diharapkan | Kutipan verbatim requirement | UAT-01, UAT-03 |
 
-### 3.2 Skenario UAT
-**Apa ini:** Daftar skenario UAT per journey. **WAJIB** setiap skenario punya `sourceQuote` verbatim dari PRD.
+## 3. DETAIL PELAKSANAAN
 
-| Field | Apa Ini | Format / Aturan |
-|-------|---------|-----------------|
-| Journey/Fitur | Nama journey atau fitur | Sesuai PRD |
-| Skenario | Deskripsi skenario | Langkah yang bisa dijalankan business user |
-| Source Quote | Kutipan verbatim dari PRD | WAJIB; teks asli dari PRD |
-| Expected Result | Hasil yang diharapkan | Spesifik, terukur |
-| Test Data | Data yang diperlukan | — |
-| Status | Hasil eksekusi | PASS/FAIL/BLOCKED |
-| Evidence | Bukti eksekusi | Screenshot, log |
+### 3.1 Periode Pelaksanaan
 
----
+| Tanggal | Sesi | Durasi | Tester |
+|---------|------|--------|--------|
 
-## Seksi 4: Risiko UAT
+### 3.2 Environment
 
-**Apa ini:** Identifikasi risiko yang mungkin muncul selama UAT.
+| Environment | URL | Database | VPN Required |
+|-------------|-----|----------|--------------|
 
-| Risiko | Likelihood | Impact | Mitigasi |
-|--------|------------|--------|----------|
+### 3.3 Device & Browser
 
----
+| Jenis | Model | Versi OS | Resolusi | Browser | Versi |
+|-------|-------|----------|----------|---------|-------|
 
-## Seksi 5: Entry & Exit Criteria
+### 3.4 Test Accounts
 
-### Entry Criteria UAT
-| Criteria | Deskripsi |
-|----------|-----------|
-| SIT PASS/CONDITIONAL | SIT sudah selesai dengan hasil minimal CONDITIONAL |
-| Environment UAT ready | Environment UAT sudah disiapkan |
-| Test data UAT ready | Data test untuk UAT tersedia |
-| Stakeholder available | Business owner/stakeholder siap berpartisipasi |
+**Tanpa kolom Password.** Nilai kredensial tidak pernah dicatat.
 
-### Exit Criteria UAT
-| Criteria | Deskripsi |
-|----------|-----------|
-| Semua acceptance criteria terpenuhi | Semua AC PASS |
-| Business owner approved | Final approval diberikan |
-| No open critical/high defects | Semua defect critical/high sudah closed |
-| Sign-off semua stakeholder | QA Lead, PM, Business signed off |
+| Role | Username | Tujuan | Referensi Kredensial |
+|------|----------|--------|----------------------|
+| Admin | akun-uji@example.invalid | Flow admin | Vault: path/akun (nilai tidak dicatat) |
 
----
+**Skenario UAT**
 
-## Seksi 6: Hasil Testing
+`sourceQuote` wajib verbatim; status PASS wajib evidence. Mode A: semua
+status `Not Executed`.
 
-### 6.1 Ringkasan Eksekusi
-**Apa ini:** Tabel ringkasan hasil UAT per journey.
+| ID | AC | Skenario | Langkah | Expected Result | sourceQuote | Status | Evidence |
+|----|----|----------|---------|-----------------|-------------|--------|----------|
 
-| Journey | Total Skenario | PASS | FAIL | BLOCKED | Pass Rate |
-|---------|---------------|------|------|---------|-----------|
+## 4. RISIKO UAT
 
-### 6.2 Detail Hasil per Skenario
-**Apa ini:** Tabel detail setiap skenario — ID, skenario, expected result, actual result, status, evidence.
+### 4.1 Risk Assessment
 
----
+| No | Deskripsi Risiko | Probabilitas | Dampak | Mitigasi |
+|----|------------------|--------------|--------|----------|
 
-## Seksi 7: Ringkasan Bug
+## 5. UAT Criteria
 
-### 7.1 Bug Ditemukan Selama UAT
-**Apa ini:** Daftar bug yang ditemukan selama UAT dengan keputusan.
+### 5.1 Entry Criteria
+Terukur, dicentang jujur: SIT PASS/CONDITIONAL, Open Blocker = 0,
+skenario disetujui stakeholder, environment + akun uji siap, partisipan
+tersedia. Yang belum terpenuhi di mode A dicatat sebagai blocker.
 
-| Bug ID | Feature | Severity | Status | Keputusan (Blocker/Tidak) |
-|--------|---------|----------|--------|---------------------------|
+### 5.2 Exit Criteria
+Terukur: semua skenario in-scope tereksekusi atau Not Executed beralasan,
+ambang pass rate dinyatakan dengan denominator Total in-scope, tidak ada
+bug Critical/High open tanpa keputusan stakeholder, keputusan final oleh
+Business Owner + Product Manager + QA Lead.
 
-### 7.2 Bug yang Belum Selesai
-**Apa ini:** Bug yang masih open setelah UAT selesai + rencana tindak lanjut.
+## 6. HASIL TESTING
 
----
+Mode A: ringkasan nol/`—`, log kosong/Not Executed. Mode B/C: angka
+terekonsiliasi dengan tabel skenario.
 
-## Seksi 8: Feedback & Issues
+### 6.1 Ringkasan Keseluruhan
 
-**Apa ini:** Feedback dari business user/stakeholder selama UAT — bukan bug, tapi masukan untuk improvement.
+| Metric | Count |
+|--------|-------|
+| Total Scenario | Total in-scope |
+| Passed | |
+| Failed | |
+| Blocked | |
+| Not Executed | |
+| Pass Rate | Passed / Total Scenario × 100% |
 
-| No | Feedback | Dari | Kategori | Tindak Lanjut |
-|----|----------|------|----------|---------------|
+### 6.2 Hasil per Feature
 
----
+| Feature | Total | Passed | Failed | Blocked | Pass Rate |
+|---------|-------|--------|--------|---------|-----------|
 
-## Seksi 9: Kesimpulan & Keputusan
+Pass rate per feature memakai denominator Total feature tersebut.
 
-### 9.1 Kesimpulan
-**Apa ini:** Ringkasan hasil UAT — apakah fitur memenuhi kebutuhan bisnis.
+### 6.3 Hasil per Prioritas
 
-### 9.2 Keputusan Final
-**Apa ini:** Keputusan final UAT — APPROVED, CONDITIONAL, atau REJECTED.
+| Prioritas | Total | Passed | Failed | Blocked | Not Executed | Pass Rate |
+|-----------|-------|--------|--------|---------|--------------|-----------|
 
-| Keputusan | Arti | Syarat |
-|-----------|------|--------|
-| APPROVED | Fitur layak rilis ke Production | Semua AC terpenuhi, stakeholder approved |
-| CONDITIONAL | Layak rilis dengan syarat | Ada minor issue yang harus diselesaikan |
-| REJECTED | Tidak layak rilis | Ada major blocker atau AC tidak terpenuhi |
+Pass rate per prioritas memakai denominator Total prioritas tersebut; jumlah per prioritas harus sama dengan ringkasan 6.1.
 
----
+### 6.4 Detail Hasil Testing
 
-## Seksi 10: Lampiran
+Detail hasil per skenario (status dan evidence), selaras dengan blok Skenario UAT di bawah 3.4 dan log sesi 6.5.
 
-**Apa ini:** Daftar lampiran:
-- Screenshot eksekusi UAT
-- Bukti sign-off stakeholder
-- PRD/referensi
-- Link QATM/defect tracking
+| Skenario | Status | Evidence |
+|----------|--------|----------|
 
----
+### 6.5 Log Sesi UAT
 
-## Catatan Penting
+| Skenario | Tanggal | Tester | Status | Evidence |
+|----------|---------|--------|--------|----------|
 
-1. **Source Quote WAJIB:** Setiap skenario UAT HARUS punya `sourceQuote` verbatim dari PRD. Jangan fabrikasi requirement, UI elements, kredensial, endpoint, limit, account roles, business rules, atau success evidence.
-2. **UAT lolos hanya bila acceptance criteria terpenuhi** — bukan bila "sudah dicoba".
-3. **Sign-off HARUS dari stakeholder yang berwenang** — agent tidak bisa sign-off.
-4. **Acceptance criteria HARUS spesifik dan terukur** — "User bisa login" terlalu umum.
-5. **Bahasa:** Indonesia primary, istilah teknis English.
+## 7. Keputusan Penerimaan Bug
+
+**Statistik Bug**
+
+| Metric | Count |
+|--------|-------|
+| Total Bug | |
+| Resolved | |
+| Open | Termasuk Reopened |
+
+**Distribusi per Severity**
+
+| Severity | Ditemukan | Resolved | Open |
+|----------|-----------|----------|------|
+| Critical / High / Medium / Low | | | |
+
+Jumlah Ditemukan per severity = Total Bug; Resolved + Open = Ditemukan.
+
+**Bug Critical & High dan Bug Terbuka**
+
+Semua bug Critical/High dan semua bug yang masih Open/Reopened.
+
+| Bug ID | Severity | Status | Deskripsi | Dampak UAT | Resolusi |
+|--------|----------|--------|-----------|------------|----------|
+
+## 8. FEEDBACK & ISSUES
+
+### 8.1 Feedback Stakeholder
+### 8.2 Usability Issues
+### 8.3 Feature Enhancement Requests
+
+Feedback stakeholder di luar bug; beri tindak lanjut/prioritas bila ada.
+
+## 9. KESIMPULAN & KEPUTUSAN
+
+Ringkasan Bahasa Indonesia: hasil vs acceptance criteria, keputusan dan
+syaratnya, tindak lanjut. Angka harus sama dengan tabel seksi 6–7.
+
+### 9.1 Keputusan Akhir
+
+**Rekomendasi Agent**
+
+Rekomendasi agent + metrik pendukungnya. Eksplisit: rekomendasi bukan
+keputusan; keputusan milik Business Owner + Product Manager + QA Lead.
+
+**Keputusan Final**
+
+Mode C: tepat satu dicentang. Mode A/B: tidak ada yang dicentang.
+
+- [ ] **APPROVED** — layak rilis; exit criteria terpenuhi.
+- [ ] **CONDITIONAL** — layak rilis bersyarat; blok Syarat bila CONDITIONAL di bawah ini wajib.
+- [ ] **REJECTED** — tidak layak rilis; blocker/AC tidak terpenuhi.
+
+**Syarat bila CONDITIONAL**
+
+| No | Syarat | PIC | Deadline |
+|----|--------|-----|----------|
+
+Wajib ≥1 baris nyata bila CONDITIONAL; deadline DD-MM-YYYY.
+
+**Dissent / Perbedaan Pendapat**
+
+Catat dissent apa adanya (siapa, apa, mengapa), atau nyatakan tidak ada
+dissent. Klaim unanimous dilarang bila dissent tercatat.
+
+### 9.2 Rekomendasi Pasca UAT
+
+Rekomendasi tindak lanjut sesudah UAT (perbaikan bug tersisa, monitoring rilis, enhancement) dengan PIC/batas waktu bila ada. Rekomendasi pasca-UAT bukan keputusan penerimaan; keputusan tetap di 9.1 oleh Business Owner + Product Manager + QA Lead.
+
+## 10. Lampiran
+
+### 10.1 Referensi Test Scenarios
+Rujukan daftar skenario UAT (blok **Skenario UAT** di bawah 3.4) dan/atau
+tautan QATM/test case management asal skenario.
+
+### 10.2 Bug Reports
+Rujukan bug report/tracker untuk bug di seksi 7 (ID, severity, status).
+
+### 10.3 Test Evidence
+Tautan screenshot/video/log per skenario (atau rujukan ke blok Skenario UAT di bawah 3.4, 6.4, dan 6.5).
+
+### 10.4 Approval Document
+Dokumen sumber + versi asal `sourceQuote` dan angka, serta lokasi bukti sign-off Business Owner, Product Manager, QA Lead.
+
+### 10.5 Referensi PRD
+PRD, Test Plan, SIT Report, QATM/defect tracking.
+
+### 10.6 Informasi Kontak
+Kontak peran stakeholder (Business Owner, Product Manager, QA Lead) untuk
+tindak lanjut. Tanpa data pribadi yang tidak perlu (nomor pribadi, email
+pribadi) — cukup nama dan peran, atau kanal resmi tim.
