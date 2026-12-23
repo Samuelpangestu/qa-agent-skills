@@ -1,4 +1,4 @@
-"""uat-doc v1.2.1 checker regressions: one-defect fixtures vs manifest."""
+"""uat-doc v1.2.2 checker regressions: one-defect fixtures vs manifest."""
 import json
 import sys
 import tempfile
@@ -205,10 +205,111 @@ class TestUatDocFixtures(unittest.TestCase):
             wide = self._docx(tmp, table(6000, token))  # 300pt column
             self.assertNotIn("NARROW_TOKEN_COLUMN",
                              {c for c, _ in docx_package_findings(wide)})
-            breakable = self._docx(
+            # A separator alone is NOT a render break opportunity
+            # (validator r2): the plain URL in an 80pt column breaks
+            # mid-token; ZWSP after each separator makes it clean.
+            plain_url = self._docx(
                 tmp, table(1600, "https://example.invalid/uat/register-01"))
+            self.assertIn("NARROW_TOKEN_COLUMN",
+                          {c for c, _ in docx_package_findings(plain_url)})
+            zwsp_url = self._docx(
+                tmp, table(1600, "https:/\u200b/\u200bexample.\u200b"
+                                 "invalid/\u200buat/\u200bregister-\u200b01"))
             self.assertNotIn("NARROW_TOKEN_COLUMN",
-                             {c for c, _ in docx_package_findings(breakable)})
+                             {c for c, _ in docx_package_findings(zwsp_url)})
+
+    def test_docx_narrow_email_and_vault_cells(self):
+        # Validator r2: email Username (Test Accounts) + email Informasi
+        # Kontak + vault reference broke mid-token; the old checker only
+        # looked at >=20-char register tokens and treated separators as
+        # breaks, so all three passed.
+        def table(grid, cell_text):
+            return (f'<w:tbl><w:tblPr><w:tblW w:w="{grid}" w:type="dxa"/>'
+                    f'</w:tblPr><w:tblGrid><w:gridCol w:w="{grid}"/>'
+                    '</w:tblGrid><w:tr><w:tc><w:p><w:r><w:rPr>'
+                    '<w:sz w:val="24"/></w:rPr>'
+                    f'<w:t>{escape(cell_text)}</w:t></w:r></w:p>'
+                    '</w:tc></w:tr></w:tbl>')
+        email = "akun.uji@example.invalid"
+        vault = "vault:uat/akun-uji/admin"
+        with tempfile.TemporaryDirectory() as tmp:
+            for token in (email, vault):
+                with self.subTest(token=token):
+                    narrow = self._docx(tmp, table(1400, token))  # 70pt
+                    self.assertIn("NARROW_TOKEN_COLUMN", {c for c, _ in
+                                  docx_package_findings(narrow)})
+                    wide = self._docx(tmp, table(6000, token))  # 300pt
+                    self.assertNotIn("NARROW_TOKEN_COLUMN", {c for c, _ in
+                                     docx_package_findings(wide)})
+            zwsp_email = self._docx(
+                tmp, table(1400, "akun.\u200buji@\u200bexample.\u200binvalid"))
+            self.assertNotIn("NARROW_TOKEN_COLUMN",
+                             {c for c, _ in docx_package_findings(zwsp_email)})
+            zwsp_vault = self._docx(
+                tmp, table(1400, "vault:\u200buat/\u200bakun-\u200buji/"
+                                 "\u200badmin"))
+            self.assertNotIn("NARROW_TOKEN_COLUMN",
+                             {c for c, _ in docx_package_findings(zwsp_vault)})
+            # ZWSP mid-segment is not a separator break: still flagged.
+            mid = self._docx(
+                tmp, table(2000, "akunuji@exam\u200bple.invalid"))
+            self.assertIn("NARROW_TOKEN_COLUMN",
+                          {c for c, _ in docx_package_findings(mid)})
+            # Ordinary slash/hyphen prose is not a token.
+            prose = self._docx(tmp, table(1400, "Business/Owner"))
+            self.assertNotIn("NARROW_TOKEN_COLUMN",
+                             {c for c, _ in docx_package_findings(prose)})
+            # Token split across runs is still one token.
+            split = self._docx(tmp, table(1400, "x").replace(
+                "<w:t>x</w:t>",
+                "<w:t>akun.uji@</w:t></w:r><w:r><w:rPr>"
+                '<w:sz w:val="24"/></w:rPr><w:t>example.invalid</w:t>'))
+            self.assertIn("NARROW_TOKEN_COLUMN",
+                          {c for c, _ in docx_package_findings(split)})
+
+    def test_docx_long_hash_narrative(self):
+        # Validator r2: vendor hash in narrative split mid-token (last
+        # character orphaned) in 3 places; checker never looked at
+        # narrative paragraphs.
+        digest = "0123456789abcdef" * 4  # 64 hex chars
+        sect = ('<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>'
+                '<w:pgMar w:left="1440" w:right="1440"/></w:sectPr>')
+
+        def para(text, extra=""):
+            return (f'<w:p>{extra}<w:r><w:rPr><w:sz w:val="22"/></w:rPr>'
+                    f'<w:t>{escape(text)}</w:t></w:r></w:p>')
+        with tempfile.TemporaryDirectory() as tmp:
+            embedded = self._docx(
+                tmp, para(f"Hash vendor dummy adalah {digest} untuk "
+                          "verifikasi.") + sect)
+            self.assertIn("LONG_HASH_NARRATIVE",
+                          {c for c, _ in docx_package_findings(embedded)})
+            alone = self._docx(tmp, para(digest) + sect)
+            self.assertNotIn("LONG_HASH_NARRATIVE",
+                             {c for c, _ in docx_package_findings(alone)})
+            labelled = self._docx(tmp, para(f"Hash: {digest}") + sect)
+            self.assertIn("LONG_HASH_NARRATIVE",
+                          {c for c, _ in docx_package_findings(labelled)})
+            indented = self._docx(
+                tmp, para(digest, '<w:pPr><w:ind w:left="6000"/></w:pPr>')
+                + sect)
+            self.assertIn("LONG_HASH_NARRATIVE",
+                          {c for c, _ in docx_package_findings(indented)})
+            chunked = self._docx(
+                tmp, para("Hash dummy " + "\u200b".join(
+                    digest[i:i + 16] for i in range(0, 64, 16)) + " selesai.")
+                + sect)
+            self.assertNotIn("LONG_HASH_NARRATIVE",
+                             {c for c, _ in docx_package_findings(chunked)})
+            in_url = self._docx(
+                tmp, para(f"Bukti dummy https://example.invalid/{digest} "
+                          "terlampir.") + sect)
+            self.assertNotIn("LONG_HASH_NARRATIVE",
+                             {c for c, _ in docx_package_findings(in_url)})
+            short = self._docx(
+                tmp, para(f"Kode dummy {digest[:31]} selesai.") + sect)
+            self.assertNotIn("LONG_HASH_NARRATIVE",
+                             {c for c, _ in docx_package_findings(short)})
 
     def test_docx_table_width_drift_vs_template(self):
         def table(grid, extra=""):
@@ -232,11 +333,85 @@ class TestUatDocFixtures(unittest.TestCase):
             drifted = self._docx(tmp, table([4200, 2000]))
             self.assertIn("TABLE_WIDTH_DRIFT", {c for c, _ in
                           docx_package_findings(drifted, template=template)})
-            marker = ('<w:p><w:r><w:t>Pengecualian lebar tabel: register '
-                      'ID dummy memerlukan kolom lebih lebar.</w:t></w:r></w:p>')
+            marker = ('<w:p><w:r><w:t>Pengecualian lebar tabel: kolom '
+                      'Metric diperlebar karena token ID dummy harus utuh.'
+                      '</w:t></w:r></w:p>')
             excused = self._docx(tmp, table([4200, 2000], extra=marker))
             self.assertNotIn("TABLE_WIDTH_DRIFT", {c for c, _ in
                              docx_package_findings(excused, template=template)})
+            # Exception without a named column + reason suppresses nothing.
+            vague = ('<w:p><w:r><w:t>Pengecualian lebar tabel: kolom '
+                     'Metric.</w:t></w:r></w:p>')
+            vague_doc = self._docx(tmp, table([4200, 2000], extra=vague))
+            self.assertIn("TABLE_WIDTH_DRIFT", {c for c, _ in
+                          docx_package_findings(vague_doc,
+                                                template=template)})
+
+    def test_docx_width_exception_scoped_to_named_column(self):
+        # Validator r2: Kontak table 4740->8895, EVERY column widened,
+        # under an exception that said only Email; email still broke.
+        def table(grid, rows, extra=""):
+            cols = "".join(f'<w:gridCol w:w="{g}"/>' for g in grid)
+            trs = ""
+            for row in rows:
+                cells = "".join(
+                    '<w:tc><w:p><w:r><w:rPr><w:sz w:val="24"/></w:rPr>'
+                    f'<w:t>{escape(c)}</w:t></w:r></w:p></w:tc>' for c in row)
+                trs += f'<w:tr>{cells}</w:tr>'
+            return (extra + f'<w:tbl><w:tblPr><w:tblW w:w="{sum(grid)}" '
+                    f'w:type="dxa"/></w:tblPr><w:tblGrid>{cols}</w:tblGrid>'
+                    f'{trs}</w:tbl>')
+        headers = ["Nama", "Email", "Telepon"]
+        email = "akun.uji@example.invalid"
+        marker = ('<w:p><w:r><w:t>Pengecualian lebar tabel: hanya kolom '
+                  'Email diperlebar karena alamat email tidak boleh pecah '
+                  'di tengah token.</w:t></w:r></w:p>')
+        with tempfile.TemporaryDirectory() as tmp:
+            template = Path(tmp) / "template.docx"
+            with zipfile.ZipFile(template, "w") as zf:
+                zf.writestr("word/document.xml",
+                            '<?xml version="1.0"?><w:document xmlns:w="http://'
+                            'schemas.openxmlformats.org/wordprocessingml/'
+                            '2006/main"><w:body>' +
+                            table([1500, 1740, 1500], [headers]) +
+                            '</w:body></w:document>')
+            # All columns widened (4740->8895): exception names only
+            # Email, so Nama/Telepon drift remains a finding.
+            all_wide = self._docx(
+                tmp, table([2800, 3495, 2600], [headers], extra=marker))
+            findings = docx_package_findings(all_wide, template=template)
+            drift = [m for c, m in findings if c == "TABLE_WIDTH_DRIFT"]
+            self.assertTrue(drift)
+            self.assertIn("nama", drift[0])
+            self.assertIn("telepon", drift[0])
+            # Only Email widened, enough for the token: clean.
+            only_email = self._docx(
+                tmp, table([1500, 3000, 1500], [headers, ["Dummy", email,
+                                                           "0800"]],
+                           extra=marker))
+            codes = {c for c, _ in docx_package_findings(
+                only_email, template=template)}
+            self.assertNotIn("TABLE_WIDTH_DRIFT", codes)
+            self.assertNotIn("NARROW_TOKEN_COLUMN", codes)
+            # Only Email widened but still too narrow: the exception
+            # does not achieve its goal, NARROW_TOKEN_COLUMN remains.
+            still_narrow = self._docx(
+                tmp, table([1500, 1900, 1500], [headers, ["Dummy", email,
+                                                           "0800"]],
+                           extra=marker))
+            codes = {c for c, _ in docx_package_findings(
+                still_narrow, template=template)}
+            self.assertNotIn("TABLE_WIDTH_DRIFT", codes)
+            self.assertIn("NARROW_TOKEN_COLUMN", codes)
+            # Column-number form of the exception also scopes correctly.
+            by_number = ('<w:p><w:r><w:t>Pengecualian lebar tabel: kolom '
+                         '2 diperlebar karena email harus utuh.</w:t></w:r>'
+                         '</w:p>')
+            numbered = self._docx(
+                tmp, table([1500, 3000, 1500], [headers], extra=by_number))
+            self.assertNotIn("TABLE_WIDTH_DRIFT", {c for c, _ in
+                             docx_package_findings(numbered,
+                                                   template=template)})
 
     def test_docx_float_grid_widths_do_not_crash(self):
         # Exporters such as Google Docs write fractional twips inherited
@@ -296,13 +471,24 @@ class TestUatDocFixtures(unittest.TestCase):
                        "orphan media",
                        "pengecualian lebar tabel",
                        "bold the label only",
-                       "Count is the fraction/count only"):
+                       "Count is the fraction/count only",
+                       "A separator alone is **not** a break opportunity",
+                       "zero-width space",
+                       "Widen only the token column, minimally",
+                       "Never widen all columns",
+                       "its own full-width line",
+                       "must name column + reason and achieve its"):
             self.assertIn(phrase, skill)
         self.assertIn("jangan sintesis kategori/PIC", fields)
+        for phrase in ("Token tidak boleh pecah di tengah",
+                       "jangan lebarkan semua kolom",
+                       "baris selebar",
+                       "menyebut kolom + alasan"):
+            self.assertIn(phrase, fields)
 
     def test_skill_version_awaiting_revalidation(self):
         skill = (ROOT / "skills" / "uat-doc" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("version: 1.2.1", skill)
+        self.assertIn("version: 1.2.2", skill)
         self.assertIn("awaiting Samuel revalidation", skill)
         self.assertNotIn("status: PASS", skill)
 

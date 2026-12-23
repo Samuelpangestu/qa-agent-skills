@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased — uat-doc v1.2.2 (awaiting Samuel revalidation)
+
+- Validator r2 token-break fixes: email/URL/vault/ID/hash tokens must not
+  break mid-token. A separator alone is not a render break opportunity —
+  remedies in order: zero-width space after a separator (@ . / - _ :),
+  else widen ONLY the token column minimally (never all columns, never a
+  shrunk font); long narrative hashes (>=32 hex) go alone on their own
+  full-width line; a documented width exception must name its column +
+  reason and verifiably achieve its goal.
+- Checker: NARROW_TOKEN_COLUMN now covers email/vault/URL/ID cells
+  (unbreakable segment vs column width at context font, ZWSP after a
+  separator counts as a break, tokens split across runs included);
+  LONG_HASH_NARRATIVE flags long hash/hex tokens embedded in narrative
+  or in a too-narrow indented line; TABLE_WIDTH_DRIFT is per-column — an
+  exception suppresses only the column it names with a reason, other
+  changed columns (and widening every column) stay findings.
+- v1.2.2 is not validated yet: the v1.1.0 PASS does not carry over.
+
 ## Unreleased — uat-doc v1.2.1 (awaiting Samuel revalidation)
 
 - Dummy-run defect fixes: narrative executed/total/passed/failed/blocked
