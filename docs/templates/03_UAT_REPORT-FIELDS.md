@@ -34,6 +34,13 @@ yang sudah ada. Validasi mekanis: `scripts/check_uat_doc.py`.
 - **Tidak ada kolom Password** dan tidak ada nilai secret/PII di dokumen;
   akun uji cukup referensi vault.
 - Narasi Bahasa Indonesia, istilah teknis English, tanggal DD-MM-YYYY.
+- Bila template asal berupa Google Doc/`.docx`: buat **copy fresh literal**,
+  verifikasi hash awal sama dengan template asal, jangan pakai filled copy
+  lama. Sebelum mengisi, buat **peta struktur** tiap bab/subbab/poin/tabel:
+  tujuan bagian, field yang diisi, sumber data, dan style/font family/font
+  size/bold/italic/alignment/numbering/format sel existing. Isi per poin
+  sesuai tujuan bagian; teks baru wajib clone format konteksnya sehingga
+  ukuran font tidak berbeda dari existing.
 
 ---
 
