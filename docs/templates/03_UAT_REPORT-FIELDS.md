@@ -1,13 +1,23 @@
 # Template 03 — UAT Report v2: Detail Per Field/Seksi
 
 Panduan per-field untuk template 03_UAT_REPORT v2, selaras 1:1 dengan
-struktur canonical di `skills/uat-doc/SKILL.md` (v1.2.3, awaiting Samuel
+struktur canonical di `skills/uat-doc/SKILL.md` (v1.2.7, awaiting Samuel
 revalidation) dan contoh dummy `examples/uat-contoh.md`. Heading dokumen
 UAT harus persis seperti daftar di bawah, berurutan, tidak diterjemahkan
 atau diganti nama (drift), dan tidak ditambah heading H2/H3 baru —
 konten tambahan (traceability AC, skenario, statistik bug, rekomendasi/
 syarat/dissent) ditulis sebagai blok berlabel tebal/tabel di bawah heading
 yang sudah ada. Validasi mekanis: `scripts/check_uat_doc.py`.
+
+**DOCX asli** menggunakan alur pengisian slot di `skills/uat-doc/SKILL.md`.
+Jalankan `scripts/fill_uat_slots.py` dengan hash sumber. Pertahankan jumlah
+blok dan baris. Data yang tidak muat dirujuk ke `REGISTER.md` lewat slot
+lanjutan 6.4 dan 10.1. Jalankan checker dengan `--template` dan `--register`,
+lalu bandingkan PDF sumber dan hasil lewat `scripts/check_uat_render.py`.
+Periksa semua halaman, simpan temuan bawaan template secara terpisah.
+Aturan penambahan blok di bawah hanya untuk perluasan yang diizinkan.
+Pada kolom sempit gunakan Referensi dan jelaskan referensi kredensial
+dalam Note. Pertahankan tujuan pengujian secara lengkap.
 
 **Sumber template:** [03_UAT_REPORT.md](https://raw.githubusercontent.com/Samuelpangestu/qa-document-templates/main/03_UAT_REPORT.md) (v2.0) — registry di `docs/LINKS.md`.
 
@@ -30,7 +40,7 @@ yang sudah ada. Validasi mekanis: `scripts/check_uat_doc.py`.
   + Product Manager + QA Lead**. CONDITIONAL wajib syarat + PIC + deadline.
   Dissent dicatat apa adanya; bila ada dissent, jangan klaim unanimous.
 - Setiap skenario wajib `sourceQuote` verbatim dari dokumen requirement;
-  setiap PASS wajib evidence. Jangan fabrikasi requirement/UI/limit/role.
+  setiap PASS, FAIL dan BLOCKED wajib evidence. Jangan fabrikasi requirement/UI/limit/role.
 - **Tidak ada kolom Password** dan tidak ada nilai secret/PII di dokumen;
   akun uji cukup referensi vault. Kolom pengganti Password (Referensi
   Kredensial) **menempati posisi kolom Password asal**; urutan kolom
@@ -225,7 +235,7 @@ jangan lebarkan kolom Username/Referensi Kredensial — lihat aturan token).
 
 **Skenario UAT**
 
-`sourceQuote` wajib verbatim; status PASS wajib evidence. Mode A: semua
+`sourceQuote` wajib verbatim; status PASS, FAIL dan BLOCKED wajib evidence. Mode A: semua
 status `Not Executed`.
 
 | ID | AC | Skenario | Langkah | Expected Result | sourceQuote | Status | Evidence |

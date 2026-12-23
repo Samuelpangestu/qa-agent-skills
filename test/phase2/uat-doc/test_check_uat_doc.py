@@ -1,4 +1,4 @@
-"""uat-doc v1.2.6 checker regressions: one-defect fixtures vs manifest."""
+"""uat-doc v1.2.7 checker regressions: one-defect fixtures vs manifest."""
 import json
 import sys
 import tempfile
@@ -815,7 +815,7 @@ class TestUatDocFixtures(unittest.TestCase):
 
     def test_skill_version_awaiting_revalidation(self):
         skill = (ROOT / "skills" / "uat-doc" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("version: 1.2.6", skill)
+        self.assertIn("version: 1.2.7", skill)
         self.assertIn("awaiting Samuel revalidation", skill)
         self.assertNotIn("status: PASS", skill)
 

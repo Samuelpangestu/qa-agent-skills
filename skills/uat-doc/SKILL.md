@@ -1,11 +1,11 @@
 ---
 name: uat-doc
 description: Generate User Acceptance Test (UAT) documentation (pre-execution plan, execution results, or final acceptance report) from the 03_UAT_REPORT v2 template, with acceptance-criteria traceability, reconciled metrics, and a stakeholder decision the agent only recommends.
-version: 1.2.6
+version: 1.2.7
 last_updated: 2026-12-23
 status: awaiting Samuel revalidation
 priority: P2
-validated_by: Samuel (v1.1.0 only; v1.2.6 not yet validated)
+validated_by: Samuel (v1.1.0 only; v1.2.7 not yet validated)
 validated_date: 2026-12-13
 ---
 
@@ -15,7 +15,7 @@ Create UAT documents from the canonical 03_UAT_REPORT v2 template
 (`docs/LINKS.md`). UAT passes only when acceptance criteria are met — not
 when the feature was merely "already tested".
 
-> **Validation status:** v1.2.6 is **awaiting Samuel revalidation**. The
+> **Validation status:** v1.2.7 is **awaiting Samuel revalidation**. The
 > earlier PASS belongs to v1.1.0; do not claim a new PASS for this version
 > until Samuel revalidates it.
 
@@ -48,7 +48,126 @@ Not for QATM scenarios (`qatm-content-generator`), Test Plans
 - Stakeholders: Business Owner, Product Manager, QA Lead (decision makers)
 - Missing input is marked `[Needs confirmation]` and asked about — never fabricated
 
+## Supplied Word template — fixed layout by default
+
+Use this path whenever a Word original is supplied. It takes precedence
+over the Markdown example and the optional expansion rules below. The
+same source, same export engine and same fonts are required for both
+renders. A document that matches in XML can still reflow.
+
+1. Keep the source read-only. Run the commands below from the repository
+   root, with Python 3, lxml, PyMuPDF and LibreOffice Writer available.
+   Keep the inventory, input, register, images and output local. Never
+   commit source documents, real user data or credentials.
+2. Read the inventory alongside the source render. Map each slot to a
+   business field, source value, capacity and role. IDs are zero-based
+   body block, descendant run and text indices. A null text denotes
+   an empty run. Count the SDTs too. Never reuse IDs across hashes.
+   Inspect the parent paragraph, row and original XML properties before
+   filling. Do not infer the role from an empty cell or its width.
+3. Write values.json with the inventory SHA-256 and only the changes.
+   For example, replace the illustrative key with a verified field ID.
+   Preserve punctuation, spaces around runs and label/content boundaries.
+   Never add whitespace to align text or force wrapping. Preserve original
+   numbering and spacer paragraphs. The helper copies the original,
+   verifies its hash and writes only text in existing runs. It refuses
+   unknown slots, line breaks, an existing destination or package drift.
+4. When the template has one complete scenario and a continuation stub,
+   fill them as specified below. Put excess data in REGISTER.md alongside
+   the report. Keep the original number and order of paragraphs, tables,
+   rows, columns, fields and page breaks. Do not enable expansion just
+   to clear a finding. If a self-contained file is also required and the
+   input cannot fit, report the exact slot and request a template decision.
+5. Render both copies. Verify every cached TOC page against the rendered
+   heading, including entries after chapter 6. Update only page-number
+   text in the original field, regenerate from source to a fresh filename,
+   then export again. Preserve all tabs, hyperlinks and field codes.
+6. Run both checks. Inspect every page as a contact sheet and at reading
+   size, especially the cover, list pages, row continuations, isolated
+   letters, spacing, list restarts and last page. Save before/after
+   screenshots of summary, detail and every defect. If text causes
+   reflow, move overflow to a keyed entry, then rebuild and repeat from
+   step 5. Never shorten a verbatim quote, change a fact or rewrite
+   test input to fit. Do not move or shrink anything. Record inherited
+   issues next to the reference page and propose template changes
+   separately. A clean run alone does not establish visual acceptance.
+
+```json
+{"sha256":"<inventory sha256>","values":{"9.1.0":"<project name>"}}
+```
+
+```bash
+python3 scripts/fill_uat_slots.py template.docx > slots.json
+python3 scripts/fill_uat_slots.py template.docx values.json filled.docx
+python3 scripts/check_uat_doc.py --template template.docx --register REGISTER.md filled.docx
+soffice --headless --convert-to pdf template.docx filled.docx
+python3 scripts/check_uat_render.py template.pdf filled.pdf > render.json
+```
+
+The render checker targets the A4 Writer v2 layout. It compares page
+count, the logo area, header/footer bands, table borders, heading and
+label positions, font faces and sizes. Position tolerance is 2 pt.
+It also reports blank pages, body overflow, orphan headings and gaps.
+Exit 1 requires review, including when the same issue appears under
+`template_findings`. Exit 2 means the render could not be verified.
+Check declared Word fonts separately from export substitutions. If a
+preview ignores tblInd or changes numbering, keep the source formatting,
+supply the verified PDF, and identify the affected renderer.
+
+### Slot map for the original Word layout
+
+| Source location | Data to place in the existing slot |
+|---|---|
+| Cover SDT, history and author | Project, module, submodule, ID, version, period and report date. Put Mode: A/B/C in the history change cell. Identify dummy inputs. |
+| Approvals and cover status | Only supplied names/roles. Leave all decisions, dates and signatures pending in A/B. No inferred sign-off. |
+| TOC and lists | Refresh cached numbers only. Preserve title-only list pages with hard breaks. If there are no entry slots, include the indexes in the register. |
+| 1, 2 | Purpose and participants, feature and role, business flows, scope exclusions and AC keys. Map grouped keys to every REQ/AC in the register. |
+| 3, 4 | Dates, environment, devices, accounts, risks and mitigation. Replace Password in place with Referensi Kredensial, or Referensi with the full meaning in the existing Note when the heading wraps. Keep the full purpose. |
+| 5 | Check only evidenced entry/exit criteria. Report blockers, unmet thresholds and unapproved conditions. |
+| 6.1–6.3 | Passed/Total in Count and one-decimal percentage in Persentase. Use N/A for zero denominator and — for mode A. Record `Critical pass rate = x/y (z%)` separately in 6.1. |
+| 6.4 | First row in register order fills the seven detail rows and every existing label and step. Include REQ, AC in Notes and evidence ID in Evidence. Fill Scenario #2 with its title and continuation with ID, status and REGISTER.md. For one scenario, explicitly mark continuation unused and cite REGISTER.md. |
+| 7, 8 | Open and reopened defects, decision status and justification. Record Reopened explicitly in justification if needed, count it once as Open. Keep stakeholder feedback, usability and feature requests distinct. |
+| 9 | Summary, agent recommendation and conditions with PIC/date. Keep stakeholder decision separate. Put dissent and provenance in the register when no slots exist. |
+| 10 | Cite REGISTER.md in 10.1 and reference reports, evidence, sign-off, PRD and contacts in their own slots. Use keyed references to full values for narrow cells. Preserve END OF REPORT and copyright. |
+
+### REGISTER.md contract for the continuation slot
+
+Include the document ID, the same `Mode: A`, `Mode: B` or `Mode: C` on its
+own line, then this exact Markdown table header and separator. One row per
+active scenario, in execution order. Use the full verbatim quote.
+
+```text
+| REQ | AC | sourceQuote | ID Skenario | Feature | Prioritas | Status | Evidence |
+|---|---|---|---|---|---|---|---|
+```
+
+Use the exact heading `## Log Sesi UAT` for the per-session log or pending
+reason. For an empty approved scope, keep the header only, mark the first
+detail N/A and record 0/0 (N/A). Follow with one detail per row, in the same
+order. For example, the following dummy entry has a matching EV-01
+in the table and the Word evidence slot.
+
+```text
+### 1. UAT-001 · Masuk
+Prasyarat — Akun uji aktif.
+1. Buka portal.
+2. Masuk dengan akun uji.
+Hasil yang diharapkan — Dasbor tampil.
+Hasil aktual atau alasan — Dasbor tampil.
+PASS · Penguji dummy · [EV-01](https://example.test/EV-01)
+```
+
+Use PASS, FAIL, BLOCKED or Not Executed exactly. For Not Executed, give
+the actual reason and use `Not Executed · Belum ada bukti.` with — in
+the evidence column. Never manufacture an evidence link. Include
+approved descope ID, reason, date, approver and reference, waivers,
+bug totals by severity, conditions, provenance and any referenced values
+after the details under level-two headings. A waiver never changes the
+denominator. Check the register against the independent input ledger.
+
 ## Canonical Structure (template 03_UAT_REPORT v2, 1:1)
+
+Use the following inline block rules for Markdown and explicitly expanded documents. The fixed Word slot map above governs supplied originals.
 
 Headings must match the merged qa-document-templates template exactly
 (text, case, level, order). Per-field detail lives in
@@ -141,6 +260,11 @@ Concretely:
   paragraph/run/table/cell format. Fill their text only. A labelled
   paragraph (`Kondisi 1: ...`) keeps the template's own label/content
   run formatting — never bold the whole paragraph, never restyle it.
+
+### Only when the user explicitly permits expanding the document
+
+This path changes structure. Keep the fixed layout above for text-only requests.
+
 - **Added rows only clone an existing row** of the same table with
   format persis (row/cell/paragraph/run properties identical), text
   only, when data exceeds the template rows.
@@ -239,6 +363,62 @@ CONDITIONAL conditions, dissent, provenance) goes in bold-labelled
 blocks/tables under an existing canonical heading, never in a new
 heading that shifts the template structure.
 
+### Expanded Word v2 filling sequence and render review
+
+1. Inventory the untouched package before writing. Save the input hash,
+   body index, parent, cell/point, source key and XML properties of every
+   slot (including SDTs, breaks and empty runs). Use a separate working
+   copy per variant. Change only the intended `w:t` in its original run.
+   In an empty run add only `w:t`. Preserve tabs, fields and blank spacers.
+   Keep decision, date and signature slots empty until stakeholder input.
+   Mark all synthetic input dummy and use only example.test for emails.
+2. In chapter 2 put one REQ/AC, verbatim sourceQuote and UAT ID together
+   per trace row. In 3.4 use short non-secret IDs, environment and Test
+   Data/vault references without values. For a narrow template, join the
+   quote and expected result by ID to 6.4, with the verbatim quote also
+   in the 3.4 block. Use a compact register with headers
+   `No | ID Skenario | AC | Status | Evidence` (one row per in-scope ID).
+   Fill status from the execution log. PASS, FAIL and BLOCKED each require
+   the same evidence reference in the register and 6.4. Not Executed
+   requires a reason. Missing evidence blocks delivery.
+3. Select by role before comparing grids. Copy a data row from that
+   table before its total, never duplicate a header or total. For a
+   register with no slot, prefer the 8.1 five-column pattern for a short
+   index. Keep long descriptions, full links and hashes in keyed body
+   lines in the appropriate section. Never squeeze a multi-field record
+   into a narrow ID column. If no grid fits, use keyed paragraphs and
+   report the unsupported layout for review. Do not crop or omit data.
+4. Snapshot the entire first scenario before editing. Assemble blocks
+   in ascending input order, insert once before chapter 7 or advance a
+   cursor after every insert. Repeated insert-after on a fixed anchor
+   reverses the output. Reuse the second title and continuation slot.
+   Each title precedes its own seven-row detail table (same grid, row
+   styles and order as #1), Business Flow, Given, When, Then, Langkah Test,
+   steps starting at 1, Expected Result, Actual Result, Evidence and
+   Notes/Comments. Preserve the original intervening blank paragraphs
+   in each clone. Regenerate unique paragraph IDs for clones. Place the
+   session log after the last complete block. Check the first, second,
+   last and every page transition against the execution ledger.
+5. Use Total in-scope for overall, feature, priority and separate Critical
+   rates. Report 0/0 as N/A. Keep Blocked and Not Executed in scope.
+   Exclude a descope only with a recorded ID, reason, approver, date and
+   approval reference. A waiver changes neither status nor denominator.
+   Count Reopened as Open. In mode A leave result rates unassessed.
+6. Export the original and filled copy locally with identical renderer
+   and fonts. Refresh cached TOC page numbers without round-tripping
+   formatting. Re-export until all entries match. Check all pages side
+   by side, including the cover, approval, lists, register continuations,
+   numbered steps, section boundaries and appendix. Run both checkers.
+   Expanded reports will trigger page and border count findings. Review each change against the logged clones. Never present them as identical to the fixed original. The PDF gate uses PyMuPDF (`pip install pymupdf`) on A4 v2 Writer
+   exports. It ignores repeating header/footer bands, measures chapter 6
+   number/label and table edges and widths within 2 pt, and flags blank
+   pages, body overflow and stranded headings. Exit 2 means unverified.
+   A clean XML result alone is insufficient. If a preview drops indents,
+   supply the verified PDF alongside the DOCX and flag the renderer risk.
+   Record inherited findings and unresolved reflow by page, never change
+   the template or waive findings silently. Compare like-for-like inputs
+   before attributing a change in page count to the skill.
+
 ## Hard Rules
 
 ### Recommendation vs decision
@@ -281,7 +461,7 @@ heading that shifts the template structure.
 - Every scenario (**Skenario UAT** block under 3.4) carries its AC ID and a verbatim `sourceQuote`
   from the requirement document. No quote, no scenario — ask instead of
   inventing requirements, UI elements, limits, roles, or business rules.
-- Every PASS scenario links evidence (screenshot/log/video) in the **Skenario UAT** block, 6.4, and
+- Every PASS, FAIL and BLOCKED scenario links evidence (screenshot/log/video) in the **Skenario UAT** block, 6.4, and
   the session log (6.5): scenario, date, tester, status, evidence.
   PASS without evidence is not PASS.
 - Lampiran 10.4 Approval Document records provenance: source documents + versions the
@@ -338,6 +518,8 @@ heading that shifts the template structure.
 
 ## Workflow
 
+For a supplied Word template, run the fixed-layout workflow above. The following inline rules apply to Markdown or approved expansion.
+
 1. Confirm mode (A/B/C), source documents, and stakeholders.
 2. Read the template via `docs/LINKS.md` and the per-field guide
    `docs/templates/03_UAT_REPORT-FIELDS.md`. For a supplied `.docx`,
@@ -359,7 +541,8 @@ heading that shifts the template structure.
 
    ```bash
    python3 scripts/check_uat_doc.py <uat-report.md|.docx>
-   # filled .docx copy: input-only format vs template + sidecar exceptions
+   python3 scripts/check_uat_render.py template.pdf filled.pdf
+   # Only for explicitly approved expansion
    python3 scripts/check_uat_doc.py --template <template.docx> \
        --format-exceptions FORMAT-EXCEPTIONS.md <filled.docx>
    ```
@@ -440,7 +623,7 @@ heading that shifts the template structure.
       synthesised feedback category/PIC/owner — `[Needs confirmation]`
       where the input is silent
 - [ ] Bug stats reconcile; Reopened counted Open; Critical/High listed
-- [ ] PASS scenarios have evidence; execution log complete (modes B/C)
+- [ ] PASS, FAIL and BLOCKED scenarios have evidence; execution log complete (modes B/C)
 - [ ] Template TOC field/SDT preserved and updated (field/page
       numbers current); Daftar Isi is not a static list
 - [ ] No Password column, no secret values, no unnecessary PII;
@@ -457,6 +640,7 @@ heading that shifts the template structure.
 - [ ] Entry/exit criteria measurable and honestly checked
 - [ ] Narrative Bahasa Indonesia, technical terms English, DD-MM-YYYY
 - [ ] `scripts/check_uat_doc.py` passes with no findings
+- [ ] Original and filled renders compared from cover to copyright. Report every finding and inherited defect separately, with page numbers.
 
 ## Limitations
 
