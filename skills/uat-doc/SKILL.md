@@ -69,7 +69,9 @@ renders. A document that matches in XML can still reflow.
    For example, replace the illustrative key with a verified field ID.
    Preserve punctuation, spaces around runs and label/content boundaries.
    Never add whitespace to align text or force wrapping. Preserve original
-   numbering and spacer paragraphs. The helper copies the original,
+   numbering and spacer paragraphs. Leave blank paragraphs adjacent to
+   tables empty, even when a short note would fit. A line there can touch
+   a border without moving it (TABLE_SPACER_FILLED). The helper copies the original,
    verifies its hash and writes only text in existing runs. It refuses
    unknown slots, line breaks, an existing destination or package drift.
 4. When the template has one complete scenario and a continuation stub,
@@ -124,7 +126,7 @@ supply the verified PDF, and identify the affected renderer.
 | 1, 2 | Purpose and participants, feature and role, business flows, scope exclusions and AC keys. Map grouped keys to every REQ/AC in the register. |
 | 3, 4 | Dates, environment, devices, accounts, risks and mitigation. Replace Password in place with Referensi Kredensial, or Referensi with the full meaning in the existing Note when the heading wraps. Keep the full purpose. |
 | 5 | Check only evidenced entry/exit criteria. Report blockers, unmet thresholds and unapproved conditions. |
-| 6.1–6.3 | Passed/Total in Count and one-decimal percentage in Persentase. Use N/A for zero denominator and — for mode A. Record `Critical pass rate = x/y (z%)` separately in 6.1. |
+| 6.1–6.3 | Passed/Total in Count and one-decimal percentage in Persentase. Use N/A for zero denominator and — for mode A. Record `Critical pass rate = x/y (z%)` in REGISTER.md and reconcile against the existing Critical row in 6.3. |
 | 6.4 | First row in register order fills the seven detail rows and every existing label and step. Include REQ, AC in Notes and evidence ID in Evidence. Fill Scenario #2 with its title and continuation with ID, status and REGISTER.md. For one scenario, explicitly mark continuation unused and cite REGISTER.md. |
 | 7, 8 | Open and reopened defects, decision status and justification. Record Reopened explicitly in justification if needed, count it once as Open. Keep stakeholder feedback, usability and feature requests distinct. |
 | 9 | Summary, agent recommendation and conditions with PIC/date. Keep stakeholder decision separate. Put dissent and provenance in the register when no slots exist. |

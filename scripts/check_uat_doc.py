@@ -553,6 +553,18 @@ def text_only_findings(path, template):
         return (node.tag, node.attrib, node.text, node.tail,
                 tuple(structure(child) for child in node))
 
+    # A blank paragraph touching a table is layout, not a spare field.
+    # Text there touches the border even when all coordinates still match.
+    before, after = (list(r.find("w:body", W_NS)) for r in roots)
+    for i, (original, actual) in enumerate(zip(before, after)):
+        if original.tag != "{%s}p" % W_NS["w"]:
+            continue
+        neighbors = before[max(0, i - 1):i] + before[i+1:i+2]
+        if (any(e.tag == "{%s}tbl" % W_NS["w"] for e in neighbors)
+                and _block_preview(original) == "(empty)"
+                and _block_preview(actual) != "(empty)"):
+            return [("TABLE_SPACER_FILLED", f"keep paragraph {i} clear of table borders")]
+
     for original, actual in zip(*(r.iterfind(".//w:p", W_NS) for r in roots)):
         old, new = ("".join(t.text or "" for t in p.iterfind(".//w:t", W_NS))
                     for p in (original, actual))
@@ -655,8 +667,8 @@ def register_findings(text, register, mode, counts):
     expected = f"{passed}/{len(critical)}"
     pct = ("—" if mode == "A" else "N/A" if not critical else
            f"{100 * passed / len(critical):.1f}%")
-    if f"Critical pass rate = {expected} ({pct})" not in section(
-            text, "6.1 Ringkasan Keseluruhan").replace(",", "."):
+    rate_sources = section(text, "6.1 Ringkasan Keseluruhan") + "\n" + register
+    if f"Critical pass rate = {expected} ({pct})" not in rate_sources.replace(",", "."):
         issues.append(("CRITICAL_RATE", "check critical numerator, denominator and rate"))
     for title, col in (("6.2 Hasil per Feature", 4), ("6.3 Hasil per Prioritas", 5)):
         table = find_table(section(text, title), ["total", "passed", "blocked"]) or [[]]

@@ -62,6 +62,11 @@ class WordLayout(unittest.TestCase):
         bad = self.package("padded", self.body.replace("Title", "    Title"))
         self.assertEqual(text_only_findings(bad, self.source)[0][0], "TEXT_PADDING")
 
+    def test_table_spacer_is_not_an_extra_slot(self):
+        source = self.package("source", "<w:tbl/><w:p><w:r/></w:p>")
+        filled = self.package("filled", "<w:tbl/><w:p><w:r><w:t>Note</w:t></w:r></w:p>")
+        self.assertEqual(text_only_findings(filled, source)[0][0], "TABLE_SPACER_FILLED")
+
     def test_wrong_context_even_when_both_tables_align(self):
         def table(label, width):
             return (f'<w:tbl><w:tblGrid><w:gridCol w:w="{width}"/></w:tblGrid>'
