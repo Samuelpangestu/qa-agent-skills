@@ -1,7 +1,7 @@
 # Template 03 — UAT Report v2: Detail Per Field/Seksi
 
 Panduan per-field untuk template 03_UAT_REPORT v2, selaras 1:1 dengan
-struktur canonical di `skills/uat-doc/SKILL.md` (v1.2.7, awaiting Samuel
+struktur canonical di `skills/uat-doc/SKILL.md` (v1.2.8, awaiting Samuel
 revalidation) dan contoh dummy `examples/uat-contoh.md`. Heading dokumen
 UAT harus persis seperti daftar di bawah, berurutan, tidak diterjemahkan
 atau diganti nama (drift), dan tidak ditambah heading H2/H3 baru —
@@ -10,12 +10,15 @@ syarat/dissent) ditulis sebagai blok berlabel tebal/tabel di bawah heading
 yang sudah ada. Validasi mekanis: `scripts/check_uat_doc.py`.
 
 **DOCX asli** menggunakan alur pengisian slot di `skills/uat-doc/SKILL.md`.
-Jalankan `scripts/fill_uat_slots.py` dengan hash sumber. Pertahankan jumlah
-blok dan baris. Data yang tidak muat dirujuk ke `REGISTER.md` lewat slot
-lanjutan 6.4 dan 10.1. Jalankan checker dengan `--template` dan `--register`,
-lalu bandingkan PDF sumber dan hasil lewat `scripts/check_uat_render.py`.
-Periksa semua halaman, simpan temuan bawaan template secara terpisah.
-Aturan penambahan blok di bawah hanya untuk perluasan yang diizinkan.
+Buat inventaris memakai `scripts/fill_uat_slots.py`. Siapkan hash, mode,
+semua nilai wajib dan seluruh skenario sesuai skema inventaris. Isi langsung
+melalui XML dan pertahankan byte setiap bagian selain word/document.xml.
+Ulangi blok utuh 6.4 sesuai urutan input, termasuk tabel, langkah, hasil,
+bukti dan kutipan. Semua skenario tetap dalam DOCX. Rujuk 6.4 di 10.1.
+Validasi dengan `--template` dan `--input`, lalu jalankan
+`scripts/check_uat_render.py` dengan PDF asli, PDF hasil dan JSON input.
+Periksa setiap halaman dan laporkan selisih jumlah halaman serta temuan
+bawaan. Aturan perluasan lain di bawah berlaku untuk template lain.
 Pada kolom sempit gunakan Referensi dan jelaskan referensi kredensial
 dalam Note. Pertahankan tujuan pengujian secara lengkap.
 

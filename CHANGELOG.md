@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — uat-doc v1.2.8 (awaiting Samuel revalidation)
+
+- Replace the external continuation with complete, ordered scenario blocks inside Word.
+- Require source-bound inputs, a visible mode and all mandatory slots. Check scenario evidence, exclusions, metrics, XML structure and unchanged package parts.
+- Audit step numbering, table splits and repeated bands through the last rendered page. Retain the original page-count gate.
+
 ## Unreleased — uat-doc v1.2.7 (awaiting Samuel revalidation)
 
 - Fill existing Word runs from a hash-bound slot inventory. Keep overflow in a separate scenario register by default.

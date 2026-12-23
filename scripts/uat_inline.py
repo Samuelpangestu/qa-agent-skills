@@ -1,0 +1,164 @@
+"""Direct WordprocessingML operations shared by the UAT v2 creator and checker."""
+import re
+from copy import deepcopy
+from itertools import count
+
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+PID = "{http://schemas.microsoft.com/office/word/2010/wordml}paraId"
+STUB = "[Struktur sama dengan Scenario #1]"
+COLUMNS = ("id", "feature", "priority", "tester", "date", "duration", "status")
+FIELDS = (*COLUMNS, "title", "given", "when", "then", "expected", "actual",
+          "evidence", "video", "req", "ac", "sourceQuote", "steps")
+MISSING = {"", "-", "—", "n/a", "tbd", "[needs confirmation]"}
+STATUSES = ("PASS", "FAIL", "BLOCKED", "Not Executed")
+
+
+def text(el):
+    return "".join(t.text or "" for t in el.iter(W + "t"))
+
+
+def bounds(root):
+    body = list(root.find(W + "body"))
+    labels = [text(e) for e in body]
+    start = labels.index("Detail Hasil Testing") + 1
+    return start, labels.index("Keputusan Penerimaan Bug", start)
+
+
+def canonical(root):
+    return any(t.text == STUB for t in root.iter(W + "t"))
+
+
+def blocks(root):
+    start, stop = bounds(root)
+    detail = list(root.find(W + "body"))[start:stop]
+    starts = [i for i, e in enumerate(detail) if re.match(r"Scenario #\d+:", text(e))]
+    if not starts or starts[0] != 0:
+        raise ValueError("missing first scenario")
+    for i, end in zip(starts, starts[1:] + [len(detail)]):
+        if end - i <= 23:
+            raise ValueError("incomplete scenario")
+        yield detail[i:end]
+
+
+def expand(root, lengths):
+    """Replace only the sample and continuation hint. Preserve section breaks."""
+    body = root.find(W + "body")
+    start, stop = bounds(root)
+    source = list(body)[start:stop]
+    if (len(source) != 30 or text(source[28]) != STUB or
+            text(source[8]) != "Langkah Test:" or text(source[23]) != "Notes/Comments:"
+            or len(list(source[1].iter(W + "t"))) != 14 or
+            any(list(e.iter(W + "sectPr")) for e in source)):
+        raise ValueError("unsupported scenario template")
+    used = {p.get(PID) for p in root.iter(W + "p")}
+    ids = (f"{i:08X}" for i in count(0x50000000) if f"{i:08X}" not in used)
+    result = []
+    for n, length in enumerate(lengths):
+        if length < 1:
+            raise ValueError("each scenario needs test steps")
+        order = [*range(9), *(min(9+i, 11) for i in range(length)), *range(12, 26)]
+        group = []
+        for j, idx in enumerate(order):
+            node = deepcopy(source[idx])
+            if n or (idx == 11 and j > 11):
+                for p in node.iter(W + "p"):
+                    if PID in p.attrib:
+                        p.set(PID, next(ids))
+            if n and 9 <= idx <= 11:
+                # The source shares a single list instance across all steps.
+                # Restart on clones only, retaining its indent, tab and run style.
+                props = node.find(W + "pPr")
+                props.remove(props.find(W + "numPr"))
+                run = node.find(W + "r")
+                content = run.find(W + "t")
+                marker = deepcopy(content)
+                marker.text = f"{j-8}."
+                run.insert(list(run).index(content), marker)
+                run.insert(list(run).index(content), run.makeelement(W + "tab", {}))
+            group.append(node)
+        result.append(group)
+    if not result:
+        raise ValueError("supply at least one scenario")
+    body[start:stop] = [el for group in result for el in group]
+    return result
+
+
+def align_template(source, actual):
+    if canonical(source):
+        expand(source, [len(group)-23 for group in blocks(actual)])
+
+
+def plain(value):
+    return (isinstance(value, str) and value.strip().lower() not in MISSING
+            and not re.search(r"[\r\n\t]", value))
+
+
+def populate(root, scenarios):
+    if not isinstance(scenarios, list):
+        raise ValueError("supply scenarios in source order")
+    for i, row in enumerate(scenarios, 1):
+        if (not isinstance(row, dict) or set(row) != set(FIELDS)
+                or not isinstance(row["steps"], list)
+                or not all(plain(s) for s in row["steps"])
+                or not all(plain(row[k]) for k in FIELDS if k != "steps")):
+            raise ValueError(f"invalid scenario fields at #{i}")
+    groups = expand(root, [len(row["steps"]) for row in scenarios])
+    for i, (group, row) in enumerate(zip(groups, scenarios), 1):
+        cells = list(group[1].iter(W + "t"))
+        for node, key in zip(cells[1::2], COLUMNS):
+            node.text = row[key]
+        values = {0: f"Scenario #{i}: {row['title']}", 4: "Given " + row["given"],
+                  5: "When " + row["when"], 6: "Then " + row["then"],
+                  -12: row["expected"], -9: row["actual"],
+                  -6: "Screenshot: " + row["evidence"], -5: "Video: " + row["video"],
+                  -2: f"{row['req']} · {row['ac']} · sourceQuote “{row['sourceQuote']}”"}
+        for j, value in values.items():
+            next(group[j].iter(W + "t")).text = value
+        for step, value in zip(group[9:-14], row["steps"]):
+            list(step.iter(W + "t"))[-1].text = value
+
+
+def inspect(root, mode):
+    """Read all blocks independently of the JSON and reconcile via the caller."""
+    records, issues, seen = [], [], set()
+    for n, group in enumerate(blocks(root), 1):
+        labels = [text(e).strip() for e in group]
+        cells = [t.text or "" for t in group[1].iter(W + "t")]
+        if len(cells) != 14:
+            raise ValueError("missing detail rows")
+        row = dict(zip(COLUMNS, cells[1::2]))
+        if (not labels[0].startswith(f"Scenario #{n}: ") or
+                cells[::2] != ["Scenario ID", "Feature", "Prioritas", "Tested By",
+                               "Tanggal Test", "Durasi", "Status"] or
+                [labels[j] for j in (3, 8, -13, -10, -7, -3)] !=
+                ["Business Flow:", "Langkah Test:", "Expected Result:",
+                 "Actual Result:", "Evidence:", "Notes/Comments:"]):
+            issues.append(("SCENARIO_ORDER", f"check labels at #{n}"))
+        for j, step in enumerate(group[9:-14], 1):
+            parts = [t.text or "" for t in step.iter(W + "t")]
+            if not parts or not plain(parts[-1]) or (n > 1 and parts[:-1] != [f"{j}."]):
+                issues.append(("SCENARIO_ORDER", f"check step {j} at #{n}"))
+        if (not all(plain(v) for v in row.values()) or row["id"] in seen or
+                row["priority"] not in ("Critical", "High", "Medium", "Low") or
+                row["status"] not in (*STATUSES, "Descoped") or
+                (mode == "A" and row["status"] in STATUSES[:3]) or
+                not plain(labels[-12]) or not plain(labels[-9]) or
+                not re.fullmatch(r"Scenario #\d+: \S.*", labels[0]) or
+                not all(v.startswith(p) and plain(v[len(p):]) for v, p in zip(
+                    labels[4:7], ("Given ", "When ", "Then ")))):
+            issues.append(("SCENARIO_DETAIL", f"check ID, flow and results at #{n}"))
+        seen.add(row["id"])
+        trace = re.fullmatch(r"(.+?) · (.+?) · sourceQuote “(.+)”", labels[-2])
+        if not trace or not all(plain(s) for s in trace.groups()):
+            issues.append(("MISSING_SOURCE_QUOTE", f"check REQ, AC and source at #{n}"))
+        if (not re.match(r"^Screenshot: \S", labels[-6]) or
+                not re.match(r"^Video: \S", labels[-5]) or
+                (row["status"] in STATUSES[:3] and not re.search(
+                    r"https?://\S+", labels[-6] + " " + labels[-5]))):
+            issues.append(("MISSING_EVIDENCE", f"check evidence at #{n}"))
+        if row["status"] == "Descoped":
+            if not re.fullmatch(r"\S+ · \d{2}-\d{2}-\d{4} · \S.+ · \S.+", labels[-9]):
+                issues.append(("DESCOPE_PROOF", f"need ID, date, approver and reason at #{n}"))
+        else:
+            records.append(row)
+    return issues, records
