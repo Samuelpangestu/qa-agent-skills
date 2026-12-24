@@ -11,7 +11,7 @@ def percentage(numerator, denominator):
     return f"{100 * numerator / denominator:.1f}%" if denominator else "N/A"
 
 
-def metric_values(scenarios, mode, decision=None):
+def metric_values(scenarios, mode, decision=None, *, expand_features=False):
     """Return only derived values. Keep all other inputs, including proof, intact."""
     if mode not in ("A", "B", "C") or not scenarios:
         raise ValueError("require mode A/B/C and complete scenarios")
@@ -37,7 +37,7 @@ def metric_values(scenarios, mode, decision=None):
         if mode == "A" and status != "Not Executed":
             raise ValueError(f"MODE_A_HAS_RESULTS at #{i}")
         active.append(row)
-    if len(features) > 3:
+    if len(features) > 3 and not expand_features:
         raise ValueError("more than three feature groups need an approved mapping; never drop rows")
 
     values = {}

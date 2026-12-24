@@ -22,7 +22,10 @@ def bounds(root):
     body = list(root.find(W + "body"))
     labels = [text(e) for e in body]
     start = labels.index("Detail Hasil Testing") + 1
-    return start, labels.index("Keputusan Penerimaan Bug", start)
+    stop = labels.index("Keputusan Penerimaan Bug", start)
+    if labels[stop-2] == "Log Sesi UAT":
+        stop -= 2
+    return start, stop
 
 
 def canonical(root):
@@ -46,7 +49,7 @@ def expand(root, lengths):
     body = root.find(W + "body")
     start, stop = bounds(root)
     source = list(body)[start:stop]
-    if (len(source) != 30 or text(source[28]) != STUB or
+    if (len(source) not in (28, 30) or text(source[-2]) != STUB or
             text(source[8]) != "Langkah Test:" or text(source[23]) != "Notes/Comments:"
             or len(list(source[1].iter(W + "t"))) != 14 or
             any(list(e.iter(W + "sectPr")) for e in source)):
@@ -84,9 +87,41 @@ def expand(root, lengths):
     return result
 
 
+def revised(root):
+    body = root.find(W + "body")
+    return len(body) > 219 and text(body[218]) == "Log Sesi UAT"
+
+
+def extend_tables(root, features, bugs):
+    """Clone only the last data row, before TOTAL in the feature summary."""
+    body = root.find(W + "body")
+    for index, extra, offset in ((63, features-3, 0), (184, features-3, 1), (221, bugs-4, 0)):
+        if extra <= 0:
+            continue
+        table = body[index]
+        model = table.findall(W + "tr")[-1-offset]
+        pos = list(table).index(model) + 1
+        for n in range(extra):
+            row = deepcopy(model)
+            for i, p in enumerate(row.iter(W + "p")):
+                if PID in p.attrib:
+                    p.set(PID, f"{0x60000000 + (index << 16) + n*16+i:08X}")
+            table.insert(pos+n, row)
+
+
 def align_template(source, actual):
     if canonical(source):
-        expand(source, [len(group)-23 for group in blocks(actual)])
+        groups = list(blocks(actual))
+        if revised(source):
+            features = {list(g[1].iter(W + "t"))[3].text for g in groups
+                        if len(list(g[1].iter(W + "t"))) == 14}
+            _, stop = bounds(actual)
+            body = actual.find(W + "body")
+            if len(body) <= stop+3 or text(body[stop]) != "Log Sesi UAT" or body[stop+3].tag != W + "tbl":
+                raise ValueError("missing session or bug register")
+            table = body[stop+3]
+            extend_tables(source, len(features), len(table.findall(W + "tr"))-1)
+        expand(source, [len(group)-23 for group in groups])
 
 
 def plain(value):

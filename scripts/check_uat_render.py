@@ -265,7 +265,107 @@ def all_bands(source, filled):
     return issues
 
 
+def table_token_checks(pages, values):
+    """Catch unexpected splits even when a proportional-font width estimate fits."""
+    from collections import Counter
+    from check_uat_doc import _is_token_like, _token_segments
+
+    expected = Counter()
+    for key, value in values.items():
+        block, run, _ = map(int, key.split("."))
+        if not (block == 109 and run >= 4 and run % 4 in (1, 2)
+                or block == 362 and run >= 4 and run % 4 == 2):
+            continue
+        for word in value.split():
+            token = _is_token_like(word)
+            if token:
+                expected.update(_token_segments(token))
+    # Never echo potentially sensitive text. Consume occurrences, not just
+    # unique matches. A repeated vault prefix must survive in every row.
+    seen = Counter(word for n, (lines, _) in enumerate(pages, 1) if n >= 7
+                   for _, _, _, value in lines for word in value.split())
+    missing = 0
+    for segment, count in expected.items():
+        occurrences = sum(n * word.count(segment) for word, n in seen.items())
+        missing += max(0, count - occurrences)
+    return [("SPLIT_TOKEN_RENDER", missing)] if missing else []
+
+
+def toc_updates(pages, values):
+    """Resolve existing cached digits only. Fail on missing or ambiguous headings."""
+    updates = {}
+    for key, title in values.items():
+        if not key.startswith("32.") or not key.endswith(".0") or not title:
+            continue
+        name = re.sub(r"^[.0-9]+ ", "", title)
+        matches = [n for n, (lines, _) in enumerate(pages, 1)
+                   if any(x <= 155 and re.sub(r"^[.0-9]+ ", "", text) == name
+                          and (n >= 7 or (name.startswith("DAFTAR ") and y < 170))
+                          for y, x, _, text in lines)]
+        if len(matches) != 1:
+            raise ValueError("check the TOC heading for " + key)
+        updates[key[:-1] + "1"] = str(matches[0])
+    return updates
+
+
+def flow_checks(pages):
+    """Flag content that has lost its table, condition or heading across a page."""
+    issues = []
+    pic_page = None
+    for n, (lines, rules) in enumerate(pages, 1):
+        if n < 7 or not lines:
+            continue
+        if rules and lines[-1][0] < TOP + 100 and n < len(pages):
+            issues.append(("TABLE_FRAGMENT", n))
+        for y, x, _, value in lines:
+            if value in ("Software", "Hardware", "Issue", "Scenario ID", "Bug ID"):
+                # A header at the bottom has no data row beneath it.
+                if lines[-1][0] - y < 5 and rules and value != "Scenario ID":
+                    issues.append(("ORPHAN_TABLE_HEADER", n))
+            if value.startswith("PIC:"):
+                pic_page = n
+            if re.match(r"Target: \d\d-\d\d-\d{4}", value):
+                if pic_page and n != pic_page:
+                    issues.append(("SPLIT_CONDITION", pic_page, n))
+                pic_page = None
+            if re.match(r"X[A-Z]", value) and 140 < x < 148:
+                issues.append(("CHECKBOX_SPACING", n))
+    return sorted(set(issues))
+
+
+def toc_mismatches(pages, values):
+    """Compare all three sources: printed TOC, cached input and rendered headings."""
+    updates = toc_updates(pages, values)
+    printed = {}
+    for lines, _ in pages[2:4]:
+        for y, x, _, page in lines:
+            if x > 460 and page.isdigit():
+                for z, left, _, title in lines:
+                    if left < 230 and abs(z-y) < 2:
+                        printed[title] = page
+    errors = []
+    for key, actual in updates.items():
+        cached = values.get(key)
+        visible = printed.get(values[key[:-1]+"0"])
+        if visible != actual or cached != actual:
+            errors.append(dict(slot=key, printed=visible, cached=cached, expected=actual))
+    return errors, len(updates), len(printed)
+
+
 def main(argv):
+    if len(argv) == 4 and argv[0] == "--toc":
+        import pymupdf
+        with open(argv[2], encoding="utf-8") as f:
+            data = json.load(f)
+        with pymupdf.open(argv[1]) as pdf:
+            updates = toc_updates(list(map(measure, pdf)), data["values"])
+        if len(updates) != 41:
+            raise ValueError("supply the full revised TOC inventory")
+        data["values"].update(updates)
+        with open(argv[3], "x", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+        return 0
+
     if len(argv) not in (2, 3):
         print(__doc__, file=sys.stderr)
         return 2
@@ -276,7 +376,8 @@ def main(argv):
             scenarios = None
             if len(argv) == 3:
                 with open(argv[2], encoding="utf-8") as f:
-                    scenarios = json.load(f)["scenarios"]
+                    data = json.load(f)
+                    scenarios = data["scenarios"]
                 if not isinstance(scenarios, list) or not scenarios:
                     raise ValueError("expected nonempty scenario inventory")
             result = compare(scan(map(measure, source)), scan(pages),
@@ -284,6 +385,16 @@ def main(argv):
             if scenarios:
                 result["findings"].extend(scenario_checks(pages, scenarios))
                 result["findings"].extend(all_bands(source, filled))
+                values = data.get("values", {})
+                result["findings"].extend(table_token_checks(pages, values))
+                result["findings"].extend(flow_checks(pages))
+                if any("Log Sesi UAT" in v for lines, _ in pages[6:] for _, _, _, v in lines):
+                    errors, count, printed = toc_mismatches(pages, values)
+                    result["toc"] = dict(entries=count, printed=printed, mismatches=errors,
+                                         printed_errors=sum(e["printed"] != e["expected"] for e in errors),
+                                         cache_errors=sum(e["cached"] != e["expected"] for e in errors))
+                    if errors or count != 41 or printed != 41:
+                        result["findings"].append(("STALE_TOC", len(errors)))
             issues, result["positions"] = page_checks(source, filled)
             result["findings"].extend(issues)
     except (ImportError, ValueError, OSError, RuntimeError, KeyError, TypeError, IndexError) as exc:

@@ -141,7 +141,7 @@ Skill used: test-manager
 | `qatm-content-generator` | Generate content for all 12 QATM tabs from PRD/AC/API docs | TC_Master, API_Master, BugReport, VAPT rows, etc. (markdown tables) |
 | `test-manager` | Test planning and monitoring according to ISTQB CTAL-TM | Monitoring reports + GO/NO-GO |
 | `test-plan-doc` | Test Plan document generator from template | Markdown Test Plan file |
-| `uat-doc` | UAT document generator (modes A/B/C, AC traceability, reconciled metrics, checker) — v1.2.10 PASS (validated by Samuel, 2026-12-24) | Markdown or self-contained Word UAT report |
+| `uat-doc` | UAT document generator (modes A/B/C, AC traceability, reconciled metrics, checker) — v1.2.11 awaiting Samuel revalidation | Markdown or self-contained Word UAT report |
 | `test-reporting` | SIT Report + Execution Summary generator | Markdown report files |
 | `ai-review-compliance` | AI review rules (R1-R21) + CLI self-check (review.py) | Compliant code + review reports |
 | `qa-application-review` | Static analysis of application-level QA rules (QA-PRD-002/004, QA-SEC-001..005) | Markdown compliance report |

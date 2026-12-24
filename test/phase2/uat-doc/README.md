@@ -1,6 +1,6 @@
 # uat-doc phase-2 fixtures
 
-Controlled dummy fixtures for `scripts/check_uat_doc.py` (uat-doc v1.2.9).
+Controlled dummy fixtures for `scripts/check_uat_doc.py` (uat-doc v1.2.11).
 All names, numbers, links, and credentials in these files are dummy;
 `positive/password-column.md` and `positive/secret-token.md` intentionally
 contain dummy secret-looking values so the checker can prove it flags them.
