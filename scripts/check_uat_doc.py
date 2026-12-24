@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate a UAT report (template 03_UAT_REPORT v2) against uat-doc v1.2.9 rules.
+"""Validate a UAT report (template 03_UAT_REPORT v2) against uat-doc v1.2.11 rules.
 
 Checks canonical headings/order, execution arithmetic (pass rate =
 Passed / Total in-scope scenarios), narrative metric claims reconciled
@@ -144,6 +144,7 @@ DOCX_HEADING_ALIASES = {
     "Ringkasan Keseluruhan": "6.1 Ringkasan Keseluruhan",
     "Hasil per Feature": "6.2 Hasil per Feature",
     "Hasil per Prioritas": "6.3 Hasil per Prioritas",
+    "Log Sesi UAT": "6.5 Log Sesi UAT",
     "Detail Hasil Testing": "6.4 Detail Hasil Testing",
     "Keputusan Penerimaan Bug": "7. Keputusan Penerimaan Bug",
     "FEEDBACK & ISSUES": "8. FEEDBACK & ISSUES",
@@ -352,7 +353,8 @@ def narrative_metric_findings(text, total, passed, failed, blocked, not_exec):
     for line in text.splitlines():
         if line.strip().startswith(("|", "#")):
             continue
-        low = line.lower()
+        # Ticket IDs such as "BUG-01 gagal" are not narrative counts.
+        low = re.sub(r"\b[A-Za-z][\w]*-\d+\b", "ID", line).lower()
         # "N dari M skenario ... dieksekusi" / "N of M scenarios executed"
         for m in re.finditer(
                 r"\b(\d+)\s+(?:dari|of)\s+(\d+)\s+" + scen +
@@ -546,7 +548,8 @@ def text_only_findings(path, template):
     """Compare the entire package, including fields, drawings and relationships."""
     with zipfile.ZipFile(template) as source, zipfile.ZipFile(path) as filled:
         part = "word/document.xml"
-        if (sorted(source.namelist()) != sorted(filled.namelist()) or
+        if (len(set(filled.namelist())) != len(filled.namelist()) or
+                sorted(source.namelist()) != sorted(filled.namelist()) or
                 any(source.read(k) != filled.read(k) for k in source.namelist()
                     if k != part)):
             return [("PACKAGE_DRIFT", "only word/document.xml may change")]
@@ -608,6 +611,83 @@ def text_only_findings(path, template):
     return []
 
 
+def session_matches(value, mode, records):
+    from uat_contract import valid_date
+
+    if mode == "A":
+        return value == "Belum dilaksanakan · Mode A"
+    expected = {r["id"] for r in records if r["status"] != "Not Executed"}
+    if not expected:
+        return value.startswith("Belum dilaksanakan · ") and inline.plain(value.partition(" · ")[2])
+    covered, sessions = set(), set()
+    for entry in value.split(" | "):
+        fields = entry.split(" · ")
+        if len(fields) != 4 or not all(inline.plain(f) for f in fields):
+            return False
+        date, session, _, ids = fields
+        if not valid_date(date):
+            return False
+        if session in sessions:
+            return False
+        sessions.add(session)
+        covered.update(x.strip() for x in ids.split(","))
+    return covered == expected
+
+
+def acceptance_findings(root, mode):
+    """Read the filled Word slots independently, including repeated scenario data."""
+    body = list(root.find(inline.W + "body"))
+    labels = [inline.text(p).strip() for p in body]
+    issues = []
+    if "Keputusan Akhir" not in labels:
+        return [("RECOMMENDATION_MISSING", "check 9.1 and its recommendation slot")], {}, None
+    decision = labels.index("Keputusan Akhir")
+    reason = decision + (291 - 243)
+    match = re.fullmatch(r"Rekomendasi QA: (APPROVED|CONDITIONAL|REJECTED|DITUNDA)",
+                         labels[decision+1] if decision+1 < len(labels) else "")
+    recommendation = match[1] if match else None
+    if not match or (mode == "A") != (recommendation == "DITUNDA"):
+        issues.append(("RECOMMENDATION_MISSING", "fill QA recommendation under 9.1 for this mode"))
+    rejected = recommendation == "REJECTED" or any(
+        s.startswith("[x] REJECTED") for s in labels[decision:reason])
+    value = labels[reason] if reason < len(labels) else ""
+    inactive = "Alasan: Tidak berlaku"
+    if ((not rejected and value != inactive) or
+            (rejected and (value == inactive or not value.startswith("Alasan: ")
+                           or not inline.plain(value[8:])))):
+        issues.append(("REJECTION_NARRATIVE", "reconcile rejection reason with 9.1 and recommendation"))
+
+    bugs = {}
+    if "Keputusan Penerimaan Bug" not in labels:
+        return issues + [("BUG_REGISTER", "missing section 7")], {}, recommendation
+    index = labels.index("Keputusan Penerimaan Bug") + 1
+    if index >= len(body) or body[index].tag != inline.W + "tbl":
+        return issues + [("BUG_REGISTER", "missing section 7 table")], {}, recommendation
+    for row in body[index].findall("w:tr", W_NS)[1:]:
+        cells = [inline.text(c).strip() for c in row.findall("w:tc", W_NS)]
+        if cells == ["—"] * 5:
+            continue
+        if len(cells) != 5 or not all(inline.plain(c) for c in cells) or cells[0].upper() in bugs:
+            issues.append(("BUG_REGISTER", "use unique IDs and complete rows or five em dashes"))
+            continue
+        bugs[cells[0].upper()] = cells
+    for group in inline.blocks(root):
+        actual = inline.text(group[-9])
+        if list(group[1].iter(inline.W + "t"))[-1].text == "Descoped":
+            continue
+        refs = list(re.finditer(r"\b(?:BUG|DEF|JIRA)-[A-Z0-9_-]*\d+\b", actual))
+        for i, ref in enumerate(refs):
+            detail = actual[ref.end():refs[i+1].start() if i+1 < len(refs) else None]
+            status = re.search(r"(?i)\b(?:status\s*:\s*)?(reopened|open|resolved|closed|in progress)\b", detail)
+            waiver = re.search(r"(?i)\bwaiver\s*:?\s*(pending|approved|rejected)\b", detail)
+            row = bugs.get(ref[0])
+            if (not row or (status and status[1].lower() != row[2].lower())
+                    or (waiver and not re.search(r"(?i)\bwaiver\s*:?\s*" + waiver[1] + r"\b",
+                                                " ".join(row[3:])))):
+                issues.append(("BUG_STATUS_MISMATCH", "reconcile bug ID, status and waiver with 6.4"))
+    return issues, bugs, recommendation
+
+
 def inline_findings(text, root, mode, counts):
     try:
         issues, records = inline.inspect(root, mode)
@@ -621,8 +701,21 @@ def inline_findings(text, root, mode, counts):
     if (set(declarations) != {mode} or
             not re.search(r"(?m)^Mode: [ABC] · Tujuan User Acceptance Testing$", text)):
         issues.append(("MODE_BODY", "mode must be visible in the purpose paragraph"))
-    if not re.search(r"Log Sesi UAT · \S", section(text, "10.3 Test Evidence")):
+    if "6.5 Log Sesi UAT" in [title for _, title in headings(text)]:
+        if not session_matches(section(text, "6.5 Log Sesi UAT").strip(), mode, records):
+            issues.append(("SESSION_LOG", "match dated session entries and tested IDs in 6.5"))
+    elif not re.search(r"Log Sesi UAT · \S", section(text, "10.3 Test Evidence")):
         issues.append(("SESSION_LOG", "include session log or reason in 10.3"))
+    if "9.1 Keputusan Akhir" in [h for _, h in headings(text)] or any(
+            inline.text(p) == "Keputusan Akhir" for p in root.find(inline.W + "body")):
+        acceptance, bugs, recommendation = acceptance_findings(root, mode)
+        issues.extend(acceptance)
+        if "6.5 Log Sesi UAT" in [title for _, title in headings(text)]:
+            from uat_contract import inspect_report
+            try:
+                issues.extend(inspect_report(root, mode, records, bugs, recommendation))
+            except (IndexError, KeyError, ValueError, TypeError):
+                issues.append(("REPORT_STRUCTURE", "invalid table or missing required block"))
     summary = section(text, "6.1 Ringkasan Keseluruhan")
     if as_int(metric_map(summary).get("dieksekusi")) != sum(
             results.count(k) for k in statuses[:2]):
@@ -1987,6 +2080,8 @@ def _inherited_slots(source, actual, content, warnings):
     columns = set()
     account = ["Role", "Username", "Password", "Tujuan"]
     contact = ["Role", "Nama", "Email", "Phone"]
+    revised = ["Role", "Username", "Referensi Kredensial", "Tujuan"]
+    legacy = "Log Sesi UAT" not in [inline.text(p) for p in source.find(inline.W + "body")]
     inherited_password = 0
 
     def rows(table):
@@ -1998,22 +2093,24 @@ def _inherited_slots(source, actual, content, warnings):
         original, filled = rows(before), rows(after)
         if not original or not filled:
             continue
-        if original[0] == contact and filled[0] == contact:
+        if original[0] in (contact, revised) and filled[0] != original[0]:
+            content.append(("TABLE_HEADER_DRIFT", "preserve contact and account column names"))
+        if legacy and original[0] == contact and filled[0] == contact:
             columns.add((index, 2))
-        if original[0] != account:
+        if original[0] not in (account, revised):
             continue
         # The third column is a reference, even if its label is retained.
         for row in filled[1:]:
             if len(row) < 3:
                 continue
             value = row[2].replace("\u200b", "")
-            if value not in ("", "-", "—", "N/A") and not re.fullmatch(
+            if (not legacy or value not in ("", "-", "—", "N/A")) and not re.fullmatch(
                     r"(?i)(?:vault:(?://)?[^\s]+|test data\s+\S+)", value):
                 content.append(("SECRET_PRESENT", "account cell must be a vault or Test Data reference"))
-        if filled[0] in (account, ["Role", "Username", "Referensi", "Tujuan"],
+        if legacy and filled[0] in (account, ["Role", "Username", "Referensi", "Tujuan"],
                          ["Role", "Username", "Referensi Kredensial", "Tujuan"]):
             columns.update(((index, 1), (index, 2)))
-        if filled[0] == account:
+        if legacy and filled[0] == account:
             inherited_password += 1
     no_log = not re.search(r"(?i)Log Sesi UAT", inline.text(source))
     for issue in content[:]:
@@ -2038,8 +2135,19 @@ def check_docx(path, template=None, format_exceptions=None, inputs=None,
     strict = text_only_findings(path, template) if template and not expanded else []
     verified = canonical and not strict and not format_exceptions
     actual = _docx_document_root(path)
+    if canonical and inline.revised(source):
+        if len(actual.find(inline.W+"body")) < 190 or not any(
+                inline.text(p) == "Log Sesi UAT" for p in actual.find(inline.W+"body")):
+            strict.append(("SESSION_LOG", "the master requires a dedicated 6.5 log"))
     if inputs is not None:
-        from fill_uat_slots import apply_values
+        from fill_uat_slots import apply_values, slots
+        if canonical and inline.revised(source):
+            numbers = [key for key, _, _ in slots(source)
+                       if key.startswith("32.") and key.endswith(".1")]
+            values = inputs.get("values", {})
+            if (not isinstance(values, dict) or len(numbers) != 41 or
+                    any(not str(values.get(k, "")).isdigit() for k in numbers)):
+                strict.append(("TOC_INPUT", "include every cached TOC digit and check the rendered PDF"))
         try:
             if (not template or
                     hashlib.sha256(Path(template).read_bytes()).hexdigest() != inputs["sha256"]):

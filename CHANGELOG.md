@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — uat-doc v1.2.11 (awaiting Samuel revalidation)
+
+- The independent review rejected all five v1.2.10 samples despite clean DOCX checks. The earlier validation entry is historical.
+- Generate from the fixed master with contextual row and scenario copies. Refresh 41 TOC fields using the rendered headings and compare printed numbers.
+- Reconcile scope, sessions, open bugs, conditions, actions and stakeholder evidence. Report split content and layout differences separately from package identity.
+
 ## uat-doc v1.2.10 — 2026-12-24 (PASS, validated by Samuel)
 
 - Samuel validated uat-doc v1.2.10 as PASS final on 2026-12-24, after the 2026-12-23 retest against the fixed template master (Password column renamed to Referensi Kredensial, Log Sesi UAT section added, 12 narrow token columns fixed — the 14 template defects found under v1.2.9).

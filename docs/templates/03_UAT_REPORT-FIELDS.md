@@ -1,13 +1,23 @@
 # Template 03 — UAT Report v2: Detail Per Field/Seksi
 
 Panduan per-field untuk template 03_UAT_REPORT v2, selaras 1:1 dengan
-struktur canonical di `skills/uat-doc/SKILL.md` (v1.2.9, awaiting Samuel
+struktur canonical di `skills/uat-doc/SKILL.md` (v1.2.11, awaiting Samuel
 revalidation) dan contoh dummy `examples/uat-contoh.md`. Heading dokumen
 UAT harus persis seperti daftar di bawah, berurutan, tidak diterjemahkan
 atau diganti nama (drift), dan tidak ditambah heading H2/H3 baru —
 konten tambahan (traceability AC, skenario, statistik bug, rekomendasi/
 syarat/dissent) ditulis sebagai blok berlabel tebal/tabel di bawah heading
 yang sudah ada. Validasi mekanis: `scripts/check_uat_doc.py`.
+
+Untuk master Word tetap 965 slot, jalankan
+`python3 scripts/generate_uat_report.py template.docx draft.json HASIL_BARU`.
+Gunakan salinan lokal dengan hash yang tercantum di skill. Isi `scope`
+per fitur dan `bugs` per tiket. Periksa jejak ID pada tabel 63, jumlah sesi
+pada tabel 96, Referensi Kredensial pada tabel 109 dan status pada tabel 221.
+Jangan isi kata sandi. Tabel 28 memerlukan bukti keputusan hanya pada C.
+Kosongkan tanda tangan dan tanggal persetujuan pada A/B. Periksa juga
+klaim di 254–256, 278 dan 280. Cocokkan 41 nomor daftar isi dengan halaman
+hasil. Simpan dua laporan pemeriksaan dan tinjau setiap halaman PDF.
 
 **DOCX asli** menggunakan alur pengisian slot di `skills/uat-doc/SKILL.md`.
 Buat inventaris memakai `scripts/fill_uat_slots.py`. Siapkan hash, mode,

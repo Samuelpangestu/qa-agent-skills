@@ -57,12 +57,32 @@ def required(root):
             and re.search(r"\[(?![ xX]\])[^\]]+\]", node.text or "")}
 
 
+def data_blank(block, run):
+    """Only evidence cells and scope traces can occupy originally blank runs."""
+    return ((block == 25 and run in (6, 7)) or
+            (block == 28 and run in (7, 8, 12, 13, 17, 18)) or
+            (block == 63 and run >= 11 and run % 6 == 5))
+
+
 def apply_values(root, data):
     changes = data["values"]
     if not isinstance(changes, dict) or not changes:
         raise ValueError("supply a nonempty values object")
     if any(not isinstance(v, str) or any(c in v for c in "\r\n\t") for v in changes.values()):
         raise ValueError("use plain single-line text only")
+    if inline.canonical(root) and inline.revised(root):
+        if "scope" in data or "bugs" in data:
+            from uat_contract import prepare_fields
+            fields = {k: node.text if node is not None else None for k, _, node in slots(root)}
+            expected = changes.copy()
+            prepare_fields(data, expected, fields)
+            if any(changes.get(k) != value for k, value in expected.items()
+                   if k.startswith(("63.", "221."))):
+                raise ValueError("table differs from supplied scope or bugs")
+        if data.get("mode") == "C" and not data.get("decision"):
+            raise ValueError("mode C needs a documented decision")
+        inline.extend_tables(root, len({s["feature"] for s in data["scenarios"]}),
+                             len(data.get("bugs", [])))
     positions = {key: (run, node) for key, run, node in slots(root)}
     if changes.keys() - positions.keys():
         raise ValueError("unknown slot ID")
@@ -90,6 +110,14 @@ def apply_values(root, data):
             if (changes.get(f"{selected}.0.0", "").strip() != expected or
                     expected not in changes.get("19.14.0", "")):
                 raise ValueError("decision differs from the cover or section 9.1")
+        if inline.revised(root):
+            # A structural blank may never become an extra narrative or value.
+            for key, (_, node) in positions.items():
+                block, run, _ = map(int, key.split("."))
+                old = node.text if node is not None else None
+                if (not (old or "").strip() and changes.get(key, "").strip()
+                        and not data_blank(block, run)):
+                    raise ValueError("structural blank is not an input field: " + key)
         for key, (_, node) in positions.items():
             if node is not None and node.text == "User Acceptance Testing bertujuan untuk:":
                 if key in changes:
@@ -141,6 +169,18 @@ def fill(source, data, destination):
         raise
 
 
+def wrap_reference(value, limit=23):
+    """Only insert a soft break after an existing separator. Never shorten a path."""
+    segments = []
+    while len(value) > limit:
+        cuts = [m.end() for m in re.finditer(r"[/._:-]", value[:limit])]
+        if not cuts:
+            break  # the width checker still rejects an oversized segment
+        segments.append(value[:cuts[-1]])
+        value = value[cuts[-1]:]
+    return "\u200b".join([*segments, value])
+
+
 def prepare(source, data):
     """Resolve metrics explicitly, before fill. Never silently repair checker inputs."""
     from uat_metrics import metric_values
@@ -156,8 +196,34 @@ def prepare(source, data):
                "286.0.0": "[ ] REJECTED"}
     if any(slots_by_id.get(k) != v for k, v in anchors.items()):
         raise ValueError("unsupported v2 slot layout")
-    updates = metric_values(data["scenarios"], data["mode"], data.get("decision"))
+    revised = slots_by_id.get("218.0.0") == "Log Sesi UAT"
+    updates = metric_values(data["scenarios"], data["mode"], data.get("decision"),
+                            expand_features=revised)
     values = {**data["values"], **updates}
+    if revised:
+        from uat_contract import prepare_fields
+        from lxml import etree
+
+        with ZipFile(source) as package:
+            root = etree.fromstring(package.read(DOCUMENT))
+        inline.extend_tables(root, len({s["feature"] for s in data["scenarios"]}),
+                             len(data.get("bugs", [])))
+        slots_by_id = {key: node.text if node is not None else None
+                       for key, _, node in slots(root)}
+        manifest["required"] = required(root)
+        prepare_fields(data, values, slots_by_id)
+        # Every entry after 6.4 shifted in the field cache. Never import
+        # stale headings from an earlier inventory.
+        for key, title in slots_by_id.items():
+            if (key.startswith("32.") and key.endswith(".0")) or key in ("109.2.0", "218.0.0"):
+                if values.get(key, title or "") != (title or ""):
+                    raise ValueError("stale heading or header at " + key)
+                values[key] = title or ""
+        for i in range(6, 19, 4):
+            key = f"109.{i}.0"
+            ref = values.get(key, "")
+            if ref.lower().startswith("vault:") and "\u200b" not in ref:
+                values[key] = wrap_reference(ref)
     missing = set(manifest["required"]) - values.keys()
     if missing or values.keys() - slots_by_id.keys():
         raise ValueError("missing required slots or unknown slot IDs")
