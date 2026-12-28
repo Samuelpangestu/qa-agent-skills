@@ -694,7 +694,7 @@
     "review_date": "2026-12-14T09:16:15.354Z",
     "review_note_id": 89439,
     "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/585#note_89439",
-    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.0 UNAVAILABLE \u2014 review used core prompt only \u2014 rules/review-checklist/r01-r21-review-policy.md unavailable; 8 rule card(s) unavailable; knowledge index unavailable",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.0 UNAVAILABLE — review used core prompt only — rules/review-checklist/r01-r21-review-policy.md unavailable; 8 rule card(s) unavailable; knowledge index unavailable",
     "review_body_sha256": "ff5ebde29c92555b716900f87082163c8a9e59549f25b1e3b2e22335d83bcb1e",
     "reviewed_sha": "c00e3a59f4e8c1fed4d1b108bc97288392a8ddb4",
     "captured_head_sha": "c00e3a59f4e8c1fed4d1b108bc97288392a8ddb4",
@@ -740,7 +740,7 @@
     "review_date": "2026-12-14T07:57:03.575Z",
     "review_note_id": 89401,
     "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/586#note_89401",
-    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.0 UNAVAILABLE \u2014 review used core prompt only \u2014 rules/review-checklist/r01-r21-review-policy.md unavailable; 8 rule card(s) unavailable; knowledge index unavailable",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.0 UNAVAILABLE — review used core prompt only — rules/review-checklist/r01-r21-review-policy.md unavailable; 8 rule card(s) unavailable; knowledge index unavailable",
     "review_body_sha256": "bd933b9b72db758554e896d8d223119cda1be3e38654343a7d1bccab0a10428a",
     "reviewed_sha": "0cf32d38efeb6678fa757b3483530d2b5f8f4f73",
     "captured_head_sha": "0cf32d38efeb6678fa757b3483530d2b5f8f4f73",
@@ -786,7 +786,7 @@
     "review_date": "2026-12-14T03:58:47.522Z",
     "review_note_id": 89153,
     "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/644#note_89153",
-    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.0 UNAVAILABLE \u2014 review used core prompt only \u2014 rules/review-checklist/r01-r21-review-policy.md unavailable; 8 rule card(s) unavailable; knowledge index unavailable",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.0 UNAVAILABLE — review used core prompt only — rules/review-checklist/r01-r21-review-policy.md unavailable; 8 rule card(s) unavailable; knowledge index unavailable",
     "review_body_sha256": "ae8c29c8c682a03ba0e25e31e45c74e67099cd85c5995aab90e56de026ff60a1",
     "reviewed_sha": "c56746ca6538bc2980166133d8aeffcde26e804f",
     "captured_head_sha": "c56746ca6538bc2980166133d8aeffcde26e804f",
@@ -878,7 +878,7 @@
     "review_date": "2026-12-14T06:18:14.727Z",
     "review_note_id": 89283,
     "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/646#note_89283",
-    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.0 UNAVAILABLE \u2014 review used core prompt only \u2014 rules/review-checklist/r01-r21-review-policy.md unavailable; 8 rule card(s) unavailable; knowledge index unavailable",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.0 UNAVAILABLE — review used core prompt only — rules/review-checklist/r01-r21-review-policy.md unavailable; 8 rule card(s) unavailable; knowledge index unavailable",
     "review_body_sha256": "6fb1d51c01eb8f072fe4687f39c48c6b1554ed6c32d71ce319076ca162c6e379",
     "reviewed_sha": "b7dc362254f7ff3c44f0b26bc2b6be7775ac73f0",
     "captured_head_sha": "b7dc362254f7ff3c44f0b26bc2b6be7775ac73f0",
@@ -2314,6 +2314,53 @@
       "SUGGESTION": {
         "status_verbatim": "> **Status:** 347 code findings",
         "detail_count": 347,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded.",
+    "collection_round": 2
+  },
+  {
+    "mr_number": 786,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-28T04:56:05.453Z",
+    "merged_at": null,
+    "author": "mfathurahman",
+    "blockers": 0,
+    "warnings": 1,
+    "suggestions": 3,
+    "total_findings": 4,
+    "time_to_resolve_hours": null,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/786",
+    "rules_version": "v1.5.21",
+    "rules_available": true,
+    "review_date": "2026-12-28T04:57:20.840Z",
+    "review_note_id": 94059,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/786#note_94059",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.21 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "adb34f5d1b0fa63a7f0917885fc1b52dda8aaf874e268ebd9d75e527cc5be060",
+    "reviewed_sha": "c31d33a98c24b2271fdb0ff20877f0d570c51f44",
+    "captured_head_sha": "8506ef8394c69d031569879c2aa3d2472c2c7384",
+    "review_matches_captured_head": false,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 1 code findings",
+        "detail_count": 1,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 3 code findings",
+        "detail_count": 3,
         "method": "header+details"
       }
     },
