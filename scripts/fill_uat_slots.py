@@ -39,11 +39,14 @@ def inventory(source):
 
     with ZipFile(source) as package:
         root = etree.fromstring(package.read(DOCUMENT))
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    if digest == inline.ORIGINAL:
+        inline.original_slots(root)
     entries = []
     for key, run, node in slots(root):
         entries.append({"id": key, "path": root.getroottree().getpath(run),
                         "text": node.text if node is not None else None})
-    result = {"sha256": hashlib.sha256(source.read_bytes()).hexdigest(), "slots": entries}
+    result = {"sha256": digest, "slots": entries}
     if inline.canonical(root):
         result.update(required=sorted(required(root)), scenario_fields=inline.FIELDS,
                       generated_blocks=list(range(*inline.bounds(root))))
@@ -68,6 +71,8 @@ def apply_values(root, data):
     changes = data["values"]
     if not isinstance(changes, dict) or not changes:
         raise ValueError("supply a nonempty values object")
+    if data.get("sha256") == inline.ORIGINAL and "219.0.0" in changes:
+        inline.original_slots(root)
     if any(not isinstance(v, str) or any(c in v for c in "\r\n\t") for v in changes.values()):
         raise ValueError("use plain single-line text only")
     if inline.canonical(root) and inline.revised(root):
@@ -111,6 +116,13 @@ def apply_values(root, data):
                     expected not in changes.get("19.14.0", "")):
                 raise ValueError("decision differs from the cover or section 9.1")
         if inline.revised(root):
+            # Column names are fixed. The only authorized rename in
+            # the original has already been bound by original_slots.
+            headers = {id(r) for table in root.find(W+"body") if table.tag == W+"tbl"
+                       for tr in table.findall(W+"tr")[:1] for r in tr.iter(W+"r")}
+            for key, (run, node) in positions.items():
+                if id(run) in headers and key in changes and changes[key] != ((node.text or "") if node is not None else ""):
+                    raise ValueError("immutable table header: " + key)
             # A structural blank may never become an extra narrative or value.
             for key, (_, node) in positions.items():
                 block, run, _ = map(int, key.split("."))
@@ -135,6 +147,24 @@ def apply_values(root, data):
         node.text = value
 
 
+def serialize_body(raw, tree, digest):
+    """Retain lexical XML conventions outside authorized slots on both known masters."""
+    from lxml import etree
+
+    xml = etree.tostring(tree, encoding="UTF-8")
+    if digest not in (inline.ORIGINAL, inline.FIXED):
+        return etree.tostring(tree, encoding="UTF-8", xml_declaration=True, standalone=True)
+    prefix = raw[:raw.index(b"<w:document")]
+    def restore(content):
+        if digest == inline.ORIGINAL:
+            content = content.replace(b'"Heading 1,1,Heading 2,2,Heading 3,3,"</w:instrText>',
+                                      b'&quot;Heading 1,1,Heading 2,2,Heading 3,3,&quot;</w:instrText>')
+        return prefix + content
+    if restore(etree.tostring(etree.fromstring(raw), encoding="UTF-8")) != raw:
+        raise ValueError("unrecognized XML serialization, preserve original bytes")
+    return restore(xml)
+
+
 def fill(source, data, destination):
     from lxml import etree
     from check_uat_doc import check_docx, text_only_findings
@@ -153,8 +183,7 @@ def fill(source, data, destination):
         with ZipFile(destination, "w") as z:
             for item, value in parts:
                 if item.filename == DOCUMENT:
-                    value = etree.tostring(root, encoding="UTF-8", xml_declaration=True,
-                                           standalone=True)
+                    value = serialize_body(value, root, data["sha256"])
                 z.writestr(item, value)
         warnings = []
         issues = (check_docx(destination, template=source, template_defects=warnings) if canonical
@@ -173,7 +202,7 @@ def wrap_reference(value, limit=23):
     """Only insert a soft break after an existing separator. Never shorten a path."""
     segments = []
     while len(value) > limit:
-        cuts = [m.end() for m in re.finditer(r"[/._:-]", value[:limit])]
+        cuts = [m.end() for m in re.finditer(r"[/@._:-]", value[:limit])]
         if not cuts:
             break  # the width checker still rejects an oversized segment
         segments.append(value[:cuts[-1]])
@@ -206,6 +235,8 @@ def prepare(source, data):
 
         with ZipFile(source) as package:
             root = etree.fromstring(package.read(DOCUMENT))
+        if manifest["sha256"] == inline.ORIGINAL:
+            inline.original_slots(root)
         inline.extend_tables(root, len({s["feature"] for s in data["scenarios"]}),
                              len(data.get("bugs", [])))
         slots_by_id = {key: node.text if node is not None else None
@@ -219,11 +250,24 @@ def prepare(source, data):
                 if values.get(key, title or "") != (title or ""):
                     raise ValueError("stale heading or header at " + key)
                 values[key] = title or ""
-        for i in range(6, 19, 4):
-            key = f"109.{i}.0"
-            ref = values.get(key, "")
-            if ref.lower().startswith("vault:") and "\u200b" not in ref:
-                values[key] = wrap_reference(ref)
+        for key, value in list(values.items()):
+            block, run, _ = map(int, key.split("."))
+            original = manifest["sha256"] == inline.ORIGINAL
+            if block == 109 and run >= 4 and run % 4 in (1, 2):
+                limit = 8 if original else 18
+            elif block == 362 and run >= 4 and run % 4 == 2:
+                limit = 5 if original else 16
+            elif key == "334.1.0" and re.fullmatch(r"[A-Za-z0-9_-]{32,}", value):
+                values[key] = "\u200b".join(value[j:j+8] for j in range(0, len(value), 8))
+                continue
+            else:
+                continue
+            if not any(c.isspace() for c in value):
+                clean = value.replace("\u200b", "")
+                if len(clean) > limit:
+                    # A proportional renderer may wrap earlier than the
+                    # length estimate. Mark every legal break, never cut IDs.
+                    values[key] = re.sub(r"(?<=[/@._:-])(?=.)", "\u200b", clean)
     missing = set(manifest["required"]) - values.keys()
     if missing or values.keys() - slots_by_id.keys():
         raise ValueError("missing required slots or unknown slot IDs")

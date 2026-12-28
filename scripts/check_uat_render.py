@@ -308,16 +308,50 @@ def toc_updates(pages, values):
     return updates
 
 
-def flow_checks(pages):
+def split_labels(pages):
+    """Find fragments inside the same column, even in the reference PDF."""
+    labels = {"N": "o", "Priorita": "s", "Tracebi": "lity", "Faile": "d",
+              "Mediu": "m", "Feasibilit": "y", "Probabilita": "s", "Dampa": "k"}
+    results = []
+    for n, (lines, rules) in enumerate(pages, 1):
+        if n < 7 or not rules:
+            continue
+        for y, x, right, word in lines:
+            if word not in labels:
+                continue
+            options = [(n, z, a, b, t) for z, a, b, t in lines if 5 < z-y < 24]
+            if n < len(pages) and y > BOTTOM-48:
+                options.extend((n+1, z, a, b, t) for z, a, b, t in pages[n][0] if z < TOP+35)
+            for page, _, left, end, text in options:
+                if text == labels[word] and (abs(left-x) <= TOL or abs(left+end-x-right) <= 2*TOL):
+                    results.append(("SPLIT_CELL_WORD", n, page, word+text, x))
+                    break
+    return results
+
+
+def flow_checks(pages, values=None):
     """Flag content that has lost its table, condition or heading across a page."""
     issues = []
     pic_page = None
+    deadline_page = None
+    tails = {"Must be resolved before release", "Can be resolved post-release dengan monitoring"}
+    for n in (270, 275):
+        value = (values or {}).get(f"{n}.0.0", "").strip()
+        if value not in ("", "—", "Tidak berlaku"):
+            tails.add(" ".join(value.split()))
     for n, (lines, rules) in enumerate(pages, 1):
         if n < 7 or not lines:
             continue
         if rules and lines[-1][0] < TOP + 100 and n < len(pages):
             issues.append(("TABLE_FRAGMENT", n))
         for y, x, _, value in lines:
+            if (value in ("Jenis Device", "Screen Resolution", "Versi OS", "Model")
+                    and rules and lines[-1][0] - y < 22 and n < len(pages)
+                    and any(v.startswith(("Desktop", "Mobile")) for _, _, _, v in pages[n][0][:8])):
+                issues.append(("ORPHAN_TABLE_HEADER", n))
+            if n < len(pages) and value in ("Notes/Comments:", "Actual Result:", "Expected Result:",
+                                             "Langkah Test:", "Business Flow:", "Evidence:") and y == lines[-1][0]:
+                issues.append(("ORPHAN_LABEL", n))
             if value in ("Software", "Hardware", "Issue", "Scenario ID", "Bug ID"):
                 # A header at the bottom has no data row beneath it.
                 if lines[-1][0] - y < 5 and rules and value != "Scenario ID":
@@ -328,9 +362,29 @@ def flow_checks(pages):
                 if pic_page and n != pic_page:
                     issues.append(("SPLIT_CONDITION", pic_page, n))
                 pic_page = None
+                deadline_page = n
+            if value in tails:
+                if deadline_page and n != deadline_page:
+                    issues.append(("SPLIT_CONDITION", deadline_page, n))
+                deadline_page = None
             if re.match(r"X[A-Z]", value) and 140 < x < 148:
                 issues.append(("CHECKBOX_SPACING", n))
     return sorted(set(issues))
+
+
+def flow_evidence(filled, pages, findings, bands):
+    """Keep strict findings intact. Measure comparable anchors to explain drift."""
+    details = []
+    for n, (lines, rules) in enumerate(pages, 1):
+        for y, x, _, value in lines:
+            if re.match(r"Scenario #\d+:", value):
+                border = next((r for r in rules if r[0] > y), None)
+                details.append(dict(page=n, left=x, top_border=border))
+    return dict(page_count=len(pages), strict_count=len(findings), scenario_positions=details,
+                running_pages=len(filled)-1, running_errors=bands,
+                fragments=[dict(page=i+1, lines=len(lines), borders=rules)
+                           for i, (lines, rules) in enumerate(pages)
+                           if ("TABLE_FRAGMENT", i+1) in findings])
 
 
 def toc_mismatches(pages, values):
@@ -373,6 +427,7 @@ def main(argv):
         import pymupdf
         with pymupdf.open(argv[0]) as source, pymupdf.open(argv[1]) as filled:
             pages = list(map(measure, filled))
+            reference = list(map(measure, source))
             scenarios = None
             if len(argv) == 3:
                 with open(argv[2], encoding="utf-8") as f:
@@ -380,14 +435,17 @@ def main(argv):
                     scenarios = data["scenarios"]
                 if not isinstance(scenarios, list) or not scenarios:
                     raise ValueError("expected nonempty scenario inventory")
-            result = compare(scan(map(measure, source)), scan(pages),
+            result = compare(scan(reference), scan(pages),
                              len(scenarios) if scenarios else None)
             if scenarios:
                 result["findings"].extend(scenario_checks(pages, scenarios))
-                result["findings"].extend(all_bands(source, filled))
+                bands = all_bands(source, filled)
+                result["findings"].extend(bands)
                 values = data.get("values", {})
                 result["findings"].extend(table_token_checks(pages, values))
-                result["findings"].extend(flow_checks(pages))
+                result["findings"].extend(flow_checks(pages, values))
+                result["findings"].extend(split_labels(pages))
+                result["template_findings"].extend(split_labels(reference))
                 if any("Log Sesi UAT" in v for lines, _ in pages[6:] for _, _, _, v in lines):
                     errors, count, printed = toc_mismatches(pages, values)
                     result["toc"] = dict(entries=count, printed=printed, mismatches=errors,
@@ -397,6 +455,8 @@ def main(argv):
                         result["findings"].append(("STALE_TOC", len(errors)))
             issues, result["positions"] = page_checks(source, filled)
             result["findings"].extend(issues)
+            if scenarios:
+                result["evidence"] = flow_evidence(filled, pages, result["findings"], bands)
     except (ImportError, ValueError, OSError, RuntimeError, KeyError, TypeError, IndexError) as exc:
         print(f"Render check unavailable: {exc}", file=sys.stderr)
         return 2

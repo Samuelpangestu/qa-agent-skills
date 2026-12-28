@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate from a read-only 965-slot master. Keep both audit reports on disk.
+"""Generate from a read-only Word master. Keep both audit reports on disk.
 
 python3 scripts/generate_uat_report.py template.docx draft.json NEW_DIRECTORY
 Exit 1 means findings requiring review, 2 means incomplete validation.
@@ -12,12 +12,10 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-
 import check_uat_render as render
 from check_uat_doc import check_docx
 from fill_uat_slots import fill, inventory, prepare
-
-MASTER = "9c1b62465afc3d646f64274b9f2683987e700036ecb451ea2b8ddf1706c11459"
+from uat_inline import FIXED, ORIGINAL
 
 
 def write_json(path, data):
@@ -37,8 +35,8 @@ def generate(master, draft, out):
     import pymupdf
 
     manifest = inventory(master)
-    if manifest["sha256"] != MASTER or len(manifest["slots"]) != 965:
-        raise ValueError("expected a fresh copy of the fixed 965-slot Word master")
+    if manifest["sha256"] not in (ORIGINAL, FIXED):
+        raise ValueError("expected a fresh copy of the pinned original or fixed Word master")
     data = prepare(master, json.loads(draft.read_text(encoding="utf-8")))
     out.mkdir(parents=True, exist_ok=False)
     write_json(out / "inventory.json", manifest)

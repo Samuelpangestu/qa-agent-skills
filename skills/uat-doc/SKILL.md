@@ -2,7 +2,7 @@
 name: uat-doc
 description: Generate User Acceptance Test (UAT) documentation (pre-execution plan, execution results, or final acceptance report) from the 03_UAT_REPORT v2 template, with acceptance-criteria traceability, reconciled metrics, and a stakeholder decision the agent only recommends.
 version: 1.2.11
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: awaiting Samuel revalidation
 priority: P2
 ---
@@ -48,12 +48,24 @@ Not for QATM scenarios (`qatm-content-generator`), Test Plans
 
 ## Supplied Word v2 original
 
-Use a **fresh local copy** of the fixed v1.2.10 Word master, SHA-256
-`9c1b62465afc3d646f64274b9f2683987e700036ecb451ea2b8ddf1706c11459`.
-Use the scripts from the same revision as this skill. The unmodified
-legacy original is a branding comparator only. It lacks the revised
-credential header and session section. Never edit Drive, rebuild the
-master, post private artifacts or open evidence links to fill slots.
+Use a **fresh local copy of the requested master**. Verify the SHA-256
+of the source and copy before generation. Never switch masters to reach a
+page target. Keep the original, Drive and existing reports untouched.
+
+| Source | SHA-256 | Slot inventory |
+|---|---|---|
+| Original | `cf22433595c8e3f7865da3d032a2d66c14619a3d67d8f28cea5ebb045d2f233f` | 965 raw, 968 after binding the repeated TOC row |
+| Fixed v1.2.10 copy | `9c1b62465afc3d646f64274b9f2683987e700036ecb451ea2b8ddf1706c11459` | 965 with 6.5 already present |
+
+For the original, the generator binds the continuation slot to the
+contextual 6.4 heading and its TOC row for 6.5, assigns a unique bookmark
+and fills the existing log and recommendation runs. It supplies the
+required header `Referensi Kredensial`. Keep all original grids, labels,
+spacing and breaks. A template comparison with the fixed copy cannot
+certify the original. Re-inventory on every run and omit all `32.*` from
+draft values. The TOC slot IDs differ. Record any source constraint, such
+as a static word splitting across lines, and stop delivery until resolved.
+Do not edit Drive or open evidence links to fill slots.
 The agent supplies content only. Preserve positions, styles, sizes,
 alignment, margins, grids, breaks, logo, headers and footers.
 
@@ -126,7 +138,7 @@ It calls the executable
 reference in `scripts/uat_metrics.py`. Give it a source-backed draft with
 `sha256`, `mode`, `values` and all `scenarios`. Only mode C adds
 `"decision": "REJECTED"` for example, from the documented final
-decision. A recommendation never supplies this key. The revised v2
+decision. A recommendation never supplies this key. The fixed v1.2.10
 inventory has 965 slots, including 224 required replacements. In a full
 map, 925 original slots include 41 cached TOC numbers. One mode slot and
 39 slots in blocks 190–217 are generated. Additional rows use new IDs. Do not copy 965 entries blindly. Empty structural
@@ -238,8 +250,34 @@ all three in 6.4. The active result is `1/2`, `50.0%`, execution `2/2`,
   use 3/3 plus a documented residual Low issue. For CONDITIONAL, give the
   affected ticket or case and action at 267, `PIC: QA dummy` at 268 and
   `Target: 25-12-2026` at 269. Repeat at 272–274 if needed. Mark each
-  inactive triplet `Tidak berlaku`. For REJECTED give a real action,
+  inactive group of four lines `Tidak berlaku`. For REJECTED give a real action,
   owner, DD-MM-YYYY and priority in 295 in addition to the reason.
+
+### Reconcile each source before rendering
+
+- Use a calendar date in `22.5.0`. The team belongs in `22.7.0`.
+  `19.8.0` shows the full period, e.g. `08-12-2026 s/d 11-12-2026`.
+  Match the endpoints in `96.3.0` and `96.5.0`. Each tested or blocked ID
+  must have a session on its test date with its tester within that period.
+  In A prefix both date and duration with `Rencana` or `Belum`.
+- Select exactly one of `[x] Ya [ ] Tidak` and `[ ] Ya [x] Tidak` in
+  `99.9.0` from the test network requirements. Cross-check participant
+  names by role between tables 58 and 28. Never reuse sample names.
+- Mark 160 only after execution with zero open Critical bugs. Mark 168
+  only for a recorded APPROVED or CONDITIONAL decision. For REJECTED
+  use neutral wording such as `Keputusan tercatat di halaman 2.` at 251.
+  Reconcile closed Low issues at 177 with section 7. Use `Belum dinilai`
+  in A. Clear the fourth line of each unused condition (270 and 275) too.
+- In every narrative, including `291.0.0`, use the same numerator and
+  denominator as 6.1. With 30 PASS, 3 FAIL, 1 BLOCKED, 1 Not Executed
+  and 1 approved exclusion, write `Pass rate 30/35` (85.7%), with
+  execution 33/35 (94.3%). Preserve a rejected decision. 0/0 is N/A.
+- For a large dummy, author a distinct business situation, action and
+  observable expected outcome for each requirement. Vary steps to match
+  the case. Reject generic steps repeated with new numeric suffixes.
+  Test long email, account locator, URL, hash and ID fields. Verify every
+  original character after removing generated U+200B break opportunities.
+  Preserve an independent source ledger for comparison.
 
 ### Word data contract for 1.2.11
 
@@ -247,7 +285,7 @@ all three in 6.4. The active result is `1/2`, `50.0%`, execution `2/2`,
   values. Use an approved `vault:path` or `Test Data 1`. Preparation
   may add U+200B at separators of a long vault locator. Recover the
   exact input by stripping only that character. Keep email and IDs
-  whole. Check URLs and hashes in the PDF. If one cannot fit, request
+  reversible. Use only supported separators for breaks in addresses. Inspect URLs and hashes in the PDF. If one cannot fit, request
   a supported short locator or a template revision. Never truncate.
 - Put one dated entry per session in `219.0.0`, for example
   `10-12-2026 · S1 · QA dummy · UAT-001, UAT-003`. Join multiple
@@ -356,6 +394,14 @@ python3 scripts/check_uat_render.py NEW_DIRECTORY/template.pdf NEW_DIRECTORY/out
    identical. Request a decision on pagination when input-only fixes
    cannot resolve the conflict. Leave final validation to Samuel.
 
+Retain raw 2 pt differences. Check every displaced border against the
+same table using x, width and the actual row. Compare header pixels with
+the page counter masked and validate every counter separately. Inspect
+the first and last row on each page, including Hardware, section 8.2
+and the line following a condition deadline. A lone row of dashes is a
+fragment. A split static header is a source defect even if present on
+the master. Never silently suppress findings on a longer report.
+
 ### Independent retest
 
 First run the five small variants (Approved, Conditional, Rejected, plan,
@@ -409,7 +455,7 @@ Front matter (H2): `INFORMASI DOKUMEN`, `HISTORY PERUBAHAN`,
     10.3 Test Evidence, 10.4 Approval Document, 10.5 Referensi PRD,
     10.6 Informasi Kontak
 
-For Word use the fixed local master described above. The generator
+For Word use the selected pinned local master described above. The generator
 verifies the copy and fills its text runs. Keep the existing source
 headings, order, tables and styles. Never use an earlier output as input.
 

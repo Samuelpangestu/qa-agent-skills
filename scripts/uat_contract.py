@@ -178,6 +178,19 @@ def inspect_report(root, mode, records, bugs, recommendation):
                         or any(re.search(r"https?://", inline.text(g[-6])+inline.text(g[-5]))
                                for g in inline.blocks(root))):
         add("MODE_A_HAS_RESULTS", "no completed execution, approval or evidence in A")
+    problems.extend(timeline_findings(blocks, records, fields[219], mode))
+    problems.extend(narrative_findings(fields, decision, recommendation, records, bugs, mode))
+    if rows(blocks[99])[-1][-1] not in ("[x] Ya [ ] Tidak", "[ ] Ya [x] Tidak"):
+        add("VPN_CHOICE", "state the test network requirement in 3.2")
+    members = {r[0]: r[1] for r in rows(blocks[58])}
+    if any(r[0] in members and members[r[0]] != r[1] for r in rows(blocks[28])):
+        add("PARTICIPANT_CONFLICT", "reconcile named signers and participants by role")
+    if mode != "A" and (fields[160].startswith("[x]") != (not critical)):
+        add("BLOCKER_MARK", "match the zero Critical mark to open issues")
+    if len(scenarios) >= 30:
+        flows = {tuple(inline.text(p) for p in g[4:7]) for g in inline.blocks(root)}
+        if len(flows) <= len({s["feature"] for s in scenarios}):
+            add("REPEATED_FLOW", "review repeated flows in the large retest against each source case")
     choices = {recommendation, decision}
     if choices & {"APPROVED", "CONDITIONAL"}:
         if (not active or passed * 100 < active * 95 or critical or
@@ -201,4 +214,68 @@ def inspect_report(root, mode, records, bugs, recommendation):
         if not any(len(r) == 5 and all(map(inline.plain, r[1:])) and valid_date(r[3])
                    for r in rows(blocks[295])):
             add("RETEST_ACTION", "rejection requires an action, PIC, date and priority")
+    return problems
+
+
+def timeline_findings(blocks, records, log, mode):
+    """Read dates from Word rows. A list of matching IDs alone is insufficient."""
+    problems = []
+    history = rows(blocks[22])
+    if not history or any(len(row) != 4 or not valid_date(row[1]) for row in history):
+        problems.append(("HISTORY_DATE", "use a real DD-MM-YYYY in each history date cell"))
+    dates = rows(blocks[96])
+    if len(dates) < 2 or not dates[0] or not dates[1]:
+        return problems + [("UAT_PERIOD", "missing schedule rows")]
+    start, finish = dates[0][-1], dates[1][-1]
+    cover = [inline.text(c).strip() for c in blocks[19].iter(inline.W+"tc")]
+    if not valid_date(start) or not valid_date(finish):
+        return problems + [("UAT_PERIOD", "missing start or end date in 3.1")]
+
+    def day(value):
+        return datetime.strptime(value, "%d-%m-%Y")
+
+    if (day(start) > day(finish) or not any(start in t and finish in t for t in cover)):
+        problems.append(("UAT_PERIOD", "cover and 3.1 must show the same complete period"))
+    sessions = defaultdict(set)
+    for entry in log.split(" | "):
+        parts = entry.split(" · ")
+        if len(parts) != 4:
+            continue
+        date, _, tester, ids = parts
+        if not valid_date(date) or not day(start) <= day(date) <= day(finish):
+            problems.append(("SESSION_PERIOD", "session outside the period in 3.1"))
+        for key in ids.split(","):
+            sessions[key.strip()].add((date, tester))
+    for r in records:
+        if r["status"] == "Not Executed":
+            if mode == "A" and any(not r[key].startswith(("Rencana", "Belum"))
+                                   for key in ("date", "duration")):
+                problems.append(("PLAN_AS_ACTUAL", "label planned dates and durations in 6.4"))
+        elif (r["date"], r["tester"]) not in sessions[r["id"]]:
+            problems.append(("SESSION_DETAIL", "match ID, test date and tester in 6.4 and 6.5"))
+    return problems
+
+
+def narrative_findings(fields, decision, recommendation, records, bugs, mode):
+    """Check inactive branches and free-text claims separately from 6.1."""
+    problems = []
+    passed = sum(r["status"] == "PASS" for r in records)
+    total = len(records)
+    for n in (248, 249, 250, 251, 284, 289, 291):
+        for a, b in re.findall(r"(?i)\b(?:pass\s*rate|tingkat kelulusan)\s*[:=]?\s*(\d+)\s*/\s*(\d+)", fields[n]):
+            if mode == "A" or not total or (int(a), int(b)) != (passed, total):
+                problems.append(("PASS_FRACTION", f"reconcile {n} with 6.4, including pending IDs"))
+    released = decision in ("APPROVED", "CONDITIONAL")
+    if (fields[168].startswith("[x]") != released or
+            (not released and re.search(r"(?i)approval obtained|disetujui|approved", fields[251]))):
+        problems.append(("APPROVAL_CLAIM", "reconcile the exit mark and section 9 with page 2"))
+    closed = sum(row[1].lower() == "low" and row[2].lower() in ("resolved", "closed")
+                 for row in bugs.values())
+    claim = re.search(r"(?i)\b(\d+) bugs? low (?:tertutup|closed)", fields[177])
+    if claim and (int(claim[1]) != closed or mode == "A"):
+        problems.append(("LOW_BUG_COUNT", "compare the Low closure claim with actual issues"))
+    for n in (267, 272):
+        if ("CONDITIONAL" not in (decision, recommendation) or fields[n] in ("Tidak berlaku", "—")):
+            if fields[n+3] not in ("Tidak berlaku", "—"):
+                problems.append(("CONDITION_TAIL", f"clear the inactive release obligation at {n+3}"))
     return problems

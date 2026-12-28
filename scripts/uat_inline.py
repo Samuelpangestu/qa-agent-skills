@@ -6,6 +6,8 @@ from itertools import count
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 PID = "{http://schemas.microsoft.com/office/word/2010/wordml}paraId"
+ORIGINAL = "cf22433595c8e3f7865da3d032a2d66c14619a3d67d8f28cea5ebb045d2f233f"
+FIXED = "9c1b62465afc3d646f64274b9f2683987e700036ecb451ea2b8ddf1706c11459"
 STUB = "[Struktur sama dengan Scenario #1]"
 COLUMNS = ("id", "feature", "priority", "tester", "date", "duration", "status")
 FIELDS = (*COLUMNS, "title", "given", "when", "then", "expected", "actual",
@@ -109,8 +111,50 @@ def extend_tables(root, features, bugs):
             table.insert(pos+n, row)
 
 
+def original_slots(root):
+    """Resolve the continuation in the original. Keep its own grid and spacing.
+
+    Clone the last section-6 heading and matching TOC row. Bind a fresh
+    bookmark so the TOC link cannot jump back to 6.4. Use the existing
+    adjacent blank runs for log text and recommendation.
+    """
+    body = root.find(W + "body")
+    if (len(body) != 370 or text(body[218]) != STUB or text(body[189]) != "Detail Hasil Testing"
+            or not text(body[216]).startswith("Scenario #2:") or text(body[219]) or text(body[244])):
+        raise ValueError("unrecognised continuation in Word original")
+    heading = deepcopy(body[189])
+    heading.set(PID, "70000001")
+    anchor = "_UAT_session_log"
+    start = heading.find(W + "bookmarkStart")
+    old = start.get(W + "name")
+    start.set(W + "name", anchor)
+    start.set(W + "id", "44")
+    heading.find(W + "bookmarkEnd").set(W + "id", "44")
+    next(heading.iter(W + "t")).text = "Log Sesi UAT"
+    entries = [(parent, r) for parent in body[32].iter() for r in parent
+               if r.tag == W + "p" and any(a.get(W+"anchor") == old for a in r.iter(W+"hyperlink"))]
+    if len(entries) != 1:
+        raise ValueError("missing contextual TOC reference for 6.4")
+    parent, row = entries[0]
+    clone = deepcopy(row)
+    clone.set(PID, "70000002")
+    next(clone.iter(W + "hyperlink")).set(W + "anchor", anchor)
+    next(clone.iter(W + "t")).text = "6.5. Log Sesi UAT"
+    parent.insert(list(parent).index(row)+1, clone)
+    body[216] = deepcopy(body[218])
+    body[218] = heading
+    for n, label in ((219, "[Log sesi]"), (244, "[Rekomendasi QA]")):
+        run = body[n].find(W+"r")
+        t = run.makeelement(W+"t", {})
+        t.text = label
+        run.append(t)
+    list(body[109].iter(W+"t"))[2].text = "Referensi Kredensial"
+
+
 def align_template(source, actual):
     if canonical(source):
+        if not revised(source) and any(text(p) == "Log Sesi UAT" for p in actual.find(W+"body")):
+            original_slots(source)
         groups = list(blocks(actual))
         if revised(source):
             features = {list(g[1].iter(W + "t"))[3].text for g in groups

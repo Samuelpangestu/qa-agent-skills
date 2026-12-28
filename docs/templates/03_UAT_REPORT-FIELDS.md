@@ -9,7 +9,20 @@ konten tambahan (traceability AC, skenario, statistik bug, rekomendasi/
 syarat/dissent) ditulis sebagai blok berlabel tebal/tabel di bawah heading
 yang sudah ada. Validasi mekanis: `scripts/check_uat_doc.py`.
 
-Untuk master Word tetap 965 slot, jalankan
+Gunakan salinan yang diminta dan catat hash sebelum mengisi. Ori memiliki
+40 entri daftar isi dan 965 slot mentah. Generator menyalin baris 6.4
+untuk 6.5 sehingga inventaris kerja memiliki 968 slot. Master revisi
+memiliki 41 entri dan 965 slot. Inventaris kedua acuan tidak dapat
+dipertukarkan. Jangan mengisi slot 32 secara manual.
+
+Gunakan tanggal pada 22.5.0, nama tim pada 22.7.0, periode lengkap pada
+19.8.0 dan pilihan VPN pada 99.9.0. Tanggal, penguji dan ID di 6.4 harus
+cocok dengan log 6.5. Cocokkan tanda 160 dan 168, klaim bug Low di 177,
+status persetujuan di 251, syarat 267–270 dan 272–275, serta penyebut
+tingkat kelulusan pada alasan di 291 dengan bukti. Laporkan pecahan
+label statis dan baris yang terpisah meski berasal dari acuan.
+
+Untuk menghasilkan laporan jalankan
 `python3 scripts/generate_uat_report.py template.docx draft.json HASIL_BARU`.
 Gunakan salinan lokal dengan hash yang tercantum di skill. Isi `scope`
 per fitur dan `bugs` per tiket. Periksa jejak ID pada tabel 63, jumlah sesi

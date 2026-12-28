@@ -2131,6 +2131,9 @@ def check_docx(path, template=None, format_exceptions=None, inputs=None,
     order = _docx_template_account_order(template) if template else None
     source = _docx_document_root(template) if template else None
     canonical = source is not None and inline.canonical(source)
+    if (canonical and hashlib.sha256(Path(template).read_bytes()).hexdigest() == inline.ORIGINAL
+            and any(inline.text(p) == "Log Sesi UAT" for p in _docx_document_root(path).find(inline.W+"body"))):
+        inline.original_slots(source)
     expanded = not canonical and format_exceptions and _exceptions_count(format_exceptions)
     strict = text_only_findings(path, template) if template and not expanded else []
     verified = canonical and not strict and not format_exceptions
@@ -2140,7 +2143,7 @@ def check_docx(path, template=None, format_exceptions=None, inputs=None,
                 inline.text(p) == "Log Sesi UAT" for p in actual.find(inline.W+"body")):
             strict.append(("SESSION_LOG", "the master requires a dedicated 6.5 log"))
     if inputs is not None:
-        from fill_uat_slots import apply_values, slots
+        from fill_uat_slots import apply_values, serialize_body, slots
         if canonical and inline.revised(source):
             numbers = [key for key, _, _ in slots(source)
                        if key.startswith("32.") and key.endswith(".1")]
@@ -2154,6 +2157,14 @@ def check_docx(path, template=None, format_exceptions=None, inputs=None,
                 raise ValueError
             replay = _docx_document_root(template)
             apply_values(replay, inputs)
+            if inputs["sha256"] in (inline.ORIGINAL, inline.FIXED):
+                from lxml import etree
+                with zipfile.ZipFile(template) as z, zipfile.ZipFile(path) as filled:
+                    raw = z.read("word/document.xml")
+                    tree = etree.fromstring(raw)
+                    apply_values(tree, inputs)
+                    if serialize_body(raw, tree, inputs["sha256"]) != filled.read("word/document.xml"):
+                        strict.append(("XML_BYTE_DRIFT", "Word XML differs from exact source replay"))
             if [t.text or "" for t in replay.iter(inline.W + "t")] != [
                     t.text or "" for t in actual.iter(inline.W + "t")]:
                 strict.append(("INPUT_MISMATCH", "compare every slot and scenario in source order"))

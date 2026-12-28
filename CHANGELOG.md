@@ -2,6 +2,7 @@
 
 ## Unreleased — uat-doc v1.2.11 (awaiting Samuel revalidation)
 
+- Independent review of the December 24 v1.2.11 retest rejected all five reports and the 36-case dummy. Check history, period, tester, narrative fractions, approval claims, issue closures and split content. Reconcile exact XML replay from the selected master. Original-grid defects remain under review.
 - The independent review rejected all five v1.2.10 samples despite clean DOCX checks. The earlier validation entry is historical.
 - Generate from the fixed master with contextual row and scenario copies. Refresh 41 TOC fields using the rendered headings and compare printed numbers.
 - Reconcile scope, sessions, open bugs, conditions, actions and stakeholder evidence. Report split content and layout differences separately from package identity.
