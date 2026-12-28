@@ -1,0 +1,3066 @@
+[
+ {
+  "mr": "281!458",
+  "severity": "BLOCKER",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Konkatenasi DELETE+escaped di 3 Steps, melanggar R26 parameterized wajib",
+  "summary": "[SECURITY] SQL Injection via String Concatenation - `KmsKnowledgeAuthoringSteps.java:365`, `KmsKnowledgeReviewSteps.java:540`, `KmsKnowledgeSupportingSteps.java:582`"
+ },
+ {
+  "mr": "281!458",
+  "severity": "BLOCKER",
+  "idx": 2,
+  "verdict": "FP",
+  "reason": "Duplikat BLOCKER idx1, sink sama KmsKnowledgeAuthoringSteps.java:365",
+  "summary": "[R26] Dynamic SQL reaches a query execution sink"
+ },
+ {
+  "mr": "281!458",
+  "severity": "BLOCKER",
+  "idx": 3,
+  "verdict": "TP",
+  "reason": "DELETE kms_views konkatenasi escaped KmsKnowledgeAuthoringSteps.java:366, melanggar R26",
+  "summary": "[R26] Dynamic SQL reaches a query execution sink"
+ },
+ {
+  "mr": "281!458",
+  "severity": "BLOCKER",
+  "idx": 4,
+  "verdict": "TP",
+  "reason": "DELETE dwh_kms_knowledge_views konkatenasi escaped KmsKnowledgeAuthoringSteps.java:367, melanggar R26",
+  "summary": "[R26] Dynamic SQL reaches a query execution sink"
+ },
+ {
+  "mr": "281!458",
+  "severity": "BLOCKER",
+  "idx": 5,
+  "verdict": "TP",
+  "reason": "DELETE kms_knowledge konkatenasi escaped KmsKnowledgeAuthoringSteps.java:368, melanggar R26",
+  "summary": "[R26] Dynamic SQL reaches a query execution sink"
+ },
+ {
+  "mr": "281!458",
+  "severity": "BLOCKER",
+  "idx": 6,
+  "verdict": "FP",
+  "reason": "Duplikat BLOCKER idx1, sink sama KmsKnowledgeReviewSteps.java:540",
+  "summary": "[R26] Dynamic SQL reaches a query execution sink"
+ },
+ {
+  "mr": "281!458",
+  "severity": "BLOCKER",
+  "idx": 7,
+  "verdict": "TP",
+  "reason": "DELETE kms_views konkatenasi escaped KmsKnowledgeReviewSteps.java:541, melanggar R26",
+  "summary": "[R26] Dynamic SQL reaches a query execution sink"
+ },
+ {
+  "mr": "281!458",
+  "severity": "BLOCKER",
+  "idx": 8,
+  "verdict": "TP",
+  "reason": "DELETE dwh_kms_knowledge_views konkatenasi escaped KmsKnowledgeReviewSteps.java:542, melanggar R26",
+  "summary": "[R26] Dynamic SQL reaches a query execution sink"
+ },
+ {
+  "mr": "281!458",
+  "severity": "BLOCKER",
+  "idx": 9,
+  "verdict": "TP",
+  "reason": "DELETE kms_knowledge konkatenasi escaped KmsKnowledgeReviewSteps.java:543, melanggar R26",
+  "summary": "[R26] Dynamic SQL reaches a query execution sink"
+ },
+ {
+  "mr": "281!458",
+  "severity": "BLOCKER",
+  "idx": 10,
+  "verdict": "FP",
+  "reason": "Duplikat BLOCKER idx1, sink sama KmsKnowledgeSupportingSteps.java:582",
+  "summary": "[R26] Dynamic SQL reaches a query execution sink"
+ },
+ {
+  "mr": "281!458",
+  "severity": "BLOCKER",
+  "idx": 11,
+  "verdict": "TP",
+  "reason": "DELETE kms_views konkatenasi escaped KmsKnowledgeSupportingSteps.java:583, melanggar R26",
+  "summary": "[R26] Dynamic SQL reaches a query execution sink"
+ },
+ {
+  "mr": "281!458",
+  "severity": "BLOCKER",
+  "idx": 12,
+  "verdict": "TP",
+  "reason": "DELETE dwh_kms_knowledge_views konkatenasi escaped KmsKnowledgeSupportingSteps.java:584, melanggar R26",
+  "summary": "[R26] Dynamic SQL reaches a query execution sink"
+ },
+ {
+  "mr": "281!458",
+  "severity": "BLOCKER",
+  "idx": 13,
+  "verdict": "TP",
+  "reason": "DELETE kms_knowledge konkatenasi escaped KmsKnowledgeSupportingSteps.java:585, melanggar R26",
+  "summary": "[R26] Dynamic SQL reaches a query execution sink"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "encode() Authoring:538 no-op return value, bisa dihapus",
+  "summary": "[CODE-QUALITY] No-op encode Method - `KmsKnowledgeAuthoringSteps.java:538`"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "TP",
+  "reason": "my-knowledge-list:47 raw GET sort_by, scenario lain custom step",
+  "summary": "[BDD-PATTERN] Abstraksi Step Request - `my-knowledge-list.feature:47`"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 3,
+  "verdict": "TP",
+  "reason": "Asersi upload hanya https:// di cover/document feature, terlalu lemah",
+  "summary": "[TESTING] Asersi URL Upload Terlalu Lemah - `upload-cover.feature:11`, `upload-document.feature:11-12`"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 4,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:67 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientChecksKnowledgeTitleForNewTitle&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 5,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:74 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientFindsExistingKnowledgeTitleForTitleCheck&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 6,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:106 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientChecksKnowledgeTitleForCreatedExistingTitle&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 7,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:111 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientChecksKnowledgeTitleForCreatedExistingTitleInDifferentCasing&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 8,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:117 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientChecksKnowledgeTitleForCreatedExistingTitleWithSpaces&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 9,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:123 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientChecksKnowledgeTitleForCreatedExistingTitleExcludingItsOwnId&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 10,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:133 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientChecksKnowledgeTitleWithoutTitleParameter&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 11,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:138 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientChecksKnowledgeTitleWithEmptyTitle&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 12,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:143 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientChecksKnowledgeTitleWithLongTitle&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 13,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:148 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesKnowledgeTitleIsAvailable&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 14,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:153 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesKnowledgeTitleIsUnavailable&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 15,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:160 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientCreatesKnowledgeDraftWithTitleOnly&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 16,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:171 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientCreatesKnowledgeDraftWithAllOptionalFields&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 17,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:182 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientUpdatesCreatedKnowledgeDraftWithValidData&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 18,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:197 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesCreatedKnowledgeDraftDetailReflectsUpdate&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 19,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:222 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientSendsKnowledgeDraftWithPayloadVariant&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 20,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:234 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientSubmitsValidDocumentKnowledge&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 21,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:239 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientSubmitsValidVideoKnowledge&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 22,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:244 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientSubmitsCreatedKnowledgeDraftForReview&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 23,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:261 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientSubmitsValidDocumentKnowledgeWithKeywordCount&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 24,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:271 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientSendsKnowledgeSubmissionWithPayloadVariant&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 25,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:281 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesKnowledgeResponseStatus&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 26,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:293 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesKnowledgeResponseIdMatchesCreatedDraft&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 27,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:304 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesKnowledgeResponseHasId&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 28,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:316 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientCleansUpCreatedKnowledge&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 29,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeAuthoringSteps.java:323 hook cleanup @After, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;cleanupCreatedKnowledgeAfterScenario&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 30,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:86 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientCreatesAndSubmitsReviewableKnowledge&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 31,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:100 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesPreparedKnowledgeHistoryAsAsn&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 32,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:109 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesMyKnowledgeHistoryContainsSubmissionAction&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 33,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:135 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientCreatesKnowledgeDraftAsCoe&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 34,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:145 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesCoeDraftHistoryAsAsn&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 35,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:154 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesReviewerIdentitiesAreMasked&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 36,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:182 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesHistoryForNonexistentKnowledge&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 37,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:191 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesReviewSubmissionsWithDefaultParameters&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 38,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:197 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesReviewSubmissionsWithPage1Size10&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 39,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:204 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientFiltersReviewSubmissionsByStatus&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 40,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:212 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientSearchesReviewSubmissionsWithMatchingKeyword&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 41,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:228 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesReviewSubmissionsWithPageSize&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 42,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:235 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesEveryReviewSubmissionHasStatus&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 43,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:250 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesEveryReviewSubmissionMatchesSearchKeyword&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 44,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:266 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesReviewSubmissionPagination&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 45,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:282 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientCollectsReviewSubmissionId&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 46,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:296 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesCollectedReviewSubmissionDetail&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 47,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:304 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesReviewSubmissionDetailHasRequiredFields&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 48,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:337 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesPreparedSubmissionReviewDetailAs&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 49,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:346 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesReviewSubmissionDetailForNonexistentId&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 50,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:355 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientSubmitsApproveActionAs&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 51,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:364 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientSubmitsApproveActionOnNonexistentSubmissionAs&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 52,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:372 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientSubmitsRejectActionAs&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 53,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:377 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientSubmitsRequestRevisionActionAs&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 54,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:391 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesReviewActionStatusIs&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 55,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:403 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesReviewActionNotesMatch&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 56,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:415 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesPreparedSubmissionStatusAs&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 57,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:433 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesPreparedSubmissionReviewHistoryAs&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 58,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:442 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesReviewHistoryContainsSubmissionAction&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 59,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:464 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesReviewHistoryExposesReviewerIdentities&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 60,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:487 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesReviewHistoryForNonexistentSubmission&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 61,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:496 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientCleansUpReviewTestData&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 62,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeReviewSteps.java:501 hook cleanup @After, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;cleanupCreatedKnowledgeAfterScenario&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 63,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:90 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientValidatesSupportedYouTubeVideoUrl&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 64,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:96 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientValidatesSupportedGoogleDriveVideoUrl&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 65,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:102 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientValidatesUnsupportedVideoUrl&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 66,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:107 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientValidatesMalformedVideoUrl&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 67,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:112 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientValidatesVideoRequestWithoutUrl&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 68,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:118 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesVideoUrlIsAccepted&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 69,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:133 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesPriorityProgramMasterList&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 70,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:139 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientSearchesPriorityProgramsWithMatchingKeyword&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 71,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:154 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesEveryPriorityProgramMatchesSearchKeyword&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 72,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:169 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientSearchesPriorityProgramsWithUnmatchedKeyword&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 73,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:178 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesTechnicalSubstanceMasterList&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 74,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:184 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientCollectsTechnicalSubstanceInstansiId&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 75,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:197 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientFiltersTechnicalSubstancesByInstansiId&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 76,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:205 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesEveryTechnicalSubstanceBelongsToInstansi&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 77,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:221 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientSearchesTechnicalSubstancesWithMatchingKeyword&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 78,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:240 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesEveryTechnicalSubstanceMatchesSearchKeyword&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 79,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:248 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientFiltersTechnicalSubstancesByInstansiIdAndKeyword&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 80,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:257 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesEveryTechnicalSubstanceMatchesBothFilters&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 81,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:277 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesMyKnowledgeWithDefaultParameters&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 82,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:283 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesMyKnowledgeWithPage1Size10&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 83,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:290 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientSearchesMyKnowledgeWithMatchingKeyword&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 84,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:305 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesEveryMyKnowledgeMatchesSearchKeyword&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 85,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:320 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientFiltersMyKnowledgeByStatus&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 86,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:328 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesEveryMyKnowledgeHasStatus&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 87,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:343 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesMyKnowledgeWithPage&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 88,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:350 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesMyKnowledgeWithPageSize&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 89,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:357 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesMyKnowledgeWithSortBy&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 90,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:365 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesMyKnowledgePagination&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 91,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:381 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientCreatesDraftForDeletion&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 92,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:392 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientDeletesCreatedDraftKnowledge&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 93,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:400 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesDeletedKnowledgeDetailNotFound&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 94,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:412 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientCreatesAndSubmitsKnowledgeForDeletion&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 95,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:425 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientAttemptsToDeleteSubmittedKnowledge&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 96,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:433 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesSubmittedKnowledgeStillExists&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 97,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:447 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientCreatesAnotherUserKnowledgeDraft&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 98,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:460 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientAttemptsToDeleteAnotherUserKnowledge&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 99,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:468 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientAttemptsToDeleteNonexistentKnowledge&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 100,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:477 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientCollectsOwnKnowledgeId&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 101,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:491 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesOwnKnowledgeDetail&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 102,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:499 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesOwnKnowledgeDetailHasRequiredFields&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 103,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:521 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesAnotherUserKnowledgeDetail&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 104,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:529 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesNonexistentKnowledgeDetail&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 105,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:538 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientCleansUpSupportingKnowledgeTestData&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 106,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeSupportingSteps.java:543 hook cleanup @After, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;cleanupCreatedKnowledgeAfterScenario&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 107,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeUploadSteps.java:37 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientUploadsCoverImage&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 108,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeUploadSteps.java:43 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientUploadsCoverImageWithoutFile&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 109,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeUploadSteps.java:49 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientUploadsDocument&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 110,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeUploadSteps.java:55 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientUploadsDocumentWithoutFile&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 111,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeUploadSteps.java:61 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesUploadedPptxConvertedToPdf&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 112,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeUploadSteps.java:78 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientRetrievesCoeContributorStatus&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "SUGGESTION",
+  "idx": 113,
+  "verdict": "FP",
+  "reason": "KmsKnowledgeUploadSteps.java:84 Cucumber glue @When/@And, @Step Serenity tidak berlaku",
+  "summary": "[R9] Public method &#x27;clientVerifiesCoeContributorStatus&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!458",
+  "severity": "WARNING",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "requireLastObject Authoring:558 tanpa cek status, beda Review/Supporting",
+  "summary": "[CODE-QUALITY] Inconsistent requireLastObject Status Check - `KmsKnowledgeAuthoringSteps.java:558`"
+ },
+ {
+  "mr": "281!458",
+  "severity": "WARNING",
+  "idx": 2,
+  "verdict": "FP",
+  "reason": "URL YouTube data uji validate-video Supporting:66, bukan konfigurasi environment",
+  "summary": "[R10-URL] Hardcoded URL detected"
+ },
+ {
+  "mr": "281!458",
+  "severity": "WARNING",
+  "idx": 3,
+  "verdict": "FP",
+  "reason": "URL Vimeo data uji domain tak didukung Supporting:103, bukan konfigurasi",
+  "summary": "[R10-URL] Hardcoded URL detected"
+ },
+ {
+  "mr": "281!459",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "UNCERTAIN",
+  "reason": "Perubahan serial_number ada di diff; kebenaran kontrak API Silver tak terlihat.",
+  "summary": "[TESTING] Verifikasi Field Name `serial_number` untuk Silver - `niti-dashboard-logscan.feature:29`"
+ },
+ {
+  "mr": "281!459",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "TP",
+  "reason": "value.contains ditambah tanpa cek null di MultiTenantHelper.",
+  "summary": "[CODE-QUALITY] Null Safety pada `contains` check - `MultiTenantHelper.java:422`"
+ },
+ {
+  "mr": "281!460",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Payload transfer identik berulang di transfer-get.feature.",
+  "summary": "[MAINTAINABILITY] Ekstrak payload transfer yang berulang – transfer-init.feature, transfer-sign.feature, transfer-get.feature"
+ },
+ {
+  "mr": "281!460",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "TP",
+  "reason": "Tiga schema memakai title Generated schema for Root.",
+  "summary": "[CODE-QUALITY] Title schema JSON tidak informatif – transfer-get.json:4, transfer-init.json:3, transfer-sign.json:3"
+ },
+ {
+  "mr": "281!462",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Header JSON default terduplikasi dua tempat di MultiTenantHelper.",
+  "summary": "[MAINTAINABILITY] Extract Default JSON Headers - `MultiTenantHelper.java:196`"
+ },
+ {
+  "mr": "281!462",
+  "severity": "WARNING",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "getSessionCookiesForAccount panjang, nesting if/try/for di MultiTenantHelper.",
+  "summary": "[CODE-QUALITY] Method Complexity - `MultiTenantHelper.java:172`"
+ },
+ {
+  "mr": "281!462",
+  "severity": "WARNING",
+  "idx": 2,
+  "verdict": "TP",
+  "reason": "Scenario Outline list-product hanya satu baris Examples.",
+  "summary": "[BDD-PATTERN] Scenario Outline dengan 1 Example Row - `niti-dashboard-list-product.feature:396`"
+ },
+ {
+  "mr": "281!506",
+  "severity": "BLOCKER",
+  "idx": 1,
+  "verdict": "FP",
+  "reason": "Password hanya placeholder %s dari env, bukan literal credential.",
+  "summary": "[SECURITY] Hardcoded Credential Literal - `src/main/java/inadigital/api/client/ProjectClient.java:436`"
+ },
+ {
+  "mr": "281!506",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "EnvironmentConfig.resetInstance di login berisiko race paralel.",
+  "summary": "[MAINTAINABILITY] Environment Config Reset - `src/main/java/inadigital/api/client/ProjectClient.java:414`"
+ },
+ {
+  "mr": "281!506",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "UNCERTAIN",
+  "reason": "Diff decode.feature collapsed; kebutuhan reset tiap scenario tak terlihat.",
+  "summary": "[BDD-PATTERN] Feature Level Tag - `src/test/resources/features/peruri-code/core/v2/decode/decode.feature:1`"
+ },
+ {
+  "mr": "281!506",
+  "severity": "SUGGESTION",
+  "idx": 3,
+  "verdict": "FP",
+  "reason": "Login punya assertion success dan JSON schema, bukan status saja.",
+  "summary": "[TESTING] Assertion Tidak Membuktikan Langkah Then - `Multiple Feature Files`"
+ },
+ {
+  "mr": "281!506",
+  "severity": "SUGGESTION",
+  "idx": 4,
+  "verdict": "TP",
+  "reason": "replace /v2/auth/login hardcoded rapuh di CoreSteps.java.",
+  "summary": "[CODE-QUALITY] Hardcoded URL Path - `src/main/java/inadigital/api/steps/peruricode/core/CoreSteps.java:57`"
+ },
+ {
+  "mr": "281!543",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Required token dihapus, additionalProperties dilonggarkan true.",
+  "summary": "[CODE-QUALITY] Pelemahan Validasi JSON Schema - `src/main/resources/schemas/peruri-code/niti/post-login-auth-totp.json:44`"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:387 Paths.get(TEST_DATA_DIR+\"/cert_\"+i) concatenation persis",
+  "summary": "[CODE-QUALITY] Path Concatenation - `src/main/java/inadigital/api/steps/tsa/TsaSteps.java:387`"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "TP",
+  "reason": "timestamp-authority.feature skenario negatif/health hanya assert status 401/400/405",
+  "summary": "[TESTING] Assertion tidak membuktikan langkah Then - `src/test/resources/features/sbu/api/digital/emudhra/emca/timestamp-authority.feature:77,84,91,96`"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 3,
+  "verdict": "TP",
+  "reason": "Method PDF/TXT TsaSteps identik: generate+send+verify dan verifyTsaToken sama",
+  "summary": "[CODE-QUALITY] DRY Violation: Duplicate Method Implementation - `src/main/java/inadigital/api/steps/tsa/TsaSteps.java:176,212`"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 4,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:43 tsaEndpointIsAvailableAt tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;tsaEndpointIsAvailableAt&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 5,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:50 clientHasTxtFileForTimestamping tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;clientHasTxtFileForTimestamping&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 6,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:66 clientHasPdfFileForTimestamping tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;clientHasPdfFileForTimestamping&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 7,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:79 clientHasValidCredentialsForTsa tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;clientHasValidCredentialsForTsa&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 8,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:86 clientGeneratesTimestampRequestWithSha256 tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;clientGeneratesTimestampRequestWithSha256&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 9,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:91 clientGeneratesTimestampRequestWithSha512 tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;clientGeneratesTimestampRequestWithSha512&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 10,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:96 clientGeneratesTimestampRequestWithPolicyOid tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;clientGeneratesTimestampRequestWithPolicyOid&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 11,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:132 clientSendsPostRequestWithValidCredentials tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;clientSendsPostRequestWithValidCredentials&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 12,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:137 clientSendsPostRequestWithoutCredentials tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;clientSendsPostRequestWithoutCredentials&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 13,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:142 clientSendsPostRequestWithWrongPassword tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;clientSendsPostRequestWithWrongPassword&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 14,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:151 clientSendsPostRequestWithMalformedBody tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;clientSendsPostRequestWithMalformedBody&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 15,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:161 clientSendsGetRequestToTsaEndpoint tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;clientSendsGetRequestToTsaEndpoint&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 16,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:170 clientSuccessfullyObtainedTimestampResponse tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;clientSuccessfullyObtainedTimestampResponse&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 17,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:177 clientSuccessfullyObtainedPdfTimestampResponse tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;clientSuccessfullyObtainedPdfTimestampResponse&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 18,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:184 clientExtractsCertificateChain tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;clientExtractsCertificateChain&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 19,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:208 clientVerifiesTimestampToken tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;clientVerifiesTimestampToken&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 20,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:213 clientVerifiesTimestampTokenForPdf tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;clientVerifiesTimestampTokenForPdf&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 21,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:253 theResponseSizeShouldBeBetween tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;theResponseSizeShouldBeBetween&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 22,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:262 theTimestampResponseStatusShouldBe tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;theTimestampResponseStatusShouldBe&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 23,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:268 theCertificateChainShouldContainAtLeast tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;theCertificateChainShouldContainAtLeast&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 24,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:275 theTsaSignerShouldHaveEku tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;theTsaSignerShouldHaveEku&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 25,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:283 theEkuShouldBeCritical tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;theEkuShouldBeCritical&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 26,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:294 theVerificationResultShouldBe tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;theVerificationResultShouldBe&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 27,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:310 clientCountsCertificatesInChainFile tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;clientCountsCertificatesInChainFile&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "281!600",
+  "severity": "SUGGESTION",
+  "idx": 28,
+  "verdict": "TP",
+  "reason": "TsaSteps.java:319 clientExtractsEKUFromChainFile tanpa @Step, hanya anotasi Cucumber",
+  "summary": "[R9] Public method &#x27;clientExtractsEKUFromChainFile&#x27; missing @Step annotation"
+ },
+ {
+  "mr": "501!579",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Assertion hanya header .box-header hilang, bukan baris dokumen kosong.",
+  "summary": "[PLAYWRIGHT] Assertion empty state belum mengikuti saran reviewer - `src/main/fixtures/pertamina/registration/RegistrationStep.ts:377`"
+ },
+ {
+  "mr": "501!579",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "FP",
+  "reason": "Duplikat SUGGESTION idx1 soal assertion empty state sama.",
+  "summary": "[MR-FORMAT] Sinkronisasi status diskusi reviewer di PR - `PR Description`"
+ },
+ {
+  "mr": "501!581",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "fs.statSync sinkron dipakai di MeteraiPage downloadResult.",
+  "summary": "[CODE-QUALITY] Synchronous File System Operation - `src/main/fixtures/peruri-shield/document-meterai/MeteraiPage.ts:159`"
+ },
+ {
+  "mr": "501!581",
+  "severity": "WARNING",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Komentar instruksi prompt AI tertinggal di EmailHelper.ts.",
+  "summary": "[CODE-QUALITY] Leftover AI Prompt Instructions - `src/main/fixtures/peruri-shield/email/EmailHelper.ts:164`"
+ },
+ {
+  "mr": "501!581",
+  "severity": "WARNING",
+  "idx": 2,
+  "verdict": "TP",
+  "reason": "Method publik MeteraiPage tanpa explicit return type.",
+  "summary": "[CODE-QUALITY] Missing Return Types on Public Methods - `src/main/fixtures/peruri-shield/document-meterai/MeteraiPage.ts:28`"
+ },
+ {
+  "mr": "501!585",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Scope judul secureVicon tak cocok tag peruriSession di diff.",
+  "summary": "[MR-FORMAT] Scope pada judul MR tidak sesuai dengan modul aktual - `PR Title`"
+ },
+ {
+  "mr": "501!586",
+  "severity": "WARNING",
+  "idx": 1,
+  "verdict": "UNCERTAIN",
+  "reason": "TIMEOUTS dipakai tanpa import baru; import lama di luar hunk tak terlihat.",
+  "summary": "[CODE-QUALITY] Potensi missing import `TIMEOUTS` di `UserLoginSteps.ts` - `src/main/fixtures/peruri-shield/auth/UserLoginSteps.ts:49`"
+ },
+ {
+  "mr": "501!644",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Konstanta summary identik terduplikasi di override NITI.",
+  "summary": "[MAINTAINABILITY] Konstanta summary card dan timestamp terduplikasi di tiga file"
+ },
+ {
+  "mr": "501!644",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "UNCERTAIN",
+  "reason": "Judul MR dan permintaan reviewer tak ada di diff.",
+  "summary": "[MR-FORMAT] Judul MR dapat diperjelas dengan submodule sesuai permintaan reviewer"
+ },
+ {
+  "mr": "501!644",
+  "severity": "WARNING",
+  "idx": 1,
+  "verdict": "FP",
+  "reason": "isVisible didahului Promise.race waitFor 3-10 detik di helper.ts.",
+  "summary": "[PLAYWRIGHT] Penggunaan isVisible() tanpa menunggu dapat menyebabkan false negative – src/main/fixtures/peruri-code/helper/helper.ts:111-116"
+ },
+ {
+  "mr": "501!644",
+  "severity": "WARNING",
+  "idx": 2,
+  "verdict": "UNCERTAIN",
+  "reason": "Diff multiTenantAuthFixtures collapsed; konteks tunggu sebelum isVisible tak terlihat.",
+  "summary": "[PLAYWRIGHT] isVisible() tanpa menunggu di setNewPeruriCodePassword dapat melewatkan klik tombol post-reset – src/main/fixtures/peruri-code/multiTenant/multiTenantAuthFixtures.ts:678"
+ },
+ {
+  "mr": "501!645",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Step menyebut live.peruri.co.id padahal memakai BASE_URL_PERURI_SESSION.",
+  "summary": "[SPEED-PATTERN] Step text mengandung domain hardcoded - `tests/speed/inadigital/peruri-session/peruri-session/home/user-successfully-views-landing-page-components.spec.ts:9`"
+ },
+ {
+  "mr": "501!646",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Fungsi ekspor baru TopupFixtures tanpa JSDoc.",
+  "summary": "[MAINTAINABILITY] Tambahkan JSDoc pada fungsi publik baru – src/main/fixtures/peruri-shield/top-up/TopupFixtures.ts:174"
+ },
+ {
+  "mr": "501!647",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "expect login.spec.ts:19 tanpa pesan kegagalan kustom.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!647",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "TP",
+  "reason": "expect login.spec.ts:20 tanpa pesan kegagalan kustom.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!647",
+  "severity": "WARNING",
+  "idx": 1,
+  "verdict": "FP",
+  "reason": "Helper auth memvalidasi code/token; schema JSON tak relevan di fixture.",
+  "summary": "[R24] API response not validated against JSON schema"
+ },
+ {
+  "mr": "501!647",
+  "severity": "WARNING",
+  "idx": 2,
+  "verdict": "FP",
+  "reason": "SUCCESS kode API di config.ts, bukan hardcoded ID test.",
+  "summary": "[R25] Hardcoded ID in test"
+ },
+ {
+  "mr": "501!655",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Judul berspasi sebelum colon, scope TELKOM tak terdaftar.",
+  "summary": "[MR-FORMAT] Format Title & Scope - Header"
+ },
+ {
+  "mr": "501!655",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "TP",
+  "reason": "Import {TIMEOUTS} tanpa spasi di RenewalStepsTelkom.ts.",
+  "summary": "[CODE-QUALITY] Konsistensi Format Import - `src/main/fixtures/cots/telkom-group/RenewalStepsTelkom.ts:11`"
+ },
+ {
+  "mr": "501!656",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Judul fix(TELKOM) : fix berulang, scope tak sesuai folder.",
+  "summary": "[MR-FORMAT] Perbaiki format judul MR - `MR Title`"
+ },
+ {
+  "mr": "501!656",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "TP",
+  "reason": "Import {TIMEOUTS} tanpa spasi di AuthSteps.ts.",
+  "summary": "[CODE-QUALITY] Format import statement - `src/main/fixtures/cots/telkom-group/AuthSteps.ts:11`"
+ },
+ {
+  "mr": "501!657",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Deskripsi menulis _TIMEOUTS_, kode memakai TIMEOUTS.workflowTimeout.",
+  "summary": "[MR-FORMAT] Typo pada penulisan konstanta di deskripsi MR - `Deskripsi MR`"
+ },
+ {
+  "mr": "501!658",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Judul fix(PERTAMINA): fix mengulang kata fix.",
+  "summary": "[MR-FORMAT] Redundansi kata pada judul MR"
+ },
+ {
+  "mr": "501!659",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Judul fix(PERTAMINA): fix mengulang kata fix.",
+  "summary": "[MR-FORMAT] Redundansi kata pada judul MR - `MR Title`"
+ },
+ {
+  "mr": "501!659",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "FP",
+  "reason": "Import dari config alias mapan dipakai banyak file lain.",
+  "summary": "[MAINTAINABILITY] Inkonsistensi path import TIMEOUTS - `change-speciment.spec.ts:10`"
+ },
+ {
+  "mr": "501!659",
+  "severity": "SUGGESTION",
+  "idx": 3,
+  "verdict": "FP",
+  "reason": "Spekulatif soal network; timeout click untuk actionability sah.",
+  "summary": "[PLAYWRIGHT] Konteks timeout pada aksi click() - `change-speciment.spec.ts:38, 54`"
+ },
+ {
+  "mr": "501!660",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "FP",
+  "reason": "Tag telkomsign-smoke disengaja; verifikasi contract key spekulatif.",
+  "summary": "[SPEED-PATTERN] Verifikasi Contract Key untuk Tag `@cots-telkomsign-smoke-staging` - Multiple files"
+ },
+ {
+  "mr": "501!660",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "FP",
+  "reason": "Logout punya assertion teks; helper lain mungkin berasersi, tak terbukti vacuous.",
+  "summary": "[SPEED-PATTERN] Assertion tidak membuktikan langkah Then - Multiple files"
+ },
+ {
+  "mr": "501!662",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "FP",
+  "reason": "Tag perurishield-smoke suite produk; aturan segment hanya inferensi.",
+  "summary": "[SPEED-PATTERN] Tag run-suite menggunakan segment feature, bukan submodule - `tests/speed/inadigital/cots/automationportal/peruri-shield/auth/admin-change-password.spec.ts:26`"
+ },
+ {
+  "mr": "501!663",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Locator input[maxlength='1'] generik untuk OTP.",
+  "summary": "[PLAYWRIGHT] Pertimbangkan locator yang lebih stabil untuk input OTP - `tests/speed/inadigital/cots/windigital-neo/reset-password/reset-password.spec.ts:49`"
+ },
+ {
+  "mr": "501!670",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "FP",
+  "reason": "getByRole textbox lazim untuk password; klaim tak cocok keliru.",
+  "summary": "[PLAYWRIGHT] Pertimbangkan getByLabel untuk input password - `tests/speed/inadigital/peruri-session/peruri-session/create-meet/user-successfully-create-meet.spec.ts:12`"
+ },
+ {
+  "mr": "501!677",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Export examples terlalu generik di role-sidebar-expectations.data.ts.",
+  "summary": "[CODE-QUALITY] Nama export data terlalu generik - `src/main/fixtures/windigital-neo/role-sidebar-expectations.data.ts:11`"
+ },
+ {
+  "mr": "501!677",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "FP",
+  "reason": "expect baris 105 dan 97 asersi berbeda, bukan duplikat.",
+  "summary": "[R29] Duplicate test step (also at line 97)"
+ },
+ {
+  "mr": "501!677",
+  "severity": "SUGGESTION",
+  "idx": 3,
+  "verdict": "FP",
+  "reason": "expect baris 20 dan 10 asersi berbeda, bukan duplikat.",
+  "summary": "[R29] Duplicate test step (also at line 10)"
+ },
+ {
+  "mr": "501!677",
+  "severity": "SUGGESTION",
+  "idx": 4,
+  "verdict": "FP",
+  "reason": "expect baris 26 dan 10 asersi berbeda, bukan duplikat.",
+  "summary": "[R29] Duplicate test step (also at line 10)"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "search-list-product.spec.ts:14-15 Math.max/min bersarang; rekomendasi ekuivalen dan lebih terbaca.",
+  "summary": "[SPEED-PATTERN] Simplifikasi logika pemotongan substring pada pencarian serial number - `tests/speed/inadigital/peruri-code/niti/list-product/user-successfully-search-list-product.spec.ts:14`"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "TP",
+  "reason": "WeakMap listProductOverride.ts:73 tanpa komentar; terkonfirmasi konteks diff 501!779.",
+  "summary": "[MAINTAINABILITY] Tambahkan komentar penjelasan untuk WeakMap cache - `src/main/fixtures/peruri-code/niti/listProductOverride.ts:73`"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 3,
+  "verdict": "TP",
+  "reason": "filter.ts:330 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 4,
+  "verdict": "TP",
+  "reason": "filter.ts:334 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 5,
+  "verdict": "TP",
+  "reason": "filter.ts:335 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 6,
+  "verdict": "TP",
+  "reason": "filter.ts:346 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 7,
+  "verdict": "TP",
+  "reason": "filter.ts:363 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 8,
+  "verdict": "TP",
+  "reason": "filter.ts:367 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 9,
+  "verdict": "TP",
+  "reason": "filter.ts:375 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 10,
+  "verdict": "TP",
+  "reason": "filter.ts:380 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 11,
+  "verdict": "TP",
+  "reason": "multiTenantListProductFixtures.ts:124 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 12,
+  "verdict": "TP",
+  "reason": "multiTenantPetaSebaranFixtures.ts:231 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 13,
+  "verdict": "TP",
+  "reason": "multiTenantPetaSebaranFixtures.ts:262 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 14,
+  "verdict": "TP",
+  "reason": "File mentah reviewed SHA: expect satu argumen tanpa pesan pada baris dikutip",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 15,
+  "verdict": "TP",
+  "reason": "File mentah reviewed SHA: expect satu argumen tanpa pesan pada baris dikutip",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 16,
+  "verdict": "TP",
+  "reason": "File mentah reviewed SHA: expect satu argumen tanpa pesan pada baris dikutip",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 17,
+  "verdict": "TP",
+  "reason": "File mentah reviewed SHA: expect satu argumen tanpa pesan pada baris dikutip",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 18,
+  "verdict": "TP",
+  "reason": "File mentah reviewed SHA: expect satu argumen tanpa pesan pada baris dikutip",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 19,
+  "verdict": "TP",
+  "reason": "File mentah reviewed SHA: expect satu argumen tanpa pesan pada baris dikutip",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 20,
+  "verdict": "TP",
+  "reason": "File mentah reviewed SHA: expect satu argumen tanpa pesan pada baris dikutip",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 21,
+  "verdict": "TP",
+  "reason": "File mentah reviewed SHA: expect satu argumen tanpa pesan pada baris dikutip",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 22,
+  "verdict": "TP",
+  "reason": "File mentah reviewed SHA: expect satu argumen tanpa pesan pada baris dikutip",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 23,
+  "verdict": "TP",
+  "reason": "File mentah reviewed SHA: expect satu argumen tanpa pesan pada baris dikutip",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 24,
+  "verdict": "TP",
+  "reason": "user-successfully-filter-list-product-by-date.spec.ts:27 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 25,
+  "verdict": "TP",
+  "reason": "user-successfully-filter-list-product-by-date.spec.ts:28 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 26,
+  "verdict": "TP",
+  "reason": "user-successfully-filter-list-product-by-date.spec.ts:29 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 27,
+  "verdict": "TP",
+  "reason": "user-successfully-filter-list-product-by-date.spec.ts:36 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 28,
+  "verdict": "TP",
+  "reason": "user-successfully-filter-list-product-by-date.spec.ts:37 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 29,
+  "verdict": "TP",
+  "reason": "user-successfully-filter-list-product-by-date.spec.ts:41 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 30,
+  "verdict": "TP",
+  "reason": "user-successfully-filter-list-product-by-date.spec.ts:55 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 31,
+  "verdict": "TP",
+  "reason": "user-successfully-filter-list-product-by-date.spec.ts:60 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 32,
+  "verdict": "TP",
+  "reason": "user-successfully-filter-list-product-by-date.spec.ts:61 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 33,
+  "verdict": "TP",
+  "reason": "user-successfully-filter-list-product-by-product-specification.spec.ts:19 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 34,
+  "verdict": "TP",
+  "reason": "user-successfully-filter-list-product-by-product-specification.spec.ts:20 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 35,
+  "verdict": "TP",
+  "reason": "user-successfully-filter-list-product-by-product-specification.spec.ts:36 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 36,
+  "verdict": "TP",
+  "reason": "user-successfully-filter-list-product-by-product-specification.spec.ts:49 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 37,
+  "verdict": "TP",
+  "reason": "user-successfully-filter-list-product-by-product-specification.spec.ts:50 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 38,
+  "verdict": "TP",
+  "reason": "user-successfully-filter-list-product-by-product-specification.spec.ts:51 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 39,
+  "verdict": "TP",
+  "reason": "user-successfully-filter-list-product-by-status.spec.ts:20 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 40,
+  "verdict": "TP",
+  "reason": "user-successfully-filter-list-product-by-status.spec.ts:32 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 41,
+  "verdict": "TP",
+  "reason": "user-successfully-search-list-product.spec.ts:35 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "SUGGESTION",
+  "idx": 42,
+  "verdict": "TP",
+  "reason": "user-successfully-search-list-product.spec.ts:44 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!678",
+  "severity": "WARNING",
+  "idx": 1,
+  "verdict": "FP",
+  "reason": "File mentah reviewed SHA: validateProductsResponseSchema(body) tepat sesudah request baris 242",
+  "summary": "[R24] API response not validated against JSON schema"
+ },
+ {
+  "mr": "501!679",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "RenewalFlow.ts:57 typo Digidioc pada reasonValue default",
+  "summary": "[MAINTAINABILITY] Typo pada string literal default rejection reason - `src/main/fixtures/digidoc-neo/api/renewal/RenewalFlow.ts:57`"
+ },
+ {
+  "mr": "501!679",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "TP",
+  "reason": "getOTP pollForEmailValue tanpa timeoutMs/pollIntervalMs TIMEOUTS seperti EmailHelper",
+  "summary": "[CORE-PRINCIPLE] Inkonsistensi penggunaan centralized timeout di getOTP - `src/main/fixtures/digidoc-neo/registration/RegistrationStep.ts:114`"
+ },
+ {
+  "mr": "501!679",
+  "severity": "SUGGESTION",
+  "idx": 3,
+  "verdict": "FP",
+  "reason": "Citizenship dipakai tipe citizenship di RejectRenewalFlowOptions baris 18",
+  "summary": "[CODE-QUAL-001] Unused import: &#x27;CitizenshipCaCore&#x27;"
+ },
+ {
+  "mr": "501!679",
+  "severity": "SUGGESTION",
+  "idx": 4,
+  "verdict": "TP",
+  "reason": "RegistrationStep.ts:98 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!679",
+  "severity": "SUGGESTION",
+  "idx": 5,
+  "verdict": "TP",
+  "reason": "RegistrationStep.ts:99 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!679",
+  "severity": "SUGGESTION",
+  "idx": 6,
+  "verdict": "TP",
+  "reason": "signin-document.spec.ts:19 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!679",
+  "severity": "SUGGESTION",
+  "idx": 7,
+  "verdict": "TP",
+  "reason": "signin-document.spec.ts:34 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!679",
+  "severity": "SUGGESTION",
+  "idx": 8,
+  "verdict": "TP",
+  "reason": "signin-document.spec.ts:39 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!679",
+  "severity": "SUGGESTION",
+  "idx": 9,
+  "verdict": "TP",
+  "reason": "signin-document.spec.ts:46 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!679",
+  "severity": "SUGGESTION",
+  "idx": 10,
+  "verdict": "TP",
+  "reason": "signin-document.spec.ts:52 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!679",
+  "severity": "SUGGESTION",
+  "idx": 11,
+  "verdict": "TP",
+  "reason": "signin-document.spec.ts:53 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!679",
+  "severity": "WARNING",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "JSDoc Page menempel mailType; mailType tak dipakai pipeline/execute",
+  "summary": "[CODE-QUALITY] JSDoc salah dan properti tidak terpakai di RejectRenewalFlowOptions - `src/main/fixtures/digidoc-neo/api/renewal/RenewalFlow.ts:16`"
+ },
+ {
+  "mr": "501!679",
+  "severity": "WARNING",
+  "idx": 2,
+  "verdict": "FP",
+  "reason": "Helper rejectRenewal/expectRenewalHeaderAppear berisi assertion dan throw; bukan vacuous",
+  "summary": "[R17] Vacuous assertion — test has no meaningful assertion"
+ },
+ {
+  "mr": "501!679",
+  "severity": "WARNING",
+  "idx": 3,
+  "verdict": "FP",
+  "reason": "Helper rejectRenewal/expectRenewalHeaderAppear berisi assertion dan throw; bukan vacuous",
+  "summary": "[R17] Vacuous assertion — test has no meaningful assertion"
+ },
+ {
+  "mr": "501!683",
+  "severity": "BLOCKER",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Deskripsi MR: rerun verifikasi akhir masih perlu, tanpa bukti eksekusi",
+  "summary": "[TEST-EVIDENCE] Bukti Eksekusi Hilang untuk Shared Helper dan Scenario Terdampak - `src/main/fixtures/digidoc2/DigidocRegistrationFixtures.ts`"
+ },
+ {
+  "mr": "501!683",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "logout/draw/invite memakai .last(); upload memakai scope sidebar",
+  "summary": "[PLAYWRIGHT] Hindari .last() pada Action Locator - `tests/speed/inadigital/digidoc/digidoc2/logout/logout-success.spec.ts:16`"
+ },
+ {
+  "mr": "501!683",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "UNCERTAIN",
+  "reason": "Diff terpotong sesudah klik Keluar Akun; assertion akhir tak terlihat",
+  "summary": "[SPEED-PATTERN] Assertion Tidak Membuktikan Langkah Then - `tests/speed/inadigital/digidoc/digidoc2/logout/logout-success.spec.ts:17`"
+ },
+ {
+  "mr": "501!683",
+  "severity": "SUGGESTION",
+  "idx": 3,
+  "verdict": "UNCERTAIN",
+  "reason": "File peer create-signature di luar diff; isi locator tak terverifikasi",
+  "summary": "[PLAYWRIGHT] Inkonsistensi Update Locator Radix di Peer Context - `tests/speed/inadigital/digidoc/digidoc2/management-speciment/`"
+ },
+ {
+  "mr": "501!683",
+  "severity": "SUGGESTION",
+  "idx": 4,
+  "verdict": "TP",
+  "reason": "DigidocRegistrationFixtures.ts:175 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!683",
+  "severity": "SUGGESTION",
+  "idx": 5,
+  "verdict": "TP",
+  "reason": "DigidocRegistrationFixtures.ts:197 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!683",
+  "severity": "SUGGESTION",
+  "idx": 6,
+  "verdict": "TP",
+  "reason": "logout-success.spec.ts:17 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!683",
+  "severity": "SUGGESTION",
+  "idx": 7,
+  "verdict": "TP",
+  "reason": "create-paraph-draw-success.spec.ts:14 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!683",
+  "severity": "SUGGESTION",
+  "idx": 8,
+  "verdict": "TP",
+  "reason": "create-paraph-draw-success.spec.ts:22 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!683",
+  "severity": "SUGGESTION",
+  "idx": 9,
+  "verdict": "TP",
+  "reason": "create-paraph-upload-success.spec.ts:15 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!683",
+  "severity": "SUGGESTION",
+  "idx": 10,
+  "verdict": "TP",
+  "reason": "create-paraph-upload-success.spec.ts:25 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!683",
+  "severity": "SUGGESTION",
+  "idx": 11,
+  "verdict": "TP",
+  "reason": "invite-user-by-admin-submit-form-success.spec.ts:31 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!683",
+  "severity": "SUGGESTION",
+  "idx": 12,
+  "verdict": "TP",
+  "reason": "regis-internal-non-certificate-wna-success.spec.ts:35 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!683",
+  "severity": "SUGGESTION",
+  "idx": 13,
+  "verdict": "TP",
+  "reason": "regis-internal-non-certificate-wna-success.spec.ts:67 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!683",
+  "severity": "SUGGESTION",
+  "idx": 14,
+  "verdict": "TP",
+  "reason": "regis-internal-non-certificate-wni-success.spec.ts:34 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!683",
+  "severity": "SUGGESTION",
+  "idx": 15,
+  "verdict": "TP",
+  "reason": "regis-internal-non-certificate-wni-success.spec.ts:64 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!684",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "expect individual-signin.spec.ts:15 tanpa pesan kustom.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!685",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Meeting dibuat tanpa klik Akhiri; finally hanya tutup context.",
+  "summary": "[CORE-PRINCIPLE] Cleanup data meeting yang dibuat (R1) - `tests/speed/.../user-successfully-joins-meeting-via-direct-link.spec.ts:65`"
+ },
+ {
+  "mr": "501!685",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "TP",
+  "reason": "Locator parent .. brittle di direct-link spec.",
+  "summary": "[PLAYWRIGHT] Hindari traversal parent '..' pada locator - `tests/speed/.../user-successfully-joins-meeting-via-direct-link.spec.ts:28`"
+ },
+ {
+  "mr": "501!715",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Logika receivedSince toleransi terduplikasi tiga file.",
+  "summary": "[CORE-PRINCIPLE] Duplikasi logika toleransi timestamp MailQA - `src/main/fixtures/peruri-shield/auth/AuthSteps.ts:46`"
+ },
+ {
+  "mr": "501!772",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "count() snapshot tile, bukan assertion web-first toHaveCount.",
+  "summary": "[R19] Locator snapshot assertion"
+ },
+ {
+  "mr": "501!775",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Tag windigitalneo lowercase; login/reset-password diubah windigitalNeo camelCase",
+  "summary": "[SPEED-PATTERN] Inkonsistensi Casing pada Contract Key Tag - `tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:7`"
+ },
+ {
+  "mr": "501!775",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "TP",
+  "reason": "individual-signing-otp-email.spec.ts:13 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!775",
+  "severity": "SUGGESTION",
+  "idx": 3,
+  "verdict": "TP",
+  "reason": "individual-signing-otp-email.spec.ts:15 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!775",
+  "severity": "SUGGESTION",
+  "idx": 4,
+  "verdict": "TP",
+  "reason": "individual-signing-otp-email.spec.ts:17 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!775",
+  "severity": "SUGGESTION",
+  "idx": 5,
+  "verdict": "TP",
+  "reason": "individual-signing-otp-email.spec.ts:28 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!775",
+  "severity": "SUGGESTION",
+  "idx": 6,
+  "verdict": "TP",
+  "reason": "individual-signing-otp-email.spec.ts:30 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!775",
+  "severity": "SUGGESTION",
+  "idx": 7,
+  "verdict": "TP",
+  "reason": "individual-signing-otp-email.spec.ts:35 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!775",
+  "severity": "SUGGESTION",
+  "idx": 8,
+  "verdict": "TP",
+  "reason": "individual-signing-otp-email.spec.ts:37 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!775",
+  "severity": "SUGGESTION",
+  "idx": 9,
+  "verdict": "TP",
+  "reason": "individual-signing-otp-email.spec.ts:38 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!775",
+  "severity": "SUGGESTION",
+  "idx": 10,
+  "verdict": "TP",
+  "reason": "individual-signing-otp-email.spec.ts:40 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!775",
+  "severity": "SUGGESTION",
+  "idx": 11,
+  "verdict": "TP",
+  "reason": "individual-signing-otp-email.spec.ts:43 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!775",
+  "severity": "SUGGESTION",
+  "idx": 12,
+  "verdict": "TP",
+  "reason": "individual-signing-otp-email.spec.ts:46 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!775",
+  "severity": "SUGGESTION",
+  "idx": 13,
+  "verdict": "TP",
+  "reason": "individual-signing-otp-email.spec.ts:53 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!775",
+  "severity": "SUGGESTION",
+  "idx": 14,
+  "verdict": "TP",
+  "reason": "individual-signing-otp-email.spec.ts:58 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!775",
+  "severity": "SUGGESTION",
+  "idx": 15,
+  "verdict": "TP",
+  "reason": "individual-signing-otp-email.spec.ts:62 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!775",
+  "severity": "SUGGESTION",
+  "idx": 16,
+  "verdict": "TP",
+  "reason": "individual-signing-otp-email.spec.ts:64 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!775",
+  "severity": "SUGGESTION",
+  "idx": 17,
+  "verdict": "TP",
+  "reason": "individual-signing-otp-email.spec.ts:66 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!775",
+  "severity": "WARNING",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "WindigitalNeoAuthFixtures.ts:87 getOtpFromEmail menerima \"\" bukan otpAccount",
+  "summary": "[CODE-QUALITY] Dead Option: Variabel `otpAccount` Dideklarasikan tapi Diabaikan - `src/main/fixtures/windigital-neo/WindigitalNeoAuthFixtures.ts:87`"
+ },
+ {
+  "mr": "501!775",
+  "severity": "WARNING",
+  "idx": 2,
+  "verdict": "TP",
+  "reason": "Fixture baru root fixtures/ duplikat windigital-neo/; spec impor subfolder",
+  "summary": "[ARCHITECTURE] Duplikasi File Fixture di Direktori yang Salah - `src/main/fixtures/WindigitalNeoAuthFixtures.ts:1`"
+ },
+ {
+  "mr": "501!775",
+  "severity": "WARNING",
+  "idx": 3,
+  "verdict": "TP",
+  "reason": "individual-signing:14 getByText Tanda Tangan Digital .first() lalu click",
+  "summary": "[R15] Action locator &#x27;tandaTanganDigital&#x27; uses .first() then .click() on line 16 - may not be unique"
+ },
+ {
+  "mr": "501!776",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "FP",
+  "reason": "Kemiripan 74% file Digidoc NEO di luar diff; spekulatif, produk berbeda",
+  "summary": "[DUPLICATE-SCENARIO] Kemiripan Skenario dengan Test Digidoc NEO - `tests/speed/inadigital/cots/windigitalneo/stamping-sign/stamping-sign.spec.ts`"
+ },
+ {
+  "mr": "501!776",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "FP",
+  "reason": "href stamping-document presisi; nama link saran tak terbukti di UI",
+  "summary": "[PLAYWRIGHT] Gunakan Locator Semantik untuk Menu Navigasi - `tests/speed/inadigital/cots/windigitalneo/stamping-sign/stamping-sign.spec.ts:12`"
+ },
+ {
+  "mr": "501!776",
+  "severity": "SUGGESTION",
+  "idx": 3,
+  "verdict": "TP",
+  "reason": "stamping-sign.spec.ts:13 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!776",
+  "severity": "SUGGESTION",
+  "idx": 4,
+  "verdict": "TP",
+  "reason": "stamping-sign.spec.ts:25 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!776",
+  "severity": "SUGGESTION",
+  "idx": 5,
+  "verdict": "TP",
+  "reason": "stamping-sign.spec.ts:28 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!776",
+  "severity": "SUGGESTION",
+  "idx": 6,
+  "verdict": "TP",
+  "reason": "stamping-sign.spec.ts:35 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!776",
+  "severity": "SUGGESTION",
+  "idx": 7,
+  "verdict": "TP",
+  "reason": "stamping-sign.spec.ts:42 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!776",
+  "severity": "SUGGESTION",
+  "idx": 8,
+  "verdict": "TP",
+  "reason": "stamping-sign.spec.ts:55 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!776",
+  "severity": "SUGGESTION",
+  "idx": 9,
+  "verdict": "TP",
+  "reason": "stamping-sign.spec.ts:56 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!776",
+  "severity": "SUGGESTION",
+  "idx": 10,
+  "verdict": "TP",
+  "reason": "stamping-sign.spec.ts:61 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!776",
+  "severity": "SUGGESTION",
+  "idx": 11,
+  "verdict": "TP",
+  "reason": "stamping-sign.spec.ts:64 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!776",
+  "severity": "SUGGESTION",
+  "idx": 12,
+  "verdict": "TP",
+  "reason": "stamping-sign.spec.ts:67 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!776",
+  "severity": "SUGGESTION",
+  "idx": 13,
+  "verdict": "TP",
+  "reason": "stamping-sign.spec.ts:69 expect satu argumen tanpa pesan kegagalan kustom",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!776",
+  "severity": "WARNING",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "stamping-sign.ts:27 locator kelas generik .custom-modal-footer tanpa scope unik",
+  "summary": "[R15] Locator may not be unique: .custom-modal-footer"
+ },
+ {
+  "mr": "501!777",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "expect signing.ts:602 tanpa pesan kegagalan kustom.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!777",
+  "severity": "WARNING",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "topSpecimenLink nth(0) tanpa jaminan unik dokumen.",
+  "summary": "[PLAYWRIGHT] Locator `.nth(0)` pada action locator tidak unik - `src/main/fixtures/peruri-shield/signing/signing.ts:603`"
+ },
+ {
+  "mr": "501!778",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "TP",
+  "reason": "Locator canvas generik tanpa scope container.",
+  "summary": "[PLAYWRIGHT] Locator canvas generik - tests/speed/inadigital/cots/windigitalneo/change-specimen/successfully-saves-specimen.spec.ts:20"
+ },
+ {
+  "mr": "501!778",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "TP",
+  "reason": "Locator input[type=file] generik tanpa scope.",
+  "summary": "[PLAYWRIGHT] Locator input file generik - tests/speed/inadigital/cots/windigitalneo/change-specimen/successfully-saves-specimen.spec.ts:39"
+ },
+ {
+  "mr": "501!778",
+  "severity": "SUGGESTION",
+  "idx": 3,
+  "verdict": "TP",
+  "reason": "Endpoint /backend/speciment hardcoded di spec.",
+  "summary": "[MAINTAINABILITY] Endpoint API di-hardcode - tests/speed/inadigital/cots/windigitalneo/change-specimen/successfully-saves-specimen.spec.ts:42"
+ },
+ {
+  "mr": "501!778",
+  "severity": "SUGGESTION",
+  "idx": 4,
+  "verdict": "TP",
+  "reason": "expect specimen spec:15 tanpa pesan kustom.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!778",
+  "severity": "SUGGESTION",
+  "idx": 5,
+  "verdict": "TP",
+  "reason": "expect specimen spec:21 tanpa pesan kustom.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!778",
+  "severity": "SUGGESTION",
+  "idx": 6,
+  "verdict": "TP",
+  "reason": "expect specimen spec:34 tanpa pesan kustom.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!778",
+  "severity": "SUGGESTION",
+  "idx": 7,
+  "verdict": "TP",
+  "reason": "expect specimen spec:47 tanpa pesan kustom.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!778",
+  "severity": "SUGGESTION",
+  "idx": 8,
+  "verdict": "TP",
+  "reason": "expect specimen spec:48 tanpa pesan kustom.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 1,
+  "verdict": "FP",
+  "reason": "rAF ganda flush sebelum assert nol request; tak ada state/network untuk ditunggu.",
+  "summary": "[PLAYWRIGHT] Hindari requestAnimationFrame untuk sinkronisasi - `src/main/fixtures/peruri-code/niti/listProductOverride.ts:137`"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 2,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:567 fallback div generik meski terfilter dua tombol; locator spesifik lebih resilien.",
+  "summary": "[PLAYWRIGHT] Fallback locator div terlalu generik - `src/main/fixtures/peruri-code/niti/listProductOverride.ts:567`"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 3,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:159 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 4,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:161 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 5,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:182 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 6,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:185 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 7,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:187 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 8,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:189 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 9,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:193 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 10,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:194 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 11,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:204 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 12,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:205 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 13,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:230 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 14,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:244 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 15,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:245 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 16,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:262 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 17,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:275 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 18,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:300 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 19,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:304 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 20,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:305 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 21,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:351 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 22,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:553 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 23,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:558 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 24,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:570 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 25,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:571 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 26,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:573 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 27,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:597 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 28,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:599 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 29,
+  "verdict": "TP",
+  "reason": "listProductOverride.ts:611 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 30,
+  "verdict": "TP",
+  "reason": "user-hits-export-csv-rate-limit.spec.ts:23 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 31,
+  "verdict": "TP",
+  "reason": "user-hits-export-csv-rate-limit.spec.ts:31 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 32,
+  "verdict": "TP",
+  "reason": "user-hits-export-csv-rate-limit.spec.ts:32 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 33,
+  "verdict": "TP",
+  "reason": "user-hits-export-csv-rate-limit.spec.ts:39 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 34,
+  "verdict": "TP",
+  "reason": "user-hits-export-csv-rate-limit.spec.ts:41 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 35,
+  "verdict": "TP",
+  "reason": "user-hits-export-csv-rate-limit.spec.ts:44 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 36,
+  "verdict": "TP",
+  "reason": "user-hits-export-csv-rate-limit.spec.ts:45 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 37,
+  "verdict": "TP",
+  "reason": "user-hits-export-csv-rate-limit.spec.ts:47 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 38,
+  "verdict": "TP",
+  "reason": "user-hits-export-csv-rate-limit.spec.ts:55 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 39,
+  "verdict": "TP",
+  "reason": "user-hits-export-csv-rate-limit.spec.ts:57 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 40,
+  "verdict": "TP",
+  "reason": "user-successfully-export-list-product.spec.ts:31 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 41,
+  "verdict": "TP",
+  "reason": "user-successfully-export-list-product.spec.ts:35 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 42,
+  "verdict": "TP",
+  "reason": "user-successfully-export-list-product.spec.ts:51 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 43,
+  "verdict": "TP",
+  "reason": "user-successfully-export-list-product.spec.ts:53 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 44,
+  "verdict": "TP",
+  "reason": "user-successfully-export-list-product.spec.ts:78 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 45,
+  "verdict": "TP",
+  "reason": "user-successfully-export-list-product.spec.ts:113 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 46,
+  "verdict": "TP",
+  "reason": "user-successfully-export-list-product.spec.ts:130 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 47,
+  "verdict": "TP",
+  "reason": "user-successfully-export-list-product.spec.ts:131 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 48,
+  "verdict": "TP",
+  "reason": "user-successfully-paginate-list-product.spec.ts:35 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 49,
+  "verdict": "TP",
+  "reason": "user-successfully-paginate-list-product.spec.ts:36 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 50,
+  "verdict": "TP",
+  "reason": "user-successfully-paginate-list-product.spec.ts:37 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 51,
+  "verdict": "TP",
+  "reason": "user-successfully-paginate-list-product.spec.ts:38 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 52,
+  "verdict": "TP",
+  "reason": "user-successfully-paginate-list-product.spec.ts:51 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 53,
+  "verdict": "TP",
+  "reason": "user-successfully-paginate-list-product.spec.ts:52 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 54,
+  "verdict": "TP",
+  "reason": "user-successfully-paginate-list-product.spec.ts:53 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 55,
+  "verdict": "TP",
+  "reason": "user-successfully-paginate-list-product.spec.ts:54 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ },
+ {
+  "mr": "501!779",
+  "severity": "SUGGESTION",
+  "idx": 56,
+  "verdict": "TP",
+  "reason": "user-successfully-sort-list-product.spec.ts:32 expect satu argumen tanpa pesan kustom pada baris tambahan diff.",
+  "summary": "[R28] Assertion missing custom failure message"
+ }
+]
