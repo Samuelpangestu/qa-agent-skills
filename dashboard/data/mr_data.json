@@ -2272,5 +2272,99 @@
       }
     },
     "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded."
+  },
+  {
+    "mr_number": 785,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-27T17:41:18.336Z",
+    "merged_at": null,
+    "author": "muhammad.ferdiansyah",
+    "blockers": 0,
+    "warnings": 0,
+    "suggestions": 347,
+    "total_findings": 347,
+    "time_to_resolve_hours": null,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/785",
+    "rules_version": "v1.5.21",
+    "rules_available": true,
+    "review_date": "2026-12-27T17:43:32.181Z",
+    "review_note_id": 94008,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/785#note_94008",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.21 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "b6d8dc6663f2eb5331f9c827a45e040fac2592f296bf861fec001fa6021f0236",
+    "reviewed_sha": "8f90e2ba472776c6307507ee41dff316f28bb359",
+    "captured_head_sha": "8f90e2ba472776c6307507ee41dff316f28bb359",
+    "review_matches_captured_head": true,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 347 code findings",
+        "detail_count": 347,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded.",
+    "collection_round": 2
+  },
+  {
+    "mr_number": 786,
+    "repo": "qa/inadigital-web-test-automation-playwright",
+    "platform": "gitlab",
+    "created_at": "2026-12-28T04:56:05.453Z",
+    "merged_at": null,
+    "author": "mfathurahman",
+    "blockers": 0,
+    "warnings": 1,
+    "suggestions": 3,
+    "total_findings": 4,
+    "time_to_resolve_hours": null,
+    "rules_violated": [],
+    "mr_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/786",
+    "rules_version": "v1.5.21",
+    "rules_available": true,
+    "review_date": "2026-12-28T04:57:20.840Z",
+    "review_note_id": 94059,
+    "review_url": "https://git.inadigital.co.id/qa/inadigital-web-test-automation-playwright/-/merge_requests/786#note_94059",
+    "audit_verbatim": "QA rules: qa-agent-skills@v1.5.21 (10 rule card(s), 4 knowledge entrie(s))",
+    "review_body_sha256": "adb34f5d1b0fa63a7f0917885fc1b52dda8aaf874e268ebd9d75e527cc5be060",
+    "reviewed_sha": "c31d33a98c24b2271fdb0ff20877f0d570c51f44",
+    "captured_head_sha": "8506ef8394c69d031569879c2aa3d2472c2c7384",
+    "review_matches_captured_head": false,
+    "group": "B",
+    "group_evidence": "No developer-posted review --self output and exit code in captured MR description/author discussion.",
+    "batch": "2026-12-24-batch2",
+    "severity_evidence": {
+      "BLOCKER": {
+        "status_verbatim": "> **Status:** 0 code findings",
+        "detail_count": 0,
+        "method": "header+details"
+      },
+      "WARNING": {
+        "status_verbatim": "> **Status:** 1 code findings",
+        "detail_count": 1,
+        "method": "header+details"
+      },
+      "SUGGESTION": {
+        "status_verbatim": "> **Status:** 3 code findings",
+        "detail_count": 3,
+        "method": "header+details"
+      }
+    },
+    "metric_scope": "Reported AI severity sections; not adjudicated TP/FP; inline duplicates excluded; metadata outside severity sections excluded.",
+    "collection_round": 2
   }
 ]
