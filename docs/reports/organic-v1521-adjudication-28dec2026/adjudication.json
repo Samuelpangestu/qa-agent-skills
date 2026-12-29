@@ -1,0 +1,1181 @@
+[
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[PLAYWRIGHT] Hindari requestAnimationFrame untuk sinkronisasi",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:137",
+  "verdict": "TP",
+  "reason": "Substansi klaim terverifikasi terhadap diff/isi file head exact (lihat laporan)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[PLAYWRIGHT] Fallback locator div terlalu generik",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:567",
+  "verdict": "TP",
+  "reason": "Substansi klaim terverifikasi terhadap diff/isi file head exact (lihat laporan)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:159",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:161",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:182",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:185",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:187",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:189",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:193",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:194",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:204",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:205",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:230",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:244",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:245",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:262",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:275",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:300",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:304",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:305",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:351",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:553",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:558",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:570",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:571",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:573",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:597",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:599",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/peruri-code/niti/listProductOverride.ts:611",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-hits-export-csv-rate-limit.spec.ts:23",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-hits-export-csv-rate-limit.spec.ts:31",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-hits-export-csv-rate-limit.spec.ts:32",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-hits-export-csv-rate-limit.spec.ts:39",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-hits-export-csv-rate-limit.spec.ts:41",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-hits-export-csv-rate-limit.spec.ts:44",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-hits-export-csv-rate-limit.spec.ts:45",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-hits-export-csv-rate-limit.spec.ts:47",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-hits-export-csv-rate-limit.spec.ts:55",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-hits-export-csv-rate-limit.spec.ts:57",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-successfully-export-list-product.spec.ts:31",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-successfully-export-list-product.spec.ts:35",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-successfully-export-list-product.spec.ts:51",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-successfully-export-list-product.spec.ts:53",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-successfully-export-list-product.spec.ts:78",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-successfully-export-list-product.spec.ts:113",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-successfully-export-list-product.spec.ts:130",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-successfully-export-list-product.spec.ts:131",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-successfully-paginate-list-product.spec.ts:35",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-successfully-paginate-list-product.spec.ts:36",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-successfully-paginate-list-product.spec.ts:37",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-successfully-paginate-list-product.spec.ts:38",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-successfully-paginate-list-product.spec.ts:51",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-successfully-paginate-list-product.spec.ts:52",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-successfully-paginate-list-product.spec.ts:53",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-successfully-paginate-list-product.spec.ts:54",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 779,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/peruri-code/niti/list-product/user-successfully-sort-list-product.spec.ts:32",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 778,
+  "severity": "SUGGESTION",
+  "title": "[PLAYWRIGHT] Locator canvas generik - tests/speed/inadigital/cots/windigitalneo/change-specimen/successfully-saves-specimen.spec.ts:20",
+  "location": "tests/speed/inadigital/cots/windigitalneo/change-specimen/successfully-saves-specimen.spec.ts:20",
+  "verdict": "TP",
+  "reason": "Substansi klaim terverifikasi terhadap diff/isi file head exact (lihat laporan)."
+ },
+ {
+  "project": 501,
+  "iid": 778,
+  "severity": "SUGGESTION",
+  "title": "[PLAYWRIGHT] Locator input file generik - tests/speed/inadigital/cots/windigitalneo/change-specimen/successfully-saves-specimen.spec.ts:39",
+  "location": "tests/speed/inadigital/cots/windigitalneo/change-specimen/successfully-saves-specimen.spec.ts:39",
+  "verdict": "TP",
+  "reason": "Substansi klaim terverifikasi terhadap diff/isi file head exact (lihat laporan)."
+ },
+ {
+  "project": 501,
+  "iid": 778,
+  "severity": "SUGGESTION",
+  "title": "[MAINTAINABILITY] Endpoint API di-hardcode - tests/speed/inadigital/cots/windigitalneo/change-specimen/successfully-saves-specimen.spec.ts:42",
+  "location": "tests/speed/inadigital/cots/windigitalneo/change-specimen/successfully-saves-specimen.spec.ts:42",
+  "verdict": "TP",
+  "reason": "Substansi klaim terverifikasi terhadap diff/isi file head exact (lihat laporan)."
+ },
+ {
+  "project": 501,
+  "iid": 778,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigitalneo/change-specimen/successfully-saves-specimen.spec.ts:15",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 778,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigitalneo/change-specimen/successfully-saves-specimen.spec.ts:21",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 778,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigitalneo/change-specimen/successfully-saves-specimen.spec.ts:34",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 778,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigitalneo/change-specimen/successfully-saves-specimen.spec.ts:47",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 778,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigitalneo/change-specimen/successfully-saves-specimen.spec.ts:48",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 772,
+  "severity": "SUGGESTION",
+  "title": "[R19] Locator snapshot assertion",
+  "location": "tests/speed/inadigital/peruri-session/peruri-session/leave-meeting/participant-successfully-leaves-meeting-room.spec.ts:30",
+  "verdict": "TP",
+  "reason": "Substansi klaim terverifikasi terhadap diff/isi file head exact (lihat laporan)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[CODE-QUALITY] Path Concatenation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:387",
+  "verdict": "TP",
+  "reason": "Substansi klaim terverifikasi terhadap diff/isi file head exact (lihat laporan)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[TESTING] Assertion tidak membuktikan langkah Then",
+  "location": "src/test/resources/features/sbu/api/digital/emudhra/emca/timestamp-authority.feature:77,84,91,96",
+  "verdict": "TP",
+  "reason": "Substansi klaim terverifikasi terhadap diff/isi file head exact (lihat laporan)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[CODE-QUALITY] DRY Violation: Duplicate Method Implementation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:176,212",
+  "verdict": "TP",
+  "reason": "Substansi klaim terverifikasi terhadap diff/isi file head exact (lihat laporan)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'tsaEndpointIsAvailableAt' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:43",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'clientHasTxtFileForTimestamping' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:50",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'clientHasPdfFileForTimestamping' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:66",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'clientHasValidCredentialsForTsa' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:79",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'clientGeneratesTimestampRequestWithSha256' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:86",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'clientGeneratesTimestampRequestWithSha512' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:91",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'clientGeneratesTimestampRequestWithPolicyOid' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:96",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'clientSendsPostRequestWithValidCredentials' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:132",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'clientSendsPostRequestWithoutCredentials' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:137",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'clientSendsPostRequestWithWrongPassword' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:142",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'clientSendsPostRequestWithMalformedBody' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:151",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'clientSendsGetRequestToTsaEndpoint' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:161",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'clientSuccessfullyObtainedTimestampResponse' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:170",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'clientSuccessfullyObtainedPdfTimestampResponse' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:177",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'clientExtractsCertificateChain' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:184",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'clientVerifiesTimestampToken' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:208",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'clientVerifiesTimestampTokenForPdf' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:213",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'theResponseSizeShouldBeBetween' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:253",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'theTimestampResponseStatusShouldBe' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:262",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'theCertificateChainShouldContainAtLeast' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:268",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'theTsaSignerShouldHaveEku' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:275",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'theEkuShouldBeCritical' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:283",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'theVerificationResultShouldBe' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:294",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'clientCountsCertificatesInChainFile' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:310",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 281,
+  "iid": 600,
+  "severity": "SUGGESTION",
+  "title": "[R9] Public method 'clientExtractsEKUFromChainFile' missing @Step annotation",
+  "location": "src/main/java/inadigital/api/steps/tsa/TsaSteps.java:319",
+  "verdict": "FP",
+  "reason": "Method beranotasi Cucumber (@Given/@When/@Then/@And) di baris sebelum method pada head exact; @Step Serenity tidak berlaku untuk glue Cucumber. Pola FP yang sama dengan collection batch 2 (281!458)."
+ },
+ {
+  "project": 501,
+  "iid": 683,
+  "severity": "BLOCKER",
+  "title": "[TEST-EVIDENCE] Bukti Eksekusi Hilang untuk Shared Helper dan Scenario Terdampak",
+  "location": "src/main/fixtures/digidoc2/DigidocRegistrationFixtures.ts",
+  "verdict": "TP",
+  "reason": "Substansi klaim terverifikasi terhadap diff/isi file head exact (lihat laporan)."
+ },
+ {
+  "project": 501,
+  "iid": 683,
+  "severity": "SUGGESTION",
+  "title": "[PLAYWRIGHT] Hindari .last() pada Action Locator",
+  "location": "tests/speed/inadigital/digidoc/digidoc2/logout/logout-success.spec.ts:16",
+  "verdict": "TP",
+  "reason": "Substansi klaim terverifikasi terhadap diff/isi file head exact (lihat laporan)."
+ },
+ {
+  "project": 501,
+  "iid": 683,
+  "severity": "SUGGESTION",
+  "title": "[SPEED-PATTERN] Assertion Tidak Membuktikan Langkah Then",
+  "location": "tests/speed/inadigital/digidoc/digidoc2/logout/logout-success.spec.ts:17",
+  "verdict": "TP",
+  "reason": "TP dengan caveat: judul menjanjikan redirect dashboard + bahasa Indonesia, assertion akhir hanya Email terlihat (bukti logout ke login, bukan dashboard/bahasa); kalimat finding \"tidak ada verifikasi logout\" terlalu kuat."
+ },
+ {
+  "project": 501,
+  "iid": 683,
+  "severity": "SUGGESTION",
+  "title": "[PLAYWRIGHT] Inkonsistensi Update Locator Radix di Peer Context",
+  "location": "tests/speed/inadigital/digidoc/digidoc2/management-speciment/",
+  "verdict": "TP",
+  "reason": "Substansi klaim terverifikasi terhadap diff/isi file head exact (lihat laporan)."
+ },
+ {
+  "project": 501,
+  "iid": 683,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/digidoc2/DigidocRegistrationFixtures.ts:175",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 683,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "src/main/fixtures/digidoc2/DigidocRegistrationFixtures.ts:197",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 683,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/digidoc/digidoc2/logout/logout-success.spec.ts:17",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 683,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/digidoc/digidoc2/management-speciment/create-paraph-draw-success.spec.ts:14",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 683,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/digidoc/digidoc2/management-speciment/create-paraph-draw-success.spec.ts:22",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 683,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/digidoc/digidoc2/management-speciment/create-paraph-upload-success.spec.ts:15",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 683,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/digidoc/digidoc2/management-speciment/create-paraph-upload-success.spec.ts:25",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 683,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/digidoc/digidoc2/registrasi-by-admin/invite-user-by-admin-submit-form-success.spec.ts:31",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 683,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/digidoc/digidoc2/registrasi-by-admin/regis-internal-non-certificate-wna-success.spec.ts:35",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 683,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/digidoc/digidoc2/registrasi-by-admin/regis-internal-non-certificate-wna-success.spec.ts:67",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 683,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/digidoc/digidoc2/registrasi-by-admin/regis-internal-non-certificate-wni-success.spec.ts:34",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 683,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/digidoc/digidoc2/registrasi-by-admin/regis-internal-non-certificate-wni-success.spec.ts:64",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 786,
+  "severity": "SUGGESTION",
+  "title": "[PLAYWRIGHT] Preferensi Locator Accessibility",
+  "location": "src/main/fixtures/cots/telkom-group/SigningHelper.ts:139",
+  "verdict": "TP",
+  "reason": "TP; catatan scope: baris tidak termasuk added lines diff exact-head (thread review sebelumnya yang dipertahankan di note), klaim tetap benar pada isi file head."
+ },
+ {
+  "project": 501,
+  "iid": 786,
+  "severity": "SUGGESTION",
+  "title": "[CODE-QUALITY] Inkonsistensi Indentasi",
+  "location": "src/main/fixtures/cots/telkom-group/SigningHelper.ts:143",
+  "verdict": "TP",
+  "reason": "TP; catatan scope: baris tidak termasuk added lines diff exact-head (thread review sebelumnya yang dipertahankan di note), klaim tetap benar pada isi file head."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "WARNING",
+  "title": "[CODE-QUALITY] File Fixture Duplikat dan Tidak Terpakai - src/main/fixtures/WindigitalNeoAuthFixtures.ts:1",
+  "location": "src/main/fixtures/WindigitalNeoAuthFixtures.ts:1",
+  "verdict": "TP",
+  "reason": "Substansi klaim terverifikasi terhadap diff/isi file head exact (lihat laporan)."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "WARNING",
+  "title": "[R15] Action locator 'tandaTanganDigital' uses .first() then .click() on line 16 - may not be unique",
+  "location": "tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:14",
+  "verdict": "TP",
+  "reason": "Substansi klaim terverifikasi terhadap diff/isi file head exact (lihat laporan)."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "SUGGESTION",
+  "title": "[MAINTAINABILITY] Redundansi Resolusi Email dan Provider - tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:10",
+  "location": "tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:10",
+  "verdict": "TP",
+  "reason": "Substansi klaim terverifikasi terhadap diff/isi file head exact (lihat laporan)."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "SUGGESTION",
+  "title": "[SPEED-PATTERN] Inkonsistensi Tag Run-Suite dan Penempatan TC ID - tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:7",
+  "location": "tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:7",
+  "verdict": "TP",
+  "reason": "Substansi klaim terverifikasi terhadap diff/isi file head exact (lihat laporan)."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:13",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:15",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:17",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:28",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:30",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:35",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:37",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:38",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:40",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:43",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:46",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:53",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:58",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:62",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:64",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ },
+ {
+  "project": 501,
+  "iid": 775,
+  "severity": "SUGGESTION",
+  "title": "[R28] Assertion missing custom failure message",
+  "location": "tests/speed/inadigital/cots/windigital-neo/individual-signing/individual-signing-otp-email.spec.ts:66",
+  "verdict": "TP",
+  "reason": "Baris yang dikutip pada head exact adalah expect(...) satu argumen tanpa pesan kegagalan kustom (terverifikasi di isi file head)."
+ }
+]
