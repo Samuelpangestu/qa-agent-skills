@@ -111,6 +111,15 @@ def _credential_value_is_exempt(value: str) -> bool:
     are not evidence of a literal credential."""
     if not value or '${' in value or re.fullmatch(r'\{[A-Z][A-Z0-9_]*\}|<[\w]+>', value):
         return True
+    # Format placeholders filled from the environment at runtime (adjudication
+    # 281!506: password was only "%s") and textual env lookups are not literals.
+    # A value that is only format specifiers/separators carries no secret text;
+    # any literal characters alongside a placeholder still count as a literal.
+    if re.fullmatch(r'(?:%(?:\d+\$)?[-+ 0,(#]*\d*(?:\.\d+)?[a-zA-Z%]|[\s:;,|/-])+', value):
+        return True
+    if re.fullmatch(r'(?:process\.env\.[A-Za-z_]\w*|System\.getenv\(\\?"[^"]*\\?"\)|'
+                    r'os\.environ(?:\.get)?\([^)]*\)|getenv\(\\?"[^"]*\\?"\))', value):
+        return True
     if re.fullmatch(r'\[?(?:[A-Z_]*REDACTED)\]?|\*{3}|<redacted>', value, re.IGNORECASE):
         return True
     if value.lower() in {'wrong-password', 'invalid', 'expired-token', 'dummy-token', 'fake-api-key', 'placeholder'}:
@@ -502,27 +511,47 @@ def check_thread_sleep_java(content: str, filepath: str) -> List[Finding]:
 
 
 def check_missing_step_annotation(content: str, filepath: str) -> List[Finding]:
-    """R9: Check for public methods in *Steps.java without @Step annotation"""
+    """R9: Check for public methods in *Steps.java without @Step annotation.
+
+    Cucumber glue is exempt: @Step is a Serenity step-library annotation and
+    does not apply to step-definition methods bound with @Given/@When/@Then/
+    @And/@But (adjudication 281!458, 281!600 — 135 false positives). A file
+    importing io.cucumber.* is glue; genuine Serenity methods in files without
+    Cucumber imports/annotations are still flagged.
+    """
     findings = []
-    
+
     if not filepath.endswith('Steps.java'):
         return findings
-    
+
+    if re.search(r'^\s*import\s+(?:static\s+)?io\.cucumber\.', content, re.MULTILINE):
+        return findings
+
     lines = content.split('\n')
-    
+    cucumber_annotation = re.compile(
+        r'@(?:io\.cucumber\.java\.en\.)?(?:Given|When|Then|And|But)\b')
+
     for i, line in enumerate(lines, 1):
         # Match public methods (not constructors, not static main)
         if re.search(r'^\s*public\s+(?!class|static\s+void\s+main)\w+\s+\w+\s*\(', line):
-            # Check if previous non-empty line has @Step annotation
+            # Collect the contiguous annotation block directly above the method.
+            annotations = []
             prev_line_idx = i - 2
-            while prev_line_idx >= 0 and lines[prev_line_idx].strip() == '':
-                prev_line_idx -= 1
-            
-            has_step = False
-            if prev_line_idx >= 0:
-                prev_line = lines[prev_line_idx]
-                has_step = '@Step(' in prev_line or '@Step' in prev_line
-            
+            while prev_line_idx >= 0:
+                prev = lines[prev_line_idx].strip()
+                if prev == '' and not annotations:
+                    prev_line_idx -= 1
+                    continue
+                if prev.startswith('@'):
+                    annotations.append(prev)
+                    prev_line_idx -= 1
+                    continue
+                break
+
+            has_step = any('@Step' in annotation for annotation in annotations)
+            if any(cucumber_annotation.search(annotation) for annotation in annotations):
+                continue
+
             if not has_step:
                 method_match = re.search(r'public\s+\w+\s+(\w+)\s*\(', line)
                 method_name = method_match.group(1) if method_match else 'unknown'
@@ -1449,9 +1478,14 @@ def check_sql_injection(content: str, filepath: str) -> List[Finding]:
             continue
         source_start += len(expression) - len(expression.lstrip())
         line = content[:source_start].count('\n') + 1
-        if line in reported:
+        # One finding per (file, sink line) and per source expression line:
+        # derivative findings for the same sink are duplicates of the umbrella
+        # finding (adjudication 281!458: 3 duplicate BLOCKERs, same sink).
+        sink_line = content[:sink.start()].count('\n') + 1
+        if line in reported or ('sink', sink_line) in reported:
             continue
         reported.add(line)
+        reported.add(('sink', sink_line))
         findings.append(Finding(
             rule_id="R26", severity=BLOCKER,
             title="Dynamic SQL reaches a query execution sink",

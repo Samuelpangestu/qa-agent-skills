@@ -1,8 +1,8 @@
 ---
 name: ai-review-compliance
 description: Ensure generated code complies with AI review rules (R1-R21) to minimize feedback from AI reviewers. Use when generating new test code, modifying existing test code, or reviewing your own code before commit.
-version: 1.1.2
-last_updated: 2026-12-18
+version: 1.1.3
+last_updated: 2026-12-29
 status: PASS
 validated_date: 2026-12-11
 priority: P0
@@ -145,6 +145,7 @@ Every MR must have an evidence section:
 - 🔴 BLOCKER for literal credential values in source code (password, secret, api_key, token)
 - ✅ Use environment variables, config resolvers, or secret management
 - ✅ Placeholder values like `{ACCOUNT_PORTAL_PASSWORD}` are NOT credentials
+- ✅ Format placeholders filled from the environment (`%s`, `%d`), `${...}` interpolation, and textual env lookups (`process.env.*`, `System.getenv(...)`) are NOT credentials; a literal alongside a placeholder still is
 - ✅ Gateway redaction markers like `[PASSWORD_QUOTED_REDACTED]`, `REDACTED`, `***`, `<redacted>` are NOT credentials — they are exempt
 - ❌ Comment marker `static-check-allow-credential` is for static analysis tools ONLY, NOT for AI review exemption
 - ❌ Do NOT treat files with `static-check-allow-credential` as safe if they contain real credential values
@@ -689,6 +690,7 @@ The `review.py` script includes automated pattern detection for the following ru
 - **Pattern**: Detects public methods in `*Steps.java` files without `@Step` annotation
 - **Severity**: SUGGESTION
 - **Scope**: Only checks files ending with `Steps.java`
+- **Exclusions**: Cucumber glue is exempt — `@Step` is a Serenity step-library annotation and does not apply to step definitions bound with `@Given`/`@When`/`@Then`/`@And`/`@But`, nor to files importing `io.cucumber.*`. Genuine Serenity methods without Cucumber annotations/imports are still flagged.
 - **Implementation**: `check_missing_step_annotation()`
 
 #### R9: Missing Return Type (TypeScript)
