@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — ai-review-compliance v1.1.3 (awaiting Samuel validation)
+
+- False-positive fixes from adjudication (collection batch 2: 383 findings, precision 239/376; organic v1.5.21: 131 findings, precision 106/131). R9: Cucumber glue (`@Given`/`@When`/`@Then`/`@And`/`@But`, `io.cucumber.*` imports) is exempt from the Serenity `@Step` check — 135 adjudicated FPs (281!458, 281!600); genuine Serenity methods still flagged. R26: one BLOCKER per (file, sink line) and per source expression — 3 duplicate sink BLOCKERs in 281!458 collapse to the umbrella finding. R10-CRED: format placeholders (`%s`/`%d`), `${...}`, and textual env lookups (`process.env.*`, `System.getenv(...)`) are not literal credentials (281!506); literals alongside placeholders still flag.
+- Regression: `test/phase3/test_fp_adjudication_fixes.py` (8 tests). Not merged and not a PASS claim until Samuel validates.
+
 ## uat-doc v1.2.10 — 2026-12-24 (PASS, validated by Samuel)
 
 - Samuel validated uat-doc v1.2.10 as PASS final on 2026-12-24, after the 2026-12-23 retest against the fixed template master (Password column renamed to Referensi Kredensial, Log Sesi UAT section added, 12 narrow token columns fixed — the 14 template defects found under v1.2.9).
