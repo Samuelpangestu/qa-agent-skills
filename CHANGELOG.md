@@ -1,5 +1,4 @@
 # Changelog
-
 ## Unreleased — uat-doc v1.2.11 (awaiting Samuel revalidation)
 
 - Lock the separate local v1.2.11 master for input-only Word reports. Rebuild its grids, pagination and list numbering once from the private original. Check the digest, full XML replay, printed chapter prefixes and split table labels.
