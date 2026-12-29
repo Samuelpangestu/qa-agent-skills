@@ -9,11 +9,17 @@ konten tambahan (traceability AC, skenario, statistik bug, rekomendasi/
 syarat/dissent) ditulis sebagai blok berlabel tebal/tabel di bawah heading
 yang sudah ada. Validasi mekanis: `scripts/check_uat_doc.py`.
 
-Gunakan salinan yang diminta dan catat hash sebelum mengisi. Ori memiliki
-40 entri daftar isi dan 965 slot mentah. Generator menyalin baris 6.4
-untuk 6.5 sehingga inventaris kerja memiliki 968 slot. Master revisi
-memiliki 41 entri dan 965 slot. Inventaris kedua acuan tidak dapat
-dipertukarkan. Jangan mengisi slot 32 secara manual.
+Gunakan hanya salinan baru `Template-UAT-MASTER-v1.2.11.docx` lokal
+dengan SHA-256 `e9d17adf808df377d02e0eed9dc9449db2e139778b1be604f64801bc6f1ab4b9`.
+Acuan ini menggantikan ori dan v1.2.10. Verifikasi hash sebelum mengisi
+dan gunakan salinan yang sama untuk `--template`. Inventaris berisi
+965 slot, 235 isian wajib dan 41 entri daftar isi. Biarkan generator
+mengisi blok 32. Pastikan nomor 2.1 dan 2.2 terbaca di isi dan daftar
+isi. Periksa No, Prioritas, Traceability dan Referensi Kredensial.
+Hanya slot konten dan pengulangan blok sesuai konteks yang boleh
+berubah. Seluruh 22 bagian selain `word/document.xml` harus identik
+byte demi byte, termasuk penomoran. Ukur master kosong (19 halaman),
+uji tiga skenario (21 halaman) dan uji panjang secara terpisah.
 
 Gunakan tanggal pada 22.5.0, nama tim pada 22.7.0, periode lengkap pada
 19.8.0 dan pilihan VPN pada 99.9.0. Tanggal, penguji dan ID di 6.4 harus

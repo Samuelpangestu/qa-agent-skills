@@ -308,22 +308,49 @@ def toc_updates(pages, values):
     return updates
 
 
+def heading_numbers(pages, values):
+    """Compare chapter prefixes even if Writer draws them as separate spans."""
+    issues = []
+    for key, title in values.items():
+        if not key.startswith("32.") or not key.endswith(".0"):
+            continue
+        prefix, _, name = title.partition(" ")
+        if not re.fullmatch(r"(?:\d+\.)+", prefix):
+            continue
+        hits = []
+        for n, (lines, _) in enumerate(pages[6:], 7):
+            for y, x, _, value in lines:
+                if x > 155 or re.sub(r"^[.0-9]+ ", "", value) != name:
+                    continue
+                row = " ".join(t for _, t in sorted(
+                    (a, t) for z, a, _, t in lines if a <= x and abs(y-z) < TOL))
+                if re.match(r"^[0-9.]+ ", row):
+                    hits.append((n, row == title))
+        if len(hits) != 1 or not hits[0][1]:
+            issues.append(("HEADING_NUMBER", prefix, [n for n, _ in hits]))
+    return issues
+
+
 def split_labels(pages):
     """Find fragments inside the same column, even in the reference PDF."""
     labels = {"N": "o", "Priorita": "s", "Tracebi": "lity", "Faile": "d",
               "Mediu": "m", "Feasibilit": "y", "Probabilita": "s", "Dampa": "k"}
+    pairs = set(labels.items())
+    for label in ("Prioritas", "Traceability", "Tracebility", "Kredensial", "Feasibility"):
+        pairs.update((label[:i], label[i:]) for i in range(1, len(label)))
+    starts = {a for a, _ in pairs}
     results = []
     for n, (lines, rules) in enumerate(pages, 1):
         if n < 7 or not rules:
             continue
         for y, x, right, word in lines:
-            if word not in labels:
+            if word not in starts:
                 continue
             options = [(n, z, a, b, t) for z, a, b, t in lines if 5 < z-y < 24]
             if n < len(pages) and y > BOTTOM-48:
                 options.extend((n+1, z, a, b, t) for z, a, b, t in pages[n][0] if z < TOP+35)
             for page, _, left, end, text in options:
-                if text == labels[word] and (abs(left-x) <= TOL or abs(left+end-x-right) <= 2*TOL):
+                if (word, text) in pairs and (abs(left-x) <= TOL or abs(left+end-x-right) <= 2*TOL):
                     results.append(("SPLIT_CELL_WORD", n, page, word+text, x))
                     break
     return results
@@ -344,7 +371,14 @@ def flow_checks(pages, values=None):
             continue
         if rules and lines[-1][0] < TOP + 100 and n < len(pages):
             issues.append(("TABLE_FRAGMENT", n))
-        for y, x, _, value in lines:
+        for i, (y, x, right, value) in enumerate(lines):
+            if value in ("Screenshot:", "Video:") and i+1 < len(lines):
+                z, left, _, _ = lines[i+1]
+                if abs(z-y) < TOL and left-right > 36:
+                    issues.append(("EVIDENCE_GAP", n, round(left-right, 1)))
+            if (re.search(r"\b\d{2}-(?:\d{2}-)?$", value)
+                    and i+1 < len(lines) and re.match(r"^(?:\d{2}-)?\d{4}\b", lines[i+1][3])):
+                issues.append(("SPLIT_DATE", n))
             if (value in ("Jenis Device", "Screen Resolution", "Versi OS", "Model")
                     and rules and lines[-1][0] - y < 22 and n < len(pages)
                     and any(v.startswith(("Desktop", "Mobile")) for _, _, _, v in pages[n][0][:8])):
@@ -447,6 +481,8 @@ def main(argv):
                 result["findings"].extend(split_labels(pages))
                 result["template_findings"].extend(split_labels(reference))
                 if any("Log Sesi UAT" in v for lines, _ in pages[6:] for _, _, _, v in lines):
+                    result["findings"].extend(heading_numbers(pages, values))
+                    result["template_findings"].extend(heading_numbers(reference, values))
                     errors, count, printed = toc_mismatches(pages, values)
                     result["toc"] = dict(entries=count, printed=printed, mismatches=errors,
                                          printed_errors=sum(e["printed"] != e["expected"] for e in errors),

@@ -8,6 +8,7 @@ W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 PID = "{http://schemas.microsoft.com/office/word/2010/wordml}paraId"
 ORIGINAL = "cf22433595c8e3f7865da3d032a2d66c14619a3d67d8f28cea5ebb045d2f233f"
 FIXED = "9c1b62465afc3d646f64274b9f2683987e700036ecb451ea2b8ddf1706c11459"
+OFFICIAL = "e9d17adf808df377d02e0eed9dc9449db2e139778b1be604f64801bc6f1ab4b9"
 STUB = "[Struktur sama dengan Scenario #1]"
 COLUMNS = ("id", "feature", "priority", "tester", "date", "duration", "status")
 FIELDS = (*COLUMNS, "title", "given", "when", "then", "expected", "actual",
@@ -173,6 +174,21 @@ def plain(value):
             and not re.search(r"[\r\n\t]", value))
 
 
+def evidence_text(value):
+    """Give long evidence URLs legal line breaks without splitting the scheme."""
+    def wrap(match):
+        return re.sub(r"(?<=[^/]/)(?!/)", "\u200b", match[0])
+    return re.sub(r"https?://\S{40,}", wrap, value)
+
+
+def session_text(value):
+    """Keep each date intact in a multi-session paragraph."""
+    if " | " not in value:
+        return value
+    return re.sub(r"(?<!\d)\d{2}-\d{2}-\d{4}(?= · )",
+                  lambda m: m[0].replace("-", "-\u2060"), value)
+
+
 def populate(root, scenarios):
     if not isinstance(scenarios, list):
         raise ValueError("supply scenarios in source order")
@@ -190,7 +206,8 @@ def populate(root, scenarios):
         values = {0: f"Scenario #{i}: {row['title']}", 4: "Given " + row["given"],
                   5: "When " + row["when"], 6: "Then " + row["then"],
                   -12: row["expected"], -9: row["actual"],
-                  -6: "Screenshot: " + row["evidence"], -5: "Video: " + row["video"],
+                  -6: "Screenshot: " + evidence_text(row["evidence"]),
+                  -5: "Video: " + evidence_text(row["video"]),
                   -2: f"{row['req']} · {row['ac']} · sourceQuote “{row['sourceQuote']}”"}
         for j, value in values.items():
             next(group[j].iter(W + "t")).text = value

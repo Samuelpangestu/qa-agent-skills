@@ -625,6 +625,7 @@ def session_matches(value, mode, records):
         if len(fields) != 4 or not all(inline.plain(f) for f in fields):
             return False
         date, session, _, ids = fields
+        date = date.replace("-\u2060", "-")
         if not valid_date(date):
             return False
         if session in sessions:
@@ -2131,11 +2132,15 @@ def check_docx(path, template=None, format_exceptions=None, inputs=None,
     order = _docx_template_account_order(template) if template else None
     source = _docx_document_root(template) if template else None
     canonical = source is not None and inline.canonical(source)
-    if (canonical and hashlib.sha256(Path(template).read_bytes()).hexdigest() == inline.ORIGINAL
+    digest = hashlib.sha256(Path(template).read_bytes()).hexdigest() if template else None
+    if (canonical and digest == inline.ORIGINAL
             and any(inline.text(p) == "Log Sesi UAT" for p in _docx_document_root(path).find(inline.W+"body"))):
         inline.original_slots(source)
     expanded = not canonical and format_exceptions and _exceptions_count(format_exceptions)
     strict = text_only_findings(path, template) if template and not expanded else []
+    if (template and digest != inline.OFFICIAL and
+            (inputs is not None or inline.revised(source) or digest in (inline.ORIGINAL, inline.FIXED))):
+        strict.append(("MASTER_HASH", "compare with the official v1.2.11 master"))
     verified = canonical and not strict and not format_exceptions
     actual = _docx_document_root(path)
     if canonical and inline.revised(source):
@@ -2152,12 +2157,11 @@ def check_docx(path, template=None, format_exceptions=None, inputs=None,
                     any(not str(values.get(k, "")).isdigit() for k in numbers)):
                 strict.append(("TOC_INPUT", "include every cached TOC digit and check the rendered PDF"))
         try:
-            if (not template or
-                    hashlib.sha256(Path(template).read_bytes()).hexdigest() != inputs["sha256"]):
+            if not template or digest != inputs["sha256"]:
                 raise ValueError
             replay = _docx_document_root(template)
             apply_values(replay, inputs)
-            if inputs["sha256"] in (inline.ORIGINAL, inline.FIXED):
+            if inputs["sha256"] in (inline.ORIGINAL, inline.FIXED, inline.OFFICIAL):
                 from lxml import etree
                 with zipfile.ZipFile(template) as z, zipfile.ZipFile(path) as filled:
                     raw = z.read("word/document.xml")

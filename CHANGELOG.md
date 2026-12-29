@@ -2,7 +2,8 @@
 
 ## Unreleased — uat-doc v1.2.11 (awaiting Samuel revalidation)
 
-- Independent review of the December 24 v1.2.11 retest rejected all five reports and the 36-case dummy. Check history, period, tester, narrative fractions, approval claims, issue closures and split content. Reconcile exact XML replay from the selected master. Original-grid defects remain under review.
+- Lock the separate local v1.2.11 master for input-only Word reports. Rebuild its grids, pagination and list numbering once from the private original. Check the digest, full XML replay, printed chapter prefixes and split table labels.
+- Independent review of the December 24 v1.2.11 retest rejected all five reports and the 36-case dummy. Check history, period, tester, narrative fractions, approval claims, issue closures and split content. Reconcile exact XML replay from the selected master.
 - The independent review rejected all five v1.2.10 samples despite clean DOCX checks. The earlier validation entry is historical.
 - Generate from the fixed master with contextual row and scenario copies. Refresh 41 TOC fields using the rendered headings and compare printed numbers.
 - Reconcile scope, sessions, open bugs, conditions, actions and stakeholder evidence. Report split content and layout differences separately from package identity.

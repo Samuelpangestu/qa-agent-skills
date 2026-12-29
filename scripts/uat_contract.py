@@ -242,6 +242,7 @@ def timeline_findings(blocks, records, log, mode):
         if len(parts) != 4:
             continue
         date, _, tester, ids = parts
+        date = date.replace("-\u2060", "-")
         if not valid_date(date) or not day(start) <= day(date) <= day(finish):
             problems.append(("SESSION_PERIOD", "session outside the period in 3.1"))
         for key in ids.split(","):

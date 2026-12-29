@@ -225,6 +225,50 @@ class WordContract(unittest.TestCase):
 
 
 class RenderContract(unittest.TestCase):
+    def test_inline_breaks_preserve_source_and_avoid_stretched_evidence(self):
+        url = "EV5 https://qa.example.test/proofs/payment/transactions/staging/case.png"
+        wrapped = inline.evidence_text(url)
+        self.assertIn("/\u200bpayment", wrapped)
+        self.assertIn("https://qa.", wrapped)
+        self.assertEqual(wrapped.replace("\u200b", ""), url)
+        log = "08-12-2026 · S1 · T · UAT-001 | 10-12-2026 · S2 · T · UAT-002"
+        protected = inline.session_text(log)
+        self.assertIn("10-\u206012-\u20602026", protected)
+        self.assertEqual(protected.replace("\u2060", ""), log)
+        self.assertTrue(checker.session_matches(protected, "C", [
+            {"id": "UAT-001", "status": "PASS"}, {"id": "UAT-002", "status": "FAIL"}]))
+        lines = [(140, 144, 201, "Screenshot:"), (140, 492, 526, "EV5"),
+                 (160, 110, 500, "UAT-002 | 10-12-"), (179, 110, 250, "2026 · S2")]
+        self.assertEqual(render.flow_checks([([], [])]*6 + [(lines, [])]),
+                         [("EVIDENCE_GAP", 7, 291), ("SPLIT_DATE", 7)])
+
+    def test_section_numbers_printed_separately_and_inline(self):
+        values = {"32.1.0": "2.1. Yang Termasuk", "32.2.0": "2.2. Yang Tidak Termasuk"}
+        lines = [(150, 100, 120, "2.1."), (150, 130, 208, "Yang Termasuk"),
+                 (280, 100, 305, "2.2. Yang Tidak Termasuk")]
+        pages = [([], [])]*6 + [(lines, [])]
+        self.assertFalse(render.heading_numbers(pages, values))
+        lines[0] = (150, 100, 120, "21.1.")
+        lines[2] = (280, 100, 305, "21.2. Yang Tidak Termasuk")
+        self.assertEqual(render.heading_numbers(pages, values),
+                         [("HEADING_NUMBER", "2.1.", [7]), ("HEADING_NUMBER", "2.2.", [7])])
+        lines.pop(0)
+        self.assertEqual(render.heading_numbers(pages, values)[0], ("HEADING_NUMBER", "2.1.", []))
+
+    def test_split_corrected_header_in_column(self):
+        lines = [(144, 110, 130, "Traceab"), (163, 110, 130, "ility")]
+        pages = [([], [])]*6 + [(lines, [(140, 100, 300)])]
+        self.assertEqual(render.split_labels(pages), [("SPLIT_CELL_WORD", 7, 7, "Traceability", 110)])
+        lines[1] = (163, 160, 180, "ility")
+        self.assertEqual(render.split_labels(pages), [])
+
+    def test_legacy_and_rehashed_master_rejected_before_generation(self):
+        from fill_uat_slots import prepare
+        for digest in (inline.ORIGINAL, inline.FIXED, "0"*64):
+            with patch("fill_uat_slots.inventory", return_value={"sha256": digest, "slots": [None]*965}):
+                with self.assertRaisesRegex(ValueError, "official"):
+                    prepare(None, {"sha256": digest})
+
     def test_split_rows_conditions_and_checkbox(self):
         pages = [([], [])]*6 + [
             ([(142, 144, 1, "XCheck"), (720, 110, 1, "Software")], [1]),

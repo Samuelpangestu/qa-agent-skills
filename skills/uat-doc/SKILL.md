@@ -2,7 +2,7 @@
 name: uat-doc
 description: Generate User Acceptance Test (UAT) documentation (pre-execution plan, execution results, or final acceptance report) from the 03_UAT_REPORT v2 template, with acceptance-criteria traceability, reconciled metrics, and a stakeholder decision the agent only recommends.
 version: 1.2.11
-last_updated: 2026-12-28
+last_updated: 2026-12-29
 status: awaiting Samuel revalidation
 priority: P2
 ---
@@ -46,28 +46,29 @@ Not for QATM scenarios (`qatm-content-generator`), Test Plans
 - Stakeholders: Business Owner, Product Manager, QA Lead (decision makers)
 - Missing input is marked `[Needs confirmation]` and asked about — never fabricated
 
-## Supplied Word v2 original
+## Official local Word master for v1.2.11
 
-Use a **fresh local copy of the requested master**. Verify the SHA-256
-of the source and copy before generation. Never switch masters to reach a
-page target. Keep the original, Drive and existing reports untouched.
+Use only `Template-UAT-MASTER-v1.2.11.docx` with SHA-256
+`e9d17adf808df377d02e0eed9dc9449db2e139778b1be604f64801bc6f1ab4b9`.
+This local replacement supersedes the Drive original and the v1.2.10
+copy for generation and verification. Keep all three private. Never
+modify Drive. If the official master is missing or its digest differs,
+stop and request the locked local file. Never save it through an editor.
 
-| Source | SHA-256 | Slot inventory |
-|---|---|---|
-| Original | `cf22433595c8e3f7865da3d032a2d66c14619a3d67d8f28cea5ebb045d2f233f` | 965 raw, 968 after binding the repeated TOC row |
-| Fixed v1.2.10 copy | `9c1b62465afc3d646f64274b9f2683987e700036ecb451ea2b8ddf1706c11459` | 965 with 6.5 already present |
+Maintainers can reproduce the locked file once from the unmodified
+local source using `python3 scripts/build_uat_template.py SOURCE.docx
+Template-UAT-MASTER-v1.2.11.docx`. The builder refuses an existing
+destination or an unknown source. It fixes the table grids, repeating
+headers, pagination and the list pattern for 2.1 and 2.2. Only the build
+changes `word/numbering.xml`. The report creator never runs this step.
 
-For the original, the generator binds the continuation slot to the
-contextual 6.4 heading and its TOC row for 6.5, assigns a unique bookmark
-and fills the existing log and recommendation runs. It supplies the
-required header `Referensi Kredensial`. Keep all original grids, labels,
-spacing and breaks. A template comparison with the fixed copy cannot
-certify the original. Re-inventory on every run and omit all `32.*` from
-draft values. The TOC slot IDs differ. Record any source constraint, such
-as a static word splitting across lines, and stop delivery until resolved.
-Do not edit Drive or open evidence links to fill slots.
-The agent supplies content only. Preserve positions, styles, sizes,
-alignment, margins, grids, breaks, logo, headers and footers.
+For **each** report copy the locked master to a fresh `template.docx`,
+verify both SHA-256 values, run inventory and use that copy for generation
+and `--template`. Expect 965 slots, a dedicated 6.5 log, 41 TOC entries
+and `Referensi Kredensial`. Omit all `32.*` keys from the draft. Supply
+only slot content. Keep every grid, style, break, list, image, header and
+footer unchanged. Never open evidence links. In the Word workflow below,
+“original” always means the pinned local master.
 
 Use this workflow in preference to every Markdown or legacy expansion
 example below. Deliver a self-contained DOCX. **All scenarios belong in
@@ -138,8 +139,8 @@ It calls the executable
 reference in `scripts/uat_metrics.py`. Give it a source-backed draft with
 `sha256`, `mode`, `values` and all `scenarios`. Only mode C adds
 `"decision": "REJECTED"` for example, from the documented final
-decision. A recommendation never supplies this key. The fixed v1.2.10
-inventory has 965 slots, including 224 required replacements. In a full
+decision. A recommendation never supplies this key. The locked v1.2.11
+inventory has 965 slots, including 235 required replacements. In a full
 map, 925 original slots include 41 cached TOC numbers. One mode slot and
 39 slots in blocks 190–217 are generated. Additional rows use new IDs. Do not copy 965 entries blindly. Empty structural
 runs, titles, field instructions and the generated range are protected.
@@ -318,7 +319,10 @@ Render the original and draft with one Writer version, fonts, profile
 and export filter. Count PDF pages, not cached metadata. Record both
 the measured baseline and any different external target. Compare the
 first displaced heading and its preceding rows, starting at the cover.
-For the three-case fixture target 21 pages with the same Writer renderer.
+The locked unfilled master has one example block and renders to 19
+pages on the reference Mac. The three-case fixture must render to 21.
+For longer inputs report actual page count and prove each extra page
+from the source blocks and session log. Keep the raw PAGE_COUNT result.
 Inspect accounts on page 10, summary on 13, complete scenarios on 14–16,
 the single session log after the last case, issues on 17, recommendations
 on 18–19 and contacts on 21. Confirm all 41 TOC entries. A longer ledger
@@ -328,6 +332,11 @@ must retain every scenario even if it exceeds this fixture length.
   compact reference when available. Preserve full purposes and IDs. Use
   U+200B only after separators. Inspect the rendered result again since
   extra wraps can cost a line. Never widen or resize columns.
+- Supply complete URLs and session dates as plain text. The creator adds
+  U+200B after path separators in long evidence URLs and U+2060 after
+  date hyphens in multi-session logs. Keep the scheme intact. Remove
+  only these generated marks when comparing the original strings. Inspect
+  EVIDENCE_GAP and SPLIT_DATE on every page, including the last session.
 - Keep each original step once. Omit redundant typed step numbers when
   the source uses list markers. Avoid duplicating status in a generated
   caption or repeating full evidence URLs in prose. Preserve exact quotes,
@@ -387,7 +396,8 @@ python3 scripts/check_uat_render.py NEW_DIRECTORY/template.pdf NEW_DIRECTORY/out
    whitespace, heading orphans, step restarts and all label/table edges.
    Compare the first, middle and last blocks to the original at 2 pt
    tolerance. Record inherited defects separately.
-5. Exit 1 means blocking findings and exit 2 means unverified. Keep template warnings even on exit 0. Keep both the
+5. Exit 1 blocks automatic acceptance and exit 2 means unverified.
+   Keep template warnings even on exit 0. Keep both the
    fixed-layout comparison and repeated-block measurements. If full
    details exceed the original page count, report actual versus target
    and the first shift. Never waive PAGE_COUNT or label the result
@@ -401,6 +411,15 @@ the first and last row on each page, including Hardware, section 8.2
 and the line following a condition deadline. A lone row of dashes is a
 fragment. A split static header is a source defect even if present on
 the master. Never silently suppress findings on a longer report.
+Read every printed chapter prefix and title against the TOC, particularly
+2.1 and 2.2. A correct page number alone cannot establish correct numbering.
+For an independent review, replay the exact inventory and input into
+another fresh copy and render in a separate Writer profile. Compare all
+22 non-body parts, the full XML replay, every page raster, table edges
+and repeated labels at 2 pt. Classify each displacement with evidence.
+Report differences from the empty master even when the replay matches.
+Any unexplained difference, missing word, split label, orphan, unresolved
+sign-off discrepancy or incomplete evidence blocks delivery.
 
 ### Independent retest
 

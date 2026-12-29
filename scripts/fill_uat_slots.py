@@ -144,15 +144,15 @@ def apply_values(root, data):
         if node is None:
             node = run.makeelement(W + "t", {})
             run.append(node)
-        node.text = value
+        node.text = inline.session_text(value) if key == "219.0.0" else value
 
 
 def serialize_body(raw, tree, digest):
-    """Retain lexical XML conventions outside authorized slots on both known masters."""
+    """Retain lexical XML conventions outside authorized slots on known masters."""
     from lxml import etree
 
     xml = etree.tostring(tree, encoding="UTF-8")
-    if digest not in (inline.ORIGINAL, inline.FIXED):
+    if digest not in (inline.ORIGINAL, inline.FIXED, inline.OFFICIAL):
         return etree.tostring(tree, encoding="UTF-8", xml_declaration=True, standalone=True)
     prefix = raw[:raw.index(b"<w:document")]
     def restore(content):
@@ -179,6 +179,8 @@ def fill(source, data, destination):
             parts = [(item, z.read(item)) for item in z.infolist()]
             root = etree.fromstring(z.read(DOCUMENT))
         canonical = inline.canonical(root)
+        if canonical and data["sha256"] != inline.OFFICIAL:
+            raise ValueError("use a fresh copy of the official v1.2.11 master")
         apply_values(root, data)
         with ZipFile(destination, "w") as z:
             for item, value in parts:
@@ -215,6 +217,8 @@ def prepare(source, data):
     from uat_metrics import metric_values
 
     manifest = inventory(source)
+    if manifest["sha256"] != inline.OFFICIAL or len(manifest["slots"]) != 965:
+        raise ValueError("expected the official 965-slot v1.2.11 master")
     if data["sha256"] != manifest["sha256"] or "scenario_fields" not in manifest:
         raise ValueError("expected a matching v2 source inventory")
     slots_by_id = {entry["id"]: entry["text"] for entry in manifest["slots"]}
@@ -235,8 +239,6 @@ def prepare(source, data):
 
         with ZipFile(source) as package:
             root = etree.fromstring(package.read(DOCUMENT))
-        if manifest["sha256"] == inline.ORIGINAL:
-            inline.original_slots(root)
         inline.extend_tables(root, len({s["feature"] for s in data["scenarios"]}),
                              len(data.get("bugs", [])))
         slots_by_id = {key: node.text if node is not None else None
@@ -252,11 +254,10 @@ def prepare(source, data):
                 values[key] = title or ""
         for key, value in list(values.items()):
             block, run, _ = map(int, key.split("."))
-            original = manifest["sha256"] == inline.ORIGINAL
             if block == 109 and run >= 4 and run % 4 in (1, 2):
-                limit = 8 if original else 18
+                limit = 18
             elif block == 362 and run >= 4 and run % 4 == 2:
-                limit = 5 if original else 16
+                limit = 16
             elif key == "334.1.0" and re.fullmatch(r"[A-Za-z0-9_-]{32,}", value):
                 values[key] = "\u200b".join(value[j:j+8] for j in range(0, len(value), 8))
                 continue

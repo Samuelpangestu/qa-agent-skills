@@ -15,7 +15,7 @@ from tempfile import TemporaryDirectory
 import check_uat_render as render
 from check_uat_doc import check_docx
 from fill_uat_slots import fill, inventory, prepare
-from uat_inline import FIXED, ORIGINAL
+from uat_inline import OFFICIAL
 
 
 def write_json(path, data):
@@ -35,8 +35,8 @@ def generate(master, draft, out):
     import pymupdf
 
     manifest = inventory(master)
-    if manifest["sha256"] not in (ORIGINAL, FIXED):
-        raise ValueError("expected a fresh copy of the pinned original or fixed Word master")
+    if manifest["sha256"] != OFFICIAL:
+        raise ValueError("expected a fresh copy of the official v1.2.11 Word master")
     data = prepare(master, json.loads(draft.read_text(encoding="utf-8")))
     out.mkdir(parents=True, exist_ok=False)
     write_json(out / "inventory.json", manifest)
