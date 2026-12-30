@@ -1,12 +1,10 @@
 ---
 name: uat-doc
 description: Generate User Acceptance Test (UAT) documentation (pre-execution plan, execution results, or final acceptance report) from the 03_UAT_REPORT v2 template, with acceptance-criteria traceability, reconciled metrics, and a stakeholder decision the agent only recommends.
-version: 1.2.10
-last_updated: 2026-12-24
-status: PASS
+version: 1.2.11
+last_updated: 2026-12-29
+status: awaiting Samuel revalidation
 priority: P2
-validated_by: Samuel
-validated_date: 2026-12-24
 ---
 
 # UAT Document Generator
@@ -15,9 +13,9 @@ Create UAT documents from the canonical 03_UAT_REPORT v2 template
 (`docs/LINKS.md`). UAT passes only when acceptance criteria are met — not
 when the feature was merely "already tested".
 
-> **Validation status:** v1.2.10 is **PASS**, validated by Samuel on
-> 2026-12-24 after the 2026-12-23 retest: 5/5 variants, checker exit 0,
-> 0 agent findings, 0 template defects, 7/7 format parts byte-identical.
+> **Validation status:** v1.2.11 is **awaiting Samuel revalidation**. The
+> earlier PASS belongs to v1.1.0; do not claim a new PASS for this version
+> until Samuel revalidates it.
 
 ## Modes — declare exactly one
 
@@ -48,7 +46,29 @@ Not for QATM scenarios (`qatm-content-generator`), Test Plans
 - Stakeholders: Business Owner, Product Manager, QA Lead (decision makers)
 - Missing input is marked `[Needs confirmation]` and asked about — never fabricated
 
-## Supplied Word v2 original
+## Official local Word master for v1.2.11
+
+Use only `Template-UAT-MASTER-v1.2.11.docx` with SHA-256
+`e9d17adf808df377d02e0eed9dc9449db2e139778b1be604f64801bc6f1ab4b9`.
+This local replacement supersedes the Drive original and the v1.2.10
+copy for generation and verification. Keep all three private. Never
+modify Drive. If the official master is missing or its digest differs,
+stop and request the locked local file. Never save it through an editor.
+
+Maintainers can reproduce the locked file once from the unmodified
+local source using `python3 scripts/build_uat_template.py SOURCE.docx
+Template-UAT-MASTER-v1.2.11.docx`. The builder refuses an existing
+destination or an unknown source. It fixes the table grids, repeating
+headers, pagination and the list pattern for 2.1 and 2.2. Only the build
+changes `word/numbering.xml`. The report creator never runs this step.
+
+For **each** report copy the locked master to a fresh `template.docx`,
+verify both SHA-256 values, run inventory and use that copy for generation
+and `--template`. Expect 965 slots, a dedicated 6.5 log, 41 TOC entries
+and `Referensi Kredensial`. Omit all `32.*` keys from the draft. Supply
+only slot content. Keep every grid, style, break, list, image, header and
+footer unchanged. Never open evidence links. In the Word workflow below,
+“original” always means the pinned local master.
 
 Use this workflow in preference to every Markdown or legacy expansion
 example below. Deliver a self-contained DOCX. **All scenarios belong in
@@ -69,7 +89,7 @@ python3 scripts/fill_uat_slots.py template.docx > slots.json
 
 Read the entire inventory. Confirm the source hash against the original.
 Stop on a missing v2 schema, changed template or unrecognised layout.
-Create draft.json with the four keys below. Mode C also requires the documented decision.
+Create draft.json with the four base keys below. Add the documented decision only for C.
 
 - `sha256` is the inventory digest. `mode` is the letter A, B or C.
 - `values` maps original body-block.run.text IDs to plain single-line
@@ -104,24 +124,25 @@ Create draft.json with the four keys below. Mode C also requires the documented 
 | Cover, information, history and approval | Populate SDTs, project, module, submodule, ID, dates, version, mode and source-backed participants. Mark dummy tests visibly. Keep final decisions, signature and approval dates pending in A/B. |
 | TOC and lists | Preserve the field, tabs, links, all titles and hard breaks. Refresh only cached page digits after rendering, including every entry after chapter 6. |
 | 1–2 | Purpose, participants, scope, features, roles, business flows and exclusions. Link each AC to the REQ, verbatim quote and test ID in 6.4. |
-| 3–4 | Period, staging environment, devices, test accounts and actual risks. Use Referensi in the original Password position where permitted. Use non-secret Test Data references. Keep Tujuan intact. |
+| 3–4 | Period, staging environment, devices, test accounts and actual risks. Keep Referensi Kredensial in column three. Use non-secret Test Data references. Keep Tujuan intact. |
 | 5 | Entry and exit criteria from evidence. Preserve unchecked pending items. State the separate `Critical pass rate = x/y (z%)` in the execution criterion using one decimal, — for A or N/A for 0/0. |
 | 6.1–6.3 | Reconcile executed, all statuses, feature, priority and totals from active details. Count is Passed/Total for pass rate. Percent goes in Persentase. Use one decimal. Keep Blocked and Not Executed in scope. |
 | 6.4 | Use the complete scenario array. PASS, FAIL and BLOCKED require evidence ID and URL. Record actual result or reason. Use Not Executed with a reason in A. Supply explicit factual pending text for unavailable execution fields. For approved Descoped only, record approval reference · DD-MM-YYYY · approver · reason in actual. Keep its block and exclude only that ID from active totals. |
 | 7–8 | Map actual bugs, severity, status, disposition and justification. Count Reopened as open. Waivers retain status and scope. Use the corresponding stakeholder, usability and request rows for sourced feedback. |
 | 9 | Reconcile narrative and recommendation with the details. Keep the stakeholder decision separate. Record conditions, PIC, due date, dissent and re-test plan when applicable. |
-| 10 | Point 10.1 to the complete 6.4. Include reports, evidence and Log Sesi UAT in 10.3 when no dedicated 6.5 exists. Record sign-off, PRD and contacts in their slots. Preserve END OF REPORT and copyright. |
+| 10 | Point 10.1 to the complete 6.4. Retain recordings and screenshots in 10.3. Use 6.5 for sessions. Record sign-off, PRD and contacts in their slots. Preserve END OF REPORT and copyright. |
 
 ### Calculate from 6.4 before filling Word
 
-Use `scripts/fill_uat_slots.py --prepare` below. It calls the executable
+The generator uses the same preparation as `fill_uat_slots.py --prepare`.
+It calls the executable
 reference in `scripts/uat_metrics.py`. Give it a source-backed draft with
-`sha256`, `mode`, `values` and all `scenarios`. Only mode C adds a fifth
-key, `"decision": "REJECTED"` for example, from the documented final
-decision. A recommendation never supplies this key. The original v2
-inventory has 965 slots, including 196 required replacements. In a full
-map, 921 are supplied by `values` and 44 belong to the generated purpose
-and scenario blocks. Do not copy 965 entries blindly. Empty structural
+`sha256`, `mode`, `values` and all `scenarios`. Only mode C adds
+`"decision": "REJECTED"` for example, from the documented final
+decision. A recommendation never supplies this key. The locked v1.2.11
+inventory has 965 slots, including 235 required replacements. In a full
+map, 925 original slots include 41 cached TOC numbers. One mode slot and
+39 slots in blocks 190–217 are generated. Additional rows use new IDs. Do not copy 965 entries blindly. Empty structural
 runs, titles, field instructions and the generated range are protected.
 Keep the prepared JSON as the exact input to fill and check. The normal
 creator and checker never repair metrics implicitly.
@@ -153,8 +174,8 @@ creator and checker never repair metrics implicitly.
    U is included in T. The three feature rows and TOTAL begin at runs
    `7,14,21,28` of block 184. Critical, High, Medium, Low and TOTAL
    begin at `7,14,21,28,35` of block 187. Recompute both TOTAL rows over
-   all active IDs. Never average rates. For more than three features
-   obtain an approved mapping before filling. Do not drop a group.
+   all active IDs. Never average rates. With more than three features, clone data rows before TOTAL.
+   TOTAL moves to run 7 × (number of features + 1).
 5. **CRITICAL_RATE and NARRATIVE_METRIC_MISMATCH.** Slot `158.0.0`
    requires the literal text `Critical pass rate = 1/1 (100.0%)` for
    one successful Critical case. With no Critical cases use
@@ -190,22 +211,107 @@ If the second case is approved for descope and the third fails, keep
 all three in 6.4. The active result is `1/2`, `50.0%`, execution `2/2`,
 `100.0%`, Critical `1/1`, `100.0%`. High becomes an empty group.
 
-### Check template constraints separately
+### Evidence and blank fields in the fixed master
 
-In strict v2 mode supply the untouched template. Format and package
-drift stay blocking. Only a verified copy qualifies for inherited
-warnings. Inspect `template_defects` separately from `agent_findings`.
+- Add `"scope": {"Laporan": ["Filter", "Operator"]}` to map each exact
+  feature to a subfeature and role. This is mandatory beyond three features.
+  Otherwise supply those cells in table 63. Preparation derives each feature
+  and its ordered test IDs from 6.4 including exclusions. Never omit traces
+  like `63.17.0` or `63.23.0` for active rows. Confirm REQ, AC and quotes
+  against the source separately. The old count of 182 empty values included
+  172 spacers or companion runs, eight stage-dependent cells and two missing
+  traces. Validate by purpose. Never fill a spacer with content.
+- Supply `"bugs": [["BUG-07","Low","Open","Tunda","Kontras ikon"]]`
+  or `[]` for none. If omitted, supply all four rows in table 221.
+  The creator clones data rows as needed. Reconcile every ID, status and
+  waiver in actuals with section 7. Count unique Critical issues excluding
+  Closed and Resolved in `290.0.0`, e.g. `Critical bugs: 0 open`.
+- Match `96.9.0` to the number of distinct sessions in 6.5, e.g. `1 sesi`.
+  With no execution use `0 sesi` or `Rencana: 1 sesi` for a plan.
+  In tables 227, 230, 233, 236, 239 and 295 keep the row number and use
+  `—` in each unused cell. Replace all example descriptions and option lists.
+  Use a single real priority. Keep one space between each marker and label.
+- A/B leave page 2 dates and signatures blank and decisions `Menunggu`.
+  No signed links or approval claims. C requires sourced rows in table 28,
+  runs 5–9, 10–14 and 15–19, with role, name, DD-MM-YYYY, `Ref D1` (use the
+  actual decision reference) and the exact recorded decision. Use Business
+  Owner, Product Manager and QA Lead in order when backed by the source. Never sign
+  for anyone. If proof is missing, stop and request it. Verify the source
+  manually. Reference syntax alone cannot establish authenticity.
+- In 254–256 and 278/280 retain the named role, e.g. `Business Owner: Menunggu`
+  in A/B or `Business Owner: Lihat halaman 2` in C. Use `Tidak berlaku` after
+  the colon for inactive branches. Replace sample claims in 249–251 with
+  neutral references to 7, 6.4 and the pending or documented decision.
+  Leave 357–358 unchecked before execution. Never assert all flows passed
+  with any failure, blocked or unexecuted case.
+- APPROVED and CONDITIONAL require at least 95% before rounding, all
+  Critical cases passed, no Critical issue open and no blocked or untested
+  active case. Preserve a 2/3 failure as a negative test. Never change a
+  measured result to fit a recommendation. For a separate positive dummy
+  use 3/3 plus a documented residual Low issue. For CONDITIONAL, give the
+  affected ticket or case and action at 267, `PIC: QA dummy` at 268 and
+  `Target: 25-12-2026` at 269. Repeat at 272–274 if needed. Mark each
+  inactive group of four lines `Tidak berlaku`. For REJECTED give a real action,
+  owner, DD-MM-YYYY and priority in 295 in addition to the reason.
 
-- `PASSWORD_PRESENT` can describe the unchanged original account heading.
-  Prefer `Referensi` when label edits are allowed. Put only `vault:path`
-  or `Test Data 1` references in that position. Never put a secret there.
-  Additional Password headings and secret values remain blocking.
-- `NARROW_TOKEN_COLUMN` is advisory only in the fixed username,
-  credential reference and contact email slots. Inspect wrapping and
-  apply safe breaks. A change to the grid or font remains blocking.
-- `SESSION_LOG` is advisory when there was no original session log slot.
-  Prefer a sourced `Log Sesi UAT · date · session · tester · IDs` or
-  pending reason in 10.3 without erasing recordings. Never invent a log.
+### Reconcile each source before rendering
+
+- Use a calendar date in `22.5.0`. The team belongs in `22.7.0`.
+  `19.8.0` shows the full period, e.g. `08-12-2026 s/d 11-12-2026`.
+  Match the endpoints in `96.3.0` and `96.5.0`. Each tested or blocked ID
+  must have a session on its test date with its tester within that period.
+  In A prefix both date and duration with `Rencana` or `Belum`.
+- Select exactly one of `[x] Ya [ ] Tidak` and `[ ] Ya [x] Tidak` in
+  `99.9.0` from the test network requirements. Cross-check participant
+  names by role between tables 58 and 28. Never reuse sample names.
+- Mark 160 only after execution with zero open Critical bugs. Mark 168
+  only for a recorded APPROVED or CONDITIONAL decision. For REJECTED
+  use neutral wording such as `Keputusan tercatat di halaman 2.` at 251.
+  Reconcile closed Low issues at 177 with section 7. Use `Belum dinilai`
+  in A. Clear the fourth line of each unused condition (270 and 275) too.
+- In every narrative, including `291.0.0`, use the same numerator and
+  denominator as 6.1. With 30 PASS, 3 FAIL, 1 BLOCKED, 1 Not Executed
+  and 1 approved exclusion, write `Pass rate 30/35` (85.7%), with
+  execution 33/35 (94.3%). Preserve a rejected decision. 0/0 is N/A.
+- For a large dummy, author a distinct business situation, action and
+  observable expected outcome for each requirement. Vary steps to match
+  the case. Reject generic steps repeated with new numeric suffixes.
+  Test long email, account locator, URL, hash and ID fields. Verify every
+  original character after removing generated U+200B break opportunities.
+  Preserve an independent source ledger for comparison.
+
+### Word data contract for 1.2.11
+
+- Keep `109.2.0` as `Referensi Kredensial`. No password or credential
+  values. Use an approved `vault:path` or `Test Data 1`. Preparation
+  may add U+200B at separators of a long vault locator. Recover the
+  exact input by stripping only that character. Keep email and IDs
+  reversible. Use only supported separators for breaks in addresses. Inspect URLs and hashes in the PDF. If one cannot fit, request
+  a supported short locator or a template revision. Never truncate.
+- Put one dated entry per session in `219.0.0`, for example
+  `10-12-2026 · S1 · QA dummy · UAT-001, UAT-003`. Join multiple
+  entries with ` | `. Cover all tested/blocked IDs. Exclude Descoped
+  and unexecuted IDs. Mode A uses `Belum dilaksanakan · Mode A`.
+  Do not count planned sessions as completed. Match the count in 3.1.
+- In table 221 write a unique bug ID, severity, current status,
+  disposition and reason at runs 5–9, 10–14, 15–19 and 20–24.
+  A vacant row has five em dashes. Never ship the example issues.
+  For `BUG-03. Status: Reopened. Waiver pending.` include BUG-03,
+  Reopened and Waiver pending together in the same row. Check
+  BUG_REGISTER and BUG_STATUS_MISMATCH against the tracker.
+- Slot `244.0.0` must say `Rekomendasi QA: APPROVED`, replacing the
+  last word with CONDITIONAL or REJECTED per evidence. In mode A use
+  DITUNDA. Never infer a final decision. RECOMMENDATION_MISSING blocks
+  an empty or invalid recommendation. If QA recommends rejection or the
+  stakeholder rejects, put `Alasan: ` plus the actual reason at
+  `291.0.0`. Otherwise write exactly `Alasan: Tidak berlaku`.
+  REJECTION_NARRATIVE flags a stale reason. Keep all unused branches
+  neutral, preserve field labels and never prefill signatures.
+- Preserve the space after a checkbox and before a URL in an adjacent
+  run. Use one actual priority per row. Check every active issue and
+  pending sign-off manually. Only original legacy reports may have
+  inherited warnings. On the revised master require both
+  `agent_findings` and `template_defects` empty. Never ignore PDF findings.
 
 ### Control page drift without moving the template
 
@@ -213,16 +319,33 @@ Render the original and draft with one Writer version, fonts, profile
 and export filter. Count PDF pages, not cached metadata. Record both
 the measured baseline and any different external target. Compare the
 first displaced heading and its preceding rows, starting at the cover.
-On the three-case fixture inspect 3.4 before 6.1, then 6.4, 7 and 10.6.
+The locked unfilled master has one example block and renders to 19
+pages on the reference Mac. The three-case fixture must render to 21.
+For longer inputs report actual page count and prove each extra page
+from the source blocks and session log. Keep the raw PAGE_COUNT result.
+Inspect accounts on page 10, summary on 13, complete scenarios on 14–16,
+the single session log after the last case, issues on 17, recommendations
+on 18–19 and contacts on 21. Confirm all 41 TOC entries. A longer ledger
+must retain every scenario even if it exceeds this fixture length.
 
 - Check 3.4 for account references wrapping across a page. Use a supplied
   compact reference when available. Preserve full purposes and IDs. Use
   U+200B only after separators. Inspect the rendered result again since
   extra wraps can cost a line. Never widen or resize columns.
+- Supply complete URLs and session dates as plain text. The creator adds
+  U+200B after path separators in long evidence URLs and U+2060 after
+  date hyphens in multi-session logs. Keep the scheme intact. Remove
+  only these generated marks when comparing the original strings. Inspect
+  EVIDENCE_GAP and SPLIT_DATE on every page, including the last session.
 - Keep each original step once. Omit redundant typed step numbers when
   the source uses list markers. Avoid duplicating status in a generated
   caption or repeating full evidence URLs in prose. Preserve exact quotes,
   original titles, evidence, every action and all scenario blocks.
+- Inspect the last row of 8.2 before the fixed break at 8.3. Keep the
+  disposition short (e.g. `Tunda`) and put the full rationale, waiver
+  state and ID in the appropriate wider fields. Never abbreviate evidence
+  or change geometry. Look for a lone table header, a stranded word or
+  a condition separated from its PIC and target date.
 - Re-export after each content correction. Check whether the first shift
   moved and recount all pages. Stop if the next change would remove facts
   or alter format. Keep the best complete render, refresh the TOC, rerun
@@ -232,13 +355,20 @@ On the three-case fixture inspect 3.4 before 6.1, then 6.4, 7 and 10.6.
 ### Generate and verify
 
 ```bash
-python3 scripts/fill_uat_slots.py --prepare template.docx draft.json INPUT.json
-python3 scripts/fill_uat_slots.py template.docx INPUT.json FILLED.docx
-python3 scripts/check_uat_doc.py --template template.docx --input INPUT.json --json FILLED.docx > findings.json
-mkdir -p preview
-soffice -env:UserInstallation="file://$PWD/preview/profile" --headless \
-  --convert-to pdf --outdir preview template.docx FILLED.docx
-python3 scripts/check_uat_render.py preview/template.pdf preview/FILLED.pdf INPUT.json > render.json
+python3 scripts/generate_uat_report.py template.docx draft.json NEW_DIRECTORY
+```
+
+This command prepares metrics and trace rows, fills a disposable copy,
+reads heading pages from Writer, fills a second fresh copy and compares
+the printed TOC with the cache and all 41 actual heading pages. Keep
+`input.json`, `output.docx`, both PDFs, `check.json`, `render.json` and
+`pages/` private. Exit 1 retains unresolved findings. Exit 2 means an
+incomplete run. Always review both reports. Never edit the generated files.
+To reproduce each check from the repository root use
+
+```bash
+python3 scripts/check_uat_doc.py --template template.docx --input NEW_DIRECTORY/input.json --json NEW_DIRECTORY/output.docx
+python3 scripts/check_uat_render.py NEW_DIRECTORY/template.pdf NEW_DIRECTORY/output.pdf NEW_DIRECTORY/input.json
 ```
 
 1. The creator verifies a fresh copy before editing WordprocessingML
@@ -248,7 +378,7 @@ python3 scripts/check_uat_render.py preview/template.pdf preview/FILLED.pdf INPU
    styles, fonts, numbering, settings, images, headers and footers.
 2. Snapshot the pristine first scenario including its contextual seven-row
    table, native steps, labels and spacers. Replace the continuation hint
-   with complete clones before chapter 7. Generate unique paragraph IDs,
+   with complete clones before the single 6.5 session log. Generate unique paragraph IDs,
    repeat the step pattern to source length and restart at 1. Only on
    additional blocks the shared list reference becomes a literal number
    and tab in the same styled step run. Verify both rendered positions.
@@ -257,8 +387,8 @@ python3 scripts/check_uat_render.py preview/template.pdf preview/FILLED.pdf INPU
    Review every generated value against the source. Use the checker
    with both inputs even when the creator succeeds. Fix the creator or
    input and regenerate from the original on any defect.
-4. Read each heading page in the exported PDF. Update the corresponding
-   cached numeric TOC slot in INPUT.json and regenerate into a new path.
+4. Read each heading page in the exported PDF. Verify the cached and printed
+   numbers against every heading. Regenerate into a new path on drift.
    Repeat until all entries match. Render source and output with the
    same engine, flags and fonts. Save page images and a numbered contact
    sheet. Inspect **every** page at readable scale, especially table
@@ -266,12 +396,40 @@ python3 scripts/check_uat_render.py preview/template.pdf preview/FILLED.pdf INPU
    whitespace, heading orphans, step restarts and all label/table edges.
    Compare the first, middle and last blocks to the original at 2 pt
    tolerance. Record inherited defects separately.
-5. Exit 1 means blocking findings and exit 2 means unverified. Keep template warnings even on exit 0. Keep both the
+5. Exit 1 blocks automatic acceptance and exit 2 means unverified.
+   Keep template warnings even on exit 0. Keep both the
    fixed-layout comparison and repeated-block measurements. If full
    details exceed the original page count, report actual versus target
    and the first shift. Never waive PAGE_COUNT or label the result
    identical. Request a decision on pagination when input-only fixes
    cannot resolve the conflict. Leave final validation to Samuel.
+
+Retain raw 2 pt differences. Check every displaced border against the
+same table using x, width and the actual row. Compare header pixels with
+the page counter masked and validate every counter separately. Inspect
+the first and last row on each page, including Hardware, section 8.2
+and the line following a condition deadline. A lone row of dashes is a
+fragment. A split static header is a source defect even if present on
+the master. Never silently suppress findings on a longer report.
+Read every printed chapter prefix and title against the TOC, particularly
+2.1 and 2.2. A correct page number alone cannot establish correct numbering.
+For an independent review, replay the exact inventory and input into
+another fresh copy and render in a separate Writer profile. Compare all
+22 non-body parts, the full XML replay, every page raster, table edges
+and repeated labels at 2 pt. Classify each displacement with evidence.
+Report differences from the empty master even when the replay matches.
+Any unexplained difference, missing word, split label, orphan, unresolved
+sign-off discrepancy or incomplete evidence blocks delivery.
+
+### Independent retest
+
+First run the five small variants (Approved, Conditional, Rejected, plan,
+descope with waiver and reopened issue) against the 21-page baseline.
+Then run a realistic 30–50 case dummy with multiple sessions, varying
+steps, BLOCKED, Not Executed, descope, waiver, reopened bugs and long
+dummy IDs, addresses, hashes and URLs. Preserve all source facts. Record
+both page counts and every remaining finding. Require an independent
+page-by-page review before acceptance. CI alone cannot validate a report.
 
 ## Canonical Structure (template 03_UAT_REPORT v2, 1:1)
 
@@ -316,15 +474,9 @@ Front matter (H2): `INFORMASI DOKUMEN`, `HISTORY PERUBAHAN`,
     10.3 Test Evidence, 10.4 Approval Document, 10.5 Referensi PRD,
     10.6 Informasi Kontak
 
-When Samuel's source template is supplied as a Google Doc / `.docx`,
-make a **fresh literal copy** of that template file first — never reuse a
-previously filled or edited copy — verify the fresh copy's hash equals the
-source template's hash, then fill that fresh copy in place; never create
-the document from scratch. Preserve the source copy's actual heading
-text, order, tables, and styles (source headings are unnumbered; the
-markdown template adds numbering plus Informasi Dokumen, History
-Perubahan, and Log Sesi enhancements). The checker accepts the filled
-`.docx` copy directly and normalises source headings to canonical.
+For Word use the selected pinned local master described above. The generator
+verifies the copy and fills its text runs. Keep the existing source
+headings, order, tables and styles. Never use an earlier output as input.
 
 Before filling, build a **structure map** of the actual template: every
 chapter, subchapter, bullet/numbered point, checkbox, and table —
@@ -547,7 +699,7 @@ heading that shifts the template structure.
   authoring rule, verified in review against the input.
 
 ### Secrets and PII — never in the document
-- For Markdown, the Test Accounts table (3.4) has **no Password column**. For a locked Word heading follow the template constraints above. Record role,
+- For Word and Markdown, the Test Accounts table (3.4) has **no Password column**. Record role,
   username (test account only), purpose, and a vault reference
   (e.g. `vault:test/qa`).
 - **Referensi Kredensial occupies the exact position of the template

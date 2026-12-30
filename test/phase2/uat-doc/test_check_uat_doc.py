@@ -1,4 +1,4 @@
-"""uat-doc v1.2.9 checker regressions: one-defect fixtures vs manifest."""
+"""uat-doc v1.2.11 checker regressions: one-defect fixtures vs manifest."""
 import json
 import sys
 import tempfile
@@ -813,16 +813,11 @@ class TestUatDocFixtures(unittest.TestCase):
                           codes(new_fmt, exceptions=str(exc)))
 
 
-    def test_skill_version_validated_pass(self):
-        # Samuel validated v1.2.10 PASS final on 2026-12-24 after the
-        # 2026-12-23 retest (5/5 variants, 0 agent findings, 0 template
-        # defects). Pin the recorded status so it cannot silently drift.
+    def test_skill_version_awaiting_revalidation(self):
         skill = (ROOT / "skills" / "uat-doc" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("version: 1.2.10", skill)
-        self.assertIn("status: PASS", skill)
-        self.assertIn("validated_by: Samuel", skill)
-        self.assertIn("validated_date: 2026-12-24", skill)
-        self.assertNotIn("awaiting Samuel revalidation", skill)
+        self.assertIn("version: 1.2.11", skill)
+        self.assertIn("status: awaiting Samuel revalidation", skill)
+        self.assertNotIn("status: PASS", skill)
 
     def test_docx_left_edge_misaligned_added_blocks(self):
         # Samuel 23 Dec 2026 "tidak lurus": heading/body/table share

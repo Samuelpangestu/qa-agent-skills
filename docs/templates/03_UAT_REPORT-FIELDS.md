@@ -1,13 +1,42 @@
 # Template 03 — UAT Report v2: Detail Per Field/Seksi
 
 Panduan per-field untuk template 03_UAT_REPORT v2, selaras 1:1 dengan
-struktur canonical di `skills/uat-doc/SKILL.md` (v1.2.9, awaiting Samuel
+struktur canonical di `skills/uat-doc/SKILL.md` (v1.2.11, awaiting Samuel
 revalidation) dan contoh dummy `examples/uat-contoh.md`. Heading dokumen
 UAT harus persis seperti daftar di bawah, berurutan, tidak diterjemahkan
 atau diganti nama (drift), dan tidak ditambah heading H2/H3 baru —
 konten tambahan (traceability AC, skenario, statistik bug, rekomendasi/
 syarat/dissent) ditulis sebagai blok berlabel tebal/tabel di bawah heading
 yang sudah ada. Validasi mekanis: `scripts/check_uat_doc.py`.
+
+Gunakan hanya salinan baru `Template-UAT-MASTER-v1.2.11.docx` lokal
+dengan SHA-256 `e9d17adf808df377d02e0eed9dc9449db2e139778b1be604f64801bc6f1ab4b9`.
+Acuan ini menggantikan ori dan v1.2.10. Verifikasi hash sebelum mengisi
+dan gunakan salinan yang sama untuk `--template`. Inventaris berisi
+965 slot, 235 isian wajib dan 41 entri daftar isi. Biarkan generator
+mengisi blok 32. Pastikan nomor 2.1 dan 2.2 terbaca di isi dan daftar
+isi. Periksa No, Prioritas, Traceability dan Referensi Kredensial.
+Hanya slot konten dan pengulangan blok sesuai konteks yang boleh
+berubah. Seluruh 22 bagian selain `word/document.xml` harus identik
+byte demi byte, termasuk penomoran. Ukur master kosong (19 halaman),
+uji tiga skenario (21 halaman) dan uji panjang secara terpisah.
+
+Gunakan tanggal pada 22.5.0, nama tim pada 22.7.0, periode lengkap pada
+19.8.0 dan pilihan VPN pada 99.9.0. Tanggal, penguji dan ID di 6.4 harus
+cocok dengan log 6.5. Cocokkan tanda 160 dan 168, klaim bug Low di 177,
+status persetujuan di 251, syarat 267–270 dan 272–275, serta penyebut
+tingkat kelulusan pada alasan di 291 dengan bukti. Laporkan pecahan
+label statis dan baris yang terpisah meski berasal dari acuan.
+
+Untuk menghasilkan laporan jalankan
+`python3 scripts/generate_uat_report.py template.docx draft.json HASIL_BARU`.
+Gunakan salinan lokal dengan hash yang tercantum di skill. Isi `scope`
+per fitur dan `bugs` per tiket. Periksa jejak ID pada tabel 63, jumlah sesi
+pada tabel 96, Referensi Kredensial pada tabel 109 dan status pada tabel 221.
+Jangan isi kata sandi. Tabel 28 memerlukan bukti keputusan hanya pada C.
+Kosongkan tanda tangan dan tanggal persetujuan pada A/B. Periksa juga
+klaim di 254–256, 278 dan 280. Cocokkan 41 nomor daftar isi dengan halaman
+hasil. Simpan dua laporan pemeriksaan dan tinjau setiap halaman PDF.
 
 **DOCX asli** menggunakan alur pengisian slot di `skills/uat-doc/SKILL.md`.
 Buat inventaris memakai `scripts/fill_uat_slots.py`. Siapkan hash, mode,

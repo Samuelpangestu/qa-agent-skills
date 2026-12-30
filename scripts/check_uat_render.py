@@ -265,7 +265,195 @@ def all_bands(source, filled):
     return issues
 
 
+def table_token_checks(pages, values):
+    """Catch unexpected splits even when a proportional-font width estimate fits."""
+    from collections import Counter
+    from check_uat_doc import _is_token_like, _token_segments
+
+    expected = Counter()
+    for key, value in values.items():
+        block, run, _ = map(int, key.split("."))
+        if not (block == 109 and run >= 4 and run % 4 in (1, 2)
+                or block == 362 and run >= 4 and run % 4 == 2):
+            continue
+        for word in value.split():
+            token = _is_token_like(word)
+            if token:
+                expected.update(_token_segments(token))
+    # Never echo potentially sensitive text. Consume occurrences, not just
+    # unique matches. A repeated vault prefix must survive in every row.
+    seen = Counter(word for n, (lines, _) in enumerate(pages, 1) if n >= 7
+                   for _, _, _, value in lines for word in value.split())
+    missing = 0
+    for segment, count in expected.items():
+        occurrences = sum(n * word.count(segment) for word, n in seen.items())
+        missing += max(0, count - occurrences)
+    return [("SPLIT_TOKEN_RENDER", missing)] if missing else []
+
+
+def toc_updates(pages, values):
+    """Resolve existing cached digits only. Fail on missing or ambiguous headings."""
+    updates = {}
+    for key, title in values.items():
+        if not key.startswith("32.") or not key.endswith(".0") or not title:
+            continue
+        name = re.sub(r"^[.0-9]+ ", "", title)
+        matches = [n for n, (lines, _) in enumerate(pages, 1)
+                   if any(x <= 155 and re.sub(r"^[.0-9]+ ", "", text) == name
+                          and (n >= 7 or (name.startswith("DAFTAR ") and y < 170))
+                          for y, x, _, text in lines)]
+        if len(matches) != 1:
+            raise ValueError("check the TOC heading for " + key)
+        updates[key[:-1] + "1"] = str(matches[0])
+    return updates
+
+
+def heading_numbers(pages, values):
+    """Compare chapter prefixes even if Writer draws them as separate spans."""
+    issues = []
+    for key, title in values.items():
+        if not key.startswith("32.") or not key.endswith(".0"):
+            continue
+        prefix, _, name = title.partition(" ")
+        if not re.fullmatch(r"(?:\d+\.)+", prefix):
+            continue
+        hits = []
+        for n, (lines, _) in enumerate(pages[6:], 7):
+            for y, x, _, value in lines:
+                if x > 155 or re.sub(r"^[.0-9]+ ", "", value) != name:
+                    continue
+                row = " ".join(t for _, t in sorted(
+                    (a, t) for z, a, _, t in lines if a <= x and abs(y-z) < TOL))
+                if re.match(r"^[0-9.]+ ", row):
+                    hits.append((n, row == title))
+        if len(hits) != 1 or not hits[0][1]:
+            issues.append(("HEADING_NUMBER", prefix, [n for n, _ in hits]))
+    return issues
+
+
+def split_labels(pages):
+    """Find fragments inside the same column, even in the reference PDF."""
+    labels = {"N": "o", "Priorita": "s", "Tracebi": "lity", "Faile": "d",
+              "Mediu": "m", "Feasibilit": "y", "Probabilita": "s", "Dampa": "k"}
+    pairs = set(labels.items())
+    for label in ("Prioritas", "Traceability", "Tracebility", "Kredensial", "Feasibility"):
+        pairs.update((label[:i], label[i:]) for i in range(1, len(label)))
+    starts = {a for a, _ in pairs}
+    results = []
+    for n, (lines, rules) in enumerate(pages, 1):
+        if n < 7 or not rules:
+            continue
+        for y, x, right, word in lines:
+            if word not in starts:
+                continue
+            options = [(n, z, a, b, t) for z, a, b, t in lines if 5 < z-y < 24]
+            if n < len(pages) and y > BOTTOM-48:
+                options.extend((n+1, z, a, b, t) for z, a, b, t in pages[n][0] if z < TOP+35)
+            for page, _, left, end, text in options:
+                if (word, text) in pairs and (abs(left-x) <= TOL or abs(left+end-x-right) <= 2*TOL):
+                    results.append(("SPLIT_CELL_WORD", n, page, word+text, x))
+                    break
+    return results
+
+
+def flow_checks(pages, values=None):
+    """Flag content that has lost its table, condition or heading across a page."""
+    issues = []
+    pic_page = None
+    deadline_page = None
+    tails = {"Must be resolved before release", "Can be resolved post-release dengan monitoring"}
+    for n in (270, 275):
+        value = (values or {}).get(f"{n}.0.0", "").strip()
+        if value not in ("", "—", "Tidak berlaku"):
+            tails.add(" ".join(value.split()))
+    for n, (lines, rules) in enumerate(pages, 1):
+        if n < 7 or not lines:
+            continue
+        if rules and lines[-1][0] < TOP + 100 and n < len(pages):
+            issues.append(("TABLE_FRAGMENT", n))
+        for i, (y, x, right, value) in enumerate(lines):
+            if value in ("Screenshot:", "Video:") and i+1 < len(lines):
+                z, left, _, _ = lines[i+1]
+                if abs(z-y) < TOL and left-right > 36:
+                    issues.append(("EVIDENCE_GAP", n, round(left-right, 1)))
+            if (re.search(r"\b\d{2}-(?:\d{2}-)?$", value)
+                    and i+1 < len(lines) and re.match(r"^(?:\d{2}-)?\d{4}\b", lines[i+1][3])):
+                issues.append(("SPLIT_DATE", n))
+            if (value in ("Jenis Device", "Screen Resolution", "Versi OS", "Model")
+                    and rules and lines[-1][0] - y < 22 and n < len(pages)
+                    and any(v.startswith(("Desktop", "Mobile")) for _, _, _, v in pages[n][0][:8])):
+                issues.append(("ORPHAN_TABLE_HEADER", n))
+            if n < len(pages) and value in ("Notes/Comments:", "Actual Result:", "Expected Result:",
+                                             "Langkah Test:", "Business Flow:", "Evidence:") and y == lines[-1][0]:
+                issues.append(("ORPHAN_LABEL", n))
+            if value in ("Software", "Hardware", "Issue", "Scenario ID", "Bug ID"):
+                # A header at the bottom has no data row beneath it.
+                if lines[-1][0] - y < 5 and rules and value != "Scenario ID":
+                    issues.append(("ORPHAN_TABLE_HEADER", n))
+            if value.startswith("PIC:"):
+                pic_page = n
+            if re.match(r"Target: \d\d-\d\d-\d{4}", value):
+                if pic_page and n != pic_page:
+                    issues.append(("SPLIT_CONDITION", pic_page, n))
+                pic_page = None
+                deadline_page = n
+            if value in tails:
+                if deadline_page and n != deadline_page:
+                    issues.append(("SPLIT_CONDITION", deadline_page, n))
+                deadline_page = None
+            if re.match(r"X[A-Z]", value) and 140 < x < 148:
+                issues.append(("CHECKBOX_SPACING", n))
+    return sorted(set(issues))
+
+
+def flow_evidence(filled, pages, findings, bands):
+    """Keep strict findings intact. Measure comparable anchors to explain drift."""
+    details = []
+    for n, (lines, rules) in enumerate(pages, 1):
+        for y, x, _, value in lines:
+            if re.match(r"Scenario #\d+:", value):
+                border = next((r for r in rules if r[0] > y), None)
+                details.append(dict(page=n, left=x, top_border=border))
+    return dict(page_count=len(pages), strict_count=len(findings), scenario_positions=details,
+                running_pages=len(filled)-1, running_errors=bands,
+                fragments=[dict(page=i+1, lines=len(lines), borders=rules)
+                           for i, (lines, rules) in enumerate(pages)
+                           if ("TABLE_FRAGMENT", i+1) in findings])
+
+
+def toc_mismatches(pages, values):
+    """Compare all three sources: printed TOC, cached input and rendered headings."""
+    updates = toc_updates(pages, values)
+    printed = {}
+    for lines, _ in pages[2:4]:
+        for y, x, _, page in lines:
+            if x > 460 and page.isdigit():
+                for z, left, _, title in lines:
+                    if left < 230 and abs(z-y) < 2:
+                        printed[title] = page
+    errors = []
+    for key, actual in updates.items():
+        cached = values.get(key)
+        visible = printed.get(values[key[:-1]+"0"])
+        if visible != actual or cached != actual:
+            errors.append(dict(slot=key, printed=visible, cached=cached, expected=actual))
+    return errors, len(updates), len(printed)
+
+
 def main(argv):
+    if len(argv) == 4 and argv[0] == "--toc":
+        import pymupdf
+        with open(argv[2], encoding="utf-8") as f:
+            data = json.load(f)
+        with pymupdf.open(argv[1]) as pdf:
+            updates = toc_updates(list(map(measure, pdf)), data["values"])
+        if len(updates) != 41:
+            raise ValueError("supply the full revised TOC inventory")
+        data["values"].update(updates)
+        with open(argv[3], "x", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+        return 0
+
     if len(argv) not in (2, 3):
         print(__doc__, file=sys.stderr)
         return 2
@@ -273,19 +461,38 @@ def main(argv):
         import pymupdf
         with pymupdf.open(argv[0]) as source, pymupdf.open(argv[1]) as filled:
             pages = list(map(measure, filled))
+            reference = list(map(measure, source))
             scenarios = None
             if len(argv) == 3:
                 with open(argv[2], encoding="utf-8") as f:
-                    scenarios = json.load(f)["scenarios"]
+                    data = json.load(f)
+                    scenarios = data["scenarios"]
                 if not isinstance(scenarios, list) or not scenarios:
                     raise ValueError("expected nonempty scenario inventory")
-            result = compare(scan(map(measure, source)), scan(pages),
+            result = compare(scan(reference), scan(pages),
                              len(scenarios) if scenarios else None)
             if scenarios:
                 result["findings"].extend(scenario_checks(pages, scenarios))
-                result["findings"].extend(all_bands(source, filled))
+                bands = all_bands(source, filled)
+                result["findings"].extend(bands)
+                values = data.get("values", {})
+                result["findings"].extend(table_token_checks(pages, values))
+                result["findings"].extend(flow_checks(pages, values))
+                result["findings"].extend(split_labels(pages))
+                result["template_findings"].extend(split_labels(reference))
+                if any("Log Sesi UAT" in v for lines, _ in pages[6:] for _, _, _, v in lines):
+                    result["findings"].extend(heading_numbers(pages, values))
+                    result["template_findings"].extend(heading_numbers(reference, values))
+                    errors, count, printed = toc_mismatches(pages, values)
+                    result["toc"] = dict(entries=count, printed=printed, mismatches=errors,
+                                         printed_errors=sum(e["printed"] != e["expected"] for e in errors),
+                                         cache_errors=sum(e["cached"] != e["expected"] for e in errors))
+                    if errors or count != 41 or printed != 41:
+                        result["findings"].append(("STALE_TOC", len(errors)))
             issues, result["positions"] = page_checks(source, filled)
             result["findings"].extend(issues)
+            if scenarios:
+                result["evidence"] = flow_evidence(filled, pages, result["findings"], bands)
     except (ImportError, ValueError, OSError, RuntimeError, KeyError, TypeError, IndexError) as exc:
         print(f"Render check unavailable: {exc}", file=sys.stderr)
         return 2

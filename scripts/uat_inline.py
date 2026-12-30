@@ -6,6 +6,9 @@ from itertools import count
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 PID = "{http://schemas.microsoft.com/office/word/2010/wordml}paraId"
+ORIGINAL = "cf22433595c8e3f7865da3d032a2d66c14619a3d67d8f28cea5ebb045d2f233f"
+FIXED = "9c1b62465afc3d646f64274b9f2683987e700036ecb451ea2b8ddf1706c11459"
+OFFICIAL = "e9d17adf808df377d02e0eed9dc9449db2e139778b1be604f64801bc6f1ab4b9"
 STUB = "[Struktur sama dengan Scenario #1]"
 COLUMNS = ("id", "feature", "priority", "tester", "date", "duration", "status")
 FIELDS = (*COLUMNS, "title", "given", "when", "then", "expected", "actual",
@@ -22,7 +25,10 @@ def bounds(root):
     body = list(root.find(W + "body"))
     labels = [text(e) for e in body]
     start = labels.index("Detail Hasil Testing") + 1
-    return start, labels.index("Keputusan Penerimaan Bug", start)
+    stop = labels.index("Keputusan Penerimaan Bug", start)
+    if labels[stop-2] == "Log Sesi UAT":
+        stop -= 2
+    return start, stop
 
 
 def canonical(root):
@@ -46,7 +52,7 @@ def expand(root, lengths):
     body = root.find(W + "body")
     start, stop = bounds(root)
     source = list(body)[start:stop]
-    if (len(source) != 30 or text(source[28]) != STUB or
+    if (len(source) not in (28, 30) or text(source[-2]) != STUB or
             text(source[8]) != "Langkah Test:" or text(source[23]) != "Notes/Comments:"
             or len(list(source[1].iter(W + "t"))) != 14 or
             any(list(e.iter(W + "sectPr")) for e in source)):
@@ -84,14 +90,103 @@ def expand(root, lengths):
     return result
 
 
+def revised(root):
+    body = root.find(W + "body")
+    return len(body) > 219 and text(body[218]) == "Log Sesi UAT"
+
+
+def extend_tables(root, features, bugs):
+    """Clone only the last data row, before TOTAL in the feature summary."""
+    body = root.find(W + "body")
+    for index, extra, offset in ((63, features-3, 0), (184, features-3, 1), (221, bugs-4, 0)):
+        if extra <= 0:
+            continue
+        table = body[index]
+        model = table.findall(W + "tr")[-1-offset]
+        pos = list(table).index(model) + 1
+        for n in range(extra):
+            row = deepcopy(model)
+            for i, p in enumerate(row.iter(W + "p")):
+                if PID in p.attrib:
+                    p.set(PID, f"{0x60000000 + (index << 16) + n*16+i:08X}")
+            table.insert(pos+n, row)
+
+
+def original_slots(root):
+    """Resolve the continuation in the original. Keep its own grid and spacing.
+
+    Clone the last section-6 heading and matching TOC row. Bind a fresh
+    bookmark so the TOC link cannot jump back to 6.4. Use the existing
+    adjacent blank runs for log text and recommendation.
+    """
+    body = root.find(W + "body")
+    if (len(body) != 370 or text(body[218]) != STUB or text(body[189]) != "Detail Hasil Testing"
+            or not text(body[216]).startswith("Scenario #2:") or text(body[219]) or text(body[244])):
+        raise ValueError("unrecognised continuation in Word original")
+    heading = deepcopy(body[189])
+    heading.set(PID, "70000001")
+    anchor = "_UAT_session_log"
+    start = heading.find(W + "bookmarkStart")
+    old = start.get(W + "name")
+    start.set(W + "name", anchor)
+    start.set(W + "id", "44")
+    heading.find(W + "bookmarkEnd").set(W + "id", "44")
+    next(heading.iter(W + "t")).text = "Log Sesi UAT"
+    entries = [(parent, r) for parent in body[32].iter() for r in parent
+               if r.tag == W + "p" and any(a.get(W+"anchor") == old for a in r.iter(W+"hyperlink"))]
+    if len(entries) != 1:
+        raise ValueError("missing contextual TOC reference for 6.4")
+    parent, row = entries[0]
+    clone = deepcopy(row)
+    clone.set(PID, "70000002")
+    next(clone.iter(W + "hyperlink")).set(W + "anchor", anchor)
+    next(clone.iter(W + "t")).text = "6.5. Log Sesi UAT"
+    parent.insert(list(parent).index(row)+1, clone)
+    body[216] = deepcopy(body[218])
+    body[218] = heading
+    for n, label in ((219, "[Log sesi]"), (244, "[Rekomendasi QA]")):
+        run = body[n].find(W+"r")
+        t = run.makeelement(W+"t", {})
+        t.text = label
+        run.append(t)
+    list(body[109].iter(W+"t"))[2].text = "Referensi Kredensial"
+
+
 def align_template(source, actual):
     if canonical(source):
-        expand(source, [len(group)-23 for group in blocks(actual)])
+        if not revised(source) and any(text(p) == "Log Sesi UAT" for p in actual.find(W+"body")):
+            original_slots(source)
+        groups = list(blocks(actual))
+        if revised(source):
+            features = {list(g[1].iter(W + "t"))[3].text for g in groups
+                        if len(list(g[1].iter(W + "t"))) == 14}
+            _, stop = bounds(actual)
+            body = actual.find(W + "body")
+            if len(body) <= stop+3 or text(body[stop]) != "Log Sesi UAT" or body[stop+3].tag != W + "tbl":
+                raise ValueError("missing session or bug register")
+            table = body[stop+3]
+            extend_tables(source, len(features), len(table.findall(W + "tr"))-1)
+        expand(source, [len(group)-23 for group in groups])
 
 
 def plain(value):
     return (isinstance(value, str) and value.strip().lower() not in MISSING
             and not re.search(r"[\r\n\t]", value))
+
+
+def evidence_text(value):
+    """Give long evidence URLs legal line breaks without splitting the scheme."""
+    def wrap(match):
+        return re.sub(r"(?<=[^/]/)(?!/)", "\u200b", match[0])
+    return re.sub(r"https?://\S{40,}", wrap, value)
+
+
+def session_text(value):
+    """Keep each date intact in a multi-session paragraph."""
+    if " | " not in value:
+        return value
+    return re.sub(r"(?<!\d)\d{2}-\d{2}-\d{4}(?= · )",
+                  lambda m: m[0].replace("-", "-\u2060"), value)
 
 
 def populate(root, scenarios):
@@ -111,7 +206,8 @@ def populate(root, scenarios):
         values = {0: f"Scenario #{i}: {row['title']}", 4: "Given " + row["given"],
                   5: "When " + row["when"], 6: "Then " + row["then"],
                   -12: row["expected"], -9: row["actual"],
-                  -6: "Screenshot: " + row["evidence"], -5: "Video: " + row["video"],
+                  -6: "Screenshot: " + evidence_text(row["evidence"]),
+                  -5: "Video: " + evidence_text(row["video"]),
                   -2: f"{row['req']} · {row['ac']} · sourceQuote “{row['sourceQuote']}”"}
         for j, value in values.items():
             next(group[j].iter(W + "t")).text = value
